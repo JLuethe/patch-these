@@ -13,7 +13,7 @@ Read by audience, search for a product or CVE, or save the products you follow i
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-11-28.md) · [Structured data](data/2026-11-28.json)
 
-Coverage: 27–28 November 2026. Updated: 28 Nov 2026 · 9:58 AM PST.
+Coverage: 27–28 November 2026. Updated: 28 Nov 2026 · 2:05 PM PST.
 
 ### Early signals: not yet verified
 
@@ -31,6 +31,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[LiteLLM proxy](https://jluethe.github.io/patch-these/digests/2026-11-28/#item-litellm-guardrails) — Act now / Update:** Upgrade LiteLLM to 1.83.11 or later; if you can't upgrade right away, block POST /guardrails/test\_custom\_code at your reverse proxy or API gateway.
 - **[React Server Components and Next.js](https://jluethe.github.io/patch-these/digests/2026-11-28/#item-react-server-components) — Act soon / Update:** Upgrade the react-server-dom packages to 19.0.9, 19.1.10, 19.2.9 or 19.3.1 or later in your line, and Next.js 16 apps to 16.4.1 or later (16.4.6 is the current release).
 - **[PHP (PHP-FPM)](https://jluethe.github.io/patch-these/digests/2026-11-28/#item-php-fpm) — Act soon / Update:** Upgrade PHP to 8.2.36, 8.3.37, 8.4.28 or 8.5.13 or later and restart PHP-FPM.
 

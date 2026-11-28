@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-25",
   "coverage_end": "2026-11-26",
   "published_at": "2026-11-26T15:12:00Z",
-  "updated_at": "2026-11-28T02:05:00Z",
+  "updated_at": "2026-11-28T22:05:00Z",
   "corrections": [
     {
       "at": "2026-11-26T16:00:00Z",
@@ -90,6 +90,13 @@
       "summary": "Cacti (4HTTP2ROOT / 4HTTP2SHELL): the Cacti project merged a security hardening commit for guest writes and user settings to its develop branch. There is still no release, advisory or CVE, so the item stays unverified and guest access should stay off.",
       "item_ids": [
         "cacti-core"
+      ]
+    },
+    {
+      "at": "2026-11-28T22:05:00Z",
+      "summary": "EasyEquities moved its incident page; the item now cites the updated page, which says the accounts of a small number of clients were looked up or targeted and that the incident is not ransomware.",
+      "item_ids": [
+        "easyequities"
       ]
     }
   ],
@@ -3141,10 +3148,10 @@
       "action_type": "mitigate",
       "priority_reason": "EasyEquities says a security incident is affecting some of its systems, has taken client login offline, and is still assessing whether personal information was accessed, while warning clients about scam contact.",
       "cves": [],
-      "affected": "EasyEquities clients. Client login and some services are restricted for all client accounts, including child accounts managed by a guardian. EasyEquities is still assessing whether any personal information was accessed; it says all client funds are accounted for and secure based on its investigation to date.",
+      "affected": "EasyEquities clients. Client login and some services are restricted for all client accounts, including child accounts managed by a guardian. EasyEquities says the accounts of a small number of clients were looked up or targeted and it is assessing whether any personal information was accessed; it says client funds and assets are accounted for and secure based on its investigation to date.",
       "fix_status": "not_applicable",
       "fixes": [],
-      "summary": "South African investment platform EasyEquities, owned by Purple Group, says that on 26 November 2026 it emailed every client about a security incident affecting some of its systems, which it is investigating with independent specialists. As a precaution it restricted client login and some services, and it is keeping the platform offline while it completes checks. In a later update it said all client funds are accounted for and secure based on its investigation to date, and that it is assessing whether any personal information may have been accessed. It says the incident is not related to the September 2026 incident at a third-party service provider. There is no CVE.",
+      "summary": "South African investment platform EasyEquities, owned by Purple Group, says that on 26 November 2026 it emailed every client about a security incident affecting some of its systems, which it is investigating with independent specialists. As a precaution it restricted client login and some services, and it is keeping the platform offline while it completes checks. In a later update it said all client funds are accounted for and secure based on its investigation to date, and that it is assessing whether any personal information may have been accessed. It says the incident is not related to the September 2026 incident at a third-party service provider. In its 28 November update it said the accounts of a small number of clients were looked up or targeted, that it will contact affected clients directly, and that it is not a ransomware attack. There is no CVE.",
       "action": "If you have an EasyEquities account, treat any unexpected call, email, SMS or WhatsApp asking for personal or banking details with caution even if it seems to come from EasyEquities, and never share your password or one-time PIN.",
       "steps": [
         "Don't keep trying to log in; EasyEquities will announce by email and on its social channels when access is back.",
@@ -3161,14 +3168,14 @@
       "kev": [],
       "cvss": [],
       "epss": [],
-      "gaps": "EasyEquities has not said when the incident was detected, which systems were affected, how access was gained, or whether personal information was accessed; the investigation is ongoing. The later update on client funds and the September incident comes from TechCentral's report of EasyEquities' statement.",
+      "gaps": "EasyEquities has not said when the incident was detected, which systems were affected, how access was gained, or whether personal information was accessed; the investigation is ongoing. The original help-centre page moved to a new address on 28 November; the item now cites the updated page.",
       "sources": [
         {
           "id": "easyequities-faq",
           "kind": "vendor_advisory",
-          "url": "https://www.easyequities.co.za/support/crucial-easyequities-documents/security-incident-november-2026",
-          "label": "EasyEquities Help Centre: Security Incident November 2026",
-          "checked_at": "2026-11-27T06:00:12Z",
+          "url": "https://www.easyequities.co.za/support/crucial-easyequities-documents/updated-security-incident-november-2026",
+          "label": "EasyEquities Help Centre: UPDATED Security Incident November 2026 (last updated 22:00, 28 November 2026)",
+          "checked_at": "2026-11-28T22:05:00Z",
           "supports": [
             "summary",
             "affected",

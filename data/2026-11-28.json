@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-27",
   "coverage_end": "2026-11-28",
   "published_at": "2026-11-28T14:02:00Z",
-  "updated_at": "2026-11-28T17:58:00Z",
+  "updated_at": "2026-11-28T22:05:00Z",
   "corrections": [
     {
       "at": "2026-11-28T17:58:00Z",
@@ -17,6 +17,13 @@
         "traefik-137481",
         "budibase-server",
         "android-58882"
+      ]
+    },
+    {
+      "at": "2026-11-28T22:05:00Z",
+      "summary": "Added LiteLLM proxy CVE-2026-40217, a sandbox escape in the custom-code guardrail test endpoint that CISA lists as known exploited (added 18 Nov); fixed in 1.83.11.",
+      "item_ids": [
+        "litellm-guardrails"
       ]
     }
   ],
@@ -935,6 +942,158 @@
           "id": "x-nytrorst",
           "kind": "social_report",
           "url": "https://x.com/NytroRST/status/2126584665691808050",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "litellm-guardrails",
+      "product": "LiteLLM proxy",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-40217 to its Known Exploited Vulnerabilities catalog on 18 Nov with a federal due date of 2 Dec; it allows code execution in the LiteLLM proxy process, and its EPSS is 0.21.",
+      "cves": [
+        "CVE-2026-40217"
+      ],
+      "affected": "LiteLLM (pip package litellm) 1.81.8 up to but not including 1.83.10, per the vendor advisory.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "LiteLLM (litellm on PyPI)",
+          "version": "1.83.11",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-40217"
+          ],
+          "source_ids": [
+            "litellm-ghsa"
+          ]
+        }
+      ],
+      "summary": "The LiteLLM proxy's POST /guardrails/test_custom_code endpoint ran user-supplied Python in a home-grown sandbox that could be escaped, letting an attacker run code in the proxy process, which runs as root in the default Docker image (CVE-2026-40217). The vendor says reaching the endpoint needs a proxy-admin credential in default configurations. LiteLLM fixed it by replacing the sandbox with RestrictedPython. CISA listed it as known exploited on 18 Nov; ransomware use is unknown.",
+      "action": "Upgrade LiteLLM to 1.83.11 or later; if you can't upgrade right away, block POST /guardrails/test_custom_code at your reverse proxy or API gateway.",
+      "steps": [
+        "Upgrade the litellm package or proxy image to 1.83.11 or later.",
+        "Until you upgrade, block POST /guardrails/test_custom_code at your reverse proxy or API gateway.",
+        "Rotate proxy-admin credentials if the endpoint was reachable."
+      ],
+      "gaps": "The vendor advisory lists 1.83.10 as the first patched version but its text says the fix is in 1.83.11, so the action uses 1.83.11. The newest release on PyPI was 1.111.0; releases after 1.83.11 were not reviewed for further security fixes. The credential-rotation step is a general precaution, not vendor guidance. CVSS differs by source: the vendor rates it 5.9 (CVSS 4.0, Moderate) while the CVE record carries 8.8 (CVSS 3.1). FIRST EPSS dated 2026-11-28. CISA KEV catalogVersion 2026.11.27 checked.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-40217",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-40217",
+          "listed": true,
+          "date_added": "2026-11-18",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-40217",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "MITRE (CNA), via NVD",
+          "source_ids": [
+            "nvd-40217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-40217",
+          "score": 5.9,
+          "version": "4.0",
+          "authority": "BerriAI (GitHub advisory)",
+          "source_ids": [
+            "litellm-ghsa"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-40217",
+          "probability": 0.2063,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-40217"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "litellm-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p",
+          "label": "LiteLLM advisory GHSA-wxxx-gvqv-xp7p",
+          "checked_at": "2026-11-28T22:05:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nvd-40217",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217",
+          "label": "NVD CVE-2026-40217",
+          "checked_at": "2026-11-28T22:05:00Z",
+          "supports": [
+            "cves",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-28T22:05:00Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss-40217",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-40217",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-28T22:05:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "x-spectertj",
+          "kind": "social_report",
+          "url": "https://x.com/spectertj/status/2126776019906330813",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
