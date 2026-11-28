@@ -43,7 +43,7 @@ The main job of each run is finding new things on X, Bluesky and Mastodon, espec
 | `exploitation` | `"suspected exploitation"`, `"exploitation attempts"`, `"actively exploited"`, `"in the wild"` |
 | `new_exploitability` | `"exploit released"`, `"public exploit"`, `"patch bypass"` |
 | `early_disclosure` (contextual) | `"CVE pending"`, `"no CVE"`, `unpatched`, `"vendor notified"` |
-| `advisory_allowance` | `"security advisory"`, one page only |
+| `advisory_allowance` | `"security advisory"`, two pages on X |
 | `catchup` | bare `CVE`, with its own budget |
 
 Suspended on Bluesky (2026-11-27, John): `"in the wild"` is too noisy there, so the collector skips it via `bluesky.suspended_terms` in `social/queries.json`. It is still searched on X and Mastodon. Delete that entry to restore it.
@@ -52,7 +52,7 @@ These families find technical flaw descriptions even when a post has no CVE id a
 
 Rules for every platform: newest first (latest ordering), no engagement minimum, no CVE-year filter, and each query covers the window since its last checkpoint (the previous run) with 10 minutes of overlap. Each query has a page budget (`max_pages`, never more than 8). When the budget runs out before the window is covered, the query is **incomplete**; say so in the run notes rather than treating the window as read. A query is **ok** when it covered the window, **empty** when it covered the window and found nothing, and **failed** when the request failed.
 
-- **X:** one `search_posts_all` call per page with `sort_order: recency`, `start_time` at the window start and 25 results per call. Each family is a single OR query (`x.queries[].query`); X supports OR and parentheses, so a family costs one call per page instead of one per term. `-is:retweet` drops plain reposts; it is not an engagement filter. Page with `next_token` up to the query's `max_pages`. The whole X scan is at most 24 pages, inside the 40-call run budget.
+- **X:** one `search_posts_all` call per page with `sort_order: recency`, `start_time` at the window start and 25 results per call. Each family is a single OR query (`x.queries[].query`); X supports OR and parentheses, so a family costs one call per page instead of one per term. `-is:retweet` drops plain reposts; it is not an engagement filter. Page with `next_token` up to the query's `max_pages`. The whole X scan, including the watchlist, is at most 45 pages, inside the 60-call run budget.
 - **Bluesky:** `app.bsky.feed.searchPosts` on `api.bsky.app` (the `public.api.bsky.app` host refuses search with HTTP 403), `sort=latest`, `limit=100`, `since` at the window start. Bluesky search does not support OR, so each family term is a simple query of its own: one page each, three for `catchup`.
 - **Mastodon, mastodon.social:** status search with the read-only `MASTODON_TOKEN` for each family term (one page of 40 each, two for `catchup`; unauthenticated search returns no statuses), plus the public hashtag timelines `#cve`, `#zeroday`, `#0day`, `#vulnerability` and `#securityadvisory`, two pages each. Those timelines include federated posts from infosec.exchange and other servers. `#infosec` is not in the primary scan: it is high volume and mostly general news. Skip accounts flagged as bots.
 - **Mastodon, infosec.exchange:** without a token this server answers search with no statuses and tag timelines with HTTP 422, so read its public local timeline (`/api/v1/timelines/public?local=true`, up to 8 pages of 40) and keep posts that contain a family term or a CVE id. Never use the mastodon.social token on another server.

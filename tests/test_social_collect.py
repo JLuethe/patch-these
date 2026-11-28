@@ -210,7 +210,7 @@ def test_x_plan_and_record_share_the_report_and_checkpoints(network, tmp_path):
     plan = sc.x_plan(now=NOW)
     assert [row["id"] for row in plan][-1] == "x:watchlist"
     assert all(row["start_time"] == t(240) for row in plan)
-    assert sum(row["max_pages"] for row in plan) <= 40
+    assert sum(row["max_pages"] for row in plan) <= 60
     sc.collect({"bluesky"}, pause=0, now=NOW)
     before = len(json.loads((tmp_path / "social-candidates.json").read_text()))
     urls = tmp_path / "x.txt"

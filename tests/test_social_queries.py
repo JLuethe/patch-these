@@ -5,7 +5,9 @@ import re
 
 import pytest
 
-QUERIES = json.loads((Path(__file__).resolve().parents[1] / "social" / "queries.json").read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parents[1]
+QUERIES = json.loads((ROOT / "social" / "queries.json").read_text(encoding="utf-8"))
+WATCHLIST = json.loads((ROOT / "social" / "watchlist.json").read_text(encoding="utf-8"))
 FAMILIES = QUERIES["families"]
 REQUIRED_FAMILIES = {
     "zero_day": {"0day", '"zero-day"', "zeroday"},
@@ -65,7 +67,7 @@ def test_x_has_one_or_query_per_family_and_stays_in_budget():
         for term in FAMILIES[query["family"]]["terms"]:
             assert term in query["query"], (query["id"], term)
         assert 1 <= query["max_pages"] <= QUERIES["rules"]["page_ceiling"]
-    assert sum(q["max_pages"] for q in queries) <= x["max_calls_per_run"] <= 60
+    assert sum(q["max_pages"] for q in queries) + WATCHLIST["x"]["max_pages"] <= x["max_calls_per_run"] <= 60
     catchup = next(q for q in queries if q["family"] == "catchup")
     assert catchup["query"].split()[0] == "CVE"
 
