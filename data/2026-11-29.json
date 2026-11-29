@@ -1,0 +1,683 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-11-29",
+  "coverage_start": "2026-11-28",
+  "coverage_end": "2026-11-29",
+  "published_at": "2026-11-29T14:02:45Z",
+  "updated_at": "2026-11-29T14:02:45Z",
+  "corrections": [],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "vmware-esx-123910",
+      "product": "VMware ESX",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-123910 and CVE-2026-123911 as network-reachable code execution flaws on the ESX hypervisor rated CVSS 9.8; not yet confirmed with the Broadcom advisory.",
+      "cves": [
+        "CVE-2026-123910",
+        "CVE-2026-123911"
+      ],
+      "affected": "Per posts: VMware ESX hosts, including the 8.0 line. Not confirmed with Broadcom.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky and infosec.exchange say CVE-2026-123910 and CVE-2026-123911 let an attacker who can reach an ESX host over the network run code on the hypervisor through its I/O filter service, rate them CVSS 9.8, and say fixed builds and a firewall workaround for ESX 8.0 are available. The posts say no exploitation has been seen. CISA KEV does not list either CVE.",
+      "action": "Check which ESX hosts you run and whether their management interfaces are reachable from untrusted networks; confirm fixed builds and the workaround in the Broadcom advisory.",
+      "gaps": "The Broadcom security advisory was not read; affected versions, fixed builds, the workaround and the CVSS score come from social posts only. EPSS was looked up for both CVEs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-123910",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-123911",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-123910",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123911",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-123910",
+          "probability": 0.01405,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-123910"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123911",
+          "probability": 0.01337,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-123911"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "vmware-esx-123910-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/errorbudget.bsky.social/post/3n3glflbczx2f",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "vmware-esx-123910-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@errorbudget/117698294247804029",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-123910",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-123910",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "first-epss-123911",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-123911",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-clfs-signdrop",
+      "product": "Microsoft Windows (CLFS driver)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A public exploit called SignDrop reportedly turns a standard Windows account into SYSTEM through the CLFS driver, and a 29 November digest post says attackers are now using it; Microsoft has not confirmed a flaw or a fix.",
+      "cves": [],
+      "affected": "Per posts: Windows 11 systems, reportedly including ones with the November updates. Not confirmed by Microsoft.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Since 20 November, posts on X have described SignDrop, public exploit code from a researcher with a public dispute with Microsoft, which reportedly lets a standard local user gain SYSTEM rights by abusing the Windows Common Log File System (CLFS) driver and is said not to be fixed by November's updates. A 29 November security digest on Bluesky says threat actors are now actively using it. No CVE id or Microsoft advisory was found.",
+      "action": "Check for a Microsoft advisory on SignDrop or the CLFS driver, and keep CLFS security mitigations turned on in the meantime.",
+      "gaps": "No Microsoft advisory, CVE record or fix was found. The exploitation claim comes from one automated digest post on Bluesky and is unconfirmed; affected versions come from social posts only.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "windows-clfs-signdrop-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/hermes71.bsky.social/post/3n3gkbau6x42i",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "windows-clfs-signdrop-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/NoBSTech42/status/2123915012079067364",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "windows-clfs-signdrop-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/art_samuels/status/2126752958494966188",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magic-api-138105",
+      "product": "magic-api (ssssssss-team)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say a public exploit exists for CVE-2026-138105, a code execution flaw in magic-api 2.2.2, and that the project has not responded to the report.",
+      "cves": [
+        "CVE-2026-138105"
+      ],
+      "affected": "Per posts: magic-api 2.2.2. Not confirmed with the project.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say CVE-2026-138105 lets an attacker run code on a magic-api 2.2.2 server through its JDBC data source connection test feature, that exploit code is public, and that the project received the report but has not responded or released a fix. CISA KEV does not list the CVE.",
+      "action": "Check whether you run magic-api and whether its web management interface is reachable from untrusted networks; restrict access to it until the project publishes a fix.",
+      "gaps": "No project advisory, fix or CVE record was read; the affected version and fix status come from social posts only. FIRST EPSS returned no score for this CVE on 2026-11-28.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138105",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138105",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "magic-api-138105-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ProferoSec/status/2126967904461824206",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "magic-api-138105-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/_TK_YM_/status/2126991297936343513",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zammad-divd-zero-day",
+      "product": "Zammad (self-hosted helpdesk)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post says DIVD confirmed that attackers used a Zammad zero-day to breach its CSIRT ticket system; the Zammad flaw itself is not identified in a primary source here.",
+      "cves": [],
+      "affected": "Unknown. The post names Zammad but no version or fix.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on Bluesky says the Dutch Institute for Vulnerability Disclosure (DIVD) confirmed a breach of its CSIRT ticket system through a zero-day flaw in Zammad, the open-source helpdesk, exposing 15,409 email addresses, and advises checking DIVD messages against csirt.divd.nl. No CVE id, Zammad advisory or fixed version is named.",
+      "action": "Check whether you run a self-hosted Zammad instance reachable from the internet; watch for a Zammad security advisory and the DIVD statement.",
+      "gaps": "Neither the DIVD statement nor a Zammad advisory was read; the flaw, affected versions and fix status are unknown. The breach details come from one post linking a third-party article.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "zammad-divd-zero-day-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/smtpedia.bsky.social/post/3n3guan4rsb2w",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kcp-61682",
+      "product": "kcp (Kubernetes control plane)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say CVE-2026-61682 lets any kcp tenant escalate to cluster-admin (system:masters) through the front-proxy, rated CVSS 9.9, with patch status under review.",
+      "cves": [
+        "CVE-2026-61682"
+      ],
+      "affected": "Per posts: kcp deployments using the front-proxy. Versions not given.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Mastodon, Bluesky and X from one author say CVE-2026-61682 in the kcp front-proxy trusts identity headers supplied by clients, letting any tenant escalate to system:masters, rate it CVSS 9.9, and say patch status is under review. CISA KEV does not list the CVE.",
+      "action": "Check whether you run kcp with untrusted tenants; review the kcp GitHub advisory and restrict tenant access until a fix is confirmed.",
+      "gaps": "The kcp advisory and CVE record were not read; affected versions, the score and fix status come from social posts only. EPSS was looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-61682",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-61682",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-61682",
+          "probability": 0.00384,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-61682"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "kcp-61682-post-0",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@hugovalters/117699497299427318",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "kcp-61682-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/hugovalters.bsky.social/post/3n3h4imggwc2s",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "kcp-61682-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/HugoValters/status/2127001123550843348",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-61682",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-61682",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airflow-providers-120353",
+      "product": "Apache Airflow providers",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts say the Apache Software Foundation disclosed and patched CVE-2026-120353, a template injection in several Airflow providers that can lead to code execution on workers; not yet confirmed with the Apache advisory.",
+      "cves": [
+        "CVE-2026-120353"
+      ],
+      "affected": "Per posts: several Apache Airflow provider packages using TaskFlow decorators. Versions not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say CVE-2026-120353 is a server-side template injection in multiple Apache Airflow providers, where templates are rendered twice in TaskFlow decorators such as @task.bash and @task.sql, which can let someone who controls template input run code on workers. The posts rate it high and say patched provider releases are out. CISA KEV does not list the CVE.",
+      "action": "Check which Airflow provider packages you run and confirm the fixed versions in the Apache Airflow security advisory.",
+      "gaps": "The Apache advisory was not read; affected providers, fixed versions and severity come from social posts only. EPSS was looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-120353",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-120353",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-120353",
+          "probability": 0.00383,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-120353"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "airflow-providers-120353-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2126963984725143725",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "airflow-providers-120353-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/_TK_YM_/status/2127013600439230825",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-120353",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-120353",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-routers-138165",
+      "product": "D-Link R15, R95 and DIR-629 routers",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Several new CVEs describe remote command injection in D-Link R15, R95 (beta firmware) and DIR-629 (China firmware) routers with public exploit code, per posts; D-Link has not confirmed them here.",
+      "cves": [
+        "CVE-2026-138165",
+        "CVE-2026-138199",
+        "CVE-2026-138201",
+        "CVE-2026-138225",
+        "CVE-2026-138226",
+        "CVE-2026-138227"
+      ],
+      "affected": "Per posts: D-Link R15 1.22 and earlier, R95 1.04B04Beta, DIR-629 1.03.B01_CN. Not confirmed with D-Link.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-tracking posts on Bluesky, infosec.exchange and X say newly published CVEs describe remote operating system command injection in D-Link R15 (CVE-2026-138165), R95 beta firmware (CVE-2026-138225, CVE-2026-138226, CVE-2026-138227) and the China-market DIR-629 (CVE-2026-138199, CVE-2026-138201), with CVSS ratings from 9.3 to 10.0 and public exploit code. No D-Link advisory or fix is mentioned. CISA KEV does not list these CVEs.",
+      "action": "Check whether you use one of these D-Link models, keep its admin interface off the internet, and look for a D-Link support notice or a replacement if the model is no longer supported.",
+      "gaps": "No D-Link advisory was read; models, versions, scores and the claim of public exploit code come from automated vulnerability-feed posts only. FIRST EPSS returned no scores for these CVEs on 2026-11-28.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138165",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138199",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138201",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138225",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138226",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138227",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138165",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138199",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138201",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138225",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138226",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138227",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dlink-routers-138165-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/fc-vulns.bsky.social/post/3n3gqsjr4uc2u",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-routers-138165-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3gz6ekjkj2p",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-routers-138165-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3h67ebeun2s",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-routers-138165-post-3",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cvesentinel.bsky.social/post/6soark3dcap77",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-routers-138165-post-4",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cvesentinel.bsky.social/post/3ipvapdp4hbtd",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-routers-138165-post-5",
+          "kind": "social_report",
+          "url": "https://x.com/CVEStormSiren/status/2127033047832789225",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T14:02:45Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    }
+  ]
+}
