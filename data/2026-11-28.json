@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-27",
   "coverage_end": "2026-11-28",
   "published_at": "2026-11-28T14:02:00Z",
-  "updated_at": "2026-11-28T22:05:00Z",
+  "updated_at": "2026-11-29T01:54:53Z",
   "corrections": [
     {
       "at": "2026-11-28T17:58:00Z",
@@ -24,6 +24,15 @@
       "summary": "Added LiteLLM proxy CVE-2026-40217, a sandbox escape in the custom-code guardrail test endpoint that CISA lists as known exploited (added 18 Nov); fixed in 1.83.11.",
       "item_ids": [
         "litellm-guardrails"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:54:53Z",
+      "summary": "Added early signals for three Xen flaws affecting Qubes OS (CVE-2026-119781, CVE-2026-119782, CVE-2026-119783), a @fastify/middie authentication-middleware bypass (CVE-2026-133250) and an Erlang/OTP TLS 1.2 client server-impersonation flaw (CVE-2026-124286), none yet confirmed by a vendor advisory.",
+      "item_ids": [
+        "qubes-xen-119781",
+        "fastify-middie-133250",
+        "erlang-otp-tls-124286"
       ]
     }
   ],
@@ -637,6 +646,292 @@
           "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-58882",
           "label": "FIRST EPSS, 2026-11-28",
           "checked_at": "2026-11-28T17:58:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qubes-xen-119781",
+      "product": "Qubes OS (Xen hypervisor)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post says three newly disclosed Xen flaws (CVE-2026-119781, CVE-2026-119782, CVE-2026-119783) could let a guest VM escape isolation and compromise Qubes OS dom0; not yet confirmed with a Qubes or Xen advisory.",
+      "cves": [
+        "CVE-2026-119781",
+        "CVE-2026-119782",
+        "CVE-2026-119783"
+      ],
+      "affected": "Per a post: all supported Qubes OS releases. Not confirmed with the Qubes or Xen project.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says three newly disclosed Xen vulnerabilities, CVE-2026-119781, CVE-2026-119782 and CVE-2026-119783, could let an attacker escape virtual machine isolation in Qubes OS and take over the privileged admin domain (dom0). CISA KEV does not list these CVEs.",
+      "action": "If you run Qubes OS or other Xen-based hosts, check for a Qubes security bulletin or Xen security advisory covering these CVEs and apply updates through your normal update channel once published.",
+      "gaps": "The Qubes security bulletin and Xen advisories were not read; affected releases and fixes come from one social post. FIRST EPSS returned no score for these CVEs on 2026-11-28. Exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-119781",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-119782",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-119783",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-119781",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-119782",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-119783",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "x-qubes-xen-119781-0",
+          "kind": "social_report",
+          "url": "https://x.com/DarkWebInformer/status/2126809517174264272",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, dateReleased 2026-11-27",
+          "checked_at": "2026-11-29T01:54:53Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-119781",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-119781,CVE-2026-119782,CVE-2026-119783",
+          "label": "FIRST EPSS, no score returned 2026-11-28",
+          "checked_at": "2026-11-29T01:54:53Z",
+          "supports": []
+        }
+      ]
+    },
+    {
+      "id": "fastify-middie-133250",
+      "product": "@fastify/middie (Node.js)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say CVE-2026-133250, rated critical, lets requests skip path-scoped authentication middleware in @fastify/middie; not yet confirmed with the Fastify advisory.",
+      "cves": [
+        "CVE-2026-133250"
+      ],
+      "affected": "Per posts: @fastify/middie 9.3.7 and earlier, when authentication is applied as path-scoped middleware. Not confirmed with the Fastify project.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say CVE-2026-133250 in @fastify/middie lets a crafted URL (an empty path parameter) reach handlers that path-scoped middleware such as login checks should protect. One poster says they reproduced it in their own environment, and posts say the fix is in 9.3.8. CISA KEV does not list the CVE.",
+      "action": "Check whether your Fastify apps use @fastify/middie for path-scoped authentication, and watch the Fastify security advisory for the fixed version.",
+      "gaps": "The Fastify/GitHub advisory was not read; affected and fixed versions come from social posts only. Exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-133250",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-133250",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-133250",
+          "probability": 0.0052,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-133250"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "x-fastify-middie-133250-0",
+          "kind": "social_report",
+          "url": "https://x.com/superdoccimo/status/2126840032786842010",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "x-fastify-middie-133250-1",
+          "kind": "social_report",
+          "url": "https://x.com/burnworks/status/2126831739142365240",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, dateReleased 2026-11-27",
+          "checked_at": "2026-11-29T01:54:53Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-133250",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-133250",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T01:54:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erlang-otp-tls-124286",
+      "product": "Erlang/OTP (ssl, TLS 1.2 client)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say CVE-2026-124286 lets an on-path attacker impersonate a server to Erlang/OTP TLS 1.2 clients even with certificate verification on; not yet confirmed with the Erlang/OTP advisory.",
+      "cves": [
+        "CVE-2026-124286"
+      ],
+      "affected": "Per posts: Erlang/OTP TLS 1.2 clients from OTP 17.0 on, including default client settings. Not confirmed with the Erlang/OTP project.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say CVE-2026-124286 lets an attacker on the network path pose as a server to Erlang/OTP TLS 1.2 clients by sending no certificate at all, even when verify_peer and a CA bundle are set, so traffic could be read or changed. Posts say patched releases exist on the 27, 28 and 29 lines. CISA KEV does not list the CVE.",
+      "action": "Check whether your Erlang or Elixir services make outbound TLS 1.2 connections, and watch the Erlang/OTP security advisory for the patched releases.",
+      "gaps": "The Erlang/OTP advisory was not read; affected and patched versions come from social posts only. Exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-124286",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-124286",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-124286",
+          "probability": 0.00294,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-124286"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "x-erlang-otp-tls-124286-0",
+          "kind": "social_report",
+          "url": "https://x.com/nagasawatsubasa/status/2126826484317003906",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "x-erlang-otp-tls-124286-1",
+          "kind": "social_report",
+          "url": "https://x.com/pol_md5sum/status/2126803043798966275",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, dateReleased 2026-11-27",
+          "checked_at": "2026-11-29T01:54:53Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-124286",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-124286",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T01:54:53Z",
           "supports": [
             "epss"
           ]
