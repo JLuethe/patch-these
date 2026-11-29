@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-27",
   "coverage_end": "2026-11-28",
   "published_at": "2026-11-28T14:02:00Z",
-  "updated_at": "2026-11-29T01:54:53Z",
+  "updated_at": "2026-11-29T05:57:40Z",
   "corrections": [
     {
       "at": "2026-11-28T17:58:00Z",
@@ -34,6 +34,15 @@
         "fastify-middie-133250",
         "erlang-otp-tls-124286"
       ]
+    },
+    {
+      "at": "2026-11-29T05:57:40Z",
+      "summary": "Added early signals for a reportedly exploited Etherpad file-read flaw (CVE-2026-114516), a SQL injection in the DIGIT e-government platform (CVE-2026-136706) and a Movable Type PHP code execution flaw (CVE-2026-117687), none yet confirmed by a vendor advisory.",
+      "item_ids": [
+        "etherpad-114516",
+        "digit-136706",
+        "movable-type-117687"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -41,6 +50,275 @@
     "php-fpm"
   ],
   "items": [
+    {
+      "id": "etherpad-114516",
+      "product": "Etherpad (self-hosted)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say CVE-2026-114516 is a no-login file-read flaw in self-hosted Etherpad that VulnCheck reports as exploited; not yet confirmed with the Etherpad advisory or VulnCheck.",
+      "cves": [
+        "CVE-2026-114516"
+      ],
+      "affected": "Per posts: Etherpad 1.8.14 through 3.3.2. Not confirmed with the Etherpad project.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky say CVE-2026-114516 is a pre-authentication path traversal in self-hosted Etherpad 1.8.14 through 3.3.2 that lets a remote attacker read any file the Etherpad process can reach, including the admin password, and that VulnCheck reports it as exploited. Posts say version 3.3.3 fixes it. CISA KEV does not list the CVE.",
+      "action": "Check whether you run a self-hosted Etherpad instance and which version, and confirm the fixed release in the Etherpad GitHub advisory before upgrading.",
+      "gaps": "The Etherpad GitHub advisory and the VulnCheck exploitation report were not read; affected and fixed versions and the exploitation claim come from social posts only.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-114516",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-114516",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-114516",
+          "probability": 0.0414,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-114516"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "bsky-etherpad-114516-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/suriq.io/post/3n3gicy4zrr2j",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "bsky-etherpad-114516-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/suriq.io/post/3n3ggsmelnp2r",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, dateReleased 2026-11-27",
+          "checked_at": "2026-11-29T05:57:40Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-114516",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-114516",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T05:57:40Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digit-136706",
+      "product": "eGov DIGIT platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts citing The Register and CERT-In say CVE-2026-136706 is a critical unauthenticated SQL injection in the DIGIT e-government platform; not yet confirmed with the CERT-In or eGov advisory.",
+      "cves": [
+        "CVE-2026-136706"
+      ],
+      "affected": "Per posts: the DIGIT open-source e-government platform used by Indian state governments and in about 10 countries; exact versions not stated. Not confirmed with eGov Foundation or CERT-In.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X, citing The Register's report of a CERT-In advisory, say CVE-2026-136706 is a critical SQL injection in the DIGIT e-government platform that an unauthenticated attacker could use to read, change or delete data, and that a fix is out. CISA KEV does not list the CVE.",
+      "action": "If you operate or host a DIGIT deployment, check the CERT-In advisory and the eGov Foundation release notes for affected versions and the fix.",
+      "gaps": "The CERT-In advisory, the eGov Foundation notice and The Register article were not read; affected versions, severity and fix status come from social posts only. Exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-136706",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-136706",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-136706",
+          "probability": 0.01774,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-136706"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "x-digit-136706-0",
+          "kind": "social_report",
+          "url": "https://x.com/AminExplains/status/2126914019152032152",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "x-digit-136706-1",
+          "kind": "social_report",
+          "url": "https://x.com/shivanathd/status/2126914047626948681",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, dateReleased 2026-11-27",
+          "checked_at": "2026-11-29T05:57:40Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-136706",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-136706",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T05:57:40Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "movable-type-117687",
+      "product": "Movable Type",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post says CVE-2026-117687 can let attackers run arbitrary PHP code in Movable Type 8.8.x, 8.0.x and Premium 2.x; not yet confirmed with the Six Apart advisory.",
+      "cves": [
+        "CVE-2026-117687"
+      ],
+      "affected": "Per posts: Movable Type 8.8.x, 8.0.x and Movable Type Premium 2.x; Movable Type 9 not affected. Not confirmed with Six Apart.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says CVE-2026-117687 in Movable Type can allow arbitrary PHP code to run, affecting 8.8.x, 8.0.x and Premium 2.x but not MT9. The post says fixed releases are 8.8.7, 8.0.14 and Premium 2.19, and that setting DynamicTemplateAllowPHP to 0 is a workaround. CISA KEV does not list the CVE.",
+      "action": "Check whether you run Movable Type 8.8.x, 8.0.x or Premium 2.x, and confirm the fixed versions and workaround in the Six Apart advisory.",
+      "gaps": "The Six Apart advisory was not read; affected and fixed versions and the workaround come from a single social post. Exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-117687",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-117687",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-117687",
+          "probability": 0.00421,
+          "score_date": "2026-11-28",
+          "source_ids": [
+            "first-epss-117687"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "x-movable-type-117687-0",
+          "kind": "social_report",
+          "url": "https://x.com/t_yohei1242/status/2126886119191224667",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, dateReleased 2026-11-27",
+          "checked_at": "2026-11-29T05:57:40Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-117687",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-117687",
+          "label": "FIRST EPSS, 2026-11-28",
+          "checked_at": "2026-11-29T05:57:40Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
     {
       "id": "laravel-tokenguard",
       "product": "Laravel framework (TokenGuard API token auth)",
