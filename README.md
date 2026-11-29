@@ -13,7 +13,7 @@ Read by audience, search for a product or CVE, or save the products you follow i
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-11-29.md) · [Structured data](data/2026-11-29.json)
 
-Coverage: 28–29 November 2026. Updated: 29 Nov 2026 · 6:02 AM PST.
+Coverage: 28–29 November 2026. Updated: 29 Nov 2026 · 9:58 AM PST.
 
 ### Early signals: not yet verified
 
@@ -24,6 +24,10 @@ Coverage: 28–29 November 2026. Updated: 29 Nov 2026 · 6:02 AM PST.
 - **Not yet verified. [kcp (Kubernetes control plane)](https://jluethe.github.io/patch-these/digests/2026-11-29/#item-kcp-61682):** Check whether you run kcp with untrusted tenants; review the kcp GitHub advisory and restrict tenant access until a fix is confirmed. Source: [Discussed on Mastodon](https://mastodon.social/@hugovalters/117699497299427318) · [Discussed on Bluesky](https://bsky.app/profile/hugovalters.bsky.social/post/3n3h4imggwc2s).
 - **Not yet verified. [Apache Airflow providers](https://jluethe.github.io/patch-these/digests/2026-11-29/#item-airflow-providers-120353):** Check which Airflow provider packages you run and confirm the fixed versions in the Apache Airflow security advisory. Source: [Discussed on X](https://x.com/UpwindMDR/status/2126963984725143725) · [Discussed on X](https://x.com/_TK_YM_/status/2127013600439230825).
 - **Not yet verified. [D-Link R15, R95 and DIR-629 routers](https://jluethe.github.io/patch-these/digests/2026-11-29/#item-dlink-routers-138165):** Check whether you use one of these D-Link models, keep its admin interface off the internet, and look for a D-Link support notice or a replacement if the model is no longer supported. Source: [Discussed on Bluesky](https://bsky.app/profile/fc-vulns.bsky.social/post/3n3gqsjr4uc2u) · [Discussed on Bluesky](https://bsky.app/profile/offseq.bsky.social/post/3n3gz6ekjkj2p).
+- **Not yet verified. [D-Link DIR-X1860Z and DSL-2640B routers](https://jluethe.github.io/patch-these/digests/2026-11-29/#item-dlink-dir-x1860z-dsl-2640b):** Check whether you use a D-Link DIR-X1860Z or DSL-2640B, keep its admin and telnet access off the internet, and look for a D-Link support notice. Source: [Discussed on Bluesky](https://bsky.app/profile/stackflag.bsky.social/post/3n3hh4fjmdh22) · [Discussed on Bluesky](https://bsky.app/profile/stackflag.bsky.social/post/3n3hjvs3zid2o).
+- **Not yet verified. [Tenda FH1201 and W12 routers](https://jluethe.github.io/patch-these/digests/2026-11-29/#item-tenda-fh1201-w12-auth):** Check whether you use a Tenda FH1201 or W12, keep its web management off the internet, and look for a Tenda firmware notice. Source: [Discussed on Bluesky](https://bsky.app/profile/stackflag.bsky.social/post/3n3hgkmathk2o) · [Discussed on Bluesky](https://bsky.app/profile/aiuto-ch.bsky.social/post/3n3hgmk6c2ykh).
+- **Not yet verified. [Citrix NetScaler Console](https://jluethe.github.io/patch-these/digests/2026-11-29/#item-netscaler-console-120869):** Check whether you run NetScaler Console, restrict who can reach its management interface, and read Citrix's security bulletin for the fixed build. Source: [Discussed on Mastodon](https://infosec.exchange/@errorbudget/117700096953637136) · [Discussed on Bluesky](https://bsky.app/profile/errorbudget.bsky.social/post/3n3hezeaiin2o).
+- **Not yet verified. [tensorlake npm package](https://jluethe.github.io/patch-these/digests/2026-11-29/#item-tensorlake-npm-0-5-144):** Check whether any project, CI runner or developer machine installed tensorlake 0.5.144, and watch for a maintainer or npm advisory before rotating tokens in a different order than it recommends. Source: [Discussed on X](https://x.com/infrastack_ai/status/2127070713152725298) · [Discussed on X](https://x.com/infrastack_ai/status/2127070371857994174).
 
 ### For everyone
 
@@ -31,7 +35,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
-No items for this audience in this edition.
+- **[SAP NetWeaver Enterprise Portal](https://jluethe.github.io/patch-these/digests/2026-11-29/#item-sap-netweaver-portal-42884) — Act now / Update:** Apply SAP Security Note 3660969 (or a later support package that includes it) to NetWeaver Enterprise Portal 7.50 now, and keep the portal off the open internet until it is in.
 
 <!-- END GENERATED EDITION -->
 

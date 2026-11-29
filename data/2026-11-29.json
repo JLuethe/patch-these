@@ -4,8 +4,20 @@
   "coverage_start": "2026-11-28",
   "coverage_end": "2026-11-29",
   "published_at": "2026-11-29T14:02:45Z",
-  "updated_at": "2026-11-29T14:02:45Z",
-  "corrections": [],
+  "updated_at": "2026-11-29T17:58:00Z",
+  "corrections": [
+    {
+      "at": "2026-11-29T17:58:00Z",
+      "summary": "Added early signals for new D-Link DIR-X1860Z and DSL-2640B router CVEs, Tenda FH1201 and W12 login bypasses, a NetScaler Console authentication bypass (CVE-2026-120869) and a reported malicious tensorlake npm release, and a verified Act now item for SAP NetWeaver Enterprise Portal (CVE-2025-42884), which CISA added to KEV on 2026-11-20.",
+      "item_ids": [
+        "dlink-dir-x1860z-dsl-2640b",
+        "tenda-fh1201-w12-auth",
+        "netscaler-console-120869",
+        "tensorlake-npm-0-5-144",
+        "sap-netweaver-portal-42884"
+      ]
+    }
+  ],
   "featured_item_ids": [],
   "items": [
     {
@@ -675,6 +687,561 @@
           "checked_at": "2026-11-29T14:02:45Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dir-x1860z-dsl-2640b",
+      "product": "D-Link DIR-X1860Z and DSL-2640B routers",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Newly published CVEs describe remote command execution in two D-Link router models, per posts; D-Link has not confirmed them here.",
+      "cves": [
+        "CVE-2026-138278",
+        "CVE-2026-138279",
+        "CVE-2026-138287",
+        "CVE-2026-138288",
+        "CVE-2026-138289",
+        "CVE-2026-138290"
+      ],
+      "affected": "Per posts: D-Link DIR-X1860Z firmware 1.0.7.260821.161908 and DSL-2640B 3.0.6.0.41. Not confirmed with D-Link.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on X and Bluesky say CVEs published on 2026-11-29 describe remote command execution through the telnet interface of the D-Link DIR-X1860Z (CVE-2026-138278, CVE-2026-138279) and operating system command injection in the D-Link DSL-2640B (CVE-2026-138287, CVE-2026-138288, CVE-2026-138289, CVE-2026-138290), with critical CVSS ratings. Posts say no fix is listed yet. CISA KEV does not list these CVEs.",
+      "action": "Check whether you use a D-Link DIR-X1860Z or DSL-2640B, keep its admin and telnet access off the internet, and look for a D-Link support notice.",
+      "gaps": "No D-Link advisory was read; models, firmware versions and scores come from automated vulnerability-feed posts only. FIRST EPSS returned no scores for these CVEs on 2026-11-29. Whether the DSL-2640B is still supported by D-Link is not confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138278",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138279",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138287",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138288",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138289",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138290",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138278",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138279",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138287",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138288",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138289",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138290",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dlink-dir-x1860z-dsl-2640b-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3hh4fjmdh22",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-dir-x1860z-dsl-2640b-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3hjvs3zid2o",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-dir-x1860z-dsl-2640b-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/CVEStormSiren/status/2127081446829429065",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-dir-x1860z-dsl-2640b-post-3",
+          "kind": "social_report",
+          "url": "https://x.com/CVEStormSiren/status/2127085237863686569",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-fh1201-w12-auth",
+      "product": "Tenda FH1201 and W12 routers",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Newly published CVEs describe login bypasses in two Tenda router models, per posts; Tenda has not confirmed them here.",
+      "cves": [
+        "CVE-2026-138274",
+        "CVE-2026-138280"
+      ],
+      "affected": "Per posts: Tenda W12 3.0.0.7 and Tenda FH1201 (version not given in the posts read). Not confirmed with Tenda.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on X and Bluesky say CVEs published on 2026-11-29 describe login bypasses in the web management of Tenda W12 routers (CVE-2026-138274) and Tenda FH1201 routers (CVE-2026-138280) that could let a remote attacker take control of the device. No Tenda advisory or fix is mentioned. CISA KEV does not list these CVEs.",
+      "action": "Check whether you use a Tenda FH1201 or W12, keep its web management off the internet, and look for a Tenda firmware notice.",
+      "gaps": "No Tenda advisory was read; models, versions and impact come from automated vulnerability-feed posts only. FIRST EPSS returned no scores for these CVEs on 2026-11-29.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138274",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138280",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138274",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138280",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tenda-fh1201-w12-auth-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3hgkmathk2o",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tenda-fh1201-w12-auth-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aiuto-ch.bsky.social/post/3n3hgmk6c2ykh",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tenda-fh1201-w12-auth-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3hjvuutmy22",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tenda-fh1201-w12-auth-post-3",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aiuto-ch.bsky.social/post/3n3hjz64bpvyg",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netscaler-console-120869",
+      "product": "Citrix NetScaler Console",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A reported unauthenticated authentication bypass in NetScaler Console, an appliance that manages NetScaler fleets; Citrix's bulletin has not been checked here.",
+      "cves": [
+        "CVE-2026-120869"
+      ],
+      "affected": "Per posts: NetScaler Console versions before 14.1-74.34. Not confirmed with Citrix.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky and infosec.exchange say CVE-2026-120869 is an unauthenticated authentication bypass in Citrix NetScaler Console rated CVSS 9.4, with no workaround, not known to be exploited, and fixed in a newer Console build. The CVE record describes an unauthenticated attacker bypassing authentication to reach restricted resources on the NetScaler Console appliance. CISA KEV does not list it.",
+      "action": "Check whether you run NetScaler Console, restrict who can reach its management interface, and read Citrix's security bulletin for the fixed build.",
+      "gaps": "The Citrix security bulletin was not read, so the fixed build, affected versions and the CVSS rating are unconfirmed. The CVE was published on 2026-11-12; this is the first social report seen here.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-120869",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-120869",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-120869",
+          "probability": 0.00595,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "netscaler-console-120869-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@errorbudget/117700096953637136",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "netscaler-console-120869-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/errorbudget.bsky.social/post/3n3hezeaiin2o",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-11-29",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "nvd-120869",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120869",
+          "label": "NVD record for CVE-2026-120869",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tensorlake-npm-0-5-144",
+      "product": "tensorlake npm package",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A reported malicious release of an npm package that steals credentials on install, per posts; not yet confirmed by the maintainers or npm.",
+      "cves": [],
+      "affected": "Per posts: tensorlake 0.5.144 on npm. Other versions not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say version 0.5.144 of the tensorlake npm package, an AI agent sandbox SDK, steals credentials when it is installed and can wipe the user's home folder if a stolen GitHub token is revoked first. The posts say there is no CVE yet. No statement from the package maintainers or npm was found.",
+      "action": "Check whether any project, CI runner or developer machine installed tensorlake 0.5.144, and watch for a maintainer or npm advisory before rotating tokens in a different order than it recommends.",
+      "gaps": "No maintainer, npm or researcher report was read; the affected version and behavior come from one account's posts. Whether the package is still on npm is unconfirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tensorlake-npm-0-5-144-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2127070713152725298",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tensorlake-npm-0-5-144-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2127070371857994174",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sap-netweaver-portal-42884",
+      "product": "SAP NetWeaver Enterprise Portal",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2025-42884 to the KEV catalog on 2026-11-20 with a federal due date of 2026-11-23, and the fix has been available since SAP's November 2025 Patch Day.",
+      "cves": [
+        "CVE-2025-42884"
+      ],
+      "affected": "SAP NetWeaver Enterprise Portal 7.50 (components EP-BASIS and EP-RUNTIME). SAP Note 3660969 lists the exact affected releases.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "SAP Security Note",
+          "version": "3660969",
+          "platform": null,
+          "branch": "7.50",
+          "cves": [
+            "CVE-2025-42884"
+          ],
+          "source_ids": [
+            "onapsis",
+            "nvd-42884"
+          ]
+        }
+      ],
+      "summary": "CVE-2025-42884 is an unauthenticated JNDI injection in SAP NetWeaver Enterprise Portal. SAP rates it CVSS 6.5, but Onapsis, which reported it, says unprotected SOAP operations let an attacker control a JNDI lookup and in the worst case run commands on the server. SAP fixed it in Security Note 3660969 on 2025-11-11. CISA added it to the KEV catalog on 2026-11-20 as exploited, with a federal due date of 2026-11-23.",
+      "action": "Apply SAP Security Note 3660969 (or a later support package that includes it) to NetWeaver Enterprise Portal 7.50 now, and keep the portal off the open internet until it is in.",
+      "steps": [
+        "Apply SAP Security Note 3660969 or a support package that contains it.",
+        "Follow the security measures in SAP Security Note 3660659, as Onapsis recommends.",
+        "Check exposed portals for signs of compromise, since the flaw is in the KEV catalog."
+      ],
+      "gaps": "SAP Note 3660969 is behind an SAP login and was not read; the fix and affected components come from the Onapsis advisory and the CVE record's SAP data. Whether SAP has since replaced the note with a newer correction is unconfirmed. No public report of who is exploiting it was read.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2025-42884",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2025-42884",
+          "listed": true,
+          "date_added": "2026-11-20",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2025-42884",
+          "probability": 0.01102,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "onapsis",
+          "kind": "researcher_report",
+          "url": "https://onapsis.com/security-advisories/sap-netweaver-java-unauthenticated-jndi-injection-in-sap-netweaver-enterprise-portal/",
+          "label": "Onapsis advisory ONAPSIS-2026-0100",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "nvd-42884",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-42884",
+          "label": "NVD record for CVE-2025-42884",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-11-29",
+          "checked_at": "2026-11-29T17:58:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "sap-netweaver-portal-42884-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/latenightfounde/status/2127096759214354801",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
