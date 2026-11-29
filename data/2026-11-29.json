@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-28",
   "coverage_end": "2026-11-29",
   "published_at": "2026-11-29T14:02:45Z",
-  "updated_at": "2026-11-29T17:58:00Z",
+  "updated_at": "2026-11-29T21:58:20Z",
   "corrections": [
     {
       "at": "2026-11-29T17:58:00Z",
@@ -16,10 +16,608 @@
         "tensorlake-npm-0-5-144",
         "sap-netweaver-portal-42884"
       ]
+    },
+    {
+      "at": "2026-11-29T21:58:20Z",
+      "summary": "Added early signals for a reported public exploit for Copeland/Dixell XWEB EVO (CVE-2026-124002) and XWEB Pro root command flaws, reported attack activity against Tenda AC10U routers (CVE-2026-138090), a KVM guest-to-host escape on AMD hosts (CVE-2026-99312), CVSS 10 flaws in Databasement (CVE-2026-138223) and AutoCua (CVE-2026-138286), malicious models reported on Hugging Face, and ntfs-3g privilege escalation fixes.",
+      "item_ids": [
+        "copeland-xweb-124002",
+        "tenda-ac10u-138090",
+        "kvm-amd-nested-99312",
+        "databasement-138223",
+        "autocua-138286",
+        "huggingface-malicious-models-1129",
+        "ntfs-3g-2026-11-23"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "copeland-xweb-124002",
+      "product": "Copeland/Dixell XWEB EVO and XWEB Pro",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say a public exploit is out for CVE-2026-124002, a pre-auth command injection in XWEB EVO, and describe CVE-2026-123215 with CVE-2026-123216 and CVE-2026-123340 as an auth bypass to root command execution in XWEB Pro controllers used in building and refrigeration systems.",
+      "cves": [
+        "CVE-2026-124002",
+        "CVE-2026-123215",
+        "CVE-2026-123216",
+        "CVE-2026-123340"
+      ],
+      "affected": "Per posts: XWEB EVO 5.2.3 up to before 5.7.0 (CVE-2026-124002) and XWEB Pro before 1.16.1 (CVE-2026-123215, CVE-2026-123216, CVE-2026-123340). Not confirmed against a Copeland advisory.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says a public exploit is now available for CVE-2026-124002, an unauthenticated OS command injection through the login username field of Copeland/Dixell XWEB EVO, rated CVSS 9.3. Another X post says CVE-2026-123215 (missing authentication, CVSS 9.8) together with command injection flaws CVE-2026-123216 and CVE-2026-123340 lets attackers run root commands on XWEB Pro controllers. CISA KEV does not list these CVEs.",
+      "action": "Check whether you run Copeland/Dixell XWEB EVO or XWEB Pro controllers and whether they are reachable from untrusted networks; review Copeland's security advisories for fixed versions.",
+      "gaps": "The Copeland advisory and CVE records were not read; affected versions, scores and the public-exploit claim come from social posts only. KEV and EPSS were looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-124002",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-123215",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-123216",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-123340",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-124002",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123215",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123216",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123340",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-124002",
+          "probability": 0.10227,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-124002"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123215",
+          "probability": 0.00699,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-123215"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123216",
+          "probability": 0.01629,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-123216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123340",
+          "probability": 0.01629,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-123340"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "copeland-xweb-124002-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/everycve/status/2127153781125038457",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "copeland-xweb-124002-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackerWire/status/2127100282270081207",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-124002",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-124002",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "first-epss-123215",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-123215",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "first-epss-123216",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-123216",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "first-epss-123340",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-123340",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-ac10u-138090",
+      "product": "Tenda AC10U router",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "VulDB posted that it sees elevated activity targeting CVE-2026-138090, an OS command injection in the Tenda AC10U router's httpd service.",
+      "cves": [
+        "CVE-2026-138090"
+      ],
+      "affected": "Per posts: Tenda AC10U routers. Firmware versions not given in the posts.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. VulDB says on X that it sees elevated activity targeting Tenda AC10U through CVE-2026-138090, which Bluesky posts describe as an OS command injection in the router's ATE service (ate_ifconfig_set), rated CVSS 10.0. CISA KEV does not list the CVE, and no vendor fix was found in the posts.",
+      "action": "Check whether you use a Tenda AC10U router; make sure its web management is not exposed to the internet and watch Tenda's support site for firmware updates.",
+      "gaps": "VulDB's threat-intel page could not be opened (403), and no Tenda advisory was read; the activity claim, affected firmware and fix status are unconfirmed. KEV and EPSS were looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138090",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138090",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-138090",
+          "probability": 0.02278,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-138090"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "tenda-ac10u-138090-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/vuldb/status/2127144624737411537",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-138090",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-138090",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kvm-amd-nested-99312",
+      "product": "Linux KVM on AMD hosts (nested virtualization)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post says Terra Security disclosed CVE-2026-99312, a KVM guest-to-host escape on AMD servers with nested virtualization enabled that let a cloud VM read host memory.",
+      "cves": [
+        "CVE-2026-99312"
+      ],
+      "affected": "Per posts: Linux KVM hosts on AMD CPUs with nested virtualization enabled. Kernel versions not given.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says Terra Security disclosed CVE-2026-99312, a guest-to-host escape in KVM on AMD servers with nested virtualization turned on, demonstrated from a DigitalOcean droplet reading about 127 GB of host memory. The post says many clouds were not exposed because they do not enable nested virtualization on AMD. CISA KEV does not list the CVE.",
+      "action": "If you run KVM hosts on AMD CPUs, check whether nested virtualization is enabled for untrusted guests and watch your distribution's kernel advisories for this CVE.",
+      "gaps": "Terra Security's write-up, the kernel fix and the CVE record were not read; affected kernel versions and fix status are unconfirmed. KEV and EPSS were looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-99312",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-99312",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-99312",
+          "probability": 0.00313,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-99312"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "kvm-amd-nested-99312-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/sjandfun/status/2127130501899239893",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-99312",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-99312",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "databasement-138223",
+      "product": "Databasement",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts rate CVE-2026-138223, a remote template injection in Databasement up to 1.7.12, at CVSS 10.0.",
+      "cves": [
+        "CVE-2026-138223"
+      ],
+      "affected": "Per posts: Databasement up to 1.7.12.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X and Bluesky say CVE-2026-138223 lets a remote attacker inject template code through the toast notification icon argument in Databasement up to 1.7.12, rated CVSS 10.0, and say 1.7.13 addresses it. CISA KEV does not list the CVE.",
+      "action": "Check whether you self-host Databasement and review the project's release notes and advisory for this CVE.",
+      "gaps": "The project's advisory and CVE record were not read; the score, affected versions and fix come from social posts. FIRST EPSS had no record for the CVE when checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138223",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138223",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "databasement-138223-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/everycve/status/2127153702658060488",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "databasement-138223-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/fc_vulns/status/2127100555507970306",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "databasement-138223-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/fc-vulns.bsky.social/post/3n3hscwfsek2o",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autocua-138286",
+      "product": "ComputerUseAgent AutoCua",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts rate CVE-2026-138286, an improper authentication flaw in AutoCua's Telegram remote-control service, at CVSS 10.0.",
+      "cves": [
+        "CVE-2026-138286"
+      ],
+      "affected": "Per posts: AutoCua up to 0.1.9.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say CVE-2026-138286 is an improper authentication weakness in the _is_owner_chat check of AutoCua's Telegram remote-control service up to 0.1.9 that can let a remote attacker control the agent, rated CVSS 10.0, and one says 0.2.0 fixes it. CISA KEV does not list the CVE.",
+      "action": "Check whether you run AutoCua with its Telegram remote control enabled and review the project's advisory for this CVE.",
+      "gaps": "The project's advisory and CVE record were not read; the score, affected versions and fix come from social posts. FIRST EPSS had no record for the CVE when checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138286",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138286",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "autocua-138286-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnew/status/2127136838741868918",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "autocua-138286-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/kkaasolutions/status/2127126779462611320",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-29T21:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huggingface-malicious-models-1129",
+      "product": "Hugging Face models",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A researcher post says a set of related malicious models on Hugging Face backdoors Python site-packages and opens Sliver C2 connections when loaded.",
+      "cves": [],
+      "affected": "Per the post: a set of related models on Hugging Face found this weekend. Model names are not in the post text.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X from the team behind ModelShield says its automated model scanner found a set of related malicious models on Hugging Face this weekend, whose behavior after loading included backdooring Python's site-packages and setting up Sliver-based command-and-control.",
+      "action": "Check whether your pipelines pulled new or unfamiliar Hugging Face models this weekend and avoid loading untrusted pickle-based model files.",
+      "gaps": "The researcher's write-up and the affected model names were not read; Hugging Face has not been seen confirming or removing the models.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "huggingface-malicious-models-1129-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/attrc/status/2127137896079532423",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ntfs-3g-2026-11-23",
+      "product": "ntfs-3g",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post says Tuxera fixed 30 bugs in ntfs-3g 2026.11.23, 11 of them labelled local privilege escalation, and notes Debian installs the binary setuid root.",
+      "cves": [],
+      "affected": "Per the post: ntfs-3g before 2026.11.23, with setuid-root installs (as on Debian) most at risk.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says a crafted NTFS USB stick or disk image can corrupt heap memory in ntfs-3g, that Tuxera fixed 30 bugs in ntfs-3g 2026.11.23 with 11 labelled local privilege escalation, and that Debian installs the binary setuid root.",
+      "action": "Check whether ntfs-3g is installed setuid root on your Linux systems and watch your distribution's security advisories for the ntfs-3g update.",
+      "gaps": "Tuxera's release notes and distribution advisories were not read; CVE ids, affected versions and fix status are unconfirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ntfs-3g-2026-11-23-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/InfiShark/status/2127148800854650990",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "vmware-esx-123910",
       "product": "VMware ESX",
