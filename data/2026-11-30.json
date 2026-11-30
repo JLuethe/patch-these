@@ -1,0 +1,1201 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-11-30",
+  "coverage_start": "2026-11-29",
+  "coverage_end": "2026-11-30",
+  "published_at": "2026-11-30T14:01:52Z",
+  "updated_at": "2026-11-30T14:01:52Z",
+  "corrections": [],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "codesys-control-127148",
+      "product": "CODESYS Control",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-127148 as a CVSS 9.8 unauthenticated remote code execution flaw in CODESYS Control, the runtime on many industrial controllers.",
+      "cves": [
+        "CVE-2026-127148",
+        "CVE-2026-127071",
+        "CVE-2026-79626"
+      ],
+      "affected": "Per posts: CODESYS Control runtimes, including CODESYS Control RTE (SL); exact versions not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Mastodon, Bluesky and X say CODESYS published three advisories covering nine CODESYS Control vulnerabilities, led by CVE-2026-127148, an out-of-bounds write in the CmpChannelMgr component that an unauthenticated remote attacker could use to run code with crafted packets (rated CVSS 9.8 in posts). Posts also list CVE-2026-127071, a web server flaw, and CVE-2026-79626, a use-after-free that can crash the runtime. Posts say fixes are available. CISA KEV does not list these CVEs, and FIRST EPSS had no scores yet.",
+      "action": "Check whether you run CODESYS Control runtimes on PLCs or industrial PCs; keep them off untrusted networks and review CODESYS's security advisories for fixed versions.",
+      "gaps": "No CODESYS advisory was read this run; affected and fixed versions, the full CVE list and CVSS ratings are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-127148",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-127071",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-79626",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-127148",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-127071",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-79626",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "codesys-control-127148-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117704621035810145",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "codesys-control-127148-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117704572292186246",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "codesys-control-127148-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3jemjbgdf2h",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-struts-133642",
+      "product": "Apache Struts",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say Apache Struts 6.13.0 and 7.5.0 fix 10 vulnerabilities, including an access-rule bypass (CVE-2026-133642) and a Bean Validation plugin flaw that may lead to remote code execution (CVE-2026-133637).",
+      "cves": [
+        "CVE-2026-133642",
+        "CVE-2026-133637"
+      ],
+      "affected": "Per posts: Apache Struts before 6.13.0 and 7.5.0.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X and Mastodon say Apache released Struts 6.13.0 and 7.5.0 fixing 10 vulnerabilities. The most serious per posts are CVE-2026-133642, which lets requests bypass URL-based access rules set in a filter, container or proxy, and CVE-2026-133637, a Bean Validation plugin flaw that Apache reportedly says may lead to remote code execution. One post says no exploitation is reported. CISA KEV does not list these CVEs, and FIRST EPSS had no scores yet.",
+      "action": "Check whether your Java applications use Apache Struts and which version; review the Apache Struts security bulletins before planning an upgrade.",
+      "gaps": "No Apache Struts bulletin was read this run; the fixed versions, affected ranges and severity are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-133642",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-133637",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-133642",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133637",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apache-struts-133642-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117705650340188227",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-struts-133642-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/PrecursorUK/status/2127380881266315558",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-struts-133642-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2127395877530587180",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-unomi-126628",
+      "product": "Apache Unomi",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-126628 as a missing-authentication flaw that lets GraphQL WebSocket connections to Apache Unomi complete without credentials, rated 9.3 in one post.",
+      "cves": [
+        "CVE-2026-126628",
+        "CVE-2026-126634"
+      ],
+      "affected": "Per posts: Apache Unomi; affected versions not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X and Bluesky say the Apache Software Foundation disclosed and patched CVE-2026-126628 in Apache Unomi, a customer data platform: GraphQL WebSocket upgrade handshakes could complete without checking authentication, exposing live customer events to unauthenticated callers. Posts also mention CVE-2026-126634, a sanitizer flaw in public context personalization. CISA KEV does not list these CVEs, and FIRST EPSS had no scores yet.",
+      "action": "Check whether you run Apache Unomi and whether its GraphQL endpoint is reachable from untrusted networks; watch the Apache Unomi security page for the fixed release.",
+      "gaps": "No Apache advisory was read this run; affected and fixed versions are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-126628",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-126634",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-126628",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126634",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apache-unomi-126628-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2127377446185898053",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-unomi-126628-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/arquitech01/status/2127394900958158908",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-unomi-126628-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3jone2swh2p",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-openmeetings-80257",
+      "product": "Apache OpenMeetings",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say Apache OpenMeetings 9.2.0 fixes 18 vulnerabilities, including a critical authentication bypass by capture-replay (CVE-2026-80257).",
+      "cves": [
+        "CVE-2026-80257"
+      ],
+      "affected": "Per posts: Apache OpenMeetings from 2.0.0 before 9.2.0.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Mastodon, Bluesky and X say Apache OpenMeetings 9.2.0 fixes 18 vulnerabilities, led by CVE-2026-80257, an authentication bypass by capture-replay affecting versions from 2.0.0, plus flaws that could leak private files. CISA KEV does not list the CVE, and FIRST EPSS had no score yet.",
+      "action": "Check whether you host Apache OpenMeetings and which version; review the Apache OpenMeetings security page before upgrading.",
+      "gaps": "No Apache advisory was read this run; the affected range, fixed version and the other CVEs are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-80257",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-80257",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apache-openmeetings-80257-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117704175365972172",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-openmeetings-80257-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2127301482022060064",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-openmeetings-80257-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3j6xpf6wb22",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dell-secure-connect-gateway-81068",
+      "product": "Dell Secure Connect Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-81068 in Dell Secure Connect Gateway Virtual Edition as an improper certificate validation flaw rated CVSS 9.1, alongside a SQL injection (CVE-2026-81062).",
+      "cves": [
+        "CVE-2026-81068",
+        "CVE-2026-81062"
+      ],
+      "affected": "Per posts: Dell Secure Connect Gateway Virtual Edition before 5.36.00.16.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Mastodon, Bluesky and X say Dell disclosed several Secure Connect Gateway vulnerabilities, including CVE-2026-81068, improper certificate validation in the Virtual Edition before 5.36.00.16 that posts say can cause denial of service and information leaks (rated CVSS 9.1), and CVE-2026-81062, a SQL injection. Posts describe the certificate flaw as exploitable by a local attacker. CISA KEV does not list these CVEs, and FIRST EPSS had no scores yet.",
+      "action": "Check whether you run Dell Secure Connect Gateway and its version; review Dell's security advisory for the fixed release.",
+      "gaps": "No Dell advisory was read this run; affected versions, attack requirements and the fixed release are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-81068",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-81062",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-81068",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-81062",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dell-secure-connect-gateway-81068-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117705280063345754",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dell-secure-connect-gateway-81068-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3jooeqqcd2p",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dell-secure-connect-gateway-81068-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackerWire/status/2127375234471010712",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-cp3-ax9-138392",
+      "product": "Tenda CP3 Pro camera and AX9 router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Vulnerability-feed posts describe a critical command injection in the Tenda CP3 Pro (CVE-2026-138392) and a flaw in the Tenda AX9 router's MAC filter configuration (CVE-2026-138417).",
+      "cves": [
+        "CVE-2026-138392",
+        "CVE-2026-138417"
+      ],
+      "affected": "Per posts: Tenda CP3 Pro firmware 27.5.52.101 and the Tenda AX9 router; AX9 firmware not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on Mastodon, Bluesky and X say CVE-2026-138392 is a command injection in the Tenda CP3 Pro camera (firmware 27.5.52.101) that lets remote attackers run commands, rated CVSS 9.4, with no patch yet per posts, and that CVE-2026-138417 lets attackers send crafted data to the Tenda AX9 router's MAC filter configuration in its web management interface. CISA KEV does not list these CVEs, and FIRST EPSS had no scores yet.",
+      "action": "Check whether you use a Tenda CP3 Pro camera or AX9 router; keep their management off the internet and watch Tenda's support site for firmware updates.",
+      "gaps": "No Tenda advisory was read this run; affected firmware, impact and fix status are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138392",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138417",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138392",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138417",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tenda-cp3-ax9-138392-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117704218106660383",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tenda-cp3-ax9-138392-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3j7lh6ytu2p",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tenda-cp3-ax9-138392-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3jp73i7k322",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-n350rt-138424",
+      "product": "TOTOLINK N350RT router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-138424 as a missing-authentication flaw in the TOTOLINK N350RT web management interface, rated CVSS 10.",
+      "cves": [
+        "CVE-2026-138424"
+      ],
+      "affected": "Per posts: TOTOLINK N350RT firmware 9.3.5u.6466 and 9.3.5u.6468.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on X and Bluesky say CVE-2026-138424 is a missing-authentication flaw in the cstecgi.cgi file of the TOTOLINK N350RT router's web management interface (firmware 9.3.5u.6466 and 9.3.5u.6468) that can be attacked remotely, rated CVSS 10. CISA KEV does not list the CVE, and FIRST EPSS had no score yet.",
+      "action": "Check whether you use a TOTOLINK N350RT router; keep its web management off the internet and watch TOTOLINK's site for a firmware update.",
+      "gaps": "No TOTOLINK advisory was read this run; fix status and device support are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138424",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138424",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "totolink-n350rt-138424-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnew/status/2127401816702820501",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "totolink-n350rt-138424-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnow/status/2127390290029760606",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "totolink-n350rt-138424-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/agentprime_io/status/2127395562710237661",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beetel-777vr1-138407",
+      "product": "Beetel 777VR1 broadband router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-138407 as a login bypass in the Beetel 777VR1 router's management interface, rated CVSS 10.",
+      "cves": [
+        "CVE-2026-138407"
+      ],
+      "affected": "Per posts: Beetel 777VR1 firmware 01.00.09 and 01.00.09_55.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on Bluesky and X say CVE-2026-138407 lets an attacker on the network log in to the Beetel 777VR1 broadband router's management interface without credentials (firmware 01.00.09 and 01.00.09_55), rated CVSS 10. CISA KEV does not list the CVE, and FIRST EPSS had no score yet.",
+      "action": "Check whether you use a Beetel 777VR1 router; change its admin password, keep remote management off and watch for a firmware update from Beetel or your ISP.",
+      "gaps": "No Beetel advisory was read this run; attack reach, fix status and device support are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138407",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138407",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "beetel-777vr1-138407-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3jhwnjrpw2p",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "beetel-777vr1-138407-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aiuto-ch.bsky.social/post/3n3jgcyg75245",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "beetel-777vr1-138407-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/3ceig4hz22sxj",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-r15-di8100-138416",
+      "product": "D-Link R15 and DI-8100 routers",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Vulnerability-feed posts describe a command injection in the D-Link R15 web server (CVE-2026-138416) and a critical flaw in the D-Link DI-8100 (CVE-2026-138391), rated 9.3 to 9.4.",
+      "cves": [
+        "CVE-2026-138416",
+        "CVE-2026-138391"
+      ],
+      "affected": "Per posts: D-Link R15 firmware 1.22.01 and D-Link DI-8100 16.07.26A1.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on Bluesky say CVE-2026-138416 is a command injection in the save_CSID_SetDeviceSettings function of the D-Link R15 router's httpd (firmware 1.22.01, reportedly through the time zone setting), and CVE-2026-138391 is a critical flaw in the httpd of the D-Link DI-8100 (16.07.26A1), rated 9.3 to 9.4. CISA KEV does not list these CVEs, and FIRST EPSS had no scores yet.",
+      "action": "Check whether you use a D-Link R15 or DI-8100; keep web management off the internet and watch D-Link's support site for firmware or end-of-life notices.",
+      "gaps": "No D-Link advisory was read this run; fix status and device support are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138416",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138391",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138416",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138391",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dlink-r15-di8100-138416-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/e4hmtkyzqsoie",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-r15-di8100-138416-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnew/status/2127385211126108308",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-r15-di8100-138416-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stemshop.bsky.social/post/3n3jozswr632j",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye-sv600-80304",
+      "product": "EYE-SV600 (EyeM4 logger)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe an authentication bypass (CVE-2026-80304) and several OS command injections (CVE-2026-80305, CVE-2026-80306, CVE-2026-80307, CVE-2026-80310) in the EYE-SV600 web interface.",
+      "cves": [
+        "CVE-2026-80304",
+        "CVE-2026-80305",
+        "CVE-2026-80306",
+        "CVE-2026-80307",
+        "CVE-2026-80310"
+      ],
+      "affected": "Per posts: EYE-SV600 (EyeM4 logger) web interface; versions not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on Bluesky and X say CVE-2026-80304 is an authentication bypass via a weak HMAC signing key in the EYE-SV600 (EyeM4 logger) web management interface, and CVE-2026-80305, CVE-2026-80306, CVE-2026-80307 and CVE-2026-80310 are OS command injections in its diagnostic, configuration and file-handling functions. CISA KEV does not list these CVEs, and FIRST EPSS had no scores yet.",
+      "action": "Check whether you run EYE-SV600 loggers; keep their web interface off untrusted networks and contact the vendor for fixed firmware.",
+      "gaps": "No vendor advisory was read this run; the vendor, affected firmware and fix status are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-80304",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-80305",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-80306",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-80307",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-80310",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-80304",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-80305",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-80306",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-80307",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-80310",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "eye-sv600-80304-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/4lnw3cfq57ah4",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "eye-sv600-80304-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/435obost457gr",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "eye-sv600-80304-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnow/status/2127327374479864220",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vikbooking-85127",
+      "product": "VikBooking WordPress plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-85127 as an unauthenticated file upload through VikBooking's live chat that enables stored cross-site scripting against admins, rated CVSS 8.8.",
+      "cves": [
+        "CVE-2026-85127"
+      ],
+      "affected": "Per posts: VikBooking before 1.8.15.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X and Mastodon say CVE-2026-85127 in the VikBooking WordPress plugin before 1.8.15 lets unauthenticated visitors upload unrestricted files through live chat, enabling stored cross-site scripting against admins who view the conversation, rated CVSS 8.8. CISA KEV does not list the CVE; FIRST EPSS gives it 0.0045 as of 2026-11-29.",
+      "action": "Check whether your WordPress sites use VikBooking and which version; confirm the fixed release on the plugin's changelog.",
+      "gaps": "No vendor or CVE record was read this run; the fixed version and severity are unconfirmed. KEV and FIRST EPSS were looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-85127",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-85127",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-85127",
+          "probability": 0.0045,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-85127"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "vikbooking-85127-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/HugoValters/status/2127377352598725102",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "vikbooking-85127-post-1",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@hugovalters/117705395601849532",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-85127",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-85127",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-30T14:01:52Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rubygems-org-ghsa-7h7w",
+      "product": "RubyGems.org",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts say RubyGems.org patched a critical remote code execution flaw (GHSA-7h7w-m82c-x2xg, no CVE) reachable by any account with a push-capable API key.",
+      "cves": [],
+      "affected": "Per posts: the RubyGems.org gem-push service; already patched server-side per posts.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X and Bluesky say RubyGems.org maintainers patched GHSA-7h7w-m82c-x2xg, rated CVSS 9.0 with no CVE: the gem-push validator did not block a YAML tag in gemspec metadata, and combined with a memory corruption issue in the Ruby engine, any account with a push-capable API key could run code on the service before ownership checks. Posts do not say whether it was abused.",
+      "action": "Check whether you publish gems; review your RubyGems.org API keys and watch for any RubyGems.org notice about abuse or required key rotation.",
+      "gaps": "No RubyGems.org advisory was read this run; the fix date, Ruby versions involved and whether the flaw was abused are unconfirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rubygems-org-ghsa-7h7w-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2127369702867374215",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "rubygems-org-ghsa-7h7w-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/thblockwirenews/status/2127396644652028397",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "rubygems-org-ghsa-7h7w-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/chuiho.net/post/3n3jp6r7hhv2b",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tastyigniter-rce-4-3-1",
+      "product": "TastyIgniter",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts say TastyIgniter fixed two admin-panel remote code execution flaws and two other vulnerabilities in 4.3.1.",
+      "cves": [],
+      "affected": "Per posts: TastyIgniter up to 4.2.4.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Mastodon and Bluesky from a Laravel developer blog say TastyIgniter, a Laravel restaurant ordering system, fixed four admin-panel vulnerabilities in 4.3.1: code execution through mail templates rendered by Blade, code execution through an uploaded .htaccess file, path traversal in media uploads and stored cross-site scripting through SVG files. Posts say versions up to 4.2.4 are affected.",
+      "action": "Check whether you run TastyIgniter and which version; review the project's release notes and limit admin access to trusted staff.",
+      "gaps": "No TastyIgniter advisory or CVE record was read this run; affected versions, fixed version and whether admin access is required are unconfirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tastyigniter-rce-4-3-1-post-0",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@laravelukraine/117705686713131609",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tastyigniter-rce-4-3-1-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/laravelukraine.bsky.social/post/3n3juhecztn2j",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-25",
   "coverage_end": "2026-11-26",
   "published_at": "2026-11-26T15:12:00Z",
-  "updated_at": "2026-11-29T14:04:23Z",
+  "updated_at": "2026-11-30T14:04:32Z",
   "corrections": [
     {
       "at": "2026-11-26T16:00:00Z",
@@ -104,6 +104,13 @@
       "summary": "Updated the EasyEquities help-centre link to the page's current address after the previous address stopped responding; the content is unchanged.",
       "item_ids": [
         "easyequities"
+      ]
+    },
+    {
+      "at": "2026-11-30T14:04:32Z",
+      "summary": "WP Rocket (CVE-2026-125812): Patchstack now reports active exploitation since 25 November 2026; exploitation changed from unknown to confirmed and the summary now names the two affected settings.",
+      "item_ids": [
+        "wp-rocket"
       ]
     }
   ],
@@ -896,16 +903,20 @@
           ]
         }
       ],
-      "summary": "CVE-2026-125812 is a path traversal issue in the WP Rocket WordPress plugin that can lead to remote code execution. Versions before 3.24.2 are affected. Patchstack says exploitation is expected. This edition did not establish that it is being exploited. The CVE was not in the CISA KEV catalog at this check.",
+      "summary": "CVE-2026-125812 is a path traversal issue in the WP Rocket WordPress plugin that can lead to remote code execution. Versions before 3.24.2 are affected on sites with LazyLoad for CSS background images or Host Fonts Locally turned on. Patchstack reports active exploitation, with the first attempt on November 25, 2026 and automated campaigns producing tens of thousands of blocked attempts on November 26. The CVE was not in the CISA KEV catalog at the 30 November check.",
       "action": "Update WP Rocket to 3.24.2 or later.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": [],
+        "status": "confirmed",
+        "source_ids": [
+          "patchstack-active-attack"
+        ],
         "by_cve": [
           {
             "cve": "CVE-2026-125812",
-            "status": "unknown",
-            "source_ids": []
+            "status": "confirmed",
+            "source_ids": [
+              "patchstack-active-attack"
+            ]
           }
         ]
       },
@@ -995,10 +1006,22 @@
           "supports": [
             "summary"
           ]
+        },
+        {
+          "id": "patchstack-active-attack",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/",
+          "label": "Patchstack: Critical WP Rocket RCE (CVE-2026-125812) Under Active Attack, 27 Nov 2026",
+          "checked_at": "2026-11-30T14:04:32Z",
+          "supports": [
+            "exploitation",
+            "summary",
+            "affected"
+          ]
         }
       ],
       "kind": "vulnerability",
-      "gaps": "The Patchstack page was not re-opened when the action was changed to say or later.",
+      "gaps": "The Patchstack page was not re-opened when the action was changed to say or later. Exploitation status comes from Patchstack's own telemetry; CISA KEV (catalogVersion 2026.11.27) did not list the CVE on 2026-11-30. The newest WP Rocket release was not rechecked on 2026-11-30.",
       "verification": "verified"
     },
     {
@@ -3021,7 +3044,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-137724",
-          "score": 10.0,
+          "score": 10,
           "version": "3.1",
           "authority": "Mitel",
           "source_ids": [
@@ -3030,7 +3053,7 @@
         },
         {
           "cve": "CVE-2026-137721",
-          "score": 10.0,
+          "score": 10,
           "version": "3.1",
           "authority": "Mitel",
           "source_ids": [
