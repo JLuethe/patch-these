@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-28",
   "coverage_end": "2026-11-29",
   "published_at": "2026-11-29T14:02:45Z",
-  "updated_at": "2026-11-30T02:05:00Z",
+  "updated_at": "2026-11-30T05:56:00Z",
   "corrections": [
     {
       "at": "2026-11-29T17:58:00Z",
@@ -40,10 +40,459 @@
         "dlink-dms-3130-r95",
         "sparkle-137938"
       ]
+    },
+    {
+      "at": "2026-11-30T05:56:00Z",
+      "summary": "Added early signals for ToolJet CI/CD command injection and SSO bypass (CVE-2026-137964, CVE-2026-137536), a RabbitMQ OAuth2 authentication bypass, a Cacti SQL injection (GHSA-5x85-g4vc-gq53), D-Link R18 router overflows (CVE-2026-138361, CVE-2026-138362, CVE-2026-138365, CVE-2026-138366) and a Tenda AC6 overflow (CVE-2026-138354); added CVE-2026-138357 and CVE-2026-138358 to the D-Link DMS-3130 early signal.",
+      "item_ids": [
+        "tooljet-137964",
+        "rabbitmq-oauth2-auth-bypass",
+        "cacti-ghsa-5x85",
+        "dlink-r18-138361",
+        "tenda-ac6-138354",
+        "dlink-dms-3130-r95"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "tooljet-137964",
+      "product": "ToolJet",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe two CVSS 9.8 flaws in ToolJet: CI/CD command injection (CVE-2026-137964) and an OAuth SSO bypass needing no account (CVE-2026-137536).",
+      "cves": [
+        "CVE-2026-137964",
+        "CVE-2026-137536"
+      ],
+      "affected": "Per posts: ToolJet releases before 3.21.96-LTS (CI/CD flaw) and before 3.21.94-beta (SSO flaw).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X, Bluesky and Mastodon from one threat-news account say CVE-2026-137964 lets a crafted pull request title run commands on a ToolJet build runner and expose deployment secrets, and CVE-2026-137536 lets an attacker with no account bypass OAuth SSO and multi-factor sign-in. The posts say 3.21.96-LTS and 3.21.94-beta address them. CISA KEV does not list either CVE.",
+      "action": "Check whether you run a self-hosted ToolJet instance with SSO or CI/CD integration enabled, and watch ToolJet's GitHub security advisories and release notes to confirm fixed versions.",
+      "gaps": "No ToolJet advisory was read this run; affected and fixed versions, and the attack conditions, are unconfirmed. KEV and FIRST EPSS were looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-137964",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-137536",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137964",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-137536",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-137964",
+          "probability": 0.01593,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-137536",
+          "probability": 0.00666,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "tooljet-137964-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ThreatAft/status/2127231165518221594",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tooljet-137964-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/threataft.bsky.social/post/3n3ipbgoths2e",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tooljet-137964-post-2",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@threataft/117703082837385995",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T05:56:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-11-29",
+          "checked_at": "2026-11-30T05:56:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rabbitmq-oauth2-auth-bypass",
+      "product": "RabbitMQ",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say a RabbitMQ authentication bypass lets anonymous users obtain admin OAuth2 tokens and that proof-of-concept details are public.",
+      "cves": [],
+      "affected": "Per posts: RabbitMQ releases before 4.4.1; configurations affected are not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X, Bluesky and infosec.exchange from Daily CyberSecurity say an authentication bypass in RabbitMQ lets anonymous users mint admin OAuth2 tokens, that proof-of-concept details are public, and that RabbitMQ 4.4.1 fixes it along with five other flaws. The posts name no CVE id.",
+      "action": "Check whether you run RabbitMQ with OAuth2 authentication or an exposed management interface, and watch RabbitMQ's security advisories and 4.4.1 release notes.",
+      "gaps": "No RabbitMQ advisory was read this run; the CVE id, affected versions, required configuration and fix are unconfirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rabbitmq-oauth2-auth-bypass-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2127236129137070423",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "rabbitmq-oauth2-auth-bypass-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3iqhesldy2m",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "rabbitmq-oauth2-auth-bypass-post-2",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117703154596936551",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cacti-ghsa-5x85",
+      "product": "Cacti",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe a high-severity (CVSS 8.8) SQL injection in Cacti that can let a default Normal User become administrator and run server commands, with no tagged fixed release yet.",
+      "cves": [],
+      "affected": "Per posts: Cacti 1.2.31 and earlier; 1.2.32 not yet tagged.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X and Bluesky say Cacti published a high-severity advisory (GHSA-5x85-g4vc-gq53, CVSS 8.8) for a SQL injection in a profile setting that can turn a default Normal User into an administrator and lead to server command execution. One post says 1.2.32 is not tagged yet, the latest release is still 1.2.31, and no attacks are reported. This is separate from the 4HTTP2SHELL guest-access flaw covered earlier.",
+      "action": "Check whether you run Cacti, limit who holds user accounts and keep guest access off, and watch the Cacti GitHub advisory and releases for 1.2.32.",
+      "gaps": "The Cacti GitHub advisory was not read this run; the CVE id, affected versions and fix are unconfirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cacti-ghsa-5x85-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/mspbrief/status/2127198430044811495",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cacti-ghsa-5x85-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/OfficialAbijita/status/2127235320290668920",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cacti-ghsa-5x85-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/abijita.bsky.social/post/3n3iqbtx5b32r",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-r18-138361",
+      "product": "D-Link R18 router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Vulnerability-feed posts describe several remotely reachable stack overflows in the D-Link R18 router's web server (CVE-2026-138361, CVE-2026-138362, CVE-2026-138365, CVE-2026-138366), rated up to CVSS 10.",
+      "cves": [
+        "CVE-2026-138361",
+        "CVE-2026-138362",
+        "CVE-2026-138365",
+        "CVE-2026-138366"
+      ],
+      "affected": "Per posts: D-Link R18 and R18 A1 firmware 1.20.B01.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on Bluesky say CVE-2026-138361, CVE-2026-138362, CVE-2026-138365 and CVE-2026-138366, published 30 November, are stack-based overflows in the httpd web server of D-Link R18 and R18 A1 routers on firmware 1.20.B01 (functions including is_session_valid and GetDeviceSetting) that a remote attacker could use to run code, rated up to CVSS 10. CISA KEV does not list them, and FIRST EPSS had no scores yet.",
+      "action": "Check whether you use a D-Link R18 router; keep its web management off the internet and watch D-Link's support site for a firmware update or end-of-life notice.",
+      "gaps": "No D-Link advisory was read this run; affected firmware, fix status and whether the device is still supported are unconfirmed. KEV was looked up; FIRST EPSS returned no scores.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138361",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138362",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138365",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138366",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138361",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138362",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138365",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138366",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dlink-r18-138361-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/ccigaolnb5aht",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-r18-138361-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/5rbaupyulza4y",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-r18-138361-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3ixeghcex2m",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T05:56:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-ac6-138354",
+      "product": "Tenda AC6 router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Vulnerability-feed posts describe a stack overflow in the Tenda AC6 router's web server (CVE-2026-138354), rated CVSS 9.9.",
+      "cves": [
+        "CVE-2026-138354"
+      ],
+      "affected": "Per posts: Tenda AC6 firmware 15.03.05.19.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on Bluesky say CVE-2026-138354 is a stack-based overflow in the GetValue function of libCfm.so used by the httpd web server of the Tenda AC6 router on firmware 15.03.05.19, rated CVSS 9.9. CISA KEV does not list it, and FIRST EPSS had no score yet.",
+      "action": "Check whether you use a Tenda AC6 router; keep its web management off the internet and watch Tenda's site for a firmware update.",
+      "gaps": "No Tenda advisory was read this run; attack conditions and fix status are unconfirmed. KEV was looked up; FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138354",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138354",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tenda-ac6-138354-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/g5ed4gbwkpect",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tenda-ac6-138354-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cvesentinel.bsky.social/post/2gimnzepbwdg7",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T05:56:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
     {
       "id": "apache-httpd-mod-http2-119618",
       "product": "Apache HTTP Server (mod_http2)",
@@ -322,15 +771,17 @@
       "verification": "early_signal",
       "priority": "act_soon",
       "action_type": "investigate",
-      "priority_reason": "Posts describe remote OS command injection in D-Link DMS-3130 (CVE-2026-138356) and the R95 router (CVE-2026-138355), with a public exploit reported for the DMS-3130 flaw.",
+      "priority_reason": "Posts describe remote OS command injection in D-Link DMS-3130 and DXS-3130 (CVE-2026-138356, CVE-2026-138357, CVE-2026-138358) and the R95 router (CVE-2026-138355), with a public exploit reported for the DMS-3130 flaws.",
       "cves": [
         "CVE-2026-138356",
-        "CVE-2026-138355"
+        "CVE-2026-138355",
+        "CVE-2026-138357",
+        "CVE-2026-138358"
       ],
       "affected": "Per posts: D-Link DMS-3130 1.20.P006 (and DXS-3130), and D-Link R95 1.04B04Beta.",
       "fix_status": "unknown",
       "fixes": [],
-      "summary": "Not yet verified. Posts on Bluesky, Mastodon and X describe CVE-2026-138356 as a remote OS command injection in the web interface of D-Link DMS-3130 and DXS-3130 switches, with a public exploit, and CVE-2026-138355 as an OS command injection in the D-Link R95 router's SetTriggerPPPoEValidate function, rated up to CVSS 10.0. CISA KEV does not list either CVE, and FIRST EPSS had no scores yet.",
+      "summary": "Not yet verified. Posts on Bluesky, Mastodon and X describe CVE-2026-138356 as a remote OS command injection in the web interface of D-Link DMS-3130 and DXS-3130 switches, with a public exploit, and CVE-2026-138355 as an OS command injection in the D-Link R95 router's SetTriggerPPPoEValidate function, rated up to CVSS 10.0. Later posts add CVE-2026-138357 (SSL certificate import) and CVE-2026-138358 (Nuclias Manager profile import) as further command injection flaws in the same DMS-3130 and DXS-3130 management interface. CISA KEV does not list any of these CVEs, and FIRST EPSS had no scores yet.",
       "action": "Check whether you use a D-Link DMS-3130, DXS-3130 or R95; keep their web management off the internet and watch D-Link's support site for firmware updates.",
       "gaps": "No D-Link advisory was read this run; affected firmware, fix status and the public-exploit claim are unconfirmed. KEV was looked up; FIRST EPSS returned no scores.",
       "exploitation": {
@@ -344,6 +795,16 @@
           },
           {
             "cve": "CVE-2026-138355",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138357",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138358",
             "status": "unknown",
             "source_ids": []
           }
@@ -360,6 +821,22 @@
         },
         {
           "cve": "CVE-2026-138355",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138357",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138358",
           "listed": false,
           "date_added": null,
           "source_ids": [
@@ -401,11 +878,21 @@
           ]
         },
         {
+          "id": "dlink-dms-3130-r95-post-3",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/arcjf7k7ityog",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
           "id": "cisa-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
-          "checked_at": "2026-11-30T02:05:00Z",
+          "checked_at": "2026-11-30T05:56:00Z",
           "supports": [
             "kev"
           ]
