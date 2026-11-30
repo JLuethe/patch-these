@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-28",
   "coverage_end": "2026-11-29",
   "published_at": "2026-11-29T14:02:45Z",
-  "updated_at": "2026-11-29T21:58:20Z",
+  "updated_at": "2026-11-30T02:05:00Z",
   "corrections": [
     {
       "at": "2026-11-29T17:58:00Z",
@@ -29,10 +29,472 @@
         "huggingface-malicious-models-1129",
         "ntfs-3g-2026-11-23"
       ]
+    },
+    {
+      "at": "2026-11-30T02:05:00Z",
+      "summary": "Added early signals for a reported unauthenticated RCE in Apache httpd mod_http2 (CVE-2026-119618), an unauthenticated BIG-IP APM flaw (CVE-2026-123637), a SQL injection in Umami (CVE-2026-138445), D-Link DMS-3130 and R95 command injection (CVE-2026-138356, CVE-2026-138355), and a Sparkle local privilege escalation (CVE-2026-137938).",
+      "item_ids": [
+        "apache-httpd-mod-http2-119618",
+        "f5-bigip-apm-123637",
+        "umami-138445",
+        "dlink-dms-3130-r95",
+        "sparkle-137938"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "apache-httpd-mod-http2-119618",
+      "product": "Apache HTTP Server (mod_http2)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-119618 as an unauthenticated remote code execution flaw in Apache httpd's HTTP/2 module, one post claims attacks were seen, and Apache httpd is very widely deployed.",
+      "cves": [
+        "CVE-2026-119618"
+      ],
+      "affected": "Per posts: Apache HTTP Server with mod_http2 enabled; one post gives 2.4.55 through 2.4.70.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky, Mastodon and X describe CVE-2026-119618 as an unauthenticated remote code execution flaw in Apache HTTP Server's mod_http2 when HTTP/2 is enabled. One Japanese post says RCE attacks have been detected in real environments, while another says it is not known to be exploited. CISA KEV does not list the CVE.",
+      "action": "Check whether your Apache httpd servers have HTTP/2 (h2 or h2c) enabled and confirm the fixed release in the Apache httpd security page before changing anything.",
+      "gaps": "No Apache security page was read this run; the affected range, fixed release and the exploitation claim are unconfirmed. KEV and EPSS were looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-119618",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-119618",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-119618",
+          "probability": 0.28224,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-119618"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "apache-httpd-mod-http2-119618-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/errorbudget.bsky.social/post/3n3if76wvy72c",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-httpd-mod-http2-119618-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/iototsecnews/status/2127203840097427833",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T02:05:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-119618",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-119618",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-30T02:05:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5-bigip-apm-123637",
+      "product": "F5 BIG-IP APM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-123637 as an unauthenticated flaw that can crash BIG-IP APM's traffic processor (TMM) and possibly run code, rated CVSS 9.8.",
+      "cves": [
+        "CVE-2026-123637"
+      ],
+      "affected": "Per posts: F5 BIG-IP systems with Access Policy Manager (APM) policies exposed. Versions not given in the posts.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky and Mastodon describe CVE-2026-123637 as an unauthenticated BIG-IP APM flaw that can crash TMM, with possible code execution, rated CVSS 9.8. The posts say it is not known to be exploited and that F5 lists no mitigation, only fixes. CISA KEV does not list the CVE.",
+      "action": "Check whether you run BIG-IP with APM access policies reachable from untrusted networks, and read F5's advisory for CVE-2026-123637 for affected versions.",
+      "gaps": "F5's advisory was not read this run; affected versions, fixes and the CVSS rating are unconfirmed. KEV and EPSS were looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-123637",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-123637",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-123637",
+          "probability": 0.00831,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-123637"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "f5-bigip-apm-123637-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/errorbudget.bsky.social/post/3n3iiuqgjow2i",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "f5-bigip-apm-123637-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@errorbudget/117702620077520093",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T02:05:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-123637",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-123637",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-30T02:05:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umami-138445",
+      "product": "Umami analytics",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-138445 as a critical SQL injection in Umami's reports API reachable with a share token or any logged-in account.",
+      "cves": [
+        "CVE-2026-138445"
+      ],
+      "affected": "Per posts: Umami through 3.5.0.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Many posts on Bluesky, Mastodon and X describe CVE-2026-138445 as a SQL injection in self-hosted Umami through 3.5.0: a crafted filter sent to the reports API by a share-token holder or logged-in user is run by the database, letting them read or change data. Posts disagree on whether a fix is out; one points to a fix commit. Rated 9.4 to 9.9 in posts. CISA KEV does not list the CVE, and FIRST EPSS had no score yet.",
+      "action": "Check whether you self-host Umami 3.5.0 or earlier; review who holds share links or accounts and watch Umami's GitHub releases for a fix.",
+      "gaps": "No Umami advisory or release was read this run; the fixed version and the CVSS rating are unconfirmed. KEV was looked up; FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138445",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138445",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "umami-138445-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3iggtr6gw2q",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "umami-138445-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/Tink2hack/status/2127212483710517495",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "umami-138445-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3ieq4whx32l",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T02:05:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dms-3130-r95",
+      "product": "D-Link DMS-3130 / DXS-3130 switches and R95 router",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe remote OS command injection in D-Link DMS-3130 (CVE-2026-138356) and the R95 router (CVE-2026-138355), with a public exploit reported for the DMS-3130 flaw.",
+      "cves": [
+        "CVE-2026-138356",
+        "CVE-2026-138355"
+      ],
+      "affected": "Per posts: D-Link DMS-3130 1.20.P006 (and DXS-3130), and D-Link R95 1.04B04Beta.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky, Mastodon and X describe CVE-2026-138356 as a remote OS command injection in the web interface of D-Link DMS-3130 and DXS-3130 switches, with a public exploit, and CVE-2026-138355 as an OS command injection in the D-Link R95 router's SetTriggerPPPoEValidate function, rated up to CVSS 10.0. CISA KEV does not list either CVE, and FIRST EPSS had no scores yet.",
+      "action": "Check whether you use a D-Link DMS-3130, DXS-3130 or R95; keep their web management off the internet and watch D-Link's support site for firmware updates.",
+      "gaps": "No D-Link advisory was read this run; affected firmware, fix status and the public-exploit claim are unconfirmed. KEV was looked up; FIRST EPSS returned no scores.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-138356",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138355",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138356",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138355",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dlink-dms-3130-r95-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3ilhqbybz23",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-dms-3130-r95-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3ilyntyu72p",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dlink-dms-3130-r95-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnew/status/2127213572681801864",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T02:05:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sparkle-137938",
+      "product": "Sparkle update framework (macOS apps)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post describes CVE-2026-137938 as a local privilege escalation in Sparkle, the update framework many Mac apps embed.",
+      "cves": [
+        "CVE-2026-137938"
+      ],
+      "affected": "Per post: Mac apps that embed a vulnerable Sparkle version. Versions not given in the post.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says CVE-2026-137938 in Sparkle, the update framework used inside many Mac apps, lets a local account abuse a root-run update to delete or create files outside its own folders, a path to root. CISA KEV does not list the CVE.",
+      "action": "If you ship a Mac app that uses Sparkle, check the Sparkle project's releases for a fix for CVE-2026-137938; Mac users should keep apps updated.",
+      "gaps": "No Sparkle advisory or release was read this run; affected versions and the fix are unconfirmed. KEV and EPSS were looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-137938",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137938",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-137938",
+          "probability": 0.00152,
+          "score_date": "2026-11-29",
+          "source_ids": [
+            "first-epss-137938"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sparkle-137938-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/HashgraphOnline/status/2127218556899397876",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.27",
+          "checked_at": "2026-11-30T02:05:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-137938",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-137938",
+          "label": "FIRST EPSS, 2026-11-29",
+          "checked_at": "2026-11-30T02:05:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
     {
       "id": "copeland-xweb-124002",
       "product": "Copeland/Dixell XWEB EVO and XWEB Pro",
