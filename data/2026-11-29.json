@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-28",
   "coverage_end": "2026-11-29",
   "published_at": "2026-11-29T14:02:45Z",
-  "updated_at": "2026-11-30T05:56:00Z",
+  "updated_at": "2026-12-01T14:07:53Z",
   "corrections": [
     {
       "at": "2026-11-29T17:58:00Z",
@@ -51,6 +51,13 @@
         "dlink-r18-138361",
         "tenda-ac6-138354",
         "dlink-dms-3130-r95"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:07:53Z",
+      "summary": "Promoted the Cacti GHSA-5x85-g4vc-gq53 item to verified Act now: the Cacti advisory confirms Cacti 1.2.31 and earlier are affected, ties the flaw to the 4HTTP2ROOT / 4HTTP2SHELL guest-access chain (it is not a separate flaw, as this item first said), and offers a 1.2.31 maintenance patch ahead of 1.2.32. Previdian reports 1,841 exploitation attempts since 27 November.",
+      "item_ids": [
+        "cacti-ghsa-5x85"
       ]
     }
   ],
@@ -242,25 +249,73 @@
       "product": "Cacti",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "Posts describe a high-severity (CVSS 8.8) SQL injection in Cacti that can let a default Normal User become administrator and run server commands, with no tagged fixed release yet.",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "priority_reason": "Previdian reports exploitation attempts against this Cacti flaw since 27 November, and no fixed release has shipped yet.",
       "cves": [],
-      "affected": "Per posts: Cacti 1.2.31 and earlier; 1.2.32 not yet tagged.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. Posts on X and Bluesky say Cacti published a high-severity advisory (GHSA-5x85-g4vc-gq53, CVSS 8.8) for a SQL injection in a profile setting that can turn a default Normal User into an administrator and lead to server command execution. One post says 1.2.32 is not tagged yet, the latest release is still 1.2.31, and no attacks are reported. This is separate from the 4HTTP2SHELL guest-access flaw covered earlier.",
-      "action": "Check whether you run Cacti, limit who holds user accounts and keep guest access off, and watch the Cacti GitHub advisory and releases for 1.2.32.",
-      "gaps": "The Cacti GitHub advisory was not read this run; the CVE id, affected versions and fix are unconfirmed.",
+      "affected": "Cacti 1.2.31 and earlier.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Cacti",
+          "version": "1.2.31 maintenance patch (PR #9013, commit 8910e2a)",
+          "platform": null,
+          "branch": "1.2.31",
+          "cves": [],
+          "source_ids": [
+            "cacti-ghsa"
+          ]
+        }
+      ],
+      "summary": "Cacti advisory GHSA-5x85-g4vc-gq53 covers a SQL injection in a user profile setting in Cacti 1.2.31 and earlier that lets any user with the default Normal User permissions make themselves administrator and then run server commands; the advisory says disabling guest access blocks the unauthenticated 4HTTP2ROOT / 4HTTP2SHELL chain, so this is the same flaw as the earlier 4HTTP2SHELL report. Cacti has a maintenance patch for 1.2.31 and says the fix will ship in 1.2.32, which is not released yet. Previdian reports 1,841 exploitation attempts from 111 IP addresses between 27 and 30 November, without confirmed successful command execution. Cacti rates it CVSS 3.1 8.8.",
+      "action": "Set Guest User to No User now, and apply Cacti's 1.2.31 maintenance patch (commit 8910e2a) or upgrade to 1.2.32 or later once it is released.",
+      "gaps": "No CVE id is assigned yet. Cacti 1.2.32 was not on the releases page on 2026-12-01.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "reported",
+        "source_ids": [
+          "previdian"
+        ]
       },
       "kev": [],
       "cvss": [],
       "epss": [],
       "sources": [
+        {
+          "id": "cacti-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53",
+          "label": "Cacti advisory GHSA-5x85-g4vc-gq53",
+          "checked_at": "2026-12-01T14:06:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cacti-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Cacti/cacti/releases",
+          "label": "Cacti releases",
+          "checked_at": "2026-12-01T14:06:00Z",
+          "supports": [
+            "action",
+            "summary"
+          ]
+        },
+        {
+          "id": "previdian",
+          "kind": "researcher_report",
+          "url": "https://blog.previdian.com/cacti-zero-day-what-we-know-so-far/",
+          "label": "Previdian 4HTTP2ROOT analysis",
+          "checked_at": "2026-12-01T14:06:00Z",
+          "supports": [
+            "summary",
+            "exploitation"
+          ]
+        },
         {
           "id": "cacti-ghsa-5x85-post-0",
           "kind": "social_report",
@@ -290,7 +345,23 @@
           "supports": [
             "summary"
           ]
+        },
+        {
+          "id": "cacti-ghsa-5x85-post-3",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackersNews/status/2127720605885907183",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
         }
+      ],
+      "steps": [
+        "Disable guest access: set Guest User to No User under Console > Configuration > Settings > Authentication.",
+        "Restrict the Cacti web interface to a VPN or allowlist, and limit untrusted accounts with Update Profile (realm 20) access until patched.",
+        "Apply the 1.2.31 maintenance patch (PR #9013, commit 8910e2a), or upgrade to 1.2.32 or later when it is released.",
+        "Inspect stored user settings for unexpected values, as the advisory describes."
       ]
     },
     {

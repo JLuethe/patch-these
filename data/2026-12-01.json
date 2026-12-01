@@ -1,0 +1,771 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-01",
+  "coverage_start": "2026-11-30",
+  "coverage_end": "2026-12-01",
+  "published_at": "2026-12-01T14:07:53Z",
+  "updated_at": "2026-12-01T14:07:53Z",
+  "corrections": [],
+  "featured_item_ids": [
+    "freeswitch-116779",
+    "seamless-donations-141091",
+    "flatpak-133845"
+  ],
+  "items": [
+    {
+      "id": "ikotas-linux-lpe",
+      "product": "Linux distributions (local privilege escalation)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A security company says it has an unpatched local privilege escalation for nearly all up-to-date Linux distributions, with no technical details or advisory yet.",
+      "cves": [],
+      "affected": "Per the post: nearly all up-to-date Linux distributions; components not named.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Ikotas Labs posted on X that it built a logic-bug local privilege escalation that works on nearly all up-to-date Linux distributions without a kernel exploit, that it is unpatched, and that it is working with maintainers. No affected component, CVE or advisory has been published.",
+      "action": "Watch your Linux distribution's security announcements for a coordinated fix, and limit untrusted local accounts on shared systems in the meantime.",
+      "gaps": "Single social post; no affected component, CVE, maintainer advisory or fix has been published.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ikotas-linux-lpe-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ikotas00/status/2127583466770309381",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-x6000r-140263",
+      "product": "TOTOLINK X6000R router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-140263 as a missing-authentication flaw in the TOTOLINK X6000R web server, rated CVSS 10, with no fix listed.",
+      "cves": [
+        "CVE-2026-140263"
+      ],
+      "affected": "Per posts: TOTOLINK X6000R firmware 9.4.0cu.1640_B20260528.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on X say CVE-2026-140263 is a missing-authentication flaw in the cstecgi.cgi handler of the TOTOLINK X6000R router's shttpd web server that can be reached remotely, rated CVSS 10, with no fix listed yet. CISA KEV does not list the CVE, and FIRST EPSS had no score yet.",
+      "action": "Check whether you use a TOTOLINK X6000R router; keep its web management off the internet and watch TOTOLINK's site for a firmware update.",
+      "gaps": "No TOTOLINK advisory was read this run; fix status and affected firmware are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-140263",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-140263",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "totolink-x6000r-140263-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnow/status/2127704865040179227",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "totolink-x6000r-140263-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/agentprime_io/status/2127757992414130291",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phpminiadmin-129715",
+      "product": "phpMiniAdmin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-129715 as an authentication bypass in phpMiniAdmin, rated CVSS 9.5, with no fixed version listed.",
+      "cves": [
+        "CVE-2026-129715"
+      ],
+      "affected": "Per posts: phpMiniAdmin 1.9.150108 through 1.9.240801.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say CVE-2026-129715 lets a remote attacker log in to phpMiniAdmin without the real password when the configured password looks numeric, because of a loose comparison, giving access to run SQL queries. They rate it CVSS 9.5 and list no fixed version. CISA KEV does not list the CVE, and FIRST EPSS had no score yet.",
+      "action": "Check whether you run phpMiniAdmin anywhere reachable; restrict access to it and watch for a fixed release.",
+      "gaps": "The INCIBE-CERT notice was not read this run; affected versions and fix status are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-129715",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-129715",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "phpminiadmin-129715-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/kkaasolutions/status/2127741581109207211",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "phpminiadmin-129715-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127745328552006122",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freeswitch-116779",
+      "product": "FreeSWITCH (SignalWire)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA lists CVE-2026-116779 in the KEV catalog (added 2026-11-09), and the FreeSWITCH advisory says exploitation has been observed in the wild.",
+      "cves": [
+        "CVE-2026-116779"
+      ],
+      "affected": "FreeSWITCH 1.11.2 and earlier.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "FreeSWITCH",
+          "version": "1.11.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-116779"
+          ],
+          "source_ids": [
+            "freeswitch-ghsa"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-116779 in FreeSWITCH 1.11.2 and earlier lets a SIP peer whose MESSAGE is accepted run FreeSWITCH API commands, including operating-system commands, with the server's privileges; inbound chat is on in the stock configuration. The FreeSWITCH advisory says exploitation has been observed in the wild, and CISA added it to the KEV catalog on 2026-11-09. The fix is in 1.11.3; the newest release, 1.11.4 (18 Nov), carries further critical security fixes. CSIRT Italia flagged Sangoma NSC Session Border Controller updates for the same flaw. GitHub rates it CVSS 3.1 9.8; FIRST EPSS is 0.43693.",
+      "action": "Update FreeSWITCH to 1.11.4 or later (1.11.3 is the first fixed release); until then set enable-chat=false on every SIP profile that does not need inbound chat.",
+      "steps": [
+        "Update FreeSWITCH to 1.11.4 or later.",
+        "Until you can update, set enable-chat=false on every SIP profile that does not need inbound SIP chat.",
+        "Remove directory users that have no password or a1-hash (stock conf/vanilla ships default and the Skinny example); the advisory says auth-messages alone is not sufficient."
+      ],
+      "gaps": "Sangoma's NSC advisory was not read; the Sangoma mention comes from a CSIRT Italia post.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "freeswitch-ghsa"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-116779",
+            "status": "confirmed",
+            "source_ids": [
+              "freeswitch-ghsa"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-116779",
+          "listed": true,
+          "date_added": "2026-11-09",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-116779",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "GitHub, Inc.",
+          "source_ids": [
+            "nvd-116779"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-116779",
+          "probability": 0.43693,
+          "score_date": "2026-11-30",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "freeswitch-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/signalwire/freeswitch/security/advisories/GHSA-mg63-h38w-8p9p",
+          "label": "FreeSWITCH advisory GHSA-mg63-h38w-8p9p",
+          "checked_at": "2026-12-01T14:06:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "freeswitch-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/signalwire/freeswitch/releases",
+          "label": "FreeSWITCH releases",
+          "checked_at": "2026-12-01T14:07:00Z",
+          "supports": [
+            "action",
+            "summary"
+          ]
+        },
+        {
+          "id": "nvd-116779",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116779",
+          "label": "NVD CVE-2026-116779",
+          "checked_at": "2026-12-01T14:05:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-11-30",
+          "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "freeswitch-116779-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/csirt_it/status/2127758099041628583",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seamless-donations-141091",
+      "product": "Seamless Donations WordPress plugin (GiveWP)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "priority_reason": "Patchstack rates this unauthenticated SQL injection CVSS 9.3 and lists no official patch.",
+      "cves": [
+        "CVE-2026-141091"
+      ],
+      "affected": "Seamless Donations 5.3 and earlier.",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "CVE-2026-141091 is a blind SQL injection in the Seamless Donations WordPress plugin, versions 5.3 and earlier, that Patchstack says can let attackers read, change or delete the site database. Patchstack lists no official patch yet. Patchstack rates it CVSS 3.1 9.3.",
+      "action": "If you run Seamless Donations 5.3 or earlier, deactivate it or block it with a web application firewall rule until a fixed release appears.",
+      "gaps": "No vendor (GiveWP) changelog or fixed release was found; CISA KEV does not list the CVE and FIRST EPSS had no score yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-141091",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141091",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-141091",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "Patchstack",
+          "source_ids": [
+            "patchstack-141091"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "patchstack-141091",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/seamless-donations/vulnerability/wordpress-seamless-donations-plugin-5-3-sql-injection-vulnerability",
+          "label": "Patchstack advisory",
+          "checked_at": "2026-12-01T14:07:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "nvd-141091",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141091",
+          "label": "NVD CVE-2026-141091",
+          "checked_at": "2026-12-01T14:05:00Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "seamless-donations-141091-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2127729666505011341",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "seamless-donations-141091-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/CVEStormSiren/status/2127727796596433254",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatpak-133845",
+      "product": "Flatpak",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "A fix is out for a sandbox escape that any malicious or compromised Flatpak app could use, with no exploitation reported.",
+      "cves": [
+        "CVE-2026-133845"
+      ],
+      "affected": "Flatpak before 1.18.5, and 1.19.x before 1.19.3 (1.18.5 and 1.19.3 were superseded).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Flatpak",
+          "version": "1.18.6",
+          "platform": null,
+          "branch": "1.18 (stable)",
+          "cves": [
+            "CVE-2026-133845"
+          ],
+          "source_ids": [
+            "flatpak-ghsa"
+          ]
+        },
+        {
+          "component": "Flatpak",
+          "version": "1.19.4",
+          "platform": null,
+          "branch": "1.19 (development)",
+          "cves": [
+            "CVE-2026-133845"
+          ],
+          "source_ids": [
+            "flatpak-ghsa"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-133845 lets a malicious or compromised Flatpak app with no special permissions escape its sandbox by tricking flatpak-portal into handing a subsandbox one of the portal's own file descriptors. Flatpak fixed it in 1.18.6 (stable) and 1.19.4 (development); backports exist for the 1.16.x branch used by LTS distributions. Red Hat rates it CVSS 3.1 7.3; FIRST EPSS is 0.00255.",
+      "action": "Update Flatpak to 1.18.6 or later (or 1.19.4 or later on the development branch), or install your distribution's patched Flatpak package.",
+      "gaps": "Distribution package versions with the backport were not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-133845",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-133845",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-133845",
+          "score": 7.3,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "nvd-133845"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-133845",
+          "probability": 0.00255,
+          "score_date": "2026-11-30",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "flatpak-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/flatpak/flatpak/security/advisories/GHSA-5jrj-948r-2wx6",
+          "label": "Flatpak advisory GHSA-5jrj-948r-2wx6",
+          "checked_at": "2026-12-01T14:07:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "flatpak-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/flatpak/flatpak/releases",
+          "label": "Flatpak releases",
+          "checked_at": "2026-12-01T14:07:00Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "nvd-133845",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133845",
+          "label": "NVD CVE-2026-133845",
+          "checked_at": "2026-12-01T14:05:00Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-11-30",
+          "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "flatpak-133845-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/lnxsec/status/2127753850815701144",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weidmueller-u-link-vpn-108044",
+      "product": "Weidmueller u-link VPN-Client",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CERT@VDE published a fixed release for three flaws, including an unauthenticated remote one rated CVSS 9.8, with no exploitation reported.",
+      "cves": [
+        "CVE-2026-108044",
+        "CVE-2026-108043",
+        "CVE-2026-108045"
+      ],
+      "affected": "u-link VPN-Client 2.0.0 up to but not including 3.0.31 (all 2.0.x and 3.0.x before 3.0.31).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "u-link VPN-Client",
+          "version": "3.0.31",
+          "platform": "Windows",
+          "branch": null,
+          "cves": [
+            "CVE-2026-108044",
+            "CVE-2026-108043",
+            "CVE-2026-108045"
+          ],
+          "source_ids": [
+            "vde-2026-120"
+          ]
+        }
+      ],
+      "summary": "CERT@VDE advisory VDE-2026-120 covers three flaws in the Weidmueller u-link VPN-Client for Windows: CVE-2026-108044 lets an unauthenticated remote attacker use the privileged routing service to change the Windows routing table and redirect traffic; CVE-2026-108043 lets an attacker who controls server responses inject OpenVPN options and write files, leading to code execution as the logged-in user; CVE-2026-108045 lets a low-privileged local user change routes through the legacy client. CERT@VDE rates them CVSS 3.1 9.8, 8.1 and 7.8.",
+      "action": "Update the u-link VPN-Client to 3.0.31 or later, including any 2.0.x installs.",
+      "gaps": "Weidmueller's own download page was not checked for a release newer than 3.0.31. CISA KEV does not list these CVEs, and FIRST EPSS had no scores yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-108044",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-108043",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-108045",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-108044",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-108043",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-108045",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-108044",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CERT@VDE",
+          "source_ids": [
+            "vde-2026-120"
+          ]
+        },
+        {
+          "cve": "CVE-2026-108043",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CERT@VDE",
+          "source_ids": [
+            "vde-2026-120"
+          ]
+        },
+        {
+          "cve": "CVE-2026-108045",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CERT@VDE",
+          "source_ids": [
+            "vde-2026-120"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vde-2026-120",
+          "kind": "vendor_advisory",
+          "url": "https://www.certvde.com/en/advisories/VDE-2026-120/",
+          "label": "CERT@VDE advisory VDE-2026-120",
+          "checked_at": "2026-12-01T14:06:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "weidmueller-u-link-vpn-108044-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/certlockerio/status/2127744050551812157",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "weidmueller-u-link-vpn-108044-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2127759944921284918",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
