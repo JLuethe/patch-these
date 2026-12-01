@@ -13,10 +13,13 @@ Read by audience, search for a product or CVE, or save the products you follow i
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-01.md) · [Structured data](data/2026-12-01.json)
 
-Coverage: 30 November 2026 – 1 December 2026. Updated: 1 Dec 2026 · 9:58 AM PST.
+Coverage: 30 November 2026 – 1 December 2026. Updated: 1 Dec 2026 · 2:04 PM PST.
 
 ### Early signals: not yet verified
 
+- **Not yet verified. [HPE Networking Central On-Premises](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-hpe-central-on-prem-137285):** Check whether you run HPE Networking Central On-Premises; keep its management interfaces off untrusted networks and read HPE's security bulletin for fixed versions. Source: [Discussed on X](https://x.com/PrecursorUK/status/2127883647235567762) · [Discussed on X](https://x.com/EnclaveRadar/status/2127883181596512604).
+- **Not yet verified. [ABB Ability Edgenius Gateway and Server](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-abb-edgenius-18377):** Check whether you run ABB Ability Edgenius Gateway or Server; keep it off untrusted networks and read ABB's advisory for fixed versions. Source: [Discussed on X](https://x.com/cvedotnew/status/2127852039686193318) · [Discussed on X](https://x.com/JeffLiford/status/2127858561833160941).
+- **Not yet verified. Single source. [Deno runtime](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-deno-sandbox-escape-deno2shell):** Check whether you rely on Deno's permission sandbox to run untrusted code; until Deno responds, add another isolation layer and watch Deno's security advisories. Source: [Discussed on Bluesky](https://bsky.app/profile/cybersecurity.page/post/3n3mvhcwc6e2w).
 - **Not yet verified. Single source. [Linux distributions (local privilege escalation)](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-ikotas-linux-lpe):** Watch your Linux distribution's security announcements for a coordinated fix, and limit untrusted local accounts on shared systems in the meantime. Source: [Discussed on X](https://x.com/ikotas00/status/2127583466770309381).
 - **Not yet verified. [TOTOLINK X6000R router](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-totolink-x6000r-140263):** Check whether you use a TOTOLINK X6000R router; keep its web management off the internet and watch TOTOLINK's site for a firmware update. Source: [Discussed on X](https://x.com/cvedotnow/status/2127704865040179227) · [Discussed on X](https://x.com/agentprime_io/status/2127757992414130291).
 - **Not yet verified. [phpMiniAdmin](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-phpminiadmin-129715):** Check whether you run phpMiniAdmin anywhere reachable; restrict access to it and watch for a fixed release. Source: [Discussed on X](https://x.com/kkaasolutions/status/2127741581109207211) · [Discussed on X](https://x.com/darkradarcom/status/2127745328552006122).
