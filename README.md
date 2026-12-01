@@ -13,7 +13,7 @@ Read by audience, search for a product or CVE, or save the products you follow i
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-11-30.md) · [Structured data](data/2026-11-30.json)
 
-Coverage: 29–30 November 2026. Updated: 30 Nov 2026 · 9:54 AM PST.
+Coverage: 29–30 November 2026. Updated: 30 Nov 2026 · 4:18 PM PST.
 
 ### Early signals: not yet verified
 
@@ -44,7 +44,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
-No items for this audience in this edition.
+- **[Traefik proxy](https://jluethe.github.io/patch-these/digests/2026-11-30/#item-traefik-forwardauth) — Act soon / Update:** If ForwardAuth (or Ingress NGINX auth-url) points at an NTLM or Negotiate authentication server, upgrade Traefik to 2.11.60 or later on v2, or 3.7.16 or later on v3 (newest releases: 2.11.64, 3.7.20 and 3.8.0). Users on end-of-life v3.0 to v3.6 must move to one of those lines.
 
 <!-- END GENERATED EDITION -->
 
