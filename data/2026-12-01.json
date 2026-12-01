@@ -4,8 +4,16 @@
   "coverage_start": "2026-11-30",
   "coverage_end": "2026-12-01",
   "published_at": "2026-12-01T14:07:53Z",
-  "updated_at": "2026-12-01T14:07:53Z",
-  "corrections": [],
+  "updated_at": "2026-12-01T17:33:18Z",
+  "corrections": [
+    {
+      "at": "2026-12-01T17:33:18Z",
+      "summary": "Feed wake: added a verified Act soon item for the PHP session-file flaw CVE-2026-126714 (phpAfterShell), with Cisco's updated advisory listing affected Expressway, Duo Access Gateway and URWB products and their fixed releases.",
+      "item_ids": [
+        "php-session-files"
+      ]
+    }
+  ],
   "featured_item_ids": [
     "freeswitch-116779",
     "seamless-donations-141091",
@@ -763,6 +771,205 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "php-session-files",
+      "product": "PHP session handling (and Cisco products that bundle PHP)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "PHP rates CVE-2026-126714 Critical (CVSS 4.0 9.2) and its EPSS is 0.316, but it needs specific conditions, no exploitation is reported and it is not in CISA KEV, so it is a fix to schedule.",
+      "cves": [
+        "CVE-2026-126714"
+      ],
+      "affected": "PHP before 8.2.36, 8.3.0 before 8.3.37, 8.4.0 before 8.4.28, and 8.5.0 before 8.5.13, when using the default files session save handler. Cisco lists Expressway Series, Expressway Select Series, Duo Access Gateway and Ultra-Reliable Wireless Backhaul (URWB) Unified Industrial Wireless Software as affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "PHP",
+          "version": "8.2.36",
+          "platform": null,
+          "branch": "8.2",
+          "cves": [
+            "CVE-2026-126714"
+          ],
+          "source_ids": [
+            "php-ghsa"
+          ]
+        },
+        {
+          "component": "PHP",
+          "version": "8.3.37",
+          "platform": null,
+          "branch": "8.3",
+          "cves": [
+            "CVE-2026-126714"
+          ],
+          "source_ids": [
+            "php-ghsa"
+          ]
+        },
+        {
+          "component": "PHP",
+          "version": "8.4.28",
+          "platform": null,
+          "branch": "8.4",
+          "cves": [
+            "CVE-2026-126714"
+          ],
+          "source_ids": [
+            "php-ghsa"
+          ]
+        },
+        {
+          "component": "PHP",
+          "version": "8.5.13",
+          "platform": null,
+          "branch": "8.5",
+          "cves": [
+            "CVE-2026-126714"
+          ],
+          "source_ids": [
+            "php-ghsa"
+          ]
+        },
+        {
+          "component": "Cisco Duo Access Gateway",
+          "version": "3.3.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-126714"
+          ],
+          "source_ids": [
+            "cisco-sa-phpaftershell"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-126714 (\"phpAfterShell\") is a flaw in PHP's default files session handler: an interrupted session write can leave a mix of old and new session data, which can let attacker-influenced session data be read back as objects and, with a suitable gadget chain in the application, run code as the PHP worker. PHP fixed it on 19 Nov in the same releases that fix the PHP-FPM flaw in the 28 Nov edition. Cisco's advisory, updated 1 Dec, lists affected products: Duo Access Gateway is fixed in 3.3.0, while Expressway's fix (X15.5.23) and URWB's fixes are scheduled, with no workarounds. Cisco and PHP report no exploitation; it is not in CISA KEV.",
+      "action": "Upgrade PHP to 8.2.36, 8.3.37, 8.4.28 or 8.5.13 or later on your branch (or your distribution's patched package). Upgrade Cisco Duo Access Gateway to 3.3.0 or later, and plan Expressway upgrades for X15.5.23 or later when Cisco releases it.",
+      "steps": [
+        "Upgrade PHP to 8.2.36, 8.3.37, 8.4.28 or 8.5.13 or later on your branch, or install your distribution's patched PHP package, then restart PHP.",
+        "Until you can upgrade, PHP suggests disabling session.upload_progress.enabled if you do not need it and limiting the untrusted data stored in sessions; this reduces exposure but is not a fix.",
+        "Cisco Duo Access Gateway: upgrade to 3.3.0 or later.",
+        "Cisco Expressway and Expressway Select: Cisco lists X15.5.23 (expected December 2026) as the fixed release under bug CSCwx94499 and says there are no workarounds; upgrade when it ships.",
+        "Cisco URWB Unified Industrial Wireless Software: Cisco lists 26.2.1b (expected December 2026) and 27.1.1 (expected March 2027) under bug CSCwx94501; upgrade when available."
+      ],
+      "gaps": "Cisco's Expressway and URWB fixed releases are future-dated in the advisory and were not yet released when checked. Distribution PHP package versions were not checked. FIRST EPSS dated 2026-12-01. CISA KEV catalogVersion 2026.11.30 checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-126714",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-126714",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-126714",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "PHP Group (security@php.net)",
+          "source_ids": [
+            "php-ghsa"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-126714",
+          "probability": 0.316,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "php-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp",
+          "label": "PHP advisory GHSA-fm2m-fjf5-v3cp",
+          "checked_at": "2026-12-01T17:33:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "php-releases",
+          "kind": "vendor_advisory",
+          "url": "https://www.php.net/releases/",
+          "label": "PHP releases",
+          "checked_at": "2026-12-01T17:33:00Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cisco-sa-phpaftershell",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe",
+          "label": "Cisco SA cisco-sa-phpaftershell-nov-2026-kT9pL4Xe (v1.2)",
+          "checked_at": "2026-12-01T17:33:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "nvd-126714",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126714",
+          "label": "NVD CVE-2026-126714",
+          "checked_at": "2026-12-01T17:33:00Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T17:33:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-01T17:33:00Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
