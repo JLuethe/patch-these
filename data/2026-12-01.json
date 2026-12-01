@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-30",
   "coverage_end": "2026-12-01",
   "published_at": "2026-12-01T14:07:53Z",
-  "updated_at": "2026-12-01T22:04:20Z",
+  "updated_at": "2026-12-01T23:14:35Z",
   "corrections": [
     {
       "at": "2026-12-01T17:33:18Z",
@@ -32,6 +32,13 @@
         "hpe-central-on-prem-137285",
         "abb-edgenius-18377",
         "deno-sandbox-escape-deno2shell"
+      ]
+    },
+    {
+      "at": "2026-12-01T23:14:35Z",
+      "summary": "Feed wake: added Palo Alto Networks Idira on-premises products (Java CVE-2026-114938) as Act soon with the vendor's fixed releases; Palo Alto Networks says PAN-OS is not affected.",
+      "item_ids": [
+        "paloalto-idira-java-114938"
       ]
     }
   ],
@@ -1033,6 +1040,190 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paloalto-idira-java-114938",
+      "product": "Palo Alto Networks Idira on-premises products (Java CVE-2026-114938)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Palo Alto Networks lists fixed releases for four on-premises Idira products that ship the Java runtime affected by CVE-2026-114938 (vendor CVSS 4.0 9.2, suggested urgency moderate) and is not aware of exploitation; CISA KEV does not list the CVE.",
+      "cves": [
+        "CVE-2026-114938"
+      ],
+      "affected": "Idira Privilege Threat Analytics 15.2 before 15.2.3, all 15.0 releases, and 14.6 before 14.6.4; Idira Remote Access Connector before 1.1.1002202; Remote Access Connector CLI before 1.1.3701; Secure Access with an HTML5 Gateway (On-Prem) 15.0 before 15.0.3.21 and 15.2 before 15.2.2.17. Palo Alto Networks says PAN-OS products (PA-Series, VM-Series, Panorama, WF-500-B, PAN-DB private cloud) are not affected, and its SaaS products need no customer action.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Idira Privilege Threat Analytics",
+          "version": "15.2.3",
+          "platform": null,
+          "branch": "15.2",
+          "cves": [
+            "CVE-2026-114938"
+          ],
+          "source_ids": [
+            "panw-cve-2026-114938"
+          ]
+        },
+        {
+          "component": "Idira Privilege Threat Analytics",
+          "version": "15.2.3",
+          "platform": null,
+          "branch": "15.0",
+          "cves": [
+            "CVE-2026-114938"
+          ],
+          "source_ids": [
+            "panw-cve-2026-114938"
+          ]
+        },
+        {
+          "component": "Idira Privilege Threat Analytics",
+          "version": "14.6.4",
+          "platform": null,
+          "branch": "14.6",
+          "cves": [
+            "CVE-2026-114938"
+          ],
+          "source_ids": [
+            "panw-cve-2026-114938"
+          ]
+        },
+        {
+          "component": "Idira Remote Access Connector",
+          "version": "1.1.1002202",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-114938"
+          ],
+          "source_ids": [
+            "panw-cve-2026-114938"
+          ]
+        },
+        {
+          "component": "Idira Remote Access Connector CLI",
+          "version": "1.1.3701",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-114938"
+          ],
+          "source_ids": [
+            "panw-cve-2026-114938"
+          ]
+        },
+        {
+          "component": "Idira Secure Access with an HTML5 Gateway (On-Prem)",
+          "version": "15.0.3.21",
+          "platform": null,
+          "branch": "15.0",
+          "cves": [
+            "CVE-2026-114938"
+          ],
+          "source_ids": [
+            "panw-cve-2026-114938"
+          ]
+        },
+        {
+          "component": "Idira Secure Access with an HTML5 Gateway (On-Prem)",
+          "version": "15.2.2.17",
+          "platform": null,
+          "branch": "15.2",
+          "cves": [
+            "CVE-2026-114938"
+          ],
+          "source_ids": [
+            "panw-cve-2026-114938"
+          ]
+        }
+      ],
+      "summary": "Palo Alto Networks' portfolio status for the Java HotSpot Base64 decoder flaw CVE-2026-114938 (covered as Java SE / OpenJDK in the 25 November edition) names four on-premises Idira products as affected and lists fixed releases; an out-of-bounds heap write in affected Java runtimes on x86-64 CPUs with AVX-512 VBMI can lead to remote code execution when an application decodes untrusted Base64 input. FIRST EPSS is 0.73 (1 December 2026).",
+      "action": "Upgrade each affected Idira on-premises product to the vendor's fixed release or later; PAN-OS firewalls and Panorama need no action for this CVE.",
+      "steps": [
+        "Remote Access Connector: upgrade to 1.1.1002202 or later.",
+        "Remote Access Connector CLI: upgrade to 1.1.3701 or later.",
+        "Secure Access with an HTML5 Gateway (On-Prem) 15.2.0 through 15.2.2.16: upgrade to 15.2.2.17 or later.",
+        "Secure Access with an HTML5 Gateway (On-Prem) 15.0.0 through 15.0.3.20: upgrade to 15.0.3.21 or 15.2.2.17 or later.",
+        "Privilege Threat Analytics 15.2.0 through 15.2.2: upgrade to 15.2.3 or later.",
+        "Privilege Threat Analytics 15.0: upgrade to 15.2.3 or later.",
+        "Privilege Threat Analytics 14.6.0 through 14.6.3: upgrade to 14.6.4 or 15.2.3 or later."
+      ],
+      "gaps": "Palo Alto Networks lists no workaround. Custom or third-party Java applications that integrate with Palo Alto Networks products stay the customer's responsibility to update.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-114938",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-114938",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "Palo Alto Networks",
+          "source_ids": [
+            "panw-cve-2026-114938"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-114938",
+          "probability": 0.72539,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "panw-cve-2026-114938",
+          "kind": "vendor_advisory",
+          "url": "https://security.paloaltonetworks.com/CVE-2026-114938",
+          "label": "Palo Alto Networks: CVE-2026-114938 Portfolio Status (updated 2026-12-01)",
+          "checked_at": "2026-12-01T23:14:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T23:14:35Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-114938",
+          "label": "FIRST EPSS, 2026-12-01",
+          "checked_at": "2026-12-01T23:14:35Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
