@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-29",
   "coverage_end": "2026-11-30",
   "published_at": "2026-11-30T14:01:52Z",
-  "updated_at": "2026-12-01T00:18:10Z",
+  "updated_at": "2026-12-01T04:14:36Z",
   "corrections": [
     {
       "at": "2026-11-30T17:54:28Z",
@@ -24,6 +24,14 @@
       "summary": "Added Traefik ForwardAuth advisory GHSA-hrpp-p4fc-wwf8 (NTLM/Negotiate identity reuse) as a verified Act soon item: upgrade to 2.11.60 or 3.7.16 or later.",
       "item_ids": [
         "traefik-forwardauth"
+      ]
+    },
+    {
+      "at": "2026-12-01T04:14:36Z",
+      "summary": "Added verified Act soon items from new GitHub advisories: cross-spawn GHSA-ghv9-86vm-4v8m (CVE-2026-137199, Windows batch-file command injection; upgrade to 7.1.0 or 6.0.7 or later) and React Router GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj (CVE-2026-139995, CVE-2026-139996; upgrade to 7.18.5 or 8.5.1 or later).",
+      "item_ids": [
+        "cross-spawn-137199",
+        "react-router-139995"
       ]
     }
   ],
@@ -1917,6 +1925,259 @@
           "checked_at": "2026-12-01T00:16:10Z",
           "supports": [
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-spawn-137199",
+      "product": "cross-spawn (npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "GitHub rates GHSA-ghv9-86vm-4v8m (CVE-2026-137199) Critical (CVSS 4.0 9.2): on Windows, untrusted arguments passed through cross-spawn to a batch file can run commands; fixed releases are available and no exploitation is documented.",
+      "cves": [
+        "CVE-2026-137199"
+      ],
+      "affected": "npm cross-spawn 7.0.0 up to (not including) 7.1.0, and versions before 6.0.7, on Windows when commands run through cmd.exe (batch files such as .bat or .cmd).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "cross-spawn",
+          "version": "7.1.0",
+          "platform": "Windows",
+          "branch": "7.x",
+          "cves": [
+            "CVE-2026-137199"
+          ],
+          "source_ids": [
+            "cross-spawn-ghsa-ghv9"
+          ]
+        },
+        {
+          "component": "cross-spawn",
+          "version": "6.0.7",
+          "platform": "Windows",
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-137199"
+          ],
+          "source_ids": [
+            "cross-spawn-ghsa-ghv9"
+          ]
+        }
+      ],
+      "summary": "cross-spawn, a widely used npm library for launching child processes, published GHSA-ghv9-86vm-4v8m (CVE-2026-137199) on 30 Nov. On Windows its escaping for batch files run through cmd.exe was incomplete outside npm's own node_modules/.bin shims, so an application that passes untrusted input as arguments to such a command can be made to run other commands. Other platforms are not described as affected. No exploitation is documented.",
+      "action": "Upgrade cross-spawn to 7.1.0 or later (or 6.0.7 or later on the 6.x line), including copies pulled in as transitive dependencies, in anything that runs on Windows.",
+      "steps": [
+        "Find every cross-spawn copy in your Windows-facing projects and tools (for example with npm ls cross-spawn).",
+        "Update to 7.1.0 or later, or 6.0.7 or later on 6.x, refreshing lockfiles so transitive copies move too.",
+        "Review code that passes user-controlled arguments to spawned batch files or shims."
+      ],
+      "gaps": "FIRST EPSS had no record yet for CVE-2026-137199 when queried. The feed row also listed related older CVE ids (CVE-2024-36138, CVE-2024-24576) that GitHub's advisory record does not list as identifiers for this advisory, so they are not included here.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-137199",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137199",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-137199",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "cross-spawn-ghsa-ghv9"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cross-spawn-ghsa-ghv9",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "label": "GitHub advisory GHSA-ghv9-86vm-4v8m (cross-spawn)",
+          "checked_at": "2026-12-01T04:14:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T04:14:36Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react-router-139995",
+      "product": "React Router (npm react-router)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "GitHub rates both React Router advisories High: CVE-2026-139995 lets unauthenticated requests exhaust server resources (CVSS 3.1 7.5) and CVE-2026-139996 is a prototype pollution in data deserialization (CVSS 3.1 7.4); the same releases fix both and no exploitation is documented.",
+      "cves": [
+        "CVE-2026-139995",
+        "CVE-2026-139996"
+      ],
+      "affected": "npm react-router 7.0.0 up to (not including) 7.18.5 and 8.0.0 up to (not including) 8.5.1. CVE-2026-139995 affects Framework Mode with server-side rendering and lazy route discovery, plus the unstable RSC Data and RSC Framework modes; CVE-2026-139996 affects Framework Mode.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "react-router",
+          "version": "7.18.5",
+          "platform": null,
+          "branch": "7.x",
+          "cves": [
+            "CVE-2026-139995",
+            "CVE-2026-139996"
+          ],
+          "source_ids": [
+            "react-router-ghsa-2rq8",
+            "react-router-ghsa-qhgm"
+          ]
+        },
+        {
+          "component": "react-router",
+          "version": "8.5.1",
+          "platform": null,
+          "branch": "8.x",
+          "cves": [
+            "CVE-2026-139995",
+            "CVE-2026-139996"
+          ],
+          "source_ids": [
+            "react-router-ghsa-2rq8",
+            "react-router-ghsa-qhgm"
+          ]
+        }
+      ],
+      "summary": "React Router published two advisories on 30 Nov. GHSA-2rq8-3rm6-2w8f (CVE-2026-139995): apps doing server-side route discovery can be pushed into excessive resource use by crafted requests, a denial of service. GHSA-qhgm-jj2j-75wj (CVE-2026-139996): its vendored turbo-stream deserializer allowed prototype pollution when an attacker can influence serialized data. Apps using React Router only as a client-side library in Declarative or Data mode are not described as affected. No exploitation is documented.",
+      "action": "Upgrade react-router to 7.18.5 or later on v7, or 8.5.1 or later on v8, for any app using Framework Mode or the RSC modes.",
+      "gaps": "FIRST EPSS had no record yet for CVE-2026-139995 or CVE-2026-139996 when queried.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-139995",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-139996",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-139995",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-139996",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139995",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "react-router-ghsa-2rq8"
+          ]
+        },
+        {
+          "cve": "CVE-2026-139996",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "react-router-ghsa-qhgm"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "react-router-ghsa-2rq8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f",
+          "label": "GitHub advisory GHSA-2rq8-3rm6-2w8f (React Router DoS)",
+          "checked_at": "2026-12-01T04:14:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "react-router-ghsa-qhgm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj",
+          "label": "GitHub advisory GHSA-qhgm-jj2j-75wj (React Router prototype pollution)",
+          "checked_at": "2026-12-01T04:14:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T04:14:36Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
