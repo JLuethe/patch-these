@@ -4,13 +4,25 @@
   "coverage_start": "2026-11-30",
   "coverage_end": "2026-12-01",
   "published_at": "2026-12-01T14:07:53Z",
-  "updated_at": "2026-12-01T17:33:18Z",
+  "updated_at": "2026-12-01T17:58:12Z",
   "corrections": [
     {
       "at": "2026-12-01T17:33:18Z",
       "summary": "Feed wake: added a verified Act soon item for the PHP session-file flaw CVE-2026-126714 (phpAfterShell), with Cisco's updated advisory listing affected Expressway, Duo Access Gateway and URWB products and their fixed releases.",
       "item_ids": [
         "php-session-files"
+      ]
+    },
+    {
+      "at": "2026-12-01T17:58:12Z",
+      "summary": "10 AM PT social scan: added early signals (not yet verified) for ZITADEL Login V2 (CVE-2026-140409), Adobe Connect (CVE-2026-121352), Oracle APEX/ORDS (CVE-2026-114849), Mirth Connect/BridgeLink (CVE-2026-128050), PraisonAI (CVE-2026-140348) and Joomla! (CVE-2026-133347).",
+      "item_ids": [
+        "zitadel-login-v2-140409",
+        "adobe-connect-121352",
+        "oracle-apex-ords-114849",
+        "mirth-connect-128050",
+        "praisonai-140348",
+        "joomla-cms-133347"
       ]
     }
   ],
@@ -198,6 +210,444 @@
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
           "checked_at": "2026-12-01T14:03:49Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zitadel-login-v2-140409",
+      "product": "ZITADEL identity platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-140409 as an unauthenticated account takeover in ZITADEL Login V2, rated CVSS 9.1, in an identity provider that guards other apps.",
+      "cves": [
+        "CVE-2026-140409"
+      ],
+      "affected": "Per posts: ZITADEL 4.x Login V2 before 4.20.3.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on X and Bluesky say CVE-2026-140409 is a missing-authentication flaw in ZITADEL's Login V2 that lets an unauthenticated attacker take over accounts, rated CVSS 9.1, and that 4.20.3 fixes it along with two lower-rated Login V2 flaws. CISA KEV does not list the CVE. FIRST EPSS returned no score yet.",
+      "action": "Check whether you run self-hosted ZITADEL with Login V2, and confirm the fixed release in ZITADEL's own security advisory.",
+      "gaps": "No ZITADEL advisory or NVD record was read this run; the fixed version 4.20.3 and the affected range come only from posts. KEV looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-140409",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-140409",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "zitadel-login-v2-140409-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnow/status/2127795460328898784",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "zitadel-login-v2-140409-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/euvd-bot.bsky.social/post/3n3mqbcj7up2j",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T17:57:11Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adobe-connect-121352",
+      "product": "Adobe Connect",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post cites NVD rating CVE-2026-121352 in Adobe Connect CVSS 10.0, an incorrect-authorization flaw leading to privilege escalation.",
+      "cves": [
+        "CVE-2026-121352"
+      ],
+      "affected": "Per posts: Adobe Connect (versions not stated in the posts read).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A vulnerability-feed post on X says CVE-2026-121352 is an incorrect-authorization flaw in Adobe Connect that could lead to privilege escalation, with a CVSS 3.1 score of 10.0 attributed to NVD. CISA KEV does not list the CVE. FIRST EPSS (2026-12-01): CVE-2026-121352 0.89%.",
+      "action": "Check whether your organization runs on-premises Adobe Connect and look for Adobe's security bulletin for this CVE.",
+      "gaps": "No Adobe security bulletin or NVD record was read this run; affected versions, fixed versions and the score are unconfirmed. KEV looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-121352",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-121352",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "adobe-connect-121352-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/CVEStormSiren/status/2127765556761862355",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T17:57:11Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oracle-apex-ords-114849",
+      "product": "Oracle APEX and ORDS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post says two CVSS 9.8 flaws in Oracle APEX, one also in ORDS, allow unauthenticated takeover of APEX over HTTPS.",
+      "cves": [
+        "CVE-2026-114849"
+      ],
+      "affected": "Per posts: Oracle APEX, and ORDS for one of the two flaws (versions not stated in the post read).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A Mastodon post says Oracle APEX has two CVSS 9.8 flaws, including CVE-2026-114849 and one that also affects Oracle REST Data Services (ORDS), that let an unauthenticated attacker take over APEX over HTTPS, and that they are not known to be exploited. CISA KEV does not list CVE-2026-114849. FIRST EPSS (2026-12-01): CVE-2026-114849 0.50%.",
+      "action": "Check whether you run Oracle APEX or ORDS reachable over HTTPS, and look up Oracle's advisory for the affected and fixed versions.",
+      "gaps": "No Oracle advisory or NVD record was read this run; the second CVE id, affected versions and the fix are unconfirmed. KEV looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-114849",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-114849",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "oracle-apex-ords-114849-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@errorbudget/117711792955276996",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T17:57:11Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mirth-connect-128050",
+      "product": "NextGen Mirth Connect, BridgeLink and related integration engines",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts say a CISA advisory dated 1 December lists CVE-2026-128050 (CVSS 9.8) in healthcare integration engines left on default settings.",
+      "cves": [
+        "CVE-2026-128050",
+        "CVE-2026-128061"
+      ],
+      "affected": "Per posts: NextGen Mirth Connect, BridgeLink and a related open-source fork (versions not stated in the posts read).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Bluesky posts say a CISA advisory dated 1 December lists three CVEs, led by CVE-2026-128050 (CVSS 9.8), that could let an attacker run scripts through exposed API ports on NextGen Mirth Connect, BridgeLink and a related product left with default credentials; a second id named is CVE-2026-128061. The posts say CISA has no reports of public exploitation. CISA KEV does not list either CVE. FIRST EPSS returned no score yet.",
+      "action": "Check whether you run Mirth Connect or BridgeLink, make sure default credentials are changed and the API port is not exposed, and read CISA's advisory for fixed versions.",
+      "gaps": "The CISA advisory itself was not read this run; the third CVE id, affected and fixed versions are unconfirmed. KEV looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-128050",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-128061",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-128050",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128061",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mirth-connect-128050-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/malice.ai/post/3n3mpx7xba5ka",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "mirth-connect-128050-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cyfar.ca/post/3n3mpwq6hqx2g",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T17:57:11Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "praisonai-140348",
+      "product": "PraisonAI (AI agent framework)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-140348 as an unauthenticated authentication bypass in PraisonAI's API, rated CVSS 9.3, that can run agents.",
+      "cves": [
+        "CVE-2026-140348"
+      ],
+      "affected": "Per posts: PraisonAI before 0.3.155.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on X say CVE-2026-140348 is an authentication bypass in PraisonAI before 0.3.155 that lets an unauthenticated remote attacker reach protected API handlers, read configuration, create sessions and run agents, rated CVSS 4.0 9.3 by VulnCheck, with 0.3.155 named as the fix. CISA KEV does not list the CVE. FIRST EPSS returned no score yet.",
+      "action": "Check whether you run a PraisonAI server reachable from untrusted networks, and confirm the fixed release in the project's advisory.",
+      "gaps": "No PraisonAI advisory or NVD record was read this run; the fixed version comes only from posts. KEV looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-140348",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-140348",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "praisonai-140348-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnow/status/2127780360821920056",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "praisonai-140348-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnew/status/2127788870506840544",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T17:57:11Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joomla-cms-133347",
+      "product": "Joomla! CMS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts say CVE-2026-133347 in Joomla! core, rated 9.4, affects 5.x and 6.x through current releases.",
+      "cves": [
+        "CVE-2026-133347"
+      ],
+      "affected": "Per posts: Joomla! 1.5.0 through 5.4.11 and 6.0.0 through 6.2.1.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Bluesky and X posts say CVE-2026-133347 affects Joomla! CMS 1.5.0 up to 5.4.11 and 6.0.0 up to 6.2.1: the file cache mishandles a safety tag and strips it from cached data. One post rates it 9.4. The posts read do not name a fixed release. CISA KEV does not list the CVE. FIRST EPSS returned no score yet.",
+      "action": "Check whether you run Joomla! and watch the Joomla! security announcements for this CVE and its fixed release.",
+      "gaps": "No Joomla! security announcement or NVD record was read this run; impact, score and fixed versions are unconfirmed. KEV looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-133347",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-133347",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "joomla-cms-133347-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3mrka5t452r",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "joomla-cms-133347-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/echelongraph/status/2127811065274581386",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T17:57:11Z",
           "supports": [
             "kev"
           ]
