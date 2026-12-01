@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-29",
   "coverage_end": "2026-11-30",
   "published_at": "2026-11-30T14:01:52Z",
-  "updated_at": "2026-12-01T04:14:36Z",
+  "updated_at": "2026-12-01T06:00:13Z",
   "corrections": [
     {
       "at": "2026-11-30T17:54:28Z",
@@ -32,6 +32,25 @@
       "item_ids": [
         "cross-spawn-137199",
         "react-router-139995"
+      ]
+    },
+    {
+      "at": "2026-12-01T06:00:13Z",
+      "summary": "Added verified Act now items: Rejetto HFS CVE-2026-61500 and TYPO3 CVE-2026-125160 (both added to CISA KEV on 2026-11-30) and Movable Type CVE-2026-125615 (exploited, per JPCERT/CC and Six Apart). Added early signals for an OpenShift privilege escalation (CVE-2026-140094), a public PoC for the Windows LDAP signing bypass CVE-2026-70229, and FreeIPA, 389 Directory Server, Vite, Linux USB (usb2shell), Pion DTLS, PyTables, GPT-SoVITS and Docker Sandboxes flaws.",
+      "item_ids": [
+        "rejetto-hfs-61500",
+        "typo3-form-125160",
+        "movable-type-125615",
+        "openshift-140094",
+        "windows-ldap-signing-70229",
+        "freeipa-108122",
+        "389-ds-115422",
+        "vite-140097",
+        "linux-usb2shell-98232",
+        "pion-dtls-135388",
+        "pytables-134019",
+        "gpt-sovits-140281",
+        "docker-sandboxes-136998"
       ]
     }
   ],
@@ -2176,6 +2195,1402 @@
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
           "checked_at": "2026-12-01T04:14:36Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rejetto-hfs-61500",
+      "product": "Rejetto HTTP File Server (HFS)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-61500 to the KEV catalog on 2026-11-30, and GreyNoise reports it was used in an intrusion campaign against Check Point management servers.",
+      "cves": [
+        "CVE-2026-61500"
+      ],
+      "affected": "HFS 3.0.0 through 3.2.0.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "HFS",
+          "version": "3.2.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-61500"
+          ],
+          "source_ids": [
+            "nvd-61500"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-61500 in Rejetto HTTP File Server 3.0.0 through 3.2.0 lets an unauthenticated attacker recover the session-cookie signing key from predictable values in login responses, forge an administrator session and run code through the server_code setting. CISA added it to the KEV catalog on 2026-11-30 with a 2026-12-03 federal due date and points to the HFS 3.2.1 release as the fix. GreyNoise reports an actor exploited an HFS server with this flaw as part of an intrusion campaign against Check Point Security Management servers. The newest HFS release is 3.4.2, published 2026-11-24 as an important security update. VulnCheck rates it CVSS 4.0 9.3; FIRST EPSS is 0.02274.",
+      "action": "Update HFS to 3.4.2 or later (3.2.1 is the first fixed release), and keep its admin interface off the internet.",
+      "steps": [
+        "Update Rejetto HFS to 3.4.2 or later.",
+        "If the server was exposed while on 3.0.0 to 3.2.0, review its configuration (including server_code) and accounts for changes you did not make, since CISA flags this entry for forensic triage."
+      ],
+      "gaps": "HFS release 3.2.1 notes were not read; the fix version comes from CISA KEV and NVD. The 3.4.2 recommendation is the newest release on the HFS GitHub releases list.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "greynoise"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-61500",
+            "status": "confirmed",
+            "source_ids": [
+              "greynoise"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-61500",
+          "listed": true,
+          "date_added": "2026-11-30",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-61500",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "nvd-61500"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-61500",
+          "probability": 0.02274,
+          "score_date": "2026-11-30",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvd-61500",
+          "kind": "government_alert",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+          "label": "NVD CVE-2026-61500",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "hfs-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rejetto/hfs/releases",
+          "label": "Rejetto HFS releases",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "action",
+            "fixes"
+          ]
+        },
+        {
+          "id": "greynoise",
+          "kind": "researcher_report",
+          "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+          "label": "GreyNoise intrusion-campaign report",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-11-30",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "rejetto-hfs-61500-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/PrecursorUK/status/2127562884850807236",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "rejetto-hfs-61500-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/phjournalctl/status/2127572534241485174",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typo3-form-125160",
+      "product": "TYPO3 CMS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-125160 to the KEV catalog on 2026-11-30, and TYPO3 says the flaw is actively exploited.",
+      "cves": [
+        "CVE-2026-125160"
+      ],
+      "affected": "TYPO3 CMS 10.0.0-10.4.62, 11.0.0-11.5.56, 12.0.0-12.4.51, 13.0.0-13.4.39 and 14.0.0-14.3.11 (Form Framework, ext:form).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "TYPO3 CMS",
+          "version": "14.3.12 LTS",
+          "platform": null,
+          "branch": "14.3",
+          "cves": [
+            "CVE-2026-125160"
+          ],
+          "source_ids": [
+            "typo3-sa-2026-029"
+          ]
+        },
+        {
+          "component": "TYPO3 CMS",
+          "version": "13.4.40 LTS",
+          "platform": null,
+          "branch": "13.4",
+          "cves": [
+            "CVE-2026-125160"
+          ],
+          "source_ids": [
+            "typo3-sa-2026-029"
+          ]
+        },
+        {
+          "component": "TYPO3 CMS",
+          "version": "12.4.52 ELTS",
+          "platform": null,
+          "branch": "12.4",
+          "cves": [
+            "CVE-2026-125160"
+          ],
+          "source_ids": [
+            "typo3-sa-2026-029"
+          ]
+        },
+        {
+          "component": "TYPO3 CMS",
+          "version": "11.5.57 ELTS",
+          "platform": null,
+          "branch": "11.5",
+          "cves": [
+            "CVE-2026-125160"
+          ],
+          "source_ids": [
+            "typo3-sa-2026-029"
+          ]
+        },
+        {
+          "component": "TYPO3 CMS",
+          "version": "10.4.63 ELTS",
+          "platform": null,
+          "branch": "10.4",
+          "cves": [
+            "CVE-2026-125160"
+          ],
+          "source_ids": [
+            "typo3-sa-2026-029"
+          ]
+        }
+      ],
+      "summary": "TYPO3 advisory TYPO3-CORE-SA-2026-029 says that when storing a file uploaded through a form failed, TYPO3 showed the raw error message, revealing the hidden upload folder; attackers can then find the public URL of files they upload, which can lead to cross-site scripting where the upload folder lacks a restrictive Content-Security-Policy. TYPO3 says the flaw is actively exploited, and CISA added it to the KEV catalog on 2026-11-30 with a 2026-12-14 federal due date. TYPO3 suggests CVSS 4.0 6.3; FIRST EPSS is 0.00524.",
+      "action": "Update TYPO3 to 14.3.12 LTS or 13.4.40 LTS or later (12.4.52, 11.5.57 or 10.4.63 ELTS or later on those branches), and serve the form upload folder with a restrictive Content-Security-Policy.",
+      "steps": [
+        "Update TYPO3 to a fixed release on your branch: 14.3.12 LTS, 13.4.40 LTS, 12.4.52 ELTS, 11.5.57 ELTS or 10.4.63 ELTS, or later.",
+        "Make sure files in the form upload target folder are delivered with a restrictive Content-Security-Policy; the shipped fileadmin/.htaccess does this on Apache for the default storage, and nginx and other servers need manual configuration."
+      ],
+      "gaps": "The CVSS score is the vendor-suggested vector from the TYPO3 advisory.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "typo3-sa-2026-029"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-125160",
+            "status": "confirmed",
+            "source_ids": [
+              "typo3-sa-2026-029"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-125160",
+          "listed": true,
+          "date_added": "2026-11-30",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-125160",
+          "score": 6.3,
+          "version": "4.0",
+          "authority": "TYPO3",
+          "source_ids": [
+            "typo3-sa-2026-029"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-125160",
+          "probability": 0.00524,
+          "score_date": "2026-11-30",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "typo3-sa-2026-029",
+          "kind": "vendor_advisory",
+          "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029",
+          "label": "TYPO3-CORE-SA-2026-029",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "fixes",
+            "exploitation",
+            "cvss"
+          ]
+        },
+        {
+          "id": "typo3-packagist",
+          "kind": "vendor_advisory",
+          "url": "https://packagist.org/packages/typo3/cms-form",
+          "label": "typo3/cms-form releases on Packagist",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-11-30",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "typo3-form-125160-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/errorbudget.bsky.social/post/3n3l2lw5hte24",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "typo3-form-125160-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@errorbudget/117708370909018870",
+          "label": "Discussed on infosec.exchange",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "movable-type-125615",
+      "product": "Movable Type",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "JPCERT/CC says Six Apart has observed attacks exploiting CVE-2026-125615, an OS command injection in the Movable Type installation wizard.",
+      "cves": [
+        "CVE-2026-125615"
+      ],
+      "affected": "Movable Type 9.3.1 and earlier (9.3.x), 9.0.11 and earlier (9.0.x), 8.8.7 and earlier (8.8.x), including Advanced; Movable Type Premium 9.3.1 and earlier, 9.0.11 and earlier, and 2.19 and earlier (MT8 series). Six Apart says all unpatched versions from 3.3 on, including unsupported ones, are affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Movable Type",
+          "version": "9.3.2",
+          "platform": null,
+          "branch": "9.3",
+          "cves": [
+            "CVE-2026-125615"
+          ],
+          "source_ids": [
+            "mt-932-release",
+            "jpcert-at260036"
+          ]
+        },
+        {
+          "component": "Movable Type",
+          "version": "9.0.12",
+          "platform": null,
+          "branch": "9.0",
+          "cves": [
+            "CVE-2026-125615"
+          ],
+          "source_ids": [
+            "mt-932-release",
+            "jpcert-at260036"
+          ]
+        },
+        {
+          "component": "Movable Type",
+          "version": "8.8.8",
+          "platform": null,
+          "branch": "8.8",
+          "cves": [
+            "CVE-2026-125615"
+          ],
+          "source_ids": [
+            "mt-932-release",
+            "jpcert-at260036"
+          ]
+        }
+      ],
+      "summary": "Six Apart fixed CVE-2026-125615, an OS command injection in the Movable Type installation wizard (mt-wizard.cgi) that lets a remote attacker run OS commands with a crafted request; JPCERT/CC says it needs no authentication and that Six Apart has observed attacks exploiting it. Fixed releases are Movable Type 9.3.2, 9.0.12 and 8.8.8 (including Advanced and AWS AMI), and Movable Type Cloud was fixed on 2026-12-01. If you cannot update, Six Apart says to delete mt-wizard.cgi, which is only needed during installation. Six Apart has published guidance on checking for compromise. CISA KEV does not list it.",
+      "action": "Update Movable Type to 9.3.2, 9.0.12 or 8.8.8 or later on your branch; if you cannot update right away, delete mt-wizard.cgi.",
+      "steps": [
+        "Update to Movable Type 9.3.2, 9.0.12 or 8.8.8, or a later release on the same branch.",
+        "If you cannot update immediately, remove mt-wizard.cgi from the server.",
+        "Follow Six Apart's guidance to check whether the site was compromised."
+      ],
+      "gaps": "Fixed versions for Movable Type Premium were not listed in the sources read. No CVSS score was read from a primary source.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "jpcert-at260036"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-125615",
+            "status": "confirmed",
+            "source_ids": [
+              "jpcert-at260036"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-125615",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "jpcert-at260036",
+          "kind": "government_alert",
+          "url": "https://www.jpcert.or.jp/english/at/2026/at260036.html",
+          "label": "JPCERT/CC alert JPCERT-AT-2026-0036",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "fixes"
+          ]
+        },
+        {
+          "id": "mt-932-release",
+          "kind": "vendor_advisory",
+          "url": "https://movabletype.org/news/2026/12/mt-932-released.html",
+          "label": "Six Apart: Movable Type 9.3.2 / 9.0.12 / 8.8.8 released",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "movable-type-125615-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/jpcert/status/2127633716692521296",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "movable-type-125615-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@ssvc/117709375336899603",
+          "label": "Discussed on infosec.exchange",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openshift-140094",
+      "product": "Red Hat OpenShift Container Platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-140094 as a CVSS 9.9 privilege escalation that lets a user with template creation rights take over an OpenShift cluster.",
+      "cves": [
+        "CVE-2026-140094"
+      ],
+      "affected": "Per posts: Red Hat OpenShift Container Platform 4; exact versions not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say CVE-2026-140094 is an incomplete authorization check in OpenShift's TemplateInstance handling that lets a user with basic template creation rights claim admin group membership and take full control of the cluster, rated CVSS 9.9 in posts. CISA KEV does not list it, and FIRST EPSS had no score yet.",
+      "action": "If you run OpenShift 4, check Red Hat's advisory for CVE-2026-140094 and review who can create templates until you confirm the fixed openshift-apiserver release.",
+      "gaps": "No Red Hat advisory was read this run; affected and fixed versions and the CVSS rating come from posts. KEV was looked up (not listed); FIRST EPSS returned no score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-140094",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-140094",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "openshift-140094-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnow/status/2127641946046833123",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "openshift-140094-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127617610850185298",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-ldap-signing-70229",
+      "product": "Windows Server (LDAP signing)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts on X, Bluesky and infosec.exchange say SpecterOps released public proof-of-concept code, called LDAP Switcheroo, for CVE-2026-70229, a Windows LDAP signing bypass that the posts say enables NTLM.",
+      "cves": [
+        "CVE-2026-70229"
+      ],
+      "affected": "Per posts: Windows domain controllers; versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X, Bluesky and infosec.exchange say SpecterOps released public proof-of-concept code, called LDAP Switcheroo, for CVE-2026-70229, a Windows LDAP signing bypass that the posts say enables NTLM relay to domain takeover.",
+      "action": "Check that your domain controllers have Microsoft's update for CVE-2026-70229 and review Microsoft's guidance on LDAP signing and channel binding.",
+      "gaps": "No Microsoft advisory or SpecterOps write-up was read this run; affected versions and the fixing update are unconfirmed. KEV was looked up (not listed); no CVSS score was read.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-70229",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-70229",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-70229",
+          "probability": 0.00654,
+          "score_date": "2026-11-30",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "windows-ldap-signing-70229-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2127559613562446090",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "windows-ldap-signing-70229-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117708151050221697",
+          "label": "Discussed on infosec.exchange",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "windows-ldap-signing-70229-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3kxhnzdxm2g",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "windows-ldap-signing-70229-post-3",
+          "kind": "social_report",
+          "url": "https://x.com/__kokumoto/status/2127607803103895998",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-11-30",
+          "checked_at": "2026-12-01T06:00:13Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freeipa-108122",
+      "product": "FreeIPA",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts on X, Bluesky and infosec.exchange say Red Hat disclosed a batch of FreeIPA flaws, led by CVE-2026-108122 (rated CVSS 9.8 in the posts), which lets a remote attacker who knows a valid username a.",
+      "cves": [
+        "CVE-2026-108122",
+        "CVE-2026-107934",
+        "CVE-2026-90958",
+        "CVE-2026-109159"
+      ],
+      "affected": "Per posts: FreeIPA (Red Hat Identity Management); versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X, Bluesky and infosec.exchange say Red Hat disclosed a batch of FreeIPA flaws, led by CVE-2026-108122 (rated CVSS 9.8 in the posts), which lets a remote attacker who knows a valid username authenticate as that user via Samba NTLM pass-the-hash when NT hash generation is disabled. Posts also describe CVE-2026-107934, a host-to-domain-admin privilege escalation, CVE-2026-90958, and CVE-2026-109159, where a directory principal with only add-entry rights can go further.",
+      "action": "If you run FreeIPA or Red Hat Identity Management, check the Red Hat advisories for these CVEs and plan to apply updated packages when your distribution ships them.",
+      "gaps": "No Red Hat advisory or NVD record was read this run; affected versions, fixes and scores are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-108122",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-107934",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-90958",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-109159",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-108122",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-107934",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-90958",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-109159",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "freeipa-108122-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/cvedotnew/status/2127580745870856634",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "freeipa-108122-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/BreachBeacon/status/2127580034399371730",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "freeipa-108122-post-2",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117708489866048996",
+          "label": "Discussed on infosec.exchange",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "freeipa-108122-post-3",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3kyoua7qb2n",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T01:54:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "389-ds-115422",
+      "product": "389 Directory Server / Red Hat Directory Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts on X and infosec.exchange say CVE-2026-115422 is a critical flaw (CVSS 9.8 in the posts) in 389 Directory Server affecting Red Hat Directory Server 11 and other products, disclosed by Red Hat al.",
+      "cves": [
+        "CVE-2026-115422"
+      ],
+      "affected": "Per posts: Red Hat Directory Server 11 and other 389 Directory Server builds.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X and infosec.exchange say CVE-2026-115422 is a critical flaw (CVSS 9.8 in the posts) in 389 Directory Server affecting Red Hat Directory Server 11 and other products, disclosed by Red Hat alongside a batch of FreeIPA flaws. The posts give no technical detail.",
+      "action": "If you run 389 Directory Server or Red Hat Directory Server, check Red Hat's advisory for CVE-2026-115422 and watch for updated packages.",
+      "gaps": "No Red Hat advisory or NVD record was read this run; the flaw type, affected versions and fixes are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-115422",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-115422",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "389-ds-115422-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127579335800582512",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "389-ds-115422-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117708489866048996",
+          "label": "Discussed on infosec.exchange",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "389-ds-115422-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3l4bqdgtt23",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T01:54:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vite-140097",
+      "product": "Vite",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts on X and Bluesky say CVE-2026-140097 (CVSS 9.1 in the posts) lets an unauthenticated attacker run code through a Vite development server via the __vite-browser-external virtual module, mainly a .",
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "affected": "Per posts: Vite development servers; versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X and Bluesky say CVE-2026-140097 (CVSS 9.1 in the posts) lets an unauthenticated attacker run code through a Vite development server via the __vite-browser-external virtual module, mainly a risk when the dev server is exposed to a network.",
+      "action": "Check whether any Vite dev server is reachable beyond localhost, and review the Vite GitHub security advisory for the fixed versions.",
+      "gaps": "No Vite advisory was read this run; affected and fixed versions are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-140097",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-140097",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vite-140097-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/sotongshi/status/2127570090799603776",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "vite-140097-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/ozapon_jp/status/2127566742293745818",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "vite-140097-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n3kyniy7vy2u",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T01:54:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-usb2shell-98232",
+      "product": "Linux kernel (USB mass storage)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts on Bluesky, infosec.exchange and X say Drivesec researchers showed that a crafted USB device can run a command as root on Linux 6.5 and later during the kernel's automatic scan, with no mount or.",
+      "cves": [
+        "CVE-2026-98232"
+      ],
+      "affected": "Per posts: Linux 6.5 and later with USB mass storage support.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky, infosec.exchange and X say Drivesec researchers showed that a crafted USB device can run a command as root on Linux 6.5 and later during the kernel's automatic scan, with no mount or click, but it needs physical access to a USB port. Posts say CVE-2026-98232 is fixed in kernels 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3.",
+      "action": "Check that your Linux distribution has shipped a kernel update for CVE-2026-98232, and avoid plugging in untrusted USB storage devices.",
+      "gaps": "No kernel, distribution or Drivesec page was read this run; fixed versions are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-98232",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-98232",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "linux-usb2shell-98232-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@technotenshi/117708520746676272",
+          "label": "Discussed on infosec.exchange",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "linux-usb2shell-98232-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/technotenshi.bsky.social/post/3n3l4qf5zzc2e",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "linux-usb2shell-98232-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/chrmina/status/2127574723601289277",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T01:54:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pion-dtls-135388",
+      "product": "Pion DTLS (Go WebRTC library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts on X, Bluesky and infosec.exchange say CVE-2026-135388 (CVSS 9.1 in the posts) in Pion DTLS lets an attacker impersonate a peer without its private key, because the handshake did not check that .",
+      "cves": [
+        "CVE-2026-135388"
+      ],
+      "affected": "Per posts: pion/dtls v2.0.0 to 2.2.12 and v3.0.0 before 3.1.13.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X, Bluesky and infosec.exchange say CVE-2026-135388 (CVSS 9.1 in the posts) in Pion DTLS lets an attacker impersonate a peer without its private key, because the handshake did not check that the signature scheme matched the certificate key. Posts say v3 3.1.13 fixes it and the v2 branch has no fix.",
+      "action": "Check whether your Go services depend on github.com/pion/dtls and which major version, and review the GitHub advisory for fixed versions.",
+      "gaps": "No GitHub advisory was read this run; affected and fixed versions are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-135388",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-135388",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pion-dtls-135388-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/PrecursorUK/status/2127562776021229642",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "pion-dtls-135388-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117708464896889593",
+          "label": "Discussed on infosec.exchange",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "pion-dtls-135388-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3l3wo6w7x2p",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T01:54:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pytables-134019",
+      "product": "PyTables (tables on PyPI)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts on X say CVE-2026-134019 (CVSS 9.8 in the posts) in PyTables lets a crafted HDF5 file run code when certain attributes are read, because they are unpickled automatically, and that no fixed relea.",
+      "cves": [
+        "CVE-2026-134019"
+      ],
+      "affected": "Per posts: PyTables up to 3.11.1.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X say CVE-2026-134019 (CVSS 9.8 in the posts) in PyTables lets a crafted HDF5 file run code when certain attributes are read, because they are unpickled automatically, and that no fixed release is listed yet.",
+      "action": "Check whether your Python code uses PyTables to open HDF5 files from untrusted sources, and watch the PyTables GitHub advisory for a fix.",
+      "gaps": "No GitHub advisory was read this run; affected versions and fix status are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-134019",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-134019",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pytables-134019-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/PrecursorUK/status/2127562758983962735",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "pytables-134019-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/BreachBeacon/status/2127534184356835465",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T01:54:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpt-sovits-140281",
+      "product": "GPT-SoVITS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts on Bluesky and X say CVE-2026-140281 in the GPT-SoVITS voice tool lets an unauthenticated attacker get code execution by pointing the api.py /set_model endpoint at a crafted model file. Posts ra.",
+      "cves": [
+        "CVE-2026-140281"
+      ],
+      "affected": "Per posts: GPT-SoVITS through 20250606v2pro.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky and X say CVE-2026-140281 in the GPT-SoVITS voice tool lets an unauthenticated attacker get code execution by pointing the api.py /set_model endpoint at a crafted model file. Posts rate it CVSS 9.2 or 8.1.",
+      "action": "If you run GPT-SoVITS, make sure its API is not reachable from untrusted networks and check the project for a fix.",
+      "gaps": "No project advisory or CVE record was read this run; fix status is unknown. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-140281",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-140281",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "gpt-sovits-140281-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cvesentinel.bsky.social/post/7pwfm4oytkj5j",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "gpt-sovits-140281-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2127576493194715492",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "gpt-sovits-140281-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3kymhyqmv26",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T01:54:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-sandboxes-136998",
+      "product": "Docker Sandboxes",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts on Bluesky say CVE-2026-136998 in Docker Sandboxes lets a malicious AI agent kit steal developers' API keys, because runtime network access did not match the domains the operator approved.",
+      "cves": [
+        "CVE-2026-136998"
+      ],
+      "affected": "Per posts: Docker Sandboxes for AI agents; versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky say CVE-2026-136998 in Docker Sandboxes lets a malicious AI agent kit steal developers' API keys, because runtime network access did not match the domains the operator approved.",
+      "action": "If you use Docker Sandboxes for AI agents, check Docker's advisory for CVE-2026-136998 and only run agent kits you trust.",
+      "gaps": "No Docker advisory was read this run; affected and fixed versions are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-136998",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-136998",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "docker-sandboxes-136998-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/r-netsec.bsky.social/post/3n3kuv4v7na2i",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "docker-sandboxes-136998-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/arc-codex.com/post/3n3kuedovlf2n",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-01T01:54:20Z",
           "supports": [
             "kev"
           ]
