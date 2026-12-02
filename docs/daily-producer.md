@@ -6,13 +6,23 @@ Ordinary updates are committed straight to `main` by `scripts/publish_direct.py`
 
 ## Cadence
 
-Run about every 4 hours, at 6 AM, 10 AM, 2 PM, 6 PM and 10 PM America/Los_Angeles, every day. Keep each run short. History is still one dated page per calendar day. There are three kinds of run:
+Run every 2 hours, on the even hour America/Los_Angeles (12 AM, 2, 4, 6, 8, 10 AM, 12 PM, 2, 4, 6, 8, 10 PM), every day: twelve runs. Keep each run short. History is still one dated page per calendar day; the 2 AM run is normally the first change of the day and creates that day's file (the midnight run does too when it has something to publish). There are three kinds of run:
 
 | Run | What it does |
 | --- | --- |
-| **Social-only** (10 AM, 2 PM, 6 PM) | Scan X, Bluesky and Mastodon with `social/queries.json`, drop posts already handled with `scripts/seen_posts.py filter`, and publish new leads as early signals (or as verified items when a quick look finds a primary source). Do not read the feed cache or recheck older items, except to check a single lead. Publish with `--fast` when the edit is eligible. |
-| **Full** (6 AM, 10 PM) | The social scan first, then read the feed cache (`latest.json`, `kev-new.json`, `wake.json`, `status.json`), apply the cache-driven recheck rule, and promote early signals the cache or a primary source now confirms. The 6 AM run also does one full recheck of the latest edition's Act now and Act soon items when time allows. |
+| **Social-only** (every run except 6 AM and 10 PM) | Scan X, Bluesky and Mastodon with `social/queries.json`, drop posts already handled with `scripts/seen_posts.py filter`, and publish new leads as early signals (or as verified items when a quick look finds a primary source). Do not read the feed cache or recheck older items, except to check a single lead. Publish with `--fast` when the edit is eligible. |
+| **Full** (6 AM, 10 PM) | The social scan first, then read the feed cache (`latest.json`, `kev-new.json`, `wake.json`, `status.json`), apply the cache-driven recheck rule, and promote early signals the cache or a primary source now confirms. The 6 AM run also does one full recheck of the latest edition's Act now and Act soon items when time allows, and sends John the morning digest. |
 | **Feed wake** (any time) | Started by the feed workflow's webhook when `wake.json` has rows: a new CISA KEV entry, or a new advisory for a product covered in the last 7 days. Handle only those rows: add or update the matching item, promote a matching early signal, or publish a correction. No social scan and no other rechecks. If none of the rows matters to readers, publish nothing. |
+
+Messages to John: the 6 AM run sends the morning digest. Other runs message him only when they publish a verified or Act now item, publish a correction, or hit a failure (a failed publish, a failed query family two runs in a row, or the X budget running out).
+
+### X call budget
+
+The X tool allows 1,000 reads a day, reset at midnight UTC (4 PM Pacific). patch-these keeps its total under 800, leaving 200 for everything else:
+
+- Each scheduled run spends at most `x.max_calls_per_run` (55) calls: the family queries, the three watchlist queries and up to `x.backfill_pages_per_run` (8) backfill pages. Twelve runs is at most 660 a day.
+- `scripts/social_collect.py plan` trims the run to the ledger in `$PT_STATE_DIR/x-usage.json`: once today's count reaches `x.daily_cap - x.daily_reserve` (800 - 60 = 740), scheduled scans get no X pages. The 60 in reserve is for feed-wake runs (at most 5 X calls each) and one-off lookups.
+- `record` adds each row's pages to the ledger. Count any other X call with `social_collect.py spend --calls N --reason wake`. Every X tool reply ends with "N of 1000 today"; pass that number to `social_collect.py budget --remaining N` at the start of the run so the ledger matches X's own count.
 
 ## Focus
 
@@ -35,33 +45,40 @@ The main job of each run is finding new things on X, Bluesky and Mastodon, espec
 
 | Family | Terms |
 | --- | --- |
-| `zero_day` | `0day`, `"zero-day"`, `zeroday` |
+| `zero_day` (contextual) | `0day`, `"0-day"`, `"zero-day"`, `zeroday` |
 | `auth` | `"auth bypass"`, `"authentication bypass"`, `"authorization bypass"`, `"account takeover"` |
 | `execution` | `"remote code execution"`, `"unauthenticated RCE"`, `"command injection"`, `"SQL injection"` |
 | `file_request` | `"arbitrary file read"`, `"arbitrary file write"`, `"path traversal"`, `SSRF` |
 | `privilege` | `"privilege escalation"`, `"sandbox escape"`, `"container escape"` |
-| `exploitation` | `"suspected exploitation"`, `"exploitation attempts"`, `"actively exploited"`, `"in the wild"` |
-| `new_exploitability` | `"exploit released"`, `"public exploit"`, `"patch bypass"` |
+| `exploitation` | `"suspected exploitation"`, `"exploitation attempts"`, `"actively exploited"`, `"in the wild"`, `"exploited in the wild"`, `"mass exploitation"` |
+| `new_exploitability` (contextual) | `"exploit released"`, `"public exploit"`, `"patch bypass"`, `"PoC released"`, `"proof of concept"` |
 | `early_disclosure` (contextual) | `"CVE pending"`, `"no CVE"`, `unpatched`, `"vendor notified"` |
-| `advisory_allowance` | `"security advisory"`, two pages on X |
+| `advisory_allowance` | `"security advisory"`, one page on X |
+| `teaser` (contextual) | `"details soon"`, `"writeup soon"`, `"coordinated disclosure"`, `"responsible disclosure"`, `"disclosure timeline"`, `"pre-auth"`, `preauth` |
+| `scanning` (contextual) | `"scanning activity"`, `"mass scanning"`, `"exploitation activity"`, `honeypot`, `"started scanning"` |
 | `catchup` | bare `CVE`, with its own budget |
 
-Suspended on Bluesky (2026-11-27, John): `"in the wild"` is too noisy there, so the collector skips it via `bluesky.suspended_terms` in `social/queries.json`. It is still searched on X and Mastodon. Delete that entry to restore it.
+Suspended on Bluesky (2026-11-27, John): `"in the wild"` is too noisy there, so the collector skips it via `bluesky.suspended_terms` in `social/queries.json`. It is still searched on Mastodon. On X the exploitation query uses `"exploited in the wild"` instead (`omit_terms`): on 1 Dec bare `"in the wild"` returned 150 posts, 83 of them replies and none useful. Delete those entries to restore it.
+
+`teaser` finds researchers announcing a finding before the advisory ("details soon", "coordinated disclosure", a product name with "pre-auth"). `scanning` finds GreyNoise, Shadowserver, SANS ISC and honeypot operators reporting scanning for a flaw, often before it reaches KEV. Both are leads only: publish them as early signals, name no technique, and never repeat exploit details.
 
 These families find technical flaw descriptions even when a post has no CVE id and does not say "zero-day". `early_disclosure` terms are common outside security: on X the query also requires a security word nearby (`vulnerability`, `exploit`, `flaw`, `bug`, `security`, `CVE`, `patch`), and on every platform keep such a post only when it is about a software or hardware security flaw. `catchup` is the high-volume bare `CVE` query. It has its own page budget so it cannot use up the run before the rarer phrase families are read. Bare `breach`, `KEV` and `"patch now"` are no longer in the scan: they mostly found general incident news, KEV bots and patch reminders. New KEV entries still arrive through the feed cache and its wake.
 
-Rules for every platform: newest first (latest ordering), no engagement minimum, no CVE-year filter, and each query covers the window since its last checkpoint (the previous run) with 10 minutes of overlap. Each query has a page budget (`max_pages`, never more than 8). When the budget runs out before the window is covered, the query is **incomplete**; say so in the run notes rather than treating the window as read. A query is **ok** when it covered the window, **empty** when it covered the window and found nothing, and **failed** when the request failed.
+Rules for every platform: newest first (latest ordering), no engagement minimum, no CVE-year filter, and each query covers the window since its last checkpoint (the previous run) with 10 minutes of overlap. Each query has a page budget (`max_pages`, never more than `rules.page_ceiling`, 12). When the budget runs out before the window is covered, the query is **incomplete**; say so in the run notes rather than treating the window as read. The unread part (from the window start to the oldest post reached) is saved as a gap and read back by the next runs as a `@backfill` query, until it is read or older than `rules.gap_max_hours` (12). A query is **ok** when it covered the window, **empty** when it covered the window and found nothing, and **failed** when the request failed.
 
-- **X:** one `search_posts_all` call per page with `sort_order: recency`, `start_time` at the window start and 25 results per call. Each family is a single OR query (`x.queries[].query`); X supports OR and parentheses, so a family costs one call per page instead of one per term. `-is:retweet` drops plain reposts; it is not an engagement filter. Page with `next_token` up to the query's `max_pages`. The whole X scan, including the watchlist, is at most 45 pages, inside the 60-call run budget.
-- **Bluesky:** `app.bsky.feed.searchPosts` on `api.bsky.app` (the `public.api.bsky.app` host refuses search with HTTP 403), `sort=latest`, `limit=100`, `since` at the window start. Bluesky search does not support OR, so each family term is a simple query of its own: one page each, three for `catchup`.
-- **Mastodon, mastodon.social:** status search with the read-only `MASTODON_TOKEN` for each family term (one page of 40 each, two for `catchup`; unauthenticated search returns no statuses), plus the public hashtag timelines `#cve`, `#zeroday`, `#0day`, `#vulnerability` and `#securityadvisory`, two pages each. Those timelines include federated posts from infosec.exchange and other servers. `#infosec` is not in the primary scan: it is high volume and mostly general news. Skip accounts flagged as bots.
+- **X:** one `search_posts_all` call per page with `sort_order: recency`, `start_time` at the window start and 25 results per call. Each family is a single OR query (`x.queries[].query`); X supports OR and parentheses, so a family costs one call per page instead of one per term. `-is:retweet` drops plain reposts and `-is:reply` drops replies on the noisy families; neither is an engagement filter. Catchup (`CVE`) also drops the CVE-repost bots in `social/denylist.json` with `-from:` terms (`plan` adds them). Page with `next_token` up to the query's `max_pages`. The family queries take 36 pages and the watchlist 6, plus up to 8 backfill pages, inside the 55-call run cap.
+- **Bluesky:** `app.bsky.feed.searchPosts` on `api.bsky.app` (the `public.api.bsky.app` host refuses search with HTTP 403), `sort=latest`, `limit=100`, `since` at the window start. Bluesky search does not support OR, so each family term is a simple query of its own: one page each, four for `catchup`.
+- **Mastodon, mastodon.social:** status search with the read-only `MASTODON_TOKEN` for each family term (one page of 40 each, four for `catchup`; unauthenticated search returns no statuses). Search results are ordered by relevance, so the collector sends `min_id` (a status id built from the window start: milliseconds shifted left 16 bits) and gets only posts newer than the checkpoint. Plus the public hashtag timelines `#cve`, `#zeroday`, `#0day`, `#vulnerability`, `#securityadvisory`, `#exploit` and `#rce`, three pages each. Those timelines include federated posts from infosec.exchange and other servers. `#infosec` is not in the primary scan: it is high volume and mostly general news. Skip accounts flagged as bots.
 - **Mastodon, infosec.exchange:** without a token this server answers search with no statuses and tag timelines with HTTP 422, so read its public local timeline (`/api/v1/timelines/public?local=true`, up to 8 pages of 40) and keep posts that contain a family term or a CVE id. Never use the mastodon.social token on another server.
+- **Mastodon, hachyderm.io:** the same local-timeline read (4 pages of 40), filtered to family terms and CVE ids.
+
+Posts from the repost bots in `social/denylist.json` are dropped from catchup results on every platform; watchlist accounts are never dropped.
 
 ### Collecting and the run report
 
 `scripts/social_collect.py` runs the Bluesky and Mastodon side of the scan, including the watchlist, and keeps the run's state on the bot's machine under `$PT_STATE_DIR` (default `/workspace/pt-state`), never in the repository:
 
-- `social-checkpoints.json`: one checkpoint per query (for example `bluesky:auth:auth-bypass`, `mastodon.social:tag:cve`, `x:zero_day`). Each query's window starts at its checkpoint minus 10 minutes of overlap, or 4 hours back when it has none. The checkpoint moves to the run's start time after an ok, empty or incomplete query and stays put after a failed one, so the next run re-reads that window.
+- `social-checkpoints.json`: one checkpoint per query (for example `bluesky:auth:auth-bypass`, `mastodon.social:tag:cve`, `x:zero_day`). Each query's window starts at its checkpoint minus 10 minutes of overlap, or 4 hours back when it has none. The checkpoint moves to the run's start time after an ok, empty or incomplete query and stays put after a failed one, so the next run re-reads that window. An incomplete query also stores its unread part under `gaps`; the next runs read it back with `<id>@backfill` (Bluesky and Mastodon automatically, X through `plan`), and a gap is dropped once read or when older than 12 hours.
 - `social-candidates.json`: the candidate posts, newest first and deduplicated across queries, each with its `url`, `platform`, `author`, `created_at`, a short `text`, the `queries` and `families` that found it, and `watchlist`. Feed it straight to `seen_posts.py filter --file`.
 - `social-report.json`: one row per query with `state` (ok, empty, incomplete or failed), `pages` and `max_pages`, `posts` read, `kept`, `window_start`, `oldest_reached` and `error`, plus `totals` and the candidate count.
 
@@ -71,20 +88,29 @@ X is searched by the routine with its own tool, and recorded in the same report:
 
 ```bash
 python scripts/social_collect.py collect                 # Bluesky + Mastodon + their watchlists (about 2 minutes)
-python scripts/social_collect.py plan                    # X queries with start_time and max_pages, including x:watchlist
-# for each X plan row: search_posts_all(query, start_time, sort_order=recency, max_results=25), page with next_token up to max_pages, then
+python scripts/social_collect.py budget --remaining 912     # sync the X ledger from the X tool's "N of 1000 today"
+python scripts/social_collect.py plan                    # X queries with start_time and max_pages (watchlists, and @backfill rows with end_time), trimmed to the budget
+# for each X plan row with max_pages > 0: search_posts_all(query, start_time[, end_time], sort_order=recency, max_results=25),
+# page with next_token up to max_pages, then
 python scripts/social_collect.py record --id x:auth --state ok --pages 1 --posts 18 --oldest 2026-11-27T15:02:00Z --candidates x-auth.txt
+python scripts/social_collect.py record --id x:catchup@backfill --end-time 2026-11-27T14:10:00Z --window-start 2026-11-27T12:00:00Z --state ok --pages 2 --posts 50 --oldest 2026-11-27T12:01:00Z --candidates x-gap.txt
+python scripts/lead_signals.py kev                       # CVEs in posts that are in CISA KEV but not in an edition from the last 7 days
+python scripts/lead_signals.py rank                      # per-CVE score: platforms, authors, watchlist, KEV, teaser/scanning families
 python scripts/social_collect.py summary                 # totals plus every incomplete or failed query
 python scripts/seen_posts.py filter --file /workspace/pt-state/social-candidates.json > /workspace/pt-state/unseen.json
 ```
 
-For X, the state follows the same rule: `ok` or `empty` when a page reached past `start_time` or there was no `next_token`, `incomplete` when `max_pages` ran out first, and `failed` (with `--error`) when the call failed. `--candidates` takes the post URLs, one per line or as a JSON list. Mention any incomplete or failed query in the run's notes; never treat an incomplete window as fully read.
+For X, the state follows the same rule: `ok` or `empty` when a page reached past `start_time` or there was no `next_token`, `incomplete` when `max_pages` ran out first, and `failed` (with `--error`) when the call failed. `--candidates` takes the post URLs, one per line or as a JSON list. Mention any incomplete or failed query in the run's notes; never treat an incomplete window as fully read. Skip plan rows with `max_pages` 0 (the budget is spent) and say so.
+
+### Lead signals
+
+`scripts/lead_signals.py` reads the candidates and writes `$PT_STATE_DIR/lead-signals.json`, one row per CVE id seen in posts. Check every `kev` hit first: a CVE in CISA KEV that people are posting about and that no edition from the last 7 days covers is a likely Act now item once the vendor advisory confirms the fix. Then work down `rank`: the score adds 2 per platform (only when more than one person posted), distinct authors (up to 5), 3 for a watchlist account, 5 for KEV and 1 for the teaser, scanning, exploitation or zero_day families. Repost bots score nothing. The score orders the work; it never establishes exploitation, a fix or a priority.
 
 ### Watchlist
 
-`social/watchlist.json` lists a few researcher, incident-response and PSIRT accounts (8 on X, 5 on Bluesky, 6 on Mastodon), each confirmed with a real lookup on the date in `verified_at`. Every run reads their own recent posts in the window, without the discovery keywords, because these accounts often describe a flaw before it has the words the families look for. Replies and reposts are skipped.
+`social/watchlist.json` lists researcher, incident-response, PSIRT, CERT and fast security-news accounts (39 on X, 22 on Bluesky, 23 on Mastodon), each confirmed with a real lookup on the date in `verified_at`. Every run reads their own recent posts in the window, without the discovery keywords, because these accounts often describe a flaw before it has the words the families look for. Replies and reposts are skipped.
 
-- **X:** run `x.query` (one `from:` OR query for all eight accounts) like a family query, up to two pages.
+- **X:** run the three `x.queries` (`x:watchlist`, `x:watchlist2`, `x:watchlist3`; X caps a query at 512 characters) like family queries, up to two pages each. `plan` lists them.
 - **Bluesky:** `app.bsky.feed.getAuthorFeed` with `filter=posts_no_replies` on `public.api.bsky.app`, for each handle.
 - **Mastodon:** look the account up on its own server (`/api/v1/accounts/lookup`, no token) and read `/api/v1/accounts/<id>/statuses?exclude_replies=true` there.
 
@@ -130,7 +156,7 @@ Before judging an unseen candidate, run `match` on its text and URL. If it match
 
 ## Cost
 
-Most runs are social-only: three of the five scheduled runs skip the cache and the rechecks entirely, the seen-posts filter avoids re-reading posts, and quiet periods between scheduled runs cost nothing because only a real KEV entry or covered-vendor advisory wakes the routine. Use the fast, cheap path for scanning social posts, reading the feed cache, parsing leads, and drafting an early signal. Spend deeper checking only on an Act now item or when two sources disagree. A routine update is a local script plus one Pages run. A cloud-agent run and a pull request are for schema changes, rule changes, and uncertain items, not for every four-hour pass.
+Most runs are social-only: ten of the twelve scheduled runs skip the cache and the rechecks entirely, the seen-posts filter avoids re-reading posts, and quiet periods between scheduled runs cost nothing because only a real KEV entry or covered-vendor advisory wakes the routine. Use the fast, cheap path for scanning social posts, reading the feed cache, parsing leads, and drafting an early signal. Spend deeper checking only on an Act now item or when two sources disagree. A routine update is a local script plus one Pages run. A cloud-agent run and a pull request are for schema changes, rule changes, and uncertain items, not for every two-hour pass.
 
 ## Dates
 
@@ -383,7 +409,7 @@ git show origin/feed-cache:status.json
 git show origin/feed-cache:wake.json
 ```
 
-**Backup trigger on the box.** Because GitHub skips many scheduled runs, the bot's box runs `scripts/dispatch_feeds_backup.py` from cron at :28 and :58 past each hour from 6 AM to 10:58 PM, plus 11 PM, Pacific. Each time it asks the GitHub API for the latest feeds runs and does nothing if one is queued or running, or started in the last 20 minutes (so GitHub's own :13/:43 runs count). Otherwise it dispatches `feeds.yml` on `main`. It uses no editorial routine run. It reads `GITHUB_TOKEN` from the environment, or the token already stored in the `/workspace/patch-these` clone's origin URL (Actions read and write), and never prints it. Every decision is appended to `/workspace/pt-state/feed-backup.log`.
+**Backup trigger on the box.** Because GitHub skips many scheduled runs, the bot's box runs `scripts/dispatch_feeds_backup.py` from cron at :28 and :58 past every hour, around the clock (6 AM to 11 PM Pacific until 2026-12-02). A lock file and a record of its own last dispatch stop two copies from dispatching twice. Each time it asks the GitHub API for the latest feeds runs and does nothing if one is queued or running, or started in the last 20 minutes (so GitHub's own :13/:43 runs count). Otherwise it dispatches `feeds.yml` on `main`. It uses no editorial routine run. It reads `GITHUB_TOKEN` from the environment, or the token already stored in the `/workspace/patch-these` clone's origin URL (Actions read and write), and never prints it. Every decision is appended to `/workspace/pt-state/feed-backup.log`.
 
 The box has no init system, so cron is started by hand, and a line in `~/.bashrc` restarts it whenever a shell opens. If the box is replaced, or the log stops growing during the day, reinstall with:
 
