@@ -11,7 +11,8 @@ Matching is deliberately simple, case-insensitive whole-word matching:
 
 - Product match: the first segment of the stable product id (for example
   "nginx" from "nginx-http2") or the full product name appears in the row's
-  title or id. Segments shorter than three characters are ignored.
+  title or id. Segments shorter than three characters, and generic segments
+  such as "apache", "java" or "git" (GENERIC_WORDS), are ignored.
 - Vendor match: the row comes from a vendor's own feed (VENDOR_TERMS), and one
   of that vendor's terms appears in the covered product's name or id. A new
   Palo Alto advisory therefore wakes the routine whenever any Palo Alto product
@@ -47,6 +48,10 @@ GENERIC_WORDS = frozenset({
     "service", "services", "enterprise", "edition", "update", "http", "https", "plugin", "plugins", "images",
     "image", "system", "systems", "platform", "manager", "agent", "tools", "library", "framework", "online",
     "series", "group", "check", "point", "associates", "software", "products", "devices",
+    # Id heads and name words that are also everyday words in advisory titles (added 2026-12-02, after
+    # "apache-..." and "java-..." ids woke the routine for unrelated Apache and Java rows).
+    "apache", "tls", "type", "cross", "git", "node", "java", "react", "php", "magic", "eye", "hex", "digit", "usa",
+    "llama", "gpt", "net", "data", "file", "mail", "auth", "sql", "router", "mcp", "server", "remote", "network",
 })
 VENDOR_TERMS = {
     "msrc": ("microsoft", "windows", "azure", "exchange", "sharepoint", "office", "outlook"),
@@ -86,9 +91,10 @@ def covered_products(index: dict, today: date, *, days: int = COVERED_DAYS) -> l
 
 
 def product_terms(product: dict) -> list[str]:
+    """The full product name, plus the id's first segment unless it is short or a generic word."""
     terms = [product["product"].lower()]
     head = product["id"].split("-", 1)[0].lower()
-    if len(head) >= 3:
+    if len(head) >= 3 and head not in GENERIC_WORDS:
         terms.append(head)
     return list(dict.fromkeys(terms))
 

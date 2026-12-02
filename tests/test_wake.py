@@ -145,3 +145,13 @@ def test_ubuntu_rows_wake_only_when_they_name_a_covered_product():
 
 def test_other_vendor_feeds_keep_vendor_wide_matching():
     assert match_products(row("palo-alto", "PAN-9", "GlobalProtect: denial of service"), COVERED) == ["palo-alto-pan-os"]
+
+
+def test_generic_id_heads_do_not_match_unrelated_rows():
+    covered = covered_products({"products": [
+        {"id": "apache-tomcat", "product": "Apache Tomcat", "appearances": [{"digest_date": "2026-11-26"}]},
+        {"id": "java-se", "product": "Oracle Java SE", "appearances": [{"digest_date": "2026-11-26"}]},
+    ]}, date(2026, 11, 26))
+    assert match_products(row("github-advisories", "GHSA-3", "Apache Airflow: XSS in the UI"), covered) == []
+    assert match_products(row("github-advisories", "GHSA-4", "java-jwt token check bypass"), covered) == []
+    assert match_products(row("github-advisories", "GHSA-5", "Apache Tomcat request smuggling"), covered) == ["apache-tomcat"]
