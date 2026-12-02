@@ -13,7 +13,7 @@ Read by audience, search for a product or CVE, or save the products you follow i
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-01.md) · [Structured data](data/2026-12-01.json)
 
-Coverage: 30 November 2026 – 1 December 2026. Updated: 1 Dec 2026 · 3:14 PM PST.
+Coverage: 30 November 2026 – 1 December 2026. Updated: 1 Dec 2026 · 5:58 PM PST.
 
 ### Early signals: not yet verified
 
@@ -41,6 +41,7 @@ Coverage: 30 November 2026 – 1 December 2026. Updated: 1 Dec 2026 · 3:14 PM P
 - **[Seamless Donations WordPress plugin (GiveWP)](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-seamless-donations-141091) — Act soon / Mitigate:** If you run Seamless Donations 5.3 or earlier, deactivate it or block it with a web application firewall rule until a fixed release appears.
 - **[Weidmueller u-link VPN-Client](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-weidmueller-u-link-vpn-108044) — Act soon / Update:** Update the u-link VPN-Client to 3.0.31 or later, including any 2.0.x installs.
 - **[PHP session handling (and Cisco products that bundle PHP)](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-php-session-files) — Act soon / Update:** Upgrade PHP to 8.2.36, 8.3.37, 8.4.28 or 8.5.13 or later on your branch (or your distribution's patched package). Upgrade Cisco Duo Access Gateway to 3.3.0 or later, and plan Expressway upgrades for X15.5.23 or later when Cisco releases it.
+- **[node-tar (npm tar package)](https://jluethe.github.io/patch-these/digests/2026-12-01/#item-node-tar) — Act soon / Update:** Update the tar package to 8.0.0 or later in projects and tools that extract untrusted archives, and check lockfiles for older tar versions pulled in as dependencies.
 
 <!-- END GENERATED EDITION -->
 
