@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-29",
   "coverage_end": "2026-11-30",
   "published_at": "2026-11-30T14:01:52Z",
-  "updated_at": "2026-12-02T08:50:00Z",
+  "updated_at": "2026-12-02T22:01:00Z",
   "corrections": [
     {
       "at": "2026-11-30T17:54:28Z",
@@ -74,6 +74,13 @@
         "lanternops-breeze-137180",
         "samba-125628",
         "bitbox02-140033"
+      ]
+    },
+    {
+      "at": "2026-12-02T22:01:00Z",
+      "summary": "Feed wake: promoted Pion DTLS (CVE-2026-135388) from early signal to verified using GitHub advisory GHSA-7c2r-jhm9-43vf, which confirms v3 3.1.13 fixes it and lists no v2 fix, and added CVE-2026-135392 (GHSA-jm57-r6vj-mwg9, a handshake memory-exhaustion flaw fixed in the same release). Upgrade github.com/pion/dtls/v3 to 3.1.13 or later.",
+      "item_ids": [
+        "pion-dtls-135388"
       ]
     }
   ],
@@ -3377,25 +3384,46 @@
       "product": "Pion DTLS (Go WebRTC library)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "Posts on X, Bluesky and infosec.exchange say CVE-2026-135388 (CVSS 9.1 in the posts) in Pion DTLS lets an attacker impersonate a peer without its private key, because the handshake did not check that .",
+      "action_type": "update",
+      "priority_reason": "GitHub rates GHSA-7c2r-jhm9-43vf (CVE-2026-135388) Critical (CVSS 3.1 9.1): a peer can be impersonated during the DTLS handshake. A fix is out for v3, the v2 line has none, and no exploitation is documented.",
       "cves": [
-        "CVE-2026-135388"
+        "CVE-2026-135388",
+        "CVE-2026-135392"
       ],
-      "affected": "Per posts: pion/dtls v2.0.0 to 2.2.12 and v3.0.0 before 3.1.13.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. Posts on X, Bluesky and infosec.exchange say CVE-2026-135388 (CVSS 9.1 in the posts) in Pion DTLS lets an attacker impersonate a peer without its private key, because the handshake did not check that the signature scheme matched the certificate key. Posts say v3 3.1.13 fixes it and the v2 branch has no fix.",
-      "action": "Check whether your Go services depend on github.com/pion/dtls and which major version, and review the GitHub advisory for fixed versions.",
-      "gaps": "No GitHub advisory was read this run; affected and fixed versions are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "affected": "Go module github.com/pion/dtls/v3 3.0.0 up to (not including) 3.1.13 for both CVEs; github.com/pion/dtls/v2 2.0.0 through 2.2.12 for CVE-2026-135388 and 2.1.4 through 2.2.12 for CVE-2026-135392.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "github.com/pion/dtls/v3",
+          "version": "3.1.13",
+          "platform": null,
+          "branch": "v3",
+          "cves": [
+            "CVE-2026-135388",
+            "CVE-2026-135392"
+          ],
+          "source_ids": [
+            "pion-dtls-ghsa-7c2r",
+            "pion-dtls-ghsa-jm57"
+          ]
+        }
+      ],
+      "summary": "GitHub advisory GHSA-7c2r-jhm9-43vf (CVE-2026-135388) says Pion DTLS, the DTLS library used by Go WebRTC stacks, did not always check that a handshake signature scheme matched the certificate key, so an attacker could impersonate a certificate's owner without its private key. A second advisory published on 2 Dec, GHSA-jm57-r6vj-mwg9 (CVE-2026-135392), covers an unbounded handshake cache that lets a remote peer exhaust memory. Both are fixed in v3 3.1.13; GitHub lists no patched v2 release. No exploitation is documented.",
+      "action": "Upgrade github.com/pion/dtls/v3 to 3.1.13 or later; services still on github.com/pion/dtls/v2 have no fix listed and should move to v3 3.1.13 or later.",
+      "gaps": "GitHub's CVSS for CVE-2026-135392 was not available when the advisory record was read.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [],
         "by_cve": [
           {
             "cve": "CVE-2026-135388",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-135392",
             "status": "unknown",
             "source_ids": []
           }
@@ -3409,11 +3437,95 @@
           "source_ids": [
             "cisa-kev"
           ]
+        },
+        {
+          "cve": "CVE-2026-135392",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
         }
       ],
-      "cvss": [],
-      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-135388",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "pion-dtls-ghsa-7c2r"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-135388",
+          "probability": 0.00346,
+          "score_date": "2026-12-02",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-135392",
+          "probability": 0.00722,
+          "score_date": "2026-12-02",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
       "sources": [
+        {
+          "id": "pion-dtls-ghsa-7c2r",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-7c2r-jhm9-43vf",
+          "label": "GitHub advisory GHSA-7c2r-jhm9-43vf (Pion DTLS)",
+          "checked_at": "2026-12-02T21:59:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "pion-dtls-ghsa-jm57",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-jm57-r6vj-mwg9",
+          "label": "GitHub advisory GHSA-jm57-r6vj-mwg9 (Pion DTLS)",
+          "checked_at": "2026-12-02T21:58:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T21:59:26Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-02",
+          "checked_at": "2026-12-02T21:59:26Z",
+          "supports": [
+            "epss"
+          ]
+        },
         {
           "id": "pion-dtls-135388-post-0",
           "kind": "social_report",
@@ -3443,17 +3555,12 @@
           "supports": [
             "summary"
           ]
-        },
-        {
-          "id": "cisa-kev",
-          "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-01T01:54:20Z",
-          "supports": [
-            "kev"
-          ]
         }
+      ],
+      "steps": [
+        "Find every pion/dtls dependency, including transitive ones pulled in through pion/webrtc (for example with go list -m all | grep pion/dtls).",
+        "Update github.com/pion/dtls/v3 to 3.1.13 or later and rebuild.",
+        "Plan a move off github.com/pion/dtls/v2, which has no patched release listed."
       ]
     },
     {
