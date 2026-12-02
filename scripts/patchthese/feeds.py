@@ -16,6 +16,31 @@ def source_label(source: dict) -> str:
     return f"{platform} · {source['label']}" if platform else source["label"]
 
 
+def item_html(item: dict, link: str) -> str:
+    """One item as feed HTML: status, summary, action, scope, sources, CVEs and fixes."""
+    primary = [source for source in item["sources"] if source["kind"] != "social_report"]
+    # Early signals keep their discovery posts; they may be the only source.
+    cited = item["sources"] if is_early_signal(item) or not primary else primary
+    sources = " · ".join(f'<a href="{escape(source["url"])}">{escape(source_label(source))}</a>' for source in cited)
+    status = " · ".join(verification_labels(item)) if is_early_signal(item) else f"{PRIORITIES[item['priority']]} · {ACTIONS[item['action_type']]}"
+    evidence = exploitation_label(item)
+    if evidence:
+        status += f" · {evidence}"
+    steps = item.get("steps") or []
+    steps_html = ("<ol>" + "".join(f"<li>{escape(step)}</li>" for step in steps) + "</ol>") if steps else ""
+    parts = [f'<h2><a href="{escape(link + "#item-" + item["id"])}">{escape(item["product"])}</a></h2><p><strong>{escape(status)}</strong></p><p>{escape(item["summary"])}</p><p><strong>What to do:</strong> {escape(item["action"])}</p>{steps_html}<p><strong>Applies to:</strong> {escape(item["affected"] or "Affected versions not confirmed; check the advisory.")}</p><p><strong>Why:</strong> {escape(item["priority_reason"])}</p><p>{sources}</p>']
+    if item["cves"]:
+        parts.append('<p><strong>CVEs:</strong> ' + escape(", ".join(item["cves"])) + '</p>')
+    if item["fixes"]:
+        fixes = []
+        for fix in item["fixes"]:
+            scope = " / ".join(value for value in [fix["component"], fix["platform"], fix["branch"]] if value)
+            identity = f' ({escape(", ".join(fix["cves"]))})' if fix["cves"] else ""
+            fixes.append(f'<li>{escape(scope)}: <code>{escape(fix["version"])}</code>{identity}</li>')
+        parts.append('<p><strong>Fixed releases:</strong></p><ul>' + "".join(fixes) + '</ul>')
+    return "".join(parts)
+
+
 def build_feed(editions: list[dict], site_url: str, *, audience: str | None = None, feed_path: str = "feed.xml") -> str:
     feed = ET.Element(f"{{{ATOM}}}feed", {"{http://www.w3.org/XML/1998/namespace}lang": "en"})
     def add(parent, name: str, text: str | None = None, **attrs):
@@ -61,27 +86,52 @@ def build_feed(editions: list[dict], site_url: str, *, audience: str | None = No
         for index, item in enumerate(items):
             if early and index == len(early) and index < len(items):
                 blocks.append("<h2>Verified items</h2>")
-            primary = [source for source in item["sources"] if source["kind"] != "social_report"]
-            # Early signals keep their discovery posts; they may be the only source.
-            cited = item["sources"] if is_early_signal(item) or not primary else primary
-            sources = " · ".join(f'<a href="{escape(source["url"])}">{escape(source_label(source))}</a>' for source in cited)
-            status = " · ".join(verification_labels(item)) if is_early_signal(item) else f"{PRIORITIES[item['priority']]} · {ACTIONS[item['action_type']]}"
-            evidence = exploitation_label(item)
-            if evidence:
-                status += f" · {evidence}"
-            steps = item.get("steps") or []
-            steps_html = ("<ol>" + "".join(f"<li>{escape(step)}</li>" for step in steps) + "</ol>") if steps else ""
-            blocks.append(f'<h2><a href="{escape(link + "#item-" + item["id"])}">{escape(item["product"])}</a></h2><p><strong>{escape(status)}</strong></p><p>{escape(item["summary"])}</p><p><strong>What to do:</strong> {escape(item["action"])}</p>{steps_html}<p><strong>Applies to:</strong> {escape(item["affected"] or "Affected versions not confirmed; check the advisory.")}</p><p><strong>Why:</strong> {escape(item["priority_reason"])}</p><p>{sources}</p>')
-            if item["cves"]:
-                blocks.append('<p><strong>CVEs:</strong> ' + escape(", ".join(item["cves"])) + '</p>')
-            if item["fixes"]:
-                fixes = []
-                for fix in item["fixes"]:
-                    scope = " / ".join(value for value in [fix["component"], fix["platform"], fix["branch"]] if value)
-                    identity = f' ({escape(", ".join(fix["cves"]))})' if fix["cves"] else ""
-                    fixes.append(f'<li>{escape(scope)}: <code>{escape(fix["version"])}</code>{identity}</li>')
-                blocks.append('<p><strong>Fixed releases:</strong></p><ul>' + "".join(fixes) + '</ul>')
+            blocks.append(item_html(item, link))
         if not items:
             blocks.append("<p>No new verified items in this edition. This does not establish that your software has no outstanding updates.</p>")
         add(entry, "content", "".join(blocks), type="html")
+    return ET.tostring(feed, encoding="unicode", xml_declaration=True)
+
+
+ITEM_FEED_LIMIT = 100
+
+
+def build_item_feed(editions: list[dict], site_url: str, *, act_now_only: bool = False, feed_path: str = "feeds/items.xml") -> str:
+    """One Atom entry per item, newest edition first. Entry ids are the item's permalink, so a reader shows each
+    finding once and an update (a promotion, a correction) refreshes it."""
+    feed = ET.Element(f"{{{ATOM}}}feed", {"{http://www.w3.org/XML/1998/namespace}lang": "en"})
+    def add(parent, name: str, text: str | None = None, **attrs):
+        node = ET.SubElement(parent, f"{{{ATOM}}}{name}", attrs)
+        node.text = text
+        return node
+    title = "patch-these — Act now only" if act_now_only else "patch-these — every item"
+    add(feed, "id", site_url + "/" + feed_path)
+    add(feed, "title", title)
+    add(feed, "subtitle", DESCRIPTION)
+    add(feed, "updated", max(editions, key=lambda edition: timestamp(edition["updated_at"]))["updated_at"])
+    add(feed, "link", rel="self", type="application/atom+xml", href=site_url + "/" + feed_path)
+    add(feed, "link", rel="alternate", type="text/html", href=site_url + "/")
+    author = add(feed, "author")
+    add(author, "name", "patch-these")
+    add(feed, "rights", "Creative Commons Attribution 4.0 International")
+    count = 0
+    for edition in reversed(editions):
+        link = f"{site_url}/digests/{edition['digest_date']}/"
+        for item in ordered_items(edition):
+            if act_now_only and (is_early_signal(item) or item["priority"] != "act_now"):
+                continue
+            if count >= ITEM_FEED_LIMIT:
+                break
+            count += 1
+            label = "Not yet verified" if is_early_signal(item) else f"{PRIORITIES[item['priority']]} · {ACTIONS[item['action_type']]}"
+            permalink = link + "#item-" + item["id"]
+            entry = add(feed, "entry")
+            add(entry, "id", permalink)
+            add(entry, "title", f"{label}: {item['product']}")
+            add(entry, "published", edition["published_at"])
+            add(entry, "updated", edition["updated_at"])
+            add(entry, "link", rel="alternate", type="text/html", href=permalink)
+            add(entry, "summary", item["action"], type="text")
+            note = "<p><strong>Not yet verified.</strong> Do not patch from this lead.</p>" if is_early_signal(item) else ""
+            add(entry, "content", note + item_html(item, link), type="html")
     return ET.tostring(feed, encoding="unicode", xml_declaration=True)

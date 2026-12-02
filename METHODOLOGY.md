@@ -6,7 +6,7 @@ The briefings are curated, not a complete inventory of vulnerabilities. A missin
 
 ## Discovery and evidence
 
-The briefing is updated every 4 hours, at 6 AM, 10 AM, 2 PM, 6 PM and 10 PM Pacific time, every day. Each calendar day has one dated edition, updated in place, with a corrections log. The 10 AM, 2 PM and 6 PM runs look only for new reports on X, Bluesky and Mastodon. The 6 AM and 10 PM runs also read the official-feed cache and recheck earlier urgent items. Between runs, a new CISA KEV entry or a new advisory for a product covered in the past week starts a short check of just that item. A run that finds nothing new changes nothing.
+The briefing is updated every 2 hours, on the even hour Pacific time, every day. Each calendar day has one dated edition, updated in place, with a corrections log. Most runs look only for new reports on X, Bluesky and Mastodon. The 6 AM and 10 PM runs also read the official-feed cache and recheck earlier urgent items. Between runs, a new CISA KEV entry or a new advisory for a product covered in the past week starts a short check of just that item. A run that finds nothing new changes nothing.
 
 Each run looks first for new security issues on X, Bluesky and Mastodon, especially fresh posts that may not be fully validated yet. Unconfirmed leads are published as Early signals: not yet verified, with no hard patch recommendation. A patch recommendation, a confirmed exploitation status, or a CISA KEV listing is added only after a primary source confirms it: a vendor advisory, CISA KEV, NVD, FIRST EPSS, or the original researcher.
 
@@ -78,7 +78,7 @@ EPSS estimates exploitation probability over the next 30 days. It is not proof t
 
 `published_at` records initial publication. `updated_at` records a meaningful editorial revision. Corrections include a timestamp, a plain-language explanation, and affected item IDs. Record changes to versions, affected scope, sources, exploitation status, or urgency so readers can see what changed. Rebuilding unchanged content must not invent a new editorial update time.
 
-One America/Los_Angeles calendar day is one edition file. Runs at 6 AM, 10 AM, 2 PM, 6 PM and 10 PM Pacific update that day's file and append a correction when something changes. Corrections on one edition are ordered: each `at` is at or after the previous correction and no later than `updated_at`. The first run of a new calendar day creates that day's file. A day with nothing new to verify is still published as an empty edition.
+One America/Los_Angeles calendar day is one edition file. Runs every 2 hours update that day's file and append a correction when something changes. Corrections on one edition are ordered: each `at` is at or after the previous correction and no later than `updated_at`. The first run of a new calendar day creates that day's file. A day with nothing new to verify is still published as an empty edition.
 
 The weekly link checker detects missing local links and public HTTP 404/410 responses. Authentication barriers, throttling, server errors, network failures, and unauthenticated social pages are explicitly inconclusive. A reachable URL does not validate a claim. Inconclusive results need manual review and remain in the workflow report.
 

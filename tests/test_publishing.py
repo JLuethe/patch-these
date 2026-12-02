@@ -86,11 +86,11 @@ def test_site_credits_the_maintainer(publication):
     output = build_site(publication, site_url=SITE_URL)
     home = (output / "index.html").read_text()
     assert home.count('By <a href="https://github.com/JLuethe">John Luethe</a>') == 2
-    assert "updated every 4 hours from 6 AM to 10 PM Pacific" in home
+    assert "updated every 2 hours, around the clock" in home
     assert "finds new issues on X, Bluesky and Mastodon" in home
     assert "No exploit details." in home
     feed = (output / "feed.xml").read_text()
-    assert "updated every 4 hours from 6 AM to 10 PM Pacific" in feed
+    assert "updated every 2 hours, around the clock" in feed
     assert "Maintained by [John Luethe](https://github.com/JLuethe)." in (ROOT / "README.md").read_text()
 
 
@@ -444,13 +444,13 @@ def test_homepage_uses_the_requested_intro_date_and_counts(publication):
     home = (output / "index.html").read_text()
     assert "Tracking emerging threats, updated throughout the day." in home
     assert 'LATEST BRIEFING <span aria-hidden="true">·</span> <time datetime="2030-03-02">02 MARCH 2030</time>' in home
-    assert "Updated every four hours, 6 AM–10 PM Pacific." in home
+    assert "Updated every 2 hours, around the clock." in home
     assert "Monitoring X, Bluesky, Mastodon, security research blogs, and other sources for newly disclosed vulnerabilities and reports of active exploitation." in home
     assert "Early signals are clearly labeled, findings are verified against primary sources, and recommended actions are prioritized by urgency." in home
     assert "Independent security intelligence, updated throughout the day." not in home
     assert "Emerging Threats" not in home
     intro = home[home.index("Tracking emerging threats"):home.index("Security findings")]
-    assert intro.index("Tracking emerging threats, updated throughout the day.") < intro.index("LATEST BRIEFING") < intro.index("Updated every four hours, 6 AM–10 PM Pacific.") < intro.index("Monitoring X, Bluesky, Mastodon") < intro.index("Early signals are clearly labeled")
+    assert intro.index("Tracking emerging threats, updated throughout the day.") < intro.index("LATEST BRIEFING") < intro.index("Updated every 2 hours, around the clock.") < intro.index("Monitoring X, Bluesky, Mastodon") < intro.index("Early signals are clearly labeled")
     stats = home.split('class="edition-stats"', 1)[1].split("</div></div>", 1)[0]
     assert "<strong>04</strong><span>Security findings</span>" in stats
     assert "<strong>00</strong><span>Act now if affected</span>" in stats
@@ -479,7 +479,7 @@ def test_homepage_uses_the_requested_intro_date_and_counts(publication):
 def test_first_screen_is_compact_and_early_signals_keep_their_place(publication):
     home = (build_site(publication, site_url=SITE_URL) / "index.html").read_text()
     assert "Tracking emerging threats, updated throughout the day." in home
-    assert "Updated every four hours, 6 AM–10 PM Pacific." in home
+    assert "Updated every 2 hours, around the clock." in home
     assert "Find your software. Understand the risk." not in home
     before_signals = home[home.index('class="hero"'):home.index('id="early-signals"')]
     assert "Early signals are clearly labeled" in before_signals and "featured-grid" not in before_signals
@@ -501,3 +501,31 @@ def test_markdown_readme_and_atom_list_early_signals_before_verified_items(publi
         assert content.index("Early signals: not yet verified") < content.index("Example Lead") < content.index("Verified items")
         assert summary.startswith("Example Lead: Not yet verified")
         assert "Not yet verified · Single source" in content and "https://x.com/example/status/1234567890" in content
+
+
+def test_verified_act_now_items_come_first_and_have_their_own_feed(publication):
+    hot = fx.item("hot-router", "Hot Router", cve="CVE-2030-30010", priority="act_now")
+    lead = fx.early_signal("lead-one", "Lead One")
+    save(publication, fx.edition("2030-03-03", [fx.item("calm-server", "Calm Server", cve="CVE-2030-30011"), hot, lead]))
+    output = build_site(publication, site_url=SITE_URL)
+    home = (output / "index.html").read_text()
+    assert home.index('id="act-now"') < home.index('id="early-signals"') < home.index('id="priority-findings"')
+    act = home.split('id="act-now"', 1)[1].split("</section>", 1)[0]
+    assert "Hot Router" in act and "Calm Server" not in act and "Lead One" not in act
+    act_feed = ET.fromstring((output / "feeds" / "act-now.xml").read_text())
+    entries = act_feed.findall(f"{{{ATOM}}}entry")
+    assert [e.find(f"{{{ATOM}}}title").text for e in entries] == ["Act now · Update: Hot Router"]
+    assert entries[0].find(f"{{{ATOM}}}id").text == f"{SITE_URL}/digests/2030-03-03/#item-hot-router"
+    items = ET.fromstring((output / "feeds" / "items.xml").read_text())
+    titles = [e.find(f"{{{ATOM}}}title").text for e in items.findall(f"{{{ATOM}}}entry")]
+    assert "Not yet verified: Lead One" in titles and "Act now · Update: Hot Router" in titles
+    assert len(titles) == len(set(e.find(f"{{{ATOM}}}id").text for e in items.findall(f"{{{ATOM}}}entry")))
+    assert "feeds/act-now.xml" in (output / "subscribe" / "index.html").read_text()
+
+
+def test_goatcounter_is_the_only_third_party_and_needs_no_cookies(publication):
+    home = (build_site(publication, site_url=SITE_URL) / "index.html").read_text()
+    assert '<script data-goatcounter="https://patch-these.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' in home
+    csp = home.split('http-equiv="Content-Security-Policy" content="', 1)[1].split('"', 1)[0]
+    assert "script-src 'self' https://gc.zgo.at;" in csp and "connect-src https://patch-these.goatcounter.com;" in csp
+    assert "sets no cookies" in home

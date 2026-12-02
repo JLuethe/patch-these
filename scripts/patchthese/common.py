@@ -13,13 +13,13 @@ AUDIENCES = {"applications_and_servers": "Apps & servers", "end_users": "My comp
 ACTIONS = {"update": "Update", "mitigate": "Mitigate", "replace": "Replace", "rotate": "Rotate credentials", "investigate": "Check applicability"}
 REPO = "https://github.com/JLuethe/patch-these"
 DESCRIPTION = (
-    "A plain-English security briefing, updated every 4 hours from 6 AM to 10 PM Pacific. "
+    "A plain-English early-warning security briefing, updated every 2 hours, around the clock. "
     "It finds new issues on X, Bluesky and Mastodon, publishes unconfirmed leads as early signals, "
     "and recommends patches only after a vendor advisory, CISA KEV, or NVD confirms them. "
     "No exploit details."
 )
 # Header line. DESCRIPTION, the full statement, stays in meta tags and feeds.
-TAGLINE = "Plain-English security updates every 4 hours. Unconfirmed leads are labeled; patch advice waits for a primary source."
+TAGLINE = "Plain-English security updates every 2 hours. Unconfirmed leads are labeled; patch advice waits for a primary source."
 X_HOSTS = {"x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"}
 BLUESKY_HOSTS = {"bsky.app", "www.bsky.app"}
 _X_STATUS = re.compile(r"^/[^/]+/status/\d+$")

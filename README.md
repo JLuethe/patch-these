@@ -1,10 +1,10 @@
 # patch-these
 
-A plain-English security briefing, updated every 4 hours from 6 AM to 10 PM Pacific. It looks for new issues on X, Bluesky and Mastodon, publishes unconfirmed leads as early signals, and recommends patches only after a vendor advisory, CISA KEV, NVD, or another primary source confirms them. No exploit details.
+An early-warning security briefing in plain English, updated every 2 hours, around the clock. It watches X, Bluesky and Mastodon for newly reported flaws (researcher teasers, scanning reports, exploitation chatter and a watchlist of about 80 researcher, CERT and vendor accounts), publishes unconfirmed leads right away as clearly labelled early signals, and recommends patches only after a vendor advisory, CISA KEV, NVD, or another primary source confirms them. No exploit details.
 
 Maintained by [John Luethe](https://github.com/JLuethe).
 
-Read by audience, search for a product or CVE, or save the products you follow in your browser. Urgency and action are separate: an exploited product without a patch can still require immediate mitigation or replacement.
+Verified Act now items are listed first. Read by audience, search for a product or CVE, or save the products you follow in your browser. Urgency and action are separate: an exploited product without a patch can still require immediate mitigation or replacement.
 
 **[Website](https://jluethe.github.io/patch-these/)** · **[Choose an Atom feed](https://jluethe.github.io/patch-these/subscribe/)** · **[Latest JSON](https://jluethe.github.io/patch-these/latest.json)** · **[Methodology](METHODOLOGY.md)**
 
@@ -63,11 +63,11 @@ Coverage: 30 November 2026 – 1 December 2026. Updated: 1 Dec 2026 · 10:00 PM 
 
 ## How publication works
 
-Each edition has one editable source: `data/YYYY-MM-DD.json`. JSON Schema and semantic validation check dates, evidence references, CVEs, priorities, and the relationship between fixes and vulnerabilities. The builder generates HTML, Markdown, the README edition block, structured downloads, and three Atom feeds from those same records.
+Each edition has one editable source: `data/YYYY-MM-DD.json`. JSON Schema and semantic validation check dates, evidence references, CVEs, priorities, and the relationship between fixes and vulnerabilities. The builder generates HTML, Markdown, the README edition block, structured downloads, and five Atom feeds from those same records.
 
-The site is plain static HTML, CSS, and a small local script for optional filters. All briefing content and source links work without JavaScript. Saved products stay in the reader's browser; there are no accounts, analytics, or installation scans.
+The site is plain static HTML, CSS, and a small local script for optional filters. All briefing content and source links work without JavaScript. Saved products stay in the reader's browser; there are no accounts or installation scans. Page views are counted with [GoatCounter](https://www.goatcounter.com/), which sets no cookies and collects no personal data; it is the only third-party script, and the page's Content-Security-Policy allows nothing else.
 
-Editions are updated in place through the day, at 6 AM, 10 AM, 2 PM, 6 PM and 10 PM Pacific, with a corrections log. Official sources arrive through a feed cache refreshed about every 30 minutes. A person still prepares the edition JSON; [CONTRIBUTING.md](CONTRIBUTING.md) defines that contract. The repository provides validation and publishing, plus a weekly link check. A link responding successfully does not by itself verify a claim.
+Editions are updated in place every 2 hours, on the even hour Pacific time, with a corrections log. Each run reads the social platforms since the previous run, reads back any part a busy run could not finish, and checks the CVEs people mention against CISA KEV. Official sources arrive through a feed cache refreshed about every 30 minutes. A person still prepares the edition JSON; [CONTRIBUTING.md](CONTRIBUTING.md) defines that contract. The repository provides validation and publishing, plus a weekly link check. A link responding successfully does not by itself verify a claim.
 
 ## Develop and publish an edition
 
@@ -100,7 +100,9 @@ Published endpoints:
 | `/latest.json` and `/data/latest.json` | Newest edition |
 | `/data/YYYY-MM-DD.json` | A specific edition |
 | `/data/schema.json` | JSON Schema for consumers |
-| `/feed.xml` | All items, as Atom |
+| `/feed.xml` | All items, one entry per edition, as Atom |
+| `/feeds/items.xml` | One entry per item, early signals included |
+| `/feeds/act-now.xml` | One entry per verified Act now item |
 | `/feeds/everyone.xml` | End-user and shared items, as Atom |
 | `/feeds/operators.xml` | Application/server and shared items, as Atom |
 

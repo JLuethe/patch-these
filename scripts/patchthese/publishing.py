@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 from .common import REPO, human_date, normalize_site_url, root_path
 from .editorial import markdown_digest, replace_readme_block
-from .feeds import build_feed
+from .feeds import build_feed, build_item_feed
 from .rendering import archive_body, briefing_body, page, render_markdown, subscribe_body
 from .validation import load_editions
 
@@ -120,6 +120,10 @@ def build_site(root: Path, *, site_url: str = "https://jluethe.github.io/patch-t
         write("404.html", page("Page not found — patch-these", missing, site_url, "/404.html"))
         for audience, path in [(None, "feed.xml"), ("end_users", "feeds/everyone.xml"), ("applications_and_servers", "feeds/operators.xml")]:
             feed = build_feed(editions, site_url, audience=audience, feed_path=path)
+            ET.fromstring(feed)
+            write(path, feed)
+        for act_now_only, path in [(False, "feeds/items.xml"), (True, "feeds/act-now.xml")]:
+            feed = build_item_feed(editions, site_url, act_now_only=act_now_only, feed_path=path)
             ET.fromstring(feed)
             write(path, feed)
         write(".nojekyll", "")
