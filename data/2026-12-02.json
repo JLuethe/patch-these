@@ -4,8 +4,17 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-02T10:13:35Z",
-  "corrections": [],
+  "updated_at": "2026-12-02T12:02:00Z",
+  "corrections": [
+    {
+      "at": "2026-12-02T12:02:00Z",
+      "summary": "Added verified Act soon item for Wren:AM CVE-2026-142005 (unauthenticated Java deserialization, fixed in 15.3.1) and an early signal for reported exploitation of outdated Electrum-LTC wallets via malicious servers and fee bumps.",
+      "item_ids": [
+        "wren-am-142005",
+        "electrum-ltc-fee-bump"
+      ]
+    }
+  ],
   "featured_item_ids": [
     "jira-software-data-center",
     "spring-boot"
@@ -194,6 +203,74 @@
           "checked_at": "2026-12-02T10:08:00Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrum-ltc-fee-bump",
+      "product": "Electrum-LTC (Litecoin light wallet)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "News reports say the Litecoin Foundation warned on 1 December 2026 that malicious Electrum servers are actively exploiting outdated Electrum-LTC wallets and that users have lost funds.",
+      "cves": [],
+      "affected": "Per news reports: outdated Electrum-LTC builds that trust third-party Electrum servers for unconfirmed transactions. Which Electrum-LTC versions are fixed was not confirmed this run.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. News reports say the Litecoin Foundation told users to stop using outdated Electrum-LTC because a known high-severity flaw is being exploited: a malicious server hides a just-sent payment and shows a fake, stuck-looking transaction to an attacker's address, and a user who bumps its fee or cancels it signs a real payment to the attacker. The same flaw was fixed in the Bitcoin Electrum wallet in October 2026.",
+      "action": "Check whether you use Electrum-LTC and which version; until the Litecoin Foundation names a fixed release, do not bump or cancel suspicious pending transactions and verify the full recipient address before signing.",
+      "steps": [
+        "Find the Electrum-LTC version you run and watch the Litecoin Foundation's channels for the release that carries the fix.",
+        "Do not use Bump Fee or cancel on an unexpected or stuck-looking pending transaction.",
+        "Before signing anything, including a fee bump, check the full recipient address and amount, not just the last characters.",
+        "The Foundation's advice, per the reports, is to consider a maintained wallet such as Litecoin Core or a hardware wallet in the meantime."
+      ],
+      "gaps": "The Litecoin Foundation's own post and an Electrum-LTC advisory were not read; exploitation and losses come from news reports of that post. Reports disagree on whether a fixed Electrum-LTC build exists: one says an update is still being prepared, another says the community port's 4.8.3.1 (27 October 2026) points to the upstream Electrum advisory GHSA-6jp4-8v48-cc5v. No CVE has been confirmed for Electrum-LTC itself.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "cryptotimes-electrum-ltc"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cryptotimes-electrum-ltc",
+          "kind": "researcher_report",
+          "url": "https://www.cryptotimes.io/2026/12/02/litecoin-foundation-warns-electrum-ltc-users-of-active-exploit-stealing-ltc-through-fee-bumps/",
+          "label": "The Crypto Times: Litecoin Foundation warns Electrum-LTC users of active exploit",
+          "checked_at": "2026-12-02T12:00:00Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "affected",
+            "steps",
+            "gaps"
+          ]
+        },
+        {
+          "id": "electrum-ltc-fee-bump-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/News_crypto/status/2128078665879560637",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "electrum-ltc-fee-bump-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/whale-alert.io/post/3n3olikrs442m",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
@@ -1101,6 +1178,155 @@
           "id": "mikrotik-routeros-post-0",
           "kind": "social_report",
           "url": "https://x.com/system_log_pl/status/2128038876870475966",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wren-am-142005",
+      "product": "Wren:AM (Wren Security access management)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Wren Security rates CVE-2026-142005 critical (CVSS 3.1 9.8): an unauthenticated request to the legacy password-reset pages can make Wren:AM deserialize arbitrary Java objects, which can lead to remote code execution. No exploitation is reported and CISA KEV does not list it.",
+      "cves": [
+        "CVE-2026-142005"
+      ],
+      "affected": "Wren:AM 15.3.0 and earlier (Maven package org.wrensecurity.wrenam:openam-console <= 15.3.0).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Wren:AM",
+          "version": "15.3.1",
+          "platform": null,
+          "branch": "15.3",
+          "cves": [
+            "CVE-2026-142005"
+          ],
+          "source_ids": [
+            "wrenam-ghsa-qqrh-c575-4356",
+            "wrenam-release-15-3-1"
+          ]
+        }
+      ],
+      "summary": "Wren Security says Wren:AM deserializes the jato.clientSession parameter of its legacy JATO user interface without restricting which Java classes may be loaded. The legacy password-reset pages under /ui/ process that parameter without authentication, so a remote attacker can make the server deserialize arbitrary objects, which can lead to remote code execution depending on the classes on the server (CVE-2026-142005). Version 15.3.1 applies the deserialization allow list to all JATO input.",
+      "action": "Upgrade Wren:AM to 15.3.1 or later. Until you can, block the legacy JATO pages (/ui/ and the legacy admin console paths) at your reverse proxy or WAF.",
+      "steps": [
+        "Upgrade Wren:AM to 15.3.1 or later.",
+        "If you cannot upgrade yet, block the legacy JATO pages in a reverse proxy or web application firewall in front of Wren:AM: /ui/ (legacy password reset, reachable without login) and the legacy admin console paths /base/, /idm/, /realm/, /policy/, /service/, /session/, /task/, /user/, /federation/, /agentconfig/, /authentication/, /delegation/, /audit/, /sts/ and /webservices/, all relative to the Wren:AM context path.",
+        "After blocking those paths, the legacy password reset and legacy admin console stop working; use the XUI and the REST API instead, as Wren Security advises."
+      ],
+      "gaps": "Wren Security lists no exploitation. FIRST EPSS returned no score for CVE-2026-142005 (looked up 2 December 2026; the CVE was published that day). The advisory names only the 15.3 line; whether the 16.0.0 milestone builds are affected was not stated.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-142005",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142005",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142005",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Wren Security (GitHub security advisory)",
+          "source_ids": [
+            "wrenam-ghsa-qqrh-c575-4356"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wrenam-ghsa-qqrh-c575-4356",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/WrenSecurity/wrenam/security/advisories/GHSA-qqrh-c575-4356",
+          "label": "Wren Security: GHSA-qqrh-c575-4356, unauthenticated Java deserialization in the legacy JATO UI",
+          "checked_at": "2026-12-02T11:59:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "wrenam-release-15-3-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/WrenSecurity/wrenam/releases/tag/15.3.1",
+          "label": "Wren:AM 15.3.1 release",
+          "checked_at": "2026-12-02T11:59:00Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-142005",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142005",
+          "label": "NVD: CVE-2026-142005",
+          "checked_at": "2026-12-02T11:59:00Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T11:58:15Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-142005",
+          "label": "FIRST EPSS, no score yet",
+          "checked_at": "2026-12-02T11:58:30Z",
+          "supports": [
+            "gaps"
+          ]
+        },
+        {
+          "id": "wren-am-142005-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3ootecl3a2f",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "wren-am-142005-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2128093477237866555",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [

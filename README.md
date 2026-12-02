@@ -13,10 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-02.md) · [Structured data](data/2026-12-02.json)
 
-Coverage: 1–2 December 2026. Updated: 2 Dec 2026 · 2:13 AM PST.
+Coverage: 1–2 December 2026. Updated: 2 Dec 2026 · 4:02 AM PST.
 
 ### Early signals: not yet verified
 
+- **Not yet verified. [Electrum-LTC (Litecoin light wallet)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-electrum-ltc-fee-bump):** Check whether you use Electrum-LTC and which version; until the Litecoin Foundation names a fixed release, do not bump or cancel suspicious pending transactions and verify the full recipient address before signing. Source: [The Crypto Times: Litecoin Foundation warns Electrum-LTC users of active exploit](https://www.cryptotimes.io/2026/12/02/litecoin-foundation-warns-electrum-ltc-users-of-active-exploit-stealing-ltc-through-fee-bumps/) · [Discussed on X](https://x.com/News_crypto/status/2128078665879560637).
 - **Not yet verified. [Linux kernel SMB client (cifs.upcall / cifs.spnego, "CIFSwitch")](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-linux-cifs-spnego-cifswitch):** Check whether your Linux hosts have cifs-utils installed and whether your distribution's current kernel includes the fix for CVE-2026-46243; watch your distribution's advisory. Source: [Discussed on X](https://x.com/kl_secservices/status/2128055704304947293) · [NVD: CVE-2026-46243](https://nvd.nist.gov/vuln/detail/CVE-2026-46243).
 - **Not yet verified. [NVIDIA GPU Display Driver (open kernel module Resource Server)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-nvidia-gpu-driver-47597):** Check which NVIDIA driver branches your GPU hosts and container nodes run and compare them with NVIDIA's security bulletin for CVE-2026-47597. Source: [Discussed on X](https://x.com/HardwareBusters/status/2128065286972772669) · [NVD: CVE-2026-47597](https://nvd.nist.gov/vuln/detail/CVE-2026-47597).
 
@@ -29,6 +30,7 @@ No items for this audience in this edition.
 - **[Atlassian Jira Software Data Center](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-jira-software-data-center) — Act soon / Update:** Upgrade Jira Software Data Center 11.3.12 to 11.3.13 or later and 10.3.26 to 10.3.27 or later; Atlassian recommends moving to the latest release.
 - **[Spring Boot (Actuator and web security)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-boot) — Act soon / Update:** Upgrade Spring Boot to 4.1.3 or later (or 4.0.10 or later on the 4.0 line); 3.5, 3.4 and 2.7 fixes are Enterprise Support releases.
 - **[Spring AI (Redis semantic cache)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-ai) — Act soon / Update:** Upgrade Spring AI to 2.0.3 or later and define a SemanticCacheScopeResolver that takes the scope from the authenticated user or tenant.
+- **[Wren:AM (Wren Security access management)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-wren-am-142005) — Act soon / Update:** Upgrade Wren:AM to 15.3.1 or later. Until you can, block the legacy JATO pages (/ui/ and the legacy admin console paths) at your reverse proxy or WAF.
 - **[Spring LDAP (spring-ldap-test embedded LDAP server)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-ldap-test) — Monitor / Update:** Upgrade spring-ldap-test to 4.1.3 or later (or 4.0.7 or later), and keep embedded test LDAP ports off shared or untrusted networks.
 - **[MikroTik RouterOS (outbound SSH client)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-mikrotik-routeros) — Monitor / Update:** Upgrade RouterOS to 7.25 or later, and until then avoid scripts or admins using /system ssh or ssh-exec from the router with password logins.
 
