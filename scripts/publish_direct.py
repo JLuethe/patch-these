@@ -12,7 +12,10 @@ was already in the repository stops the push. A dead link on a non-social
 source added in this edit is printed and does not stop the push. Inconclusive
 results never stop the push.
 
-Authentication uses GITHUB_TOKEN and never prints it. --dry-run runs the same
+Authentication uses GITHUB_TOKEN, or when it is unset (for example after a box
+restart) the token already stored in this clone's origin URL. It is never
+printed. If the push fails, the edited editions are copied to
+$PT_STATE_DIR/pending/ so a later run (or a clean checkout) can recover them. --dry-run runs the same
 checks and prints the commit it would make, then stops before git add.
 
 No change: when the edition files match HEAD, the script runs no checks, makes
@@ -51,6 +54,29 @@ GENERATED = ("README.md", "data/products.json")
 EDITION_NAME = re.compile(r"^data/\d{4}-\d{2}-\d{2}\.json$")
 DIGEST_NAME = re.compile(r"^digests/\d{4}-\d{2}-\d{2}\.md$")
 FAST_EDITION_FIELDS = {"updated_at", "last_checked_at", "corrections", "items"}
+
+
+def push_token(root: Path = ROOT) -> str:
+    """GITHUB_TOKEN, else the token stored in the clone's origin URL; '' when neither is usable."""
+    value = os.environ.get("GITHUB_TOKEN", "").strip()
+    if value and not any(char.isspace() for char in value):
+        return value
+    url = subprocess.run(["git", "-C", str(root), "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+    match = re.match(r"https://(?:[^:@/\s]+:)?([^@/\s]+)@github\.com/", url)
+    return match.group(1) if match else ""
+
+
+def save_pending(edition_paths: list[Path], when: datetime | None = None) -> list[Path]:
+    """Copy edition files that failed to publish to $PT_STATE_DIR/pending/."""
+    when = when or datetime.now(timezone.utc)
+    directory = Path(os.environ.get("PT_STATE_DIR") or "/workspace/pt-state") / "pending"
+    directory.mkdir(parents=True, exist_ok=True)
+    saved = []
+    for path in edition_paths:
+        target = directory / f"{path.stem}-{when.strftime('%Y%m%dT%H%M%SZ')}.json"
+        target.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+        saved.append(target)
+    return saved
 
 
 def commit_message(paths: list[Path], when: datetime) -> str:
@@ -272,8 +298,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.dry_run:
             print("Nothing to publish: the edition files match HEAD. dry run: no commit and no push")
             return 0
-        token = os.environ.get("GITHUB_TOKEN", "")
-        if not token.strip() or any(char.isspace() for char in token):
+        token = push_token()
+        if not token:
             print("Nothing to publish: the edition files match HEAD.")
             return 0
         auth_remote = f"https://x-access-token:{token}@github.com/JLuethe/patch-these.git"
@@ -345,15 +371,21 @@ def _finish(args: argparse.Namespace, edition_paths: list[Path], allowed: set[st
         print("dry run: no commit and no push")
         return 0
 
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if not token.strip() or any(char.isspace() for char in token):
-        return _fail("GITHUB_TOKEN is required to push, and it must not contain whitespace.")
+    token = push_token()
+    if not token:
+        for saved in save_pending(edition_paths):
+            print(f"Saved unpublished edition to {saved}", file=sys.stderr)
+        return _fail("No push token: set GITHUB_TOKEN or keep the token in the clone's origin URL.")
     branch = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True)
     if branch.stdout.strip() != "main":
         return _fail("publish_direct.py must be run from main.")
 
     auth_remote = f"https://x-access-token:{token}@github.com/JLuethe/patch-these.git"
-    return commit_and_push(ROOT, sorted(allowed), message, auth_remote, token=token)
+    result = commit_and_push(ROOT, sorted(allowed), message, auth_remote, token=token)
+    if result != 0:
+        for saved in save_pending(edition_paths):
+            print(f"Saved unpublished edition to {saved}", file=sys.stderr)
+    return result
 
 
 def unpushed_commits(root: Path, remote: str, *, token: str = "") -> int | None:

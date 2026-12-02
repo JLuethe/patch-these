@@ -202,3 +202,29 @@ def test_the_published_editions_own_site_urls_do_not_block_but_other_dead_links_
         "digests/2026-11-27.md",
     ]
     assert len(blocking_dead(results, set())) == len(results)
+
+
+def test_push_token_falls_back_to_the_origin_url_when_the_environment_has_none(tmp_path, monkeypatch):
+    from publish_direct import push_token
+    repo = tmp_path / "clone"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    subprocess.run(["git", "-C", str(repo), "remote", "add", "origin", "https://x-access-token:abc123@github.com/JLuethe/patch-these.git"], check=True)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    assert push_token(repo) == "abc123"
+    monkeypatch.setenv("GITHUB_TOKEN", "fromenv")
+    assert push_token(repo) == "fromenv"
+    subprocess.run(["git", "-C", str(repo), "remote", "set-url", "origin", "https://github.com/JLuethe/patch-these.git"], check=True)
+    monkeypatch.delenv("GITHUB_TOKEN")
+    assert push_token(repo) == ""
+
+
+def test_a_failed_publish_keeps_a_copy_of_the_edition(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from publish_direct import save_pending
+    monkeypatch.setenv("PT_STATE_DIR", str(tmp_path / "state"))
+    edition = tmp_path / "2026-11-30.json"
+    edition.write_text('{"digest_date": "2026-11-30"}')
+    saved = save_pending([edition], datetime(2026, 12, 2, 8, 0, tzinfo=timezone.utc))
+    assert saved == [tmp_path / "state" / "pending" / "2026-11-30-20261202T080000Z.json"]
+    assert saved[0].read_text() == edition.read_text()
