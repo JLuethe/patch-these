@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-30",
   "coverage_end": "2026-12-01",
   "published_at": "2026-12-01T14:07:53Z",
-  "updated_at": "2026-12-02T01:58:00Z",
+  "updated_at": "2026-12-02T02:05:00Z",
   "corrections": [
     {
       "at": "2026-12-01T17:33:18Z",
@@ -46,6 +46,19 @@
       "summary": "Feed wake: added node-tar (npm tar) as Act soon for three new GitHub advisories (CVE-2026-140238, CVE-2026-140246, CVE-2026-140241), fixed in tar 8.0.0.",
       "item_ids": [
         "node-tar"
+      ]
+    },
+    {
+      "at": "2026-12-02T02:05:00Z",
+      "summary": "Added early signals for an OpenSSL security release (CVE-2026-120665 and others), an Exim heap overflow (CVE-2026-141382), an Android media decoder flaw (CVE-2026-59024), Language Servers for AWS / Amazon Q flaws (CVE-2026-137931 to CVE-2026-137935), Coolify cross-tenant flaws (CVE-2026-48739, CVE-2026-59737), a public PoC for Windows InstallService CVE-2026-119987, and IBM AIX/VIOS flaws (CVE-2026-121835, CVE-2026-119106).",
+      "item_ids": [
+        "openssl-4-1-1-120665",
+        "exim-141382",
+        "android-59024",
+        "aws-language-servers-137933",
+        "coolify-48739",
+        "windows-installservice-119987",
+        "ibm-aix-vios-121835"
       ]
     }
   ],
@@ -893,6 +906,693 @@
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
           "checked_at": "2026-12-01T17:57:11Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openssl-4-1-1-120665",
+      "product": "OpenSSL",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts say OpenSSL fixed 16 vulnerabilities, highest severity Moderate (CVE-2026-120665, CVE-2026-120667, CVE-2026-123780).",
+      "cves": [
+        "CVE-2026-120665",
+        "CVE-2026-120666",
+        "CVE-2026-120667",
+        "CVE-2026-123780"
+      ],
+      "affected": "Per posts: OpenSSL 4.1 and 4.0 branches (16 issues) and 3.5 (mostly Low issues).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say the OpenSSL project released OpenSSL 4.1.1, 4.0.4 and 3.5.10 on 1 December 2026, fixing 16 vulnerabilities in the 4.1 and 4.0 branches with Moderate as the highest severity, including an ECH server-name check bypass and an ASN.1 heap overflow. Moderate CVEs named in posts are CVE-2026-120665, CVE-2026-120667 and CVE-2026-123780; CVE-2026-120666 is also named. No exploitation is claimed.",
+      "action": "Check which OpenSSL versions your servers and bundled applications use, and read the OpenSSL security advisory for the fixed releases.",
+      "gaps": "The OpenSSL advisory was not read this run; the full CVE list, per-branch affected versions and fixed versions are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score for CVE-2026-120665, CVE-2026-120666, CVE-2026-120667, CVE-2026-123780.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-120665",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-120666",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-120667",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-123780",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-120665",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120666",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120667",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123780",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "openssl-4-1-1-120665-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/superdoccimo/status/2127927821490102494",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "openssl-4-1-1-120665-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/omo.bsky.social/post/3n3nfhpgji22g",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T02:00:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exim-141382",
+      "product": "Exim",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe a heap overflow in the Exim mail transfer agent (CVE-2026-141382); Exim is widely exposed on the internet.",
+      "cves": [
+        "CVE-2026-141382"
+      ],
+      "affected": "Per posts: Exim mail server; affected versions not stated in the posts.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-141382 is a heap overflow in the Exim mail server that could affect servers running with root privileges. The posts give no affected or fixed versions and claim no exploitation.",
+      "action": "Check whether you run Exim and watch for the Exim project's advisory and your distribution's update.",
+      "gaps": "No Exim advisory or NVD record was read this run; severity, affected versions, fix and preconditions are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score for CVE-2026-141382.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-141382",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141382",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "exim-141382-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n3nfbld5yw2k",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "exim-141382-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/kriptabiz.bsky.social/post/3n3nfbh7p4f2t",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T02:00:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-59024",
+      "product": "Android",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe a CVSS 9.8 remote code execution flaw in an Android media decoder (CVE-2026-59024).",
+      "cves": [
+        "CVE-2026-59024"
+      ],
+      "affected": "Per posts: Google Android (MPEG-2 decoder, impeg2d_i_pic.c).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-59024, published 1 December 2026 with CVSS 9.8, is an out-of-bounds write in Android's MPEG-2 video decoder that could lead to remote code execution with no additional privileges. Other posts list further Android CVEs published the same day. No exploitation is claimed.",
+      "action": "Check Settings for a December 2026 Android security update on your phone or tablet and watch for your device maker's patch.",
+      "gaps": "The Android Security Bulletin was not read this run; the bulletin month, patch level and affected Android versions are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score for CVE-2026-59024.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-59024",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-59024",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "android-59024-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/JeffLiford/status/2127905448502169874",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "android-59024-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cvesentinel.bsky.social/post/2uzkyn2kcvpi2",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T02:00:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aws-language-servers-137933",
+      "product": "Language Servers for AWS (Amazon Q Developer IDE plugins)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe command execution flaws in the Amazon Q Developer IDE runtime (CVE-2026-137933, CVE-2026-137931) affecting developer workstations.",
+      "cves": [
+        "CVE-2026-137931",
+        "CVE-2026-137932",
+        "CVE-2026-137933",
+        "CVE-2026-137934",
+        "CVE-2026-137935"
+      ],
+      "affected": "Per posts: Language Servers for AWS, the runtime behind Amazon Q Developer in VS Code, JetBrains, Eclipse and Visual Studio; posts cite versions before 1.81.0.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say AWS bulletin 2026-206-aws covers five CVEs (CVE-2026-137931 to CVE-2026-137935) in Language Servers for AWS, the runtime behind Amazon Q Developer IDE plugins: MCP consent checks, command execution and workspace boundary (symlink) issues. One post says CVE-2026-137933 let file paths from the agent reach a shell command unescaped; another says CVE-2026-137931 let a changed environment variable in a saved MCP approval run code without a new prompt. No exploitation is claimed.",
+      "action": "Check which Language Servers for AWS version your Amazon Q Developer IDE plugin uses and read AWS bulletin 2026-206-aws.",
+      "gaps": "AWS bulletin 2026-206-aws was not read this run; per-CVE affected and fixed versions and severity are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score for CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-137934, CVE-2026-137935.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-137931",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-137932",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-137933",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-137934",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-137935",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137931",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-137932",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-137933",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-137934",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-137935",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "aws-language-servers-137933-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Felixawet/status/2127927787923071381",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "aws-language-servers-137933-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/hoshino_popopo_/status/2127916656512962623",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "aws-language-servers-137933-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/EmunaEliran/status/2127926700772114755",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T02:00:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coolify-48739",
+      "product": "Coolify",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVSS 9.9 cross-tenant authorization bypass flaws in Coolify (CVE-2026-48739, CVE-2026-59737).",
+      "cves": [
+        "CVE-2026-48739",
+        "CVE-2026-59737",
+        "CVE-2026-48742"
+      ],
+      "affected": "Per posts: self-hosted Coolify before 4.2.0 / 4.1.1.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say Coolify 4.2.0 and 4.1.1 fix four cross-tenant vulnerabilities, led by CVSS 9.9 authorization bypass flaws CVE-2026-48739 and CVE-2026-59737; CVE-2026-48742 is also named. The posts say the flaws let one team reach another team's resources. No exploitation is claimed.",
+      "action": "Check whether you run Coolify, especially with multiple teams or tenants, and read the Coolify security advisories for fixed versions.",
+      "gaps": "No Coolify advisory was read this run; the fourth CVE, affected ranges and fixed versions are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score for CVE-2026-48739, CVE-2026-59737, CVE-2026-48742.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-48739",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-59737",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-48742",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-48739",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-59737",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-48742",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "coolify-48739-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2127944764221780163",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "coolify-48739-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117714226495347616",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T02:00:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-installservice-119987",
+      "product": "Windows InstallService",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts say public proof-of-concept code is now available for a Windows local privilege escalation (CVE-2026-119987).",
+      "cves": [
+        "CVE-2026-119987"
+      ],
+      "affected": "Per posts: Microsoft Windows (InstallService).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say Fortra published proof-of-concept code for CVE-2026-119987, a CVSS 7.8 Windows InstallService privilege escalation that grants SYSTEM access to a local user. Public exploit code usually raises the chance of attacks. The posts do not say which Microsoft update fixed it and claim no exploitation in the wild.",
+      "action": "Check that your Windows PCs and servers have the latest Microsoft security updates installed, and read Microsoft's entry for CVE-2026-119987.",
+      "gaps": "Microsoft's advisory was not read this run; affected Windows versions and the fixing update are unconfirmed. KEV was looked up (not listed); EPSS was looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-119987",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-119987",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-119987",
+          "probability": 0.0045,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "windows-installservice-119987-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2127930921458213172",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "windows-installservice-119987-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3nkhd6hqs2r",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T02:00:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T02:00:09Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-aix-vios-121835",
+      "product": "IBM AIX and VIOS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe two CVSS 9.8 remote code execution flaws in IBM AIX and VIOS (CVE-2026-121835, CVE-2026-119106).",
+      "cves": [
+        "CVE-2026-121835",
+        "CVE-2026-119106"
+      ],
+      "affected": "Per posts: IBM AIX and Virtual I/O Server (VIOS).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say IBM patched 20 vulnerabilities in IBM AIX and VIOS, led by two CVSS 9.8 remote code execution flaws (CVE-2026-121835, CVE-2026-119106). The posts give no affected versions or component details and claim no exploitation.",
+      "action": "Check whether you run IBM AIX or VIOS and read IBM's security bulletins for the affected levels and fixes.",
+      "gaps": "IBM's bulletins were not read this run; affected components, levels and fixes are unconfirmed. KEV was looked up (not listed); FIRST EPSS returned no score for CVE-2026-121835, CVE-2026-119106.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-121835",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-119106",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-121835",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-119106",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ibm-aix-vios-121835-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2127935981516943555",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "ibm-aix-vios-121835-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117714089388141207",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T02:00:00Z",
           "supports": [
             "kev"
           ]
