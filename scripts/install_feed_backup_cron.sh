@@ -6,7 +6,7 @@
 # - starts the cron daemon if it is not running (the box has no init system)
 # - adds a ~/.bashrc line that restarts cron whenever a shell opens, so a box
 #   restart heals itself on the next shell
-# - installs the crontab entry: :28 and :58, 06:00-22:58 plus 23:00, Pacific
+# - installs the crontab entry: :28 and :58 every hour, around the clock (Pacific clock)
 set -euo pipefail
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 STATE_DIR="${PT_STATE_DIR:-/workspace/pt-state}"
@@ -30,8 +30,7 @@ TMP="$(mktemp)"
 crontab -l 2>/dev/null | grep -v 'dispatch_feeds_backup.py' | grep -v '^CRON_TZ=America/Los_Angeles$' > "$TMP" || true
 {
   echo "$LINE_ENV"
-  echo "28,58 6-22 * * * $JOB"
-  echo "0 23 * * * $JOB"
+  echo "28,58 * * * * $JOB"
   cat "$TMP"
 } | crontab -
 rm -f "$TMP"

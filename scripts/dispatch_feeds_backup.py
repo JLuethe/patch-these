@@ -2,10 +2,16 @@
 """Backup trigger for the Discovery feeds workflow, run from cron on the bot's box.
 
 GitHub's own schedule (:13 and :43) is best effort and often skipped. Every 30
-minutes between 6 AM and 11 PM Pacific this script asks the GitHub API whether
-a feeds run is already queued or running, or started in the last 20 minutes.
-If not, it dispatches feeds.yml on main (workflow_dispatch). It costs no
-editorial routine run: it is a single API call from cron.
+minutes, around the clock (since 2026-12-02; before that 6 AM to 11 PM Pacific),
+this script asks the GitHub API whether a feeds run is already queued or
+running, or started in the last 20 minutes. If not, it dispatches feeds.yml on
+main (workflow_dispatch). It costs no editorial routine run: it is a single API
+call from cron.
+
+Two copies started together (cron plus a manual run) used to dispatch twice,
+about two seconds apart, because GitHub had not listed the first dispatch yet.
+Now a lock file serializes runs and a local record of the last dispatch counts
+as a recent run.
 
 Token: GITHUB_TOKEN from the environment, otherwise the token already stored in
 the clone's origin URL (https://x-access-token:<token>@github.com/...). It needs
@@ -14,7 +20,7 @@ Actions read and write. The token is never printed or logged.
 Usage:
   python3 scripts/dispatch_feeds_backup.py              # decide, maybe dispatch, log
   python3 scripts/dispatch_feeds_backup.py --dry-run    # decide and log, never dispatch
-  python3 scripts/dispatch_feeds_backup.py --force      # ignore the time window and recent runs
+  python3 scripts/dispatch_feeds_backup.py --force      # ignore recent runs
 
 Log: $PT_STATE_DIR/feed-backup.log (default /workspace/pt-state/feed-backup.log).
 Install the cron entry with scripts/install_feed_backup_cron.sh.
@@ -23,6 +29,7 @@ Install the cron entry with scripts/install_feed_backup_cron.sh.
 from __future__ import annotations
 
 import argparse
+import fcntl
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -38,21 +45,16 @@ REPO = "JLuethe/patch-these"
 WORKFLOW = "feeds.yml"
 API = f"https://api.github.com/repos/{REPO}/actions/workflows/{WORKFLOW}"
 PACIFIC = ZoneInfo("America/Los_Angeles")
-FIRST_HOUR, LAST_HOUR = 6, 23  # 06:00 through 23:00 Pacific
 RECENT = timedelta(minutes=20)
 ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}
 CLONE = Path(__file__).resolve().parents[1]
 LOG_LIMIT = 1_000_000
 
 
-def in_window(now: datetime) -> bool:
-    """06:00 to 23:00 Pacific, inclusive of 23:00 exactly."""
-    local = now.astimezone(PACIFIC)
-    return FIRST_HOUR <= local.hour < LAST_HOUR or (local.hour == LAST_HOUR and local.minute == 0)
-
-
-def decide(runs: list[dict], now: datetime) -> tuple[bool, str]:
-    """Whether to dispatch, and why, given the workflow's most recent runs."""
+def decide(runs: list[dict], now: datetime, last_dispatch: datetime | None = None) -> tuple[bool, str]:
+    """Whether to dispatch, and why, given the workflow's most recent runs and this box's last dispatch."""
+    if last_dispatch and now - last_dispatch < RECENT:
+        return False, f"this box dispatched {int((now - last_dispatch).total_seconds() // 60)} min ago"
     for run in runs:
         if run.get("status") in ACTIVE:
             return False, f"run {run.get('id')} is {run.get('status')}"
@@ -89,8 +91,23 @@ def api(method: str, url: str, secret: str, body: dict | None = None) -> tuple[i
         return response.status, (json.loads(payload) if payload else None)
 
 
+def state_dir() -> Path:
+    return Path(os.environ.get("PT_STATE_DIR") or "/workspace/pt-state")
+
+
+def read_last_dispatch() -> datetime | None:
+    try:
+        return datetime.fromisoformat((state_dir() / "feed-backup-last.txt").read_text().strip())
+    except (OSError, ValueError):
+        return None
+
+
+def write_last_dispatch(when: datetime) -> None:
+    (state_dir() / "feed-backup-last.txt").write_text(when.isoformat() + "\n")
+
+
 def log(message: str) -> None:
-    path = Path(os.environ.get("PT_STATE_DIR") or "/workspace/pt-state") / "feed-backup.log"
+    path = state_dir() / "feed-backup.log"
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.is_file() and path.stat().st_size > LOG_LIMIT:
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()[-500:]
@@ -106,10 +123,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
+    state_dir().mkdir(parents=True, exist_ok=True)
+    with (state_dir() / "feed-backup.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return run(args)
+
+
+def run(args) -> int:
     now = datetime.now(timezone.utc)
-    if not args.force and not in_window(now):
-        log("skip: outside 06:00-23:00 PT")
-        return 0
     secret = token()
     if not secret:
         log("error: no GITHUB_TOKEN in the environment or the clone's origin URL")
@@ -117,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         _, payload = api("GET", f"{API}/runs?per_page=10", secret)
         runs = (payload or {}).get("workflow_runs") or []
-        dispatch, reason = decide(runs, now)
+        dispatch, reason = decide(runs, now, read_last_dispatch())
         if args.force:
             dispatch, reason = True, "forced; " + reason
         if not dispatch:
@@ -127,6 +148,8 @@ def main(argv: list[str] | None = None) -> int:
             log(f"dry run: would dispatch ({reason})")
             return 0
         status, _ = api("POST", f"{API}/dispatches", secret, {"ref": "main"})
+        if status in (200, 204):
+            write_last_dispatch(now)
         log(f"dispatched feeds.yml on main: HTTP {status} ({reason})")
         return 0 if status in (200, 204) else 1
     except HTTPError as error:
