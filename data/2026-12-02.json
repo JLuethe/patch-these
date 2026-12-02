@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-02T12:02:00Z",
+  "updated_at": "2026-12-02T14:06:00Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -12,6 +12,16 @@
       "item_ids": [
         "wren-am-142005",
         "electrum-ltc-fee-bump"
+      ]
+    },
+    {
+      "at": "2026-12-02T14:05:00Z",
+      "summary": "6 AM full run: added verified Act soon item for Django 6.1.4/6.0.11/5.2.20 (seven CVEs, two rated high), a verified Monitor item for Velociraptor CVE-2026-130319 (fixed in 0.77.4), and early signals for a reported Redis Cluster Bus use-after-free (JFrog research, no Redis advisory) and Listdom WordPress plugin CVE-2026-126756. Full recheck of Jira, Spring Boot, Spring AI and Wren:AM found no change.",
+      "item_ids": [
+        "django-2026-12-02",
+        "velociraptor-130319",
+        "redis-cluster-bus-uaf",
+        "listdom-126756"
       ]
     }
   ],
@@ -271,6 +281,158 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redis-cluster-bus-uaf",
+      "product": "Redis Open Source (cluster mode)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts report JFrog research showing a use-after-free in the Redis Cluster Bus that can be chained to remote code execution on clusters whose bus port is reachable; Redis has not published an advisory for it.",
+      "cves": [],
+      "affected": "Per posts: Redis 7.2.0 through releases before 8.12.0 running in cluster mode; standalone Redis is said not to be affected.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say JFrog Security Research published research on 1 December showing that a use-after-free bug in the Redis Cluster Bus, which posts say has no authentication and listens on the client port plus 10000, can be chained with legitimate Redis features to achieve remote code execution, and that Redis Open Source 8.12.0 addresses it. Redis's own release notes and advisories were not found to name this issue as a security fix.",
+      "action": "Check whether you run Redis in cluster mode and whether the cluster bus port is reachable from anything other than cluster peers; restrict it with firewall rules while this is investigated.",
+      "gaps": "No Redis security advisory or CVE was found for this issue; the Redis 8.12.0 release notes (22 November) list a fix for cluster-bus announcements accepted without validation but do not label a use-after-free security fix. The affected range and the claim that 8.12.0 fixes it come from posts only. JFrog's research post was not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "redis-cluster-bus-uaf-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/2logics/status/2128122408536064003",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "redis-cluster-bus-uaf-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/zerodaywire/status/2128113061101760858",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "redis-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/redis/redis/releases",
+          "label": "Redis: GitHub releases (8.12.0 notes)",
+          "checked_at": "2026-12-02T13:59:00Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listdom-126756",
+      "product": "Listdom business directory plugin for WordPress",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "The CVE record describes an unauthenticated deserialization flaw in Listdom up to 6.4.0 that can lead to remote code execution (CVE-2026-126756, Wordfence CVSS 3.1 9.8); a fixed version has not been confirmed.",
+      "cves": [
+        "CVE-2026-126756"
+      ],
+      "affected": "Listdom for WordPress, all versions up to and including 6.4.0, per the CVE record.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. The CVE record (Wordfence) says Listdom's unauthenticated search AJAX handler passes attacker-influenced stored content to PHP deserialization, letting unauthenticated attackers achieve remote code execution under certain site settings (CVE-2026-126756). Posts disagree on whether a fix exists: one says to update to 6.5.0 or later, others say no fix is listed.",
+      "action": "If you run Listdom, check your version and the plugin's changelog for a fix for CVE-2026-126756; until one is confirmed, consider disabling guest registration and front-end image uploads or deactivating the plugin.",
+      "gaps": "Fixed version unconfirmed: WordPress.org lists Listdom 6.5.0 (updated about a week ago), but neither the CVE record nor the plugin page was confirmed to name it as the fix. Wordfence's own advisory page was not opened. FIRST EPSS returned no row.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-126756",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-126756",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-126756",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Wordfence",
+          "source_ids": [
+            "nvd-cve-2026-126756"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "listdom-126756-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/exploitgrid/status/2128119010235679009",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "listdom-126756-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/kkaasolutions/status/2128111269651616022",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-126756",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126756",
+          "label": "NVD: CVE-2026-126756 (Wordfence CNA)",
+          "checked_at": "2026-12-02T14:00:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T13:58:00Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
@@ -1327,6 +1489,351 @@
           "id": "wren-am-142005-post-1",
           "kind": "social_report",
           "url": "https://x.com/EnclaveRadar/status/2128093477237866555",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "django-2026-12-02",
+      "product": "Django (web framework, including GeoDjango)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Django rates two of seven fixed issues high: a server-side file write through GeoDjango's RasterField that can lead to remote code execution depending on the raster driver (CVE-2026-124827) and a SQL injection in the range and in lookups under specific query patterns (CVE-2026-132092). Fixes are out for every supported branch; CISA KEV lists none of the seven.",
+      "cves": [
+        "CVE-2026-124827",
+        "CVE-2026-132092",
+        "CVE-2026-115868",
+        "CVE-2026-125673",
+        "CVE-2026-119642",
+        "CVE-2026-127929",
+        "CVE-2026-132809"
+      ],
+      "affected": "Django main, 6.1 before 6.1.4, 6.0 before 6.0.11 and 5.2 before 5.2.20 (Django's supported branches). CVE-2026-124827 affects only GeoDjango models with a RasterField (PostGIS only).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Django",
+          "version": "6.1.4",
+          "platform": null,
+          "branch": "6.1",
+          "cves": [
+            "CVE-2026-124827",
+            "CVE-2026-132092",
+            "CVE-2026-115868",
+            "CVE-2026-125673",
+            "CVE-2026-119642",
+            "CVE-2026-127929",
+            "CVE-2026-132809"
+          ],
+          "source_ids": [
+            "django-security-2026-12-02"
+          ]
+        },
+        {
+          "component": "Django",
+          "version": "6.0.11",
+          "platform": null,
+          "branch": "6.0",
+          "cves": [
+            "CVE-2026-124827",
+            "CVE-2026-132092",
+            "CVE-2026-115868",
+            "CVE-2026-125673",
+            "CVE-2026-119642",
+            "CVE-2026-127929",
+            "CVE-2026-132809"
+          ],
+          "source_ids": [
+            "django-security-2026-12-02"
+          ]
+        },
+        {
+          "component": "Django",
+          "version": "5.2.20",
+          "platform": null,
+          "branch": "5.2",
+          "cves": [
+            "CVE-2026-124827",
+            "CVE-2026-132092",
+            "CVE-2026-115868",
+            "CVE-2026-125673",
+            "CVE-2026-119642",
+            "CVE-2026-127929",
+            "CVE-2026-132809"
+          ],
+          "source_ids": [
+            "django-security-2026-12-02"
+          ]
+        }
+      ],
+      "summary": "The Django project issued 6.1.4, 6.0.11 and 5.2.20 to fix seven security issues. The two rated high: assigning a user-controlled raster definition to a GeoDjango RasterField could make GDAL write a file to an attacker-chosen location, which can lead to remote code execution depending on the driver, and was reachable by default through the admin, ModelForms or writable serializers (CVE-2026-124827); and the range and in lookups could allow SQL injection in queries using aliases or key transforms containing percent signs (CVE-2026-132092). The others are a moderate XSS in truncatechars_html (CVE-2026-115868) and low-severity cache poisoning via dot segments (CVE-2026-125673), two admin changelist information leaks (CVE-2026-119642, CVE-2026-127929) and a heap overflow in OGRGeometry.wkb for geometries over 4 GB (CVE-2026-132809).",
+      "action": "Upgrade Django to 6.1.4 or later, 6.0.11 or later, or 5.2.20 or later on your branch, then clear any caches built by Django's cache middleware or cache_page().",
+      "steps": [
+        "Django 6.1: upgrade to 6.1.4 or later.",
+        "Django 6.0: upgrade to 6.0.11 or later.",
+        "Django 5.2: upgrade to 5.2.20 or later.",
+        "After upgrading, clear caches populated by UpdateCacheMiddleware or cache_page(); Django says existing cached responses are not invalidated (CVE-2026-125673).",
+        "GeoDjango with RasterField: RasterField is now non-editable by default; if a form or serializer adds it back, validate input first. Django says server-side request forgery is still possible if untrusted input is assigned to a RasterField (CVE-2026-124827)."
+      ],
+      "gaps": "Django publishes severity levels, not CVSS scores; no CVSS record was found (the CVE ids were not yet in NVD at check time). FIRST EPSS returned no rows for these CVEs. Social posts call CVE-2026-124827 \"Django4Shell\" and one cites CVSS 9.0; that score was not found in a primary source. No exploitation is reported by Django or CISA.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-124827",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-132092",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-115868",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-125673",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-119642",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-127929",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-132809",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-124827",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132092",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-115868",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-125673",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-119642",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-127929",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132809",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "django-security-2026-12-02",
+          "kind": "vendor_advisory",
+          "url": "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/",
+          "label": "Django: security releases 6.1.4, 6.0.11 and 5.2.20",
+          "checked_at": "2026-12-02T13:59:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T13:58:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "django-2026-12-02-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/PrecursorUK/status/2128124562176913789",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "django-2026-12-02-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackersNews/status/2128120317352563071",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "velociraptor-130319",
+      "product": "Rapid7 Velociraptor (DFIR server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "priority_reason": "Rapid7's advisory says several VQL plugins skipped permission checks, letting an authenticated user with the investigator role (NOTEBOOK_EDIT) write or read server files or load an external library for code execution (CVE-2026-130319, Rapid7 CVSS 3.1 8.8); it needs an authenticated investigator account and CISA KEV does not list it.",
+      "cves": [
+        "CVE-2026-130319"
+      ],
+      "affected": "Rapid7 Velociraptor before 0.77.4.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Velociraptor",
+          "version": "0.77.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-130319"
+          ],
+          "source_ids": [
+            "velociraptor-cve-2026-130319"
+          ]
+        }
+      ],
+      "summary": "Rapid7 says several Velociraptor VQL plugins called from server notebooks were missing permission checks, so a user with NOTEBOOK_EDIT (the investigator role) could write files on the server, read server files, view sockets, or load an external library leading to code execution, beyond the permissions granted to them (CVE-2026-130319). Versions before 0.77.4 are affected.",
+      "action": "Upgrade Velociraptor servers to 0.77.4 or later, and review which accounts hold the investigator role until you do.",
+      "gaps": "Rapid7's advisory is dated 2026-11-27; the CVE record reached NVD on 2 December. The advisory names only the affected range \"before 0.77.4\"; the newest Velociraptor release was not checked. FIRST EPSS returned no row for this CVE.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-130319",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-130319",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-130319",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Rapid7",
+          "source_ids": [
+            "velociraptor-cve-2026-130319"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "velociraptor-cve-2026-130319",
+          "kind": "vendor_advisory",
+          "url": "https://docs.velociraptor.app/announcements/advisories/cve-2026-130319",
+          "label": "Velociraptor (Rapid7): CVE-2026-130319 advisory",
+          "checked_at": "2026-12-02T14:02:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-130319",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130319",
+          "label": "NVD: CVE-2026-130319 (Rapid7 CNA)",
+          "checked_at": "2026-12-02T14:00:00Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T13:58:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "velociraptor-130319-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/avfatihsozer/status/2128120757775720577",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [

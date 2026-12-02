@@ -13,13 +13,15 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-02.md) · [Structured data](data/2026-12-02.json)
 
-Coverage: 1–2 December 2026. Updated: 2 Dec 2026 · 4:02 AM PST.
+Coverage: 1–2 December 2026. Updated: 2 Dec 2026 · 6:06 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. [Electrum-LTC (Litecoin light wallet)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-electrum-ltc-fee-bump):** Check whether you use Electrum-LTC and which version; until the Litecoin Foundation names a fixed release, do not bump or cancel suspicious pending transactions and verify the full recipient address before signing. Source: [The Crypto Times: Litecoin Foundation warns Electrum-LTC users of active exploit](https://www.cryptotimes.io/2026/12/02/litecoin-foundation-warns-electrum-ltc-users-of-active-exploit-stealing-ltc-through-fee-bumps/) · [Discussed on X](https://x.com/News_crypto/status/2128078665879560637).
+- **Not yet verified. [Redis Open Source (cluster mode)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-redis-cluster-bus-uaf):** Check whether you run Redis in cluster mode and whether the cluster bus port is reachable from anything other than cluster peers; restrict it with firewall rules while this is investigated. Source: [Discussed on X](https://x.com/2logics/status/2128122408536064003) · [Discussed on X](https://x.com/zerodaywire/status/2128113061101760858).
 - **Not yet verified. [Linux kernel SMB client (cifs.upcall / cifs.spnego, "CIFSwitch")](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-linux-cifs-spnego-cifswitch):** Check whether your Linux hosts have cifs-utils installed and whether your distribution's current kernel includes the fix for CVE-2026-46243; watch your distribution's advisory. Source: [Discussed on X](https://x.com/kl_secservices/status/2128055704304947293) · [NVD: CVE-2026-46243](https://nvd.nist.gov/vuln/detail/CVE-2026-46243).
 - **Not yet verified. [NVIDIA GPU Display Driver (open kernel module Resource Server)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-nvidia-gpu-driver-47597):** Check which NVIDIA driver branches your GPU hosts and container nodes run and compare them with NVIDIA's security bulletin for CVE-2026-47597. Source: [Discussed on X](https://x.com/HardwareBusters/status/2128065286972772669) · [NVD: CVE-2026-47597](https://nvd.nist.gov/vuln/detail/CVE-2026-47597).
+- **Not yet verified. [Listdom business directory plugin for WordPress](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-listdom-126756):** If you run Listdom, check your version and the plugin's changelog for a fix for CVE-2026-126756; until one is confirmed, consider disabling guest registration and front-end image uploads or deactivating the plugin. Source: [Discussed on X](https://x.com/exploitgrid/status/2128119010235679009) · [Discussed on X](https://x.com/kkaasolutions/status/2128111269651616022).
 
 ### For everyone
 
@@ -31,8 +33,10 @@ No items for this audience in this edition.
 - **[Spring Boot (Actuator and web security)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-boot) — Act soon / Update:** Upgrade Spring Boot to 4.1.3 or later (or 4.0.10 or later on the 4.0 line); 3.5, 3.4 and 2.7 fixes are Enterprise Support releases.
 - **[Spring AI (Redis semantic cache)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-ai) — Act soon / Update:** Upgrade Spring AI to 2.0.3 or later and define a SemanticCacheScopeResolver that takes the scope from the authenticated user or tenant.
 - **[Wren:AM (Wren Security access management)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-wren-am-142005) — Act soon / Update:** Upgrade Wren:AM to 15.3.1 or later. Until you can, block the legacy JATO pages (/ui/ and the legacy admin console paths) at your reverse proxy or WAF.
+- **[Django (web framework, including GeoDjango)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-django-2026-12-02) — Act soon / Update:** Upgrade Django to 6.1.4 or later, 6.0.11 or later, or 5.2.20 or later on your branch, then clear any caches built by Django's cache middleware or cache\_page().
 - **[Spring LDAP (spring-ldap-test embedded LDAP server)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-ldap-test) — Monitor / Update:** Upgrade spring-ldap-test to 4.1.3 or later (or 4.0.7 or later), and keep embedded test LDAP ports off shared or untrusted networks.
 - **[MikroTik RouterOS (outbound SSH client)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-mikrotik-routeros) — Monitor / Update:** Upgrade RouterOS to 7.25 or later, and until then avoid scripts or admins using /system ssh or ssh-exec from the router with password logins.
+- **[Rapid7 Velociraptor (DFIR server)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-velociraptor-130319) — Monitor / Update:** Upgrade Velociraptor servers to 0.77.4 or later, and review which accounts hold the investigator role until you do.
 
 <!-- END GENERATED EDITION -->
 
