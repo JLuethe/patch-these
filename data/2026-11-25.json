@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-23",
   "coverage_end": "2026-11-25",
   "published_at": "2026-11-26T04:37:59Z",
-  "updated_at": "2026-11-27T18:39:00Z",
+  "updated_at": "2026-12-02T08:50:00Z",
   "corrections": [
     {
       "at": "2026-11-26T05:22:22Z",
@@ -74,6 +74,13 @@
       "item_ids": [
         "drupal-core",
         "geoserver"
+      ]
+    },
+    {
+      "at": "2026-12-02T08:50:00Z",
+      "summary": "Java SE / OpenJDK (CVE-2026-114938): added Cisco's advisory, which lists Cisco products that bundle the affected Java and says there are no workarounds; action now notes that bundled Java in appliances needs the vendor's fixed release. Priority unchanged.",
+      "item_ids": [
+        "java-se"
       ]
     }
   ],
@@ -3112,7 +3119,7 @@
       "cves": [
         "CVE-2026-114938"
       ],
-      "affected": "OpenJDK advisory: CVE-2026-114938 is marked against releases 17, 21, 25, and 27 only. Red Hat: the vulnerable path was introduced in OpenJDK 17.0.6; OpenJDK 8 and 11 do not contain it. Exploitation requires an x86-64 CPU with AVX-512 VBMI (avx512f, avx512bw, avx512vbmi, bmi2). ARM64 and x86-64 CPUs without AVX-512 VBMI are not known to be affected. Oracle/NVD affected builds: Oracle Java SE 8u511b33-perf (Enterprise Performance Pack only), 17.0.21.0.3, 21.0.13.0.3, 25.0.5.0.3, and 27.0.1.0.3; Oracle GraalVM for JDK 17.0.21.0.3 and 21.0.13.0.3; Oracle GraalVM Enterprise Edition 21.3.20.0.3. The same 17 November 2026 OpenJDK advisory also fixes CVE-2026-114939 through CVE-2026-114947 and OpenJFX CVE-2026-86144. Several of those do affect 8 and 11. This edition does not add per-CVE details for that set.",
+      "affected": "OpenJDK advisory: CVE-2026-114938 is marked against releases 17, 21, 25, and 27 only. Red Hat: the vulnerable path was introduced in OpenJDK 17.0.6; OpenJDK 8 and 11 do not contain it. Exploitation requires an x86-64 CPU with AVX-512 VBMI (avx512f, avx512bw, avx512vbmi, bmi2). ARM64 and x86-64 CPUs without AVX-512 VBMI are not known to be affected. Oracle/NVD affected builds: Oracle Java SE 8u511b33-perf (Enterprise Performance Pack only), 17.0.21.0.3, 21.0.13.0.3, 25.0.5.0.3, and 27.0.1.0.3; Oracle GraalVM for JDK 17.0.21.0.3 and 21.0.13.0.3; Oracle GraalVM Enterprise Edition 21.3.20.0.3. The same 17 November 2026 OpenJDK advisory also fixes CVE-2026-114939 through CVE-2026-114947 and OpenJFX CVE-2026-86144. Several of those do affect 8 and 11. This edition does not add per-CVE details for that set. Cisco (advisory v1.5, 30 November 2026, still interim) lists Cisco products that bundle the affected Java, including Secure Network Analytics, Secure Workload, Crosswork Workflow Manager, Smart Software Manager On-Prem, Intersight Virtual Appliance, HyperFlex HX Data Platform, Splunk AppDynamics on-prem, Finesse, Unified Contact Center Enterprise and Express, Unified Customer Voice Portal and Unified Intelligence Center. Cisco says ISE, IOS XE, IOS XR, NX-OS, ASA, FTD, FMC, Catalyst Center and Catalyst SD-WAN controllers are not affected. Cisco says there are no workarounds.",
       "fix_status": "available",
       "fixes": [
         {
@@ -3189,7 +3196,7 @@
         }
       ],
       "summary": "CVE-2026-114938 is an unauthenticated memory-corruption bug in the x86-64 HotSpot Base64 decoder. CISA urged immediate patching on 17 November 2026 and did not state confirmed in-the-wild use. The CVE is not in the KEV catalog. Red Hat says public research demonstrated working exploits against applications in default configurations; that is not recorded here as confirmed in-the-wild exploitation. Oracle/OpenJDK score it CVSS 3.1 8.1. Red Hat scores 9.8 with a low attack-complexity vector.",
-      "action": "Inventory JDKs and runtimes, including those bundled in apps and containers. Update to the fixed OpenJDK builds (8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1) or apply the Oracle November 2026 Critical Security Patch Update, prioritizing internet-facing systems. Exact Oracle patch build strings beyond the affected versions were not extracted. If you cannot patch immediately, CISA recommends restricting and validating Base64 input, enforcing input-size limits, and limiting unauthenticated access. Red Hat points to bulletin RHSB-2026-018 for a detailed mitigation procedure. The Red Hat CVE page does not list the JVM flag.",
+      "action": "Inventory JDKs and runtimes, including those bundled in apps and containers. Update to the fixed OpenJDK builds (8u514, 11.0.33.1, 17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1) or apply the Oracle November 2026 Critical Security Patch Update, prioritizing internet-facing systems. Exact Oracle patch build strings beyond the affected versions were not extracted. If you cannot patch immediately, CISA recommends restricting and validating Base64 input, enforcing input-size limits, and limiting unauthenticated access. Red Hat points to bulletin RHSB-2026-018 for a detailed mitigation procedure. The Red Hat CVE page does not list the JVM flag. Updating a host JDK does not fix Java bundled inside vendor appliances: for Cisco products, follow Cisco's advisory and apply each product's first fixed release when it ships (many are planned for December 2026 through March 2027 or not yet dated).",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -3344,6 +3351,17 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "cisco-sa-nov2026-java-rce",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
+          "label": "Cisco advisory cisco-sa-nov2026-java-rce-eCa6ss9z (v1.5, 30 November 2026)",
+          "checked_at": "2026-11-30T22:00:51Z",
+          "supports": [
+            "affected",
+            "action"
           ]
         }
       ]

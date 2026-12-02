@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-29",
   "coverage_end": "2026-11-30",
   "published_at": "2026-11-30T14:01:52Z",
-  "updated_at": "2026-12-01T19:08:54Z",
+  "updated_at": "2026-12-02T08:50:00Z",
   "corrections": [
     {
       "at": "2026-11-30T17:54:28Z",
@@ -58,6 +58,22 @@
       "summary": "Feed wake: React Router added GHSA-x8j4-g9rr-8j87 (CVE-2026-139998), a route-matching denial of service that also affects React Router 6 and client-side Declarative and Data mode, with no 6.x fix listed. 7.18.5 and 8.5.1 or later still cover all three advisories; v6 apps should move to 7.18.5 or later.",
       "item_ids": [
         "react-router-139995"
+      ]
+    },
+    {
+      "at": "2026-12-02T08:50:00Z",
+      "summary": "Published items held back by failed pushes on 30 Nov, re-checked on 2 Dec: verified Act soon items for isomorphic-git (CVE-2026-86017, CVE-2026-77355), the Xen Orchestra Appliance (Vates VSA-2026-071, fixed in 6.11.0), Tinyauth (CVE-2026-137182), mysql2 (CVE-2026-139877), GLPI (CVE-2026-139990), Jupyter MCP Server (CVE-2026-137189), Arduino-ESP32 (CVE-2026-137179), Breeze (CVE-2026-137180) and BitBox02 (CVE-2026-140033), all confirmed by the project or vendor advisory since the leads were first seen; Samba LDAP (CVE-2026-125628) stays an early signal.",
+      "item_ids": [
+        "isomorphic-git",
+        "xen-orchestra-vsa-2026-071",
+        "tinyauth-137182",
+        "mysql2-139877",
+        "glpi-139990",
+        "jupyter-mcp-server-137189",
+        "arduino-esp32-137179",
+        "lanternops-breeze-137180",
+        "samba-125628",
+        "bitbox02-140033"
       ]
     }
   ],
@@ -3668,6 +3684,1378 @@
           "checked_at": "2026-12-01T01:54:20Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isomorphic-git",
+      "product": "isomorphic-git (npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "GitHub rates both isomorphic-git advisories High (CVSS 8.0 and 8.8) and fixes are available; neither is in CISA KEV and no exploitation is documented.",
+      "cves": [
+        "CVE-2026-86017",
+        "CVE-2026-77355"
+      ],
+      "affected": "isomorphic-git before 1.38.8 (CVE-2026-86017, arbitrary file write via symlink); isomorphic-git 1.38.6 and earlier (CVE-2026-77355, NTFS alias bypass that writes into the active .git directory).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "isomorphic-git",
+          "version": "1.38.8",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-86017"
+          ],
+          "source_ids": [
+            "ghsa-pvh8"
+          ]
+        },
+        {
+          "component": "isomorphic-git",
+          "version": "1.38.7",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-77355"
+          ],
+          "source_ids": [
+            "ghsa-6fxm"
+          ]
+        }
+      ],
+      "summary": "GitHub published two High advisories for the isomorphic-git JavaScript library on 30 Nov 2026: a symlink flaw that can let a malicious repository write files outside the working tree (CVE-2026-86017, fixed in 1.38.8) and an NTFS path-alias bypass that can write into the active .git directory (CVE-2026-77355, fixed in 1.38.7). This is the npm library, not the Git command-line tool.",
+      "action": "Update isomorphic-git to 1.38.8 or later (the current npm release is 1.44.21), especially in tools that clone or check out untrusted repositories.",
+      "steps": [
+        "Find isomorphic-git in your dependency trees (for example with npm ls isomorphic-git).",
+        "Update it to 1.38.8 or later, which covers both advisories; the current npm release is 1.44.19."
+      ],
+      "gaps": "Only the GitHub advisory records were read; the isomorphic-git changelog was not reviewed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-86017",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-77355",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-86017",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-77355",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-86017",
+          "score": 8.0,
+          "version": "3.1",
+          "authority": "GitHub advisory database",
+          "source_ids": [
+            "ghsa-pvh8"
+          ]
+        },
+        {
+          "cve": "CVE-2026-77355",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "GitHub advisory database",
+          "source_ids": [
+            "ghsa-6fxm"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-86017",
+          "probability": 0.0094,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-77355",
+          "probability": 0.0088,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-pvh8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-pvh8-4vwp-j58p",
+          "label": "GitHub advisory GHSA-pvh8-4vwp-j58p (CVE-2026-86017)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-6fxm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-6fxm-h49m-4fg3",
+          "label": "GitHub advisory GHSA-6fxm-h49m-4fg3 (CVE-2026-77355)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "npm-isomorphic-git",
+          "kind": "vendor_advisory",
+          "url": "https://www.npmjs.com/package/isomorphic-git",
+          "label": "isomorphic-git on npm (latest 1.44.19)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xen-orchestra-vsa-2026-071",
+      "product": "Xen Orchestra Appliance (XOA)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Vates rates VSA-2026-071 Critical: an unauthenticated caller who can reach the appliance could get code running as root. A fix is out; no exploitation of this flaw is reported.",
+      "cves": [],
+      "affected": "Xen Orchestra Appliance before 6.11.0 (Vates VSA-2026-071 and VSA-2026-072).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Xen Orchestra Appliance",
+          "version": "6.11.0",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "vates-vsa-071"
+          ]
+        },
+        {
+          "component": "xoa-updater",
+          "version": "0.53.0",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "vates-vsa-071"
+          ]
+        }
+      ],
+      "summary": "Vates published VSA-2026-071 on 30 Nov 2026: the Xen Orchestra Appliance's built-in updater endpoint did not check the user's session, so someone who can reach the appliance could make it install software of their choosing and run code as root. Vates rates it Critical. A companion advisory, VSA-2026-072 (Moderate), covers the same updater trusting a forwarded IP header. No CVE ids yet. The same researcher's earlier Xen Orchestra authentication bypass (VSA-2026-062) is in CISA KEV; this new flaw is not reported as exploited.",
+      "action": "Update the Xen Orchestra Appliance to 6.11.0 or later (xoa-updater 0.53.0) from the stable or latest channel. Until then, keep the appliance off the internet and untrusted networks; Vates also lists stopping the xoa-updater service as a temporary mitigation (it does not survive a reboot).",
+      "gaps": "No CVE ids or CVSS scores were assigned yet. Applies to the Xen Orchestra Appliance (XOA); Vates's advisory does not discuss Xen Orchestra built from sources.",
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vates-vsa-071",
+          "kind": "vendor_advisory",
+          "url": "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-071/",
+          "label": "Vates VSA-2026-071",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "vates-vsa-072",
+          "kind": "vendor_advisory",
+          "url": "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-072/",
+          "label": "Vates VSA-2026-072",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "xen-orchestra-vsa-2026-071-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/mad31k/status/2127472977440657822",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "tinyauth-137182",
+      "product": "Tinyauth (authentication server for self-hosted apps)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Critical (CVSS 9.1) authentication bypass that needs no login when Tinyauth sits behind Nginx or Nginx Proxy Manager; v5.2.0 fixes it.",
+      "cves": [
+        "CVE-2026-137182"
+      ],
+      "affected": "Tinyauth 5.0.5 through 5.1.3 (project advisory GHSA-vx8c-f5hh-c8pf).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Tinyauth",
+          "version": "5.2.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-137182"
+          ],
+          "source_ids": [
+            "tinyauth-ghsa"
+          ]
+        }
+      ],
+      "summary": "Tinyauth's maintainers published GHSA-vx8c-f5hh-c8pf (CVE-2026-137182): with Nginx or Nginx Proxy Manager, Tinyauth's auth endpoint trusted a header the client controls, so an unauthenticated user could reach apps it protects. GitHub rates it Critical, CVSS 3.1 9.1. CISA KEV does not list it.",
+      "action": "Update Tinyauth to v5.2.0 or later, the newest release, if you use it with Nginx or Nginx Proxy Manager.",
+      "gaps": "No exploitation reported. Setups that don't use the Nginx auth endpoint are not named as affected.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-137182",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137182",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-137182",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "tinyauth-ghsa"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-137182",
+          "probability": 0.00824,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "tinyauth-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tinyauthapp/tinyauth/security/advisories/GHSA-vx8c-f5hh-c8pf",
+          "label": "Tinyauth advisory GHSA-vx8c-f5hh-c8pf (CVE-2026-137182)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "tinyauth-137182-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackerWire/status/2127519539185303740",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tinyauth-137182-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/superdoccimo/status/2127519975849996353",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mysql2-139877",
+      "product": "mysql2 (Node.js MySQL driver)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "SQL injection (CVSS 4.0 9.1) that can work through ? placeholders when the database runs with NO_BACKSLASH_ESCAPES; 3.25.0 fixes it.",
+      "cves": [
+        "CVE-2026-139877"
+      ],
+      "affected": "mysql2 before 3.25.0, when the MySQL session uses the NO_BACKSLASH_ESCAPES SQL mode (CVE record and project advisory).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "mysql2 (npm)",
+          "version": "3.25.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-139877"
+          ],
+          "source_ids": [
+            "mysql2-ghsa"
+          ]
+        }
+      ],
+      "summary": "The mysql2 maintainers published GHSA-f763-mv98-7rv9 (CVE-2026-139877): mysql2 before 3.25.0 always escapes quotes with backslashes, so when a MySQL session runs with NO_BACKSLASH_ESCAPES, values passed through ? placeholders can change the SQL statement and read or modify data. GitHub rates it CVSS 4.0 9.1 (3.1: 7.4). CISA KEV does not list it.",
+      "action": "Update mysql2 to 3.25.0 or later (3.26.0 is the newest release), including copies pulled in by other packages; check your lockfiles.",
+      "gaps": "Only apps whose MySQL session uses NO_BACKSLASH_ESCAPES are exposed, per the CVE record. No exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-139877",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-139877",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139877",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "mysql2-cve"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-139877",
+          "probability": 0.00626,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "mysql2-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-f763-mv98-7rv9",
+          "label": "mysql2 advisory GHSA-f763-mv98-7rv9 (CVE-2026-139877)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mysql2-cve",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-fx9j-5664-pqx4",
+          "label": "GitHub advisory for CVE-2026-139877",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "mysql2-139877-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/AikidoCommJP/status/2127504303430803778",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "mysql2-139877-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3kfkgmpil2p",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glpi-139990",
+      "product": "GLPI (IT asset and help-desk software)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Unauthenticated SQL injection (CVSS 4.0 8.7) in GLPI 11.0.0 through 11.0.8; fixed in 11.0.9.",
+      "cves": [
+        "CVE-2026-139990"
+      ],
+      "affected": "GLPI 11.0.0 before 11.0.9 (CVE record and GLPI advisory GHSA-753w-2942-4pxm).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "GLPI",
+          "version": "11.0.9",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-139990"
+          ],
+          "source_ids": [
+            "glpi-ghsa"
+          ]
+        }
+      ],
+      "summary": "GLPI's maintainers published GHSA-753w-2942-4pxm (CVE-2026-139990): GLPI 11.0.0 before 11.0.9 has a SQL injection in its planning feature that does not require a login, letting an attacker read data from the database. GitHub rates it CVSS 4.0 8.7 (3.1: 7.5). CISA KEV does not list it.",
+      "action": "Update GLPI 11 to 11.0.9 or later; the newest releases are 11.0.13 and 12.0.2.",
+      "gaps": "No exploitation reported. GLPI 10.x is not named as affected.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-139990",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-139990",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139990",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "glpi-cve"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-139990",
+          "probability": 0.00691,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "glpi-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-753w-2942-4pxm",
+          "label": "GLPI advisory GHSA-753w-2942-4pxm (CVE-2026-139990)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "glpi-cve",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-xvpw-4xxh-946x",
+          "label": "GitHub advisory for CVE-2026-139990",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "glpi-139990-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3kphd6zcf22",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "glpi-139990-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/eubuzri3ivxrq",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jupyter-mcp-server-137189",
+      "product": "Jupyter MCP Server (Python package)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Critical (CVSS 4.0 9.3) bypass of the earlier CVE-2026-77359 fix; 2.1.3 fixes it.",
+      "cves": [
+        "CVE-2026-137189",
+        "CVE-2026-77359"
+      ],
+      "affected": "jupyter-mcp-server before 2.1.3 for CVE-2026-137189; 1.0.2 and earlier for CVE-2026-77359.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "jupyter-mcp-server (PyPI)",
+          "version": "2.1.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-137189"
+          ],
+          "source_ids": [
+            "jmcp-ghsa"
+          ]
+        },
+        {
+          "component": "jupyter-mcp-server (PyPI)",
+          "version": "1.0.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-77359"
+          ],
+          "source_ids": [
+            "jmcp-ghsa-old"
+          ]
+        }
+      ],
+      "summary": "Datalayer published GHSA-f8rf-rcrx-h6r9 (CVE-2026-137189): a spoofed Host header gets around the protection added for CVE-2026-77359, a DNS-rebinding flaw that let a malicious web page drive the Jupyter backend through the MCP server. GitHub rates both Critical, CVSS 4.0 9.3. CISA KEV lists neither.",
+      "action": "Update jupyter-mcp-server to 2.1.3 or later (2.2.6 is the newest), and keep the server bound to localhost.",
+      "gaps": "No exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-137189",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-77359",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137189",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-77359",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-137189",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "jmcp-ghsa"
+          ]
+        },
+        {
+          "cve": "CVE-2026-77359",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "jmcp-ghsa-old"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-137189",
+          "probability": 0.00442,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-77359",
+          "probability": 0.00504,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "jmcp-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-f8rf-rcrx-h6r9",
+          "label": "Jupyter MCP Server advisory GHSA-f8rf-rcrx-h6r9 (CVE-2026-137189)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "jmcp-ghsa-old",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-9x8x-crjq-g64h",
+          "label": "Jupyter MCP Server advisory GHSA-9x8x-crjq-g64h (CVE-2026-77359)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "jupyter-mcp-server-137189-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/BreachBeacon/status/2127515858113106087",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "jupyter-mcp-server-137189-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/theeventmonitor/status/2127515974857285681",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arduino-esp32-137179",
+      "product": "Arduino-ESP32 core (WebServer library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Authentication bypass in the WebServer library's built-in HTTP authentication; fixed after 3.3.11.",
+      "cves": [
+        "CVE-2026-137179"
+      ],
+      "affected": "Arduino-ESP32 3.3.11 and earlier, and 4.0.0-alpha1 (Espressif advisory GHSA-w887-pg2w-mfj2).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Arduino-ESP32 core",
+          "version": "3.3.12",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-137179"
+          ],
+          "source_ids": [
+            "esp32-ghsa"
+          ]
+        }
+      ],
+      "summary": "Espressif published GHSA-w887-pg2w-mfj2 (CVE-2026-137179): the Arduino-ESP32 WebServer library could be made to accept a request without valid credentials, so devices relying on its built-in HTTP authentication may expose protected pages. CISA KEV does not list it.",
+      "action": "Rebuild and reflash ESP32 firmware that uses the WebServer library's authentication with Arduino-ESP32 3.3.12 or later (3.3.13 and 4.0.0 are the newest releases).",
+      "gaps": "Devices must be rebuilt by whoever makes the firmware; end users depend on their device maker. No exploitation reported. The advisory gives no CVSS score.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-137179",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137179",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-137179",
+          "probability": 0.00805,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "esp32-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/espressif/arduino-esp32/security/advisories/GHSA-w887-pg2w-mfj2",
+          "label": "Espressif advisory GHSA-w887-pg2w-mfj2 (CVE-2026-137179)",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "arduino-esp32-137179-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackerWire/status/2127503592173269240",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "arduino-esp32-137179-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/bootintel.bsky.social/post/3n3kjjyen2z2w",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lanternops-breeze-137180",
+      "product": "Breeze (LanternOps RMM/PSA platform)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "A user allowed to run saved scripts, but not edit them, could run their own code on managed devices; fixed in 0.115.0.",
+      "cves": [
+        "CVE-2026-137180"
+      ],
+      "affected": "Breeze before 0.115.0 (CVE record).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Breeze",
+          "version": "0.115.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-137180"
+          ],
+          "source_ids": [
+            "breeze-cve"
+          ]
+        }
+      ],
+      "summary": "The CVE record for CVE-2026-137180, published by GitHub for the Breeze project, says Breeze before 0.115.0 inserted script parameters as raw text, so a user with permission to run saved scripts but not to edit them could make managed devices run code of their choosing. Posts rated it CVSS 9.9. CISA KEV does not list it.",
+      "action": "Update Breeze to 0.115.0 or later (0.131.0 is the newest release), and review which users hold the scripts:execute permission.",
+      "gaps": "Requires a logged-in user with the scripts:execute permission. The CVSS score is from posts; the record we read did not carry one. No exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-137180",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137180",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-137180",
+          "probability": 0.0065,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "breeze-cve",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137180",
+          "label": "CVE-2026-137180 record",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "breeze-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/LanternOps/breeze/releases/tag/v0.115.0",
+          "label": "Breeze v0.115.0 release",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "lanternops-breeze-137180-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127499978708836602",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "samba-125628",
+      "product": "Samba",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-125628 as a High 7.5 type confusion in the Samba LDAP server.",
+      "cves": [
+        "CVE-2026-125628"
+      ],
+      "affected": "Per posts: Samba LDAP server (ldapsrv_do_call in ldap_backend.c); versions not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified as fixed. The CVE record and Red Hat's entry describe a type confusion in the Samba LDAP server (CVE-2026-125628, CVSS 3.1 7.5) that a remote user could use to crash the service; it mainly matters for Samba Active Directory domain controllers. No fixed Samba release was named in the sources read. CISA KEV does not list it.",
+      "action": "If you run Samba as an Active Directory domain controller, watch samba.org security announcements and your distribution for an update covering CVE-2026-125628.",
+      "gaps": "No samba.org advisory or fixed version found yet; impact per the CVE record is availability (crash).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-125628",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-125628",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-125628",
+          "probability": 0.01047,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "samba-125628-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/CVEnew/status/2127495734442275042",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "samba-125628-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3kph3rwdm26",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "samba-cve",
+          "kind": "cve_record",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-125628",
+          "label": "Red Hat entry for CVE-2026-125628",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitbox02-140033",
+      "product": "BitBox02 hardware wallet",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Out-of-bounds flaw (CVSS 3.1 8.4) in BitBox02 firmware and bootloader; firmware 9.26.2 and bootloader 1.2.0 fix it.",
+      "cves": [
+        "CVE-2026-140033"
+      ],
+      "affected": "Shift Crypto BitBox02 firmware before 9.26.2 and bootloader before 1.2.0 (CVE record).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "BitBox02 firmware",
+          "version": "9.26.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-140033"
+          ],
+          "source_ids": [
+            "bitbox-cve"
+          ]
+        },
+        {
+          "component": "BitBox02 bootloader",
+          "version": "1.2.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-140033"
+          ],
+          "source_ids": [
+            "bitbox-cve"
+          ]
+        }
+      ],
+      "summary": "The CVE record for CVE-2026-140033 says Shift Crypto BitBox02 firmware before 9.26.2 and bootloader before 1.2.0 contain an out-of-bounds flaw. It is rated CVSS 3.1 8.4 and needs local access to the device. CISA KEV does not list it.",
+      "action": "Open the BitBoxApp and install the latest firmware (9.29.0 is the newest; 9.26.2 or later fixes this).",
+      "gaps": "Needs local access to the device. No exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-140033",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-140033",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-140033",
+          "score": 8.4,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "bitbox-cve"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-140033",
+          "probability": 0.00259,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "bitbox-cve",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-5qxc-42cm-g2m4",
+          "label": "GitHub advisory for CVE-2026-140033",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "bitbox-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BitBoxSwiss/bitbox02-firmware/releases",
+          "label": "BitBox02 firmware releases",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T08:50:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "bitbox02-140033-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3kpguju2c2a",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "bitbox02-140033-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cve.skyfleet.blue/post/iijdy6ro24f5r",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
