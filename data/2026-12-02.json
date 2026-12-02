@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-02T16:03:02Z",
+  "updated_at": "2026-12-02T18:09:45Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -33,6 +33,16 @@
         "codeigniter4-142150",
         "swoole-142096",
         "docker-desktop-133304"
+      ]
+    },
+    {
+      "at": "2026-12-02T18:09:45Z",
+      "summary": "10 AM social run: added early signals (not yet verified) for Docker MCP Gateway CVE-2026-76092, vBulletin CVE-2026-137330, WatchGuard Endpoint Security CVE-2026-138716 and CVE-2026-138718, and malicious funcdesc releases on PyPI.",
+      "item_ids": [
+        "docker-mcp-gateway-76092",
+        "vbulletin-137330",
+        "watchguard-endpoint-138716",
+        "pypi-funcdesc"
       ]
     }
   ],
@@ -676,6 +686,272 @@
           "checked_at": "2026-12-02T13:58:00Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-mcp-gateway-76092",
+      "product": "Docker MCP Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-76092, rated CVSS 4.0 9.2, which they say leaves Docker MCP Gateway's HTTP MCP endpoints open with no authentication in container mode.",
+      "cves": [
+        "CVE-2026-76092"
+      ],
+      "affected": "Per posts: Docker MCP Gateway 0.25.0 up to but not including 0.43.1 when run in container mode; not yet confirmed against Docker's advisory.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-76092 in Docker MCP Gateway (docker/mcp-gateway) means that in container mode the gateway never installs its bearer-token authentication, so anyone who can reach its HTTP MCP endpoints can use the proxied tools. Posts also mention several other Docker MCP Gateway flaws published the same day and say version 0.43.1 fixes them.",
+      "action": "Check whether you run Docker MCP Gateway in container mode with its HTTP endpoints reachable from other hosts; restrict network access to it and watch Docker's GitHub security advisory for confirmed fixed versions.",
+      "gaps": "Not confirmed by a primary source this run: Docker's GitHub security advisory was not opened, so the affected range, the 0.43.1 fix and the related CVEs come from posts. CISA KEV (catalog 2026.11.30) does not list CVE-2026-76092; FIRST EPSS had no score for it on 2026-12-02.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-76092",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "docker-mcp-gateway-76092-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "docker-mcp-gateway-76092-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n3p5qiiom72v",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "docker-mcp-gateway-76092-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2128175526921601513",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "docker-mcp-gateway-76092-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/JeffLiford/status/2128169173670928388",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "docker-mcp-gateway-76092-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T18:09:45Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vbulletin-137330",
+      "product": "vBulletin (self-hosted)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-137330 (nicknamed vBulletin2Shell), an unauthenticated flaw that they say lets an attacker run operating-system commands on self-hosted vBulletin servers, and claim public proof-of-concept code exists.",
+      "cves": [
+        "CVE-2026-137330"
+      ],
+      "affected": "Per posts: self-hosted vBulletin before 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 and 6.2.4 Patch Level 1, plus older unsupported versions; vBulletin Cloud is said to be patched. Not yet confirmed against vBulletin's announcement.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-137330 is a PHP object injection flaw in vBulletin's BBCode attachment handling that lets an attacker who is not logged in run operating-system commands as the web server user. They say vBulletin released patch levels for 6.2.4, 6.2.3 and 6.2.2, that older versions must upgrade, and that public proof-of-concept code exists.",
+      "action": "Check whether you run a self-hosted vBulletin forum and which version and patch level it is on; watch vBulletin's security announcement and apply its patch level once confirmed.",
+      "gaps": "Not confirmed by a primary source this run: vBulletin's forum announcement and the researcher write-up were not opened, so the affected versions, patch levels and proof-of-concept claim come from posts. No exploitation report was reviewed. CISA KEV (catalog 2026.11.30) does not list CVE-2026-137330; FIRST EPSS had no score for it on 2026-12-02.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137330",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "vbulletin-137330-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vbulletin-137330-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/PrecursorUK/status/2128183181824201016",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "vbulletin-137330-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackflag.bsky.social/post/3n3pd4vrhyt2j",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "vbulletin-137330-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T18:09:45Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watchguard-endpoint-138716",
+      "product": "WatchGuard Endpoint Security (Windows)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe a batch of WatchGuard Endpoint Security CVEs published 2 December 2026, led by CVE-2026-138716 and CVE-2026-138718 in the POP3 inspection driver, which they say an unauthenticated remote attacker could use to run code or crash the kernel driver.",
+      "cves": [
+        "CVE-2026-138716",
+        "CVE-2026-138718"
+      ],
+      "affected": "Per posts: WatchGuard Endpoint Security for Windows builds below 8.00.26.00013; not yet confirmed against WatchGuard's PSIRT advisories.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say WatchGuard published about 19 to 29 new CVEs for Endpoint Security on Windows, many needing no login. The most severe they name, CVE-2026-138716 and CVE-2026-138718, are buffer overflows in the POP3 protocol parsing and proxy inspection driver that posts rate up to CVSS 10. Posts say build 8.00.26.00013 fixes them.",
+      "action": "Check whether your Windows endpoints run WatchGuard Endpoint Security and which build they are on; confirm the fixed build in WatchGuard's PSIRT advisories before rolling out an update.",
+      "gaps": "Not confirmed by a primary source this run: WatchGuard's PSIRT pages were not opened, so the CVE count, scores, affected builds and the 8.00.26.00013 fix come from posts. CISA KEV (catalog 2026.11.30) lists neither CVE; FIRST EPSS had no score for either on 2026-12-02.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138716",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "watchguard-endpoint-138716-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138718",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "watchguard-endpoint-138716-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "watchguard-endpoint-138716-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/vulnipulse/status/2128170831503401268",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "watchguard-endpoint-138716-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/exploitpulse.bsky.social/post/3n3p7rbsfcf2b",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "watchguard-endpoint-138716-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/EmunaEliran/status/2128172239988072679",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "watchguard-endpoint-138716-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T18:09:45Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pypi-funcdesc",
+      "product": "funcdesc (PyPI package)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post reports that two releases of the funcdesc package on PyPI carry a credential stealer that runs every time Python starts.",
+      "cves": [],
+      "affected": "Per a post: two funcdesc releases on PyPI; the specific versions are not yet confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post from a package-threat monitoring account says two releases of the Python package funcdesc on PyPI contain a credential stealer that runs whenever Python starts. The affected versions and whether PyPI has removed them were not confirmed.",
+      "action": "Check whether funcdesc appears in your Python environments, lockfiles or CI images; if it does, treat the host as possibly exposed and watch for a PyPI or maintainer notice naming the bad versions.",
+      "gaps": "Single source, not confirmed: the PyPI project page, any maintainer statement and any security-vendor analysis were not opened this run, so the affected versions and the credential-stealer behavior come from one post.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pypi-funcdesc-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2128157541465244139",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
