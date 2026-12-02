@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-30",
   "coverage_end": "2026-12-01",
   "published_at": "2026-12-01T14:07:53Z",
-  "updated_at": "2026-12-02T02:05:00Z",
+  "updated_at": "2026-12-02T06:00:55Z",
   "corrections": [
     {
       "at": "2026-12-01T17:33:18Z",
@@ -59,6 +59,22 @@
         "coolify-48739",
         "windows-installservice-119987",
         "ibm-aix-vios-121835"
+      ]
+    },
+    {
+      "at": "2026-12-02T06:00:55Z",
+      "summary": "Added verified Act now item for Puppet Server CVE-2026-115731 (CISA KEV, added 2026-11-17); added early signals for F5 BIG-IP iRule flaws (CVE-2026-120292), six critical Chrome flaws fixed in 158.0.8127.107, a Firefox sandbox escape (CVE-2026-135529), Ultimate Member (CVE-2026-134481), Danfoss AK-SM (CVE-2026-129713), Semtech AirLink OS (CVE-2026-118856 and others), Zyxel GS1200v3 (CVE-2026-109102) and a reported web-based attack on iPhones running older iOS; node-tar now recommends 8.0.2 or later.",
+      "item_ids": [
+        "puppet-enterprise-115731",
+        "node-tar",
+        "f5-big-ip-irule-120292",
+        "chrome-158-0-8127-107",
+        "firefox-sandbox-escape-135529",
+        "ultimate-member-134481",
+        "danfoss-ak-sm-129713",
+        "semtech-airlink-118856",
+        "zyxel-gs1200v3-109102",
+        "whatsapp-ios-older-web-attack"
       ]
     }
   ],
@@ -1600,6 +1616,953 @@
       ]
     },
     {
+      "id": "f5-big-ip-irule-120292",
+      "product": "F5 BIG-IP (iRules / TMM)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe five BIG-IP iRule flaws led by CVE-2026-120292, rated CVSS 9.8, that can crash the traffic processor (TMM) and possibly run code without authentication.",
+      "cves": [
+        "CVE-2026-120292"
+      ],
+      "affected": "Per posts: F5 BIG-IP systems using certain iRule commands; versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky and Mastodon say five F5 BIG-IP iRule flaws, led by CVE-2026-120292 and rated CVSS 9.8, let an unauthenticated attacker crash the Traffic Management Microkernel (TMM) and possibly run code, depending on which iRule commands a virtual server uses. The posts say there is no known exploitation and no F5 mitigation, only hotfixes. CISA KEV does not list the CVE.",
+      "action": "Check whether your BIG-IP virtual servers use iRules, and read F5's advisory for CVE-2026-120292 to see which commands and versions are affected.",
+      "gaps": "No F5 advisory was read this run; affected versions, the other four CVE ids, hotfix versions and mitigations are unconfirmed. KEV was looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-120292",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-120292",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-120292",
+          "probability": 0.00765,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "f5-big-ip-irule-120292-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/errorbudget.bsky.social/post/3n3nukc2zqi2v",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "f5-big-ip-irule-120292-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@errorbudget/117714700535914313",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chrome-158-0-8127-107",
+      "product": "Google Chrome",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Vulnerability-feed posts list six critical Chrome flaws, mostly in the ANGLE graphics layer, fixed in Chrome 158.0.8127.107.",
+      "cves": [
+        "CVE-2026-141691",
+        "CVE-2026-141692",
+        "CVE-2026-141729",
+        "CVE-2026-141809",
+        "CVE-2026-141857",
+        "CVE-2026-141885"
+      ],
+      "affected": "Per posts: Google Chrome before 158.0.8127.107.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Vulnerability-feed posts on X say six CVEs rated Critical by Chromium affect Google Chrome before 158.0.8127.107: use-after-free, out-of-bounds write and buffer overflow flaws in ANGLE (CVE-2026-141691, CVE-2026-141692, CVE-2026-141729, CVE-2026-141885), improper input validation in GPU (CVE-2026-141809), and a use-after-free in Web Authentication (CVE-2026-141857). The posts do not report exploitation. CISA KEV lists none of them.",
+      "action": "Check that Chrome shows version 158.0.8127.107 or newer in Settings > About Chrome, and watch Google's Chrome Releases blog for the official notes.",
+      "gaps": "No Google release notes were read this run; the fixed version and severities come from the posts only. KEV was looked up (not listed). FIRST EPSS returned no scores yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-141691",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-141692",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-141729",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-141809",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-141857",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-141885",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141691",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141692",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141729",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141809",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141857",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141885",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "chrome-158-0-8127-107-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2128002156082962898",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "chrome-158-0-8127-107-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127994605216174481",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "chrome-158-0-8127-107-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127987061722435875",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "chrome-158-0-8127-107-post-3",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127979443935228191",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "chrome-158-0-8127-107-post-4",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127971974546850210",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "chrome-158-0-8127-107-post-5",
+          "kind": "social_report",
+          "url": "https://x.com/darkradarcom/status/2127964639933964716",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firefox-sandbox-escape-135529",
+      "product": "Mozilla Firefox",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A researcher post describes CVE-2026-135529 as a second Firefox sandbox escape.",
+      "cves": [
+        "CVE-2026-135529"
+      ],
+      "affected": "Per post: Firefox (including Firefox for Android, per its tags); versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X links a writeup titled \"CVE-2026-135529 - Second Firefox Sandbox Escape\", tagged for Firefox and Android. A sandbox escape lets code that has already compromised a browser content process break out of the sandbox. The post does not say whether a fix has shipped. CISA KEV does not list the CVE.",
+      "action": "Check that Firefox is on the newest version for your platform, and watch Mozilla's security advisories for CVE-2026-135529.",
+      "gaps": "No Mozilla advisory was read this run; affected and fixed versions are unconfirmed. KEV was looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-135529",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-135529",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-135529",
+          "probability": 0.00636,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "firefox-sandbox-escape-135529-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/quaccws/status/2127989445693768086",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate-member-134481",
+      "product": "Ultimate Member (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post describes CVE-2026-134481 as an unauthenticated PHP object injection in Ultimate Member rated CVSS 9.8.",
+      "cves": [
+        "CVE-2026-134481"
+      ],
+      "affected": "Per post: Ultimate Member 2.14.1 and earlier.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says Ultimate Member 2.14.1 and earlier has an unauthenticated PHP object injection flaw, CVE-2026-134481, rated CVSS 9.8, and that Patchstack and the plugin's own changelog disagree on the fixed release (2.14.2 versus 2.14.3). The post says exploitation is not confirmed. CISA KEV does not list the CVE.",
+      "action": "Check whether your WordPress sites run Ultimate Member, and confirm the fixed release in the plugin's changelog or a Patchstack or Wordfence advisory.",
+      "gaps": "No Patchstack, Wordfence or plugin changelog page was read this run; the fixed release is unconfirmed and sources disagree per the post. KEV was looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-134481",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-134481",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-134481",
+          "probability": 0.00627,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ultimate-member-134481-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/NexraOne98437/status/2127988377916223897",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "danfoss-ak-sm-129713",
+      "product": "Danfoss AK-SM 8xxA system managers",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post says a CISA advisory describes CVE-2026-129713 as a critical flaw in Danfoss AK-SM 8xxA controllers that could allow unauthenticated remote code execution.",
+      "cves": [
+        "CVE-2026-129713"
+      ],
+      "affected": "Per post: Danfoss AK-SM 8xxA through 5.4.0.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says CISA warned of CVE-2026-129713 in Danfoss AK-SM 8xxA refrigeration and building controllers through version 5.4.0, which could allow remote code execution without authentication, with no confirmed exploitation and a fix expected in the 5.5.x line. It says CISA recommends keeping the controllers off the internet and reaching them through a VPN. CISA KEV does not list the CVE.",
+      "action": "Check whether you operate Danfoss AK-SM 8xxA controllers, and read CISA's ICS advisory and Danfoss's guidance for this CVE.",
+      "gaps": "No CISA ICS advisory or Danfoss page was read this run; affected versions, fix timing and mitigations are unconfirmed. KEV was looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-129713",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-129713",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-129713",
+          "probability": 0.0197,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "danfoss-ak-sm-129713-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/DiarioBitcoin/status/2127979084881768535",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "semtech-airlink-118856",
+      "product": "Semtech AirLink OS (AirLink routers)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-118856 as a critical AirLink OS flaw where routers trust compromised eMudhra certificate authorities, enabling interception of updates and configuration.",
+      "cves": [
+        "CVE-2026-118856",
+        "CVE-2026-138115",
+        "CVE-2026-137266"
+      ],
+      "affected": "Per posts: Semtech AirLink routers running AirLink OS before 6.2.0 or 6.1.0.39.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on Bluesky and X say Semtech AirLink OS trusts root certificates that chain to compromised eMudhra intermediate certificate authorities (CVE-2026-118856), which could let an on-path attacker tamper with updates and configuration, alongside two more AirLink OS flaws (CVE-2026-138115 and CVE-2026-137266) rated up to CVSS 9.1. The posts say AirLink OS 6.2.0 and 6.1.0.39 address it. CISA KEV lists none of them.",
+      "action": "Check whether you run Semtech (Sierra Wireless) AirLink routers, and read Semtech's advisory for these CVEs before planning an update.",
+      "gaps": "No Semtech advisory was read this run; affected and fixed versions and the scope of the second and third CVEs are unconfirmed. KEV was looked up (not listed). FIRST EPSS returned no scores yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-118856",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-138115",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-137266",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-118856",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138115",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-137266",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "semtech-airlink-118856-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/kriptabiz.bsky.social/post/3n3nxexmjzp2h",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "semtech-airlink-118856-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/offseq.bsky.social/post/3n3nwhj4fbn2c",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "semtech-airlink-118856-post-2",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117714835117931829",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zyxel-gs1200v3-109102",
+      "product": "Zyxel GS1200v3 series switches",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post says Zyxel fixed several GS1200v3 switch flaws, including CVE-2026-109102, an unauthenticated login CGI buffer overflow rated CVSS 9.8.",
+      "cves": [
+        "CVE-2026-109102"
+      ],
+      "affected": "Per post: Zyxel GS1200v3 series switches; versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says Zyxel fixed multiple vulnerabilities in its GS1200v3 series switches, the worst being CVE-2026-109102, an unauthenticated buffer overflow in the login CGI rated CVSS 9.8 that can enable a debug function. CISA KEV does not list the CVE.",
+      "action": "Check whether you use Zyxel GS1200v3 switches, and read Zyxel's security advisory for the fixed firmware.",
+      "gaps": "No Zyxel advisory was read this run; affected and fixed firmware versions are unconfirmed. KEV was looked up (not listed).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-109102",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-109102",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-109102",
+          "probability": 0.00359,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "zyxel-gs1200v3-109102-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/__kokumoto/status/2127966107814560034",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-ios-older-web-attack",
+      "product": "iPhone (older iOS versions)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post says WhatsApp warned that attackers are infecting iPhones on older iOS versions through malicious websites, with no tap needed.",
+      "cves": [],
+      "affected": "Per post: iPhones running older or unpatched iOS versions; versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says WhatsApp shared a warning that attackers are targeting iPhones on older or unpatched iOS versions through malicious websites, and that a phone can be infected as soon as the page loads, with no download or tap. The post says this is an iOS issue, not a WhatsApp bug. No specific flaw or CVE is named.",
+      "action": "Check that iPhones you and your family use run the newest iOS version Apple offers for them, and watch for an Apple or WhatsApp notice naming the flaw.",
+      "gaps": "No WhatsApp or Apple statement was read this run; the affected iOS versions, the flaw and any exploitation details are unconfirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "whatsapp-ios-older-web-attack-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/mohdkamil05/status/2127982799466762508",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "puppet-enterprise-115731",
+      "product": "Puppet Enterprise and Puppet Core (Puppet Server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-115731 to the KEV catalog on 2026-11-17, and fixed Puppet releases are available.",
+      "cves": [
+        "CVE-2026-115731"
+      ],
+      "affected": "Puppet Server report processing in Puppet Enterprise and Puppet Core releases before the fixed versions (Puppet Enterprise 2026.0.1, 2025.12.1 and 2023.8.13; Puppet Core 9.1.3 and 8.22.1).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Puppet Enterprise",
+          "version": "2026.0.1",
+          "platform": null,
+          "branch": "2026.0",
+          "cves": [
+            "CVE-2026-115731"
+          ],
+          "source_ids": [
+            "puppet-whats-new"
+          ]
+        },
+        {
+          "component": "Puppet Enterprise",
+          "version": "2025.12.1",
+          "platform": null,
+          "branch": "2025.12",
+          "cves": [
+            "CVE-2026-115731"
+          ],
+          "source_ids": [
+            "puppet-whats-new"
+          ]
+        },
+        {
+          "component": "Puppet Enterprise",
+          "version": "2023.8.13",
+          "platform": null,
+          "branch": "2023.8",
+          "cves": [
+            "CVE-2026-115731"
+          ],
+          "source_ids": [
+            "puppet-whats-new"
+          ]
+        },
+        {
+          "component": "Puppet Core",
+          "version": "9.1.3",
+          "platform": null,
+          "branch": "9.1",
+          "cves": [
+            "CVE-2026-115731"
+          ],
+          "source_ids": [
+            "puppet-whats-new"
+          ]
+        },
+        {
+          "component": "Puppet Core",
+          "version": "8.22.1",
+          "platform": null,
+          "branch": "8.22",
+          "cves": [
+            "CVE-2026-115731"
+          ],
+          "source_ids": [
+            "puppet-whats-new"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-115731 is a deserialization flaw in the report-processing code of Puppet Server: a client holding any CA-signed agent certificate can run code on the Puppet Server as its service user by sending a crafted report, and where the certificate authority autosigns requests without strong checks, an unauthenticated network attacker can obtain such a certificate. CISA added it to the KEV catalog on 2026-11-17. Perforce rates it CVSS 4.0 9.4. Puppet Enterprise 2026.0.1, 2025.12.1 and 2023.8.13 and Puppet Core 9.1.3 and 8.22.1 fix it.",
+      "action": "Upgrade Puppet Enterprise to 2026.0.2, 2025.12.2 or 2023.8.14 or a later release on the same branch, or Puppet Core to 9.1.4 or 8.22.3 or later; the first fixed releases are PE 2026.0.1, 2025.12.1 and 2023.8.13 and Core 9.1.3 and 8.22.1.",
+      "steps": [
+        "Upgrade Puppet Enterprise to 2026.0.2, 2025.12.2 or 2023.8.14 or a later release on the same branch, or Puppet Core to 9.1.4 or 8.22.3 or later.",
+        "Check whether your Puppet certificate authority autosigns certificate requests, and turn autosigning off or require strong verification, since that is how an attacker without a certificate could get one."
+      ],
+      "gaps": "Perforce's advisory page did not render; fixed versions come from Puppet's release page, and exact affected ranges were not read. Puppet's page lists the November 19 releases (PE 2026.0.2, 2025.12.2, 2023.8.14; Core 9.1.4, 8.22.3) as its newest security releases but names a different CVE as their headline fix. The autosigning step comes from the NVD and CISA KEV descriptions, not a vendor step list.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-115731",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-115731",
+          "listed": true,
+          "date_added": "2026-11-17",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-115731",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "Perforce (CNA)",
+          "source_ids": [
+            "nvd-115731"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-115731",
+          "probability": 0.12579,
+          "score_date": "2026-12-01",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "puppet-whats-new",
+          "kind": "vendor_advisory",
+          "url": "https://www.puppet.com/products/puppet-enterprise/whats-new",
+          "label": "Puppet: What's New (security releases)",
+          "checked_at": "2026-12-02T05:59:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "nvd-115731",
+          "kind": "government_alert",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115731",
+          "label": "NVD CVE-2026-115731",
+          "checked_at": "2026-12-02T05:58:33Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-01",
+          "checked_at": "2026-12-02T05:58:20Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "puppet-enterprise-115731-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/latenightfoundr/status/2127987377679544406",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
       "id": "freeswitch-116779",
       "product": "FreeSWITCH (SignalWire)",
       "audience": "applications_and_servers",
@@ -2588,8 +3551,8 @@
         }
       ],
       "summary": "GitHub published three high-severity advisories for node-tar, the npm tar package used by many Node.js tools. CVE-2026-140238 lets a crafted archive override entry attributes such as the file path during extraction, CVE-2026-140246 lets a symbolic link escape the extraction directory on non-Windows hosts, and CVE-2026-140241 lets a tiny crafted file crash a process that lists or extracts it on Node runtimes without native zstd support. GitHub rates them CVSS 4.0 7.2, 7.2 and 7.1. CISA KEV does not list them.",
-      "action": "Update the tar package to 8.0.0 or later in projects and tools that extract untrusted archives, and check lockfiles for older tar versions pulled in as dependencies.",
-      "gaps": "8.0.0 is a new major version; no fix on the 7.x line is listed. FIRST EPSS had no scores yet.",
+      "action": "Update the tar package to 8.0.2 or later (8.0.0 fixes these three flaws) in projects and tools that extract untrusted archives, and check lockfiles for older tar versions pulled in as dependencies.",
+      "gaps": "8.0.0 is a new major version; no fix on the 7.x line is listed. FIRST EPSS had no scores yet. tar 8.0.2 is the newest security release found: GitHub advisory GHSA-7c32-79xj-j3jp, a resource-exhaustion flaw, is fixed only in 8.0.2.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [],
@@ -2718,6 +3681,16 @@
           "checked_at": "2026-12-02T01:56:35Z",
           "supports": [
             "kev"
+          ]
+        },
+        {
+          "id": "ghsa-7c32",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+          "label": "GitHub advisory GHSA-7c32-79xj-j3jp",
+          "checked_at": "2026-12-02T01:55:21Z",
+          "supports": [
+            "action"
           ]
         }
       ]
