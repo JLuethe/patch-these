@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-02T20:01:46Z",
+  "updated_at": "2026-12-02T22:02:18Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -52,6 +52,16 @@
         "veeam-vspc-58072",
         "teamcity-136858",
         "linux-nvmet-rdma-99858"
+      ]
+    },
+    {
+      "at": "2026-12-02T22:02:18Z",
+      "summary": "2 PM social run: added early signals (not yet verified) for Fortra GoAnywhere MFT CVE-2026-18543, Devolutions Server CVE-2026-138114, Ping Identity PingIDM CVE-2026-80325, and Zimbra Collaboration Suite CVE-2026-93627 and CVE-2026-93628.",
+      "item_ids": [
+        "goanywhere-mft-18543",
+        "devolutions-server-138114",
+        "pingidm-80325",
+        "zimbra-rapid7-93627"
       ]
     }
   ],
@@ -1149,6 +1159,273 @@
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
           "checked_at": "2026-12-02T20:01:46Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goanywhere-mft-18543",
+      "product": "Fortra GoAnywhere MFT",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-18543, rated 9.3 in the posts, a stored cross-site scripting flaw that they say lets an unauthenticated attacker run JavaScript in a GoAnywhere MFT administrator's browser.",
+      "cves": [
+        "CVE-2026-18543"
+      ],
+      "affected": "Per posts: GoAnywhere MFT, in the Recent Web User Logins dashboard gadget; affected and fixed versions not yet confirmed against Fortra's advisory.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-18543 in Fortra GoAnywhere MFT lets an attacker who is not logged in plant input, for example through a failed login, that is later shown to an administrator in the Recent Web User Logins dashboard gadget and runs as JavaScript in the admin's browser session. One post says no fixed version had been named when it was written.",
+      "action": "Check whether you run GoAnywhere MFT and whether its admin interface or web client login is exposed to the internet; read Fortra's advisory for the fixed release before planning an update.",
+      "gaps": "Not confirmed by a primary source this run: Fortra's advisory was not opened, so the impact, the 9.3 score and the fix status come from posts. CISA KEV (catalog 2026.11.30) does not list CVE-2026-18543; FIRST EPSS had no score on 2026-12-02.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-18543",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "goanywhere-mft-18543-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "goanywhere-mft-18543-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ParameterWatch/status/2128219035049553971",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "goanywhere-mft-18543-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/JeffLiford/status/2128219418563895639",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "goanywhere-mft-18543-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T22:02:18Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devolutions-server-138114",
+      "product": "Devolutions Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe CVE-2026-138114, rated CVSS 9.1 in the posts, an authentication flaw that they say lets an unauthenticated attacker log in to Devolutions Server as a domain user with an invalid password.",
+      "cves": [
+        "CVE-2026-138114"
+      ],
+      "affected": "Per posts: Devolutions Server 2026.3.15.0 and earlier; the fixed release is not yet confirmed against Devolutions' advisory.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-138114 is an improper-authentication flaw in the login feature of Devolutions Server 2026.3.15.0 and earlier that lets an attacker who can reach the server log in as a domain user even with a wrong password. Devolutions Server stores shared credentials and privileged access, so a bypass would expose them.",
+      "action": "Check whether you run Devolutions Server and which version; limit who can reach its login page and read Devolutions' security advisory for the fixed release.",
+      "gaps": "Not confirmed by a primary source this run: Devolutions' advisory was not opened, so the affected versions, the 9.1 score and the fixed release come from posts. CISA KEV (catalog 2026.11.30) does not list CVE-2026-138114; FIRST EPSS had no score on 2026-12-02.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138114",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "devolutions-server-138114-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "devolutions-server-138114-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2128243237831737805",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "devolutions-server-138114-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/JeffLiford/status/2128247823992774971",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "devolutions-server-138114-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T22:02:18Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pingidm-80325",
+      "product": "Ping Identity PingIDM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post describes CVE-2026-80325, rated 9.3 in the post, which it says lets an authenticated PingIDM user run arbitrary scripts on the IDM server through policy object validation.",
+      "cves": [
+        "CVE-2026-80325"
+      ],
+      "affected": "Per a post: PingIDM installs upgraded from older versions; new installations of 8.1.2, 8.0.3 and 7.5.4 are said to be unaffected by default. Not yet confirmed against Ping Identity's advisory.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says CVE-2026-80325 is an incorrect permission assignment in PingIDM that lets a logged-in user abuse policy object validation to run scripts on the IDM server and take control of the application. The post says new installs of 8.1.2, 8.0.3 and 7.5.4 are unaffected by default but that upgraded installs may still need a configuration change.",
+      "action": "Check whether you run PingIDM and whether it was upgraded rather than freshly installed; read Ping Identity's advisory for the configuration change it calls for.",
+      "gaps": "Not confirmed by a primary source this run: Ping Identity's advisory was not opened, so the affected versions, the 9.3 score and the remediation for upgraded installs come from one post. CISA KEV (catalog 2026.11.30) does not list CVE-2026-80325; FIRST EPSS had no score on 2026-12-02.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-80325",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "pingidm-80325-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pingidm-80325-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/JeffLiford/status/2128247808926884122",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "pingidm-80325-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T22:02:18Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zimbra-rapid7-93627",
+      "product": "Zimbra Collaboration Suite",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe a Rapid7 write-up of nine Zimbra Collaboration Suite flaws, including CVE-2026-93627 and CVE-2026-93628, that they say let unauthenticated senders forge calendar responses and trigger stored XSS in webmail, with several said to remain unfixed.",
+      "cves": [
+        "CVE-2026-93627",
+        "CVE-2026-93628"
+      ],
+      "affected": "Per posts: Zimbra Collaboration Suite Classic and Modern webmail; affected and fixed versions per CVE not yet confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say a second Rapid7 write-up covers nine Zimbra Collaboration Suite flaws in which an unauthenticated sender can forge calendar replies and run stored cross-site scripting in Classic and Modern webmail, and one post says an attacker could plant a loginAs privilege that survives a password reset. Posts say several of the flaws remain unpatched and that proof-of-concept code is public.",
+      "action": "Check whether you run Zimbra Collaboration Suite and which version; read Rapid7's write-up and Zimbra's security center for which of the nine flaws are fixed.",
+      "gaps": "Not confirmed by a primary source this run: the Rapid7 write-up and Zimbra advisories were not opened, so the list of nine flaws, the unpatched status and the proof-of-concept claim come from posts. CISA KEV (catalog 2026.11.30) lists neither CVE. FIRST EPSS 0.00319 for each (2026-12-02).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-93627",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93628",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "zimbra-rapid7-93627-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cyfar.ca/post/3n3pklpg3bs2h",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "zimbra-rapid7-93627-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/_TK_YM_/status/2128243194576171064",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "zimbra-rapid7-93627-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T22:02:18Z",
           "supports": [
             "kev"
           ]
