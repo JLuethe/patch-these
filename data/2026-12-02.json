@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-02T18:09:45Z",
+  "updated_at": "2026-12-02T20:01:46Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -43,6 +43,15 @@
         "vbulletin-137330",
         "watchguard-endpoint-138716",
         "pypi-funcdesc"
+      ]
+    },
+    {
+      "at": "2026-12-02T20:01:46Z",
+      "summary": "Noon social run: added early signals (not yet verified) for Veeam Service Provider Console CVE-2026-58072 and CVE-2026-58073, JetBrains TeamCity CVE-2026-136858, and Linux kernel nvmet-rdma CVE-2026-99858.",
+      "item_ids": [
+        "veeam-vspc-58072",
+        "teamcity-136858",
+        "linux-nvmet-rdma-99858"
       ]
     }
   ],
@@ -952,6 +961,196 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veeam-vspc-58072",
+      "product": "Veeam Service Provider Console",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post says Canada's Cyber Centre reports that two critical Veeam Service Provider Console flaws, CVE-2026-58072 and CVE-2026-58073, are being exploited in the wild and can be chained for unauthenticated remote code execution.",
+      "cves": [
+        "CVE-2026-58072",
+        "CVE-2026-58073"
+      ],
+      "affected": "Per a post: Veeam Service Provider Console builds before 9.3.0.35057; not yet confirmed against Veeam's advisory.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says Canada's Cyber Centre cites open-source reporting that CVE-2026-58072 (arbitrary file write on the management server, leading to code execution) and CVE-2026-58073 (impersonating a managed agent to get its credentials) in Veeam Service Provider Console are being exploited, and that together they give an unauthenticated attacker code execution. The post says Veeam fixed both in VSPC 9.3.0.35057 in August.",
+      "action": "Check whether you run Veeam Service Provider Console and which build it is on; confirm Veeam's fixed build and the Cyber Centre report before relying on the version in posts.",
+      "gaps": "Not confirmed by a primary source this run: the Cyber Centre alert and Veeam's advisory were not opened, so the exploitation claim, the chaining and the 9.3.0.35057 fix come from one post. CISA KEV (catalog 2026.11.30) lists neither CVE. FIRST EPSS on 2026-12-02: CVE-2026-58072 0.00474, CVE-2026-58073 0.00317.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-58072",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "veeam-vspc-58072-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-58073",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "veeam-vspc-58072-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "veeam-vspc-58072-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/PrecursorUK/status/2128200141270040758",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "veeam-vspc-58072-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T20:01:46Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teamcity-136858",
+      "product": "JetBrains TeamCity On-Premises",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "JetBrains' TeamCity account and other posts describe CVE-2026-136858, a critical TeamCity On-Premises flaw that posts say lets an unauthenticated attacker impersonate build agents, steal credentials and tamper with build artifacts.",
+      "cves": [
+        "CVE-2026-136858"
+      ],
+      "affected": "Per posts: TeamCity On-Premises versions before 2026.1.7, 2026.2.3 and 2026.3; TeamCity Cloud is said to be already protected. Not yet confirmed against JetBrains' security bulletin.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post from JetBrains' TeamCity account says CVE-2026-136858 affects TeamCity On-Premises and that updates are out (2026.1.7, 2026.2.3 and 2026.3), with a security patch plugin for 2021.2 and later. Another post says the flaw lets unauthenticated attackers impersonate authorized build agents, steal credentials and tamper with build artifacts, and that no exploitation has been reported.",
+      "action": "Check whether you run TeamCity On-Premises and which version; read JetBrains' security bulletin and plan the update or security patch plugin it names.",
+      "gaps": "Not confirmed by a primary source this run: JetBrains' blog post and security bulletin were not opened, so the fixed versions, impact and plugin availability come from posts, one of them JetBrains' own TeamCity account. NVD had no record for CVE-2026-136858 when checked; CISA KEV (catalog 2026.11.30) does not list it; FIRST EPSS had no score on 2026-12-02.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-136858",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "teamcity-136858-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "teamcity-136858-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/teamcity/status/2128211885329932378",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "teamcity-136858-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/DarkWebInformer/status/2128196956438790543",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "teamcity-136858-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T20:01:46Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-nvmet-rdma-99858",
+      "product": "Linux kernel (NVMe over RDMA target, nvmet-rdma)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post describes CVE-2026-99858, rated CVSS 9.8 in the post, a pre-authentication out-of-bounds write in the Linux kernel's nvmet-rdma target code; only hosts that export NVMe over RDMA are in scope.",
+      "cves": [
+        "CVE-2026-99858"
+      ],
+      "affected": "Per posts: Linux kernels with the nvmet-rdma (NVMe over Fabrics RDMA target) code before the upstream fix; affected and fixed kernel versions not yet confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says CVE-2026-99858 is a pre-authentication out-of-bounds write in nvmet_rdma_map_sgl_inline() in the Linux kernel's NVMe over RDMA target, which a remote host could trigger before the connection is set up, and rates it CVSS 9.8. It only matters for machines that act as NVMe-oF RDMA targets.",
+      "action": "Check whether any host exports storage as an NVMe over Fabrics RDMA target; if so, watch your distribution's kernel advisories for a fixed package.",
+      "gaps": "Not confirmed by a primary source this run: distribution advisories were not opened, so the CVSS score, affected kernels and fixed versions come from a post. CISA KEV (catalog 2026.11.30) does not list CVE-2026-99858; FIRST EPSS 0.01712 (2026-12-02).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-99858",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "linux-nvmet-rdma-99858-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "linux-nvmet-rdma-99858-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackerWire/status/2128194990820262336",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "linux-nvmet-rdma-99858-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-02T20:01:46Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
