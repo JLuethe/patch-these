@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-02T14:06:00Z",
+  "updated_at": "2026-12-02T16:03:02Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -23,6 +23,17 @@
         "redis-cluster-bus-uaf",
         "listdom-126756"
       ]
+    },
+    {
+      "at": "2026-12-02T16:03:02Z",
+      "summary": "8 AM social run: added early signals (not yet verified) for netkit telnetd CVE-2026-141380, WatchGuard Fireware CVE-2026-112709 and CVE-2026-112710, CodeIgniter4 CVE-2026-142150, Swoole CVE-2026-142096 and CVE-2026-142097, and Docker Desktop CVE-2026-133304.",
+      "item_ids": [
+        "netkit-telnetd-141380",
+        "watchguard-fireware-112709",
+        "codeigniter4-142150",
+        "swoole-142096",
+        "docker-desktop-133304"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -30,6 +41,238 @@
     "spring-boot"
   ],
   "items": [
+    {
+      "id": "netkit-telnetd-141380",
+      "product": "netkit telnetd (Linux distributions)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts describe a pre-authentication flaw in netkit telnetd, CVE-2026-141380, rated 9.8, that could give a remote attacker root on hosts running the telnet service.",
+      "cves": [
+        "CVE-2026-141380"
+      ],
+      "affected": "Per posts: netkit telnetd as packaged by Debian, Ubuntu and Gentoo; affected versions not yet confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-141380 is a pre-authentication environment-injection flaw in netkit telnetd, rated CVSS 9.8, that can let a remote attacker run code as root on Debian, Ubuntu and Gentoo systems running telnetd. No distribution advisory or CVE record was reviewed this run.",
+      "action": "Check whether any host runs telnetd (inetutils or netkit) and is reachable from untrusted networks; disable it or restrict access while this is investigated, and watch your distribution's security tracker for a fixed package.",
+      "gaps": "Not confirmed by a primary source: the CVE record, the CVSS score, affected versions and fixed packages come from posts only. Debian, Ubuntu and Gentoo advisories were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "netkit-telnetd-141380-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117717231226996253",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "netkit-telnetd-141380-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/infosec.skyfleet.blue/post/ddalwi27db3xx",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "netkit-telnetd-141380-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2128137063765537010",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watchguard-fireware-112709",
+      "product": "WatchGuard Fireware OS (Firebox)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post reports two WatchGuard-rated 9.2 heap overflows in Fireware, CVE-2026-112709 and CVE-2026-112710, reachable through Active Directory authentication responses on Firebox appliances.",
+      "cves": [
+        "CVE-2026-112709",
+        "CVE-2026-112710"
+      ],
+      "affected": "Per a post: Firebox appliances that use Active Directory authentication, on Fireware versions before 2026.4, 12.12.4 and 12.5.22.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says WatchGuard rated two Fireware heap overflows, CVE-2026-112709 and CVE-2026-112710, at 9.2, that they are triggered by a crafted reply from the Active Directory authentication server rather than through the web portal, that only Fireboxes using AD authentication are affected, and that Fireware 2026.4, 12.12.4 and 12.5.22 fix them.",
+      "action": "Check whether your Firebox uses Active Directory authentication and which Fireware version it runs, and look for the WatchGuard PSIRT advisory before planning an update.",
+      "gaps": "Not confirmed by a primary source: the WatchGuard PSIRT advisory, the scores, the affected configuration and the fixed versions come from a single post. The advisory was not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "watchguard-fireware-112709-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/vpn_replacement/status/2128150049284649092",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codeigniter4-142150",
+      "product": "CodeIgniter4",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts report CVE-2026-142150, rated 9.2, a SQL injection in CodeIgniter4's Query Builder when attacker input reaches named bind placeholders.",
+      "cves": [
+        "CVE-2026-142150"
+      ],
+      "affected": "Per posts: CodeIgniter4 before 4.7.6, in code that uses named binds with where(), having(), deleteBatch() or raw query().",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-142150, published 2 December and rated CVSS 9.2, is a SQL injection in CodeIgniter4 before 4.7.6: when attacker-controlled input reaches a named bind placeholder in the Query Builder (where(), having(), deleteBatch() or query()), escaping does not hold.",
+      "action": "Check which CodeIgniter4 version your applications use and whether they use named bind placeholders, and review the project's GitHub security advisory before upgrading.",
+      "gaps": "Not confirmed by a primary source: the CodeIgniter4 GitHub advisory, the CVE record, the score and the fixed version come from posts only and were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "codeigniter4-142150-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/JeffLiford/status/2128156838877151426",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "codeigniter4-142150-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2128155145884053567",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swoole-142096",
+      "product": "Swoole (PHP extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Posts report two out-of-bounds read flaws, CVE-2026-142096 and CVE-2026-142097, rated 9.1, in Swoole's built-in Redis server that need no login.",
+      "cves": [
+        "CVE-2026-142096",
+        "CVE-2026-142097"
+      ],
+      "affected": "Per posts: Swoole before 6.1.14 and 6.2.x before 6.2.7, when the built-in Redis server is used and reachable.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-142096 and CVE-2026-142097 are out-of-bounds reads in Swoole's built-in Redis server, rated CVSS 9.1, that let anyone who can reach that server without logging in read leftover worker memory or crash workers, and that Swoole 6.1.14 and 6.2.7 fix them.",
+      "action": "Check whether you use Swoole's built-in Redis server and whether it is reachable from untrusted clients, and review the Swoole release notes or advisory before upgrading.",
+      "gaps": "Not confirmed by a primary source: the CVE records, scores and fixed versions come from posts only and were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "swoole-142096-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ParameterWatch/status/2128128423969391038",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "swoole-142096-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3owg5uy7i2o",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-desktop-133304",
+      "product": "Docker Desktop",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post reports a German BSI (CERT-Bund) warning about CVE-2026-133304 in Docker Desktop, described as a sandbox escape and privilege escalation fixed in 4.101.0.",
+      "cves": [
+        "CVE-2026-133304"
+      ],
+      "affected": "Per a post: Docker Desktop before 4.101.0 on Windows, macOS and Linux.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says Germany's BSI issued a CERT-Bund warning (WID-SEC-2026-4881) on 1 December about CVE-2026-133304 in Docker Desktop, describing a security-mechanism bypass that can lead to sandbox escape and privilege escalation when container networks overlap Docker Desktop's internal subnet, and that Docker fixed it in Docker Desktop 4.101.0 on 30 November.",
+      "action": "Check which Docker Desktop version you run and look for Docker's release notes or security announcement for CVE-2026-133304 before acting.",
+      "gaps": "Not confirmed by a primary source: the BSI notice, Docker's release notes, the CVE record and the fixed version come from a single post and were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "docker-desktop-133304-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ll685998568638/status/2128152935209259136",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "linux-cifs-spnego-cifswitch",
       "product": "Linux kernel SMB client (cifs.upcall / cifs.spnego, \"CIFSwitch\")",
