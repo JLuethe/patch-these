@@ -1,5 +1,5 @@
 {
-  "description": "Researcher, incident-response and PSIRT accounts whose recent posts the early-signal scan reads in full each run, without re-applying the discovery keywords. Every account was confirmed to exist with a real lookup on the date in verified_at. Posts still go through scripts/seen_posts.py filter, and a watchlist post is a discovery lead like any other social post: it never establishes exploitation, a fix, KEV membership or a score. Keep this list small; tests/test_social_watchlist.py checks its shape.",
+  "description": "Researcher, incident-response and PSIRT accounts whose recent posts the early-signal scan reads in full each run, without re-applying the discovery keywords. Every account was confirmed to exist with a real lookup on the date in verified_at. Posts still go through scripts/seen_posts.py filter, and a watchlist post is a discovery lead like any other social post: it never establishes exploitation, a fix, KEV membership or a score. Keep it to about 40 X, 20 Bluesky and 20 Mastodon accounts that post first-hand findings or fast, accurate news; tests/test_social_watchlist.py checks its shape.",
   "rules": {
     "replies": false,
     "reposts": false,
@@ -72,9 +72,271 @@
         "why": "incident response and exploitation reports",
         "verified_at": "2026-11-27",
         "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "cyb3rops",
+        "user_id": "1538299243",
+        "name": "Florian Roth",
+        "why": "detection engineering, early exploitation notes",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "GossiTheDog",
+        "user_id": "1839381803645456384",
+        "name": "Kevin Beaumont",
+        "why": "researcher, early exploitation reports",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "Dinosn",
+        "user_id": "128484298",
+        "name": "Nicolas Krassas",
+        "why": "fast curator of new advisories and research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "campuscodi",
+        "user_id": "39176606",
+        "name": "Catalin Cimpanu",
+        "why": "security news digests",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "thezdi",
+        "user_id": "86973588",
+        "name": "Zero Day Initiative",
+        "why": "advisories, including 0-day advisories for unpatched bugs",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "Mandiant",
+        "user_id": "30680268",
+        "name": "Mandiant",
+        "why": "exploitation and incident-response reports",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "sans_isc",
+        "user_id": "6821102",
+        "name": "SANS Internet Storm Center",
+        "why": "honeypot and scanning observations",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "certcc",
+        "user_id": "27862773",
+        "name": "CERT/CC",
+        "why": "coordinated vulnerability disclosure",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "NCSC",
+        "user_id": "4210241608",
+        "name": "NCSC UK",
+        "why": "UK government alerts",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "rapid7",
+        "user_id": "22975287",
+        "name": "Rapid7",
+        "why": "vulnerability analysis and exploitation notes",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "TenableSecurity",
+        "user_id": "34732682",
+        "name": "Tenable",
+        "why": "vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "Volexity",
+        "user_id": "1847379325",
+        "name": "Volexity",
+        "why": "in-the-wild exploitation discoveries",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "HuntressLabs",
+        "user_id": "3330464153",
+        "name": "Huntress",
+        "why": "incident response, exploitation seen at customers",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "assetnote",
+        "user_id": "884385805514526720",
+        "name": "Assetnote",
+        "why": "pre-auth vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "ptswarm",
+        "user_id": "1280533400647086080",
+        "name": "PT SWARM",
+        "why": "vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "vxunderground",
+        "user_id": "1158139840866791424",
+        "name": "vx-underground",
+        "why": "malware and breach chatter, often early",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "SinSinology",
+        "user_id": "1003519631389331457",
+        "name": "SinSinology",
+        "why": "vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "chudyPB",
+        "user_id": "923554711407611904",
+        "name": "Piotr Bazydło",
+        "why": "vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "testanull",
+        "user_id": "4011167475",
+        "name": "Jang",
+        "why": "vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "_JohnHammond",
+        "user_id": "3122875095",
+        "name": "John Hammond",
+        "why": "incident response and exploitation explainers",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "BushidoToken",
+        "user_id": "1252623560",
+        "name": "Will Thomas",
+        "why": "threat intelligence",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "MalwareTechBlog",
+        "user_id": "1540951016",
+        "name": "Marcus Hutchins",
+        "why": "exploitation analysis",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "ESETresearch",
+        "user_id": "54316357",
+        "name": "ESET Research",
+        "why": "threat and exploitation research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "SophosXOps",
+        "user_id": "16730420",
+        "name": "Sophos X-Ops",
+        "why": "incident response and exploitation reports",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "inversecos",
+        "user_id": "1100172156460093440",
+        "name": "inversecos",
+        "why": "incident response",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "hackerfantastic",
+        "user_id": "19026149",
+        "name": "hacker.house",
+        "why": "vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "cybercentre_ca",
+        "user_id": "974706984007225344",
+        "name": "Canadian Centre for Cyber Security",
+        "why": "government alerts",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "jpcertcc",
+        "user_id": "855214448247676928",
+        "name": "JPCERT/CC",
+        "why": "Japanese CERT alerts",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "DragosInc",
+        "user_id": "762465890625396736",
+        "name": "Dragos",
+        "why": "industrial control system vulnerabilities",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "binarly_io",
+        "user_id": "1134306452598808581",
+        "name": "Binarly",
+        "why": "firmware vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
+      },
+      {
+        "username": "Synacktiv",
+        "user_id": "547078899",
+        "name": "Synacktiv",
+        "why": "vulnerability research",
+        "verified_at": "2026-12-02",
+        "verified_by": "X get_users_by_usernames"
       }
     ],
-    "query": "(from:Shadowserver OR from:CISACyber OR from:MsftSecIntel OR from:watchtowrcyber OR from:GreyNoiseIO OR from:Horizon3Attack OR from:TalosSecurity OR from:Unit42_Intel) -is:retweet -is:reply"
+    "queries": [
+      {
+        "id": "x:watchlist",
+        "query": "(from:Shadowserver OR from:watchtowrcyber OR from:TalosSecurity OR from:GossiTheDog OR from:thezdi OR from:certcc OR from:TenableSecurity OR from:assetnote OR from:SinSinology OR from:_JohnHammond OR from:ESETresearch OR from:hackerfantastic OR from:DragosInc) -is:retweet -is:reply"
+      },
+      {
+        "id": "x:watchlist2",
+        "query": "(from:CISACyber OR from:GreyNoiseIO OR from:Unit42_Intel OR from:Dinosn OR from:Mandiant OR from:NCSC OR from:Volexity OR from:ptswarm OR from:chudyPB OR from:BushidoToken OR from:SophosXOps OR from:cybercentre_ca OR from:binarly_io) -is:retweet -is:reply"
+      },
+      {
+        "id": "x:watchlist3",
+        "query": "(from:MsftSecIntel OR from:Horizon3Attack OR from:cyb3rops OR from:campuscodi OR from:sans_isc OR from:rapid7 OR from:HuntressLabs OR from:vxunderground OR from:testanull OR from:MalwareTechBlog OR from:inversecos OR from:jpcertcc OR from:Synacktiv) -is:retweet -is:reply"
+      }
+    ],
+    "note": "Three OR from: queries (X caps a query at 512 characters); each runs max_pages pages per run and has its own checkpoint."
   },
   "bluesky": {
     "endpoint": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed",
@@ -121,6 +383,142 @@
         "why": "vulnerability and threat research",
         "verified_at": "2026-11-27",
         "verified_by": "app.bsky.actor.getProfile"
+      },
+      {
+        "handle": "bleepingcomputer.com",
+        "did": "did:plc:kbdifeeymt5ppkl4gtq3i7be",
+        "name": "BleepingComputer",
+        "why": "security news, often first with vendor confirmations",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "huntress.com",
+        "did": "did:plc:p6o63ounxgmsrbibzrj6n33n",
+        "name": "Huntress",
+        "why": "exploitation seen at customers",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "rapid7.com",
+        "did": "did:plc:iau3flo7dfknwbk25zj223iq",
+        "name": "Rapid7",
+        "why": "vulnerability analysis",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "volexity.com",
+        "did": "did:plc:z6yenb4npk2aibtsqkerghbo",
+        "name": "Volexity",
+        "why": "in-the-wild exploitation discoveries",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "thezdi.bsky.social",
+        "did": "did:plc:5tzm7lef2g7uqt6fczpnjkbm",
+        "name": "Zero Day Initiative",
+        "why": "advisories, including 0-days",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "hrbrmstr.dev",
+        "did": "did:plc:hgyzg2hn6zxpqokmp5c2xrdo",
+        "name": "Bob Rudis",
+        "why": "exploitation and scanning data",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "malwaretech.com",
+        "did": "did:plc:idwhjzs5boatwv4zxwwcjk5i",
+        "name": "Marcus Hutchins",
+        "why": "exploitation analysis",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "johnhammond.bsky.social",
+        "did": "did:plc:stzbsrq3zpqcdouqq4rqkvrb",
+        "name": "John Hammond",
+        "why": "incident response",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "ncsc.gov.uk",
+        "did": "did:plc:xb2atbeujr3e7upskrxlb72f",
+        "name": "NCSC UK",
+        "why": "UK government alerts",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "esetresearch.bsky.social",
+        "did": "did:plc:u4jt77a2vcxw74anqy3jipb4",
+        "name": "ESET Research",
+        "why": "threat research",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "bushidotoken.net",
+        "did": "did:plc:xtmozw26rydovvrcwm32krgp",
+        "name": "Will Thomas",
+        "why": "threat intelligence",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "therecord.bsky.social",
+        "did": "did:plc:twlxc3bu4ronepkceoq3kgnx",
+        "name": "The Record",
+        "why": "security news",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "sansisc.bsky.social",
+        "did": "did:plc:dfq4cbyws7syiwdxes73krjs",
+        "name": "SANS Internet Storm Center",
+        "why": "honeypot and scanning observations",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "thedfirreport.bsky.social",
+        "did": "did:plc:batnekavf6t2omkloks6h5yr",
+        "name": "The DFIR Report",
+        "why": "intrusion reports",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "jgamblin.bsky.social",
+        "did": "did:plc:424ko7k4few3xmadamcbnur4",
+        "name": "Jerry Gamblin",
+        "why": "CVE data and trends",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "zackwhittaker.com",
+        "did": "did:plc:6uqqv7asv2xsxwn224tyexng",
+        "name": "Zack Whittaker",
+        "why": "security news",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
+      },
+      {
+        "handle": "dangoodin.bsky.social",
+        "did": "did:plc:hwpjwxwozpect4pnedwyq3my",
+        "name": "Dan Goodin",
+        "why": "security news",
+        "verified_at": "2026-12-02",
+        "verified_by": "app.bsky.actor.getProfiles"
       }
     ]
   },
@@ -169,6 +567,125 @@
         "name": "CERT Coordination Center",
         "why": "coordinated vulnerability disclosure",
         "verified_at": "2026-11-27",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "briankrebs@infosec.exchange",
+        "name": "Brian Krebs",
+        "why": "security news",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "mttaggart@infosec.exchange",
+        "name": "Taggart",
+        "why": "vulnerability commentary",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "malwaretech@infosec.exchange",
+        "name": "Marcus Hutchins",
+        "why": "exploitation analysis",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "BleepingComputer@infosec.exchange",
+        "name": "BleepingComputer",
+        "why": "security news",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "shadowserver@infosec.exchange",
+        "name": "The Shadowserver Foundation",
+        "why": "exposed and exploited devices",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "greynoise@infosec.exchange",
+        "name": "GreyNoise",
+        "why": "exploitation attempts seen by sensors",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "thezdi@infosec.exchange",
+        "name": "Zero Day Initiative",
+        "why": "advisories, including 0-days",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "campuscodi@mastodon.social",
+        "name": "Catalin Cimpanu",
+        "why": "security news digests",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "zackwhittaker@mastodon.social",
+        "name": "Zack Whittaker",
+        "why": "security news",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "hacks4pancakes@infosec.exchange",
+        "name": "Lesley Carhart",
+        "why": "industrial incident response",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "dangoodin@infosec.exchange",
+        "name": "Dan Goodin",
+        "why": "security news",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "hrbrmstr@mastodon.social",
+        "name": "Bob Rudis",
+        "why": "exploitation and scanning data",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "sans_isc@infosec.exchange",
+        "name": "SANS Internet Storm Center",
+        "why": "honeypot and scanning observations",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "volexity@infosec.exchange",
+        "name": "Volexity",
+        "why": "in-the-wild exploitation discoveries",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "ESETresearch@infosec.exchange",
+        "name": "ESET Research",
+        "why": "threat research",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "jgamblin@infosec.exchange",
+        "name": "Jerry Gamblin",
+        "why": "CVE data and trends",
+        "verified_at": "2026-12-02",
+        "verified_by": "home-server /api/v1/accounts/lookup"
+      },
+      {
+        "acct": "catc0n@infosec.exchange",
+        "name": "Caitlin Condon",
+        "why": "exploitation tracking at VulnCheck",
+        "verified_at": "2026-12-02",
         "verified_by": "home-server /api/v1/accounts/lookup"
       }
     ]

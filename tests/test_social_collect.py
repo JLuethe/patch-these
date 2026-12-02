@@ -208,9 +208,9 @@ def record_args(**overrides):
 
 def test_x_plan_and_record_share_the_report_and_checkpoints(network, tmp_path):
     plan = sc.x_plan(now=NOW)
-    assert [row["id"] for row in plan][-1] == "x:watchlist"
+    assert [row["id"] for row in plan][-3:] == ["x:watchlist", "x:watchlist2", "x:watchlist3"]
     assert all(row["start_time"] == t(240) for row in plan)
-    assert sum(row["max_pages"] for row in plan) <= 60
+    assert sum(row["max_pages"] for row in plan) <= 55
     sc.collect({"bluesky"}, pause=0, now=NOW)
     before = len(json.loads((tmp_path / "social-candidates.json").read_text()))
     urls = tmp_path / "x.txt"
@@ -229,8 +229,85 @@ def test_x_plan_and_record_share_the_report_and_checkpoints(network, tmp_path):
     checkpoints = json.loads((tmp_path / "social-checkpoints.json").read_text())
     assert checkpoints["x:auth"]["checkpoint"] == sc.iso(NOW), "the checkpoint is the run start"
     assert "checkpoint" not in checkpoints["x:zero_day"]
-    replan = {row["id"]: row["start_time"] for row in sc.x_plan(now=NOW + timedelta(hours=4))}
-    assert replan["x:auth"] == t(10) and replan["x:zero_day"] == sc.iso(NOW)
+    replan = {row["id"]: row for row in sc.x_plan(now=NOW + timedelta(hours=4))}
+    assert replan["x:auth"]["start_time"] == t(10) and replan["x:zero_day"]["start_time"] == sc.iso(NOW)
+    gap = replan["x:catchup@backfill"]
+    assert gap["start_time"] == t(240) and gap["end_time"] == t(200) and gap["backfill"], "the unread part of catchup is read back"
+    sc.record(record_args(id="x:catchup@backfill", state="ok", pages=2, posts=30, family="catchup", end_time=t(200),
+                          window_start=t(240)), now=NOW + timedelta(hours=4, minutes=1))
+    assert "x:catchup@backfill" not in {row["id"] for row in sc.x_plan(now=NOW + timedelta(hours=4, minutes=2))}
+    assert sc.x_used_today(NOW + timedelta(hours=4)) == 1 + 4 + 1 + 2, "record counts pages (a failed call counts one)"
+
+
+def test_x_plan_is_trimmed_to_the_daily_ledger(network, tmp_path):
+    full = sum(row["max_pages"] for row in sc.x_plan(now=NOW))
+    sc.x_spend(800 - 60 - 10, "earlier runs", NOW)
+    plan = sc.x_plan(now=NOW)
+    assert sum(row["max_pages"] for row in plan) == 10 < full
+    kept = {row["id"] for row in plan if row["max_pages"]}
+    assert {"x:watchlist", "x:zero_day"} <= kept and "x:catchup" not in kept, "a tight budget drops catchup first, watchlists last"
+    sc.x_spend(10, "wake", NOW)
+    assert sum(row["max_pages"] for row in sc.x_plan(now=NOW)) == 0, "scans stop at daily_cap - daily_reserve"
+    assert sc.x_used_today(NOW + timedelta(days=1)) == 0, "the ledger follows X's UTC day"
+    assert sc.x_sync(remaining=900, daily_limit=1000, now=NOW) == 100
+
+
+def test_trim_pages_cuts_backfill_first_then_the_largest_budgets():
+    plan = [{"id": "a", "max_pages": 12}, {"id": "b", "max_pages": 2}, {"id": "a@backfill", "max_pages": 2, "backfill": True}]
+    assert [r["max_pages"] for r in sc.trim_pages(plan, 14)] == [12, 2, 0]
+    assert [r["max_pages"] for r in sc.trim_pages(plan, 4)] == [2, 2, 0]
+    assert [r["max_pages"] for r in sc.trim_pages(plan, 1)] == [1, 0, 0]
+
+
+def test_catchup_on_x_excludes_denylisted_bots(network):
+    catchup = next(row for row in sc.x_plan(now=NOW) if row["id"] == "x:catchup")
+    assert catchup["query"].startswith("CVE -is:retweet") and " -from:cvedotnew" in catchup["query"]
+    auth = next(row for row in sc.x_plan(now=NOW) if row["id"] == "x:auth")
+    assert "-from:" not in auth["query"]
+
+
+def test_an_incomplete_query_keeps_its_unread_gap_and_backfills_it():
+    started = sc.iso(NOW)
+    row = {"id": "bluesky:catchup:cve", "state": "incomplete", "window_start": t(240), "oldest_reached": t(200)}
+    cps = sc.update_checkpoints({}, [row], started)
+    assert cps[row["id"]]["checkpoint"] == started
+    assert cps[row["id"]]["gaps"] == [{"start": t(240), "end": t(200)}]
+    later = NOW + timedelta(hours=2)
+    rules = {"default_lookback_hours": 4, "overlap_minutes": 10, "gap_max_hours": 12}
+    assert sc.pending_gaps(cps, row["id"], later, rules) == [{"start": t(240), "end": t(200)}]
+    done = {"id": row["id"] + sc.BACKFILL, "state": "ok", "backfill": True, "window_start": t(240), "window_end": t(200),
+            "oldest_reached": t(239)}
+    assert not sc.update_checkpoints(cps, [done], sc.iso(later))[row["id"]].get("gaps")
+    stale = sc.update_checkpoints(cps, [], sc.iso(NOW + timedelta(hours=20)), gap_max_hours=12)
+    assert not sc.pending_gaps(stale, row["id"], NOW + timedelta(hours=20), rules), "gaps older than gap_max_hours are dropped"
+
+
+def test_backfill_reads_only_inside_the_gap():
+    seen = []
+    def fetch(cursor):
+        seen.append(cursor)
+        return [sc.bluesky_post(bsky("a.b", "new", 100)), sc.bluesky_post(bsky("a.b", "in", 220))], None
+    q = sc.Query("bluesky:x" + sc.BACKFILL, "bluesky", "search", "t", 2, fetch, "auth", None, False, None, True, NOW - timedelta(minutes=200))
+    out = sc.run_query(q, NOW - timedelta(minutes=240))
+    assert [post.url.rsplit("/", 1)[-1] for post, _ in out.kept] == ["in"]
+    assert out.row["backfill"] and out.row["window_end"] == t(200)
+
+
+def test_mastodon_search_only_asks_for_posts_after_the_checkpoint(monkeypatch):
+    urls = []
+    monkeypatch.setattr(sc, "http_get", lambda url, token=None: urls.append(url) or {"statuses": []})
+    sc.mastodon_search("mastodon.social", "CVE", 20, "tok", NOW - timedelta(hours=2))(None)
+    min_id = int(parse_qs(urlsplit(urls[0]).query)["min_id"][0])
+    assert abs((min_id >> 16) / 1000 - (NOW - timedelta(hours=2)).timestamp()) < 1
+
+
+def test_denylisted_authors_are_dropped_from_catchup_but_watchlist_bots_are_kept(network, tmp_path):
+    (tmp_path / "root").mkdir()
+    statuses = [masto("m.s", "watcher", 2, 5, bot=True)]
+    fetch = lambda cursor: ([sc.mastodon_post(s) for s in statuses], None)
+    watch = sc.run_query(sc.Query("m:watch", "mastodon", "watchlist", "w", 1, fetch, None, None, True), SINCE)
+    assert [post.author for post, _ in watch.kept] == ["watcher"], "a watchlist account flagged bot is still read"
+    assert "cvedotnew" in sc.denied_authors(sc.load_denylist(), "x")
 
 
 def test_candidates_feed_straight_into_seen_posts_filter(network, tmp_path):

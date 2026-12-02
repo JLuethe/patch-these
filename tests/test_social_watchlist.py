@@ -13,9 +13,10 @@ def accounts():
             yield platform, account
 
 
-def test_watchlist_is_small_and_every_account_was_verified():
+def test_watchlist_is_bounded_and_every_account_was_verified():
     rows = list(accounts())
-    assert 10 <= len(rows) <= 20
+    counts = {platform: sum(1 for p, _ in rows if p == platform) for platform in ("x", "bluesky", "mastodon")}
+    assert 30 <= counts["x"] <= 45 and 15 <= counts["bluesky"] <= 25 and 15 <= counts["mastodon"] <= 25
     for platform, account in rows:
         assert account["name"] and account["why"] and account["verified_by"], account
         date.fromisoformat(account["verified_at"])
@@ -38,10 +39,20 @@ def test_account_ids_are_well_formed_and_unique():
         assert len(values) == len(set(values))
 
 
-def test_x_query_names_every_account_once():
-    query = WATCHLIST["x"]["query"]
+def test_x_queries_name_every_account_once_and_fit_the_query_limit():
+    queries = WATCHLIST["x"]["queries"]
+    assert queries[0]["id"] == "x:watchlist" and len({q["id"] for q in queries}) == len(queries)
+    joined = " ".join(q["query"] for q in queries)
     for account in WATCHLIST["x"]["accounts"]:
-        assert query.count(f"from:{account['username']} ") + query.count(f"from:{account['username']})") == 1
-    assert "-is:retweet" in query and "-is:reply" in query
+        assert joined.count(f"from:{account['username']} ") + joined.count(f"from:{account['username']})") == 1
+    for q in queries:
+        assert len(q["query"]) <= 512 and "-is:retweet" in q["query"] and "-is:reply" in q["query"]
+
+
+def test_no_watchlist_account_is_on_the_denylist():
+    deny = json.loads((Path(__file__).resolve().parents[1] / "social" / "denylist.json").read_text())["accounts"]
+    assert not {a["username"].lower() for a in WATCHLIST["x"]["accounts"]} & {n.lower() for n in deny["x"]}
+    assert not {a["handle"] for a in WATCHLIST["bluesky"]["accounts"]} & set(deny["bluesky"])
+    assert not {a["acct"].lower() for a in WATCHLIST["mastodon"]["accounts"]} & {n.lower() for n in deny["mastodon"]}
     for platform in ("x", "bluesky", "mastodon"):
         assert 1 <= WATCHLIST[platform]["max_pages"] <= 8

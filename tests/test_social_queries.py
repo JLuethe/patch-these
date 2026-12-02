@@ -10,15 +10,19 @@ QUERIES = json.loads((ROOT / "social" / "queries.json").read_text(encoding="utf-
 WATCHLIST = json.loads((ROOT / "social" / "watchlist.json").read_text(encoding="utf-8"))
 FAMILIES = QUERIES["families"]
 REQUIRED_FAMILIES = {
-    "zero_day": {"0day", '"zero-day"', "zeroday"},
+    "zero_day": {"0day", '"0-day"', '"zero-day"', "zeroday"},
     "auth": {'"auth bypass"', '"authentication bypass"', '"authorization bypass"', '"account takeover"'},
     "execution": {'"remote code execution"', '"unauthenticated RCE"', '"command injection"', '"SQL injection"'},
     "file_request": {'"arbitrary file read"', '"arbitrary file write"', '"path traversal"', "SSRF"},
     "privilege": {'"privilege escalation"', '"sandbox escape"', '"container escape"'},
-    "exploitation": {'"suspected exploitation"', '"exploitation attempts"', '"actively exploited"', '"in the wild"'},
-    "new_exploitability": {'"exploit released"', '"public exploit"', '"patch bypass"'},
+    "exploitation": {'"suspected exploitation"', '"exploitation attempts"', '"actively exploited"', '"in the wild"',
+                     '"exploited in the wild"', '"mass exploitation"'},
+    "new_exploitability": {'"exploit released"', '"public exploit"', '"patch bypass"', '"PoC released"', '"proof of concept"'},
     "early_disclosure": {'"CVE pending"', '"no CVE"', "unpatched", '"vendor notified"'},
     "advisory_allowance": {'"security advisory"'},
+    "teaser": {'"details soon"', '"writeup soon"', '"coordinated disclosure"', '"responsible disclosure"', '"disclosure timeline"',
+               '"pre-auth"', "preauth"},
+    "scanning": {'"scanning activity"', '"mass scanning"', '"exploitation activity"', "honeypot", '"started scanning"'},
     "catchup": {"CVE"},
 }
 
@@ -51,10 +55,11 @@ def test_no_engagement_minimum_no_cve_year_filter_and_latest_ordering():
     assert "min_faves" not in text and "min_retweets" not in text and "min_replies" not in text
 
 
-def test_early_disclosure_is_contextual():
-    family = FAMILIES["early_disclosure"]
+@pytest.mark.parametrize("name", ["early_disclosure", "zero_day", "new_exploitability", "teaser", "scanning"])
+def test_ambiguous_families_are_contextual(name):
+    family = FAMILIES[name]
     assert family["contextual"] is True and family["context_terms"] and family["note"]
-    query = next(q for q in QUERIES["x"]["queries"] if q["family"] == "early_disclosure")["query"]
+    query = next(q for q in QUERIES["x"]["queries"] if q["family"] == name)["query"]
     assert all(term in query for term in family["context_terms"])
 
 
@@ -64,12 +69,30 @@ def test_x_has_one_or_query_per_family_and_stays_in_budget():
     assert [q["family"] for q in queries] == list(FAMILIES)
     assert len({q["id"] for q in queries}) == len(queries)
     for query in queries:
-        for term in FAMILIES[query["family"]]["terms"]:
+        omitted = set(query.get("omit_terms", []))
+        assert not omitted or query["omit_reason"]
+        for term in set(FAMILIES[query["family"]]["terms"]) - omitted:
             assert term in query["query"], (query["id"], term)
         assert 1 <= query["max_pages"] <= QUERIES["rules"]["page_ceiling"]
-    assert sum(q["max_pages"] for q in queries) + WATCHLIST["x"]["max_pages"] <= x["max_calls_per_run"] <= 60
-    catchup = next(q for q in queries if q["family"] == "catchup")
-    assert catchup["query"].split()[0] == "CVE"
+        assert len(query["query"]) <= 512
+    watch = WATCHLIST["x"]["max_pages"] * len(WATCHLIST["x"]["queries"])
+    assert sum(q["max_pages"] for q in queries) + watch + x["backfill_pages_per_run"] <= x["max_calls_per_run"] <= 60
+
+
+def test_x_daily_worst_case_stays_under_800_with_headroom():
+    """12 runs a day (every 2 hours) at the per-run cap, and the ledger stops scans at daily_cap - daily_reserve."""
+    x = QUERIES["x"]
+    assert 12 * x["max_calls_per_run"] <= x["daily_cap"] - x["daily_reserve"]
+    assert x["daily_cap"] <= 800 <= x["x_daily_limit"] - 200
+
+
+def test_noisy_x_families_skip_replies_and_catchup_drops_repost_bots():
+    by_family = {q["family"]: q for q in QUERIES["x"]["queries"]}
+    for name in ("zero_day", "exploitation", "privilege", "new_exploitability", "teaser", "scanning"):
+        assert "-is:reply" in by_family[name]["query"], name
+    assert '"in the wild"' in by_family["exploitation"]["omit_terms"]
+    assert by_family["catchup"].get("apply_denylist") is True
+    assert by_family["catchup"]["query"].split()[0] == "CVE"
 
 
 def test_catchup_has_its_own_budget_on_every_platform():
@@ -88,6 +111,7 @@ def test_bluesky_and_mastodon_use_known_families_and_tight_tags():
     assert set(social["search"]["families"]) <= set(FAMILIES)
     assert "infosec" not in social["tags"] and "cybersecurity" not in social["tags"]
     assert {"cve", "zeroday", "0day"} <= set(social["tags"])
+    assert "min_id" in social["search"]["note"]
     for tag in social["tags"]:
         assert re.fullmatch(r"[a-z0-9]+", tag)
     assert instances["infosec.exchange"]["local_timeline"]["max_pages"] <= QUERIES["rules"]["page_ceiling"]

@@ -1,28 +1,44 @@
 {
   "version": 2,
-  "description": "Saved social search terms for the editorial routine's early-signal scan, grouped into query families with per-family page budgets. Bluesky and Mastodon are collected by scripts/social_collect.py; X is searched by the routine with the queries below. Every query runs newest first over the window since its last checkpoint; drop posts already handled with scripts/seen_posts.py filter. Edit this file to change what the scan looks for; tests/test_social_queries.py checks its shape.",
+  "description": "Saved social search terms for the editorial routine's early-signal scan, grouped into query families with per-family page budgets. Bluesky and Mastodon are collected by scripts/social_collect.py; X is searched by the routine with the queries below. Every query runs newest first over the window since its last checkpoint, and unread gaps from incomplete queries are backfilled; drop posts already handled with scripts/seen_posts.py filter. Edit this file to change what the scan looks for; tests/test_social_queries.py checks its shape.",
   "rules": {
     "ordering": "latest",
     "engagement_minimum": null,
     "cve_year_filter": null,
     "overlap_minutes": 10,
     "default_lookback_hours": 4,
-    "page_ceiling": 8,
+    "page_ceiling": 12,
     "removed_from_core_scan": [
       "breach",
       "KEV",
       "\"patch now\""
     ],
-    "note": "No engagement minimum and no CVE-year filter. A family whose budget runs out before the window is covered is marked incomplete in the run report, not silently truncated. catchup (bare CVE) has its own budget so it cannot starve the rarer phrase families."
+    "note": "No engagement minimum and no CVE-year filter. A family whose budget runs out before the window is covered is marked incomplete in the run report, and its unread part is kept as a gap and read back by later runs (rules.backfill_pages for Bluesky and Mastodon, x.backfill_pages_per_run for X) until it is read or older than gap_max_hours. catchup (bare CVE) has its own budget so it cannot starve the rarer phrase families.",
+    "backfill_pages": 6,
+    "gap_max_hours": 12
   },
   "families": {
     "zero_day": {
       "label": "Zero-day language",
       "terms": [
         "0day",
+        "\"0-day\"",
         "\"zero-day\"",
         "zeroday"
-      ]
+      ],
+      "contextual": true,
+      "context_terms": [
+        "exploit",
+        "exploited",
+        "vulnerability",
+        "vuln",
+        "CVE",
+        "patch",
+        "RCE",
+        "security",
+        "flaw"
+      ],
+      "note": "Contextual since 2026-12-02: \"zero day\" is also a song, a game and a crypto word, so keep a post only with a security word nearby."
     },
     "auth": {
       "label": "Authentication and authorization flaws",
@@ -65,7 +81,9 @@
         "\"suspected exploitation\"",
         "\"exploitation attempts\"",
         "\"actively exploited\"",
-        "\"in the wild\""
+        "\"in the wild\"",
+        "\"exploited in the wild\"",
+        "\"mass exploitation\""
       ]
     },
     "new_exploitability": {
@@ -73,8 +91,23 @@
       "terms": [
         "\"exploit released\"",
         "\"public exploit\"",
-        "\"patch bypass\""
-      ]
+        "\"patch bypass\"",
+        "\"PoC released\"",
+        "\"proof of concept\""
+      ],
+      "contextual": true,
+      "context_terms": [
+        "exploit",
+        "vulnerability",
+        "vuln",
+        "CVE",
+        "RCE",
+        "bypass",
+        "flaw",
+        "patch",
+        "security"
+      ],
+      "note": "\"proof of concept\" is common outside security; keep a post only with a security word nearby."
     },
     "early_disclosure": {
       "label": "Early disclosure (contextual)",
@@ -103,6 +136,53 @@
         "\"security advisory\""
       ]
     },
+    "teaser": {
+      "label": "Disclosure teasers (contextual)",
+      "terms": [
+        "\"details soon\"",
+        "\"writeup soon\"",
+        "\"coordinated disclosure\"",
+        "\"responsible disclosure\"",
+        "\"disclosure timeline\"",
+        "\"pre-auth\"",
+        "preauth"
+      ],
+      "contextual": true,
+      "context_terms": [
+        "vulnerability",
+        "vuln",
+        "RCE",
+        "exploit",
+        "CVE",
+        "bug",
+        "flaw",
+        "security",
+        "bypass"
+      ],
+      "note": "Researchers often announce a finding before the advisory: 'details soon', 'coordinated disclosure in progress', product name plus 'pre-auth'. A lead from this family names no fix; publish it only as an early signal and never repeat technical details."
+    },
+    "scanning": {
+      "label": "Scanning and honeypot observations (contextual)",
+      "terms": [
+        "\"scanning activity\"",
+        "\"mass scanning\"",
+        "\"exploitation activity\"",
+        "honeypot",
+        "\"started scanning\""
+      ],
+      "contextual": true,
+      "context_terms": [
+        "CVE",
+        "exploit",
+        "exploitation",
+        "vulnerability",
+        "vuln",
+        "RCE",
+        "endpoint",
+        "path"
+      ],
+      "note": "GreyNoise, Shadowserver, SANS ISC and honeypot operators often report scanning for a flaw before it reaches KEV. A scanning report is a lead, not proof of compromise."
+    },
     "catchup": {
       "label": "High-volume CVE catch-up, budgeted separately",
       "terms": [
@@ -115,74 +195,101 @@
     "mode": "Latest",
     "sort_order": "recency",
     "results_per_call": 25,
-    "max_calls_per_run": 60,
-    "combine": "Each family is one OR query: X search supports OR and parentheses (tested 2026-11-27), so a family costs one call per page instead of one per term. -is:retweet drops plain reposts; it is not an engagement filter.",
+    "max_calls_per_run": 55,
+    "combine": "Each family is one OR query: X search supports OR and parentheses (tested 2026-11-27), so a family costs one call per page instead of one per term. -is:retweet drops plain reposts; it is not an engagement filter. Noisy families also exclude replies (-is:reply), which were more than half of the exploitation family's posts on 1 Dec. Catchup drops the CVE-repost bot accounts in social/denylist.json (apply_denylist).",
     "queries": [
       {
         "id": "zero_day",
         "family": "zero_day",
-        "query": "(0day OR \"zero-day\" OR zeroday) -is:retweet",
-        "max_pages": 6
+        "query": "(0day OR \"0-day\" OR \"zero-day\" OR zeroday) (exploit OR exploited OR vulnerability OR vuln OR CVE OR patch OR RCE OR security OR flaw) -is:retweet -is:reply",
+        "max_pages": 3
       },
       {
         "id": "auth",
         "family": "auth",
         "query": "(\"auth bypass\" OR \"authentication bypass\" OR \"authorization bypass\" OR \"account takeover\") -is:retweet",
-        "max_pages": 3
+        "max_pages": 2
       },
       {
         "id": "execution",
         "family": "execution",
         "query": "(\"remote code execution\" OR \"unauthenticated RCE\" OR \"command injection\" OR \"SQL injection\") -is:retweet",
-        "max_pages": 5
+        "max_pages": 3
       },
       {
         "id": "file_request",
         "family": "file_request",
         "query": "(\"arbitrary file read\" OR \"arbitrary file write\" OR \"path traversal\" OR SSRF) -is:retweet",
-        "max_pages": 3
+        "max_pages": 2
       },
       {
         "id": "privilege",
         "family": "privilege",
-        "query": "(\"privilege escalation\" OR \"sandbox escape\" OR \"container escape\") -is:retweet",
-        "max_pages": 3
+        "query": "(\"privilege escalation\" OR \"sandbox escape\" OR \"container escape\") -is:retweet -is:reply",
+        "max_pages": 2
       },
       {
         "id": "exploitation",
         "family": "exploitation",
-        "query": "(\"suspected exploitation\" OR \"exploitation attempts\" OR \"actively exploited\" OR \"in the wild\") -is:retweet",
-        "max_pages": 6
+        "query": "(\"suspected exploitation\" OR \"exploitation attempts\" OR \"actively exploited\" OR \"exploited in the wild\" OR \"mass exploitation\") -is:retweet -is:reply",
+        "max_pages": 3,
+        "omit_terms": [
+          "\"in the wild\""
+        ],
+        "omit_reason": "Bare \"in the wild\" on X was mostly replies and off-topic chatter (1 Dec: 150 posts, 83 replies, 2 with a CVE id, none used); \"exploited in the wild\" keeps the security sense. Still searched on Mastodon."
       },
       {
         "id": "new_exploitability",
         "family": "new_exploitability",
-        "query": "(\"exploit released\" OR \"public exploit\" OR \"patch bypass\") -is:retweet",
-        "max_pages": 3
+        "query": "(\"exploit released\" OR \"public exploit\" OR \"patch bypass\" OR \"PoC released\" OR \"proof of concept\") (exploit OR vulnerability OR vuln OR CVE OR RCE OR bypass OR flaw OR patch OR security) -is:retweet -is:reply",
+        "max_pages": 2
       },
       {
         "id": "early_disclosure",
         "family": "early_disclosure",
         "query": "(\"CVE pending\" OR \"no CVE\" OR unpatched OR \"vendor notified\") (vulnerability OR vuln OR exploit OR flaw OR bug OR security OR CVE OR patch) -is:retweet",
-        "max_pages": 4
+        "max_pages": 2
       },
       {
         "id": "advisory_allowance",
         "family": "advisory_allowance",
         "query": "\"security advisory\" -is:retweet",
+        "max_pages": 1
+      },
+      {
+        "id": "teaser",
+        "family": "teaser",
+        "query": "(\"details soon\" OR \"writeup soon\" OR \"coordinated disclosure\" OR \"responsible disclosure\" OR \"disclosure timeline\" OR \"pre-auth\" OR preauth) (vulnerability OR vuln OR RCE OR exploit OR CVE OR bug OR flaw OR security OR bypass) -is:retweet -is:reply",
+        "max_pages": 2
+      },
+      {
+        "id": "scanning",
+        "family": "scanning",
+        "query": "(\"scanning activity\" OR \"mass scanning\" OR \"exploitation activity\" OR honeypot OR \"started scanning\") (CVE OR exploit OR exploitation OR vulnerability OR vuln OR RCE OR endpoint OR path) -is:retweet -is:reply",
         "max_pages": 2
       },
       {
         "id": "catchup",
         "family": "catchup",
         "query": "CVE -is:retweet",
-        "max_pages": 8
+        "max_pages": 12,
+        "apply_denylist": true
       }
-    ]
+    ],
+    "daily_cap": 800,
+    "daily_reserve": 60,
+    "x_daily_limit": 1000,
+    "backfill_pages_per_run": 8,
+    "backfill_pages_per_query": 2,
+    "schedule_note": "Twelve runs a day, every 2 hours (12, 2, 4, 6, 8, 10 AM and PM Pacific). Worst case 12 x 55 = 660 scan calls a day; scan runs stop at daily_cap - daily_reserve = 740 by the ledger, leaving 60 for feed-wake runs and lookups and 200 of the X tool's 1,000 daily reads untouched. The ledger (social_collect.py budget) follows X's UTC day."
   },
   "bluesky": {
     "suspended_terms": [
-      {"term": "\"in the wild\"", "since": "2026-11-27", "reason": "Too noisy on Bluesky (about 75 mostly off-topic posts in 4 hours). Suspended by John; still searched on X and Mastodon. Remove this entry to restore it."}
+      {
+        "term": "\"in the wild\"",
+        "since": "2026-11-27",
+        "reason": "Too noisy on Bluesky (about 75 mostly off-topic posts in 4 hours). Suspended by John; still searched on X and Mastodon. Remove this entry to restore it."
+      }
     ],
     "endpoint": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts",
     "sort": "latest",
@@ -198,11 +305,13 @@
       "new_exploitability",
       "early_disclosure",
       "advisory_allowance",
+      "teaser",
+      "scanning",
       "catchup"
     ],
     "max_pages": {
       "default": 1,
-      "catchup": 3
+      "catchup": 4
     }
   },
   "mastodon": {
@@ -220,22 +329,27 @@
             "new_exploitability",
             "early_disclosure",
             "advisory_allowance",
+            "teaser",
+            "scanning",
             "catchup"
           ],
           "limit": 40,
           "max_pages": {
             "default": 1,
-            "catchup": 2
-          }
+            "catchup": 4
+          },
+          "note": "Results are ordered by relevance, so the collector passes min_id (a status id built from the window start) and gets only posts newer than the checkpoint (added 2026-12-02; before that 30 term searches kept 0.6% of what they read)."
         },
         "tags": [
           "cve",
           "zeroday",
           "0day",
           "vulnerability",
-          "securityadvisory"
+          "securityadvisory",
+          "exploit",
+          "rce"
         ],
-        "tag_max_pages": 2,
+        "tag_max_pages": 3,
         "note": "Search needs the token (unauthenticated search returns no statuses). Tag timelines are public and include federated posts from infosec.exchange and other servers. #infosec is not in the primary scan: it is high volume and mostly general news."
       },
       "infosec.exchange": {
@@ -245,7 +359,16 @@
           "limit": 40,
           "max_pages": 8
         },
-        "note": "Without a token infosec.exchange answers search with no statuses and tag timelines with HTTP 422, so the collector reads its public local timeline and keeps posts that match a family term or a CVE id (tested 2026-11-27)."
+        "note": "Without a token infosec.exchange answers search with no statuses and tag timelines with HTTP 422, so the collector reads its public local timeline and keeps posts that match a family term or a CVE id (tested 2026-11-27). Recommendation: a free infosec.exchange account with a read-only token would unlock its search and hashtag timelines; John has to create it."
+      },
+      "hachyderm.io": {
+        "auth": "none",
+        "local_timeline": {
+          "match_families": true,
+          "limit": 40,
+          "max_pages": 4
+        },
+        "note": "Public local timeline of a large tech instance, filtered to family terms and CVE ids like infosec.exchange (tested 2026-12-02: local and tag timelines answer without a token; ioc.exchange answers 422)."
       }
     },
     "skip_bot_accounts": true
