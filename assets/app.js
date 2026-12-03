@@ -14,6 +14,45 @@
     }
   }
 
+  // "New since your last visit": item ids are kept in this browser only (localStorage) and never sent anywhere.
+  (() => {
+    if (!document.body.classList.contains("home")) return;
+    const cardsNow = Array.from(document.querySelectorAll("article.briefing-item[data-product-id]"));
+    if (!cardsNow.length) return;
+    const key = "patch-these.last-visit.v1";
+    const ids = cardsNow.map((card) => card.dataset.productId);
+    let previous = null;
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || "null");
+      if (raw && Array.isArray(raw.ids)) previous = new Set(raw.ids.filter((id) => typeof id === "string"));
+    } catch (_) {
+      previous = null;
+    }
+    if (previous) {
+      let fresh = 0;
+      cardsNow.forEach((card) => {
+        if (previous.has(card.dataset.productId)) return;
+        fresh += 1;
+        const meta = card.querySelector(".item-meta");
+        if (meta) {
+          const badge = document.createElement("span");
+          badge.className = "new-badge";
+          badge.textContent = "New since your last visit";
+          meta.prepend(badge);
+        }
+      });
+      const hero = document.querySelector(".hero-meta");
+      if (hero && fresh) {
+        const note = document.createElement("span");
+        note.textContent = `${fresh} new since your last visit`;
+        hero.append(note);
+      }
+    }
+    try {
+      localStorage.setItem(key, JSON.stringify({ at: new Date().toISOString(), ids }));
+    } catch (_) {}
+  })();
+
   const form = document.getElementById("filters");
   const cards = Array.from(document.querySelectorAll("article.briefing-item"));
   if (!form || !cards.length) return;

@@ -154,6 +154,35 @@ python scripts/tracked_issues.py prune    # closes pending/evaluated issues idle
 
 Before judging an unseen candidate, run `match` on its text and URL. If it matches an open issue, `attach` the post; a new report of an `evaluated` lead can be enough to publish it now. When you publish a lead, `set` it to `tracked` with the item id. When the item is verified and needs no more watching, or a lead is dismissed, `set` it to `closed`. Recording every post with `seen_posts.py add` is still required.
 
+## Extra discovery sources and the promotion check
+
+`scripts/extra_signals.py` adds read-only leads that need no account. It writes only under `$PT_STATE_DIR`, never the repository, and one failing source never stops the rest (it is listed under `errors`). Every row is a lead, not an edition fact, and stays labeled not yet verified until a primary source confirms it. Rules and lists are in `social/extra_sources.json`.
+
+```
+python scripts/extra_signals.py promote     # early signals: KEV or an advisory row with the same CVE -> promote_candidate; 72 h with nothing -> no_confirmation
+python scripts/extra_signals.py external    # Hacker News, Lobsters, Reddit r/netsec and r/sysadmin, public Telegram channels (keyword match)
+python scripts/extra_signals.py github      # merged security-labelled PRs and "fix CVE-" commits in repos with 2,000+ stars
+python scripts/extra_signals.py cve-delta   # cvelistV5 delta: spikes in new records and in one CNA publishing many at once
+python scripts/extra_signals.py changelogs  # release feeds of widely used software with security-only wording
+python scripts/extra_signals.py packs       # Bluesky starter-pack members as watchlist suggestions (never added automatically)
+python scripts/extra_signals.py feedly      # weekly: Feedly subscriber count per feed, no account
+python scripts/extra_signals.py all         # everything above except feedly
+```
+
+- **Full runs (6 AM, 10 PM):** run `promote` after reading the feed cache. Open the primary source for each `promote_candidate` (KEV or an advisory row names the same CVE) and promote under the same item id with a `corrections` entry. `advisory_for_product` matches the product name only and is a pointer, not confirmation. A `no_confirmation` item has had 72 hours with no KEV entry or advisory: say so in its `gaps` text instead of promoting. Hacker News rows never confirm anything.
+- **Any run that has time:** run `external`, `github`, `cve-delta` and `changelogs` (about a minute together, no X calls). Treat a match as a lead like any social post: check it against `seen_posts.py filter`, keep it only if it is in scope, and publish it as an early signal. Reddit often answers 403 or 429 without an account; a failure there is expected.
+- **GitHub rate limit:** unauthenticated GitHub calls are limited to 60 an hour per address. When `GITHUB_TOKEN` is set the script uses it (read-only public data); without it the star lookups stop at the limit and the `github` result says `rate_limited`. Stars are cached in `$PT_STATE_DIR/github-stars.json`. Draft GitHub security advisories are private and cannot be watched; the script only sees public PRs and commits.
+- **Watchlist growth:** `packs` only suggests handles. Check each with a real lookup and a first-hand security record before adding it to `social/watchlist.json`.
+- **Report history:** each run's `social-report.json` is kept as one line in `$PT_STATE_DIR/social-report-history.jsonl` when the next run replaces it. `python scripts/social_collect.py history` prints posts per run for each query and the recent failures.
+
+### Optional X calls (post counts, quotes and replies, news)
+
+These use the X tool, so they come out of the daily ledger and are skipped when the budget is tight. Only after `social_collect.py budget` shows today's count below 700 (the scheduled cap is 740), and at most 3 calls per run in total: record each with `social_collect.py spend --calls N --reason extra`.
+
+- **Post-count spike:** for the top 1 to 2 leads from `lead_signals.py rank` that name a product, call the X counts endpoint once for the product name over the last 24 hours. A count well above the previous day is a corroboration hint only.
+- **Quotes and replies:** for the top lead only, read one page of quote posts and replies to its best post. Note other accounts that independently confirm it (a vendor, a researcher, another victim). Quotes that only repeat the claim are not confirmation.
+- **News search:** one `search_news` call for a vendor name that is already in today's edition and has a new Act now or Act soon item. A news hit is a lead; the vendor advisory is still the source.
+
 ## Cost
 
 Most runs are social-only: ten of the twelve scheduled runs skip the cache and the rechecks entirely, the seen-posts filter avoids re-reading posts, and quiet periods between scheduled runs cost nothing because only a real KEV entry or covered-vendor advisory wakes the routine. Use the fast, cheap path for scanning social posts, reading the feed cache, parsing leads, and drafting an early signal. Spend deeper checking only on an Act now item or when two sources disagree. A routine update is a local script plus one Pages run. A cloud-agent run and a pull request are for schema changes, rule changes, and uncertain items, not for every two-hour pass.

@@ -341,3 +341,17 @@ def test_summary_lists_incomplete_and_failed_queries():
                           {"id": "b", "state": "failed", "pages": 0, "max_pages": 1, "error": "HTTP 500"}]}
     lines = sc.summary_lines(report)
     assert "candidates 2" in lines[0] and len(lines) == 2 and "HTTP 500" in lines[1]
+
+
+def test_each_run_is_kept_in_the_report_history(network, tmp_path):
+    sc.collect({"bluesky"}, pause=0, now=NOW)
+    assert not (tmp_path / sc.HISTORY_FILE).exists(), "the first run is still the live report"
+    sc.collect({"bluesky"}, pause=0, now=NOW + timedelta(hours=2))
+    sc.record(record_args(), now=NOW + timedelta(hours=2, minutes=5))
+    sc.collect({"bluesky"}, pause=0, now=NOW + timedelta(hours=4))
+    runs = [json.loads(line) for line in (tmp_path / sc.HISTORY_FILE).read_text().splitlines()]
+    assert [r["run_started_at"] for r in runs] == [sc.iso(NOW), sc.iso(NOW + timedelta(hours=2))]
+    assert any(q["id"] == "x:auth" for q in runs[1]["queries"]), "X rows recorded later join their run"
+    assert all(set(q) <= {"id", "platform", "state", "pages", "posts", "kept", "error"} for q in runs[0]["queries"])
+    lines = sc.history_lines(tmp_path)
+    assert lines[0].startswith("2 runs") and any("bluesky:auth:auth-bypass" in line for line in lines)

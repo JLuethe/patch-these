@@ -64,6 +64,14 @@ def human_time(value: str) -> str:
     return f"{d.day} {d.strftime('%b %Y')} · {d.strftime('%I:%M %p').lstrip('0')} {d.tzname()}"
 
 
+def human_time_both(value: str) -> str:
+    """Pacific time with Eastern time beside it, for readers on the east coast."""
+    pt = timestamp(value).astimezone(ZoneInfo("America/Los_Angeles"))
+    et = timestamp(value).astimezone(ZoneInfo("America/New_York"))
+    day = f" {et.day} {et.strftime('%b')}" if et.date() != pt.date() else ""
+    return f"{human_time(value)} ({et.strftime('%I:%M %p').lstrip('0')} {et.tzname()}{day})"
+
+
 def coverage(edition: dict) -> str:
     start, end = edition["coverage_start"], edition["coverage_end"]
     if start == end:

@@ -1,0 +1,32 @@
+{
+  "description": "Read-only extra discovery sources for scripts/extra_signals.py. Everything here is a lead, never an edition fact. No accounts or tokens are needed. Lists are small on purpose; add a source only after a real fetch worked.",
+  "keywords": ["0day", "0-day", "zero-day", "zeroday", "actively exploited", "exploited in the wild", "in the wild", "mass exploitation", "auth bypass", "authentication bypass", "remote code execution", "unauthenticated rce", "pre-auth", "unpatched", "emergency patch", "out-of-band", "security advisory", "kev"],
+  "hacker_news": {"queries": ["CVE", "zero-day", "actively exploited", "vulnerability"], "min_points": 5},
+  "lobsters": {"tags": ["security", "vuln"]},
+  "reddit": {"subreddits": ["netsec", "sysadmin"], "note": "Reddit often answers 403/429 to unauthenticated fetches; a failure is reported, never fatal."},
+  "telegram": {"channels": ["thehackernews", "cveNotify", "vxunderground"], "note": "Public preview pages at t.me/s/<channel>. Channel names must be checked with a real fetch before they are added."},
+  "github_silent_fix": {
+    "min_stars": 2000,
+    "max_repos_checked": 15,
+    "note": "Public search only. Draft GitHub security advisories are private and cannot be seen; this watches merged security-labelled pull requests and commits that say 'fix CVE-'."
+  },
+  "cve_delta": {"routine_cnas": ["Linux", "GitHub_M", "VulDB", "mitre", "wordfence", "Patchstack"], "fetch_records": 40, "cna_spike_min": 8, "total_spike_min": 400},
+  "changelogs": {
+    "feeds": [
+      {"name": "nginx", "url": "https://github.com/nginx/nginx/releases.atom"},
+      {"name": "OpenSSL", "url": "https://github.com/openssl/openssl/releases.atom"},
+      {"name": "curl", "url": "https://github.com/curl/curl/releases.atom"},
+      {"name": "Grafana", "url": "https://github.com/grafana/grafana/releases.atom"},
+      {"name": "GitLab Runner", "url": "https://gitlab.com/gitlab-org/gitlab-runner/-/tags?format=atom"},
+      {"name": "WordPress", "url": "https://github.com/WordPress/WordPress/releases.atom"},
+      {"name": "Node.js", "url": "https://github.com/nodejs/node/releases.atom"},
+      {"name": "PostgreSQL", "url": "https://github.com/postgres/postgres/tags.atom"},
+      {"name": "Redis", "url": "https://github.com/redis/redis/releases.atom"},
+      {"name": "Kubernetes", "url": "https://github.com/kubernetes/kubernetes/releases.atom"},
+      {"name": "Traefik", "url": "https://github.com/traefik/traefik/releases.atom"},
+      {"name": "HAProxy", "url": "https://github.com/haproxy/haproxy/tags.atom"}
+    ],
+    "security_words": ["security", "vulnerab", "cve-", "advisory"]
+  },
+  "bluesky_starter_packs": {"queries": ["security", "infosec", "threat intel", "vulnerability"], "limit_per_query": 5}
+}

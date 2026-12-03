@@ -11,8 +11,8 @@ import xml.etree.ElementTree as ET
 
 from .common import REPO, human_date, normalize_site_url, root_path
 from .editorial import markdown_digest, replace_readme_block
-from .feeds import build_feed, build_item_feed
-from .rendering import archive_body, briefing_body, page, render_markdown, subscribe_body
+from .feeds import build_feed, build_item_feed, build_json_feed
+from .rendering import item_card, archive_body, briefing_body, page, render_markdown, subscribe_body
 from .validation import load_editions
 
 
@@ -126,10 +126,21 @@ def build_site(root: Path, *, site_url: str = "https://jluethe.github.io/patch-t
             feed = build_item_feed(editions, site_url, act_now_only=act_now_only, feed_path=path)
             ET.fromstring(feed)
             write(path, feed)
+        write("feed.json", build_json_feed(editions, site_url))
+        # One permalink page per item id, built from the newest edition that contains it.
+        latest_by_id: dict[str, tuple[dict, dict]] = {}
+        for edition in editions:
+            for item in edition["items"]:
+                latest_by_id[item["id"]] = (edition, item)
+        for item_id, (edition, item) in latest_by_id.items():
+            date = edition["digest_date"]
+            body = (f'<section class="prose"><p class="eyebrow">Single item</p><p><a href="{escape(root_path(site_url, f"digests/{date}/"))}">&larr; Full briefing for {escape(human_date(date))}</a></p></section>'
+                    + item_card(item, date, site_url, interactive=False))
+            write(f"items/{item_id}/index.html", page(f"{item['product']} — patch-these", body, site_url, f"/items/{item_id}/", description=item["action"], edition=edition, body_class="item-page"))
         write(".nojekyll", "")
         # Static aliases and social metadata can be crawled without JavaScript.
         sitemap = ET.Element("urlset", {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"})
-        for path in ["/", "/archive/", "/products/", "/subscribe/", "/methodology/"] + [f"/digests/{edition['digest_date']}/" for edition in editions]:
+        for path in ["/", "/archive/", "/products/", "/subscribe/", "/methodology/"] + [f"/digests/{edition['digest_date']}/" for edition in editions] + [f"/items/{item_id}/" for item_id in latest_by_id]:
             entry = ET.SubElement(sitemap, "url")
             ET.SubElement(entry, "loc").text = site_url + path
         write("sitemap.xml", ET.tostring(sitemap, encoding="unicode", xml_declaration=True))

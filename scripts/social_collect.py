@@ -10,6 +10,8 @@ Mastodon query newest first over the window since that query's checkpoint
                            to `seen_posts.py filter --file`
   social-report.json       one row per query: state, pages, posts, window
   social-checkpoints.json  per-query checkpoints
+  social-report-history.jsonl  one compact line per run (kept when the next run
+                           replaces social-report.json); `history` prints the trend
 
 Each query reads at most its page budget (never more than rules.page_ceiling pages). Its state is
   ok          the window was covered and posts were kept
@@ -624,11 +626,59 @@ def collect(platforms: set[str], since: datetime | None = None, dry_run: bool = 
     report = {"run_started_at": started, "finished_at": iso(utcnow()), "platforms": sorted(platforms),
               "queries": rows, "totals": totals(rows), "candidates": len(candidates)}
     if not dry_run:
+        previous = read_json(directory / "social-report.json", {})
+        if previous.get("run_started_at") != report["run_started_at"]:
+            archive_report(directory, previous)
         write_json(directory / "social-candidates.json", candidates)
         write_json(directory / "social-report.json", report)
         write_json(directory / "social-checkpoints.json", update_checkpoints(checkpoints, rows, started, float(rules.get("gap_max_hours", 12))))
         write_json(cache_path, account_cache)
     return report
+
+
+# ---------- run history ----------
+
+HISTORY_FILE = "social-report-history.jsonl"
+HISTORY_KEEP = 2000
+
+
+def compact_report(report: dict) -> dict:
+    keep = ("id", "platform", "state", "pages", "posts", "kept", "error")
+    return {"run_started_at": report.get("run_started_at"), "finished_at": report.get("finished_at"),
+            "totals": report.get("totals"), "candidates": report.get("candidates"),
+            "queries": [{k: q.get(k) for k in keep} for q in report.get("queries", [])]}
+
+
+def archive_report(directory: Path, report: dict) -> bool:
+    """Append a finished run's report to the history, once. Each run overwrites social-report.json, so this keeps the trend."""
+    if not report or not report.get("queries") or not report.get("run_started_at"):
+        return False
+    path = directory / HISTORY_FILE
+    lines = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
+    if lines and json.loads(lines[-1]).get("run_started_at") == report["run_started_at"]:
+        lines[-1] = json.dumps(compact_report(report))  # same run, later record: refresh
+    else:
+        lines.append(json.dumps(compact_report(report)))
+    path.write_text("\n".join(lines[-HISTORY_KEEP:]) + "\n", encoding="utf-8")
+    return True
+
+
+def history_lines(directory: Path, last: int = 12) -> list[str]:
+    path = directory / HISTORY_FILE
+    runs = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.is_file() else []
+    runs = runs[-last:]
+    if not runs:
+        return ["no history yet"]
+    lines = [f"{len(runs)} runs, oldest {runs[0]['run_started_at']}"]
+    per_query: dict[str, list] = {}
+    for run in runs:
+        for q in run["queries"]:
+            per_query.setdefault(q["id"], []).append(q.get("posts") or 0)
+    for qid, posts in sorted(per_query.items()):
+        lines.append(f"  {qid:<32} posts per run: {' '.join(str(n) for n in posts)}")
+    failed = [(run["run_started_at"], q["id"]) for run in runs for q in run["queries"] if q.get("state") == "failed"]
+    lines += [f"  failed {when} {qid}" for when, qid in failed[-5:]]
+    return lines
 
 
 # ---------- X: plan and record ----------
@@ -761,6 +811,7 @@ def record(args, now: datetime | None = None) -> dict:
     report = read_json(directory / "social-report.json", {})
     started = parse_time(report.get("run_started_at"))
     if started is None or now - started > timedelta(minutes=90):
+        archive_report(directory, report)
         report = {"run_started_at": iso(now), "platforms": [], "queries": [], "candidates": 0}
         started = now
     is_watch = base_id(args.id).startswith("x:watchlist")
@@ -791,6 +842,7 @@ def record(args, now: datetime | None = None) -> dict:
     report["candidates"] = len(candidates)
     write_json(directory / "social-candidates.json", candidates)
     write_json(directory / "social-report.json", report)
+    archive_report(directory, report)
     checkpoints = read_json(directory / "social-checkpoints.json", {})
     write_json(directory / "social-checkpoints.json", update_checkpoints(checkpoints, [row], iso(started)))
     x_spend(int(args.pages or 0) or (1 if args.state == "failed" else 0), "scan", now)
@@ -832,6 +884,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--oldest", help="created_at of the oldest post reached.")
     r.add_argument("--error")
     r.add_argument("--candidates", help="File (or -) with the candidate post URLs, one per line or a JSON list.")
+    h = sub.add_parser("history", help="Print posts per run for each query over the last runs (social-report-history.jsonl).")
+    h.add_argument("--last", type=int, default=12)
     sub.add_parser("summary", help="Print the last report's totals and its incomplete or failed queries.")
     b = sub.add_parser("budget", help="Print the X call ledger for today (UTC) and this run's allowance.")
     b.add_argument("--remaining", type=int, help="Sync from the X tool's 'reads left today' figure.")
@@ -850,6 +904,9 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report, indent=1))
         for line in summary_lines(report):
             print(line, file=sys.stderr)
+        return 0
+    if args.command == "history":
+        print("\n".join(history_lines(state_dir(), args.last)))
         return 0
     if args.command == "plan":
         print(json.dumps(x_plan(), indent=1))

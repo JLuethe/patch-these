@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from html import escape
+import json
 import xml.etree.ElementTree as ET
 
 from .common import ACTIONS, DESCRIPTION, PRIORITIES, exploitation_label, human_date, is_early_signal, ordered_items, social_platform, timestamp, verification_labels
@@ -130,8 +131,35 @@ def build_item_feed(editions: list[dict], site_url: str, *, act_now_only: bool =
             add(entry, "title", f"{label}: {item['product']}")
             add(entry, "published", edition["published_at"])
             add(entry, "updated", edition["updated_at"])
-            add(entry, "link", rel="alternate", type="text/html", href=permalink)
+            add(entry, "link", rel="alternate", type="text/html", href=f"{site_url}/items/{item['id']}/")
             add(entry, "summary", item["action"], type="text")
             note = "<p><strong>Not yet verified.</strong> Do not patch from this lead.</p>" if is_early_signal(item) else ""
             add(entry, "content", note + item_html(item, link), type="html")
     return ET.tostring(feed, encoding="unicode", xml_declaration=True)
+
+
+def build_json_feed(editions: list[dict], site_url: str, *, feed_path: str = "feed.json") -> str:
+    """JSON Feed 1.1 with the same entries as feeds/items.xml. `id` matches the Atom entry id; `url` is the item page."""
+    items = []
+    for edition in reversed(editions):
+        link = f"{site_url}/digests/{edition['digest_date']}/"
+        for item in ordered_items(edition):
+            if len(items) >= ITEM_FEED_LIMIT:
+                break
+            early = is_early_signal(item)
+            label = "Not yet verified" if early else f"{PRIORITIES[item['priority']]} · {ACTIONS[item['action_type']]}"
+            note = "<p><strong>Not yet verified.</strong> Do not patch from this lead.</p>" if early else ""
+            items.append({
+                "id": link + "#item-" + item["id"],
+                "url": f"{site_url}/items/{item['id']}/",
+                "title": f"{label}: {item['product']}",
+                "summary": item["action"],
+                "content_html": note + item_html(item, link),
+                "date_published": edition["published_at"],
+                "date_modified": edition["updated_at"],
+                "tags": [PRIORITIES[item["priority"]]] + (["not-yet-verified"] if early else []) + list(item["cves"]),
+            })
+    feed = {"version": "https://jsonfeed.org/version/1.1", "title": "patch-these — every item", "description": DESCRIPTION,
+            "home_page_url": site_url + "/", "feed_url": site_url + "/" + feed_path, "language": "en",
+            "authors": [{"name": "patch-these"}], "items": items}
+    return json.dumps(feed, ensure_ascii=False, indent=2) + "\n"

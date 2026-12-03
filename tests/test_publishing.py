@@ -445,12 +445,12 @@ def test_homepage_uses_the_requested_intro_date_and_counts(publication):
     assert "Tracking emerging threats, updated throughout the day." in home
     assert 'LATEST BRIEFING <span aria-hidden="true">·</span> <time datetime="2030-03-02">02 MARCH 2030</time>' in home
     assert "Updated every 2 hours, around the clock." in home
-    assert "Monitoring X, Bluesky, Mastodon, security research blogs, and other sources for newly disclosed vulnerabilities and reports of active exploitation." in home
+    assert "Monitoring X, Bluesky and Mastodon, plus vendor advisories and CISA KEV within about 30 minutes of release." in home
     assert "Early signals are clearly labeled, findings are verified against primary sources, and recommended actions are prioritized by urgency." in home
     assert "Independent security intelligence, updated throughout the day." not in home
     assert "Emerging Threats" not in home
     intro = home[home.index("Tracking emerging threats"):home.index("Security findings")]
-    assert intro.index("Tracking emerging threats, updated throughout the day.") < intro.index("LATEST BRIEFING") < intro.index("Updated every 2 hours, around the clock.") < intro.index("Monitoring X, Bluesky, Mastodon") < intro.index("Early signals are clearly labeled")
+    assert intro.index("Tracking emerging threats, updated throughout the day.") < intro.index("LATEST BRIEFING") < intro.index("Updated every 2 hours, around the clock.") < intro.index("Monitoring X, Bluesky and Mastodon") < intro.index("Early signals are clearly labeled")
     stats = home.split('class="edition-stats"', 1)[1].split("</div></div>", 1)[0]
     assert "<strong>04</strong><span>Security findings</span>" in stats
     assert "<strong>00</strong><span>Act now if affected</span>" in stats
@@ -465,7 +465,7 @@ def test_homepage_uses_the_requested_intro_date_and_counts(publication):
     assert 'FROM THE ARCHIVE <span aria-hidden="true">·</span> <time datetime="2030-03-02">02 MARCH 2030</time>' in digest
     assert "Emerging Threats" not in digest
     assert "Tracking emerging threats, updated throughout the day." not in digest
-    assert "Monitoring X, Bluesky, Mastodon" not in digest
+    assert "Monitoring X, Bluesky and Mastodon" not in digest
     quiet = fx.edition("2030-03-03", [fx.item("solo-server", "Solo Server", cve="CVE-2030-30009")])
     save(publication, quiet)
     later = (build_site(publication, site_url=SITE_URL) / "index.html").read_text()
@@ -529,3 +529,18 @@ def test_goatcounter_is_the_only_third_party_and_needs_no_cookies(publication):
     csp = home.split('http-equiv="Content-Security-Policy" content="', 1)[1].split('"', 1)[0]
     assert "script-src 'self' https://gc.zgo.at;" in csp and "connect-src https://patch-these.goatcounter.com;" in csp
     assert "sets no cookies" in home
+
+
+def test_item_pages_json_feed_and_eastern_times(publication):
+    import json as _json
+    output = build_site(publication, site_url=SITE_URL)
+    feed = _json.loads((output / "feed.json").read_text())
+    assert feed["version"] == "https://jsonfeed.org/version/1.1" and feed["items"]
+    first = feed["items"][0]
+    assert first["url"].startswith(SITE_URL + "/items/") and first["id"].startswith(SITE_URL + "/digests/")
+    page_path = output / first["url"].replace(SITE_URL + "/", "") / "index.html"
+    assert page_path.is_file() and "briefing-item" in page_path.read_text()
+    assert f"{first['url']}" in (output / "sitemap.xml").read_text()
+    home = (output / "index.html").read_text()
+    assert "application/feed+json" in home and " EST" in home or " EDT" in home
+    assert "/items/" in (output / "feeds" / "items.xml").read_text()

@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit
 import markdown
 import nh3
 
-from .common import ACTIONS, AUDIENCES, DESCRIPTION, brief, PRIORITIES, REPO, briefing_date, coverage, exploitation_label, human_date, human_time, is_early_signal, ordered_items, root_path, social_platform, status_noun, timestamp, verification_labels
+from .common import ACTIONS, AUDIENCES, DESCRIPTION, brief, PRIORITIES, REPO, briefing_date, coverage, exploitation_label, human_date, human_time, human_time_both, is_early_signal, ordered_items, root_path, social_platform, status_noun, timestamp, verification_labels
 
 _CLEANER_OPTIONS = dict(
     tags={"p", "a", "strong", "em", "code", "pre", "ul", "ol", "li", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "br", "table", "thead", "tbody", "tr", "th", "td"},
@@ -89,7 +89,7 @@ def item_detail(item: dict) -> str:
         blocks.append('<h4>Scores, with context</h4><ul>' + "".join(scores) + '</ul><p class="muted">EPSS estimates probability; it does not prove exploitation. An undated reported score is not a current measurement.</p>')
     rows = []
     for source in item["sources"]:
-        status = f'Checked {human_time(source["checked_at"])}' if source["checked_at"] else "Check time not recorded"
+        status = f'Checked {human_time_both(source["checked_at"])}' if source["checked_at"] else "Check time not recorded"
         support = ", ".join(source["supports"]).replace("_", " ")
         if source["kind"] == "social_report":
             kind_label = f"{social_platform(source['url']) or 'Social'} post"
@@ -119,7 +119,7 @@ def item_card(item: dict, digest_date: str, site_url: str, *, interactive: bool 
     shown = primary[:2] or item["sources"][:2]
     links = " · ".join(source_link(source) for source in shown) or "Source details below"
     checked = [source["checked_at"] for source in primary if source["checked_at"]]
-    check_label = f'Latest source check: {human_time(max(checked, key=timestamp))}' if checked else "Source check time not recorded"
+    check_label = f'Latest source check: {human_time_both(max(checked, key=timestamp))}' if checked else "Source check time not recorded"
     labels = []
     exploitation = exploitation_label(item)
     if exploitation:
@@ -169,6 +169,7 @@ def page(title: str, body: str, site_url: str, path: str, *, description: str = 
 <link rel="alternate" type="application/atom+xml" title="patch-these — apps and servers" href="{href('feeds/operators.xml')}">
 <link rel="alternate" type="application/atom+xml" title="patch-these — Act now only" href="{href('feeds/act-now.xml')}">
 <link rel="alternate" type="application/atom+xml" title="patch-these — every item" href="{href('feeds/items.xml')}">
+<link rel="alternate" type="application/feed+json" title="patch-these — every item (JSON Feed)" href="{href('feed.json')}">
 <meta property="og:type" content="{'article' if edition else 'website'}"><meta property="og:site_name" content="patch-these">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(url)}">
 <meta property="og:image" content="{escape(site_url + '/assets/social-card-v2.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="patch-these — tracking emerging threats, updated throughout the day.">
@@ -240,7 +241,7 @@ def featured(edition: dict) -> str:
 def corrections(edition: dict) -> str:
     if not edition["corrections"]:
         return ""
-    rows = "".join(f'<li><time datetime="{row["at"]}">{escape(human_time(row["at"]))}</time><p>{escape(row["summary"])}</p></li>' for row in reversed(edition["corrections"]))
+    rows = "".join(f'<li><time datetime="{row["at"]}">{escape(human_time_both(row["at"]))}</time><p>{escape(row["summary"])}</p></li>' for row in reversed(edition["corrections"]))
     return f'<details class="corrections"><summary>Edition notes &amp; corrections ({len(edition["corrections"])})</summary><ol>{rows}</ol></details>'
 
 
@@ -249,7 +250,7 @@ def checked_meta(edition: dict) -> str:
     checked = edition.get("last_checked_at")
     if not checked or timestamp(checked) <= timestamp(edition["updated_at"]):
         return ""
-    return f'<span>Last checked {human_time(checked)}</span>'
+    return f'<span>Last checked {human_time_both(checked)}</span>'
 
 
 def edition_stats(edition: dict) -> str:
@@ -274,7 +275,7 @@ def briefing_intro(edition: dict, *, latest: bool) -> str:
     heading = "Tracking emerging threats, updated throughout the day." if latest else "From the archive."
     meta = (
         f'<div class="hero-meta"><span>Covers {coverage(edition)}</span>'
-        f'<span>Updated {human_time(edition["updated_at"])}</span>'
+        f'<span>Updated {human_time_both(edition["updated_at"])}</span>'
         f"{checked_meta(edition)}</div>"
     )
     kicker_html = (
@@ -291,7 +292,7 @@ def briefing_intro(edition: dict, *, latest: bool) -> str:
     copy = (
         '<div class="emerging-threats">'
         "<p>Updated every 2 hours, around the clock.</p>"
-        "<p>Monitoring X, Bluesky, Mastodon, security research blogs, and other sources for newly disclosed vulnerabilities and reports of active exploitation.</p>"
+        "<p>Monitoring X, Bluesky and Mastodon, plus vendor advisories and CISA KEV within about 30 minutes of release.</p>"
         "<p>Early signals are clearly labeled, findings are verified against primary sources, and recommended actions are prioritized by urgency.</p>"
         "</div>"
     )
@@ -326,4 +327,5 @@ def subscribe_body(site_url: str) -> str:
     for path, title, detail in [("feed.xml", "The full briefing", "One entry per edition, with every item."), ("feeds/act-now.xml", "Act now only", "One entry per verified Act now item. The quietest feed."), ("feeds/items.xml", "Every item", "One entry per item, early signals included, so your reader shows each new finding."), ("feeds/everyone.xml", "For your computer", "End-user software, plus items relevant to everyone."), ("feeds/operators.xml", "For apps & servers", "Infrastructure, libraries and services, plus items relevant to everyone.")]:
         url = site_url + "/" + path
         rows.append(f'<section class="sidebar-card"><h2>{title}</h2><p>{detail}</p><a href="{escape(root_path(site_url, path))}">Open Atom feed ↗</a><p><code>{escape(url)}</code></p></section>')
+    rows.append(f'<section class="sidebar-card"><h2>Every item, as JSON Feed</h2><p>The same entries as the every-item feed, for readers that prefer JSON Feed.</p><a href="{escape(root_path(site_url, "feed.json"))}">Open JSON Feed ↗</a><p><code>{escape(site_url + "/feed.json")}</code></p></section>')
     return '<section class="prose"><p class="eyebrow">Less checking, more knowing</p><h1>Follow what matters.</h1><p>Paste a feed URL into your preferred RSS/Atom reader. The briefing is updated every 2 hours, around the clock. Each edition includes confirmed actions, early signals labeled as not yet verified, and source links. Corrections update the entry.</p><div class="feed-options">' + "".join(rows) + '</div><h2>Prefer structured data?</h2><p><a href="' + escape(root_path(site_url, "latest.json")) + '">latest.json</a> always contains the newest edition, using our <a href="' + escape(root_path(site_url, "data/schema.json")) + '">published JSON Schema</a>. Schema version 2 separates urgency, exploitation, KEV membership and fixes.</p></section>'
