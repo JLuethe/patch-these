@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-03T16:05:00Z",
+  "updated_at": "2026-12-03T18:08:24Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -38,12 +38,95 @@
         "zimbra-onlyoffice-93646",
         "apache-camel-netty-http-115689"
       ]
+    },
+    {
+      "at": "2026-12-03T18:08:24Z",
+      "summary": "10 AM PT run: added verified Act now item for Mitel MiCollab and MiVB SVI (MISA-2026-0015, actively exploited, no patch yet) and early signals for a PyPI backdoor campaign (DevGating) and an Open Cluster Management hub-takeover flaw with a claimed public exploit.",
+      "item_ids": [
+        "mitel-micollab-mivb-svi-misa-2026-0015",
+        "pypi-devgating-backdoor",
+        "open-cluster-management-hub-takeover"
+      ]
     }
   ],
   "featured_item_ids": [
     "cubecart"
   ],
   "items": [
+    {
+      "id": "pypi-devgating-backdoor",
+      "product": "PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion, pafex",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post claims a backdoor in several PyPI packages persists after uninstall and that some were still on PyPI on December 2.",
+      "cves": [],
+      "affected": "Per the post: PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion and pafex.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post from infrastack_ai on X claims a campaign it calls DevGating planted a backdoor in the PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion and pafex. The post says the backdoor hides from sandbox scans and installs a .pth file that keeps it running on every Python start, including in CI, after the package is uninstalled.",
+      "action": "Check whether any environment or CI runner installed one of these packages; if so, investigate it as possibly compromised while the report is confirmed.",
+      "gaps": "Not confirmed by a primary source this run: no PyPI, registry security or original researcher report was opened. Package names, persistence details and the claimed in-the-wild use come only from the post.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pypi-devgating-backdoor-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2128550700171067562",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-cluster-management-hub-takeover",
+      "product": "Open Cluster Management (OCM) / Red Hat Advanced Cluster Management hub",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post claims a public exploit is now out for an April 2026 OCM flaw that lets a managed-cluster admin take over the hub.",
+      "cves": [],
+      "affected": "Per the post: Open Cluster Management hubs before 1.1.3, and 1.2.0 (post says fixed in 1.2.1); Red Hat Advanced Cluster Management hubs.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post from infrastack_ai on X claims a public exploit is out for an Open Cluster Management flaw first made public on April 7, 2026: a compromised or malicious managed-cluster admin can forge a certificate renewal the hub controller approves and take over other clusters, including the hub. The post says single-cluster setups without OCM are not affected.",
+      "action": "If you run OCM or Red Hat Advanced Cluster Management as a hub, check your version against the project's advisory and watch for confirmation of the public exploit.",
+      "gaps": "Not confirmed by a primary source this run: the OCM or Red Hat advisory was not opened, so no CVE id, affected range or fixed version is confirmed. The public-exploit claim and fix versions come only from the post.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "open-cluster-management-hub-takeover-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2128525110181294415",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
     {
       "id": "acronis-backup-cpanel-plesk-87887",
       "product": "Acronis Backup plugin for cPanel & WHM / extension for Plesk",
@@ -274,6 +357,159 @@
           "checked_at": "2026-12-03T16:01:47Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-knox",
+      "product": "Apache Knox (gateway)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say Apache published several critical Apache Knox CVEs at once, including missing authorization, Admin API path traversal and LDAP injection flaws.",
+      "cves": [
+        "CVE-2026-93874",
+        "CVE-2026-93913",
+        "CVE-2026-134625",
+        "CVE-2026-97633"
+      ],
+      "affected": "Per posts: Apache Knox; affected and fixed versions were not given in the posts read.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Automated posts relaying Apache advisories say Apache published six new Apache Knox CVEs, rating as critical CVE-2026-93874 and CVE-2026-93913 (missing authorization in KnoxToken), CVE-2026-134625 (path traversal in the Admin API) and CVE-2026-97633 (LDAP injection in KnoxLdapRealm).",
+      "action": "Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed.",
+      "gaps": "Not confirmed by a primary source this run: the Apache announcement was not found or opened, NVD had no record yet for CVE-2026-93874 or CVE-2026-134625, and affected and fixed versions are unknown. No exploitation report was reviewed. CISA KEV (catalog 2026.11.30) lists none of these CVEs; FIRST EPSS had no scores for them on 2026-12-03.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-93874",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-knox-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93913",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-knox-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-134625",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-knox-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-97633",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-knox-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apache-knox-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/vulnipulse/status/2128459003818807641",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-knox-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/vulnipulse/status/2128458992183882158",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-knox-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-03T12:01:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitel-micollab-mivb-svi-misa-2026-0015",
+      "product": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "priority_reason": "Mitel says vulnerabilities in MiCollab and MiVB SVI are being actively exploited, and no security update is available yet.",
+      "cves": [],
+      "affected": "MiCollab 10.3 (10.3.0.18) and earlier; MiVB SVI R2.1.0.9-2 and earlier (supported versions only, per Mitel).",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "Mitel advisory MISA-2026-0015 (first issued 2026-12-02, rated critical) says Mitel has become aware that vulnerabilities affecting MiCollab and MiVoice Business Solution Virtual Instance are being actively exploited. Security updates are in development. Until then Mitel provides configuration hardening guidance and scripts, described in Knowledge Base article KB000129466, that restrict access to the affected services; Mitel warns these mitigations affect MiCollab and MiVB SVI functionality.",
+      "action": "Apply Mitel's KB000129466 hardening guidance and scripts to MiCollab and MiVB SVI now, starting with systems reachable from untrusted networks; no security update exists yet.",
+      "steps": [
+        "MiCollab: update to version 10.3 and apply the hardening scripts Mitel provides for it (KB000129466).",
+        "MiVB SVI: update to the current version (R2.1.0.9-2) and apply the hardening measures in KB000129466.",
+        "Weigh the service impact Mitel warns about against your exposure, prioritizing systems connected to untrusted networks.",
+        "Contact your Mitel representative or authorized partner if you cannot access KB000129466, and watch Mitel security advisories for the security update."
+      ],
+      "gaps": "Mitel's advisory names no CVE ids and does not describe the vulnerabilities. Knowledge Base article KB000129466 was not opened (partner access). National alerts (NHS England Digital CC-4908, CERT-FR CERTFR-2026-ALE-018) were seen in search results but not read. No CVE ids, so no CISA KEV or FIRST EPSS lookup applies.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "mitel-misa-2026-0015"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitel-misa-2026-0015",
+          "kind": "vendor_advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "label": "Mitel Product Security Advisory MISA-2026-0015",
+          "checked_at": "2026-12-03T18:08:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "fix_status",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "mitel-misa-2026-0015-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117723315941540561",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
@@ -530,100 +766,6 @@
         "In DSM Package Center, check whether Central Management System is installed and which version it is.",
         "Update it to the fixed release for your DSM version listed above.",
         "If you do not use Central Management System, consider uninstalling it."
-      ]
-    },
-    {
-      "id": "apache-knox",
-      "product": "Apache Knox (gateway)",
-      "audience": "applications_and_servers",
-      "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "Posts say Apache published several critical Apache Knox CVEs at once, including missing authorization, Admin API path traversal and LDAP injection flaws.",
-      "cves": [
-        "CVE-2026-93874",
-        "CVE-2026-93913",
-        "CVE-2026-134625",
-        "CVE-2026-97633"
-      ],
-      "affected": "Per posts: Apache Knox; affected and fixed versions were not given in the posts read.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. Automated posts relaying Apache advisories say Apache published six new Apache Knox CVEs, rating as critical CVE-2026-93874 and CVE-2026-93913 (missing authorization in KnoxToken), CVE-2026-134625 (path traversal in the Admin API) and CVE-2026-97633 (LDAP injection in KnoxLdapRealm).",
-      "action": "Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed.",
-      "gaps": "Not confirmed by a primary source this run: the Apache announcement was not found or opened, NVD had no record yet for CVE-2026-93874 or CVE-2026-134625, and affected and fixed versions are unknown. No exploitation report was reviewed. CISA KEV (catalog 2026.11.30) lists none of these CVEs; FIRST EPSS had no scores for them on 2026-12-03.",
-      "exploitation": {
-        "status": "unknown",
-        "source_ids": []
-      },
-      "kev": [
-        {
-          "cve": "CVE-2026-93874",
-          "listed": false,
-          "date_added": null,
-          "source_ids": [
-            "apache-knox-cisa-kev"
-          ]
-        },
-        {
-          "cve": "CVE-2026-93913",
-          "listed": false,
-          "date_added": null,
-          "source_ids": [
-            "apache-knox-cisa-kev"
-          ]
-        },
-        {
-          "cve": "CVE-2026-134625",
-          "listed": false,
-          "date_added": null,
-          "source_ids": [
-            "apache-knox-cisa-kev"
-          ]
-        },
-        {
-          "cve": "CVE-2026-97633",
-          "listed": false,
-          "date_added": null,
-          "source_ids": [
-            "apache-knox-cisa-kev"
-          ]
-        }
-      ],
-      "cvss": [],
-      "epss": [],
-      "sources": [
-        {
-          "id": "apache-knox-post-0",
-          "kind": "social_report",
-          "url": "https://x.com/vulnipulse/status/2128459003818807641",
-          "label": "Discussed on X",
-          "checked_at": null,
-          "supports": [
-            "summary"
-          ]
-        },
-        {
-          "id": "apache-knox-post-1",
-          "kind": "social_report",
-          "url": "https://x.com/vulnipulse/status/2128458992183882158",
-          "label": "Discussed on X",
-          "checked_at": null,
-          "supports": [
-            "summary"
-          ]
-        },
-        {
-          "id": "apache-knox-cisa-kev",
-          "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-03T12:01:30Z",
-          "supports": [
-            "kev"
-          ]
-        }
       ]
     },
     {
