@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-03T18:08:24Z",
+  "updated_at": "2026-12-03T20:01:00Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -46,6 +46,13 @@
         "mitel-micollab-mivb-svi-misa-2026-0015",
         "pypi-devgating-backdoor",
         "open-cluster-management-hub-takeover"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:01:00Z",
+      "summary": "Feed wake: promoted Acronis Backup plugin for cPanel & WHM / extension for Plesk (CVE-2026-87887) from early signal to a verified Act now item after CISA added it to KEV and Acronis advisory SEC-12645 confirmed exploitation and fixed builds.",
+      "item_ids": [
+        "acronis-backup-cpanel-plesk-87887"
       ]
     }
   ],
@@ -132,36 +139,111 @@
       "product": "Acronis Backup plugin for cPanel & WHM / extension for Plesk",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "Posts claim active exploitation of an unauthenticated information disclosure in a backup plugin on shared hosting panels.",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-87887 to KEV on 2026-12-03 and Acronis says it has been exploited in limited, targeted attacks against the cPanel & WHM plugin.",
       "cves": [
         "CVE-2026-87887"
       ],
-      "affected": "Per the NVD record: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031 and version 1.9.4, and Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. SecurityOnline posts on Mastodon and Bluesky claim attackers are exploiting CVE-2026-87887 in the Acronis Backup plugin for cPanel and Plesk. The NVD record, published 2026-12-03 from Acronis, describes it as sensitive information disclosure due to improper authorization.",
-      "action": "Check whether your cPanel/WHM or Plesk servers use the Acronis Backup plugin and which build; watch the Acronis advisory and review backup access while the exploitation claim is confirmed.",
-      "gaps": "Not confirmed by a primary source this run: the Acronis advisory was not opened, and the exploitation claim comes only from posts. CISA KEV (catalog 2026.11.30) does not list CVE-2026-87887; FIRST EPSS had no score for it on 2026-12-03.",
+      "affected": "Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, the plugin's 1.9.4 version (no fixed 1.9.4 build yet), and Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Acronis Backup plugin for cPanel & WHM",
+          "version": "1.9.3.1031",
+          "platform": "Linux",
+          "branch": "1.9.3",
+          "cves": [
+            "CVE-2026-87887"
+          ],
+          "source_ids": [
+            "acronis-backup-cpanel-plesk-87887-acronis-sec-12645"
+          ]
+        },
+        {
+          "component": "Acronis Backup extension for Plesk",
+          "version": "1.8.12-659",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [
+            "CVE-2026-87887"
+          ],
+          "source_ids": [
+            "acronis-backup-cpanel-plesk-87887-acronis-sec-12645"
+          ]
+        }
+      ],
+      "summary": "Acronis Backup plugin for cPanel & WHM and the Acronis Backup extension for Plesk have an improper-authorization flaw (CVE-2026-87887) that discloses sensitive information without authentication. Acronis reports exploitation in the wild against cPanel & WHM deployments, and CISA added it to KEV on 2026-12-03.",
+      "action": "Update the cPanel & WHM plugin to build 1.9.3.1031 or later and the Plesk extension to build 1.8.12-659 or later; servers on plugin version 1.9.4 should downgrade to the hotfixed 1.9.3 build until Acronis ships a fixed 1.9.4 build.",
+      "gaps": "Acronis has not yet published a fixed build for plugin version 1.9.4. No newer builds than those named in SEC-12645 were found as of 2026-12-03 20:00 UTC. FIRST EPSS had no score for CVE-2026-87887 on 2026-12-03. KEV due date for US federal agencies is 2026-12-17.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "confirmed",
+        "source_ids": [
+          "acronis-backup-cpanel-plesk-87887-acronis-sec-12645",
+          "acronis-backup-cpanel-plesk-87887-cisa-kev"
+        ]
       },
       "kev": [
         {
           "cve": "CVE-2026-87887",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-03",
           "source_ids": [
             "acronis-backup-cpanel-plesk-87887-cisa-kev"
           ]
         }
       ],
-      "cvss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-87887",
+          "score": 7.5,
+          "version": "3.0",
+          "authority": "Acronis (CNA)",
+          "source_ids": [
+            "acronis-backup-cpanel-plesk-87887-nvd"
+          ]
+        }
+      ],
       "epss": [],
       "sources": [
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-acronis-sec-12645",
+          "kind": "vendor_advisory",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+          "label": "Acronis advisory SEC-12645",
+          "checked_at": "2026-12-03T20:00:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-03T19:59:50Z",
+          "supports": [
+            "kev",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+          "label": "NVD record (Acronis CNA description and CVSS)",
+          "checked_at": "2026-12-03T20:00:13Z",
+          "supports": [
+            "affected",
+            "summary",
+            "cvss"
+          ]
+        },
         {
           "id": "acronis-backup-cpanel-plesk-87887-post-0",
           "kind": "social_report",
@@ -181,28 +263,14 @@
           "supports": [
             "summary"
           ]
-        },
-        {
-          "id": "acronis-backup-cpanel-plesk-87887-nvd",
-          "kind": "cve_record",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-          "label": "NVD record (CNA description)",
-          "checked_at": "2026-12-03T16:01:47Z",
-          "supports": [
-            "affected",
-            "summary"
-          ]
-        },
-        {
-          "id": "acronis-backup-cpanel-plesk-87887-cisa-kev",
-          "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-03T16:01:47Z",
-          "supports": [
-            "kev"
-          ]
         }
+      ],
+      "steps": [
+        "cPanel & WHM on version 1.9.3: update the Acronis Backup plugin to build 1.9.3.1031 or later as soon as possible.",
+        "cPanel & WHM on version 1.9.4: no fixed build yet; downgrade to the hotfixed 1.9.3 build (1.9.3.1031) with the root command given in the Acronis advisory until a fixed 1.9.4 build is available.",
+        "Plesk: update the Acronis Backup extension to build 1.8.12-659 or later; if the Plesk Extension Catalog does not have it yet, install it from the command line per Acronis's Plesk documentation.",
+        "Check for unexpected changes to protection plans.",
+        "Check for unknown pre/post commands configured in Backup Options."
       ]
     },
     {

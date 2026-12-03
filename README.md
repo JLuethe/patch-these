@@ -13,12 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-03.md) · [Structured data](data/2026-12-03.json)
 
-Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 10:08 AM PST.
+Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 12:01 PM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Single source. [PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion, pafex](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-pypi-devgating-backdoor):** Check whether any environment or CI runner installed one of these packages; if so, investigate it as possibly compromised while the report is confirmed. Source: [Discussed on X](https://x.com/infrastack_ai/status/2128550700171067562).
-- **Not yet verified. [Acronis Backup plugin for cPanel &amp; WHM / extension for Plesk](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-acronis-backup-cpanel-plesk-87887):** Check whether your cPanel/WHM or Plesk servers use the Acronis Backup plugin and which build; watch the Acronis advisory and review backup access while the exploitation claim is confirmed. Source: [Discussed on Mastodon](https://infosec.exchange/@DailyCyberSecurity/117723047416632831) · [Discussed on Bluesky](https://bsky.app/profile/securityonline.bsky.social/post/3n3rl5r7wgz22).
 - **Not yet verified. [Zimbra Collaboration Suite (OnlyOffice integration)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-zimbra-onlyoffice-93646):** Check whether your Zimbra servers run the OnlyOffice integration and which ZCS version; watch Zimbra's security advisories for a complete fix. Source: [Discussed on X](https://x.com/zafept/status/2128513695152066640) · [Discussed on X](https://x.com/UpwindMDR/status/2128510790768402816).
 - **Not yet verified. [Apache Knox (gateway)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-knox):** Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed. Source: [Discussed on X](https://x.com/vulnipulse/status/2128459003818807641) · [Discussed on X](https://x.com/vulnipulse/status/2128458992183882158).
 - **Not yet verified. Single source. [Open Cluster Management (OCM) / Red Hat Advanced Cluster Management hub](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-open-cluster-management-hub-takeover):** If you run OCM or Red Hat Advanced Cluster Management as a hub, check your version against the project's advisory and watch for confirmation of the public exploit. Source: [Discussed on X](https://x.com/infrastack_ai/status/2128525110181294415).
@@ -30,6 +29,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[Acronis Backup plugin for cPanel &amp; WHM / extension for Plesk](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-acronis-backup-cpanel-plesk-87887) — Act now / Update:** Update the cPanel &amp; WHM plugin to build 1.9.3.1031 or later and the Plesk extension to build 1.8.12-659 or later; servers on plugin version 1.9.4 should downgrade to the hotfixed 1.9.3 build until Acronis ships a fixed 1.9.4 build.
 - **[Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-mitel-micollab-mivb-svi-misa-2026-0015) — Act now / Mitigate:** Apply Mitel's KB000129466 hardening guidance and scripts to MiCollab and MiVB SVI now, starting with systems reachable from untrusted networks; no security update exists yet.
 - **[CubeCart (self-hosted store software)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-cubecart) — Act now / Update:** Upgrade every CubeCart store to 6.8.7 or later now, then check the store for signs of compromise.
 - **[Synology Central Management System (DSM package)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-synology-cms) — Act soon / Update:** Update the Central Management System package to 3.2.1-1259 or later on DSM 7.2 to 7.4, 3.1.2-1025 or later on DSM 7.1, or 2.1.5-0744 or later on DSM 6.2.
