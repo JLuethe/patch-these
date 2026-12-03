@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-03T20:01:00Z",
+  "updated_at": "2026-12-03T20:04:18Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -53,6 +53,14 @@
       "summary": "Feed wake: promoted Acronis Backup plugin for cPanel & WHM / extension for Plesk (CVE-2026-87887) from early signal to a verified Act now item after CISA added it to KEV and Acronis advisory SEC-12645 confirmed exploitation and fixed builds.",
       "item_ids": [
         "acronis-backup-cpanel-plesk-87887"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:04:18Z",
+      "summary": "Noon PT run: promoted the Acronis Backup plugin for cPanel/Plesk item (CVE-2026-87887) to verified Act now after Acronis advisory SEC-12645 confirmed in-the-wild exploitation and fixed builds, and CISA added it to KEV on 2026-12-03. Added a verified Act soon item for certifi (CVE-2026-144304).",
+      "item_ids": [
+        "acronis-backup-cpanel-plesk-87887",
+        "python-certifi-emsign-144304"
       ]
     }
   ],
@@ -132,145 +140,6 @@
             "affected"
           ]
         }
-      ]
-    },
-    {
-      "id": "acronis-backup-cpanel-plesk-87887",
-      "product": "Acronis Backup plugin for cPanel & WHM / extension for Plesk",
-      "audience": "applications_and_servers",
-      "kind": "vulnerability",
-      "verification": "verified",
-      "priority": "act_now",
-      "action_type": "update",
-      "priority_reason": "CISA added CVE-2026-87887 to KEV on 2026-12-03 and Acronis says it has been exploited in limited, targeted attacks against the cPanel & WHM plugin.",
-      "cves": [
-        "CVE-2026-87887"
-      ],
-      "affected": "Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, the plugin's 1.9.4 version (no fixed 1.9.4 build yet), and Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",
-      "fix_status": "available",
-      "fixes": [
-        {
-          "component": "Acronis Backup plugin for cPanel & WHM",
-          "version": "1.9.3.1031",
-          "platform": "Linux",
-          "branch": "1.9.3",
-          "cves": [
-            "CVE-2026-87887"
-          ],
-          "source_ids": [
-            "acronis-backup-cpanel-plesk-87887-acronis-sec-12645"
-          ]
-        },
-        {
-          "component": "Acronis Backup extension for Plesk",
-          "version": "1.8.12-659",
-          "platform": "Linux",
-          "branch": null,
-          "cves": [
-            "CVE-2026-87887"
-          ],
-          "source_ids": [
-            "acronis-backup-cpanel-plesk-87887-acronis-sec-12645"
-          ]
-        }
-      ],
-      "summary": "Acronis Backup plugin for cPanel & WHM and the Acronis Backup extension for Plesk have an improper-authorization flaw (CVE-2026-87887) that discloses sensitive information without authentication. Acronis reports exploitation in the wild against cPanel & WHM deployments, and CISA added it to KEV on 2026-12-03.",
-      "action": "Update the cPanel & WHM plugin to build 1.9.3.1031 or later and the Plesk extension to build 1.8.12-659 or later; servers on plugin version 1.9.4 should downgrade to the hotfixed 1.9.3 build until Acronis ships a fixed 1.9.4 build.",
-      "gaps": "Acronis has not yet published a fixed build for plugin version 1.9.4. No newer builds than those named in SEC-12645 were found as of 2026-12-03 20:00 UTC. FIRST EPSS had no score for CVE-2026-87887 on 2026-12-03. KEV due date for US federal agencies is 2026-12-17.",
-      "exploitation": {
-        "status": "confirmed",
-        "source_ids": [
-          "acronis-backup-cpanel-plesk-87887-acronis-sec-12645",
-          "acronis-backup-cpanel-plesk-87887-cisa-kev"
-        ]
-      },
-      "kev": [
-        {
-          "cve": "CVE-2026-87887",
-          "listed": true,
-          "date_added": "2026-12-03",
-          "source_ids": [
-            "acronis-backup-cpanel-plesk-87887-cisa-kev"
-          ]
-        }
-      ],
-      "cvss": [
-        {
-          "cve": "CVE-2026-87887",
-          "score": 7.5,
-          "version": "3.0",
-          "authority": "Acronis (CNA)",
-          "source_ids": [
-            "acronis-backup-cpanel-plesk-87887-nvd"
-          ]
-        }
-      ],
-      "epss": [],
-      "sources": [
-        {
-          "id": "acronis-backup-cpanel-plesk-87887-acronis-sec-12645",
-          "kind": "vendor_advisory",
-          "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
-          "label": "Acronis advisory SEC-12645",
-          "checked_at": "2026-12-03T20:00:30Z",
-          "supports": [
-            "summary",
-            "affected",
-            "fixes",
-            "exploitation",
-            "action"
-          ]
-        },
-        {
-          "id": "acronis-backup-cpanel-plesk-87887-cisa-kev",
-          "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
-          "checked_at": "2026-12-03T19:59:50Z",
-          "supports": [
-            "kev",
-            "exploitation"
-          ]
-        },
-        {
-          "id": "acronis-backup-cpanel-plesk-87887-nvd",
-          "kind": "cve_record",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-          "label": "NVD record (Acronis CNA description and CVSS)",
-          "checked_at": "2026-12-03T20:00:13Z",
-          "supports": [
-            "affected",
-            "summary",
-            "cvss"
-          ]
-        },
-        {
-          "id": "acronis-backup-cpanel-plesk-87887-post-0",
-          "kind": "social_report",
-          "url": "https://infosec.exchange/@DailyCyberSecurity/117723047416632831",
-          "label": "Discussed on Mastodon",
-          "checked_at": null,
-          "supports": [
-            "summary"
-          ]
-        },
-        {
-          "id": "acronis-backup-cpanel-plesk-87887-post-1",
-          "kind": "social_report",
-          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3rl5r7wgz22",
-          "label": "Discussed on Bluesky",
-          "checked_at": null,
-          "supports": [
-            "summary"
-          ]
-        }
-      ],
-      "steps": [
-        "cPanel & WHM on version 1.9.3: update the Acronis Backup plugin to build 1.9.3.1031 or later as soon as possible.",
-        "cPanel & WHM on version 1.9.4: no fixed build yet; downgrade to the hotfixed 1.9.3 build (1.9.3.1031) with the root command given in the Acronis advisory until a fixed 1.9.4 build is available.",
-        "Plesk: update the Acronis Backup extension to build 1.8.12-659 or later; if the Plesk Extension Catalog does not have it yet, install it from the command line per Acronis's Plesk documentation.",
-        "Check for unexpected changes to protection plans.",
-        "Check for unknown pre/post commands configured in Backup Options."
       ]
     },
     {
@@ -521,6 +390,176 @@
             "kev"
           ]
         }
+      ]
+    },
+    {
+      "id": "acronis-backup-cpanel-plesk-87887",
+      "product": "Acronis Backup plugin for cPanel & WHM / extension for Plesk",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "Acronis says CVE-2026-87887 has been exploited in limited, targeted attacks against cPanel & WHM deployments, and CISA added it to KEV on 2026-12-03.",
+      "cves": [
+        "CVE-2026-87887"
+      ],
+      "affected": "Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, and version 1.9.4; Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Acronis Backup plugin for cPanel & WHM",
+          "version": "1.9.3.1031",
+          "platform": "Linux",
+          "branch": "1.9.3",
+          "cves": [
+            "CVE-2026-87887"
+          ],
+          "source_ids": [
+            "acronis-sec-12645"
+          ]
+        },
+        {
+          "component": "Acronis Backup extension for Plesk",
+          "version": "1.8.12-659",
+          "platform": "Linux",
+          "branch": "1.8",
+          "cves": [
+            "CVE-2026-87887"
+          ],
+          "source_ids": [
+            "acronis-sec-12645"
+          ]
+        }
+      ],
+      "summary": "Acronis advisory SEC-12645 (published December 3, 2026, high severity) fixes CVE-2026-87887, a sensitive information disclosure due to improper authorization in the Acronis Backup plugin for cPanel & WHM and the Acronis Backup extension for Plesk. Acronis says exploitation has been detected in the wild in limited, targeted attacks against cPanel & WHM deployments. CISA added the CVE to its Known Exploited Vulnerabilities catalog on 2026-12-03. A fixed build for plugin version 1.9.4 is still being prepared.",
+      "action": "Update the cPanel & WHM plugin to build 1.9.3.1031 or later (1.9.4 users: downgrade to 1.9.3.1031 until a fixed 1.9.4 build ships) and the Plesk extension to build 1.8.12-659 or later.",
+      "gaps": "Acronis does not describe what information is exposed. FIRST EPSS had no score for CVE-2026-87887 on 2026-12-03. The CVSS score is the Acronis CNA's CVSS 3.0 rating; NVD had not added its own.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "acronis-sec-12645"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-87887",
+            "status": "confirmed",
+            "source_ids": [
+              "acronis-sec-12645"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-87887",
+          "listed": true,
+          "date_added": "2026-12-03",
+          "source_ids": [
+            "acronis-backup-cpanel-plesk-87887-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-87887",
+          "score": 7.5,
+          "version": "3.0",
+          "authority": "Acronis (CNA)",
+          "source_ids": [
+            "acronis-backup-cpanel-plesk-87887-nvd"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "acronis-sec-12645",
+          "kind": "vendor_advisory",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+          "label": "Acronis advisory SEC-12645",
+          "checked_at": "2026-12-03T20:04:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-acronis-sec-12645",
+          "kind": "vendor_advisory",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+          "label": "Acronis advisory SEC-12645",
+          "checked_at": "2026-12-03T20:00:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-03T20:04:18Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+          "label": "NVD record (Acronis CNA description and CVSS)",
+          "checked_at": "2026-12-03T20:04:18Z",
+          "supports": [
+            "affected",
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117723047416632831",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3rl5r7wgz22",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-87887",
+          "label": "FIRST EPSS, score date 2026-12-03 (no score)",
+          "checked_at": "2026-12-03T20:04:18Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ],
+      "steps": [
+        "cPanel & WHM on 1.9.3: update the Acronis Backup plugin to build 1.9.3.1031.",
+        "cPanel & WHM on 1.9.4: downgrade to 1.9.3 build 1031 using the rpm command in Acronis advisory SEC-12645, until Acronis publishes a fixed 1.9.4 build.",
+        "Plesk: update the Acronis Backup extension to build 1.8.12-659; if the Plesk Extension Catalog does not have it yet, install it from the command line per Acronis's Plesk documentation.",
+        "Check for unexpected changes to protection plans and unknown pre/post commands configured in Backup Options."
       ]
     },
     {
@@ -1403,6 +1442,110 @@
           "id": "langflow-post-0",
           "kind": "social_report",
           "url": "https://x.com/itriskmgr/status/2128464265795547613",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-certifi-emsign-144304",
+      "product": "certifi (Python root certificate bundle)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "certifi versions from 2019.03.09 until 2026.10.18 trust emSign roots whose intermediates were revoked after key compromise, so a network attacker could impersonate trusted TLS hosts (CVSS 4.0 9.1).",
+      "cves": [
+        "CVE-2026-144304"
+      ],
+      "affected": "certifi from 2019.03.09 until 2026.10.18.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "certifi",
+          "version": "2026.10.18",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-144304"
+          ],
+          "source_ids": [
+            "certifi-144304-nvd"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-144304 (published 2026-12-03 by GitHub as CNA): from 2019.03.09 until 2026.10.18, the certifi root certificate store included emSign root certificates whose intermediates were revoked after key compromise. An attacker able to intercept network traffic and present a certificate chaining through that hierarchy could impersonate a trusted TLS host and expose or alter protected communications. Fixed in certifi 2026.10.18.",
+      "action": "Update certifi to 2026.10.18 or later in Python environments, containers and vendored copies that use it to verify TLS.",
+      "gaps": "The GitHub advisory GHSA-6q48-6c7w-9gw2 and the certifi release page were not opened; facts come from the CVE record. No exploitation is reported. CISA KEV (catalog 2026.12.03) does not list CVE-2026-144304, and FIRST EPSS had no score for it on 2026-12-03.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-144304",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "certifi-144304-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144304",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "GitHub (CNA)",
+          "source_ids": [
+            "certifi-144304-nvd"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "certifi-144304-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144304",
+          "label": "NVD CVE-2026-144304 (CNA description)",
+          "checked_at": "2026-12-03T20:04:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "certifi-144304-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-03T20:04:18Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "certifi-144304-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-144304",
+          "label": "FIRST EPSS, score date 2026-12-03 (no score)",
+          "checked_at": "2026-12-03T20:04:18Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "certifi-144304-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2128557931163500605",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
