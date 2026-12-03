@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-03T13:58:46Z",
+  "updated_at": "2026-12-03T16:05:00Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -29,12 +29,255 @@
         "synology-cms",
         "langflow-oss"
       ]
+    },
+    {
+      "at": "2026-12-03T16:05:00Z",
+      "summary": "8 AM PT run: added early signals for Acronis Backup plugin for cPanel/Plesk (CVE-2026-87887, exploitation claimed in posts), Zimbra OnlyOffice integration (CVE-2026-93646) and Apache Camel camel-netty-http (CVE-2026-115689).",
+      "item_ids": [
+        "acronis-backup-cpanel-plesk-87887",
+        "zimbra-onlyoffice-93646",
+        "apache-camel-netty-http-115689"
+      ]
     }
   ],
   "featured_item_ids": [
     "cubecart"
   ],
   "items": [
+    {
+      "id": "acronis-backup-cpanel-plesk-87887",
+      "product": "Acronis Backup plugin for cPanel & WHM / extension for Plesk",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts claim active exploitation of an unauthenticated information disclosure in a backup plugin on shared hosting panels.",
+      "cves": [
+        "CVE-2026-87887"
+      ],
+      "affected": "Per the NVD record: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031 and version 1.9.4, and Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. SecurityOnline posts on Mastodon and Bluesky claim attackers are exploiting CVE-2026-87887 in the Acronis Backup plugin for cPanel and Plesk. The NVD record, published 2026-12-03 from Acronis, describes it as sensitive information disclosure due to improper authorization.",
+      "action": "Check whether your cPanel/WHM or Plesk servers use the Acronis Backup plugin and which build; watch the Acronis advisory and review backup access while the exploitation claim is confirmed.",
+      "gaps": "Not confirmed by a primary source this run: the Acronis advisory was not opened, and the exploitation claim comes only from posts. CISA KEV (catalog 2026.11.30) does not list CVE-2026-87887; FIRST EPSS had no score for it on 2026-12-03.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-87887",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "acronis-backup-cpanel-plesk-87887-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117723047416632831",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3rl5r7wgz22",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+          "label": "NVD record (CNA description)",
+          "checked_at": "2026-12-03T16:01:47Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "acronis-backup-cpanel-plesk-87887-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-03T16:01:47Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zimbra-onlyoffice-93646",
+      "product": "Zimbra Collaboration Suite (OnlyOffice integration)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts and the CVE record describe an unauthenticated path to command execution on Zimbra mail servers, with no complete fix named.",
+      "cves": [
+        "CVE-2026-93646"
+      ],
+      "affected": "Per the NVD record: ZCS 10.1.16 through 10.1.20 with the OnlyOffice integration.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on X report CVE-2026-93646, an authorization flaw in Zimbra's OnlyOffice integration rated CVSS 9.8 by Rapid7. The NVD record says an editor-session token can authorize DocBuilder scripts, that an unauthenticated attacker can get one from a public Briefcase document, and that ZCS 10.1.21 blocks the demonstrated route but does not change the underlying token check.",
+      "action": "Check whether your Zimbra servers run the OnlyOffice integration and which ZCS version; watch Zimbra's security advisories for a complete fix.",
+      "gaps": "Not confirmed by a primary source this run: Zimbra's own advisory was not found or opened, and whether any release fully fixes the issue is unclear. No exploitation report was reviewed. CISA KEV (catalog 2026.11.30) does not list CVE-2026-93646; FIRST EPSS had no score for it on 2026-12-03.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-93646",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-onlyoffice-93646-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "zimbra-onlyoffice-93646-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/zafept/status/2128513695152066640",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "zimbra-onlyoffice-93646-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2128510790768402816",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "zimbra-onlyoffice-93646-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93646",
+          "label": "NVD record (CNA description)",
+          "checked_at": "2026-12-03T16:01:47Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "zimbra-onlyoffice-93646-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-03T16:01:47Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-camel-netty-http-115689",
+      "product": "Apache Camel (camel-netty-http)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Authentication bypass in a common integration framework, limited to a specific component configuration.",
+      "cves": [
+        "CVE-2026-115689"
+      ],
+      "affected": "Per the NVD record: Apache Camel camel-netty-http from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, and from 4.23.0 before 4.24.0.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Automated posts on X flag a new Apache Camel authentication bypass, CVE-2026-115689, rated CVSS 9.1. The NVD record from Apache says a route's securityConfiguration options could change the shared security settings of other Netty HTTP routes, leaving protected endpoints open without credentials.",
+      "action": "Check whether your Camel applications use camel-netty-http with NettyHttpSecurityConfiguration; watch the Apache Camel security page for the fixed releases.",
+      "gaps": "Not confirmed by a primary source this run: the Apache Camel advisory was not opened. No exploitation report was reviewed. CISA KEV (catalog 2026.11.30) does not list CVE-2026-115689; FIRST EPSS had no score for it on 2026-12-03.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-115689",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-camel-netty-http-115689-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apache-camel-netty-http-115689-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/threatfeedapp/status/2128510334159749468",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-camel-netty-http-115689-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/JeffLiford/status/2128496296243642752",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-camel-netty-http-115689-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115689",
+          "label": "NVD record (CNA description)",
+          "checked_at": "2026-12-03T16:01:47Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-camel-netty-http-115689-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-03T16:01:47Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
     {
       "id": "synology-cms",
       "product": "Synology Central Management System (DSM package)",

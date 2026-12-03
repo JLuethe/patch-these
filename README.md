@@ -13,11 +13,14 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-03.md) · [Structured data](data/2026-12-03.json)
 
-Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 5:58 AM PST.
+Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 8:05 AM PST.
 
 ### Early signals: not yet verified
 
+- **Not yet verified. [Acronis Backup plugin for cPanel &amp; WHM / extension for Plesk](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-acronis-backup-cpanel-plesk-87887):** Check whether your cPanel/WHM or Plesk servers use the Acronis Backup plugin and which build; watch the Acronis advisory and review backup access while the exploitation claim is confirmed. Source: [Discussed on Mastodon](https://infosec.exchange/@DailyCyberSecurity/117723047416632831) · [Discussed on Bluesky](https://bsky.app/profile/securityonline.bsky.social/post/3n3rl5r7wgz22).
+- **Not yet verified. [Zimbra Collaboration Suite (OnlyOffice integration)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-zimbra-onlyoffice-93646):** Check whether your Zimbra servers run the OnlyOffice integration and which ZCS version; watch Zimbra's security advisories for a complete fix. Source: [Discussed on X](https://x.com/zafept/status/2128513695152066640) · [Discussed on X](https://x.com/UpwindMDR/status/2128510790768402816).
 - **Not yet verified. [Apache Knox (gateway)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-knox):** Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed. Source: [Discussed on X](https://x.com/vulnipulse/status/2128459003818807641) · [Discussed on X](https://x.com/vulnipulse/status/2128458992183882158).
+- **Not yet verified. [Apache Camel (camel-netty-http)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-camel-netty-http-115689):** Check whether your Camel applications use camel-netty-http with NettyHttpSecurityConfiguration; watch the Apache Camel security page for the fixed releases. Source: [Discussed on X](https://x.com/threatfeedapp/status/2128510334159749468) · [Discussed on X](https://x.com/JeffLiford/status/2128496296243642752).
 
 ### For everyone
 
