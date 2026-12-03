@@ -13,10 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-03.md) · [Structured data](data/2026-12-03.json)
 
-Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 12:04 PM PST.
+Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 1:56 PM PST.
 
 ### Early signals: not yet verified
 
+- **Not yet verified. [IBM Financial Transaction Manager (FTM)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-ibm-ftm-18168):** Check whether you run an affected IBM FTM version and read IBM's security bulletin for the fix or interim fix that applies. Source: [NVD CVE-2026-18168 (CNA description)](https://nvd.nist.gov/vuln/detail/CVE-2026-18168) · [NVD CVE-2026-18155 (CNA description)](https://nvd.nist.gov/vuln/detail/CVE-2026-18155).
 - **Not yet verified. Single source. [PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion, pafex](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-pypi-devgating-backdoor):** Check whether any environment or CI runner installed one of these packages; if so, investigate it as possibly compromised while the report is confirmed. Source: [Discussed on X](https://x.com/infrastack_ai/status/2128550700171067562).
 - **Not yet verified. [Zimbra Collaboration Suite (OnlyOffice integration)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-zimbra-onlyoffice-93646):** Check whether your Zimbra servers run the OnlyOffice integration and which ZCS version; watch Zimbra's security advisories for a complete fix. Source: [Discussed on X](https://x.com/zafept/status/2128513695152066640) · [Discussed on X](https://x.com/UpwindMDR/status/2128510790768402816).
 - **Not yet verified. [Apache Knox (gateway)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-knox):** Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed. Source: [Discussed on X](https://x.com/vulnipulse/status/2128459003818807641) · [Discussed on X](https://x.com/vulnipulse/status/2128458992183882158).

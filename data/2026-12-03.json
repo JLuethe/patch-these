@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-03T20:04:18Z",
+  "updated_at": "2026-12-03T21:56:37Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -62,12 +62,92 @@
         "acronis-backup-cpanel-plesk-87887",
         "python-certifi-emsign-144304"
       ]
+    },
+    {
+      "at": "2026-12-03T21:56:37Z",
+      "summary": "2 PM PT run: added an early signal for three critical IBM Financial Transaction Manager RCE CVEs (CVE-2026-18168, CVE-2026-18155, CVE-2026-18160).",
+      "item_ids": [
+        "ibm-ftm-18168"
+      ]
     }
   ],
   "featured_item_ids": [
     "cubecart"
   ],
   "items": [
+    {
+      "id": "ibm-ftm-18168",
+      "product": "IBM Financial Transaction Manager (FTM)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Three newly published IBM FTM CVEs rated CVSS 9.6 to 9.8 let a remote attacker execute arbitrary code, per their CVE records.",
+      "cves": [
+        "CVE-2026-18168",
+        "CVE-2026-18155",
+        "CVE-2026-18160"
+      ],
+      "affected": "Per the CVE records: IBM FTM 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.1.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified against IBM's bulletin. CVE records published 2026-12-03 by IBM describe three remote code execution flaws in IBM Financial Transaction Manager: CVE-2026-18168 (improper neutralization of input during JavaScript evaluation, CVSS 3.1 9.8), CVE-2026-18155 (deserialization of untrusted data, 9.6) and CVE-2026-18160 (missing authentication for critical functions, 9.6). Posts on Bluesky and X are circulating them.",
+      "action": "Check whether you run an affected IBM FTM version and read IBM's security bulletin for the fix or interim fix that applies.",
+      "gaps": "IBM's security bulletin (support page 7299007) was not opened this run, so fixed versions and remediation steps are unconfirmed. No exploitation is reported. CISA KEV and FIRST EPSS were not checked this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ibm-ftm-18168-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18168",
+          "label": "NVD CVE-2026-18168 (CNA description)",
+          "checked_at": "2026-12-03T21:56:37Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "ibm-ftm-18155-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18155",
+          "label": "NVD CVE-2026-18155 (CNA description)",
+          "checked_at": "2026-12-03T21:56:37Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "ibm-ftm-18160-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18160",
+          "label": "NVD CVE-2026-18160 (CNA description)",
+          "checked_at": "2026-12-03T21:56:37Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "ibm-ftm-18168-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3s747tpsn2i",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "pypi-devgating-backdoor",
       "product": "PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion, pafex",
