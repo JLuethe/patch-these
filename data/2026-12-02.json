@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-02T22:02:18Z",
+  "updated_at": "2026-12-03T00:07:07Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -63,6 +63,17 @@
         "pingidm-80325",
         "zimbra-rapid7-93627"
       ]
+    },
+    {
+      "at": "2026-12-03T00:07:07Z",
+      "summary": "4 PM social run: added early signals (not yet verified) for LiteLLM CVE-2026-136539, N-able N-central CVE-2026-18577, Frick Quantum HD CVE-2026-21654 and CVE-2026-21657, CKAN MCP Server CVE-2026-76812, and the WordPress ActivityPub plugin CVE-2026-131965.",
+      "item_ids": [
+        "litellm-136539",
+        "n-able-n-central-18577",
+        "frick-quantum-hd-21654",
+        "ckan-mcp-server-76812",
+        "wordpress-activitypub-131965"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -70,6 +81,227 @@
     "spring-boot"
   ],
   "items": [
+    {
+      "id": "litellm-136539",
+      "product": "LiteLLM proxy",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post reports CVE-2026-136539, rated High, a code injection in LiteLLM's pass-through endpoints that can lead to remote code execution.",
+      "cves": [
+        "CVE-2026-136539"
+      ],
+      "affected": "Per a post: LiteLLM pass-through endpoints; affected and fixed versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says CVE-2026-136539 is a code injection flaw in LiteLLM's pass-through endpoint feature that allows remote code execution, rated High.",
+      "action": "Check whether your LiteLLM proxy deployments use pass-through endpoints, and review LiteLLM's GitHub security advisory for affected and fixed versions before upgrading.",
+      "gaps": "Not confirmed by a primary source: the LiteLLM advisory, CVE record, affected versions and fix come from a single post and were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "litellm-136539-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/VibeIncidents/status/2128262999777398858",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n-able-n-central-18577",
+      "product": "N-able N-central",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post reports CVE-2026-18577, an authentication bypass in N-able N-central, a remote monitoring and management platform with broad access to managed endpoints.",
+      "cves": [
+        "CVE-2026-18577"
+      ],
+      "affected": "Per a post: N-able N-central; affected and fixed versions not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says CVE-2026-18577 is an authentication bypass in N-able N-central. It gives no versions, score or exploitation details.",
+      "action": "If you run N-able N-central, check N-able's security advisories for CVE-2026-18577 and the fixed release, and limit internet exposure of the console until you know.",
+      "gaps": "Not confirmed by a primary source: N-able's advisory, the CVE record, versions and severity were not opened this run; single post.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "n-able-n-central-18577-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/integ_sec/status/2128259177386570081",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frick-quantum-hd-21654",
+      "product": "Johnson Controls Frick Quantum HD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts report unauthenticated remote code execution flaws CVE-2026-21654 and CVE-2026-21657 in Frick Quantum HD industrial refrigeration controllers, with no patch for legacy versions.",
+      "cves": [
+        "CVE-2026-21654",
+        "CVE-2026-21657"
+      ],
+      "affected": "Per posts: Frick Quantum HD refrigeration controllers, including legacy versions; posts mention Unity 12 as the fix path.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts tagged with a CISA ICS advisory and a Johnson Controls advisory id say CVE-2026-21654 and CVE-2026-21657 allow unauthenticated remote code execution on Frick Quantum HD refrigeration controllers, and that legacy units have no patch path beyond Unity 12 or network isolation.",
+      "action": "If you operate Frick Quantum HD controllers, find the CISA ICS advisory and the Johnson Controls advisory and confirm which units are affected, and make sure the controllers are not reachable from untrusted networks.",
+      "gaps": "Not confirmed by a primary source: the CISA ICS advisory, Johnson Controls advisory, affected versions and the Unity 12 fix come from posts by one threat-intel account and were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "frick-quantum-hd-21654-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/threadlinqs/status/2128273619482505309",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "frick-quantum-hd-21654-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/threadlinqs.bsky.social/post/3n3pws7c4hy2a",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "frick-quantum-hd-21654-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/threadlinqs.bsky.social/post/3n3pujq3efa2f",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ckan-mcp-server-76812",
+      "product": "CKAN MCP Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post reports CVE-2026-76812, rated CVSS 9.3, an unauthenticated SSRF in CKAN MCP Server that could expose cloud instance credentials.",
+      "cves": [
+        "CVE-2026-76812"
+      ],
+      "affected": "Per a post: CKAN MCP Server (npm @aborruso/ckan-mcp-server) before 0.4.110, when run with the HTTP transport.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says CVE-2026-76812 (GHSA-vmrr-v4xp-42cx), rated CVSS 9.3, lets an unauthenticated attacker use the sparql_query tool of CKAN MCP Server's default HTTP endpoint to reach the cloud metadata service and obtain temporary IAM role credentials, and that 0.4.110 fixes it.",
+      "action": "If you run CKAN MCP Server over HTTP, review the project's GitHub advisory and confirm the fixed version before upgrading, and keep the endpoint off untrusted networks.",
+      "gaps": "Not confirmed by a primary source: the GitHub advisory, CVE record, score and the 0.4.110 fix come from a single post and were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ckan-mcp-server-76812-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/superdoccimo/status/2128259436128928141",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-activitypub-131965",
+      "product": "ActivityPub plugin for WordPress",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts report CVE-2026-131965, rated CVSS 9.8, in the ActivityPub plugin for WordPress, but they disagree on the impact and on whether a fix exists.",
+      "cves": [
+        "CVE-2026-131965"
+      ],
+      "affected": "Per one post: ActivityPub plugin before 9.4.4.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-131965, rated CVSS 9.8, affects the ActivityPub plugin for WordPress. One says it lets remote attackers run PHP code; another says versions before 9.4.4 let anyone download PHP files from uploads, exposing files such as wp-config.php.",
+      "action": "If your WordPress sites use the ActivityPub plugin, check the plugin's changelog and the CVE record for the affected and fixed versions.",
+      "gaps": "Not confirmed by a primary source: the CVE record, plugin changelog and fixed version were not opened this run. The posts conflict: one names 9.4.4 as the boundary while also saying there is no patch, and they describe different impacts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wordpress-activitypub-131965-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/WebsecCL/status/2128270499046187104",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "wordpress-activitypub-131965-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/pulse-wp.com/post/3n3pxsuaze22f",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "netkit-telnetd-141380",
       "product": "netkit telnetd (Linux distributions)",
