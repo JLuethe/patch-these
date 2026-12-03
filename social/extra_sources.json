@@ -4,7 +4,7 @@
   "hacker_news": {"queries": ["CVE", "zero-day", "actively exploited", "vulnerability"], "min_points": 5},
   "lobsters": {"tags": ["security", "vuln"]},
   "reddit": {"subreddits": ["netsec", "sysadmin"], "note": "Reddit often answers 403/429 to unauthenticated fetches; a failure is reported, never fatal."},
-  "telegram": {"channels": ["thehackernews", "cveNotify", "vxunderground"], "note": "Public preview pages at t.me/s/<channel>. Channel names must be checked with a real fetch before they are added."},
+  "telegram": {"channels": ["thehackernews", "vxunderground"], "note": "Both fetched with real posts on 2026-12-02. cveNotify also works but is a CVE bot that would match every post. Public preview pages at t.me/s/<channel>. Channel names must be checked with a real fetch before they are added."},
   "github_silent_fix": {
     "min_stars": 2000,
     "max_repos_checked": 15,
