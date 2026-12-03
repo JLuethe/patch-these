@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-03T00:07:07Z",
+  "updated_at": "2026-12-03T01:57:35Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -74,6 +74,18 @@
         "ckan-mcp-server-76812",
         "wordpress-activitypub-131965"
       ]
+    },
+    {
+      "at": "2026-12-03T01:57:35Z",
+      "summary": "6 PM social run: added early signals (not yet verified) for Dolibarr CVE-2026-142691, a backdoored unofficial ARTEX Docker image, Linux kernel CVE-2026-99567 (public PoC reported), Linux SCTP CVE-2026-53246 and CVE-2026-53224, Joinly CVE-2026-142487, and CyberPanel CVE-2026-142505.",
+      "item_ids": [
+        "dolibarr-142691",
+        "artex-docker-image-backdoor",
+        "linux-kernel-assoc-array-99567",
+        "linux-sctp-53246",
+        "joinly-mcp-142487",
+        "cyberpanel-142505"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -81,6 +93,273 @@
     "spring-boot"
   ],
   "items": [
+    {
+      "id": "dolibarr-142691",
+      "product": "Dolibarr ERP CRM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts report CVE-2026-142691, rated up to CVSS 9.2, an unauthenticated file write in Dolibarr's WebDAV file server that could lead to site takeover.",
+      "cves": [
+        "CVE-2026-142691"
+      ],
+      "affected": "Per posts: Dolibarr ERP CRM 8.0.0 through 24.0.4, when the public WebDAV directory is enabled.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say CVE-2026-142691 is an authentication bypass and path traversal in Dolibarr ERP CRM 8.0.0 through 24.0.4 (htdocs/dav/fileserver.php) that lets unauthenticated attackers write files, including PHP, when the public DAV directory setting is on. Scores cited range from 8.1 to 9.2.",
+      "action": "If you run Dolibarr, check whether the public WebDAV directory is enabled and review Dolibarr's advisory for the fixed release before upgrading.",
+      "gaps": "Not confirmed by a primary source: the Dolibarr advisory, CVE record, fixed version and score were not opened this run; posts cite different scores.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dolibarr-142691-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/yuutanman/status/2128296991709147292",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dolibarr-142691-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3q5qds3gr25",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artex-docker-image-backdoor",
+      "product": "ARTEX Docker Hub image (unofficial)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A researcher thread says an impostor Docker Hub image of the ARTEX AI pentesting tool was backdoored, pulled about 8,000 times, and is still referenced by hundreds of repositories.",
+      "cves": [],
+      "affected": "Per posts: the unofficial ARTEX image published by a new Docker Hub account after the original GitHub repo went offline in October 2026; Docker removed it on November 5.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say that after ARTEX's developer pulled the GitHub repo in October 2026, a new Docker Hub account published its own ARTEX image that was backdoored. They say it was pulled about 8,000 times, 62 internet-facing consoles served it out of about 1,645 live ARTEX instances, 637 repositories still pointed at it, Docker removed it on November 5, and no CVE was assigned. Copies already pulled stay backdoored.",
+      "action": "If you use ARTEX, check where your image came from and stop any container built from the unofficial Docker Hub image while you investigate.",
+      "gaps": "Not confirmed by a primary source: the original research report, Docker's removal notice and the image name were not opened this run; figures come from a single thread.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "artex-docker-image-backdoor-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/michabbb/status/2128298003173880231",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "artex-docker-image-backdoor-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/michabbb.bsky.social/post/3n3q4adcibw2d",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-assoc-array-99567",
+      "product": "Linux kernel",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts report public proof-of-concept code for CVE-2026-99567, a local privilege escalation to root in the Linux kernel's assoc_array code, rated CVSS 7.8.",
+      "cves": [
+        "CVE-2026-99567"
+      ],
+      "affected": "Per posts: Linux kernel assoc_array; affected versions and distribution fixes not stated.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say public proof-of-concept code now exists for CVE-2026-99567, a Linux kernel privilege escalation bug in assoc_array rated CVSS 7.8 that gives a local user root.",
+      "action": "Check your distribution's security tracker for CVE-2026-99567 and plan kernel updates for multi-user and container hosts once a fixed package is listed.",
+      "gaps": "Not confirmed by a primary source: the CVE record, kernel fix commit and distribution advisories were not opened this run; the PoC claim comes from one outlet's posts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "linux-kernel-assoc-array-99567-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3q3gbnaht2u",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "linux-kernel-assoc-array-99567-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117719688390289171",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-sctp-53246",
+      "product": "Linux kernel SCTP (Red Hat)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts report CVE-2026-53246, rated CVSS 9.8, a remotely reachable out-of-bounds read in the Linux kernel SCTP stack, fixed in a Red Hat kernel update on December 2.",
+      "cves": [
+        "CVE-2026-53246",
+        "CVE-2026-53224"
+      ],
+      "affected": "Per posts: Linux kernel SCTP implementation on systems running an SCTP listener; Red Hat kernels updated December 2.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say Red Hat shipped a kernel security update on December 2 for two SCTP flaws. They say CVE-2026-53246, rated 9.8, lets a remote attacker with no privileges send a crafted COOKIE_ECHO packet to a listening SCTP server, causing an out-of-bounds read that may corrupt memory; CVE-2026-53224 is the second flaw.",
+      "action": "Check whether any hosts load the SCTP module or run SCTP services, and review Red Hat's errata and your distribution's tracker for CVE-2026-53246 and CVE-2026-53224.",
+      "gaps": "Not confirmed by a primary source: Red Hat's errata, the CVE records and the score were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "linux-sctp-53246-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/_TK_YM_/status/2128303727589359869",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "linux-sctp-53246-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/ll685998568638/status/2128283392341160310",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joinly-mcp-142487",
+      "product": "Joinly MCP server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post reports CVE-2026-142487, rated CVSS 9.3, an unsafe reflection flaw in Joinly's MCP server reachable without authentication.",
+      "cves": [
+        "CVE-2026-142487"
+      ],
+      "affected": "Per a post: Joinly 0.3.2 before 0.5.4.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says CVE-2026-142487, rated CVSS 9.3, is an unsafe reflection vulnerability in the Joinly MCP server in versions 0.3.2 before 0.5.4 that unauthenticated attackers can reach.",
+      "action": "If you run Joinly, check your version and review the project's advisory for the fixed release before upgrading.",
+      "gaps": "Not confirmed by a primary source: the CVE record, project advisory and the 0.5.4 fix come from a single post and were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "joinly-mcp-142487-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stemshop.bsky.social/post/3n3py7hlmty2k",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyberpanel-142505",
+      "product": "CyberPanel",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post reports CVE-2026-142505, rated CVSS 7.1, in CyberPanel, saying exploit code is public and other users' WordPress files and databases can be taken.",
+      "cves": [
+        "CVE-2026-142505"
+      ],
+      "affected": "Per a post: CyberPanel before 3.0.12.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post says CVE-2026-142505, rated CVSS 7.1, lets a CyberPanel user take files and databases from other users' WordPress sites on the same server, that attack code is public, and that 3.0.12 fixes it.",
+      "action": "If you host sites on CyberPanel, check your version and review CyberPanel's release notes for CVE-2026-142505 before upgrading.",
+      "gaps": "Not confirmed by a primary source: the CVE record, CyberPanel release notes and the public-code claim come from a single post and were not opened this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cyberpanel-142505-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/yuutanman/status/2128296899350495279",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "litellm-136539",
       "product": "LiteLLM proxy",
