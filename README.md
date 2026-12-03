@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-02.md) · [Structured data](data/2026-12-02.json)
 
-Coverage: 1–2 December 2026. Updated: 2 Dec 2026 · 6:00 PM PST.
+Coverage: 1–2 December 2026. Updated: 2 Dec 2026 · 8:05 PM PST.
 
 ### Early signals: not yet verified
 
@@ -63,6 +63,8 @@ No items for this audience in this edition.
 - **[Spring AI (Redis semantic cache)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-ai) — Act soon / Update:** Upgrade Spring AI to 2.0.3 or later and define a SemanticCacheScopeResolver that takes the scope from the authenticated user or tenant.
 - **[Wren:AM (Wren Security access management)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-wren-am-142005) — Act soon / Update:** Upgrade Wren:AM to 15.3.1 or later. Until you can, block the legacy JATO pages (/ui/ and the legacy admin console paths) at your reverse proxy or WAF.
 - **[Django (web framework, including GeoDjango)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-django-2026-12-02) — Act soon / Update:** Upgrade Django to 6.1.4 or later, 6.0.11 or later, or 5.2.20 or later on your branch, then clear any caches built by Django's cache middleware or cache\_page().
+- **[Synology MailPlus Server](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-synology-mailplus-server) — Act soon / Update:** Update MailPlus Server to 4.0.1-31663 or later on DSM 7.3, or 4.0.1-21663 or later on DSM 7.2.1 and 7.2.2. Synology lists no mitigation, so update before relying on network restrictions.
+- **[IBM Db2 Mirror for i](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-ibm-db2-mirror-for-i) — Act soon / Update:** Apply the IBM PTF for your release: SJ11954 on IBM i 7.6, SJ11955 on 7.5, or SJ11956 on 7.4.
 - **[Spring LDAP (spring-ldap-test embedded LDAP server)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-ldap-test) — Monitor / Update:** Upgrade spring-ldap-test to 4.1.3 or later (or 4.0.7 or later), and keep embedded test LDAP ports off shared or untrusted networks.
 - **[MikroTik RouterOS (outbound SSH client)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-mikrotik-routeros) — Monitor / Update:** Upgrade RouterOS to 7.25 or later, and until then avoid scripts or admins using /system ssh or ssh-exec from the router with password logins.
 - **[Rapid7 Velociraptor (DFIR server)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-velociraptor-130319) — Monitor / Update:** Upgrade Velociraptor servers to 0.77.4 or later, and review which accounts hold the investigator role until you do.
