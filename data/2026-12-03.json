@@ -1,0 +1,199 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-03",
+  "coverage_start": "2026-12-02",
+  "coverage_end": "2026-12-03",
+  "published_at": "2026-12-03T10:05:30Z",
+  "updated_at": "2026-12-03T10:05:30Z",
+  "corrections": [
+    {
+      "at": "2026-12-03T10:05:30Z",
+      "summary": "First run of the day (2 AM PT): added a verified Act now item for CubeCart GHSA-86w8-pwv3-4vph (exploited in the wild, fixed in 6.8.7) and an early signal for Synology Central Management System critical flaws.",
+      "item_ids": [
+        "cubecart",
+        "synology-cms"
+      ]
+    }
+  ],
+  "featured_item_ids": [
+    "cubecart"
+  ],
+  "items": [
+    {
+      "id": "synology-cms",
+      "product": "Synology Central Management System (DSM package)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say Synology patched eight flaws in its Central Management System package for DSM, led by SQL injection bugs rated CVSS 9.9 that a logged-in remote user could use to read or write files.",
+      "cves": [
+        "CVE-2026-18919",
+        "CVE-2026-19214",
+        "CVE-2026-13660"
+      ],
+      "affected": "Per posts: the Central Management System package for Synology DSM before 3.2.0-1257. Not yet confirmed against Synology's advisory.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts say Synology fixed eight vulnerabilities in the Central Management System package for DSM, including four SQL injection flaws rated CVSS 9.9 (among them CVE-2026-18919 and CVE-2026-19214) and a missing-authorization flaw, CVE-2026-13660, that they say lets remote authenticated users write arbitrary files or cause a denial of service. They point to version 3.2.0-1257 as the fix.",
+      "action": "Check whether any Synology NAS runs the Central Management System package and which version; watch Synology's advisory and apply its update once confirmed.",
+      "gaps": "Not confirmed by a primary source this run: Synology advisory Synology_SA_26_24 was not opened, so the affected and fixed versions come from posts. NVD records published 2026-12-03 for CVE-2026-18919 and CVE-2026-13660 reference that advisory, and their fixed-version lists differ by branch. No exploitation report was reviewed. CISA KEV (catalog 2026.11.30) lists none of these CVEs; FIRST EPSS had no scores for them on 2026-12-03.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-18919",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "synology-cms-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-19214",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "synology-cms-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-13660",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "synology-cms-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "synology-cms-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/icsda.bsky.social/post/3n3qvic2iov2j",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "synology-cms-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n3qyoxe3ie2o",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "synology-cms-post-2",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@NetworkIncidents/117721359915837571",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "synology-cms-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-03T10:00:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cubecart",
+      "product": "CubeCart (self-hosted store software)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CubeCart says a critical flaw that lets an unauthenticated visitor run code on the server was exploited in the wild on 2 December 2026, and 6.8.7 fixes it.",
+      "cves": [],
+      "affected": "CubeCart 6.6.0 up to and including 6.8.6.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "CubeCart",
+          "version": "6.8.7",
+          "platform": null,
+          "branch": "6.8",
+          "cves": [],
+          "source_ids": [
+            "cubecart-ghsa-86w8",
+            "cubecart-687-release"
+          ]
+        }
+      ],
+      "summary": "CubeCart advisory GHSA-86w8-pwv3-4vph describes a critical flaw in how CubeCart 6.6.0 through 6.8.6 reads stored sessions: a visitor who is not logged in can get the server to run their code. CubeCart says it was exploited in the wild on 2 December 2026 against a store on 6.7.5, where the attacker changed store settings, ran commands and left web shells. CubeCart 6.8.7, released 2 December 2026, fixes it along with an SQL injection in storefront search sorting and predictable digital-download keys. No CVE id was listed in the material read.",
+      "action": "Upgrade every CubeCart store to 6.8.7 or later now, then check the store for signs of compromise.",
+      "steps": [
+        "Upgrade to CubeCart 6.8.7 or later using the CubeCart-6.8.7.zip release package; if you are coming from a release older than 6.8.5, follow the 6.8.5 upgrade notes first.",
+        "Check the images/ folder for unexpected PHP files (web shells) and review the store's settings, including the store copyright text, for changes you did not make.",
+        "If you find signs of compromise, treat the server as compromised: rotate admin passwords, database credentials and payment extension keys stored in the store."
+      ],
+      "gaps": "No CVE id was found for GHSA-86w8-pwv3-4vph, so KEV and EPSS do not apply; the advisory's severity is Critical but no numeric CVSS score was read. The rotation step is general incident-response advice, not a CubeCart-listed step. The GitHub release lists 6.8.7 as the newest release as of 2026-12-03T10:00Z.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cubecart-ghsa-86w8"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cubecart-ghsa-86w8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/cubecart/v6/security/advisories/GHSA-86w8-pwv3-4vph",
+          "label": "CubeCart security advisory GHSA-86w8-pwv3-4vph",
+          "checked_at": "2026-12-03T10:02:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "cubecart-687-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/cubecart/v6/releases/tag/6.8.7",
+          "label": "CubeCart 6.8.7 release notes",
+          "checked_at": "2026-12-03T10:01:40Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cubecart-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/CyberDistro93/status/2128377193977774583",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
