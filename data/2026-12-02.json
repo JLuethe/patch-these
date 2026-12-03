@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-03T01:57:35Z",
+  "updated_at": "2026-12-03T02:00:40Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -85,6 +85,14 @@
         "linux-sctp-53246",
         "joinly-mcp-142487",
         "cyberpanel-142505"
+      ]
+    },
+    {
+      "at": "2026-12-03T02:00:40Z",
+      "summary": "Feed wake: added verified Act soon items for Laravel framework CVE-2026-142612 (update to 13.38.0 or 12.74.0 or later) and TastyIgniter PayRegister CVE-2026-69180 (set the Stripe webhook secret; no patched release listed).",
+      "item_ids": [
+        "laravel-framework",
+        "tastyigniter-payregister"
       ]
     }
   ],
@@ -1937,6 +1945,202 @@
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
           "checked_at": "2026-12-02T22:02:18Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laravel-framework",
+      "product": "Laravel framework (laravel/framework)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "GitHub rates GHSA-8h64-cpq2-9h2g (CVE-2026-142612) High (CVSS 3.1 7.5): an unauthenticated denial of service in a very widely used PHP framework, with fixed releases out and no exploitation documented.",
+      "cves": [
+        "CVE-2026-142612"
+      ],
+      "affected": "Composer package laravel/framework 13.0.0 up to (not including) 13.38.0, and all versions before 12.74.0.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "laravel/framework",
+          "version": "13.38.0",
+          "platform": null,
+          "branch": "13.x",
+          "cves": [
+            "CVE-2026-142612"
+          ],
+          "source_ids": [
+            "laravel-ghsa-8h64"
+          ]
+        },
+        {
+          "component": "laravel/framework",
+          "version": "12.74.0",
+          "platform": null,
+          "branch": "12.x",
+          "cves": [
+            "CVE-2026-142612"
+          ],
+          "source_ids": [
+            "laravel-ghsa-8h64"
+          ]
+        }
+      ],
+      "summary": "GitHub advisory GHSA-8h64-cpq2-9h2g (CVE-2026-142612) says a specially crafted JSON request of ordinary size can make a Laravel application use far too much CPU and memory, so an unauthenticated attacker sending a few such requests at once can tie up every PHP worker and take the application offline. Fixed in 13.38.0 and 12.74.0. CISA KEV does not list the CVE and no exploitation is documented.",
+      "action": "Update laravel/framework to 13.38.0 or later on 13.x, or 12.74.0 or later on 12.x; apps on older major versions should move to a fixed 12.x or 13.x release.",
+      "steps": [
+        "Check the installed version with composer show laravel/framework.",
+        "Run composer update laravel/framework to reach 13.38.0 or later (13.x) or 12.74.0 or later (12.x), then redeploy."
+      ],
+      "gaps": "FIRST EPSS had no score for this CVE when checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-142612",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142612",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "laravel-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142612",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "laravel-ghsa-8h64"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "laravel-ghsa-8h64",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-8h64-cpq2-9h2g",
+          "label": "GitHub advisory GHSA-8h64-cpq2-9h2g (Laravel)",
+          "checked_at": "2026-12-03T01:59:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "laravel-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/laravel/framework/releases",
+          "label": "laravel/framework releases (13.45.0 and 12.75.0 newest on 1 Dec)",
+          "checked_at": "2026-12-03T01:59:36Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "laravel-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-03T01:59:36Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tastyigniter-payregister",
+      "product": "TastyIgniter PayRegister extension (Stripe payments)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "priority_reason": "GitHub rates GHSA-v7c9-gjc9-fv7g (CVE-2026-69180) High (CVSS 3.1 8.6): orders can be marked paid without payment when no Stripe webhook secret is set. No patched release is listed, but setting the secret closes the gap.",
+      "cves": [
+        "CVE-2026-69180"
+      ],
+      "affected": "Composer package tastyigniter/ti-ext-payregister 4.0.0 up to (not including) 4.3.1, on stores using the Stripe gateway without a webhook secret configured.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "GitHub advisory GHSA-v7c9-gjc9-fv7g (CVE-2026-69180) says TastyIgniter's PayRegister Stripe gateway accepts webhook payloads without signature verification when the webhook secret is left blank, which is allowed because the field is optional. An unauthenticated attacker can then mark orders as paid without paying. The signature is checked when a secret is configured. GitHub lists no patched release. CISA KEV does not list the CVE and no exploitation is documented.",
+      "action": "If your TastyIgniter store takes Stripe payments, set the Stripe webhook secret for both test and live modes so webhook signatures are verified, and check recent paid orders against your Stripe dashboard.",
+      "gaps": "GitHub's record lists 4.0.0 to before 4.3.1 as affected but names no patched version, so no fixed release is given. FIRST EPSS had no score for this CVE when checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-69180",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-69180",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "tastyigniter-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-69180",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "tastyigniter-ghsa-v7c9"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tastyigniter-ghsa-v7c9",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g",
+          "label": "GitHub advisory GHSA-v7c9-gjc9-fv7g (TastyIgniter PayRegister)",
+          "checked_at": "2026-12-03T01:59:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "tastyigniter-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-03T01:59:36Z",
           "supports": [
             "kev"
           ]

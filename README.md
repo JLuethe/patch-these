@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-02.md) · [Structured data](data/2026-12-02.json)
 
-Coverage: 1–2 December 2026. Updated: 2 Dec 2026 · 5:57 PM PST.
+Coverage: 1–2 December 2026. Updated: 2 Dec 2026 · 6:00 PM PST.
 
 ### Early signals: not yet verified
 
@@ -56,6 +56,8 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[Laravel framework (laravel/framework)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-laravel-framework) — Act soon / Update:** Update laravel/framework to 13.38.0 or later on 13.x, or 12.74.0 or later on 12.x; apps on older major versions should move to a fixed 12.x or 13.x release.
+- **[TastyIgniter PayRegister extension (Stripe payments)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-tastyigniter-payregister) — Act soon / Mitigate:** If your TastyIgniter store takes Stripe payments, set the Stripe webhook secret for both test and live modes so webhook signatures are verified, and check recent paid orders against your Stripe dashboard.
 - **[Atlassian Jira Software Data Center](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-jira-software-data-center) — Act soon / Update:** Upgrade Jira Software Data Center 11.3.12 to 11.3.13 or later and 10.3.26 to 10.3.27 or later; Atlassian recommends moving to the latest release.
 - **[Spring Boot (Actuator and web security)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-boot) — Act soon / Update:** Upgrade Spring Boot to 4.1.3 or later (or 4.0.10 or later on the 4.0 line); 3.5, 3.4 and 2.7 fixes are Enterprise Support releases.
 - **[Spring AI (Redis semantic cache)](https://jluethe.github.io/patch-these/digests/2026-12-02/#item-spring-ai) — Act soon / Update:** Upgrade Spring AI to 2.0.3 or later and define a SemanticCacheScopeResolver that takes the scope from the authenticated user or tenant.
