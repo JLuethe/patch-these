@@ -13,11 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-03.md) · [Structured data](data/2026-12-03.json)
 
-Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 2:05 AM PST.
+Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 4:03 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. [Synology Central Management System (DSM package)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-synology-cms):** Check whether any Synology NAS runs the Central Management System package and which version; watch Synology's advisory and apply its update once confirmed. Source: [Discussed on Bluesky](https://bsky.app/profile/icsda.bsky.social/post/3n3qvic2iov2j) · [Discussed on Bluesky](https://bsky.app/profile/thehackerwire.bsky.social/post/3n3qyoxe3ie2o).
+- **Not yet verified. [Apache Knox (gateway)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-knox):** Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed. Source: [Discussed on X](https://x.com/vulnipulse/status/2128459003818807641) · [Discussed on X](https://x.com/vulnipulse/status/2128458992183882158).
 
 ### For everyone
 
@@ -26,6 +27,7 @@ No items for this audience in this edition.
 ### For app and server owners
 
 - **[CubeCart (self-hosted store software)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-cubecart) — Act now / Update:** Upgrade every CubeCart store to 6.8.7 or later now, then check the store for signs of compromise.
+- **[Mastodon (self-hosted server)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-mastodon-server) — Act soon / Update:** Upgrade Mastodon servers to 5.0.0, 4.7.7, 4.6.13, 4.5.23 or 4.4.30 or a later release on the same branch.
 
 <!-- END GENERATED EDITION -->
 

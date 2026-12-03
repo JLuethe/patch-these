@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-03T10:05:30Z",
+  "updated_at": "2026-12-03T12:03:30Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -12,6 +12,14 @@
       "item_ids": [
         "cubecart",
         "synology-cms"
+      ]
+    },
+    {
+      "at": "2026-12-03T12:03:30Z",
+      "summary": "4 AM PT run: added a verified Act soon item for the Mastodon LD-Signature forgery fix (GHSA-5j82-r5fw-73xp; 5.0.0, 4.7.7, 4.6.13, 4.5.23, 4.4.30) and an early signal for critical Apache Knox CVEs.",
+      "item_ids": [
+        "mastodon-server",
+        "apache-knox"
       ]
     }
   ],
@@ -115,6 +123,100 @@
       ]
     },
     {
+      "id": "apache-knox",
+      "product": "Apache Knox (gateway)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say Apache published several critical Apache Knox CVEs at once, including missing authorization, Admin API path traversal and LDAP injection flaws.",
+      "cves": [
+        "CVE-2026-93874",
+        "CVE-2026-93913",
+        "CVE-2026-134625",
+        "CVE-2026-97633"
+      ],
+      "affected": "Per posts: Apache Knox; affected and fixed versions were not given in the posts read.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Automated posts relaying Apache advisories say Apache published six new Apache Knox CVEs, rating as critical CVE-2026-93874 and CVE-2026-93913 (missing authorization in KnoxToken), CVE-2026-134625 (path traversal in the Admin API) and CVE-2026-97633 (LDAP injection in KnoxLdapRealm).",
+      "action": "Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed.",
+      "gaps": "Not confirmed by a primary source this run: the Apache announcement was not found or opened, NVD had no record yet for CVE-2026-93874 or CVE-2026-134625, and affected and fixed versions are unknown. No exploitation report was reviewed. CISA KEV (catalog 2026.11.30) lists none of these CVEs; FIRST EPSS had no scores for them on 2026-12-03.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-93874",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-knox-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93913",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-knox-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-134625",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-knox-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-97633",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "apache-knox-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apache-knox-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/vulnipulse/status/2128459003818807641",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-knox-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/vulnipulse/status/2128458992183882158",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-knox-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
+          "checked_at": "2026-12-03T12:01:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
       "id": "cubecart",
       "product": "CubeCart (self-hosted store software)",
       "audience": "applications_and_servers",
@@ -188,6 +290,121 @@
           "kind": "social_report",
           "url": "https://x.com/CyberDistro93/status/2128377193977774583",
           "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mastodon-server",
+      "product": "Mastodon (self-hosted server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Mastodon rates this signature-verification bypass Critical: it lets a remote server impersonate users on other Mastodon servers, and fixed releases are out on every supported branch.",
+      "cves": [],
+      "affected": "Mastodon before 4.4.30, 4.5.0 before 4.5.23, 4.6.0 before 4.6.13, 4.7.0 before 4.7.7, 4.8.0 pre-releases before 5.0.0, and 5.1.0-alpha.1.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Mastodon",
+          "version": "5.0.0",
+          "platform": null,
+          "branch": "5.0",
+          "cves": [],
+          "source_ids": [
+            "mastodon-ghsa-5j82"
+          ]
+        },
+        {
+          "component": "Mastodon",
+          "version": "4.7.7",
+          "platform": null,
+          "branch": "4.7",
+          "cves": [],
+          "source_ids": [
+            "mastodon-ghsa-5j82",
+            "mastodon-477-release"
+          ]
+        },
+        {
+          "component": "Mastodon",
+          "version": "4.6.13",
+          "platform": null,
+          "branch": "4.6",
+          "cves": [],
+          "source_ids": [
+            "mastodon-ghsa-5j82"
+          ]
+        },
+        {
+          "component": "Mastodon",
+          "version": "4.5.23",
+          "platform": null,
+          "branch": "4.5",
+          "cves": [],
+          "source_ids": [
+            "mastodon-ghsa-5j82"
+          ]
+        },
+        {
+          "component": "Mastodon",
+          "version": "4.4.30",
+          "platform": null,
+          "branch": "4.4",
+          "cves": [],
+          "source_ids": [
+            "mastodon-ghsa-5j82"
+          ]
+        }
+      ],
+      "summary": "Mastodon advisory GHSA-5j82-r5fw-73xp, published 2 December 2026 and rated Critical, describes a Linked Data signature verification bypass: any server that holds one signed activity from a user can get other Mastodon servers to accept forged activities as coming from that user, including posting, editing posts, following, moving followers and adding a key to the account. Mastodon released 5.0.0, 4.7.7, 4.6.13, 4.5.23 and 4.4.30 with the fix. The advisory lists no CVE id, and no exploitation report was found.",
+      "action": "Upgrade Mastodon servers to 5.0.0, 4.7.7, 4.6.13, 4.5.23 or 4.4.30 or a later release on the same branch.",
+      "steps": [
+        "Upgrade to the fixed release for your branch (5.0.0, 4.7.7, 4.6.13, 4.5.23 or 4.4.30) or later; 5.0.0 is a major release with its own upgrade notes (asset recompilation, streaming server restart and database steps), so read them before moving to it."
+      ],
+      "gaps": "No CVE id, so KEV and EPSS do not apply; no numeric CVSS score was read. Only the 4.7.7 release notes and the advisory were read; the 4.5.23 and 4.4.30 release pages were not opened. No exploitation report was reviewed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mastodon-ghsa-5j82",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mastodon/mastodon/security/advisories/GHSA-5j82-r5fw-73xp",
+          "label": "Mastodon security advisory GHSA-5j82-r5fw-73xp",
+          "checked_at": "2026-12-03T12:00:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mastodon-477-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mastodon/mastodon/releases/tag/v4.7.7",
+          "label": "Mastodon v4.7.7 release notes",
+          "checked_at": "2026-12-03T11:59:50Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mastodon-server-post-0",
+          "kind": "social_report",
+          "url": "https://social.taupehat.com/@me/117721082485306676",
+          "label": "Discussed on Mastodon",
           "checked_at": null,
           "supports": [
             "summary"
