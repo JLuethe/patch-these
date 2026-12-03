@@ -47,7 +47,9 @@ Usage:
   python scripts/social_collect.py spend --calls N [--reason TEXT]
 
 The Mastodon token (MASTODON_TOKEN) is read-only, sent only to mastodon.social,
-and never printed.
+and never printed. If the environment variable is missing, the collector uses
+the copy saved in the state directory (mastodon-token, mode 600, outside the
+repository). When the environment variable is present, it refreshes that copy.
 """
 # SPDX-License-Identifier: MIT
 from __future__ import annotations
@@ -121,6 +123,53 @@ def parse_time(value: str | None) -> datetime | None:
 
 def state_dir() -> Path:
     return Path(os.environ.get("PT_STATE_DIR") or DEFAULT_STATE_DIR)
+
+
+MASTODON_TOKEN_FILE = "mastodon-token"
+
+
+def _clean_token(value: str | None) -> str | None:
+    if value is None:
+        return None
+    value = value.strip()
+    if not value or any(char.isspace() for char in value):
+        return None
+    return value
+
+
+def mastodon_token_path() -> Path:
+    """Saved copy outside the repository, so a run without MASTODON_TOKEN can still search."""
+    return state_dir() / MASTODON_TOKEN_FILE
+
+
+def remember_mastodon_token(token: str) -> None:
+    """Keep a mode-600 copy of the environment token. Never print it."""
+    path = mastodon_token_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        os.write(fd, (token + "\n").encode("utf-8"))
+    finally:
+        os.close(fd)
+    os.chmod(path, 0o600)
+
+
+def load_mastodon_token(*, remember: bool = True) -> str | None:
+    """MASTODON_TOKEN from the environment, else the saved copy in the state directory."""
+    env = _clean_token(os.environ.get("MASTODON_TOKEN"))
+    if env:
+        if remember:
+            try:
+                remember_mastodon_token(env)
+            except OSError:
+                pass
+        return env
+    path = mastodon_token_path()
+    try:
+        saved = path.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    return _clean_token(saved)
 
 
 def read_json(path: Path, default):
@@ -535,7 +584,7 @@ def collect(platforms: set[str], since: datetime | None = None, dry_run: bool = 
     account_cache = read_json(cache_path, {})
     now = now or utcnow()
     started = iso(now)
-    token = os.environ.get("MASTODON_TOKEN") or None
+    token = load_mastodon_token(remember=not dry_run)
     rules = queries["rules"]
     query_list = build_queries(queries, watchlist, lambda qid: window_start(checkpoints, qid, now, rules, since),
                                token, account_cache, platforms)

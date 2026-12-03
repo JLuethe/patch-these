@@ -180,9 +180,26 @@ def test_the_mastodon_token_only_goes_to_mastodon_social_and_is_never_printed(ne
     sent = {host for host, token in network.calls if token}
     assert sent == {"mastodon.social"}
     for path in tmp_path.iterdir():
+        if path.name == sc.MASTODON_TOKEN_FILE:
+            continue
         assert "secret-token-value" not in path.read_text()
+    saved = tmp_path / sc.MASTODON_TOKEN_FILE
+    assert saved.read_text().strip() == "secret-token-value"
+    assert saved.stat().st_mode & 0o777 == 0o600
     out = capsys.readouterr()
     assert "secret-token-value" not in out.out + out.err
+
+
+def test_saved_mastodon_token_is_used_when_the_environment_variable_is_missing(network, tmp_path, monkeypatch):
+    token_file = tmp_path / sc.MASTODON_TOKEN_FILE
+    token_file.write_text("saved-mastodon-token\n")
+    token_file.chmod(0o600)
+    monkeypatch.delenv("MASTODON_TOKEN")
+    report = sc.collect({"mastodon"}, pause=0, now=NOW)
+    states = {row["id"]: row["state"] for row in report["queries"]}
+    assert "mastodon.social:search" not in states or states["mastodon.social:search"] != "failed"
+    assert any(host == "mastodon.social" and token == "saved-mastodon-token" for host, token in network.calls)
+    assert not any(host != "mastodon.social" and token for host, token in network.calls)
 
 
 def test_without_a_token_search_is_reported_failed_and_tags_still_run(network, monkeypatch):
