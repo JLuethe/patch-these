@@ -103,6 +103,13 @@ class FakeNetwork:
         parts = urlsplit(url)
         self.calls.append((parts.hostname, token))
         params = parse_qs(parts.query)
+
+        def timeline(rows):
+            if params.get("max_id"):
+                rows = [row for row in rows if int(row["id"]) < int(params["max_id"][0])]
+            if params.get("since_id"):
+                rows = [row for row in rows if int(row["id"]) > int(params["since_id"][0])]
+            return rows[:int(params.get("limit", [40])[0])]
         if parts.hostname == "api.bsky.app":
             term = params["q"][0]
             if term == "SSRF":
@@ -120,12 +127,12 @@ class FakeNetwork:
         if parts.path.endswith("/accounts/lookup"):
             return {"id": "77"}
         if "/accounts/77/statuses" in parts.path:
-            return [masto(parts.hostname, "watcher", 900, 25, "no keyword here")]
+            return timeline([masto(parts.hostname, "watcher", 900, 25, "no keyword here")])
         if parts.path.startswith("/api/v1/timelines/public"):
-            return [masto(parts.hostname, "a", 3, 5, "lunch"), masto(parts.hostname, "b", 2, 6, "path traversal in Bar"),
-                    masto(parts.hostname, "c", 1, 7, "see CVE-2026-55")]
+            return timeline([masto(parts.hostname, "a", 3, 5, "lunch"), masto(parts.hostname, "b", 2, 6, "path traversal in Bar"),
+                             masto(parts.hostname, "c", 1, 7, "see CVE-2026-55")])
         if parts.path.startswith("/api/v1/timelines/tag/"):
-            return [masto(parts.hostname, "t", 10, 8, "tagged"), masto(parts.hostname, "bot", 9, 9, "bot post", bot=True)]
+            return timeline([masto(parts.hostname, "t", 10, 8, "tagged"), masto(parts.hostname, "bot", 9, 9, "bot post", bot=True)])
         if parts.path == "/api/v2/search":
             return {"statuses": []}
         raise AssertionError(url)
@@ -172,7 +179,7 @@ def test_collect_writes_candidates_report_and_checkpoints(network, tmp_path, cap
     later = NOW + timedelta(hours=4)
     rules = json.loads((sc.ROOT / "social" / "queries.json").read_text())["rules"]
     assert sc.window_start(checkpoints, "bluesky:auth:auth-bypass", later, rules) == NOW - timedelta(minutes=10)
-    assert sc.window_start(checkpoints, "bluesky:file_request:ssrf", later, rules) == later - timedelta(hours=4)
+    assert sc.window_start(checkpoints, "bluesky:file_request:ssrf", later, rules) == NOW - timedelta(hours=4), "a first failure pins the original unread start"
 
 
 def test_the_mastodon_token_only_goes_to_mastodon_social_and_is_never_printed(network, tmp_path, capsys):
@@ -247,7 +254,7 @@ def test_x_plan_and_record_share_the_report_and_checkpoints(network, tmp_path):
     assert checkpoints["x:auth"]["checkpoint"] == sc.iso(NOW), "the checkpoint is the run start"
     assert "checkpoint" not in checkpoints["x:zero_day"]
     replan = {row["id"]: row for row in sc.x_plan(now=NOW + timedelta(hours=4))}
-    assert replan["x:auth"]["start_time"] == t(10) and replan["x:zero_day"]["start_time"] == sc.iso(NOW)
+    assert replan["x:auth"]["start_time"] == t(10) and replan["x:zero_day"]["start_time"] == t(240)
     gap = replan["x:catchup@backfill"]
     assert gap["start_time"] == t(240) and gap["end_time"] == t(200) and gap["backfill"], "the unread part of catchup is read back"
     sc.record(record_args(id="x:catchup@backfill", state="ok", pages=2, posts=30, family="catchup", end_time=t(200),
@@ -266,7 +273,7 @@ def test_x_plan_is_trimmed_to_the_daily_ledger(network, tmp_path):
     sc.x_spend(10, "wake", NOW)
     assert sum(row["max_pages"] for row in sc.x_plan(now=NOW)) == 0, "scans stop at daily_cap - daily_reserve"
     assert sc.x_used_today(NOW + timedelta(days=1)) == 0, "the ledger follows X's UTC day"
-    assert sc.x_sync(remaining=900, daily_limit=1000, now=NOW) == 100
+    assert sc.x_sync(remaining=900, daily_limit=1000, now=NOW) == 740, "a stale provider response cannot erase reserved usage"
 
 
 def test_trim_pages_cuts_backfill_first_then_the_largest_budgets():
@@ -296,7 +303,7 @@ def test_an_incomplete_query_keeps_its_unread_gap_and_backfills_it():
             "oldest_reached": t(239)}
     assert not sc.update_checkpoints(cps, [done], sc.iso(later))[row["id"]].get("gaps")
     stale = sc.update_checkpoints(cps, [], sc.iso(NOW + timedelta(hours=20)), gap_max_hours=12)
-    assert not sc.pending_gaps(stale, row["id"], NOW + timedelta(hours=20), rules), "gaps older than gap_max_hours are dropped"
+    assert sc.pending_gaps(stale, row["id"], NOW + timedelta(hours=20), rules) == [{"start": t(240), "end": t(200)}], "old gaps remain recoverable"
 
 
 def test_backfill_reads_only_inside_the_gap():
@@ -313,9 +320,228 @@ def test_backfill_reads_only_inside_the_gap():
 def test_mastodon_search_only_asks_for_posts_after_the_checkpoint(monkeypatch):
     urls = []
     monkeypatch.setattr(sc, "http_get", lambda url, token=None: urls.append(url) or {"statuses": []})
-    sc.mastodon_search("mastodon.social", "CVE", 20, "tok", NOW - timedelta(hours=2))(None)
-    min_id = int(parse_qs(urlsplit(urls[0]).query)["min_id"][0])
-    assert abs((min_id >> 16) / 1000 - (NOW - timedelta(hours=2)).timestamp()) < 1
+    sc.mastodon_search("mastodon.social", "CVE", 20, "tok", NOW - timedelta(hours=2), NOW)(None)
+    params = parse_qs(urlsplit(urls[0]).query)
+    assert "min_id" not in params, "status IDs are opaque and server-local"
+    assert params["q"] == ["CVE after:2026-11-27T15:59:59Z before:2026-11-27T18:00:01Z"]
+
+
+def test_filtered_empty_page_does_not_hide_later_posts():
+    skipped = dict(bsky("a.b", "pin", 10), reason={"$type": "reasonPin"})
+    result = sc.run_query(query([[skipped], [bsky("a.b", "lead", 20)]]), SINCE)
+    assert result.row["pages"] == 2 and result.row["state"] == "ok"
+    assert len(result.kept) == 1 and result.kept[0][0].url.endswith("/lead")
+
+
+def test_short_author_feed_page_follows_the_server_cursor(monkeypatch):
+    def fake(url, token=None):
+        if "cursor=" not in url:
+            return {"feed": [], "cursor": "next-page"}
+        return {"feed": [{"post": bsky("a.b", "lead", 20)}]}
+    monkeypatch.setattr(sc, "http_get", fake)
+    q = sc.Query("watch", "bluesky", "watchlist", "a.b", 3, sc.bluesky_author("a.b", 100, "posts_no_replies"))
+    out = sc.run_query(q, SINCE)
+    assert out.row["pages"] == 2 and out.row["kept"] == 1
+
+
+def test_relevance_search_does_not_claim_coverage_after_an_old_hit():
+    q = query([[bsky("a.b", "old", 300)], [bsky("a.b", "new", 20)]])
+    q.chronological = False
+    q.window_end = NOW
+    out = sc.run_query(q, SINCE)
+    assert out.row["pages"] == 2 and out.row["kept"] == 1
+    q.max_pages = 1
+    partial = sc.run_query(q, SINCE)
+    assert partial.row["state"] == "incomplete"
+    checkpoint = sc.update_checkpoints({}, [partial.row], sc.iso(NOW))[q.id]
+    assert checkpoint["gaps"] == [{"start": sc.iso(SINCE), "end": sc.iso(NOW), "cursor": 1}]
+    q.initial_cursor = 1
+    resumed = sc.run_query(q, SINCE)
+    assert resumed.row["state"] == "ok" and resumed.row["kept"] == 1
+
+
+def test_cursor_stall_keeps_window_incomplete():
+    q = sc.Query("q", "bluesky", "watchlist", "a.b", 4, lambda cursor: ([], "same"), window_end=NOW)
+    result = sc.run_query(q, SINCE)
+    assert result.row["state"] == "incomplete"
+    assert result.row["pages"] == 2
+    assert result.row["error"] == "pagination cursor did not advance"
+    assert sc.update_checkpoints({}, [result.row], sc.iso(NOW))["q"]["gaps"]
+
+
+def test_first_failure_cannot_slide_away_the_initial_window():
+    row = {"id": "new-query", "state": "failed", "window_start": t(240)}
+    checkpoint = sc.update_checkpoints({}, [row], sc.iso(NOW))
+    rules = {"default_lookback_hours": 4, "overlap_minutes": 10}
+    assert sc.window_start(checkpoint, row["id"], NOW + timedelta(hours=20), rules) == SINCE
+    assert checkpoint[row["id"]]["failed_window_start"] == t(240)
+
+
+@pytest.mark.parametrize("minutes_ago", [20, 240])
+def test_full_bluesky_timestamp_boundary_stays_incomplete(monkeypatch, minutes_ago):
+    # Two posts sharing the cutoff may be only a subset of all posts at that
+    # instant. Returning the same full page cannot prove that it is exhausted.
+    raw = [bsky("a.b", "one", minutes_ago), bsky("a.b", "two", minutes_ago)]
+    monkeypatch.setattr(sc, "http_get", lambda url, token=None: {"posts": raw})
+    q = sc.Query("bluesky:auth", "bluesky", "search", "auth bypass", 4,
+                 sc.bluesky_search("auth bypass", SINCE, 2), window_end=NOW)
+    outcome = sc.run_query(q, SINCE)
+    assert outcome.row["state"] == "incomplete"
+    assert "time pagination did not advance" in outcome.row["error"]
+    saved = sc.update_checkpoints({}, [outcome.row], sc.iso(NOW))[q.id]["gaps"]
+    assert saved == [{"start": sc.iso(SINCE), "end": sc.iso(NOW)}]
+
+
+def test_gap_boundaries_keep_subsecond_precision():
+    boundary = NOW - timedelta(seconds=1, microseconds=123456)
+    row = {"id": "bluesky:q", "state": "incomplete", "window_start": t(240),
+           "oldest_reached": boundary.isoformat()}
+    gap = sc.unread_gap(row)
+    assert sc.parse_time(gap["end"]) == boundary
+
+
+def test_native_mastodon_short_pages_and_late_arrivals_use_real_ids(monkeypatch):
+    calls = []
+
+    def fake(url, token=None):
+        params = parse_qs(urlsplit(url).query)
+        calls.append(params)
+        assert params["since_id"] == ["saved-native-id"]
+        cursor = params.get("max_id", [None])[0]
+        if cursor is None:
+            return [masto("m.s", "late", "opaque-new", 300, "late-federated RCE observation")]
+        if cursor == "opaque-new":
+            return [masto("m.s", "recent", "opaque-mid", 10, "new auth bypass")]
+        assert cursor == "opaque-mid"
+        return []
+
+    monkeypatch.setattr(sc, "http_get", fake)
+    q = sc.Query("m.s:tag:rce", "mastodon", "tag", "#rce", 3,
+                 sc.mastodon_timeline("https://m.s/api/v1/timelines/tag/rce", 40, since_id="saved-native-id"),
+                 window_end=NOW, chronological=False, resume_cursor=True,
+                 native_timeline=True, native_since_id="saved-native-id")
+    outcome = sc.run_query(q, SINCE)
+    assert outcome.row["state"] == "ok" and outcome.row["pages"] == 3
+    assert [post.author for post, _ in outcome.kept] == ["late", "recent"]
+    assert outcome.row["high_water_id"] == "opaque-new"
+    assert [call.get("max_id") for call in calls] == [None, ["opaque-new"], ["opaque-mid"]]
+
+
+def test_native_gap_resumes_original_since_id_and_does_not_roll_back_high_water(monkeypatch):
+    calls = []
+
+    def fake(url, token=None):
+        params = parse_qs(urlsplit(url).query)
+        calls.append(params)
+        cursor = params.get("max_id", [None])[0]
+        if cursor is None:
+            return [masto("m.s", "new", "head-id", 10)]
+        if cursor == "head-id":
+            return [masto("m.s", "missed", "middle-id", 20)]
+        return []
+
+    monkeypatch.setattr(sc, "http_get", fake)
+    fetch = sc.mastodon_timeline("https://m.s/api/v1/timelines/tag/rce", 40, since_id="old-water-id")
+    q = sc.Query("m.s:tag:rce", "mastodon", "tag", "#rce", 1, fetch,
+                 window_end=NOW, chronological=False, resume_cursor=True,
+                 native_timeline=True, native_since_id="old-water-id", fingerprint="original-query")
+    first = sc.run_query(q, SINCE)
+    checkpoints = sc.update_checkpoints({}, [first.row], sc.iso(NOW))
+    gap, = checkpoints[q.id]["gaps"]
+    assert checkpoints[q.id]["high_water_id"] == "head-id"
+    assert gap["cursor"] == "head-id" and gap["since_id"] == "old-water-id"
+    resumed = sc.Query(q.id + sc.BACKFILL, "mastodon", "tag", "#rce", 2,
+                       sc.mastodon_timeline("https://m.s/api/v1/timelines/tag/rce", 40, since_id=gap["since_id"]),
+                       backfill=True, window_end=NOW, chronological=False, initial_cursor=gap["cursor"],
+                       resume_cursor=True, native_timeline=True, native_since_id=gap["since_id"],
+                       fingerprint="original-query")
+    outcome = sc.run_query(resumed, SINCE)
+    assert outcome.row["state"] == "ok" and outcome.kept[0][0].author == "missed"
+    updated = sc.update_checkpoints(checkpoints, [outcome.row], sc.iso(NOW + timedelta(hours=2)))[q.id]
+    assert not updated.get("gaps") and updated["high_water_id"] == "head-id"
+    assert all(call["since_id"] == ["old-water-id"] for call in calls)
+
+
+def author_only_config():
+    queries = {"rules": {"page_ceiling": 12, "default_lookback_hours": 4, "overlap_minutes": 10,
+                         "backfill_pages": 2, "gap_max_hours": 12},
+               "families": {}, "bluesky": {"families": [], "max_pages": {"default": 1}, "limit": 2},
+               "mastodon": {"instances": {}, "skip_bot_accounts": True}}
+    watchlist = {"bluesky": {"accounts": [{"handle": "a.b"}], "max_pages": 1, "limit": 2, "filter": "posts_no_replies"},
+                 "mastodon": {"accounts": [], "max_pages": 1, "limit": 40}}
+    return queries, watchlist
+
+
+def test_watchlist_cursor_backfill_preserves_full_text_and_unknown_source_time(tmp_path, monkeypatch):
+    monkeypatch.setenv("PT_STATE_DIR", str(tmp_path))
+    monkeypatch.delenv("MASTODON_TOKEN", raising=False)
+    config = author_only_config()
+    monkeypatch.setattr(sc, "load_config", lambda root: config)
+    calls = []
+    long_text = "Detailed vulnerability observation. " * 25 + "No CVE assigned in this report."
+
+    def fake(url, token=None):
+        params = parse_qs(urlsplit(url).query)
+        calls.append(params)
+        if not params.get("cursor"):
+            return {"feed": [{"post": bsky("a.b", "first", 10)}, {"post": bsky("a.b", "second", 15)}], "cursor": "opaque-author-cursor"}
+        assert params["cursor"] == ["opaque-author-cursor"]
+        missed = bsky("a.b", "missed", 200, long_text)
+        del missed["record"]["createdAt"]
+        return {"feed": [{"post": missed}]}
+
+    monkeypatch.setattr(sc, "http_get", fake)
+    first = sc.collect({"bluesky"}, pause=0, now=NOW)
+    assert first["queries"][0]["state"] == "incomplete"
+    second = sc.collect({"bluesky"}, pause=0, now=NOW + timedelta(hours=2))
+    backfill, = [row for row in second["queries"] if row.get("backfill")]
+    assert backfill["watchlist"] and backfill["state"] == "ok"
+    missed, = [row for row in json.loads((tmp_path / "social-candidates.json").read_text()) if row["url"].endswith("/missed")]
+    assert missed["text"] == long_text
+    assert missed["source_created_at"] is None and missed["created_at"] == t(200)
+    assert calls[-1]["cursor"] == ["opaque-author-cursor"]
+    assert not json.loads((tmp_path / "social-checkpoints.json").read_text())["bluesky:watch:a.b"].get("gaps")
+
+
+def test_changed_query_filter_replays_gap_instead_of_reusing_its_cursor(tmp_path, monkeypatch):
+    monkeypatch.setenv("PT_STATE_DIR", str(tmp_path))
+    monkeypatch.delenv("MASTODON_TOKEN", raising=False)
+    config = author_only_config()
+    monkeypatch.setattr(sc, "load_config", lambda root: config)
+    calls = []
+
+    def fake(url, token=None):
+        params = parse_qs(urlsplit(url).query)
+        calls.append(params)
+        return {"feed": [{"post": bsky("a.b", "first", 10)}, {"post": bsky("a.b", "second", 15)}], "cursor": "old-cursor"}
+
+    monkeypatch.setattr(sc, "http_get", fake)
+    sc.collect({"bluesky"}, pause=0, now=NOW)
+    config[1]["bluesky"]["filter"] = "posts_with_replies"
+    sc.collect({"bluesky"}, pause=0, now=NOW + timedelta(hours=2))
+    assert len(calls) == 3
+    assert calls[-1]["filter"] == ["posts_with_replies"] and "cursor" not in calls[-1]
+
+
+def test_backlog_age_is_reported_without_erasing_the_window():
+    initial_gap = {"start": t(1500), "end": t(1450), "cursor": "opaque", "since_id": "baseline"}
+    checkpoints = {"q": {"gaps": [initial_gap]}}
+    updated = sc.update_checkpoints(checkpoints, [{"id": "q", "state": "empty", "window_start": t(240)}], sc.iso(NOW))["q"]
+    assert updated["gaps"] == [initial_gap] and updated["stale_gap_count"] == 1
+
+
+def test_more_than_three_unread_windows_are_retained_oldest_first():
+    gaps = [{"start": t(100 + i * 10), "end": t(90 + i * 10)} for i in range(6)]
+    saved = sc.prune_gaps(gaps, NOW, 12)
+    assert len(saved) == 6
+    assert saved[0] == gaps[-1]
+
+
+def test_prepaid_x_record_does_not_double_charge(network, tmp_path):
+    sc.budget_ledger.sync(1000, 1000, NOW)
+    sc.budget_ledger.reserve(2, "scan", NOW)
+    sc.record(record_args(pages=2, prepaid=True), now=NOW)
+    assert sc.x_used_today(NOW) == 2
 
 
 def test_denylisted_authors_are_dropped_from_catchup_but_watchlist_bots_are_kept(network, tmp_path):

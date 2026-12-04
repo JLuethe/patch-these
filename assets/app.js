@@ -64,6 +64,7 @@
   const clearButton = document.getElementById("clear-filters");
   const resultCount = document.getElementById("result-count");
   const noResults = document.getElementById("no-results");
+  const noResultsMessage = document.getElementById("no-results-message");
   const status = document.getElementById("watchlist-status");
   const savedCount = document.getElementById("saved-count");
   if (!search || !audience || !urgency || !savedOnlyButton || !clearButton) return;
@@ -158,11 +159,11 @@
     if (resultCount) resultCount.textContent = `${visible} of ${cards.length} ${cards.length === 1 ? "item" : "items"} shown`;
     if (noResults) {
       noResults.hidden = visible !== 0;
-      noResults.textContent = savedOnly && saved.size === 0
+      (noResultsMessage || noResults).textContent = savedOnly && saved.size === 0
         ? "No saved products yet. Turn off Saved products, then choose Save product on the products you want to follow."
         : savedOnly
           ? "No saved products match these filters. Try clearing your search or showing all products."
-          : "No items match these filters. Try another product name or clear the filters.";
+          : "No items in this edition match these filters. Try another product name or clear the filters.";
     }
     updateSavedButtons();
     if (syncUrl) updateUrl();
@@ -212,6 +213,18 @@
     render();
     search.focus();
   });
+
+  // Reveal an urgent summary's target before the browser follows the anchor.
+  // This also handles clicking the same hash again, which emits no hashchange.
+  for (const link of document.querySelectorAll('a[href^="#item-"]')) {
+    link.addEventListener("click", () => {
+      const card = document.getElementById(link.getAttribute("href").slice(1));
+      if (!card || !card.classList.contains("briefing-item") || matches(card)) return;
+      resetFilters();
+      render();
+      announce("Filters cleared to show the linked item.");
+    });
+  }
 
   for (const button of document.querySelectorAll(".watch-button[data-watch-id]")) {
     button.addEventListener("click", () => {

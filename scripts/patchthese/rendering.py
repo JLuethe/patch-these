@@ -48,6 +48,17 @@ def source_refs(item: dict, ids: list[str]) -> str:
     return " · ".join(source_link(sources[sid]) for sid in ids)
 
 
+def unique_sources(sources: list[dict]) -> list[dict]:
+    """Multiple evidence records can point to the same advisory URL."""
+    seen = set()
+    result = []
+    for source in sources:
+        if source["url"] not in seen:
+            seen.add(source["url"])
+            result.append(source)
+    return result
+
+
 def urgency(item: dict) -> str:
     return f'<span class="urgency urgency--{item["priority"]}">{PRIORITIES[item["priority"]]}</span>'
 
@@ -114,11 +125,13 @@ def item_card(item: dict, digest_date: str, site_url: str, *, interactive: bool 
     product = escape(item["product"])
     item_id = escape(item["id"])
     search = " ".join([item["product"], item["summary"], item["action"], *item.get("steps", []), item["affected"] or "", *item["cves"]])
-    primary = [source for source in item["sources"] if source["kind"] != "social_report"]
-    # An early signal may rest on a single post; never hide its only source.
-    shown = primary[:2] or item["sources"][:2]
+    primary = unique_sources([source for source in item["sources"] if source["kind"] != "social_report"])
+    # A KEV/EPSS lookup is not confirmation of a social claim. Keep discovery
+    # posts visible on unverified cards even when reference checks are present.
+    social = unique_sources([source for source in item["sources"] if source["kind"] == "social_report"])
+    shown = unique_sources(social[:2] + primary[:2]) if is_early_signal(item) else (primary[:2] or social[:2])
     links = " · ".join(source_link(source) for source in shown) or "Source details below"
-    checked = [source["checked_at"] for source in primary if source["checked_at"]]
+    checked = [source["checked_at"] for source in item["sources"] if source["kind"] != "social_report" and source["checked_at"]]
     check_label = f'Latest source check: {human_time_both(max(checked, key=timestamp))}' if checked else "Source check time not recorded"
     labels = []
     exploitation = exploitation_label(item)
@@ -169,6 +182,7 @@ def page(title: str, body: str, site_url: str, path: str, *, description: str = 
 <link rel="alternate" type="application/atom+xml" title="patch-these — apps and servers" href="{href('feeds/operators.xml')}">
 <link rel="alternate" type="application/atom+xml" title="patch-these — Act now only" href="{href('feeds/act-now.xml')}">
 <link rel="alternate" type="application/atom+xml" title="patch-these — every item" href="{href('feeds/items.xml')}">
+<link rel="alternate" type="application/atom+xml" title="patch-these — early signals" href="{href('feeds/early-signals.xml')}">
 <link rel="alternate" type="application/feed+json" title="patch-these — every item (JSON Feed)" href="{href('feed.json')}">
 <meta property="og:type" content="{'article' if edition else 'website'}"><meta property="og:site_name" content="patch-these">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(url)}">
@@ -179,12 +193,12 @@ def page(title: str, body: str, site_url: str, path: str, *, description: str = 
 <body class="{escape(body_class)}"{dates}><a class="skip" href="#main">Skip to content</a>
 <div class="wrap"><header class="site-header"><div class="header-top"><div class="brand"><a class="wordmark" href="{href('')}">patch-these</a><p class="byline">By <a href="https://github.com/JLuethe">John Luethe</a></p></div><nav class="main-nav" aria-label="Main"><a href="{href('archive/')}">Archive</a><span aria-hidden="true">·</span><a href="{href('methodology/')}">Methodology</a><span aria-hidden="true">·</span><a href="{href('subscribe/')}">Subscribe</a></nav></div></header>
 <main id="main">{body}</main>
-<footer class="site-footer"><div><a class="wordmark" href="{href('')}">patch-these.</a><p>By <a href="https://github.com/JLuethe">John Luethe</a></p><p>Curated, not complete. Unofficial. Updated every 2 hours, around the clock. Early signals are not confirmed. Verify the vendor advisory before acting.</p><p class="muted">Not professional advice. Not affiliated with CISA, FIRST, or any vendor. EPSS is a probability, not a certainty.</p><p class="muted">Privacy: page views are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and stores no personal data. Saved products stay in your browser.</p></div><div class="feed-links"><a href="{href('products/')}">Products</a><a href="{href('subscribe/')}">Atom feeds</a><a href="{href('latest.json')}">Latest JSON</a><a href="{href('data/schema.json')}">Data schema</a><a href="{escape(REPO)}">GitHub</a><a href="{escape(REPO + '/blob/main/LICENSE')}">Content: CC BY 4.0</a><a href="{escape(REPO + '/blob/main/LICENSE-CODE')}">Code: MIT</a></div></footer></div></body></html>'''
+<footer class="site-footer"><div><a class="wordmark" href="{href('')}">patch-these.</a><p>By <a href="https://github.com/JLuethe">John Luethe</a></p><p>Curated, not complete. Unofficial. Editorial checks are scheduled every 2 hours, around the clock. Early signals are not confirmed. Verify the vendor advisory before acting.</p><p class="muted">Not professional advice. Not affiliated with CISA, FIRST, or any vendor. EPSS is a probability, not a certainty.</p><p class="muted">Privacy: this site uses <a href="https://www.goatcounter.com/">GoatCounter</a> for page-view analytics. It sets no cookies; see its <a href="https://www.goatcounter.com/help/privacy">data and privacy policy</a>. Saved products and visit history stay in your browser.</p></div><div class="feed-links"><a href="{href('products/')}">Products</a><a href="{href('subscribe/')}">Atom feeds</a><a href="{href('latest.json')}">Latest JSON</a><a href="{href('data/schema.json')}">Data schema</a><a href="{escape(REPO)}">GitHub</a><a href="{escape(REPO + '/blob/main/LICENSE')}">Content: CC BY 4.0</a><a href="{escape(REPO + '/blob/main/LICENSE-CODE')}">Code: MIT</a></div></footer></div></body></html>'''
 
 
-def filters(total: int) -> str:
+def filters(total: int, site_url: str) -> str:
     return f'''<section aria-labelledby="all-items"><div class="section-heading"><div><p class="eyebrow">Your software, your next step</p><h2 id="all-items">The full briefing</h2></div><p id="result-count" role="status" aria-live="polite">{total} items</p></div>
-<form class="filters js-only" id="filters" role="search"><div class="filter-field"><label for="search">Find your software</label><input id="search" type="search" placeholder="Product, CVE, or keyword" autocomplete="off"></div><div class="filter-field"><label for="audience">Show updates for</label><select id="audience"><option value="all">Everyone</option><option value="end_users">My computer</option><option value="applications_and_servers">Apps &amp; servers</option></select></div><div class="filter-field"><label for="urgency">Urgency</label><select id="urgency"><option value="all">All priorities</option><option value="act_now">Act now</option><option value="act_soon">Act soon</option><option value="monitor">Monitor</option></select></div><div class="filter-actions"><button id="watchlist-toggle" type="button" aria-pressed="false">My saved products <span id="saved-count">0</span></button><button id="clear-filters" type="button">Clear filters</button></div></form><p id="watchlist-status" class="sr-only" role="status"></p><p id="no-results" class="notice" hidden>No matching updates. Try another product or clear your filters. This is a curated briefing; a missing product does not mean it is unaffected.</p></section>'''
+<form class="filters js-only" id="filters" role="search"><div class="filter-field"><label for="search">Search this edition</label><input id="search" type="search" placeholder="Product, CVE, or keyword" autocomplete="off" aria-describedby="search-scope"></div><div class="filter-field"><label for="audience">Show updates for</label><select id="audience"><option value="all">Everyone</option><option value="end_users">My computer</option><option value="applications_and_servers">Apps &amp; servers</option></select></div><div class="filter-field"><label for="urgency">Urgency</label><select id="urgency"><option value="all">All priorities</option><option value="act_now">Act now</option><option value="act_soon">Act soon</option><option value="monitor">Monitor</option></select></div><div class="filter-actions"><button id="watchlist-toggle" type="button" aria-pressed="false">My saved products <span id="saved-count">0</span></button><button id="clear-filters" type="button">Clear filters</button></div></form><p class="muted" id="search-scope">Filters cover this edition. For earlier reports, <a href="{escape(root_path(site_url, 'products/'))}">browse product history</a>.</p><p id="watchlist-status" class="sr-only" role="status"></p><p id="no-results" class="notice" hidden><span id="no-results-message">No matching updates in this edition. Try another product or clear your filters.</span> <a href="{escape(root_path(site_url, 'products/'))}">Look for earlier coverage</a>. A missing product does not mean it is unaffected.</p></section>'''
 
 
 def act_now(edition: dict) -> str:
@@ -212,9 +226,10 @@ def early_signals(edition: dict, site_url: str) -> str:
     cards = "".join(item_card(item, edition["digest_date"], site_url) for item in items)
     return (
         '<section class="early-signals" aria-labelledby="early-signals">'
-        '<div class="section-heading"><div><p class="eyebrow">Hot off the press</p>'
+        '<div class="section-heading"><div><p class="eyebrow">Reports to investigate</p>'
         '<h2 id="early-signals">Early signals: not yet verified</h2></div></div>'
         '<p class="muted">These leads are not confirmed. Do not patch from this section. A later correction promotes a lead in place once a primary source confirms it.</p>'
+        '<p class="muted">Several posts can repeat one report. “Not yet verified” describes our checks; it does not establish that a report appeared before a CVE or vendor advisory.</p>'
         f'<div class="early-grid">{cards}</div></section>'
     )
 
@@ -291,9 +306,9 @@ def briefing_intro(edition: dict, *, latest: bool) -> str:
     # would only repeat the lede, so the paragraphs sit in the same styled block.
     copy = (
         '<div class="emerging-threats">'
-        "<p>Updated every 2 hours, around the clock.</p>"
-        "<p>Monitoring X, Bluesky and Mastodon, plus vendor advisories and CISA KEV within about 30 minutes of release.</p>"
-        "<p>Early signals are clearly labeled, findings are verified against primary sources, and recommended actions are prioritized by urgency.</p>"
+        "<p>Looking for emerging security reports on X, Bluesky and Mastodon.</p>"
+        "<p>Editorial checks are scheduled every 2 hours, around the clock. Official feed checks are scheduled about every 30 minutes; collection and publishing can be delayed.</p>"
+        "<p>Unverified reports are clearly labeled. Patch advice waits for primary-source evidence, and confirmed actions are prioritized by urgency.</p>"
         "</div>"
     )
     return (
@@ -312,7 +327,7 @@ def briefing_body(edition: dict, site_url: str, *, latest: bool) -> str:
     if not cards:
         cards = '<p class="notice">No new verified items in this edition. This does not establish that your software has no outstanding updates.</p>'
     return f'''{briefing_intro(edition, latest=latest)}
-<p class="notice" id="freshness-note" hidden></p>{act_now(edition)}{corrections(edition)}{edition_notes}{signals}{featured(edition)}{filters(len(verified))}
+<p class="notice" id="freshness-note" hidden></p>{act_now(edition)}{corrections(edition)}{edition_notes}{signals}{featured(edition)}{filters(len(items), site_url)}
 <div class="content-grid"><div class="briefing-list">{cards}</div><aside class="briefing-sidebar" aria-label="Reading the briefing"><section class="sidebar-card"><p class="eyebrow">Keep it relevant</p><h2>A smaller reading list.</h2><p>Use the filters to find your software. Save products to keep your own list on this browser.</p><p class="muted">Product selection is a reading preference, not a scan of your installed software.</p></section><section class="sidebar-card"><p class="eyebrow">How to read this</p><h2>Urgency ≠ a patch.</h2><p><strong>Act now</strong><br>Prioritize action if your installation is affected.</p><p><strong>Act soon</strong><br>Plan the recommended update or mitigation.</p><p><strong>Monitor</strong><br>Follow developments; the next step may change.</p><p>No patch can mean mitigate or replace. Check the affected scope and the source.</p><a href="{href('methodology/')}">Read our method ↗</a></section><section class="sidebar-card"><p class="eyebrow">Stay in the loop</p><h2>Choose your feed.</h2><p>All updates, personal software, or apps and servers. Read in your preferred feed reader.</p><a href="{href('subscribe/')}">Subscribe to an Atom feed ↗</a></section></aside></div>
 <p class="sidecar"><a href="{href('data/' + edition['digest_date'] + '.json')}">This edition as JSON</a> · <a href="{href('digests/' + edition['digest_date'] + '.md')}">Generated Markdown</a></p>'''
 
@@ -324,8 +339,8 @@ def archive_body(editions: list[dict], site_url: str) -> str:
 
 def subscribe_body(site_url: str) -> str:
     rows = []
-    for path, title, detail in [("feed.xml", "The full briefing", "One entry per edition, with every item."), ("feeds/act-now.xml", "Act now only", "One entry per verified Act now item. The quietest feed."), ("feeds/items.xml", "Every item", "One entry per item, early signals included, so your reader shows each new finding."), ("feeds/everyone.xml", "For your computer", "End-user software, plus items relevant to everyone."), ("feeds/operators.xml", "For apps & servers", "Infrastructure, libraries and services, plus items relevant to everyone.")]:
+    for path, title, detail in [("feed.xml", "The full briefing", "One entry per edition, with every item."), ("feeds/early-signals.xml", "Early signals", "Unverified leads to investigate. Multiple links do not establish independent confirmation. A promoted lead moves to the verified feeds."), ("feeds/act-now.xml", "Act now only", "One entry per verified Act now item. The quietest feed."), ("feeds/items.xml", "Every item", "One current entry per finding across editions. Promotions and corrections update the same entry."), ("feeds/everyone.xml", "For your computer", "End-user software, plus items relevant to everyone."), ("feeds/operators.xml", "For apps & servers", "Infrastructure, libraries and services, plus items relevant to everyone.")]:
         url = site_url + "/" + path
         rows.append(f'<section class="sidebar-card"><h2>{title}</h2><p>{detail}</p><a href="{escape(root_path(site_url, path))}">Open Atom feed ↗</a><p><code>{escape(url)}</code></p></section>')
     rows.append(f'<section class="sidebar-card"><h2>Every item, as JSON Feed</h2><p>The same entries as the every-item feed, for readers that prefer JSON Feed.</p><a href="{escape(root_path(site_url, "feed.json"))}">Open JSON Feed ↗</a><p><code>{escape(site_url + "/feed.json")}</code></p></section>')
-    return '<section class="prose"><p class="eyebrow">Less checking, more knowing</p><h1>Follow what matters.</h1><p>Paste a feed URL into your preferred RSS/Atom reader. The briefing is updated every 2 hours, around the clock. Each edition includes confirmed actions, early signals labeled as not yet verified, and source links. Corrections update the entry.</p><div class="feed-options">' + "".join(rows) + '</div><h2>Prefer structured data?</h2><p><a href="' + escape(root_path(site_url, "latest.json")) + '">latest.json</a> always contains the newest edition, using our <a href="' + escape(root_path(site_url, "data/schema.json")) + '">published JSON Schema</a>. Schema version 2 separates urgency, exploitation, KEV membership and fixes.</p></section>'
+    return '<section class="prose"><p class="eyebrow">Less checking, more knowing</p><h1>Follow what matters.</h1><p>Paste a feed URL into your preferred RSS/Atom reader. Editorial checks are scheduled every 2 hours, around the clock; publication follows when there is something to report. Each edition includes confirmed actions, early signals labeled as not yet verified, and source links. Use Every item to follow both a lead and its later confirmation in the same entry.</p><div class="feed-options">' + "".join(rows) + '</div><h2>Prefer structured data?</h2><p><a href="' + escape(root_path(site_url, "latest.json")) + '">latest.json</a> always contains the newest edition, using our <a href="' + escape(root_path(site_url, "data/schema.json")) + '">published JSON Schema</a>. Schema version 2 separates urgency, exploitation, KEV membership and fixes.</p></section>'

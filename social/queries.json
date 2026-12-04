@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "Saved social search terms for the editorial routine's early-signal scan, grouped into query families with per-family page budgets. Bluesky and Mastodon are collected by scripts/social_collect.py; X is searched by the routine with the queries below. Every query runs newest first over the window since its last checkpoint, and unread gaps from incomplete queries are backfilled; drop posts already handled with scripts/seen_posts.py filter. Edit this file to change what the scan looks for; tests/test_social_queries.py checks its shape.",
+  "description": "Saved social search terms for the editorial routine's early-signal scan, grouped into query families with per-family page budgets. Bluesky and Mastodon are collected by scripts/social_collect.py; X is searched by the routine with the queries below. Queries cover the window since their last checkpoint, with latest ordering where supported and native server cursors for Mastodon timelines. Unread gaps from incomplete queries are backfilled; drop posts already handled with scripts/seen_posts.py filter. Edit this file to change what the scan looks for; tests/test_social_queries.py checks its shape.",
   "rules": {
     "ordering": "latest",
     "engagement_minimum": null,
@@ -13,7 +13,7 @@
       "KEV",
       "\"patch now\""
     ],
-    "note": "No engagement minimum and no CVE-year filter. A family whose budget runs out before the window is covered is marked incomplete in the run report, and its unread part is kept as a gap and read back by later runs (rules.backfill_pages for Bluesky and Mastodon, x.backfill_pages_per_run for X) until it is read or older than gap_max_hours. catchup (bare CVE) has its own budget so it cannot starve the rarer phrase families.",
+    "note": "No engagement minimum and no CVE-year filter. A family whose budget runs out is incomplete; unread windows and resumable cursors are retained for oldest-first backfill. gap_max_hours is a backlog-age warning, not permission to discard unread results. Catchup has its own budget so it cannot starve rare phrase families.",
     "backfill_pages": 6,
     "gap_max_hours": 12
   },
@@ -281,7 +281,7 @@
     "x_daily_limit": 1000,
     "backfill_pages_per_run": 8,
     "backfill_pages_per_query": 2,
-    "schedule_note": "Twelve runs a day, every 2 hours (12, 2, 4, 6, 8, 10 AM and PM Pacific). Worst case 12 x 55 = 660 scan calls a day; scan runs stop at daily_cap - daily_reserve = 740 by the ledger, leaving 60 for feed-wake runs and lookups and 200 of the X tool's 1,000 daily reads untouched. The ledger (social_collect.py budget) follows X's UTC day."
+    "schedule_note": "Twelve scheduled runs a day, every 2 hours Pacific, including 2 AM / 5 AM Eastern. At most 12 x 55 = 660 scan calls before additional work. Reserve every attempted call atomically with scripts/x_budget.py before making it; scan reservations stop at 740 and lookup/wake reservations at 800. Use one durable PT_STATE_DIR and reconcile observed provider usage without lowering local reservations. The 25-result and 1000-read limits describe the configured provider, not the native X API."
   },
   "bluesky": {
     "suspended_terms": [
@@ -338,7 +338,7 @@
             "default": 1,
             "catchup": 4
           },
-          "note": "Results are ordered by relevance, so the collector passes min_id (a status id built from the window start) and gets only posts newer than the checkpoint (added 2026-12-02; before that 30 term searches kept 0.6% of what they read)."
+          "note": "Bound relevance search with documented after:/before: timestamps, then filter the exact window locally. Never synthesize a Mastodon status ID from a publication time or stop relevance search at one old result. Resume incomplete bounded queries with their saved offset."
         },
         "tags": [
           "cve",

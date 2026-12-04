@@ -98,7 +98,7 @@ def build_site(root: Path, *, site_url: str = "https://jluethe.github.io/patch-t
             target = output / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
-        write("index.html", page("patch-these — know what needs attention", briefing_body(latest, site_url, latest=True), site_url, "/", edition=latest, body_class="home"))
+        write("index.html", page("patch-these — emerging security reports from social media", briefing_body(latest, site_url, latest=True), site_url, "/", edition=latest, body_class="home"))
         for edition in editions:
             date = edition["digest_date"]
             write(f"digests/{date}/index.html", page(f"{human_date(date)} — patch-these", briefing_body(edition, site_url, latest=False), site_url, f"/digests/{date}/", edition=edition, body_class="digest"))
@@ -122,8 +122,8 @@ def build_site(root: Path, *, site_url: str = "https://jluethe.github.io/patch-t
             feed = build_feed(editions, site_url, audience=audience, feed_path=path)
             ET.fromstring(feed)
             write(path, feed)
-        for act_now_only, path in [(False, "feeds/items.xml"), (True, "feeds/act-now.xml")]:
-            feed = build_item_feed(editions, site_url, act_now_only=act_now_only, feed_path=path)
+        for act_now_only, early_signals_only, path in [(False, False, "feeds/items.xml"), (True, False, "feeds/act-now.xml"), (False, True, "feeds/early-signals.xml")]:
+            feed = build_item_feed(editions, site_url, act_now_only=act_now_only, early_signals_only=early_signals_only, feed_path=path)
             ET.fromstring(feed)
             write(path, feed)
         write("feed.json", build_json_feed(editions, site_url))

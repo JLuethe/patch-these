@@ -60,6 +60,7 @@ import argparse
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import html
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -75,6 +76,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from seen_posts import normalize  # noqa: E402
+import x_budget as budget_ledger  # noqa: E402
 
 DEFAULT_STATE_DIR = "/workspace/pt-state"
 STATES = ("ok", "empty", "incomplete", "failed")
@@ -110,7 +112,9 @@ def utcnow() -> datetime:
 
 
 def iso(when: datetime) -> str:
-    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Page boundaries must not round away subsecond posts at a cutoff.
+    timespec = "microseconds" if when.microsecond else "seconds"
+    return when.astimezone(timezone.utc).isoformat(timespec=timespec).replace("+00:00", "Z")
 
 
 def parse_time(value: str | None) -> datetime | None:
@@ -202,11 +206,6 @@ def denied_authors(denylist: dict, platform: str) -> set[str]:
     return {name.lower().lstrip("@") for name in (denylist.get("accounts") or {}).get(platform, [])}
 
 
-def mastodon_id_at(when: datetime) -> str:
-    """A Mastodon status id for a moment: ids are a millisecond timestamp shifted left 16 bits."""
-    return str(int(when.timestamp() * 1000) << 16)
-
-
 # ---------- posts and matching ----------
 
 @dataclass
@@ -217,6 +216,7 @@ class Post:
     created_at: datetime
     text: str
     bot: bool = False
+    source_created_at: datetime | None = None
 
 
 def plain_text(markup: str) -> str:
@@ -265,6 +265,22 @@ class Query:
     backfill_fetch: Callable[[datetime, datetime], Callable] | None = None  # fetch for a (start, end) gap
     backfill: bool = False
     window_end: datetime | None = None
+    chronological: bool = True
+    initial_cursor: object = None
+    resume_cursor: bool = False
+    native_timeline: bool = False
+    native_since_id: str | None = None
+    resume_fetch: Callable[[dict], Callable] | None = None
+    fingerprint: str | None = None
+
+
+@dataclass
+class Page:
+    """A page plus server pagination metadata, before local post filtering."""
+    posts: list[Post]
+    cursor: object = None
+    high_water_id: str | None = None
+    error: str | None = None
 
 
 def bluesky_post(item: dict) -> Post | None:
@@ -278,7 +294,9 @@ def bluesky_post(item: dict) -> Post | None:
     if not handle or not rkey or when is None:
         return None
     text = (post.get("record") or {}).get("text") or ""
-    return Post(f"https://bsky.app/profile/{handle}/post/{rkey}", "bluesky", handle, when, re.sub(r"\s+", " ", text).strip())
+    return Post(f"https://bsky.app/profile/{handle}/post/{rkey}", "bluesky", handle, when,
+                re.sub(r"\s+", " ", text).strip(),
+                source_created_at=parse_time((post.get("record") or {}).get("createdAt")))
 
 
 def mastodon_post(status: dict) -> Post | None:
@@ -289,7 +307,8 @@ def mastodon_post(status: dict) -> Post | None:
     url = status.get("url") or status.get("uri")
     if not url or when is None:
         return None
-    return Post(url, "mastodon", account.get("acct") or "", when, plain_text(status.get("content") or ""), bool(account.get("bot")))
+    return Post(url, "mastodon", account.get("acct") or "", when,
+                plain_text(status.get("content") or ""), bool(account.get("bot")), source_created_at=when)
 
 
 def bluesky_search(term: str, since: datetime, limit: int, until: datetime | None = None):
@@ -303,8 +322,13 @@ def bluesky_search(term: str, since: datetime, limit: int, until: datetime | Non
         raw = data.get("posts") or []
         posts = [p for p in (bluesky_post(item) for item in raw) if p]
         oldest = min((str(item.get("indexedAt")) for item in raw if item.get("indexedAt")), default=None)
-        more = len(raw) >= limit and oldest is not None and oldest != cursor
-        return posts, oldest if more else None
+        if len(raw) >= limit:
+            oldest_time = parse_time(oldest)
+            cursor_time = parse_time(cursor) if isinstance(cursor, str) else None
+            if oldest_time is None or oldest_time <= since or (cursor_time and oldest_time >= cursor_time):
+                return Page(posts, cursor, error="Bluesky time pagination did not advance; coverage is incomplete")
+            return posts, oldest
+        return posts, None
     return fetch
 
 
@@ -315,32 +339,48 @@ def bluesky_author(handle: str, limit: int, feed_filter: str):
             params["cursor"] = cursor
         data = http_get(f"{BSKY_AUTHOR_FEED}?{urlencode(params)}")
         posts = [p for p in (bluesky_post(item) for item in data.get("feed") or []) if p]
-        return posts, data.get("cursor") if len(data.get("feed") or []) >= limit else None
+        # A filtered/short author-feed page can still have a continuation.
+        return posts, data.get("cursor")
     return fetch
 
 
-def mastodon_timeline(url: str, limit: int, token: str | None = None, until: datetime | None = None):
+def mastodon_timeline(url: str, limit: int, token: str | None = None, since_id: str | None = None):
+    """Use only IDs actually returned by this server; source dates are not cursors."""
     def fetch(cursor):
         params = {"limit": limit}
-        if cursor or until:
-            params["max_id"] = cursor or mastodon_id_at(until)
+        if cursor is not None:
+            params["max_id"] = cursor
+        if since_id is not None:
+            params["since_id"] = since_id
         joiner = "&" if "?" in url else "?"
         data = http_get(f"{url}{joiner}{urlencode(params)}", token)
         statuses = data if isinstance(data, list) else []
         posts = [p for p in (mastodon_post(s) for s in statuses) if p]
-        next_cursor = statuses[-1].get("id") if len(statuses) >= limit and statuses else None
-        return posts, next_cursor
+        # A short page may be server-filtered. Continue from its real last ID
+        # until an empty page; never infer completion from the source dates.
+        next_cursor = statuses[-1].get("id") if statuses else None
+        newest = statuses[0].get("id") if statuses else None
+        error = "Mastodon returned a status without a pagination ID" if statuses and not next_cursor else None
+        return Page(posts, next_cursor, newest, error)
     return fetch
 
 
-def mastodon_search(host: str, term: str, limit: int, token: str | None, since: datetime | None = None):
-    """Search results are ordered by relevance, not time, so min_id limits them to
-    posts newer than the window start; without it most pages are old posts."""
+def mastodon_search(host: str, term: str, limit: int, token: str | None,
+                    since: datetime | None = None, until: datetime | None = None):
+    """Bound relevance search by publication time, never by a fabricated status ID.
+
+    Mastodon IDs are local to the server and are not publication timestamps for
+    federated posts. The documented after:/before: operators accept ISO8601.
+    Their strict bounds overlap by one second; run_query applies the exact window.
+    """
     def fetch(cursor):
         offset = int(cursor or 0)
-        params = {"q": term, "type": "statuses", "limit": limit, "resolve": "false", "offset": offset}
+        text = term
         if since is not None:
-            params["min_id"] = mastodon_id_at(since)
+            text += " after:" + iso(since - timedelta(seconds=1))
+        if until is not None:
+            text += " before:" + iso(until + timedelta(seconds=1))
+        params = {"q": text, "type": "statuses", "limit": limit, "resolve": "false", "offset": offset}
         data = http_get(f"https://{host}/api/v2/search?{urlencode(params)}", token)
         statuses = (data or {}).get("statuses") or []
         posts = [p for p in (mastodon_post(s) for s in statuses) if p]
@@ -348,7 +388,7 @@ def mastodon_search(host: str, term: str, limit: int, token: str | None, since: 
     return fetch
 
 
-def mastodon_account_statuses(acct: str, limit: int, cache: dict):
+def mastodon_account_statuses(acct: str, limit: int, cache: dict, since_id: str | None = None):
     user, host = acct.split("@", 1)
 
     def fetch(cursor):
@@ -360,15 +400,20 @@ def mastodon_account_statuses(acct: str, limit: int, cache: dict):
                 raise FetchError("account not found")
             cache[acct.lower()] = account_id
         url = f"https://{host}/api/v1/accounts/{account_id}/statuses?exclude_replies=true&exclude_reblogs=true"
-        return mastodon_timeline(url, limit)(cursor)
+        return mastodon_timeline(url, limit, since_id=since_id)(cursor)
     return fetch
 
 
 def build_queries(queries: dict, watchlist: dict, since_for: Callable[[str], datetime], token: str | None,
-                  account_cache: dict, platforms: set[str]) -> list[Query]:
+                  account_cache: dict, platforms: set[str], until: datetime | None = None,
+                  checkpoints: dict | None = None) -> list[Query]:
     families = queries["families"]
     ceiling = int(queries["rules"]["page_ceiling"])
     result: list[Query] = []
+    checkpoints = checkpoints or {}
+
+    def since_id(qid: str) -> str | None:
+        return (checkpoints.get(qid) or {}).get("high_water_id")
 
     def pages(budgets: dict, name: str) -> int:
         return min(ceiling, int(budgets.get(name, budgets.get("default", 1))))
@@ -386,13 +431,17 @@ def build_queries(queries: dict, watchlist: dict, since_for: Callable[[str], dat
                     continue
                 qid = f"bluesky:{name}:{slug(term)}"
                 result.append(Query(qid, "bluesky", "search", term, pages(bsky["max_pages"], name),
-                                    bluesky_search(term, since_for(qid), int(bsky["limit"])), name, family_keep(name),
-                                    backfill_fetch=lambda start, end, term=term: bluesky_search(term, start, int(bsky["limit"]), end)))
+                                    bluesky_search(term, since_for(qid), int(bsky["limit"]), until), name, family_keep(name),
+                                    backfill_fetch=lambda start, end, term=term: bluesky_search(term, start, int(bsky["limit"]), end),
+                                    window_end=until))
         bw = watchlist["bluesky"]
         for account in bw["accounts"]:
             qid = f"bluesky:watch:{account['handle']}"
             result.append(Query(qid, "bluesky", "watchlist", account["handle"], min(ceiling, int(bw["max_pages"])),
-                                bluesky_author(account["handle"], int(bw["limit"]), bw["filter"]), watchlist=True))
+                                bluesky_author(account["handle"], int(bw["limit"]), bw["filter"]), watchlist=True,
+                                window_end=until, resume_cursor=True,
+                                resume_fetch=lambda gap, actor=account["handle"], n=int(bw["limit"]), feed_filter=bw["filter"]:
+                                    bluesky_author(actor, n, feed_filter)))
     if "mastodon" in platforms:
         for host, config in queries["mastodon"]["instances"].items():
             host_token = token if host == TOKEN_HOST else None  # never send the token elsewhere
@@ -402,24 +451,44 @@ def build_queries(queries: dict, watchlist: dict, since_for: Callable[[str], dat
                     for term in families[name]["terms"]:
                         qid = f"{host}:search:{name}:{slug(term)}"
                         result.append(Query(qid, "mastodon", "search", term, pages(search["max_pages"], name),
-                                            mastodon_search(host, term, int(search["limit"]), host_token, since_for(qid)), name, family_keep(name)))
+                                            mastodon_search(host, term, int(search["limit"]), host_token, since_for(qid), until),
+                                            name, family_keep(name),
+                                            backfill_fetch=lambda start, end, host=host, term=term, n=int(search["limit"]), tok=host_token:
+                                                mastodon_search(host, term, n, tok, start, end),
+                                            window_end=until, chronological=False))
             for tag in config.get("tags") or []:
                 qid = f"{host}:tag:{tag}"
+                url = f"https://{host}/api/v1/timelines/tag/{tag}"
                 result.append(Query(qid, "mastodon", "tag", f"#{tag}", min(ceiling, int(config.get("tag_max_pages", 1))),
-                                    mastodon_timeline(f"https://{host}/api/v1/timelines/tag/{tag}", 40),
-                                    backfill_fetch=lambda start, end, url=f"https://{host}/api/v1/timelines/tag/{tag}": mastodon_timeline(url, 40, None, end)))
+                                    mastodon_timeline(url, 40, since_id=since_id(qid)), window_end=until,
+                                    chronological=False, resume_cursor=True, native_timeline=True,
+                                    native_since_id=since_id(qid),
+                                    resume_fetch=lambda gap, url=url: mastodon_timeline(url, 40, since_id=gap.get("since_id"))))
             local = config.get("local_timeline")
             if local:
                 qid = f"{host}:local"
                 keep = (lambda post: matching_families(post.text, families)) if local.get("match_families") else None
+                url = f"https://{host}/api/v1/timelines/public?local=true"
                 result.append(Query(qid, "mastodon", "local", f"{host} local timeline", min(ceiling, int(local["max_pages"])),
-                                    mastodon_timeline(f"https://{host}/api/v1/timelines/public?local=true", int(local["limit"])),
-                                    keep=keep, backfill_fetch=lambda start, end, url=f"https://{host}/api/v1/timelines/public?local=true", n=int(local["limit"]): mastodon_timeline(url, n, None, end)))
+                                    mastodon_timeline(url, int(local["limit"]), since_id=since_id(qid)), keep=keep,
+                                    window_end=until, chronological=False, resume_cursor=True, native_timeline=True,
+                                    native_since_id=since_id(qid),
+                                    resume_fetch=lambda gap, url=url, n=int(local["limit"]):
+                                        mastodon_timeline(url, n, since_id=gap.get("since_id"))))
         mw = watchlist["mastodon"]
         for account in mw["accounts"]:
             qid = f"mastodon:watch:{account['acct'].lower()}"
             result.append(Query(qid, "mastodon", "watchlist", account["acct"], min(ceiling, int(mw["max_pages"])),
-                                mastodon_account_statuses(account["acct"], int(mw["limit"]), account_cache), watchlist=True))
+                                mastodon_account_statuses(account["acct"], int(mw["limit"]), account_cache, since_id(qid)),
+                                watchlist=True, window_end=until, chronological=False, resume_cursor=True, native_timeline=True,
+                                native_since_id=since_id(qid),
+                                resume_fetch=lambda gap, acct=account["acct"], n=int(mw["limit"]):
+                                    mastodon_account_statuses(acct, n, account_cache, gap.get("since_id"))))
+    for query in result:
+        spec = {"id": query.id, "kind": query.kind, "description": query.description,
+                "family": families.get(query.family), "families": families if query.kind == "local" else None,
+                "watch_filter": watchlist.get(query.platform, {}).get("filter") if query.watchlist else None}
+        query.fingerprint = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:16]
     return result
 
 
@@ -435,34 +504,57 @@ def run_query(query: Query, since: datetime, skip_bots: bool = True, pause: floa
     row = {"id": query.id, "platform": query.platform, "kind": query.kind, "query": query.description,
            "family": query.family, "watchlist": query.watchlist, "window_start": iso(since),
            "max_pages": query.max_pages, "pages": 0, "posts": 0, "kept": 0, "oldest_reached": None,
-           "state": "failed", "error": None}
+           "state": "failed", "error": None, "chronological": query.chronological,
+           "next_cursor": query.initial_cursor, "resume_cursor": query.resume_cursor,
+           "native_timeline": query.native_timeline, "since_id": query.native_since_id,
+           "fingerprint": query.fingerprint}
+    if query.window_end:
+        row["window_end"] = iso(query.window_end)
     if query.backfill:
         row["backfill"] = True
         row["window_end"] = iso(query.window_end) if query.window_end else None
     skip_bots = skip_bots and not query.watchlist  # watchlist accounts were picked by hand
     outcome = Outcome(row)
-    cursor, covered = None, False
+    cursor, covered = query.initial_cursor, False
     oldest: datetime | None = None
     try:
         while row["pages"] < query.max_pages:
             if row["pages"] and pause:
                 time.sleep(pause)
-            posts, cursor = query.fetch(cursor)
+            previous_cursor = cursor
+            page = query.fetch(cursor)
+            if isinstance(page, Page):
+                posts, cursor = page.posts, page.cursor
+                if page.high_water_id is not None and "high_water_id" not in row:
+                    row["high_water_id"] = page.high_water_id
+            else:
+                posts, cursor = page
+            row["next_cursor"] = cursor
             row["pages"] += 1
             row["posts"] += len(posts)
             for post in posts:
                 oldest = post.created_at if oldest is None or post.created_at < oldest else oldest
-                if post.created_at < since or (skip_bots and post.bot):
+                # With a real native since_id, an old source timestamp can be
+                # a newly federated arrival. Keep it, preserving both dates.
+                source_window = not (query.native_timeline and query.native_since_id is not None)
+                if (source_window and post.created_at < since) or (skip_bots and post.bot):
                     continue
-                if query.window_end and post.created_at > query.window_end:
+                if source_window and query.window_end and post.created_at > query.window_end:
                     continue
                 families = query.keep(post) if query.keep else ([query.family] if query.family else [])
                 if query.keep and not families:
                     continue
                 outcome.kept.append((post, families))
-            if not posts or cursor is None or (oldest is not None and oldest < since):
+            if isinstance(page, Page) and page.error:
+                raise FetchError(page.error)
+            # An empty *filtered* page (all reposts/pins, for example) does not
+            # prove exhaustion. Relevance-ranked searches also cannot stop at
+            # an old result: the next result/page may contain a recent lead.
+            if cursor is None or (query.chronological and oldest is not None and oldest < since):
                 covered = True
                 break
+            if cursor == previous_cursor:
+                raise FetchError("pagination cursor did not advance")
     except FetchError as error:
         row["error"] = str(error)
         # A failure after at least one page keeps what was read and reports the gap.
@@ -481,6 +573,9 @@ def window_start(checkpoints: dict, qid: str, now: datetime, rules: dict, since:
         return since
     saved = parse_time((checkpoints.get(qid) or {}).get("checkpoint"))
     if saved is None:
+        failed_start = parse_time((checkpoints.get(qid) or {}).get("failed_window_start"))
+        if failed_start is not None:
+            return failed_start
         return now - timedelta(hours=float(rules["default_lookback_hours"]))
     return saved - timedelta(minutes=float(rules["overlap_minutes"]))
 
@@ -522,22 +617,42 @@ def unread_gap(row: dict) -> dict | None:
     if row.get("state") != "incomplete":
         return None
     start, oldest = parse_time(row.get("window_start")), parse_time(row.get("oldest_reached"))
-    if start is None or oldest is None or oldest <= start:
+    # Relevance ordering gives no safe chronological frontier. Resume the
+    # original bounded query at its offset instead of throwing away newer hits.
+    if row.get("resume_cursor") or not row.get("chronological", True) or oldest is None or row.get("error"):
+        end = parse_time(row.get("window_end"))
+        if start is None or end is None or end <= start:
+            return None
+        gap = {"start": iso(start), "end": iso(end)}
+        if row.get("next_cursor") is not None and (row.get("resume_cursor") or not row.get("chronological", True)):
+            gap["cursor"] = row["next_cursor"]
+        if row.get("native_timeline"):
+            gap["native_timeline"] = True
+            gap["since_id"] = row.get("since_id")
+        if row.get("fingerprint"):
+            gap["fingerprint"] = row["fingerprint"]
+        return gap
+    if start is None or oldest <= start:
         return None
     return {"start": iso(start), "end": iso(oldest)}
 
 
-def prune_gaps(gaps: list[dict], now: datetime, max_hours: float, limit: int = 3) -> list[dict]:
-    """Drop gaps older than max_hours (clip the start of a straddling one); keep the newest `limit`."""
-    cutoff = now - timedelta(hours=max_hours)
+def prune_gaps(gaps: list[dict], now: datetime, max_hours: float, limit: int | None = None) -> list[dict]:
+    """Normalize/deduplicate valid bounded gaps, oldest first, without deleting backlog.
+
+    The legacy age/limit arguments are retained for callers; age is now an
+    operational warning, not permission to erase an unread interval.
+    """
     kept = []
     for gap in gaps:
         start, end = parse_time(gap.get("start")), parse_time(gap.get("end"))
-        if start is None or end is None or end <= cutoff or end <= start:
+        if start is None or end is None or end <= start:
             continue
-        kept.append({"start": iso(max(start, cutoff)), "end": iso(end)})
-    kept.sort(key=lambda gap: gap["end"], reverse=True)
-    return kept[:limit]
+        saved = dict(gap, start=iso(start), end=iso(end))
+        if saved not in kept:
+            kept.append(saved)
+    kept.sort(key=lambda gap: gap["end"])
+    return kept
 
 
 def update_checkpoints(checkpoints: dict, rows: list[dict], started: str, gap_max_hours: float = 12.0) -> dict:
@@ -545,11 +660,14 @@ def update_checkpoints(checkpoints: dict, rows: list[dict], started: str, gap_ma
     updated = dict(checkpoints)
     now = parse_time(started) or utcnow()
     for row in rows:
+        row = dict(row, window_end=row.get("window_end") or started)
         qid = base_id(row["id"])
         entry = dict(updated.get(qid) or {})
         gaps = list(entry.get("gaps") or [])
+        cutoff = now - timedelta(hours=gap_max_hours)
         if row.get("backfill") or row["id"].endswith(BACKFILL):
             entry["last_backfill_state"] = row["state"]
+            entry["last_backfill_at"] = started
             if row["state"] != "failed":
                 done = {"start": row.get("window_start"), "end": row.get("window_end")}
                 gaps = [gap for gap in gaps if not (gap.get("start") == done["start"] and gap.get("end") == done["end"])]
@@ -561,10 +679,19 @@ def update_checkpoints(checkpoints: dict, rows: list[dict], started: str, gap_ma
             entry["last_run"] = started
             if row["state"] != "failed":
                 entry["checkpoint"] = started
+                entry.pop("failed_window_start", None)
+                if row.get("high_water_id") is not None:
+                    entry["high_water_id"] = row["high_water_id"]
+                if row.get("fingerprint"):
+                    entry["fingerprint"] = row["fingerprint"]
                 gap = unread_gap(row)
                 if gap:
                     gaps.append(gap)
+            elif not entry.get("checkpoint") and parse_time(row.get("window_start")):
+                initial = parse_time(entry.get("failed_window_start")) or parse_time(row["window_start"])
+                entry["failed_window_start"] = iso(min(initial, parse_time(row["window_start"])))
         gaps = prune_gaps(gaps, now, gap_max_hours)
+        entry["stale_gap_count"] = sum(parse_time(gap["start"]) < cutoff for gap in gaps)
         if gaps:
             entry["gaps"] = gaps
         else:
@@ -589,11 +716,17 @@ def collect(platforms: set[str], since: datetime | None = None, dry_run: bool = 
     token = load_mastodon_token(remember=not dry_run)
     rules = queries["rules"]
     query_list = build_queries(queries, watchlist, lambda qid: window_start(checkpoints, qid, now, rules, since),
-                               token, account_cache, platforms)
+                               token, account_cache, platforms, now, checkpoints)
     backfill_budget = int(rules.get("backfill_pages", 0)) if since is None else 0
     backfills: list[tuple[Query, datetime]] = []
-    for query in query_list:
-        if query.backfill_fetch is None or query.watchlist:
+    # Give old unresolved windows a chance even when an earlier query keeps
+    # filling its budget on every run.
+    ordered_queries = sorted(query_list, key=lambda q: (
+        (pending_gaps(checkpoints, q.id, now, rules) or [{"end": started}])[0]["end"],
+        (checkpoints.get(q.id) or {}).get("last_backfill_at", ""),
+    ))
+    for query in ordered_queries:
+        if query.backfill_fetch is None and query.resume_fetch is None:
             continue
         for gap in pending_gaps(checkpoints, query.id, now, rules)[:1]:
             pages = min(query.max_pages, backfill_budget)
@@ -601,8 +734,17 @@ def collect(platforms: set[str], since: datetime | None = None, dry_run: bool = 
                 break
             backfill_budget -= pages
             start, end = parse_time(gap["start"]), parse_time(gap["end"])
-            backfills.append((Query(query.id + BACKFILL, query.platform, query.kind, query.description + " (backfill)", pages,
-                                    query.backfill_fetch(start, end), query.family, query.keep, query.watchlist, None, True, end), start))
+            # A cursor/offset belongs to the exact query/filter that produced
+            # it. When configuration changes, replay this same bounded window.
+            same_query = not gap.get("fingerprint") or gap["fingerprint"] == query.fingerprint
+            cursor = gap.get("cursor") if same_query else None
+            fetch = query.resume_fetch(gap) if query.resume_fetch else query.backfill_fetch(start, end)
+            backfills.append((Query(
+                query.id + BACKFILL, query.platform, query.kind, query.description + " (backfill)", pages,
+                fetch, query.family, query.keep, query.watchlist, backfill=True, window_end=end,
+                chronological=query.chronological, initial_cursor=cursor, resume_cursor=query.resume_cursor,
+                native_timeline=query.native_timeline, native_since_id=gap.get("since_id"), fingerprint=query.fingerprint,
+            ), start))
     denylist = load_denylist(root)
     denied = {platform: denied_authors(denylist, platform) for platform in ("bluesky", "mastodon")}
     rows, candidates = [], []
@@ -614,7 +756,9 @@ def collect(platforms: set[str], since: datetime | None = None, dry_run: bool = 
             if set(families) <= {"catchup"} and not query.watchlist and post.author.lower().lstrip("@") in denied.get(post.platform, set()):
                 continue
             candidates.append({"url": post.url, "platform": post.platform, "author": post.author,
-                               "created_at": iso(post.created_at), "text": post.text[:500],
+                               "created_at": iso(post.created_at),
+                               "source_created_at": iso(post.source_created_at) if post.source_created_at else None,
+                               "observed_at": started, "text": post.text, "bot": post.bot,
                                "queries": [query.id], "families": sorted(set(families)), "watchlist": query.watchlist})
         if pause:
             time.sleep(pause)
@@ -690,36 +834,17 @@ def x_ledger_path() -> Path:
 
 
 def x_used_today(now: datetime | None = None) -> int:
-    """X calls counted today. X's own read limit resets at midnight UTC, so the ledger uses UTC days."""
-    day = (now or utcnow()).strftime("%Y-%m-%d")
-    return int((read_json(x_ledger_path(), {}).get(day) or {}).get("calls", 0))
+    """Calls charged (including preflight reservations) in the configured UTC day."""
+    return budget_ledger.used_today(now)
 
 
 def x_spend(calls: int, reason: str, now: datetime | None = None) -> int:
-    now = now or utcnow()
-    ledger = read_json(x_ledger_path(), {})
-    day = now.strftime("%Y-%m-%d")
-    entry = ledger.get(day) or {"calls": 0, "by_reason": {}}
-    entry["calls"] = int(entry.get("calls", 0)) + max(0, int(calls))
-    entry.setdefault("by_reason", {})[reason] = int(entry["by_reason"].get(reason, 0)) + max(0, int(calls))
-    ledger[day] = entry
-    for old in sorted(ledger)[:-14]:  # keep two weeks
-        ledger.pop(old, None)
-    write_json(x_ledger_path(), ledger)
-    return entry["calls"]
+    return budget_ledger.spend(calls, reason, now)
 
 
 def x_sync(remaining: int, daily_limit: int, now: datetime | None = None) -> int:
-    """Set today's count from the X tool's 'reads left today' figure (it counts every X call, not only ours)."""
-    now = now or utcnow()
-    ledger = read_json(x_ledger_path(), {})
-    day = now.strftime("%Y-%m-%d")
-    entry = ledger.get(day) or {"calls": 0, "by_reason": {}}
-    entry["calls"] = max(0, int(daily_limit) - int(remaining))
-    entry["synced_at"] = iso(now)
-    ledger[day] = entry
-    write_json(x_ledger_path(), ledger)
-    return entry["calls"]
+    """Reconcile observed usage without undoing outstanding or crashed reservations."""
+    return budget_ledger.sync(remaining, daily_limit, now)
 
 
 def x_budget(queries: dict, now: datetime | None = None) -> dict:
@@ -783,9 +908,11 @@ def x_plan(now: datetime | None = None, root: Path = ROOT) -> list[dict]:
         entries.append({"id": qid, "family": None, "query": group["query"], "max_pages": int(watch["max_pages"])})
     plan = [dict(entry, start_time=iso(window_start(checkpoints, entry["id"], now, rules))) for entry in entries]
     backfill_budget = int(queries["x"].get("backfill_pages_per_run", 0))
-    for entry in entries:
-        if entry["id"].startswith("x:watchlist"):
-            continue
+    ordered_entries = sorted(entries, key=lambda entry: (
+        (pending_gaps(checkpoints, entry["id"], now, rules) or [{"end": iso(now)}])[0]["end"],
+        (checkpoints.get(entry["id"]) or {}).get("last_backfill_at", ""),
+    ))
+    for entry in ordered_entries:
         for gap in pending_gaps(checkpoints, entry["id"], now, rules)[:1]:
             pages = min(backfill_budget, int(queries["x"].get("backfill_pages_per_query", 2)))
             if pages <= 0:
@@ -845,7 +972,8 @@ def record(args, now: datetime | None = None) -> dict:
     archive_report(directory, report)
     checkpoints = read_json(directory / "social-checkpoints.json", {})
     write_json(directory / "social-checkpoints.json", update_checkpoints(checkpoints, [row], iso(started)))
-    x_spend(int(args.pages or 0) or (1 if args.state == "failed" else 0), "scan", now)
+    if not getattr(args, "prepaid", False):
+        x_spend(int(args.pages or 0) or (1 if args.state == "failed" else 0), "scan", now)
     return row
 
 
@@ -884,6 +1012,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--oldest", help="created_at of the oldest post reached.")
     r.add_argument("--error")
     r.add_argument("--candidates", help="File (or -) with the candidate post URLs, one per line or a JSON list.")
+    r.add_argument("--prepaid", action="store_true", help="Every attempted call was reserved with x_budget.py; do not charge again.")
     h = sub.add_parser("history", help="Print posts per run for each query over the last runs (social-report-history.jsonl).")
     h.add_argument("--last", type=int, default=12)
     sub.add_parser("summary", help="Print the last report's totals and its incomplete or failed queries.")
