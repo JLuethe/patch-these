@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-04T01:59:57Z",
+  "updated_at": "2026-12-04T06:17:23Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -123,6 +123,13 @@
       "summary": "Laravel published a second denial-of-service advisory, GHSA-c25c-x5r7-2v5m (CVE-2026-142610, numeric validation rules), fixed in 13.44.1 and 12.74.0; 13.x apps now need 13.44.1 or later rather than 13.38.0. Added the CVE, its fix, the vendor workaround and EPSS for both CVEs.",
       "item_ids": [
         "laravel-framework"
+      ]
+    },
+    {
+      "at": "2026-12-04T06:17:23Z",
+      "summary": "Promoted the N-able N-central early signal to verified Act now: CVE-2026-18577 is a known-exploited authentication bypass (CISA KEV since August 3, 2026), fixed in 2026.3.1 Hotfix 2 (build 2026.3.1.10). Added the fix, KEV, CVSS and EPSS.",
+      "item_ids": [
+        "n-able-n-central-18577"
       ]
     }
   ],
@@ -441,27 +448,131 @@
       "product": "N-able N-central",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "A post reports CVE-2026-18577, an authentication bypass in N-able N-central, a remote monitoring and management platform with broad access to managed endpoints.",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-18577 to its Known Exploited Vulnerabilities catalog on August 3, 2026, and N-able says attackers exploited this N-central flaw to gain administrative access without authentication and reach managed devices.",
       "cves": [
         "CVE-2026-18577"
       ],
-      "affected": "Per a post: N-able N-central; affected and fixed versions not stated.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. A post says CVE-2026-18577 is an authentication bypass in N-able N-central. It gives no versions, score or exploitation details.",
-      "action": "If you run N-able N-central, check N-able's security advisories for CVE-2026-18577 and the fixed release, and limit internet exposure of the console until you know.",
-      "gaps": "Not confirmed by a primary source: N-able's advisory, the CVE record, versions and severity were not opened this run; single post.",
+      "affected": "Self-hosted N-central servers through 2026.3.1 that do not have Hotfix 2 (build 2026.3.1.10). N-able says hosted N-central (NCOD) is upgraded by N-able.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "N-central (self-hosted)",
+          "version": "2026.3.1 Hotfix 2 (build 2026.3.1.10)",
+          "platform": "N-central server",
+          "branch": null,
+          "cves": [
+            "CVE-2026-18577"
+          ],
+          "source_ids": [
+            "n-able-18577-blog"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-18577 is an authentication bypass and account takeover in N-able N-central, caused by an incomplete patch for an earlier N-central flaw (NVD; versions through 2026.3.1). N-able says it detected active exploitation on July 31, 2026: attackers gained administrative access without logging in, used Take Control to reach managed devices and installed Cloudflare tunnel services for persistence. N-able released Hotfix 1 (2026.3.1.7) on August 2 and Hotfix 2 (2026.3.1.10) on August 6, which supersedes it. CISA listed the CVE in KEV on August 3, 2026. NVD scores it CVSS 3.1 8.1; FIRST EPSS gives 48.4% (score date 2026-12-03).",
+      "action": "If you run self-hosted N-central, confirm the server is on 2026.3.1 Hotfix 2 (build 2026.3.1.10) or later, and check managed devices for the signs of compromise N-able lists.",
+      "gaps": "The post that raised this lead described it as new; the vulnerability and its fix date from August 2026. N-able has not published full technical details.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "confirmed",
+        "source_ids": [
+          "n-able-18577-blog",
+          "n-able-18577-cisa-kev"
+        ]
       },
-      "kev": [],
-      "cvss": [],
-      "epss": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-18577",
+          "listed": true,
+          "date_added": "2026-08-03",
+          "source_ids": [
+            "n-able-18577-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-18577",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "n-able-18577-nvd"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-18577",
+          "probability": 0.48385,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "n-able-18577-epss"
+          ]
+        }
+      ],
       "sources": [
+        {
+          "id": "n-able-18577-blog",
+          "kind": "vendor_advisory",
+          "url": "https://www.n-able.com/blog/n-central-security-update-august-2-2026",
+          "label": "N-able N-central security update",
+          "checked_at": "2026-12-04T06:17:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "n-able-18577-status",
+          "kind": "vendor_advisory",
+          "url": "https://status.n-able.com/2026/08/02/n-central-2026-3-hotfix-1-mitigation-for-cve-2026-18577/",
+          "label": "N-able status: 2026.3 Hotfix 1, mitigation for CVE-2026-18577",
+          "checked_at": "2026-12-04T06:17:23Z",
+          "supports": [
+            "affected",
+            "steps"
+          ]
+        },
+        {
+          "id": "n-able-18577-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18577",
+          "label": "NVD record for CVE-2026-18577",
+          "checked_at": "2026-12-04T06:17:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "n-able-18577-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03 (listed August 3, 2026)",
+          "checked_at": "2026-12-04T06:17:23Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "n-able-18577-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-18577",
+          "label": "FIRST EPSS, score date 2026-12-03",
+          "checked_at": "2026-12-04T06:17:23Z",
+          "supports": [
+            "epss"
+          ]
+        },
         {
           "id": "n-able-n-central-18577-post-0",
           "kind": "social_report",
@@ -472,6 +583,11 @@
             "summary"
           ]
         }
+      ],
+      "steps": [
+        "Check the N-central server build and upgrade to 2026.3.1 Hotfix 2 (2026.3.1.10) or later using N-able's supported upgrade path.",
+        "Review managed devices for an unexpected Cloudflared service and the other indicators in N-able's status notice, and contact N-able support if you find any.",
+        "Limit internet exposure of the N-central console where you can."
       ]
     },
     {
