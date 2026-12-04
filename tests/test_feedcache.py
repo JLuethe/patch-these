@@ -246,3 +246,15 @@ def test_feed_text_lines_are_conservative_and_low_confidence():
     assert lines["origin"] == "vendor_feed" and lines["confidence"] == "low"
     assert "advisory_lines" not in rows[1]
     assert lines_from_text("hacker-news", None, "Upgrade to 1.2.3 now")["origin"] == "third_party_feed"
+
+
+def test_changed_advisory_lines_get_this_fetchs_check_time():
+    """A new fixed release under the same advisory id must not carry the older check time."""
+    first = {"source": "github-advisories", "id": "GHSA-1", "title": "t", "url": "u", "published": None, "cves": [],
+             "advisory_lines": {"fixed": "1.0.1"}}
+    stamped = apply_fetched_at([first], [], "2026-12-04T01:05:00Z")
+    unchanged = apply_fetched_at([first], stamped, "2026-12-04T02:05:00Z")[0]
+    assert unchanged["advisory_lines"]["checked_at"] == "2026-12-04T01:05:00Z"
+    changed = apply_fetched_at([{**first, "advisory_lines": {"fixed": "1.0.2"}}], stamped, "2026-12-04T02:05:00Z")[0]
+    assert changed["advisory_lines"] == {"fixed": "1.0.2", "checked_at": "2026-12-04T02:05:00Z"}
+    assert changed["fetched_at"] == "2026-12-04T01:05:00Z", "the row keeps its first-seen time"

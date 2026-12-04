@@ -53,8 +53,10 @@ def test_kev_rows_come_first_and_nothing_wakes_twice():
 
 def test_post_body_is_capped_and_short():
     rows = select_wake_rows([], [row("palo-alto", f"PAN-{n}", "PAN-OS " + "x" * 400) for n in range(15)], COVERED, {})
-    body = post_body(rows)
+    body = post_body(rows, limit=10)
     assert body["reason"] == "feed" and body["total"] == 15 and len(body["rows"]) == 10
+    assert body["rows"][0]["key"] == "palo-alto:PAN-0"
+    assert len(post_body(rows)["rows"]) == 15, "the default carries up to 25 rows"
     assert all(len(item["title"]) <= 160 for item in body["rows"])
     assert "advisory_lines" not in body["rows"][0]
 
@@ -93,11 +95,44 @@ def test_build_cache_writes_wake_rows_once(tmp_path):
     wake = json.loads((cache / "wake.json").read_text())
     assert [(item["reason"], item["id"]) for item in wake["rows"]] == [("kev_new", "CVE-2026-99999"), ("covered_advisory", "PAN-2")]
     assert json.loads(body.read_text())["total"] == 2
-    assert set(json.loads((cache / "woken.json").read_text())["ids"]) == {"cisa-kev:CVE-2026-99999", "palo-alto:PAN-2"}
+    # Nothing is marked woken until a webhook accepts the rows.
+    assert not (cache / "woken.json").exists() or json.loads((cache / "woken.json").read_text())["ids"] == {}
 
+    # The POST fails: the rows stay pending and are offered again with the next fetch, not selected twice.
+    from send_wake import send
+    assert send(cache, body, "https://hook.example", "s", now=later, poster=lambda *a: 503)["sent"] is False
     assert build_cache(cache, token=None, now=later + timedelta(minutes=30), fetcher=fetcher, products_path=products, wake_body=body) == 0
+    wake = json.loads((cache / "wake.json").read_text())
+    assert wake["total"] == 2 and wake["new_this_fetch"] == 0 and json.loads(body.read_text())["total"] == 2
+
+    # The POST is accepted: exactly those rows move to woken.json and leave the queue.
+    result = send(cache, body, "https://hook.example", "s", now=later + timedelta(minutes=31), poster=lambda *a: 200)
+    assert result == {"sent": True, "status": 200, "delivered": 2, "still_pending": 0}
+    assert set(json.loads((cache / "woken.json").read_text())["ids"]) == {"cisa-kev:CVE-2026-99999", "palo-alto:PAN-2"}
+    assert build_cache(cache, token=None, now=later + timedelta(minutes=60), fetcher=fetcher, products_path=products, wake_body=body) == 0
     assert json.loads((cache / "wake.json").read_text())["rows"] == []
     assert not body.exists()
+
+
+def test_missing_secrets_leave_rows_pending(tmp_path):
+    from send_wake import send
+    body = tmp_path / "body.json"
+    body.write_text(json.dumps({"total": 1, "rows": [{"key": "palo-alto:PAN-9"}]}))
+    called = []
+    result = send(tmp_path, body, "", "", poster=lambda *a: called.append(a) or 200)
+    assert result["sent"] is False and not called
+
+
+def test_a_revised_advisory_wakes_once_per_revision():
+    from patchthese.wake import revised_rows, wake_key
+    before = [{**row("palo-alto", "PAN-1", "PAN-OS GlobalProtect"), "advisory_lines": {"fixed": "11.1.2", "checked_at": "a"}}]
+    same = [{**before[0], "advisory_lines": {"fixed": "11.1.2", "checked_at": "b"}}]
+    assert revised_rows(same, before) == [], "a new check time alone is not a revision"
+    after = [{**before[0], "advisory_lines": {"fixed": "11.1.3", "checked_at": "b"}}]
+    revised = revised_rows(after, before)
+    rows = select_wake_rows([], [], COVERED, {}, revised=revised)
+    assert [r["reason"] for r in rows] == ["advisory_revised"] and wake_key(rows[0]).startswith("palo-alto:PAN-1#rev-")
+    assert select_wake_rows([], [], COVERED, {wake_key(rows[0]): "t"}, revised=revised) == []
 
 
 def test_feeds_workflow_keeps_the_test_wake_separate_from_scheduled_runs():
