@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-04T02:12:00Z",
+  "updated_at": "2026-12-04T04:25:25Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -77,6 +77,14 @@
         "veeam-backup-replication-108144",
         "apache-ofbiz-24-09-09",
         "iterm2-kitty-graphics-rce"
+      ]
+    },
+    {
+      "at": "2026-12-04T04:25:25Z",
+      "summary": "8 PM PT social run: added verified Act soon items for the Linux kernel Netfilter conntrack firewall bypass CVE-2026-139281 (Red Hat Critical; RHEL 8 and RHEL 6 ELS fixes out) and the Elinktek UZ801 4G USB dongle backdoor and hard-coded passwords, CVE-2026-105103 and CVE-2026-105104 (no fix named).",
+      "item_ids": [
+        "linux-netfilter-conntrack",
+        "elinktek-uz801"
       ]
     }
   ],
@@ -1880,6 +1888,262 @@
           "id": "veeam-108144-post-0",
           "kind": "social_report",
           "url": "https://x.com/offsitedark/status/2128652137429090380",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-netfilter-conntrack",
+      "product": "Linux kernel (Netfilter connection tracking)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Red Hat rates CVE-2026-139281 Critical (CVSS 3.1 9.1): an unauthenticated remote attacker can send crafted IPv6 fragments that slip past stateful firewall rules on Linux hosts. No exploitation has been reported.",
+      "cves": [
+        "CVE-2026-139281"
+      ],
+      "affected": "Linux kernels whose Netfilter connection tracking reassembles IPv6 fragments, back to code introduced in 2.6.15. Red Hat lists Red Hat Enterprise Linux 6 ELS, 7, 8, 9 and 10 (kernel and kernel-rt) and OpenShift RHEL CoreOS images as affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "kernel (Red Hat Enterprise Linux 8)",
+          "version": "kernel-4.18.0-553.193.1.el8_10 (RHSA-2026:107608)",
+          "platform": "Red Hat Enterprise Linux 8",
+          "branch": null,
+          "cves": [
+            "CVE-2026-139281"
+          ],
+          "source_ids": [
+            "linux-139281-redhat"
+          ]
+        },
+        {
+          "component": "kernel (Red Hat Enterprise Linux 6 Extended Lifecycle Support)",
+          "version": "kernel-2.6.32-754.69.1.el6 (RHSA-2026:107921)",
+          "platform": "Red Hat Enterprise Linux 6 ELS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-139281"
+          ],
+          "source_ids": [
+            "linux-139281-redhat"
+          ]
+        }
+      ],
+      "summary": "The Linux kernel CVE record for CVE-2026-139281 (published November 30, 2026) describes an offset truncation in Netfilter connection tracking: when IPv6 fragments carry a long extension header chain, conntrack can record a different transport port from the one the packet is actually delivered to, so traffic can reach services that stateful firewall rules should block. Red Hat rates it Critical with CVSS 3.1 9.1, saying an unauthenticated remote attacker needs no privileges or user interaction. Upstream stable kernel commits fix it. On December 3 Red Hat shipped fixed kernels for RHEL 8 and RHEL 6 ELS; RHEL 7, 9 and 10 and OpenShift CoreOS images are still listed as affected. FIRST EPSS gives 1.05% (score date 2026-12-03). It is not in CISA KEV.",
+      "action": "Install your Linux distribution's kernel update for CVE-2026-139281 and reboot (on RHEL 8, kernel-4.18.0-553.193.1.el8_10 or later); on releases with no fixed kernel yet, watch your vendor's tracker and do not rely on host IPv6 firewall rules alone to keep sensitive services unreachable.",
+      "steps": [
+        "Find hosts that use Linux host firewalls (nftables, iptables or firewalld) with IPv6 enabled, especially internet-facing ones.",
+        "Apply your distribution's kernel update that lists CVE-2026-139281 and reboot; on RHEL 8 that is kernel-4.18.0-553.193.1.el8_10 or later.",
+        "Where no fixed kernel is out yet (Red Hat lists RHEL 7, 9 and 10 as affected), check your vendor's security tracker and add network-level filtering in front of services that must not be reachable."
+      ],
+      "gaps": "Fixed kernel versions for Debian, Ubuntu, SUSE and other distributions, and the exact upstream stable releases carrying the fix, were not confirmed this run. No exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-139281",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "linux-139281-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139281",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "linux-139281-redhat"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-139281",
+          "probability": 0.01045,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "linux-139281-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "linux-139281-redhat",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-139281",
+          "label": "Red Hat CVE page for CVE-2026-139281",
+          "checked_at": "2026-12-04T04:23:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "linux-139281-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139281",
+          "label": "NVD record for CVE-2026-139281",
+          "checked_at": "2026-12-04T04:23:30Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "linux-139281-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03 (not listed)",
+          "checked_at": "2026-12-04T04:23:30Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "linux-139281-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-139281",
+          "label": "FIRST EPSS, score date 2026-12-03",
+          "checked_at": "2026-12-04T04:23:30Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "linux-139281-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/The_Cyber_News/status/2128699103303565669",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elinktek-uz801",
+      "product": "Elinktek UZ801 4G LTE USB dongle",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "replace",
+      "priority_reason": "CVE records rated 9.8 describe a manufacturer backdoor and hard-coded passwords on every Elinktek UZ801 dongle, and no fix is named.",
+      "cves": [
+        "CVE-2026-105103",
+        "CVE-2026-105104"
+      ],
+      "affected": "Elinktek UZ801 4G LTE USB dongles with firmware UFI003S_V03_ZX_DD_250226 and earlier (both CVEs).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Two CVE records published December 4, 2026 (UTC) cover Elinktek UZ801 4G LTE USB dongles with firmware UFI003S_V03_ZX_DD_250226 and earlier. CVE-2026-105103 (CVSS 3.1 9.8) says the dongle checks in with a manufacturer server every day, sending identifiers such as its IMEI, ICCID, MAC address and WiFi name, and that server can reboot or factory-reset it or change its admin and WiFi passwords; because that service is unauthenticated, anyone who knows a device's IMEI and serial number can send the same commands. CVE-2026-105104 (CVSS 3.1 9.8) says every unit ships with the same hard-coded admin and WiFi passwords that users cannot change. Neither record names a fixed firmware. Neither CVE is in CISA KEV, and FIRST had no EPSS score yet.",
+      "action": "If you use an Elinktek UZ801 USB 4G dongle (often sold unbranded as a portable LTE WiFi stick), stop using it for anything sensitive and replace it; no fixed firmware is named.",
+      "steps": [
+        "Check whether any 4G USB WiFi dongle you own is an Elinktek UZ801 (the model or firmware string UFI003S appears in its admin page).",
+        "Unplug it and replace it with a device from a vendor that ships security updates.",
+        "Until then, do not connect it to work or home networks that hold sensitive devices, and treat its WiFi as untrusted."
+      ],
+      "gaps": "The CVE records are in NVD's Received state and come from the assigning CNA, not from Elinktek; no vendor statement or fixed firmware was found. No exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-105103",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "uz801-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-105104",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "uz801-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-105103",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA (NVD record)",
+          "source_ids": [
+            "uz801-nvd-103"
+          ]
+        },
+        {
+          "cve": "CVE-2026-105104",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA (NVD record)",
+          "source_ids": [
+            "uz801-nvd-104"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "uz801-nvd-103",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105103",
+          "label": "NVD record for CVE-2026-105103",
+          "checked_at": "2026-12-04T04:23:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "uz801-nvd-104",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105104",
+          "label": "NVD record for CVE-2026-105104",
+          "checked_at": "2026-12-04T04:23:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "uz801-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03 (not listed)",
+          "checked_at": "2026-12-04T04:23:30Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "uz801-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ParameterWatch/status/2128702200574775586",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [

@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-03.md) · [Structured data](data/2026-12-03.json)
 
-Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 6:12 PM PST.
+Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 8:25 PM PST.
 
 ### Early signals: not yet verified
 
@@ -28,7 +28,7 @@ Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 6:12 PM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[Elinktek UZ801 4G LTE USB dongle](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-elinktek-uz801) — Act soon / Replace:** If you use an Elinktek UZ801 USB 4G dongle (often sold unbranded as a portable LTE WiFi stick), stop using it for anything sensitive and replace it; no fixed firmware is named.
 
 ### For app and server owners
 
@@ -40,6 +40,7 @@ No items for this audience in this edition.
 - **[Langflow OSS (AI agent and flow builder)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-langflow-oss) — Act soon / Update:** Upgrade every Langflow OSS deployment to 1.13.1 or later.
 - **[certifi (Python root certificate bundle)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-python-certifi-emsign-144304) — Act soon / Update:** Update certifi to 2026.10.18 or later in Python environments, containers and vendored copies that use it to verify TLS.
 - **[Veeam Backup &amp; Replication](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-veeam-backup-replication-108144) — Act soon / Update:** Upgrade Veeam Backup &amp; Replication 13 to 13.1.2 (build 13.1.2.57) or later; 13.0.x users must move to 13.1.2 or later.
+- **[Linux kernel (Netfilter connection tracking)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-linux-netfilter-conntrack) — Act soon / Update:** Install your Linux distribution's kernel update for CVE-2026-139281 and reboot (on RHEL 8, kernel-4.18.0-553.193.1.el8\_10 or later); on releases with no fixed kernel yet, watch your vendor's tracker and do not rely on host IPv6 firewall rules alone to keep sensitive services unreachable.
 
 <!-- END GENERATED EDITION -->
 
