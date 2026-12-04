@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-04T04:25:25Z",
+  "updated_at": "2026-12-04T06:20:53Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -85,6 +85,13 @@
       "item_ids": [
         "linux-netfilter-conntrack",
         "elinktek-uz801"
+      ]
+    },
+    {
+      "at": "2026-12-04T06:20:53Z",
+      "summary": "10 PM PT run: added a verified Act now item for OpenMage Magento LTS: OpenMage says a legacy product media API flaw was exploited in the wild to plant a web shell; 20.19.4, 20.18.6 and 21.0.0-beta7 fix it and 15 other issues.",
+      "item_ids": [
+        "openmage-lts"
       ]
     }
   ],
@@ -2145,6 +2152,109 @@
           "kind": "social_report",
           "url": "https://x.com/ParameterWatch/status/2128702200574775586",
           "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openmage-lts",
+      "product": "OpenMage Magento LTS (self-hosted store software)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "OpenMage says a flaw in its legacy product media API, chained with a separate SQL injection, was used in the wild to plant a web shell on a store running 20.19.1. Fixed releases are out.",
+      "cves": [],
+      "affected": "OpenMage LTS 20.18.5 and earlier, 20.19.0 through 20.19.3, and 21.0.0-beta1 through 21.0.0-beta6.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "OpenMage LTS",
+          "version": "20.19.4",
+          "platform": null,
+          "branch": "20.19",
+          "cves": [],
+          "source_ids": [
+            "openmage-20194-release"
+          ]
+        },
+        {
+          "component": "OpenMage LTS",
+          "version": "20.18.6",
+          "platform": null,
+          "branch": "20.18",
+          "cves": [],
+          "source_ids": [
+            "openmage-20194-release"
+          ]
+        },
+        {
+          "component": "OpenMage LTS",
+          "version": "21.0.0-beta7",
+          "platform": null,
+          "branch": "21.0 (pre-release)",
+          "cves": [],
+          "source_ids": [
+            "openmage-20194-release"
+          ]
+        }
+      ],
+      "summary": "On December 3, 2026 OpenMage released 20.19.4, 20.18.6 and 21.0.0-beta7, fixing 16 security issues. One, advisory GHSA-qjwx-wccq-qmj5, lets an API role with product media update permission write arbitrary files on the server, which leads to code execution. OpenMage says attackers used it in the wild together with a separate SQL injection to drop a web shell on a store running 20.19.1. Other fixes in the same releases cover script injection against administrators (rated High, including one a guest can trigger when inline translation is on), an SQL injection in the sales list API, and restricted roles reading the encryption key. CVE ids were requested but not yet assigned, so KEV and EPSS do not apply.",
+      "action": "Upgrade every OpenMage store to 20.19.4 (or 20.18.6 on the 20.18 line) now, then check the store for web shells and unexpected API access.",
+      "steps": [
+        "Upgrade to OpenMage LTS 20.19.4, 20.18.6 or 21.0.0-beta7, and apply the template changes in the release notes if your theme overrides the listed templates.",
+        "Until you can upgrade, block the legacy API endpoints (api.php) if you do not use them, or remove the product media update permission from API roles, as OpenMage advises.",
+        "Look for PHP files you did not create in the web root and media folders; if you find any, treat the store as compromised, delete API sessions and rotate API keys and the encryption key as the release notes describe."
+      ],
+      "gaps": "No CVE ids were assigned as of this run. OpenMage describes a single in-the-wild incident and no wider campaign.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "openmage-ghsa-qjwx"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "openmage-ghsa-qjwx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/OpenMage/magento-lts/security/advisories/GHSA-qjwx-wccq-qmj5",
+          "label": "OpenMage advisory GHSA-qjwx-wccq-qmj5 (legacy product media API)",
+          "checked_at": "2026-12-04T06:20:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "steps"
+          ]
+        },
+        {
+          "id": "openmage-20194-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/OpenMage/magento-lts/releases/tag/v20.19.4",
+          "label": "OpenMage LTS v20.19.4 release notes",
+          "checked_at": "2026-12-04T06:20:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "gaps"
+          ]
+        },
+        {
+          "id": "openmage-lts-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117726150159643589",
+          "label": "Discussed on Mastodon",
           "checked_at": null,
           "supports": [
             "summary"

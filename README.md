@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-03.md) · [Structured data](data/2026-12-03.json)
 
-Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 8:25 PM PST.
+Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 10:20 PM PST.
 
 ### Early signals: not yet verified
 
@@ -35,6 +35,7 @@ Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 8:25 PM PST.
 - **[Acronis Backup plugin for cPanel &amp; WHM / extension for Plesk](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-acronis-backup-cpanel-plesk-87887) — Act now / Update:** Update the cPanel &amp; WHM plugin to build 1.9.3.1031 or later (1.9.4 users: downgrade to 1.9.3.1031 until a fixed 1.9.4 build ships) and the Plesk extension to build 1.8.12-659 or later.
 - **[Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-mitel-micollab-mivb-svi-misa-2026-0015) — Act now / Mitigate:** Apply Mitel's KB000129466 hardening guidance and scripts to MiCollab and MiVB SVI now, starting with systems reachable from untrusted networks; no security update exists yet.
 - **[CubeCart (self-hosted store software)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-cubecart) — Act now / Update:** Upgrade every CubeCart store to 6.8.7 or later now, then check the store for signs of compromise.
+- **[OpenMage Magento LTS (self-hosted store software)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-openmage-lts) — Act now / Update:** Upgrade every OpenMage store to 20.19.4 (or 20.18.6 on the 20.18 line) now, then check the store for web shells and unexpected API access.
 - **[Synology Central Management System (DSM package)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-synology-cms) — Act soon / Update:** Update the Central Management System package to 3.2.1-1259 or later on DSM 7.2 to 7.4, 3.1.2-1025 or later on DSM 7.1, or 2.1.5-0744 or later on DSM 6.2.
 - **[Mastodon (self-hosted server)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-mastodon-server) — Act soon / Update:** Upgrade Mastodon servers to 5.0.0, 4.7.7, 4.6.13, 4.5.23 or 4.4.30 or a later release on the same branch.
 - **[Langflow OSS (AI agent and flow builder)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-langflow-oss) — Act soon / Update:** Upgrade every Langflow OSS deployment to 1.13.1 or later.
