@@ -593,3 +593,28 @@ def test_apostrophe_terms_match_curly_apostrophes():
     families = {"firsthand": {"terms": ["\"we're seeing\""], "contextual": True, "context_terms": ["exploitation"]}}
     assert sc.matching_families("We’re seeing exploitation in our logs", families) == ["firsthand"]
     assert sc.matching_families("We’re seeing great weather", families) == []
+
+
+def test_record_takes_the_window_start_from_the_saved_plan(network, tmp_path):
+    plan = sc.x_plan(now=NOW)
+    sc.save_plan(plan, now=NOW)
+    args = record_args(window_start=None, query=None, family=None, state="incomplete", oldest=t(200))
+    row = sc.record(args, now=NOW + timedelta(minutes=5))
+    planned = next(r for r in plan if r["id"] == "x:auth")
+    assert row["window_start"] == planned["start_time"] and row["family"] == "auth" and row["query"] == planned["query"]
+    gaps = json.loads((tmp_path / "social-checkpoints.json").read_text())["x:auth"]["gaps"]
+    assert gaps == [{"start": planned["start_time"], "end": t(200)}], "the unread part of the window is kept"
+
+
+def test_record_refuses_to_drop_an_unread_window_without_a_start(network, tmp_path):
+    with pytest.raises(sc.RecordError):
+        sc.record(record_args(window_start=None, state="incomplete"), now=NOW)
+    assert not (tmp_path / "social-checkpoints.json").exists(), "nothing advanced"
+    row = sc.record(record_args(window_start=None, state="failed", pages=0, error="HTTP 503"), now=NOW)
+    assert row["state"] == "failed"
+
+
+def test_a_stale_plan_is_not_used(network, tmp_path):
+    sc.save_plan(sc.x_plan(now=NOW), now=NOW - timedelta(hours=5))
+    with pytest.raises(sc.RecordError):
+        sc.record(record_args(window_start=None), now=NOW)
