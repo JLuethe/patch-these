@@ -100,13 +100,18 @@ def test_build_cache_writes_wake_rows_once(tmp_path):
 
     # The POST fails: the rows stay pending and are offered again with the next fetch, not selected twice.
     from send_wake import send
-    assert send(cache, body, "https://hook.example", "s", now=later, poster=lambda *a: 503)["sent"] is False
+    failed = send(cache, body, "https://hook.example", "s", now=later, poster=lambda *a: 503, sleep=lambda seconds: None)
+    assert failed["sent"] is False and failed["consecutive_failures"] == 1
+    delivery = json.loads((cache / "wake.json").read_text())["delivery"]
+    assert delivery["last_error"] == "HTTP 503" and delivery["consecutive_failures"] == 1
     assert build_cache(cache, token=None, now=later + timedelta(minutes=30), fetcher=fetcher, products_path=products, wake_body=body) == 0
     wake = json.loads((cache / "wake.json").read_text())
     assert wake["total"] == 2 and wake["new_this_fetch"] == 0 and json.loads(body.read_text())["total"] == 2
+    assert wake["delivery"]["consecutive_failures"] == 1, "the next fetch keeps the failure visible"
 
     # The POST is accepted: exactly those rows move to woken.json and leave the queue.
     result = send(cache, body, "https://hook.example", "s", now=later + timedelta(minutes=31), poster=lambda *a: 200)
+    assert json.loads((cache / "wake.json").read_text())["delivery"]["consecutive_failures"] == 0
     assert result == {"sent": True, "status": 200, "delivered": 2, "still_pending": 0}
     assert set(json.loads((cache / "woken.json").read_text())["ids"]) == {"cisa-kev:CVE-2026-99999", "palo-alto:PAN-2"}
     assert build_cache(cache, token=None, now=later + timedelta(minutes=60), fetcher=fetcher, products_path=products, wake_body=body) == 0
@@ -190,3 +195,21 @@ def test_generic_id_heads_do_not_match_unrelated_rows():
     assert match_products(row("github-advisories", "GHSA-3", "Apache Airflow: XSS in the UI"), covered) == []
     assert match_products(row("github-advisories", "GHSA-4", "java-jwt token check bypass"), covered) == []
     assert match_products(row("github-advisories", "GHSA-5", "Apache Tomcat request smuggling"), covered) == ["apache-tomcat"]
+
+
+def test_delivery_retries_with_backoff_before_giving_up(tmp_path):
+    from send_wake import send
+    body = tmp_path / "body.json"
+    body.write_text(json.dumps({"total": 1, "rows": [{"key": "palo-alto:PAN-9"}]}))
+    (tmp_path / "wake-pending.json").write_text(json.dumps({"rows": [{"key": "palo-alto:PAN-9"}]}))
+    answers, waits = iter([502, 503, 200]), []
+    result = send(tmp_path, body, "https://hook.example", "s", poster=lambda *a: next(answers), sleep=waits.append)
+    assert result["sent"] is True and waits == [5.0, 15.0]
+
+
+def test_pending_rows_are_never_dropped_for_count():
+    from patchthese.wake import merge_pending
+    rows = [{"key": f"palo-alto:PAN-{n}", "reason": "covered_advisory"} for n in range(500)]
+    pending = merge_pending([], rows, "2026-12-04T00:00:00Z")
+    assert len(pending) == 500 and pending[0]["key"] == "palo-alto:PAN-0"
+    assert len(merge_pending(pending, rows[:10], "2026-12-04T01:00:00Z")) == 500, "already pending rows are not added twice"

@@ -68,6 +68,7 @@ from patchthese.feedcache import (  # noqa: E402
     within_window,
 )
 from patchthese.wake import (  # noqa: E402
+    PENDING_WARNING,
     covered_products,
     merge_pending,
     new_rows,
@@ -130,13 +131,15 @@ def _write_json(path: Path, payload: dict) -> None:
 PRODUCTS = ROOT / "data" / "products.json"
 
 
-def write_wake_file(output: Path, pending: list[dict], new_count: int, covered: list[dict], generated_at: str) -> None:
-    """wake.json: every row waiting for an accepted webhook, oldest first."""
+def write_wake_file(output: Path, pending: list[dict], new_count: int, covered: list[dict], generated_at: str,
+                    delivery: dict | None = None) -> None:
+    """wake.json: every row waiting for an accepted webhook, oldest first, plus the last delivery outcome."""
     _write_json(output / "wake.json", {
         "generated_at": generated_at,
         "total": len(pending),
         "new_this_fetch": new_count,
         "oldest_pending_since": pending[0].get("selected_at") if pending else None,
+        "delivery": delivery or {},
         "covered_products": [product["id"] for product in covered],
         "rows": pending,
     })
@@ -219,19 +222,24 @@ def build_cache(output: Path, *, token: str | None, now: datetime | None = None,
     fresh_advisories = [row for row in new_rows(stamped, previous_latest) if row["source"] not in failed]
     woken = _read_json(output / "woken.json", {"ids": {}}).get("ids") or {}
     pending_path = output / "wake-pending.json"
-    pending = _read_json(pending_path, {"rows": []}).get("rows") or []
+    pending_file = _read_json(pending_path, {"rows": []})
+    pending = pending_file.get("rows") or []
+    delivery = pending_file.get("delivery") or {}
     fresh_kev_ids = {item["id"] for item in fresh_kev}
     kev_rows = [row for row in stamped if row["source"] == "cisa-kev" and row["id"] in fresh_kev_ids]
     revised = [row for row in revised_rows(stamped, previous_latest) if row["source"] not in failed]
     # A row already pending is not selected again; a row moves to woken.json only after a webhook accepted it.
     skip = {**woken, **{row["key"]: row.get("selected_at") for row in pending if row.get("key")}}
     wake_rows = select_wake_rows(kev_rows, fresh_advisories, covered, skip, revised=revised)
-    pending, dropped = merge_pending(pending, wake_rows, fetched_at)
-    for row in dropped:
-        print(f"warning: wake queue full; dropped undelivered row {row.get('key')}", file=sys.stderr)
+    pending = merge_pending(pending, wake_rows, fetched_at)
+    if len(pending) > PENDING_WARNING:
+        message = f"{len(pending)} wake rows are waiting for delivery; check the webhook secrets and the editorial routine"
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::warning title=Wake backlog::{message}")
+        print(f"warning: {message}", file=sys.stderr)
     if pending or pending_path.is_file():
-        _write_json(pending_path, {"rows": pending})
-    write_wake_file(output, pending, len(wake_rows), covered, fetched_at)
+        _write_json(pending_path, {"rows": pending, **({"delivery": delivery} if delivery else {})})
+    write_wake_file(output, pending, len(wake_rows), covered, fetched_at, delivery)
     if wake_body is not None:
         if pending:
             _write_json(wake_body, post_body(pending))

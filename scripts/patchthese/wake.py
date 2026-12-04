@@ -37,7 +37,7 @@ Delivery (since 2026-12-04): selected rows go into wake-pending.json and stay
 there until a webhook POST that carried them is accepted (scripts/send_wake.py);
 only then do their keys move to woken.json, kept for WOKEN_DAYS days. A failed or
 skipped POST leaves them pending for the next fetch, so an alert is not lost by
-being marked woken before delivery.
+being marked woken before delivery. No age or count limit removes a pending row.
 """
 # SPDX-License-Identifier: MIT
 from __future__ import annotations
@@ -49,7 +49,7 @@ import re
 
 COVERED_DAYS = 7
 WOKEN_DAYS = 30
-WAKE_FILE_LIMIT = 200  # every pending row is listed in wake.json (oldest first); beyond this the oldest are dropped
+PENDING_WARNING = 200  # pending rows are never dropped; past this many the fetch warns that delivery is broken
 POST_LIMIT = 25
 NO_WAKE_SOURCES = frozenset({"hacker-news", "cisa-kev"})
 NAME_ONLY_SOURCES = frozenset({"msrc", "ubuntu-usn"})
@@ -253,8 +253,9 @@ def post_body(rows: list[dict], *, limit: int = POST_LIMIT) -> dict:
     }
 
 
-def merge_pending(pending: list[dict], new: list[dict], selected_at: str, *, limit: int = WAKE_FILE_LIMIT) -> tuple[list[dict], list[dict]]:
-    """Append newly selected rows to the pending queue (oldest first). Returns (pending, dropped beyond `limit`)."""
+def merge_pending(pending: list[dict], new: list[dict], selected_at: str) -> list[dict]:
+    """Append newly selected rows to the pending queue, oldest first. Nothing is ever dropped for age or count:
+    a row leaves the queue only when a webhook accepted it (acknowledge)."""
     keys = {wake_key(row) for row in pending}
     merged = list(pending)
     for row in new:
@@ -262,8 +263,7 @@ def merge_pending(pending: list[dict], new: list[dict], selected_at: str, *, lim
         if key not in keys:
             keys.add(key)
             merged.append({**row, "key": key, "selected_at": selected_at})
-    dropped = merged[:-limit] if len(merged) > limit else []
-    return merged[-limit:], dropped
+    return merged
 
 
 def acknowledge(pending: list[dict], woken: dict, delivered_keys: set[str], stamp: str, now: datetime) -> tuple[list[dict], dict]:

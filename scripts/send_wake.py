@@ -20,6 +20,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -48,32 +49,52 @@ def post(url: str, secret: str, body: bytes, timeout: float = 20.0) -> int:
         return 0
 
 
-def send(cache: Path, body_path: Path, url: str, secret: str, now: datetime | None = None, poster=post) -> dict:
+def _record_delivery(cache: Path, delivery: dict, remaining: list[dict] | None = None) -> None:
+    """Keep the last delivery outcome in wake-pending.json and wake.json, so a failure is visible in the cache."""
+    pending_path = cache / "wake-pending.json"
+    pending_file = _read(pending_path, {"rows": []})
+    if remaining is not None:
+        pending_file["rows"] = remaining
+    pending_file["delivery"] = delivery
+    _write(pending_path, pending_file)
+    wake = _read(cache / "wake.json", {})
+    rows = pending_file.get("rows") or []
+    wake.update(total=len(rows), rows=rows, delivery=delivery,
+                oldest_pending_since=rows[0].get("selected_at") if rows else None)
+    _write(cache / "wake.json", wake)
+
+
+def send(cache: Path, body_path: Path, url: str, secret: str, now: datetime | None = None, poster=post,
+         sleep=time.sleep, backoff: tuple[float, ...] = (5.0, 15.0)) -> dict:
     now = now or datetime.now(timezone.utc).replace(microsecond=0)
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     if not body_path.is_file():
         return {"sent": False, "reason": "no pending rows"}
     body = json.loads(body_path.read_text(encoding="utf-8"))
     keys = {row["key"] for row in body.get("rows") or [] if row.get("key")}
+    previous = _read(cache / "wake-pending.json", {}).get("delivery") or {}
+    failures = int(previous.get("consecutive_failures") or 0)
     if not url or not secret:
-        return {"sent": False, "reason": "PATCH_THESE_WAKE_URL or PATCH_THESE_WAKE_SECRET is not set", "pending": body.get("total")}
+        reason = "PATCH_THESE_WAKE_URL or PATCH_THESE_WAKE_SECRET is not set"
+        _record_delivery(cache, {**previous, "last_attempt_at": stamp, "last_error": reason, "consecutive_failures": failures + 1})
+        return {"sent": False, "reason": reason, "pending": body.get("total"), "consecutive_failures": failures + 1}
     status = 0
-    for _attempt in range(3):
+    for attempt in range(len(backoff) + 1):
         status = poster(url, secret, json.dumps(body).encode("utf-8"))
         if 200 <= status < 300:
             break
+        if attempt < len(backoff):
+            sleep(backoff[attempt])
     if not 200 <= status < 300:
-        return {"sent": False, "reason": f"HTTP {status or 'none'}", "pending": body.get("total")}
-    pending_path, woken_path = cache / "wake-pending.json", cache / "woken.json"
-    pending = _read(pending_path, {"rows": []}).get("rows") or []
-    woken = _read(woken_path, {"ids": {}}).get("ids") or {}
-    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        reason = f"HTTP {status or 'none'}"
+        _record_delivery(cache, {**previous, "last_attempt_at": stamp, "last_error": reason, "consecutive_failures": failures + 1})
+        return {"sent": False, "reason": reason, "pending": body.get("total"), "consecutive_failures": failures + 1}
+    pending = _read(cache / "wake-pending.json", {"rows": []}).get("rows") or []
+    woken = _read(cache / "woken.json", {"ids": {}}).get("ids") or {}
     remaining, woken = acknowledge(pending, woken, keys, stamp, now)
-    _write(pending_path, {"rows": remaining})
-    _write(woken_path, {"ids": woken})
-    wake = _read(cache / "wake.json", {})
-    wake.update(total=len(remaining), rows=remaining,
-                oldest_pending_since=remaining[0].get("selected_at") if remaining else None, last_delivered_at=stamp)
-    _write(cache / "wake.json", wake)
+    _write(cache / "woken.json", {"ids": woken})
+    _record_delivery(cache, {"last_attempt_at": stamp, "last_delivered_at": stamp, "last_error": None,
+                             "consecutive_failures": 0, "last_delivered_rows": len(keys)}, remaining)
     return {"sent": True, "status": status, "delivered": len(keys), "still_pending": len(remaining)}
 
 
@@ -85,7 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     result = send(args.cache, args.body, os.environ.get("PATCH_THESE_WAKE_URL", ""), os.environ.get("PATCH_THESE_WAKE_SECRET", ""))
     print(json.dumps(result))
     if not result["sent"] and result.get("reason") != "no pending rows" and os.environ.get("GITHUB_ACTIONS") == "true":
-        print(f"::warning title=Wake not delivered::{result['reason']}; {result.get('pending')} row(s) stay pending for the next fetch.")
+        print(f"::warning title=Wake not delivered::{result['reason']}; {result.get('pending')} row(s) stay pending for the next fetch "
+              f"({result.get('consecutive_failures')} failed delivery attempt(s) in a row).")
     return 0
 
 
