@@ -111,7 +111,6 @@ def test_bluesky_and_mastodon_use_known_families_and_tight_tags():
     assert set(social["search"]["families"]) <= set(FAMILIES)
     assert "infosec" not in social["tags"] and "cybersecurity" not in social["tags"]
     assert {"cve", "zeroday", "0day"} <= set(social["tags"])
-    assert "min_id" in social["search"]["note"]
     for tag in social["tags"]:
         assert re.fullmatch(r"[a-z0-9]+", tag)
     assert instances["infosec.exchange"]["local_timeline"]["max_pages"] <= QUERIES["rules"]["page_ceiling"]

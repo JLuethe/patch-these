@@ -1,6 +1,6 @@
 # patch-these
 
-An early-warning security briefing in plain English, updated every 2 hours, around the clock. It watches X, Bluesky and Mastodon for newly reported flaws (researcher teasers, scanning reports, exploitation chatter and a watchlist of about 80 researcher, CERT and vendor accounts), publishes unconfirmed leads right away as clearly labelled early signals, and recommends patches only after a vendor advisory, CISA KEV, NVD, or another primary source confirms them. No exploit details.
+An early-warning security briefing in plain English, with checks scheduled every 2 hours, around the clock. It watches X, Bluesky and Mastodon for newly reported flaws (researcher teasers, scanning reports, exploitation chatter and a watchlist of about 80 researcher, CERT and vendor accounts), publishes unconfirmed leads as clearly labelled early signals, and recommends patches only after a vendor advisory, CISA KEV, NVD, or another primary source confirms them. No exploit details.
 
 Maintained by [John Luethe](https://github.com/JLuethe).
 
@@ -17,14 +17,14 @@ Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 6:12 PM PST.
 
 ### Early signals: not yet verified
 
-- **Not yet verified. [IBM Financial Transaction Manager (FTM)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-ibm-ftm-18168):** Check whether you run an affected IBM FTM version and read IBM's security bulletin for the fix or interim fix that applies. Source: [NVD CVE-2026-18168 (CNA description)](https://nvd.nist.gov/vuln/detail/CVE-2026-18168) · [NVD CVE-2026-18155 (CNA description)](https://nvd.nist.gov/vuln/detail/CVE-2026-18155).
+- **Not yet verified. Independence unconfirmed. [IBM Financial Transaction Manager (FTM)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-ibm-ftm-18168):** Check whether you run an affected IBM FTM version and read IBM's security bulletin for the fix or interim fix that applies. Source: [NVD CVE-2026-18168 (CNA description)](https://nvd.nist.gov/vuln/detail/CVE-2026-18168) · [NVD CVE-2026-18155 (CNA description)](https://nvd.nist.gov/vuln/detail/CVE-2026-18155).
 - **Not yet verified. Single source. [PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion, pafex](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-pypi-devgating-backdoor):** Check whether any environment or CI runner installed one of these packages; if so, investigate it as possibly compromised while the report is confirmed. Source: [Discussed on X](https://x.com/infrastack_ai/status/2128550700171067562).
-- **Not yet verified. [Zimbra Collaboration Suite (OnlyOffice integration)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-zimbra-onlyoffice-93646):** Check whether your Zimbra servers run the OnlyOffice integration and which ZCS version; watch Zimbra's security advisories for a complete fix. Source: [Discussed on X](https://x.com/zafept/status/2128513695152066640) · [Discussed on X](https://x.com/UpwindMDR/status/2128510790768402816).
-- **Not yet verified. [Apache Knox (gateway)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-knox):** Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed. Source: [Discussed on X](https://x.com/vulnipulse/status/2128459003818807641) · [Discussed on X](https://x.com/vulnipulse/status/2128458992183882158).
-- **Not yet verified. [Apache OFBiz](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-ofbiz-24-09-09):** Check whether you run Apache OFBiz and read the Apache OFBiz security page and 24.09.09 release notes before planning an upgrade. Source: [Discussed on X](https://x.com/Daily_CyberSec/status/2128652568708485188) · [Discussed on Bluesky](https://bsky.app/profile/securityonline.bsky.social/post/3n3sivc22lb22).
+- **Not yet verified. Independence unconfirmed. [Zimbra Collaboration Suite (OnlyOffice integration)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-zimbra-onlyoffice-93646):** Check whether your Zimbra servers run the OnlyOffice integration and which ZCS version; watch Zimbra's security advisories for a complete fix. Source: [Discussed on X](https://x.com/zafept/status/2128513695152066640) · [Discussed on X](https://x.com/UpwindMDR/status/2128510790768402816).
+- **Not yet verified. Independence unconfirmed. [Apache Knox (gateway)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-knox):** Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed. Source: [Discussed on X](https://x.com/vulnipulse/status/2128459003818807641) · [Discussed on X](https://x.com/vulnipulse/status/2128458992183882158).
+- **Not yet verified. Independence unconfirmed. [Apache OFBiz](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-ofbiz-24-09-09):** Check whether you run Apache OFBiz and read the Apache OFBiz security page and 24.09.09 release notes before planning an upgrade. Source: [Discussed on X](https://x.com/Daily_CyberSec/status/2128652568708485188) · [Discussed on Bluesky](https://bsky.app/profile/securityonline.bsky.social/post/3n3sivc22lb22).
 - **Not yet verified. Single source. [iTerm2 (macOS terminal)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-iterm2-kitty-graphics-rce):** If you use iTerm2 on macOS, check your version and watch iTerm2's release notes for the 3.7.9 security fix; avoid printing untrusted files in the terminal meanwhile. Source: [Discussed on X](https://x.com/iototsecnews/status/2128656512428167380).
 - **Not yet verified. Single source. [Open Cluster Management (OCM) / Red Hat Advanced Cluster Management hub](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-open-cluster-management-hub-takeover):** If you run OCM or Red Hat Advanced Cluster Management as a hub, check your version against the project's advisory and watch for confirmation of the public exploit. Source: [Discussed on X](https://x.com/infrastack_ai/status/2128525110181294415).
-- **Not yet verified. [Apache Camel (camel-netty-http)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-camel-netty-http-115689):** Check whether your Camel applications use camel-netty-http with NettyHttpSecurityConfiguration; watch the Apache Camel security page for the fixed releases. Source: [Discussed on X](https://x.com/threatfeedapp/status/2128510334159749468) · [Discussed on X](https://x.com/JeffLiford/status/2128496296243642752).
+- **Not yet verified. Independence unconfirmed. [Apache Camel (camel-netty-http)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-camel-netty-http-115689):** Check whether your Camel applications use camel-netty-http with NettyHttpSecurityConfiguration; watch the Apache Camel security page for the fixed releases. Source: [Discussed on X](https://x.com/threatfeedapp/status/2128510334159749468) · [Discussed on X](https://x.com/JeffLiford/status/2128496296243642752).
 
 ### For everyone
 
@@ -45,11 +45,13 @@ No items for this audience in this edition.
 
 ## How publication works
 
-Each edition has one editable source: `data/YYYY-MM-DD.json`. JSON Schema and semantic validation check dates, evidence references, CVEs, priorities, and the relationship between fixes and vulnerabilities. The builder generates HTML, Markdown, the README edition block, structured downloads, and five Atom feeds from those same records.
+Each edition has one editable source: `data/YYYY-MM-DD.json`. JSON Schema and semantic validation check dates, evidence references, CVEs, priorities, and the relationship between fixes and vulnerabilities. The builder generates HTML, Markdown, the README edition block, structured downloads, six Atom feeds, and JSON Feed from those same records.
 
-The site is plain static HTML, CSS, and a small local script for optional filters. All briefing content and source links work without JavaScript. Saved products stay in the reader's browser; there are no accounts or installation scans. Page views are counted with [GoatCounter](https://www.goatcounter.com/), which sets no cookies and collects no personal data; it is the only third-party script, and the page's Content-Security-Policy allows nothing else.
+The site is plain static HTML, CSS, and a small local script for optional filters. All briefing content and source links work without JavaScript. Saved products stay in the reader's browser; there are no accounts or installation scans. The site includes [GoatCounter](https://www.goatcounter.com/) for aggregate visit counts. Its counter sets no cookies; its [privacy policy](https://www.goatcounter.com/help/privacy) explains the visit information it processes. It is the only third-party script allowed by the page's Content-Security-Policy. An installed script alone does not establish that the analytics account is active or receiving visits.
 
-Editions are updated in place every 2 hours, on the even hour Pacific time, with a corrections log. Each run reads the social platforms since the previous run, reads back any part a busy run could not finish, and checks the CVEs people mention against CISA KEV. Official sources arrive through a feed cache refreshed about every 30 minutes. A person still prepares the edition JSON; [CONTRIBUTING.md](CONTRIBUTING.md) defines that contract. The repository provides validation and publishing, plus a weekly link check. A link responding successfully does not by itself verify a claim.
+Editorial checks are scheduled every 2 hours, on the even hour Pacific time, with a corrections log for published changes. Collection uses checkpoints and a backfill queue for unread results; provider search visibility is limited, and an incomplete query is not complete coverage. `lead_signals.py discover` keeps a separate durable queue for security leads without a CVE, so formal identifiers are not required for triage. Official feeds have a separate 30-minute schedule; actual runs can be delayed or missed. An editor prepares the edition JSON; [CONTRIBUTING.md](CONTRIBUTING.md) defines that contract. The repository provides validation and publishing, plus a weekly link check. A link responding successfully does not by itself verify a claim.
+
+The X provider budget is 800 calls per UTC day, with 60 of those reserved for targeted lookups and feed wakes. Twelve scheduled runs at up to 55 calls each use at most 660 calls before additional work. Every X call, including retries, must first pass `python scripts/x_budget.py reserve --calls 1 --reason scan` (or `lookup`/`wake`). The locked ledger charges before the call and survives failed requests; all runners must share the same durable `PT_STATE_DIR`. Direct calls outside this protocol are not controlled by the repository.
 
 ## Develop and publish an edition
 
@@ -83,12 +85,14 @@ Published endpoints:
 | `/data/YYYY-MM-DD.json` | A specific edition |
 | `/data/schema.json` | JSON Schema for consumers |
 | `/feed.xml` | All items, one entry per edition, as Atom |
-| `/feeds/items.xml` | One entry per item, early signals included |
+| `/feeds/items.xml` | One current entry per stable finding, early signals included |
+| `/feeds/early-signals.xml` | Current unverified leads; follow the all-item feed for subsequent promotions |
 | `/feeds/act-now.xml` | One entry per verified Act now item |
 | `/feeds/everyone.xml` | End-user and shared items, as Atom |
 | `/feeds/operators.xml` | Application/server and shared items, as Atom |
+| `/feed.json` | Current findings as JSON Feed |
 
-Corrections retain stable edition IDs and advance `updated_at`, including in feeds. Schema version 2 changes the original version 1 field shapes; consumers should check `schema_version` before reading an edition.
+Corrections retain stable edition IDs and advance `updated_at`. Item feeds preserve stable entry IDs through promotion and use item-scoped correction times where recorded, so an unrelated correction need not refresh every finding. Schema version 2 changes the original version 1 field shapes; consumers should check `schema_version` before reading an edition.
 
 ## Scope and licenses
 

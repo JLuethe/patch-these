@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
       - name: Check source URLs and Markdown links
         run: python scripts/check_links.py --report _reports/link-check.json
 

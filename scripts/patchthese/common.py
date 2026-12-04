@@ -13,13 +13,13 @@ AUDIENCES = {"applications_and_servers": "Apps & servers", "end_users": "My comp
 ACTIONS = {"update": "Update", "mitigate": "Mitigate", "replace": "Replace", "rotate": "Rotate credentials", "investigate": "Check applicability"}
 REPO = "https://github.com/JLuethe/patch-these"
 DESCRIPTION = (
-    "A plain-English early-warning security briefing, updated every 2 hours, around the clock. "
+    "A plain-English early-warning security briefing, with checks scheduled every 2 hours, around the clock. "
     "It finds new issues on X, Bluesky and Mastodon, publishes unconfirmed leads as early signals, "
     "and recommends patches only after a vendor advisory, CISA KEV, or NVD confirms them. "
     "No exploit details."
 )
 # Header line. DESCRIPTION, the full statement, stays in meta tags and feeds.
-TAGLINE = "Plain-English security updates every 2 hours. Unconfirmed leads are labeled; patch advice waits for a primary source."
+TAGLINE = "Plain-English security reports. Unconfirmed leads are labeled; patch advice waits for a primary source."
 X_HOSTS = {"x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"}
 BLUESKY_HOSTS = {"bsky.app", "www.bsky.app"}
 _X_STATUS = re.compile(r"^/[^/]+/status/\d+$")
@@ -168,7 +168,9 @@ def verification_labels(item: dict) -> list[str]:
     """Reader-facing verification state, empty for a verified item."""
     if not is_early_signal(item):
         return []
-    return ["Not yet verified"] + (["Single source"] if is_single_source(item) else [])
+    # More links can be a cross-post, a repost, or a score lookup. The schema
+    # does not record independent corroboration, so never imply it by count.
+    return ["Not yet verified", "Single source" if is_single_source(item) else "Independence unconfirmed"]
 
 
 def for_audience(item: dict, audience: str | None) -> bool:

@@ -97,15 +97,71 @@ def build_feed(editions: list[dict], site_url: str, *, audience: str | None = No
 ITEM_FEED_LIMIT = 100
 
 
-def build_item_feed(editions: list[dict], site_url: str, *, act_now_only: bool = False, feed_path: str = "feeds/items.xml") -> str:
-    """One Atom entry per item, newest edition first. Entry ids are the item's permalink, so a reader shows each
-    finding once and an update (a promotion, a correction) refreshes it."""
+def item_updated_at(edition: dict, item: dict) -> str:
+    """Use recorded item corrections, not another item's change, to date an update.
+
+    An edition-wide correction applies to all its items. Older editions may
+    have an updated_at with no matching correction; retain that conservative
+    fallback rather than inventing an earlier item change time.
+    """
+    changes = edition.get("corrections", [])
+    dates = [edition["published_at"]] + [
+        row["at"] for row in changes
+        if not row["item_ids"] or item["id"] in row["item_ids"]
+    ]
+    if not any(timestamp(row["at"]) == timestamp(edition["updated_at"]) for row in changes):
+        dates.append(edition["updated_at"])
+    return max(dates, key=timestamp)
+
+
+def item_fingerprint(item: dict) -> str:
+    """Reference recheck times alone do not make the finding new again."""
+    content = {**item, "sources": [
+        {key: value for key, value in source.items() if key != "checked_at"}
+        for source in item["sources"]
+    ]}
+    return json.dumps(content, sort_keys=True, ensure_ascii=False)
+
+
+def item_feed_records(editions: list[dict]) -> list[dict]:
+    """One current finding per stable item id, ordered by its recorded change.
+
+    Keep the first edition's existing entry ID for feed-reader continuity.
+    Publication dates are edition publication times; they are not claims about
+    when the source post appeared or when the vulnerability was disclosed.
+    """
+    records: dict[str, dict] = {}
+    for edition in sorted(editions, key=lambda row: row["digest_date"]):
+        for item in ordered_items(edition):
+            key = item["id"]
+            fingerprint = item_fingerprint(item)
+            record = records.get(key)
+            if record is None:
+                records[key] = {
+                    "id_date": edition["digest_date"],
+                    "published_at": edition["published_at"],
+                    "updated_at": item_updated_at(edition, item),
+                    "edition": edition, "item": item, "fingerprint": fingerprint,
+                }
+            else:
+                if record["fingerprint"] != fingerprint:
+                    record["updated_at"] = max(
+                        (record["updated_at"], item_updated_at(edition, item)), key=timestamp
+                    )
+                record.update(edition=edition, item=item, fingerprint=fingerprint)
+    return sorted(records.values(), key=lambda record: timestamp(record["updated_at"]), reverse=True)
+
+
+def build_item_feed(editions: list[dict], site_url: str, *, act_now_only: bool = False, early_signals_only: bool = False, feed_path: str = "feeds/items.xml") -> str:
+    """One current Atom entry per item, with stable IDs across daily editions."""
+    if act_now_only and early_signals_only:
+        raise ValueError("An item feed cannot be both verified Act now and early signals only")
     feed = ET.Element(f"{{{ATOM}}}feed", {"{http://www.w3.org/XML/1998/namespace}lang": "en"})
     def add(parent, name: str, text: str | None = None, **attrs):
         node = ET.SubElement(parent, f"{{{ATOM}}}{name}", attrs)
         node.text = text
         return node
-    title = "patch-these — Act now only" if act_now_only else "patch-these — every item"
+    title = "patch-these — Act now only" if act_now_only else "patch-these — early signals" if early_signals_only else "patch-these — every item"
     add(feed, "id", site_url + "/" + feed_path)
     add(feed, "title", title)
     add(feed, "subtitle", DESCRIPTION)
@@ -115,50 +171,45 @@ def build_item_feed(editions: list[dict], site_url: str, *, act_now_only: bool =
     author = add(feed, "author")
     add(author, "name", "patch-these")
     add(feed, "rights", "Creative Commons Attribution 4.0 International")
-    count = 0
-    for edition in reversed(editions):
+    records = [record for record in item_feed_records(editions)
+               if (not act_now_only or (not is_early_signal(record["item"]) and record["item"]["priority"] == "act_now"))
+               and (not early_signals_only or is_early_signal(record["item"]))][:ITEM_FEED_LIMIT]
+    for record in records:
+        edition, item = record["edition"], record["item"]
         link = f"{site_url}/digests/{edition['digest_date']}/"
-        for item in ordered_items(edition):
-            if act_now_only and (is_early_signal(item) or item["priority"] != "act_now"):
-                continue
-            if count >= ITEM_FEED_LIMIT:
-                break
-            count += 1
-            label = "Not yet verified" if is_early_signal(item) else f"{PRIORITIES[item['priority']]} · {ACTIONS[item['action_type']]}"
-            permalink = link + "#item-" + item["id"]
-            entry = add(feed, "entry")
-            add(entry, "id", permalink)
-            add(entry, "title", f"{label}: {item['product']}")
-            add(entry, "published", edition["published_at"])
-            add(entry, "updated", edition["updated_at"])
-            add(entry, "link", rel="alternate", type="text/html", href=f"{site_url}/items/{item['id']}/")
-            add(entry, "summary", item["action"], type="text")
-            note = "<p><strong>Not yet verified.</strong> Do not patch from this lead.</p>" if is_early_signal(item) else ""
-            add(entry, "content", note + item_html(item, link), type="html")
+        label = "Not yet verified" if is_early_signal(item) else f"{PRIORITIES[item['priority']]} · {ACTIONS[item['action_type']]}"
+        permalink = f"{site_url}/digests/{record['id_date']}/#item-{item['id']}"
+        entry = add(feed, "entry")
+        add(entry, "id", permalink)
+        add(entry, "title", f"{label}: {item['product']}")
+        add(entry, "published", record["published_at"])
+        add(entry, "updated", record["updated_at"])
+        add(entry, "link", rel="alternate", type="text/html", href=f"{site_url}/items/{item['id']}/")
+        add(entry, "summary", item["action"], type="text")
+        note = "<p><strong>Not yet verified.</strong> Do not patch from this lead.</p>" if is_early_signal(item) else ""
+        add(entry, "content", note + item_html(item, link), type="html")
     return ET.tostring(feed, encoding="unicode", xml_declaration=True)
 
 
 def build_json_feed(editions: list[dict], site_url: str, *, feed_path: str = "feed.json") -> str:
     """JSON Feed 1.1 with the same entries as feeds/items.xml. `id` matches the Atom entry id; `url` is the item page."""
     items = []
-    for edition in reversed(editions):
+    for record in item_feed_records(editions)[:ITEM_FEED_LIMIT]:
+        edition, item = record["edition"], record["item"]
         link = f"{site_url}/digests/{edition['digest_date']}/"
-        for item in ordered_items(edition):
-            if len(items) >= ITEM_FEED_LIMIT:
-                break
-            early = is_early_signal(item)
-            label = "Not yet verified" if early else f"{PRIORITIES[item['priority']]} · {ACTIONS[item['action_type']]}"
-            note = "<p><strong>Not yet verified.</strong> Do not patch from this lead.</p>" if early else ""
-            items.append({
-                "id": link + "#item-" + item["id"],
-                "url": f"{site_url}/items/{item['id']}/",
-                "title": f"{label}: {item['product']}",
-                "summary": item["action"],
-                "content_html": note + item_html(item, link),
-                "date_published": edition["published_at"],
-                "date_modified": edition["updated_at"],
-                "tags": [PRIORITIES[item["priority"]]] + (["not-yet-verified"] if early else []) + list(item["cves"]),
-            })
+        early = is_early_signal(item)
+        label = "Not yet verified" if early else f"{PRIORITIES[item['priority']]} · {ACTIONS[item['action_type']]}"
+        note = "<p><strong>Not yet verified.</strong> Do not patch from this lead.</p>" if early else ""
+        items.append({
+            "id": f"{site_url}/digests/{record['id_date']}/#item-{item['id']}",
+            "url": f"{site_url}/items/{item['id']}/",
+            "title": f"{label}: {item['product']}",
+            "summary": item["action"],
+            "content_html": note + item_html(item, link),
+            "date_published": record["published_at"],
+            "date_modified": record["updated_at"],
+            "tags": [PRIORITIES[item["priority"]]] + (["not-yet-verified"] if early else []) + list(item["cves"]),
+        })
     feed = {"version": "https://jsonfeed.org/version/1.1", "title": "patch-these — every item", "description": DESCRIPTION,
             "home_page_url": site_url + "/", "feed_url": site_url + "/" + feed_path, "language": "en",
             "authors": [{"name": "patch-these"}], "items": items}

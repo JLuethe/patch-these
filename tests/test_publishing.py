@@ -15,7 +15,7 @@ import pytest
 import editions as fx
 from patchthese.common import exploitation_label, verification_labels
 from patchthese.editorial import markdown_digest
-from patchthese.feeds import ATOM, build_feed
+from patchthese.feeds import ATOM, build_feed, build_item_feed, build_json_feed
 from patchthese.publishing import StaleGeneratedFiles, build_site, stale_generated_files
 from patchthese.rendering import render_markdown, source_link
 from patchthese.validation import load_editions
@@ -86,11 +86,11 @@ def test_site_credits_the_maintainer(publication):
     output = build_site(publication, site_url=SITE_URL)
     home = (output / "index.html").read_text()
     assert home.count('By <a href="https://github.com/JLuethe">John Luethe</a>') == 2
-    assert "updated every 2 hours, around the clock" in home
+    assert "checks scheduled every 2 hours, around the clock" in home
     assert "finds new issues on X, Bluesky and Mastodon" in home
     assert "No exploit details." in home
     feed = (output / "feed.xml").read_text()
-    assert "updated every 2 hours, around the clock" in feed
+    assert "checks scheduled every 2 hours, around the clock" in feed
     assert "Maintained by [John Luethe](https://github.com/JLuethe)." in (ROOT / "README.md").read_text()
 
 
@@ -321,7 +321,7 @@ def test_incidents_and_supply_chain_never_say_exploitation_confirmed(publication
     reported = {**base, "kind": "incident", "exploitation": {"status": "reported", "source_ids": ["a"]}}
     assert exploitation_label(reported) == "Breach reported"
     assert verification_labels({**base, "verification": "early_signal"}) == ["Not yet verified", "Single source"]
-    assert verification_labels({**base, "verification": "early_signal", "sources": [{}, {}]}) == ["Not yet verified"]
+    assert verification_labels({**base, "verification": "early_signal", "sources": [{}, {}]}) == ["Not yet verified", "Independence unconfirmed"]
     assert verification_labels({**base, "verification": "verified"}) == []
 
     edition = latest(publication)
@@ -444,13 +444,14 @@ def test_homepage_uses_the_requested_intro_date_and_counts(publication):
     home = (output / "index.html").read_text()
     assert "Tracking emerging threats, updated throughout the day." in home
     assert 'LATEST BRIEFING <span aria-hidden="true">·</span> <time datetime="2030-03-02">02 MARCH 2030</time>' in home
-    assert "Updated every 2 hours, around the clock." in home
-    assert "Monitoring X, Bluesky and Mastodon, plus vendor advisories and CISA KEV within about 30 minutes of release." in home
-    assert "Early signals are clearly labeled, findings are verified against primary sources, and recommended actions are prioritized by urgency." in home
+    assert "Editorial checks are scheduled every 2 hours, around the clock." in home
+    assert "Looking for emerging security reports on X, Bluesky and Mastodon." in home
+    assert "within about 30 minutes of release" not in home
+    assert "Unverified reports are clearly labeled. Patch advice waits for primary-source evidence" in home
     assert "Independent security intelligence, updated throughout the day." not in home
     assert "Emerging Threats" not in home
     intro = home[home.index("Tracking emerging threats"):home.index("Security findings")]
-    assert intro.index("Tracking emerging threats, updated throughout the day.") < intro.index("LATEST BRIEFING") < intro.index("Updated every 2 hours, around the clock.") < intro.index("Monitoring X, Bluesky and Mastodon") < intro.index("Early signals are clearly labeled")
+    assert intro.index("Tracking emerging threats, updated throughout the day.") < intro.index("LATEST BRIEFING") < intro.index("Looking for emerging security reports on X, Bluesky and Mastodon.") < intro.index("Editorial checks are scheduled every 2 hours") < intro.index("Unverified reports are clearly labeled")
     stats = home.split('class="edition-stats"', 1)[1].split("</div></div>", 1)[0]
     assert "<strong>04</strong><span>Security findings</span>" in stats
     assert "<strong>00</strong><span>Act now if affected</span>" in stats
@@ -465,7 +466,7 @@ def test_homepage_uses_the_requested_intro_date_and_counts(publication):
     assert 'FROM THE ARCHIVE <span aria-hidden="true">·</span> <time datetime="2030-03-02">02 MARCH 2030</time>' in digest
     assert "Emerging Threats" not in digest
     assert "Tracking emerging threats, updated throughout the day." not in digest
-    assert "Monitoring X, Bluesky and Mastodon" not in digest
+    assert "Looking for emerging security reports" not in digest
     quiet = fx.edition("2030-03-03", [fx.item("solo-server", "Solo Server", cve="CVE-2030-30009")])
     save(publication, quiet)
     later = (build_site(publication, site_url=SITE_URL) / "index.html").read_text()
@@ -479,10 +480,10 @@ def test_homepage_uses_the_requested_intro_date_and_counts(publication):
 def test_first_screen_is_compact_and_early_signals_keep_their_place(publication):
     home = (build_site(publication, site_url=SITE_URL) / "index.html").read_text()
     assert "Tracking emerging threats, updated throughout the day." in home
-    assert "Updated every 2 hours, around the clock." in home
+    assert "Editorial checks are scheduled every 2 hours, around the clock." in home
     assert "Find your software. Understand the risk." not in home
     before_signals = home[home.index('class="hero"'):home.index('id="early-signals"')]
-    assert "Early signals are clearly labeled" in before_signals and "featured-grid" not in before_signals
+    assert "Unverified reports are clearly labeled" in before_signals and "featured-grid" not in before_signals
     assert home.index('id="early-signals"') < home.index('id="priority-findings"')
 
 
@@ -544,3 +545,75 @@ def test_item_pages_json_feed_and_eastern_times(publication):
     home = (output / "index.html").read_text()
     assert "application/feed+json" in home and " EST" in home or " EDT" in home
     assert "/items/" in (output / "feeds" / "items.xml").read_text()
+
+
+def test_unverified_cards_keep_discovery_posts_ahead_of_reference_lookups(publication):
+    edition = latest(publication)
+    lead = next(item for item in edition["items"] if item["id"] == "example-lead")
+    lead["sources"].insert(0, fx.source("kev", kind="government_alert", url="https://cisa.example/kev", supports=["kev"]))
+    lead["sources"].append(fx.source("kev-copy", kind="government_alert", url="https://cisa.example/kev", supports=["kev"]))
+    save(publication, edition)
+    home = (build_site(publication, site_url=SITE_URL) / "index.html").read_text()
+    card = between(home, 'id="item-example-lead"')
+    shown = card.split('<p class="sources">', 1)[1].split("</p>", 1)[0]
+    assert shown.index("https://x.com/example/status/1234567890") < shown.index("https://cisa.example/kev")
+    assert shown.count('href="https://cisa.example/kev"') == 1
+    assert "Independence unconfirmed" in card
+    assert "before a CVE or vendor advisory" in home
+
+
+def test_item_feeds_keep_one_current_record_and_original_id_across_editions():
+    lead = fx.early_signal("continuing-lead", "Continuing lead")
+    first = fx.edition(fx.DAY_ONE, [lead])
+    promoted = fx.item("continuing-lead", "Continuing lead", priority="act_now")
+    second = fx.edition(fx.DAY_TWO, [promoted])
+    original_id = f"{SITE_URL}/digests/{fx.DAY_ONE}/#item-continuing-lead"
+    atom = ET.fromstring(build_item_feed([first, second], SITE_URL))
+    entries = atom.findall(f"{{{ATOM}}}entry")
+    assert len(entries) == 1
+    entry = entries[0]
+    assert entry.findtext(f"{{{ATOM}}}id") == original_id
+    assert entry.findtext(f"{{{ATOM}}}title") == "Act now · Update: Continuing lead"
+    assert entry.findtext(f"{{{ATOM}}}published") == first["published_at"]
+    assert entry.findtext(f"{{{ATOM}}}updated") == second["updated_at"]
+    json_entry = json.loads(build_json_feed([first, second], SITE_URL))["items"][0]
+    assert json_entry["id"] == original_id and json_entry["date_modified"] == second["updated_at"]
+    assert not ET.fromstring(build_item_feed([first, second], SITE_URL, early_signals_only=True)).findall(f"{{{ATOM}}}entry")
+    assert len(ET.fromstring(build_item_feed([first, second], SITE_URL, act_now_only=True)).findall(f"{{{ATOM}}}entry")) == 1
+    second["items"][0]["priority"] = "monitor"
+    assert not ET.fromstring(build_item_feed([first, second], SITE_URL, act_now_only=True)).findall(f"{{{ATOM}}}entry")
+
+
+def test_item_corrections_do_not_refresh_unrelated_feed_entries():
+    edition = fx.edition(fx.DAY_ONE, [fx.item("first-item", "First item"), fx.item("second-item", "Second item")])
+    before = json.loads(build_json_feed([edition], SITE_URL))["items"]
+    before_dates = {item["id"]: item["date_modified"] for item in before}
+    edition["updated_at"] = f"{fx.DAY_ONE}T18:00:00Z"
+    edition["corrections"] = [{"at": edition["updated_at"], "summary": "Promoted the first item.", "item_ids": ["first-item"]}]
+    edition["items"][0]["priority"] = "act_now"
+    after = {item["id"]: item["date_modified"] for item in json.loads(build_json_feed([edition], SITE_URL))["items"]}
+    assert after[f"{SITE_URL}/digests/{fx.DAY_ONE}/#item-first-item"] == edition["updated_at"]
+    assert after[f"{SITE_URL}/digests/{fx.DAY_ONE}/#item-second-item"] == before_dates[f"{SITE_URL}/digests/{fx.DAY_ONE}/#item-second-item"]
+    # If legacy data omits a correction, conservatively expose its update.
+    edition["corrections"] = []
+    assert all(item["date_modified"] == edition["updated_at"] for item in json.loads(build_json_feed([edition], SITE_URL))["items"])
+
+
+def test_repeated_item_with_only_new_check_times_does_not_become_new():
+    from copy import deepcopy
+    first = fx.edition(fx.DAY_ONE, [fx.item()])
+    second = deepcopy(first)
+    second.update(digest_date=fx.DAY_TWO, published_at=f"{fx.DAY_TWO}T14:00:00Z", updated_at=f"{fx.DAY_TWO}T14:00:00Z")
+    second["items"][0]["sources"][0]["checked_at"] = f"{fx.DAY_TWO}T12:00:00Z"
+    items = json.loads(build_json_feed([first, second], SITE_URL))["items"]
+    assert len(items) == 1 and items[0]["date_modified"] == first["updated_at"]
+    assert f"/digests/{fx.DAY_TWO}/" in items[0]["content_html"]
+
+
+def test_early_signal_feed_is_discoverable_and_contains_only_current_leads(publication):
+    output = build_site(publication, site_url=SITE_URL)
+    feed = ET.fromstring((output / "feeds" / "early-signals.xml").read_text())
+    titles = [entry.findtext(f"{{{ATOM}}}title") for entry in feed.findall(f"{{{ATOM}}}entry")]
+    assert titles == ["Not yet verified: Example Lead"]
+    assert "feeds/early-signals.xml" in (output / "index.html").read_text()
+    assert "feeds/early-signals.xml" in (output / "subscribe" / "index.html").read_text()
