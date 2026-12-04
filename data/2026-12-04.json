@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-03",
   "coverage_end": "2026-12-04",
   "published_at": "2026-12-04T08:21:37Z",
-  "updated_at": "2026-12-04T14:28:50Z",
+  "updated_at": "2026-12-04T16:23:20Z",
   "corrections": [
     {
       "at": "2026-12-04T08:21:37Z",
@@ -34,6 +34,13 @@
         "openemr",
         "manageengine-applications-manager",
         "mercurial"
+      ]
+    },
+    {
+      "at": "2026-12-04T16:23:20Z",
+      "summary": "8 AM PT run: added a verified Act soon item for Ktor; JetBrains published seven security fixes in Ktor 3.6.2, including authentication bypasses in LDAP, JWT issuer and multi-provider authentication (3.5.3 and 3.4.4 carry some of them).",
+      "item_ids": [
+        "ktor"
       ]
     }
   ],
@@ -769,6 +776,259 @@
           "id": "hg-post-0",
           "kind": "social_report",
           "url": "https://x.com/2logics/status/2128844293859094833",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ktor",
+      "product": "Ktor (Kotlin web framework)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "JetBrains published fixes for authentication bypasses in Ktor's LDAP, JWT and multi-provider authentication; no exploitation is reported, so schedule the update.",
+      "cves": [
+        "CVE-2026-142043",
+        "CVE-2026-142044",
+        "CVE-2026-142045",
+        "CVE-2026-142046",
+        "CVE-2026-142047",
+        "CVE-2026-142048",
+        "CVE-2026-142049"
+      ],
+      "affected": "Per JetBrains: Ktor before 3.6.2. CVE-2026-142044 and CVE-2026-142047 are also fixed on the 3.5 and 3.4 lines (3.5.3 and 3.4.4) and CVE-2026-142043 on the 3.5 line (3.5.3); CVE-2026-142045, CVE-2026-142046, CVE-2026-142048 and CVE-2026-142049 are fixed only in 3.6.2.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Ktor",
+          "version": "3.6.2",
+          "platform": null,
+          "branch": "3.6",
+          "cves": [
+            "CVE-2026-142043",
+            "CVE-2026-142044",
+            "CVE-2026-142045",
+            "CVE-2026-142046",
+            "CVE-2026-142047",
+            "CVE-2026-142048",
+            "CVE-2026-142049"
+          ],
+          "source_ids": [
+            "ktor-jetbrains-digest",
+            "ktor-releases"
+          ]
+        },
+        {
+          "component": "Ktor",
+          "version": "3.5.3",
+          "platform": null,
+          "branch": "3.5",
+          "cves": [
+            "CVE-2026-142043",
+            "CVE-2026-142044",
+            "CVE-2026-142047"
+          ],
+          "source_ids": [
+            "ktor-jetbrains-digest",
+            "ktor-releases"
+          ]
+        },
+        {
+          "component": "Ktor",
+          "version": "3.4.4",
+          "platform": null,
+          "branch": "3.4",
+          "cves": [
+            "CVE-2026-142044",
+            "CVE-2026-142047"
+          ],
+          "source_ids": [
+            "ktor-jetbrains-digest",
+            "ktor-releases"
+          ]
+        }
+      ],
+      "summary": "JetBrains' first Kotlin Ecosystem Security Digest (December 4, 2026) lists seven security fixes in Ktor 3.6.2: an LDAP authentication bypass (CVE-2026-142044), improper JWT issuer validation (CVE-2026-142047), authentication bypass in nested authentication blocks or when several authentication providers are required (CVE-2026-142046, CVE-2026-142048), information disclosure involving servlet web resources (CVE-2026-142043), and information disclosure through the shared client cache and of proxy credentials in the CIO engine (CVE-2026-142045, CVE-2026-142049). Ktor 3.6.2 also includes the four fixes from 3.6.1, among them a high-severity session forgery issue. None of the seven is in the CISA KEV catalog, and no exploitation is reported.",
+      "action": "Update Ktor to 3.6.2 or later. If you must stay on the 3.5 or 3.4 line, 3.5.3 or 3.4.4 fixes only some of these flaws, so plan the move to 3.6.2.",
+      "gaps": "JetBrains does not say whether Ktor 3.3.4, 3.2.4 or 3.1.4, also released December 2, carry any of these fixes. No CVSS score was read from a primary source. The Kotlin 2.5.0, kotlinx.serialization, kotlinx-io and Exposed fixes in the same digest are not covered by this item.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142043",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ktor-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142044",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ktor-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142045",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ktor-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142046",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ktor-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142047",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ktor-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142048",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ktor-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142049",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ktor-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-142043",
+          "probability": 0.00682,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "ktor-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142044",
+          "probability": 0.00649,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "ktor-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142045",
+          "probability": 0.00556,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "ktor-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142046",
+          "probability": 0.00677,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "ktor-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142047",
+          "probability": 0.00414,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "ktor-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142048",
+          "probability": 0.0045,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "ktor-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142049",
+          "probability": 0.00552,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "ktor-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ktor-jetbrains-digest",
+          "kind": "vendor_advisory",
+          "url": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/",
+          "label": "JetBrains: Kotlin Ecosystem Security Digest #1 (Dec 4, 2026)",
+          "checked_at": "2026-12-04T16:22:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "ktor-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ktorio/ktor/releases",
+          "label": "Ktor releases on GitHub (3.6.2, 3.5.3, 3.4.4)",
+          "checked_at": "2026-12-04T16:22:30Z",
+          "supports": [
+            "fixes",
+            "gaps"
+          ]
+        },
+        {
+          "id": "ktor-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T16:19:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "ktor-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-142043,CVE-2026-142044,CVE-2026-142045,CVE-2026-142046,CVE-2026-142047,CVE-2026-142048,CVE-2026-142049",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-04T16:22:30Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "ktor-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/0J0BIT/status/2128783319105941607",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
