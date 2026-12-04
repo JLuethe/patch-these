@@ -368,21 +368,29 @@ def mastodon_timeline(url: str, limit: int, token: str | None = None, since_id: 
     return fetch
 
 
+def mastodon_search_date(when: datetime) -> str:
+    return when.astimezone(timezone.utc).strftime("%Y-%m-%d")
+
+
 def mastodon_search(host: str, term: str, limit: int, token: str | None,
                     since: datetime | None = None, until: datetime | None = None):
-    """Bound relevance search by publication time, never by a fabricated status ID.
+    """Bound relevance search by publication date, never by a fabricated status ID.
 
     Mastodon IDs are local to the server and are not publication timestamps for
-    federated posts. The documented after:/before: operators accept ISO8601.
-    Their strict bounds overlap by one second; run_query applies the exact window.
+    federated posts. mastodon.social accepts only a date (YYYY-MM-DD) in after:
+    and before:; a date and time is rejected with HTTP 422 "Invalid date supplied"
+    (observed 2026-12-03, every search failed). The server reads those dates as
+    strict bounds in the token account's time zone, so pad them a day on each side
+    (after: the day before the window starts, before: the day after it ends);
+    run_query keeps only posts inside the exact window.
     """
     def fetch(cursor):
         offset = int(cursor or 0)
         text = term
         if since is not None:
-            text += " after:" + iso(since - timedelta(seconds=1))
+            text += " after:" + mastodon_search_date(since - timedelta(days=1))
         if until is not None:
-            text += " before:" + iso(until + timedelta(seconds=1))
+            text += " before:" + mastodon_search_date(until + timedelta(days=1))
         params = {"q": text, "type": "statuses", "limit": limit, "resolve": "false", "offset": offset}
         data = http_get(f"https://{host}/api/v2/search?{urlencode(params)}", token)
         statuses = (data or {}).get("statuses") or []

@@ -326,7 +326,13 @@ def test_mastodon_search_only_asks_for_posts_after_the_checkpoint(monkeypatch):
     sc.mastodon_search("mastodon.social", "CVE", 20, "tok", NOW - timedelta(hours=2), NOW)(None)
     params = parse_qs(urlsplit(urls[0]).query)
     assert "min_id" not in params, "status IDs are opaque and server-local"
-    assert params["q"] == ["CVE after:2026-11-27T15:59:59Z before:2026-11-27T18:00:01Z"]
+    # mastodon.social rejects a date and time with HTTP 422; dates only, padded a day each side.
+    assert params["q"] == ["CVE after:2026-11-26 before:2026-11-28"]
+
+
+def test_mastodon_search_dates_are_utc_dates():
+    late = datetime(2026, 12, 4, 7, 30, tzinfo=timezone(timedelta(hours=-8)))  # 15:30 UTC
+    assert sc.mastodon_search_date(late) == "2026-12-04"
 
 
 def test_filtered_empty_page_does_not_hide_later_posts():

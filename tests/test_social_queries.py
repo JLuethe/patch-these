@@ -64,7 +64,7 @@ def test_no_engagement_minimum_no_cve_year_filter_and_latest_ordering():
 
 
 @pytest.mark.parametrize("name", ["early_disclosure", "zero_day", "new_exploitability", "teaser", "scanning",
-                                  "firsthand", "silent_fix", "edge_exploitation"])
+                                  "firsthand", "silent_fix", "edge_exploitation", "pre_cve_ids"])
 def test_ambiguous_families_are_contextual(name):
     family = FAMILIES[name]
     assert family["contextual"] is True and family["context_terms"] and family["note"]

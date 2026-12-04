@@ -184,14 +184,28 @@
       "note": "GreyNoise, Shadowserver, SANS ISC and honeypot operators often report scanning for a flaw before it reaches KEV. A scanning report is a lead, not proof of compromise."
     },
     "pre_cve_ids": {
-      "label": "Identifiers that exist before a CVE (contextual-free)",
+      "label": "Identifiers that exist before a CVE (contextual)",
       "terms": [
         "\"ZDI-CAN\"",
         "GHSA",
         "EUVD",
         "\"CVE requested\""
       ],
-      "note": "Added 2026-12-04. ZDI-CAN case numbers, GitHub advisory ids and EU vulnerability database ids often appear before a CVE is published; \"CVE requested\" is a researcher saying one is on the way. Bots that copy GitHub advisories are dropped through social/denylist.json."
+      "note": "Added 2026-12-04. ZDI-CAN case numbers, GitHub advisory ids and EU vulnerability database ids often appear before a CVE is published; \"CVE requested\" is a researcher saying one is on the way. Contextual since 2026-12-04: bare GHSA on X is mostly the Georgia High School Association, so a post is kept only with a security word nearby. The EUVD repost bot is on social/denylist.json.",
+      "contextual": true,
+      "context_terms": [
+        "vulnerability",
+        "vuln",
+        "CVE",
+        "advisory",
+        "security",
+        "patch",
+        "exploit",
+        "package",
+        "npm",
+        "PyPI",
+        "RCE"
+      ]
     },
     "firsthand": {
       "label": "First-hand observations (contextual)",
@@ -379,7 +393,7 @@
       {
         "id": "pre_cve_ids",
         "family": "pre_cve_ids",
-        "query": "(\"ZDI-CAN\" OR GHSA OR EUVD OR \"CVE requested\") -is:retweet",
+        "query": "(\"ZDI-CAN\" OR GHSA OR EUVD OR \"CVE requested\") (vulnerability OR vuln OR CVE OR advisory OR security OR patch OR exploit OR package OR npm OR PyPI OR RCE) -is:retweet",
         "max_pages": 2,
         "apply_denylist": true
       },
@@ -482,7 +496,7 @@
             "default": 1,
             "catchup": 4
           },
-          "note": "Bound relevance search with documented after:/before: timestamps, then filter the exact window locally. Never synthesize a Mastodon status ID from a publication time or stop relevance search at one old result. Resume incomplete bounded queries with their saved offset."
+          "note": "Bound relevance search with after:/before: dates (YYYY-MM-DD only; mastodon.social rejects a date and time with HTTP 422), padded a day each side, then filter the exact window locally. Never synthesize a Mastodon status ID from a publication time or stop relevance search at one old result. Resume incomplete bounded queries with their saved offset."
         },
         "tags": [
           "cve",
