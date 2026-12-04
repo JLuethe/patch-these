@@ -59,6 +59,7 @@ EARLY_FAMILY_POINTS = {
     "early_disclosure": 4, "scanning": 3, "teaser": 2, "exploitation": 2,
     "zero_day": 2, "auth": 2, "execution": 2, "file_request": 2,
     "privilege": 2, "new_exploitability": 2,
+    "pre_cve_ids": 4, "firsthand": 4, "silent_fix": 3, "edge_exploitation": 3,
 }
 SECURITY_CONTEXT = re.compile(
     r"\b(?:vulnerabilit(?:y|ies)|vulns?|exploits?|exploited|exploitation|"
@@ -66,13 +67,16 @@ SECURITY_CONTEXT = re.compile(
     r"(?:remote\s+)?code\s+execution|(?:command|SQL)\s+injection|"
     r"(?:path|directory)\s+traversal|(?:privilege|permission)\s+escalation|"
     r"(?:sandbox|container)\s+escape|(?:security|authentication)\s+(?:bug|flaw)|"
-    r"arbitrary\s+file\s+(?:read|write)|pre[-\s]?auth)\b", re.I,
+    r"arbitrary\s+file\s+(?:read|write)|pre[-\s]?auth|backdoor(?:ed)?|webshells?|"
+    r"malicious\s+(?:package|packages|update|version|commit)|supply[-\s]chain\s+(?:attack|compromise))\b", re.I,
 )
 EARLY_LANGUAGE = re.compile(
     r"\b(?:no\s+CVE|CVE\s+pending|unpatched|vendor\s+notified|"
     r"(?:details|writeup)\s+soon|coordinated\s+disclosure|"
     r"responsible\s+disclosure|incomplete\s+fix|patch\s+bypass|"
-    r"still\s+vulnerable|honeypot|mass\s+scanning)\b", re.I,
+    r"still\s+vulnerable|honeypot|mass\s+scanning|silently\s+patched|quietly\s+patched|"
+    r"out[-\s]of[-\s]band|emergency\s+(?:patch|update)|CVE\s+requested|ZDI-CAN-\d+|GHSA(?:-[a-z0-9]{4}){3}|"
+    r"EUVD-\d{4}-\d+|in\s+our\s+logs|our\s+honeypots|we(?:'re|\s+are)\s+seeing)\b", re.I,
 )
 FIRST_PERSON_FINDING = re.compile(
     r"\b(?:I|we)\s+(?:have\s+|just\s+|recently\s+)?"

@@ -283,11 +283,14 @@ def test_trim_pages_cuts_backfill_first_then_the_largest_budgets():
     assert [r["max_pages"] for r in sc.trim_pages(plan, 1)] == [1, 0, 0]
 
 
-def test_catchup_on_x_excludes_denylisted_bots(network):
-    catchup = next(row for row in sc.x_plan(now=NOW) if row["id"] == "x:catchup")
+def test_every_x_family_excludes_denylisted_bots(network):
+    plan = sc.x_plan(now=NOW)
+    catchup = next(row for row in plan if row["id"] == "x:catchup")
     assert catchup["query"].startswith("CVE -is:retweet") and " -from:cvedotnew" in catchup["query"]
-    auth = next(row for row in sc.x_plan(now=NOW) if row["id"] == "x:auth")
-    assert "-from:" not in auth["query"]
+    for row in plan:
+        if not row["id"].startswith("x:watchlist"):
+            assert " -from:cvedotnew" in row["query"], row["id"]
+            assert len(row["query"]) <= 512, row["id"]
 
 
 def test_an_incomplete_query_keeps_its_unread_gap_and_backfills_it():
@@ -544,7 +547,7 @@ def test_prepaid_x_record_does_not_double_charge(network, tmp_path):
     assert sc.x_used_today(NOW) == 2
 
 
-def test_denylisted_authors_are_dropped_from_catchup_but_watchlist_bots_are_kept(network, tmp_path):
+def test_denylisted_authors_are_dropped_from_every_family_but_watchlist_bots_are_kept(network, tmp_path):
     (tmp_path / "root").mkdir()
     statuses = [masto("m.s", "watcher", 2, 5, bot=True)]
     fetch = lambda cursor: ([sc.mastodon_post(s) for s in statuses], None)
@@ -581,3 +584,12 @@ def test_each_run_is_kept_in_the_report_history(network, tmp_path):
     assert all(set(q) <= {"id", "platform", "state", "pages", "posts", "kept", "error"} for q in runs[0]["queries"])
     lines = sc.history_lines(tmp_path)
     assert lines[0].startswith("2 runs") and any("bluesky:auth:auth-bypass" in line for line in lines)
+
+
+def test_apostrophe_terms_match_curly_apostrophes():
+    pattern = sc.term_pattern("\"we're seeing\"")
+    assert pattern.search("We’re seeing exploitation of the new Ivanti flaw")
+    assert pattern.search("we're seeing scanning")
+    families = {"firsthand": {"terms": ["\"we're seeing\""], "contextual": True, "context_terms": ["exploitation"]}}
+    assert sc.matching_families("We’re seeing exploitation in our logs", families) == ["firsthand"]
+    assert sc.matching_families("We’re seeing great weather", families) == []

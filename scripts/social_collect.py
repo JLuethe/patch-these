@@ -38,7 +38,8 @@ made outside the scan (for example by a feed-wake run).
 
 Watchlist accounts are read in full and are never dropped as bots: they were
 chosen by hand. Posts from social/denylist.json accounts (CVE repost bots) are
-dropped when catchup is the only family they matched.
+dropped from every family (since 2026-12-04; before that only from catchup):
+their copies of published CVE records are never an early signal.
 
 Usage:
   python scripts/social_collect.py collect [--platform all|bluesky|mastodon] [--since ISO] [--dry-run]
@@ -231,7 +232,9 @@ def slug(term: str) -> str:
 def term_pattern(term: str) -> re.Pattern:
     """Case-insensitive whole-word match; a space or hyphen in the term matches either."""
     words = re.split(r"[\s\-]+", term.strip('"').strip())
-    return re.compile(r"(?<![A-Za-z0-9])" + r"[\s\-]+".join(map(re.escape, words)) + r"(?![A-Za-z0-9])", re.I)
+    # A straight apostrophe in a term also matches the curly one most apps type ("we’re seeing").
+    escaped = [re.escape(word).replace("'", "['\u2019]") for word in words]
+    return re.compile(r"(?<![A-Za-z0-9])" + r"[\s\-]+".join(escaped) + r"(?![A-Za-z0-9])", re.I)
 
 
 def matches_family(text: str, family: dict) -> bool:
@@ -753,7 +756,7 @@ def collect(platforms: set[str], since: datetime | None = None, dry_run: bool = 
         outcome = run_query(query, start, skip_bots, pause)
         rows.append(outcome.row)
         for post, families in outcome.kept:
-            if set(families) <= {"catchup"} and not query.watchlist and post.author.lower().lstrip("@") in denied.get(post.platform, set()):
+            if not query.watchlist and post.author.lower().lstrip("@") in denied.get(post.platform, set()):
                 continue
             candidates.append({"url": post.url, "platform": post.platform, "author": post.author,
                                "created_at": iso(post.created_at),

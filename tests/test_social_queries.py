@@ -23,6 +23,14 @@ REQUIRED_FAMILIES = {
     "teaser": {'"details soon"', '"writeup soon"', '"coordinated disclosure"', '"responsible disclosure"', '"disclosure timeline"',
                '"pre-auth"', "preauth"},
     "scanning": {'"scanning activity"', '"mass scanning"', '"exploitation activity"', "honeypot", '"started scanning"'},
+    "pre_cve_ids": {'"ZDI-CAN"', "GHSA", "EUVD", '"CVE requested"'},
+    "firsthand": {"\"we're seeing\"", '"we are seeing"', '"our honeypots"', '"in our logs"', '"IR engagement"',
+                  '"observed exploitation"', '"seeing exploitation"'},
+    "silent_fix": {'"silently patched"', '"silent fix"', '"quietly patched"', '"out-of-band"', '"emergency patch"',
+                   '"emergency update"', "hotfix"},
+    "edge_exploitation": {"Ivanti", "NetScaler", "Citrix", "FortiGate", "FortiOS", '"PAN-OS"', "GlobalProtect", "SonicWall",
+                          '"Cisco ASA"', '"BIG-IP"', "Juniper", '"Check Point"', "MOVEit", "Confluence", "ScreenConnect",
+                          "CrushFTP", "Zimbra", "Veeam"},
     "catchup": {"CVE"},
 }
 
@@ -55,7 +63,8 @@ def test_no_engagement_minimum_no_cve_year_filter_and_latest_ordering():
     assert "min_faves" not in text and "min_retweets" not in text and "min_replies" not in text
 
 
-@pytest.mark.parametrize("name", ["early_disclosure", "zero_day", "new_exploitability", "teaser", "scanning"])
+@pytest.mark.parametrize("name", ["early_disclosure", "zero_day", "new_exploitability", "teaser", "scanning",
+                                  "firsthand", "silent_fix", "edge_exploitation"])
 def test_ambiguous_families_are_contextual(name):
     family = FAMILIES[name]
     assert family["contextual"] is True and family["context_terms"] and family["note"]
@@ -86,13 +95,21 @@ def test_x_daily_worst_case_stays_under_800_with_headroom():
     assert x["daily_cap"] <= 800 <= x["x_daily_limit"] - 200
 
 
-def test_noisy_x_families_skip_replies_and_catchup_drops_repost_bots():
+def test_noisy_x_families_skip_replies_and_every_family_drops_repost_bots():
     by_family = {q["family"]: q for q in QUERIES["x"]["queries"]}
-    for name in ("zero_day", "exploitation", "privilege", "new_exploitability", "teaser", "scanning"):
+    for name in ("zero_day", "exploitation", "privilege", "new_exploitability", "teaser", "scanning",
+                 "firsthand", "silent_fix", "edge_exploitation"):
         assert "-is:reply" in by_family[name]["query"], name
     assert '"in the wild"' in by_family["exploitation"]["omit_terms"]
-    assert by_family["catchup"].get("apply_denylist") is True
+    assert all(query.get("apply_denylist") is True for query in QUERIES["x"]["queries"])
     assert by_family["catchup"]["query"].split()[0] == "CVE"
+
+
+def test_catchup_no_longer_takes_the_largest_share_of_x_calls():
+    """Catchup returns CVEs that are already published; researcher watchlists and early-language families get the calls."""
+    by_family = {q["family"]: q for q in QUERIES["x"]["queries"]}
+    watch = WATCHLIST["x"]["max_pages"] * len(WATCHLIST["x"]["queries"])
+    assert by_family["catchup"]["max_pages"] <= 4 < watch
 
 
 def test_catchup_has_its_own_budget_on_every_platform():
