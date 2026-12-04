@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-03",
   "coverage_end": "2026-12-04",
   "published_at": "2026-12-04T08:21:37Z",
-  "updated_at": "2026-12-04T18:30:39Z",
+  "updated_at": "2026-12-04T22:23:07Z",
   "corrections": [
     {
       "at": "2026-12-04T08:21:37Z",
@@ -49,10 +49,104 @@
       "item_ids": [
         "clamav-2026-11"
       ]
+    },
+    {
+      "at": "2026-12-04T22:23:07Z",
+      "summary": "Added an early signal: BleepingComputer reports G.SKILL's website download links were hijacked to deliver a Windows backdoor; G.SKILL has not confirmed.",
+      "item_ids": [
+        "gskill-website-downloads"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "gskill-website-downloads",
+      "product": "G.SKILL software downloads (gskill.com), including Trident Z Lighting Control",
+      "audience": "end_users",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "BleepingComputer says it independently confirmed that download links on G.SKILL's official website were changed to deliver a Windows backdoor; G.SKILL has not responded.",
+      "cves": [],
+      "affected": "Per BleepingComputer: Windows users who downloaded software, such as Trident Z Lighting Control, from gskill.com links that pointed to the external domain gskill[.]cfd (registered December 1, 2026). When the links were changed is not known; an archived page from November 23 still pointed to G.SKILL's own domain.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified by G.SKILL. BleepingComputer reports that software download links on G.SKILL's official website were changed to point to gskill[.]cfd, which serves ZIP files with an unsigned MSI installer. The installer abuses a legitimately signed Twake Desktop program with a trojanized JavaScript file, sets itself to start at Windows logon, and checks in with a command server about every three minutes so attackers can run code and install more malware. Reddit users report startup entries appearing after installing the lighting software. How many people downloaded it is unknown.",
+      "action": "Check whether anyone downloaded G.SKILL software from gskill.com in recent days and look for a 'TechMaxliteTechSoft' folder or unfamiliar startup apps; if found, treat the PC as compromised and change passwords from a clean device. Avoid G.SKILL downloads until the company responds.",
+      "steps": [
+        "Do not download software from G.SKILL's website until the issue is resolved.",
+        "If you installed the malicious software, disconnect the computer from the network.",
+        "Scan it for additional malware.",
+        "Change your passwords from a clean device.",
+        "Ideally, perform a clean installation of Windows."
+      ],
+      "gaps": "G.SKILL has not confirmed the compromise or said when it began or which downloads were affected; the details come from BleepingComputer's analysis. No vendor guidance or clean-download notice yet.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "gskill-bleepingcomputer"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+        "original_published_at": "2026-12-04T21:56:00Z",
+        "first_seen_at": "2026-12-04T22:16:06Z",
+        "detected_via": "bluesky:watch:bleepingcomputer.com"
+      },
+      "sources": [
+        {
+          "id": "gskill-bleepingcomputer",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+          "label": "BleepingComputer: G.SKILL website hacked to distribute malware in software downloads",
+          "checked_at": "2026-12-04T22:21:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gskill-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/bleepingcomputer.com/post/3n3us2s7odk2u",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "gskill-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@BleepingComputer/117730291568277656",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "gskill-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2128976112856531270",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "bito-ai-extension",
       "product": "Bito AI Code Reviews extension for VS Code and Cursor",

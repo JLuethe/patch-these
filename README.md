@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-04.md) · [Structured data](data/2026-12-04.json)
 
-Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 10:30 AM PST.
+Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 2:23 PM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Exploitation report. [G.SKILL software downloads (gskill.com), including Trident Z Lighting Control](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-gskill-website-downloads):** Check whether anyone downloaded G.SKILL software from gskill.com in recent days and look for a 'TechMaxliteTechSoft' folder or unfamiliar startup apps; if found, treat the PC as compromised and change passwords from a clean device. Avoid G.SKILL downloads until the company responds. Source: [BleepingComputer: G.SKILL website hacked to distribute malware in software downloads](https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/) · [Discussed on Bluesky](https://bsky.app/profile/bleepingcomputer.com/post/3n3us2s7odk2u).
 
 ### For everyone
 
