@@ -170,7 +170,21 @@ def verification_labels(item: dict) -> list[str]:
         return []
     # More links can be a cross-post, a repost, or a score lookup. The schema
     # does not record independent corroboration, so never imply it by count.
-    return ["Not yet verified", "Single source" if is_single_source(item) else "Independence unconfirmed"]
+    labels = ["Not yet verified", "Single source" if is_single_source(item) else "Independence unconfirmed"]
+    kind = (item.get("discovery") or {}).get("type")
+    if kind in DISCOVERY_LABELS:
+        labels.append(DISCOVERY_LABELS[kind])
+    return labels
+
+
+# What kind of "early" an early signal is. An echo of a published CVE is labeled so
+# readers do not mistake it for advance warning.
+DISCOVERY_LABELS = {
+    "new_flaw": "New report",
+    "exploitation": "Exploitation report",
+    "exploitability": "New exploit or fix bypass",
+    "advisory_echo": "Published CVE, not yet checked",
+}
 
 
 def for_audience(item: dict, audience: str | None) -> bool:

@@ -462,6 +462,53 @@
             "early_signal"
           ]
         },
+        "discovery": {
+          "description": "Optional. How this finding was discovered, for measuring early detection. type: new_flaw (a flaw reported before a CVE or vendor advisory), exploitation (a report that an existing flaw is being attacked), exploitability (a new public exploit, patch bypass or incomplete fix), advisory_echo (a published CVE or advisory seen in posts, not yet checked). original_url is the earliest report found (the researcher's own post, blog or advisory, not a repost) and must also be one of the item's sources. Times are when that report was posted and when this pipeline first saw it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "new_flaw",
+                "exploitation",
+                "exploitability",
+                "advisory_echo"
+              ]
+            },
+            "original_url": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "original_published_at": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "first_seen_at": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "detected_via": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          }
+        },
         "audience": {
           "enum": [
             "applications_and_servers",
