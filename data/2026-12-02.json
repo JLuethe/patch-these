@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-04T14:28:50Z",
+  "updated_at": "2026-12-04T20:26:29Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -139,6 +139,13 @@
         "veeam-vspc-58072",
         "teamcity-136858",
         "zimbra-rapid7-93627"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:26:29Z",
+      "summary": "PingIDM promoted from early signal to verified Act now: CISA added CVE-2026-80325 and the related CVE-2026-80326 to KEV on 2026-12-04; affected ranges and scores now come from the CVE records.",
+      "item_ids": [
+        "pingidm-80325"
       ]
     }
   ],
@@ -2299,36 +2306,147 @@
       "product": "Ping Identity PingIDM",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "monitor",
-      "action_type": "investigate",
-      "priority_reason": "A post describes CVE-2026-80325, rated 9.3 in the post, which it says lets an authenticated PingIDM user run arbitrary scripts on the IDM server through policy object validation.",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "priority_reason": "CISA added CVE-2026-80325 and CVE-2026-80326 to its Known Exploited Vulnerabilities catalog on 2026-12-04, with a December 7 federal deadline.",
       "cves": [
-        "CVE-2026-80325"
+        "CVE-2026-80325",
+        "CVE-2026-80326"
       ],
-      "affected": "Per a post: PingIDM installs upgraded from older versions; new installations of 8.1.2, 8.0.3 and 7.5.4 are said to be unaffected by default. Not yet confirmed against Ping Identity's advisory.",
+      "affected": "CVE-2026-80325: PingIDM 8.1.0 to 8.1.1, 8.0.0 to 8.0.2, 7.5.0 to 7.5.3, 7.4.0 to 7.4.3 and 7.3.0 to 7.3.3. CVE-2026-80326: the same ranges plus 7.2.0 to 7.2.2, 7.1.0 to 7.1.6 and 7.0.0 to 7.0.4.",
       "fix_status": "unknown",
       "fixes": [],
-      "summary": "Not yet verified. A post says CVE-2026-80325 is an incorrect permission assignment in PingIDM that lets a logged-in user abuse policy object validation to run scripts on the IDM server and take control of the application. The post says new installs of 8.1.2, 8.0.3 and 7.5.4 are unaffected by default but that upgraded installs may still need a configuration change.",
-      "action": "Check whether you run PingIDM and whether it was upgraded rather than freshly installed; read Ping Identity's advisory for the configuration change it calls for.",
-      "gaps": "Not confirmed by a primary source this run: Ping Identity's advisory was not opened, so the affected versions, the 9.3 score and the remediation for upgraded installs come from one post. CISA KEV (catalog 2026.11.30) does not list CVE-2026-80325; FIRST EPSS had no score on 2026-12-02.",
+      "summary": "CISA added two PingIDM flaws to its Known Exploited Vulnerabilities catalog on December 4, 2026. CVE-2026-80325 (CVSS 4.0 9.3 from Ping Identity) lets an authenticated user use policy object validation to run arbitrary scripts on the IDM server and take control of the application. CVE-2026-80326 (CVSS 4.0 9.3) lets a lower-privileged user bypass field-level access controls by copying managed objects and gain elevated privileges. The CVE records, published December 2, say new installations of 8.1.2, 8.0.3 and 7.5.4 are unaffected by CVE-2026-80325 by default, but installs upgraded to those versions need a configuration update.",
+      "action": "If you run PingIDM, apply Ping Identity advisory PingIDM-SECADV202607 now, including the configuration update for upgraded installs, then review IDM accounts, scripts and managed-object changes for misuse.",
+      "gaps": "Ping Identity's advisory PingIDM-SECADV202607 needs a support sign-in and was not read, so the fixed build for each branch, the exact configuration change, and whether branches 7.4 and older get fixes are not confirmed; the facts above come from the CVE records and CISA KEV. CISA does not describe the attacks.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "confirmed",
+        "source_ids": [
+          "pingidm-80325-cisa-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-80325",
+            "status": "confirmed",
+            "source_ids": [
+              "pingidm-80325-cisa-kev"
+            ]
+          },
+          {
+            "cve": "CVE-2026-80326",
+            "status": "confirmed",
+            "source_ids": [
+              "pingidm-80325-cisa-kev"
+            ]
+          }
+        ]
       },
       "kev": [
         {
           "cve": "CVE-2026-80325",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-04",
+          "source_ids": [
+            "pingidm-80325-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-80326",
+          "listed": true,
+          "date_added": "2026-12-04",
           "source_ids": [
             "pingidm-80325-cisa-kev"
           ]
         }
       ],
-      "cvss": [],
-      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-80325",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "Ping Identity (CNA)",
+          "source_ids": [
+            "pingidm-80325-cve-record"
+          ]
+        },
+        {
+          "cve": "CVE-2026-80326",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "Ping Identity (CNA)",
+          "source_ids": [
+            "pingidm-80326-cve-record"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-80325",
+          "probability": 0.00697,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "pingidm-80325-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-80326",
+          "probability": 0.00605,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "pingidm-80325-epss"
+          ]
+        }
+      ],
       "sources": [
+        {
+          "id": "pingidm-80325-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.04",
+          "checked_at": "2026-12-04T20:25:29Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "pingidm-80325-cve-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-80325",
+          "label": "CVE record CVE-2026-80325 (Ping Identity CNA)",
+          "checked_at": "2026-12-04T20:25:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "pingidm-80326-cve-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-80326",
+          "label": "CVE record CVE-2026-80326 (Ping Identity CNA)",
+          "checked_at": "2026-12-04T20:25:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "pingidm-80325-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-80325,CVE-2026-80326",
+          "label": "FIRST EPSS, score date 2026-12-04",
+          "checked_at": "2026-12-04T20:25:29Z",
+          "supports": [
+            "epss"
+          ]
+        },
         {
           "id": "pingidm-80325-post-0",
           "kind": "social_report",
@@ -2340,13 +2458,13 @@
           ]
         },
         {
-          "id": "pingidm-80325-cisa-kev",
-          "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-02T22:02:18Z",
+          "id": "pingidm-80325-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2128928365721608484",
+          "label": "Discussed on X",
+          "checked_at": null,
           "supports": [
-            "kev"
+            "summary"
           ]
         }
       ]

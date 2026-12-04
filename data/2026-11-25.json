@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-23",
   "coverage_end": "2026-11-25",
   "published_at": "2026-11-26T04:37:59Z",
-  "updated_at": "2026-12-04T00:03:00Z",
+  "updated_at": "2026-12-04T20:26:29Z",
   "corrections": [
     {
       "at": "2026-11-26T05:22:22Z",
@@ -86,6 +86,13 @@
     {
       "at": "2026-12-04T00:03:00Z",
       "summary": "Microsoft assigned CVE-2026-139934 to the Azure API Management Classic issue (critical, exploitation detected); added the CVE, Microsoft's affected tiers, its November 19 platform fix, and its rotation and investigation guidance.",
+      "item_ids": [
+        "azure-api-management-classic"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:26:29Z",
+      "summary": "Azure API Management Classic: CISA added CVE-2026-139934 to KEV on 2026-12-04 (federal deadline December 7); EPSS added. The rotate-and-investigate advice is unchanged.",
       "item_ids": [
         "azure-api-management-classic"
       ]
@@ -1296,14 +1303,14 @@
       "audience": "applications_and_servers",
       "priority": "act_now",
       "action_type": "rotate",
-      "priority_reason": "Microsoft marks CVE-2026-139934 as exploited and says customer action is required: secrets exposed before its November 19 fix stay valid until rotated.",
+      "priority_reason": "Microsoft marks CVE-2026-139934 as exploited, CISA added it to KEV on 2026-12-04, and secrets exposed before Microsoft's November 19 fix stay valid until rotated.",
       "cves": [
         "CVE-2026-139934"
       ],
       "affected": "Azure API Management Classic Developer, Basic, Standard and Premium tiers; v2 and Consumption tiers are not affected.",
       "fix_status": "not_applicable",
       "fixes": [],
-      "summary": "Microsoft published CVE-2026-139934 on December 3, 2026 (critical, Exploitation Detected): incorrect authorization in Azure API Management let an unauthorized attacker perform administrative operations, including secrets management. Microsoft says it remediated the platform issue on November 19, 2026, but that does not invalidate credentials exposed earlier. Classic Developer, Basic, Standard and Premium tiers are affected; v2 and Consumption tiers are not. NSM reported attackers targeting APIM access tokens, secrets and named values.",
+      "summary": "Microsoft published CVE-2026-139934 on December 3, 2026 (critical, Exploitation Detected): incorrect authorization in Azure API Management let an unauthorized attacker perform administrative operations, including secrets management. Microsoft says it remediated the platform issue on November 19, 2026, but that does not invalidate credentials exposed earlier. Classic Developer, Basic, Standard and Premium tiers are affected; v2 and Consumption tiers are not. NSM reported attackers targeting APIM access tokens, secrets and named values. CISA added CVE-2026-139934 to its Known Exploited Vulnerabilities catalog on December 4, 2026, with a December 7 federal deadline, and says remediation includes rotating affected credentials and secrets.",
       "action": "For exposed Classic-tier instances, rotate credentials and secrets stored in APIM and the Azure Key Vault secrets APIM references, then investigate activity on the systems those secrets reach.",
       "exploitation": {
         "status": "confirmed",
@@ -1324,8 +1331,8 @@
       "kev": [
         {
           "cve": "CVE-2026-139934",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-04",
           "source_ids": [
             "apim-139934-cisa-kev"
           ]
@@ -1342,14 +1349,23 @@
           ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-139934",
+          "probability": 0.01499,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "apim-139934-epss"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "msrc-139934",
           "kind": "vendor_advisory",
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
           "label": "Microsoft Security Update Guide, CVE-2026-139934",
-          "checked_at": "2026-12-03T23:59:40Z",
+          "checked_at": "2026-12-04T20:25:29Z",
           "supports": [
             "summary",
             "affected",
@@ -1363,18 +1379,20 @@
           "id": "apim-139934-cisa-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03 (not listed)",
-          "checked_at": "2026-12-03T23:59:30Z",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.04",
+          "checked_at": "2026-12-04T20:25:29Z",
           "supports": [
-            "kev"
+            "kev",
+            "summary",
+            "priority_reason"
           ]
         },
         {
           "id": "apim-139934-epss",
           "kind": "score_service",
           "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-139934",
-          "label": "FIRST EPSS, score date 2026-12-03 (no score)",
-          "checked_at": "2026-12-03T23:59:50Z",
+          "label": "FIRST EPSS, score date 2026-12-04",
+          "checked_at": "2026-12-04T20:25:29Z",
           "supports": [
             "epss"
           ]
@@ -1439,7 +1457,7 @@
         "Rotate credentials and secrets stored in APIM, and secrets in Azure Key Vault referenced by APIM (not needed again if rotated after the first or second MZK9-GH0 notification).",
         "Investigate unexpected activity on the systems and services those credentials and secrets grant access to."
       ],
-      "gaps": "FIRST EPSS had no score for CVE-2026-139934 on 2026-12-03, and NVD had no record yet."
+      "gaps": "NVD's record was not rechecked on 2026-12-04."
     },
     {
       "id": "simple-git",
