@@ -4,13 +4,20 @@
   "coverage_start": "2026-12-03",
   "coverage_end": "2026-12-04",
   "published_at": "2026-12-04T08:21:37Z",
-  "updated_at": "2026-12-04T08:21:37Z",
+  "updated_at": "2026-12-04T10:24:17Z",
   "corrections": [
     {
       "at": "2026-12-04T08:21:37Z",
       "summary": "First run of the day (midnight PT): added a verified Act soon item for the Bito AI extension for VS Code and Cursor, an unpatched local-server flaw chain Akamai disclosed on December 3; disable or uninstall it until a fix ships.",
       "item_ids": [
         "bito-ai-extension"
+      ]
+    },
+    {
+      "at": "2026-12-04T10:24:17Z",
+      "summary": "2 AM PT run: added a verified Act soon item for self-hosted LISTSERV; Ethiack published an unauthenticated remote code execution chain fixed in LISTSERV 17.5-2026a.",
+      "item_ids": [
+        "listserv-17-5-2026a"
       ]
     }
   ],
@@ -64,6 +71,87 @@
           "id": "bito-ai-extension-post-0",
           "kind": "social_report",
           "url": "https://x.com/Jrenou/status/2128760525374857297",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listserv-17-5-2026a",
+      "product": "L-Soft LISTSERV (self-hosted)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Ethiack published details on December 3 of two flaws that chain into remote command execution on self-hosted LISTSERV servers without an account; L-Soft fixed them in 17.5-2026a, so unpatched servers are now exposed to a publicly described attack path.",
+      "cves": [],
+      "affected": "Self-hosted LISTSERV servers older than 17.5-2026a. L-Soft says customers on its ListPlex hosting service do not need to take action.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "L-Soft LISTSERV",
+          "version": "17.5-2026a",
+          "platform": "All",
+          "branch": "17.5",
+          "cves": [],
+          "source_ids": [
+            "listserv-lsoft-news",
+            "listserv-ethiack-research"
+          ]
+        }
+      ],
+      "summary": "On December 3, 2026 Ethiack researcher Rafael Castilho published research showing two LISTSERV flaws, predictable password reset tokens and an unsafe postmaster site setting, that chain from no account to running commands on the server. Ethiack reported them to L-Soft on September 16, 2026, and L-Soft released LISTSERV 17.5-2026a with a critical security fix on October 1, 2026. No CVE id is named and no exploitation in the wild is reported.",
+      "action": "Upgrade self-hosted LISTSERV servers to 17.5-2026a now.",
+      "steps": [
+        "Upgrade every self-hosted LISTSERV server to 17.5-2026a (a valid maintenance key is required, per L-Soft).",
+        "If you cannot upgrade right away, limit access to the LISTSERV web interface and review postmaster accounts and site settings for unexpected changes."
+      ],
+      "gaps": "No CVE id is named in the research or the L-Soft notice. No exploitation in the wild is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "listserv-ethiack-research",
+          "kind": "researcher_report",
+          "url": "https://ethiack.com/info-hub/research/listserv-pre-authentication-remote-code-execution",
+          "label": "Ethiack research: LISTSERV pre-authentication remote code execution (Dec 3, 2026)",
+          "checked_at": "2026-12-04T10:24:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "gaps",
+            "steps",
+            "fixes"
+          ]
+        },
+        {
+          "id": "listserv-lsoft-news",
+          "kind": "vendor_advisory",
+          "url": "https://www.lsoft.com/news/issue5-2026.asp",
+          "label": "L-Soft: LISTSERV 17.5-2026a security update now available",
+          "checked_at": "2026-12-04T10:24:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "fixes"
+          ]
+        },
+        {
+          "id": "listserv-17-5-2026a-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ethiack/status/2128794425178394636",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [

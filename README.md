@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-04.md) · [Structured data](data/2026-12-04.json)
 
-Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 12:21 AM PST.
+Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 2:24 AM PST.
 
 ### For everyone
 
@@ -21,7 +21,7 @@ Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 12:21 AM PST.
 
 ### For app and server owners
 
-No items for this audience in this edition.
+- **[L-Soft LISTSERV (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-listserv-17-5-2026a) — Act soon / Update:** Upgrade self-hosted LISTSERV servers to 17.5-2026a now.
 
 <!-- END GENERATED EDITION -->
 
