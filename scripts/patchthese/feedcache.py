@@ -344,14 +344,25 @@ def new_kev_entries(current: list[dict], seen_ids: set[str]) -> list[dict]:
 
 
 def apply_fetched_at(items: list[dict], previous: list[dict], fetched_at: str) -> list[dict]:
-    old = {(item["source"], item["id"]): item.get("fetched_at") for item in previous}
+    """Stamp rows with when they were first seen, and advisory lines with when their current content was first seen.
+
+    A row keeps its first fetched_at. Its advisory_lines.checked_at stays the same only
+    while the lines are unchanged; changed lines (a new fixed release under the same
+    advisory id) get this fetch's time, so a fresh claim never carries an older check time.
+    """
+    old = {(item["source"], item["id"]): item for item in previous}
     stamped = []
     for item in items:
         copy = dict(item)
-        copy["fetched_at"] = old.get((item["source"], item["id"]), fetched_at)
+        before = old.get((item["source"], item["id"])) or {}
+        copy["fetched_at"] = before.get("fetched_at") or fetched_at
         if copy.get("advisory_lines"):
-            # When the line was read from the feed; the producer cites it with this time.
-            copy["advisory_lines"] = {**copy["advisory_lines"], "checked_at": copy["fetched_at"]}
+            lines = {key: value for key, value in copy["advisory_lines"].items() if key != "checked_at"}
+            old_lines = before.get("advisory_lines") or {}
+            unchanged = old_lines and {key: value for key, value in old_lines.items() if key != "checked_at"} == lines
+            # When this content was read from the feed; the producer cites it with this time.
+            checked = old_lines.get("checked_at") if unchanged and old_lines.get("checked_at") else fetched_at
+            copy["advisory_lines"] = {**lines, "checked_at": checked}
         stamped.append({key: copy.get(key) for key in FIELDS})
     return stamped
 

@@ -183,6 +183,103 @@
       ],
       "note": "GreyNoise, Shadowserver, SANS ISC and honeypot operators often report scanning for a flaw before it reaches KEV. A scanning report is a lead, not proof of compromise."
     },
+    "pre_cve_ids": {
+      "label": "Identifiers that exist before a CVE (contextual-free)",
+      "terms": [
+        "\"ZDI-CAN\"",
+        "GHSA",
+        "EUVD",
+        "\"CVE requested\""
+      ],
+      "note": "Added 2026-12-04. ZDI-CAN case numbers, GitHub advisory ids and EU vulnerability database ids often appear before a CVE is published; \"CVE requested\" is a researcher saying one is on the way. Bots that copy GitHub advisories are dropped through social/denylist.json."
+    },
+    "firsthand": {
+      "label": "First-hand observations (contextual)",
+      "terms": [
+        "\"we're seeing\"",
+        "\"we are seeing\"",
+        "\"our honeypots\"",
+        "\"in our logs\"",
+        "\"IR engagement\"",
+        "\"observed exploitation\"",
+        "\"seeing exploitation\""
+      ],
+      "contextual": true,
+      "context_terms": [
+        "exploit",
+        "exploitation",
+        "exploited",
+        "CVE",
+        "vulnerability",
+        "vuln",
+        "attackers",
+        "compromise",
+        "RCE",
+        "webshell"
+      ],
+      "note": "Added 2026-12-04. Incident responders and honeypot operators describe what they see before an advisory names it. The phrases are common outside security, so a post is kept only with a security word nearby."
+    },
+    "silent_fix": {
+      "label": "Silent, emergency and out-of-band fixes (contextual)",
+      "terms": [
+        "\"silently patched\"",
+        "\"silent fix\"",
+        "\"quietly patched\"",
+        "\"out-of-band\"",
+        "\"emergency patch\"",
+        "\"emergency update\"",
+        "hotfix"
+      ],
+      "contextual": true,
+      "context_terms": [
+        "security",
+        "vulnerability",
+        "vuln",
+        "CVE",
+        "exploit",
+        "exploited",
+        "RCE",
+        "flaw",
+        "zero-day"
+      ],
+      "note": "Added 2026-12-04. A vendor shipping an unscheduled or unannounced security fix is often the first public sign of a flaw or of exploitation."
+    },
+    "edge_exploitation": {
+      "label": "Exploitation talk about edge and file-transfer products (contextual)",
+      "terms": [
+        "Ivanti",
+        "NetScaler",
+        "Citrix",
+        "FortiGate",
+        "FortiOS",
+        "\"PAN-OS\"",
+        "GlobalProtect",
+        "SonicWall",
+        "\"Cisco ASA\"",
+        "\"BIG-IP\"",
+        "Juniper",
+        "\"Check Point\"",
+        "MOVEit",
+        "Confluence",
+        "ScreenConnect",
+        "CrushFTP",
+        "Zimbra",
+        "Veeam"
+      ],
+      "contextual": true,
+      "context_terms": [
+        "exploited",
+        "exploitation",
+        "\"in the wild\"",
+        "compromised",
+        "webshell",
+        "\"zero-day\"",
+        "0day",
+        "scanning",
+        "attacks"
+      ],
+      "note": "Added 2026-12-04. These products are where mass exploitation usually starts, and the official feeds do not cover most of their vendors. Product name plus exploitation wording only; product news without it is skipped."
+    },
     "catchup": {
       "label": "High-volume CVE catch-up, budgeted separately",
       "terms": [
@@ -196,37 +293,42 @@
     "sort_order": "recency",
     "results_per_call": 25,
     "max_calls_per_run": 55,
-    "combine": "Each family is one OR query: X search supports OR and parentheses (tested 2026-11-27), so a family costs one call per page instead of one per term. -is:retweet drops plain reposts; it is not an engagement filter. Noisy families also exclude replies (-is:reply), which were more than half of the exploitation family's posts on 1 Dec. Catchup drops the CVE-repost bot accounts in social/denylist.json (apply_denylist).",
+    "combine": "Each family is one OR query: X search supports OR and parentheses (tested 2026-11-27), so a family costs one call per page instead of one per term. -is:retweet drops plain reposts; it is not an engagement filter. Noisy families also exclude replies (-is:reply), which were more than half of the exploitation family's posts on 1 Dec. Every family drops the CVE-repost bot accounts in social/denylist.json (apply_denylist), since 2026-12-04; before that only catchup did.",
     "queries": [
       {
         "id": "zero_day",
         "family": "zero_day",
         "query": "(0day OR \"0-day\" OR \"zero-day\" OR zeroday) (exploit OR exploited OR vulnerability OR vuln OR CVE OR patch OR RCE OR security OR flaw) -is:retweet -is:reply",
-        "max_pages": 3
+        "max_pages": 3,
+        "apply_denylist": true
       },
       {
         "id": "auth",
         "family": "auth",
         "query": "(\"auth bypass\" OR \"authentication bypass\" OR \"authorization bypass\" OR \"account takeover\") -is:retweet",
-        "max_pages": 2
+        "max_pages": 2,
+        "apply_denylist": true
       },
       {
         "id": "execution",
         "family": "execution",
         "query": "(\"remote code execution\" OR \"unauthenticated RCE\" OR \"command injection\" OR \"SQL injection\") -is:retweet",
-        "max_pages": 3
+        "max_pages": 3,
+        "apply_denylist": true
       },
       {
         "id": "file_request",
         "family": "file_request",
         "query": "(\"arbitrary file read\" OR \"arbitrary file write\" OR \"path traversal\" OR SSRF) -is:retweet",
-        "max_pages": 2
+        "max_pages": 2,
+        "apply_denylist": true
       },
       {
         "id": "privilege",
         "family": "privilege",
         "query": "(\"privilege escalation\" OR \"sandbox escape\" OR \"container escape\") -is:retweet -is:reply",
-        "max_pages": 2
+        "max_pages": 2,
+        "apply_denylist": true
       },
       {
         "id": "exploitation",
@@ -236,50 +338,84 @@
         "omit_terms": [
           "\"in the wild\""
         ],
-        "omit_reason": "Bare \"in the wild\" on X was mostly replies and off-topic chatter (1 Dec: 150 posts, 83 replies, 2 with a CVE id, none used); \"exploited in the wild\" keeps the security sense. Still searched on Mastodon."
+        "omit_reason": "Bare \"in the wild\" on X was mostly replies and off-topic chatter (1 Dec: 150 posts, 83 replies, 2 with a CVE id, none used); \"exploited in the wild\" keeps the security sense. Still searched on Mastodon.",
+        "apply_denylist": true
       },
       {
         "id": "new_exploitability",
         "family": "new_exploitability",
         "query": "(\"exploit released\" OR \"public exploit\" OR \"patch bypass\" OR \"PoC released\" OR \"proof of concept\") (exploit OR vulnerability OR vuln OR CVE OR RCE OR bypass OR flaw OR patch OR security) -is:retweet -is:reply",
-        "max_pages": 2
+        "max_pages": 2,
+        "apply_denylist": true
       },
       {
         "id": "early_disclosure",
         "family": "early_disclosure",
         "query": "(\"CVE pending\" OR \"no CVE\" OR unpatched OR \"vendor notified\") (vulnerability OR vuln OR exploit OR flaw OR bug OR security OR CVE OR patch) -is:retweet",
-        "max_pages": 2
+        "max_pages": 2,
+        "apply_denylist": true
       },
       {
         "id": "advisory_allowance",
         "family": "advisory_allowance",
         "query": "\"security advisory\" -is:retweet",
-        "max_pages": 1
+        "max_pages": 1,
+        "apply_denylist": true
       },
       {
         "id": "teaser",
         "family": "teaser",
         "query": "(\"details soon\" OR \"writeup soon\" OR \"coordinated disclosure\" OR \"responsible disclosure\" OR \"disclosure timeline\" OR \"pre-auth\" OR preauth) (vulnerability OR vuln OR RCE OR exploit OR CVE OR bug OR flaw OR security OR bypass) -is:retweet -is:reply",
-        "max_pages": 2
+        "max_pages": 2,
+        "apply_denylist": true
       },
       {
         "id": "scanning",
         "family": "scanning",
         "query": "(\"scanning activity\" OR \"mass scanning\" OR \"exploitation activity\" OR honeypot OR \"started scanning\") (CVE OR exploit OR exploitation OR vulnerability OR vuln OR RCE OR endpoint OR path) -is:retweet -is:reply",
-        "max_pages": 2
+        "max_pages": 2,
+        "apply_denylist": true
+      },
+      {
+        "id": "pre_cve_ids",
+        "family": "pre_cve_ids",
+        "query": "(\"ZDI-CAN\" OR GHSA OR EUVD OR \"CVE requested\") -is:retweet",
+        "max_pages": 2,
+        "apply_denylist": true
+      },
+      {
+        "id": "firsthand",
+        "family": "firsthand",
+        "query": "(\"we're seeing\" OR \"we are seeing\" OR \"our honeypots\" OR \"in our logs\" OR \"IR engagement\" OR \"observed exploitation\" OR \"seeing exploitation\") (exploit OR exploitation OR exploited OR CVE OR vulnerability OR vuln OR attackers OR compromise OR RCE OR webshell) -is:retweet -is:reply",
+        "max_pages": 2,
+        "apply_denylist": true
+      },
+      {
+        "id": "silent_fix",
+        "family": "silent_fix",
+        "query": "(\"silently patched\" OR \"silent fix\" OR \"quietly patched\" OR \"out-of-band\" OR \"emergency patch\" OR \"emergency update\" OR hotfix) (security OR vulnerability OR vuln OR CVE OR exploit OR exploited OR RCE OR flaw OR zero-day) -is:retweet -is:reply",
+        "max_pages": 2,
+        "apply_denylist": true
+      },
+      {
+        "id": "edge_exploitation",
+        "family": "edge_exploitation",
+        "query": "(Ivanti OR NetScaler OR Citrix OR FortiGate OR FortiOS OR \"PAN-OS\" OR GlobalProtect OR SonicWall OR \"Cisco ASA\" OR \"BIG-IP\" OR Juniper OR \"Check Point\" OR MOVEit OR Confluence OR ScreenConnect OR CrushFTP OR Zimbra OR Veeam) (exploited OR exploitation OR \"in the wild\" OR compromised OR webshell OR \"zero-day\" OR 0day OR scanning OR attacks) -is:retweet -is:reply",
+        "max_pages": 2,
+        "apply_denylist": true
       },
       {
         "id": "catchup",
         "family": "catchup",
         "query": "CVE -is:retweet",
-        "max_pages": 12,
+        "max_pages": 4,
         "apply_denylist": true
       }
     ],
     "daily_cap": 800,
     "daily_reserve": 60,
     "x_daily_limit": 1000,
-    "backfill_pages_per_run": 8,
+    "backfill_pages_per_run": 6,
     "backfill_pages_per_query": 2,
     "schedule_note": "Twelve scheduled runs a day, every 2 hours Pacific, including 2 AM / 5 AM Eastern. At most 12 x 55 = 660 scan calls before additional work. Reserve every attempted call atomically with scripts/x_budget.py before making it; scan reservations stop at 740 and lookup/wake reservations at 800. Use one durable PT_STATE_DIR and reconcile observed provider usage without lowering local reservations. The 25-result and 1000-read limits describe the configured provider, not the native X API."
   },
@@ -307,6 +443,10 @@
       "advisory_allowance",
       "teaser",
       "scanning",
+      "pre_cve_ids",
+      "firsthand",
+      "silent_fix",
+      "edge_exploitation",
       "catchup"
     ],
     "max_pages": {
@@ -331,6 +471,10 @@
             "advisory_allowance",
             "teaser",
             "scanning",
+            "pre_cve_ids",
+            "firsthand",
+            "silent_fix",
+            "edge_exploitation",
             "catchup"
           ],
           "limit": 40,

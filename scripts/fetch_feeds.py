@@ -68,11 +68,12 @@ from patchthese.feedcache import (  # noqa: E402
     within_window,
 )
 from patchthese.wake import (  # noqa: E402
-    WAKE_FILE_LIMIT,
+    PENDING_WARNING,
     covered_products,
+    merge_pending,
     new_rows,
     post_body,
-    record_woken,
+    revised_rows,
     select_wake_rows,
 )
 
@@ -128,6 +129,20 @@ def _write_json(path: Path, payload: dict) -> None:
 
 
 PRODUCTS = ROOT / "data" / "products.json"
+
+
+def write_wake_file(output: Path, pending: list[dict], new_count: int, covered: list[dict], generated_at: str,
+                    delivery: dict | None = None) -> None:
+    """wake.json: every row waiting for an accepted webhook, oldest first, plus the last delivery outcome."""
+    _write_json(output / "wake.json", {
+        "generated_at": generated_at,
+        "total": len(pending),
+        "new_this_fetch": new_count,
+        "oldest_pending_since": pending[0].get("selected_at") if pending else None,
+        "delivery": delivery or {},
+        "covered_products": [product["id"] for product in covered],
+        "rows": pending,
+    })
 
 
 def build_cache(output: Path, *, token: str | None, now: datetime | None = None, fetcher=None,
@@ -205,23 +220,29 @@ def build_cache(output: Path, *, token: str | None, now: datetime | None = None,
     # Wake rows: new KEV entries, and new advisories for products covered this week.
     covered = covered_products(_read_json(products_path, {"products": []}), now.date())
     fresh_advisories = [row for row in new_rows(stamped, previous_latest) if row["source"] not in failed]
-    woken_path = output / "woken.json"
-    woken = _read_json(woken_path, {"ids": {}}).get("ids") or {}
+    woken = _read_json(output / "woken.json", {"ids": {}}).get("ids") or {}
+    pending_path = output / "wake-pending.json"
+    pending_file = _read_json(pending_path, {"rows": []})
+    pending = pending_file.get("rows") or []
+    delivery = pending_file.get("delivery") or {}
     fresh_kev_ids = {item["id"] for item in fresh_kev}
     kev_rows = [row for row in stamped if row["source"] == "cisa-kev" and row["id"] in fresh_kev_ids]
-    wake_rows = select_wake_rows(kev_rows, fresh_advisories, covered, woken)
-    _write_json(output / "wake.json", {
-        "generated_at": fetched_at,
-        "total": len(wake_rows),
-        "covered_products": [product["id"] for product in covered],
-        "rows": wake_rows[:WAKE_FILE_LIMIT],
-    })
-    updated_woken = record_woken(woken, wake_rows, fetched_at, now)
-    if updated_woken != woken or not woken_path.is_file():
-        _write_json(woken_path, {"ids": updated_woken})
+    revised = [row for row in revised_rows(stamped, previous_latest) if row["source"] not in failed]
+    # A row already pending is not selected again; a row moves to woken.json only after a webhook accepted it.
+    skip = {**woken, **{row["key"]: row.get("selected_at") for row in pending if row.get("key")}}
+    wake_rows = select_wake_rows(kev_rows, fresh_advisories, covered, skip, revised=revised)
+    pending = merge_pending(pending, wake_rows, fetched_at)
+    if len(pending) > PENDING_WARNING:
+        message = f"{len(pending)} wake rows are waiting for delivery; check the webhook secrets and the editorial routine"
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::warning title=Wake backlog::{message}")
+        print(f"warning: {message}", file=sys.stderr)
+    if pending or pending_path.is_file():
+        _write_json(pending_path, {"rows": pending, **({"delivery": delivery} if delivery else {})})
+    write_wake_file(output, pending, len(wake_rows), covered, fetched_at, delivery)
     if wake_body is not None:
-        if wake_rows:
-            _write_json(wake_body, post_body(wake_rows))
+        if pending:
+            _write_json(wake_body, post_body(pending))
         elif wake_body.exists():
             wake_body.unlink()
 
@@ -237,7 +258,7 @@ def build_cache(output: Path, *, token: str | None, now: datetime | None = None,
 
     print(
         f"ok={len(ok)}; failures={sorted(failed) or 'none'}; stale={[name for name, _ in stale] or 'none'}; "
-        f"window_items={len(stamped)}; new_kev={len(fresh_kev)}; wake_rows={len(wake_rows)}; baseline={baseline}; changed={changed}"
+        f"window_items={len(stamped)}; new_kev={len(fresh_kev)}; wake_rows={len(wake_rows)}; pending={len(pending)}; baseline={baseline}; changed={changed}"
     )
     # Fail only when nothing at all could be fetched, which points at the runner or network.
     return 0 if ok else 1

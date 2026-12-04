@@ -42,6 +42,7 @@ Keep an item's `id` stable across editions and corrections for the same product 
 | `id`, `product` | Stable item identifier and reader-facing product name. The generated product index groups appearances by this id. |
 | `kind` | Optional. `vulnerability`, `incident`, or `supply_chain`. |
 | `verification` | Optional. `verified` (the default when omitted) or `early_signal`. An early signal uses `investigate`, has no patch, cannot be featured, and needs `gaps` saying what is unconfirmed. |
+| `discovery` | Optional. How the finding was discovered: `type` (`new_flaw`, `exploitation`, `exploitability`, or `advisory_echo`), `original_url` (the earliest report, also listed in `sources`), `original_published_at`, `first_seen_at`, `detected_via`. Early signals show a label for the type. See `docs/daily-producer.md`, "Discovery record". |
 | `gaps` | Optional, on the edition or an item. Verification notes. Not the customer action. |
 | `audience` | `applications_and_servers`, `end_users`, or `both`. |
 | `priority`, `priority_reason` | `act_now`, `act_soon`, or `monitor`, with an explanation of the urgency. |

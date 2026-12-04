@@ -228,3 +228,48 @@ def test_a_failed_publish_keeps_a_copy_of_the_edition(tmp_path, monkeypatch):
     saved = save_pending([edition], datetime(2026, 12, 2, 8, 0, tzinfo=timezone.utc))
     assert saved == [tmp_path / "state" / "pending" / "2026-11-30-20261202T080000Z.json"]
     assert saved[0].read_text() == edition.read_text()
+
+
+def test_a_saved_copy_records_its_base_commit(tmp_path, monkeypatch):
+    import json
+    from publish_direct import save_pending
+    remote, work = _repo_with_remote(tmp_path)
+    monkeypatch.setenv("PT_STATE_DIR", str(tmp_path / "state"))
+    edition = work / "data" / "edition.json"
+    edition.write_text('{"edited": true}\n')
+    saved = save_pending([edition], reason="validation or build failed", root=work)
+    meta = json.loads(saved[0].with_suffix(".meta.json").read_text())
+    assert meta["base_commit"] == _git(work, "rev-parse", "HEAD")
+    assert meta["edition"] == "data/edition.json" and meta["reason"] == "validation or build failed"
+    assert meta["status"] == "pending"
+
+
+def test_a_build_or_validation_failure_also_keeps_a_copy(tmp_path, monkeypatch):
+    """Before 2026-12-04 only commit and push failures saved the edition; a reset then lost the rest."""
+    import subprocess
+    import publish_direct as pd
+    remote, work = _repo_with_remote(tmp_path)
+    edition = work / "data" / "2026-12-01.json"
+    edition.write_text('{"digest_date": "2026-12-01"}\n')
+    monkeypatch.setenv("PT_STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.setattr(pd, "ROOT", work)
+    monkeypatch.setattr(pd, "editions_changed", lambda root, paths: True)
+    monkeypatch.setattr(pd, "_run", lambda command, cwd, token="": subprocess.CompletedProcess(command, 1, "", "boom"))
+    assert pd.main(["data/2026-12-01.json"]) == 1
+    saved = sorted((tmp_path / "state" / "pending").glob("2026-12-01-*.json"))
+    copies = [path for path in saved if not path.name.endswith(".meta.json")]
+    assert len(copies) == 1 and copies[0].read_text() == edition.read_text()
+    assert "validation or build failed" in copies[0].with_suffix(".meta.json").read_text()
+
+
+def test_a_dry_run_failure_saves_nothing(tmp_path, monkeypatch):
+    import subprocess
+    import publish_direct as pd
+    remote, work = _repo_with_remote(tmp_path)
+    (work / "data" / "2026-12-01.json").write_text("{}\n")
+    monkeypatch.setenv("PT_STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.setattr(pd, "ROOT", work)
+    monkeypatch.setattr(pd, "editions_changed", lambda root, paths: True)
+    monkeypatch.setattr(pd, "_run", lambda command, cwd, token="": subprocess.CompletedProcess(command, 1, "", ""))
+    assert pd.main(["--dry-run", "data/2026-12-01.json"]) == 1
+    assert not (tmp_path / "state" / "pending").exists()

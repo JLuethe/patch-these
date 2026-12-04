@@ -14,8 +14,10 @@ results never stop the push.
 
 Authentication uses GITHUB_TOKEN, or when it is unset (for example after a box
 restart) the token already stored in this clone's origin URL. It is never
-printed. If the push fails, the edited editions are copied to
-$PT_STATE_DIR/pending/ so a later run (or a clean checkout) can recover them. --dry-run runs the same
+printed. If publishing does not finish for any reason (validation, build, tests,
+link check, commit, push, or an interruption), the edited editions are copied to
+$PT_STATE_DIR/pending/ with a .meta.json naming the base commit, so a later run
+can merge them back with scripts/recover_pending.py. --dry-run runs the same
 checks and prints the commit it would make, then stops before git add.
 
 No change: when the edition files match HEAD, the script runs no checks, makes
@@ -66,15 +68,45 @@ def push_token(root: Path = ROOT) -> str:
     return match.group(1) if match else ""
 
 
-def save_pending(edition_paths: list[Path], when: datetime | None = None) -> list[Path]:
-    """Copy edition files that failed to publish to $PT_STATE_DIR/pending/."""
+def pending_dir() -> Path:
+    return Path(os.environ.get("PT_STATE_DIR") or "/workspace/pt-state") / "pending"
+
+
+def base_commit(root: Path = ROOT) -> str | None:
+    """The last commit the local edits share with origin/main (HEAD when there is no origin/main)."""
+    for args in (["merge-base", "HEAD", "origin/main"], ["rev-parse", "HEAD"]):
+        result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+        if result.returncode == 0 and result.stdout.strip():
+            return result.stdout.strip()
+    return None
+
+
+def save_pending(edition_paths: list[Path], when: datetime | None = None, *, reason: str = "publish failed",
+                 root: Path = ROOT) -> list[Path]:
+    """Copy edition files that failed to publish to $PT_STATE_DIR/pending/.
+
+    Each copy gets a .meta.json sidecar with the base commit it was edited from,
+    so scripts/recover_pending.py can merge it into a newer main item by item
+    instead of copying an old whole file over newer work.
+    """
     when = when or datetime.now(timezone.utc)
-    directory = Path(os.environ.get("PT_STATE_DIR") or "/workspace/pt-state") / "pending"
+    directory = pending_dir()
     directory.mkdir(parents=True, exist_ok=True)
+    base = base_commit(root)
     saved = []
     for path in edition_paths:
-        target = directory / f"{path.stem}-{when.strftime('%Y%m%dT%H%M%SZ')}.json"
+        if not path.is_file():
+            continue
+        stamp = when.strftime('%Y%m%dT%H%M%SZ')
+        target = directory / f"{path.stem}-{stamp}.json"
         target.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+        try:
+            relative = path.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            relative = f"data/{path.name}"
+        meta = {"edition": relative, "base_commit": base, "saved_at": when.isoformat().replace("+00:00", "Z"),
+                "reason": reason, "status": "pending"}
+        target.with_suffix(".meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
         saved.append(target)
     return saved
 
@@ -276,6 +308,35 @@ def _unexpected_changes(allowed: set[str]) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Publish, and keep a recovery copy of the edited editions whenever publishing does not finish.
+
+    Validation, build, test, link-check, commit and push failures all save a
+    copy, and so does an interruption, so a later run can recover the work
+    instead of losing it when the checkout is synchronized.
+    """
+    state: dict = {}
+    try:
+        result = _publish(argv, state)
+    except BaseException:
+        _save_after_failure(state, "interrupted or crashed")
+        raise
+    if result != 0:
+        _save_after_failure(state, state.get("stage", "publish failed"))
+    return result
+
+
+def _save_after_failure(state: dict, reason: str) -> None:
+    if state.get("dry_run") or not state.get("edition_paths") or state.get("saved"):
+        return
+    try:
+        for saved in save_pending(state["edition_paths"], reason=reason):
+            print(f"Saved unpublished edition to {saved} ({reason})", file=sys.stderr)
+        state["saved"] = True
+    except OSError as error:
+        print(f"Could not save a recovery copy: {error}", file=sys.stderr)
+
+
+def _publish(argv: list[str] | None, state: dict) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="+", type=Path, help="Edition JSON files to publish, such as data/2026-11-26.json")
     parser.add_argument("--dry-run", action="store_true", help="Run the checks and print the commit, but do not commit or push.")
@@ -292,6 +353,7 @@ def main(argv: list[str] | None = None) -> int:
             return _fail(f"Missing edition file: {path}")
         edition_paths.append(candidate)
 
+    state["dry_run"] = args.dry_run
     allowed = _allowed_paths(edition_paths)
     if not editions_changed(ROOT, edition_paths):
         # A quiet run: no checks, no commit. Only a commit left by a failed push is sent.
@@ -306,6 +368,8 @@ def main(argv: list[str] | None = None) -> int:
         quiet_paths = [path.relative_to(ROOT).as_posix() for path in edition_paths]
         return commit_and_push(ROOT, quiet_paths, commit_message(edition_paths, datetime.now(timezone.utc)), auth_remote, token=token)
 
+    state["edition_paths"] = edition_paths
+    state["stage"] = "validation or build failed"
     fast = False
     if args.fast:
         reason = fast_path_check(ROOT)
@@ -336,8 +400,10 @@ def main(argv: list[str] | None = None) -> int:
         if completed.returncode != 0:
             return completed.returncode
     if fast:
+        state["stage"] = "commit or push failed"
         return _finish(args, edition_paths, allowed)
 
+    state["stage"] = "link check failed"
     new_urls = new_source_urls(ROOT, edition_paths)
     link = _run([python, "scripts/check_links.py", "--report", "_reports/link-check.json"], cwd=ROOT)
     report_path = ROOT / "_reports" / "link-check.json"
@@ -356,6 +422,7 @@ def main(argv: list[str] | None = None) -> int:
         for result in blocking:
             print(f"link check blocked the push: {result['target']} — {result.get('detail')}", file=sys.stderr)
         return 1
+    state["stage"] = "commit or push failed"
     return _finish(args, edition_paths, allowed)
 
 
@@ -373,8 +440,6 @@ def _finish(args: argparse.Namespace, edition_paths: list[Path], allowed: set[st
 
     token = push_token()
     if not token:
-        for saved in save_pending(edition_paths):
-            print(f"Saved unpublished edition to {saved}", file=sys.stderr)
         return _fail("No push token: set GITHUB_TOKEN or keep the token in the clone's origin URL.")
     branch = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True)
     if branch.stdout.strip() != "main":
@@ -382,9 +447,10 @@ def _finish(args: argparse.Namespace, edition_paths: list[Path], allowed: set[st
 
     auth_remote = f"https://x-access-token:{token}@github.com/JLuethe/patch-these.git"
     result = commit_and_push(ROOT, sorted(allowed), message, auth_remote, token=token)
-    if result != 0:
-        for saved in save_pending(edition_paths):
-            print(f"Saved unpublished edition to {saved}", file=sys.stderr)
+    if result == 0:
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if sha:
+            print(f"Pushed {sha}; deployment pending until the Pages workflow for this commit succeeds.")
     return result
 
 

@@ -214,6 +214,21 @@ def _validate_item(item: dict, updated: datetime, *, require_check_times: bool =
             f"{where}: an early_signal cannot treat a KEV listing as confirmed",
         )
 
+    discovery = item.get("discovery")
+    if discovery:
+        if discovery.get("original_url"):
+            _require(
+                discovery["original_url"] in {source["url"] for source in item["sources"]},
+                f"{where}: discovery.original_url must also be one of the item's sources",
+            )
+        posted = discovery.get("original_published_at")
+        seen = discovery.get("first_seen_at")
+        if posted and seen:
+            _require(
+                datetime.fromisoformat(posted.replace("Z", "+00:00")) <= datetime.fromisoformat(seen.replace("Z", "+00:00")),
+                f"{where}: discovery.first_seen_at cannot come before original_published_at",
+            )
+
 
 def validate_payload(payload: dict, expected_date: str | None = None) -> None:
     """Raise ValidationError for schema or cross-field errors; never modify data."""

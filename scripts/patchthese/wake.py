@@ -27,19 +27,30 @@ covered product. That means one of the product name's distinctive words
 as "linux", "kernel", "server" or "office") appears as a whole word, or, when
 the name has no distinctive word, the whole name without the vendor appears.
 
-Hacker News rows never wake the routine. A row wakes it at most once: its key
-goes into woken.json and is kept for WOKEN_DAYS days.
+3. advisory_revised (since 2026-12-04): a covered-product advisory already in the
+   previous snapshot whose content changed under the same id: its title, CVE list
+   or advisory lines (for example a new fixed release). Each revision wakes once.
+
+Hacker News rows never wake the routine.
+
+Delivery (since 2026-12-04): selected rows go into wake-pending.json and stay
+there until a webhook POST that carried them is accepted (scripts/send_wake.py);
+only then do their keys move to woken.json, kept for WOKEN_DAYS days. A failed or
+skipped POST leaves them pending for the next fetch, so an alert is not lost by
+being marked woken before delivery. No age or count limit removes a pending row.
 """
 # SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+import hashlib
+import json
 import re
 
 COVERED_DAYS = 7
 WOKEN_DAYS = 30
-WAKE_FILE_LIMIT = 25
-POST_LIMIT = 10
+PENDING_WARNING = 200  # pending rows are never dropped; past this many the fetch warns that delivery is broken
+POST_LIMIT = 25
 NO_WAKE_SOURCES = frozenset({"hacker-news", "cisa-kev"})
 NAME_ONLY_SOURCES = frozenset({"msrc", "ubuntu-usn"})
 GENERIC_WORDS = frozenset({
@@ -68,6 +79,22 @@ VENDOR_TERMS = {
 
 def row_key(row: dict) -> str:
     return f"{row['source']}:{row['id']}"
+
+
+def content_fingerprint(row: dict) -> str:
+    """What a reader would act on: title, CVEs and advisory lines (their check time excluded)."""
+    lines = {key: value for key, value in (row.get("advisory_lines") or {}).items() if key != "checked_at"}
+    payload = json.dumps([row.get("title"), sorted(row.get("cves") or []), lines], sort_keys=True)
+    return hashlib.sha256(payload.encode()).hexdigest()[:12]
+
+
+def wake_key(row: dict) -> str:
+    """The woken.json / wake-pending.json key: the row, plus the revision for advisory_revised rows."""
+    if row.get("key"):
+        return row["key"]
+    if row.get("reason") == "advisory_revised":
+        return f"{row_key(row)}#rev-{content_fingerprint(row)}"
+    return row_key(row)
 
 
 def _has_word(haystack: str, term: str) -> bool:
@@ -134,9 +161,16 @@ def new_rows(current: list[dict], previous: list[dict]) -> list[dict]:
     return [row for row in current if row_key(row) not in seen]
 
 
+def revised_rows(current: list[dict], previous: list[dict]) -> list[dict]:
+    """Rows present before whose content changed under the same id (a new fixed release, new CVEs, a new title)."""
+    before = {row_key(row): content_fingerprint(row) for row in previous}
+    return [row for row in current if row_key(row) in before and before[row_key(row)] != content_fingerprint(row)]
+
+
 def _wake_row(row: dict, reason: str, matched: list[str]) -> dict:
     record = {
         "reason": reason,
+        "key": None,
         "source": row["source"],
         "id": row["id"],
         "title": row["title"],
@@ -146,11 +180,13 @@ def _wake_row(row: dict, reason: str, matched: list[str]) -> dict:
     }
     if row.get("advisory_lines"):
         record["advisory_lines"] = row["advisory_lines"]
+    record["key"] = wake_key(record)
     return record
 
 
-def select_wake_rows(kev_new: list[dict], fresh_advisories: list[dict], covered: list[dict], woken: dict) -> list[dict]:
-    """Wake-worthy rows that have not woken the routine before. KEV rows come first."""
+def select_wake_rows(kev_new: list[dict], fresh_advisories: list[dict], covered: list[dict], woken: dict,
+                     revised: list[dict] | None = None) -> list[dict]:
+    """Wake-worthy rows that have not woken the routine (or are not already pending). KEV rows come first."""
     rows, keys = [], set()
     for row in kev_new:
         key = row_key(row)
@@ -165,6 +201,14 @@ def select_wake_rows(kev_new: list[dict], fresh_advisories: list[dict], covered:
         if matched:
             keys.add(key)
             rows.append(_wake_row(row, "covered_advisory", matched))
+    for row in revised or []:
+        if row.get("source") in NO_WAKE_SOURCES:
+            continue
+        candidate = _wake_row(row, "advisory_revised", match_products(row, covered))
+        key = wake_key(candidate)
+        if candidate["matched_products"] and key not in woken and key not in keys:
+            keys.add(key)
+            rows.append(candidate)
     return rows
 
 
@@ -179,18 +223,23 @@ def record_woken(woken: dict, rows: list[dict], stamp: str, now: datetime, *, da
         except (AttributeError, ValueError):
             continue
     for row in rows:
-        kept.setdefault(row_key(row), stamp)
+        kept.setdefault(wake_key(row), stamp)
     return {key: kept[key] for key in sorted(kept)}
 
 
 def post_body(rows: list[dict], *, limit: int = POST_LIMIT) -> dict:
-    """The JSON body the workflow POSTs: short fields, at most `limit` rows."""
+    """The JSON body the workflow POSTs: short fields, at most `limit` rows, oldest pending first.
+
+    `total` is every pending row; when it is larger than the rows sent, the routine reads
+    the rest from wake.json on the feed-cache branch.
+    """
     short = lambda value, size: value if value is None or len(value) <= size else value[: size - 1] + "…"
     return {
         "reason": "feed",
         "total": len(rows),
         "rows": [
             {
+                "key": wake_key(row),
                 "reason": row["reason"],
                 "source": row["source"],
                 "id": short(row["id"], 120),
@@ -202,3 +251,23 @@ def post_body(rows: list[dict], *, limit: int = POST_LIMIT) -> dict:
             for row in rows[:limit]
         ],
     }
+
+
+def merge_pending(pending: list[dict], new: list[dict], selected_at: str) -> list[dict]:
+    """Append newly selected rows to the pending queue, oldest first. Nothing is ever dropped for age or count:
+    a row leaves the queue only when a webhook accepted it (acknowledge)."""
+    keys = {wake_key(row) for row in pending}
+    merged = list(pending)
+    for row in new:
+        key = wake_key(row)
+        if key not in keys:
+            keys.add(key)
+            merged.append({**row, "key": key, "selected_at": selected_at})
+    return merged
+
+
+def acknowledge(pending: list[dict], woken: dict, delivered_keys: set[str], stamp: str, now: datetime) -> tuple[list[dict], dict]:
+    """Move rows a webhook accepted from pending to woken."""
+    delivered = [row for row in pending if wake_key(row) in delivered_keys]
+    remaining = [row for row in pending if wake_key(row) not in delivered_keys]
+    return remaining, record_woken(woken, delivered, stamp, now)

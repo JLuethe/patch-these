@@ -1,14 +1,16 @@
 # Refresh the discovery cache. This is not an edition and it does not deploy the site.
 # The cache lives on the feed-cache branch, one force-pushed commit with
-# latest.json, kev-new.json, kev-seen.json, status.json, wake.json and
-# woken.json at its root. Nothing is committed to main.
+# latest.json, kev-new.json, kev-seen.json, status.json, wake.json,
+# wake-pending.json and woken.json at its root. Nothing is committed to main.
 #
-# Wakes: when wake.json has rows (a new CISA KEV entry, or a new advisory for a
-# product covered in the last 7 days), the last step POSTs a short JSON body to
-# the routine's webhook. It needs two repository secrets:
+# Wakes: when wake-pending.json has rows (a new CISA KEV entry, a new or revised
+# advisory for a product covered in the last 7 days), scripts/send_wake.py POSTs
+# up to 25 of them to the routine's webhook, then the cache is pushed. Rows move
+# to woken.json only after an HTTP 2xx; otherwise they stay pending and are sent
+# again with the next fetch. It needs two repository secrets:
 #   PATCH_THESE_WAKE_URL     the webhook URL
 #   PATCH_THESE_WAKE_SECRET  sent as "Authorization: Bearer <secret>"
-# Without both, the step logs a notice and skips. A row wakes the routine once.
+# Without both, the step logs a warning and the rows stay pending.
 #
 # Test the wake path by hand: run this workflow with test_wake=true. That run
 # skips the fetch and the cache entirely (nothing is read from or written to
@@ -70,6 +72,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/fetch_feeds.py --output "$RUNNER_TEMP/feed-cache" --wake-body "$RUNNER_TEMP/wake-body.json"
 
+      - name: Wake the editorial routine for new KEV entries or covered-vendor advisories
+        if: ${{ !inputs.test_wake }}
+        env:
+          PATCH_THESE_WAKE_URL: ${{ secrets.PATCH_THESE_WAKE_URL }}
+          PATCH_THESE_WAKE_SECRET: ${{ secrets.PATCH_THESE_WAKE_SECRET }}
+        # Rows move from wake-pending.json to woken.json only when the webhook accepts them (HTTP 2xx).
+        # A failed or skipped POST leaves them pending; the next fetch sends them again. This runs
+        # before the cache is pushed so feed-cache records what was actually delivered.
+        run: python scripts/send_wake.py --cache "$RUNNER_TEMP/feed-cache" --body "$RUNNER_TEMP/wake-body.json"
+
       - name: Publish the cache to the feed-cache branch
         if: ${{ !inputs.test_wake }}
         env:
@@ -88,36 +100,6 @@ jobs:
           fi
           commit=$(git commit-tree "$tree" -m "Discovery feed cache $(date -u +%Y-%m-%dT%H:%M:%SZ)")
           git push --force origin "$commit:refs/heads/feed-cache"
-
-      - name: Wake the editorial routine for new KEV entries or covered-vendor advisories
-        if: ${{ !inputs.test_wake }}
-        env:
-          WAKE_URL: ${{ secrets.PATCH_THESE_WAKE_URL }}
-          WAKE_SECRET: ${{ secrets.PATCH_THESE_WAKE_SECRET }}
-        run: |
-          body="$RUNNER_TEMP/wake-body.json"
-          if [ ! -s "$body" ]; then
-            echo "No wake rows this run."
-            exit 0
-          fi
-          echo "Wake rows: $(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["total"])' "$body")"
-          if [ -z "$WAKE_URL" ] || [ -z "$WAKE_SECRET" ]; then
-            echo "::notice title=Wake skipped::PATCH_THESE_WAKE_URL or PATCH_THESE_WAKE_SECRET is not set; the rows stay in wake.json on feed-cache."
-            exit 0
-          fi
-          printf 'header = "Authorization: Bearer %s"\n' "$WAKE_SECRET" > "$RUNNER_TEMP/wake-curl.conf"
-          set +e
-          status=$(curl -sS --max-time 20 --retry 2 -X POST -H "Content-Type: application/json" \
-              -K "$RUNNER_TEMP/wake-curl.conf" --data-binary "@$body" -o /dev/null -w '%{http_code}' "$WAKE_URL" 2>/dev/null)
-          code=$?
-          set -e
-          echo "Wake HTTP status: ${status:-none} (curl exit $code)"
-          if [ "$code" -eq 0 ] && [ "${status:-0}" -ge 200 ] && [ "${status:-0}" -lt 300 ]; then
-            echo "Woke the editorial routine."
-          else
-            echo "::warning title=Wake failed::The wake POST failed (HTTP ${status:-none}); the rows stay in wake.json for the next scheduled run."
-          fi
-          rm -f "$RUNNER_TEMP/wake-curl.conf"
 
       - name: Send a test wake (manual test_wake runs only)
         if: ${{ inputs.test_wake }}

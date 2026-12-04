@@ -38,7 +38,8 @@ made outside the scan (for example by a feed-wake run).
 
 Watchlist accounts are read in full and are never dropped as bots: they were
 chosen by hand. Posts from social/denylist.json accounts (CVE repost bots) are
-dropped when catchup is the only family they matched.
+dropped from every family (since 2026-12-04; before that only from catchup):
+their copies of published CVE records are never an early signal.
 
 Usage:
   python scripts/social_collect.py collect [--platform all|bluesky|mastodon] [--since ISO] [--dry-run]
@@ -231,7 +232,9 @@ def slug(term: str) -> str:
 def term_pattern(term: str) -> re.Pattern:
     """Case-insensitive whole-word match; a space or hyphen in the term matches either."""
     words = re.split(r"[\s\-]+", term.strip('"').strip())
-    return re.compile(r"(?<![A-Za-z0-9])" + r"[\s\-]+".join(map(re.escape, words)) + r"(?![A-Za-z0-9])", re.I)
+    # A straight apostrophe in a term also matches the curly one most apps type ("we’re seeing").
+    escaped = [re.escape(word).replace("'", "['\u2019]") for word in words]
+    return re.compile(r"(?<![A-Za-z0-9])" + r"[\s\-]+".join(escaped) + r"(?![A-Za-z0-9])", re.I)
 
 
 def matches_family(text: str, family: dict) -> bool:
@@ -753,7 +756,7 @@ def collect(platforms: set[str], since: datetime | None = None, dry_run: bool = 
         outcome = run_query(query, start, skip_bots, pause)
         rows.append(outcome.row)
         for post, families in outcome.kept:
-            if set(families) <= {"catchup"} and not query.watchlist and post.author.lower().lstrip("@") in denied.get(post.platform, set()):
+            if not query.watchlist and post.author.lower().lstrip("@") in denied.get(post.platform, set()):
                 continue
             candidates.append({"url": post.url, "platform": post.platform, "author": post.author,
                                "created_at": iso(post.created_at),
@@ -924,6 +927,26 @@ def x_plan(now: datetime | None = None, root: Path = ROOT) -> list[dict]:
     return trim_pages(plan, budget["available_this_run"])
 
 
+PLAN_FILE = "x-plan.json"
+
+
+def save_plan(plan: list[dict], now: datetime | None = None) -> None:
+    """Keep the plan's window boundaries so `record` can use them when a caller omits them."""
+    write_json(state_dir() / PLAN_FILE, {"generated_at": iso(now or utcnow()), "rows": plan})
+
+
+def planned_row(qid: str, now: datetime, max_age: timedelta = timedelta(hours=3)) -> dict | None:
+    saved = read_json(state_dir() / PLAN_FILE, {})
+    generated = parse_time(saved.get("generated_at"))
+    if generated is None or now - generated > max_age:
+        return None
+    return next((row for row in saved.get("rows") or [] if row.get("id") == qid), None)
+
+
+class RecordError(ValueError):
+    """A recording that would silently discard an unread window."""
+
+
 def read_candidate_file(path: str) -> list:
     text = sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8")
     stripped = text.strip()
@@ -935,6 +958,23 @@ def read_candidate_file(path: str) -> list:
 def record(args, now: datetime | None = None) -> dict:
     directory = state_dir()
     now = now or utcnow()
+    # Without the window start an incomplete row saves no unread gap while its
+    # checkpoint still advances, so the unread posts are skipped for good. Take
+    # the boundaries from this run's saved plan, and refuse to guess otherwise.
+    planned = planned_row(args.id, now) or {}
+    if not args.window_start and planned.get("start_time"):
+        args.window_start = planned["start_time"]
+    if args.id.endswith(BACKFILL) and not getattr(args, "end_time", None) and planned.get("end_time"):
+        args.end_time = planned["end_time"]
+    if not getattr(args, "query", None) and planned.get("query"):
+        args.query = planned["query"]
+    if not getattr(args, "family", None) and planned.get("family"):
+        args.family = planned["family"]
+    if args.state != "failed" and not args.window_start:
+        raise RecordError(f"{args.id}: pass --window-start (the plan row's start_time); no saved plan row was found, "
+                          "and recording without it would discard any unread part of the window")
+    if args.id.endswith(BACKFILL) and args.state != "failed" and not getattr(args, "end_time", None):
+        raise RecordError(f"{args.id}: a backfill row needs --end-time (the plan row's end_time)")
     report = read_json(directory / "social-report.json", {})
     started = parse_time(report.get("run_started_at"))
     if started is None or now - started > timedelta(minutes=90):
@@ -1038,7 +1078,9 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(history_lines(state_dir(), args.last)))
         return 0
     if args.command == "plan":
-        print(json.dumps(x_plan(), indent=1))
+        plan = x_plan()
+        save_plan(plan)
+        print(json.dumps(plan, indent=1))
         return 0
     if args.command == "budget":
         queries, _ = load_config()
@@ -1053,8 +1095,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "record":
         if not args.id.startswith("x:"):
             parser.error("record is for X queries (x:<family>, x:watchlist or x:<family>@backfill)")
-        row = record(args)
-        print(f"recorded {row['id']}: {row['state']}", file=sys.stderr)
+        try:
+            row = record(args)
+        except RecordError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        print(f"recorded {row['id']}: {row['state']} (window start {row['window_start']})", file=sys.stderr)
         return 0
     for line in summary_lines(read_json(state_dir() / "social-report.json", {})):
         print(line)
