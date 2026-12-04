@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-03.md) · [Structured data](data/2026-12-03.json)
 
-Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 1:56 PM PST.
+Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 6:12 PM PST.
 
 ### Early signals: not yet verified
 
@@ -21,6 +21,8 @@ Coverage: 2–3 December 2026. Updated: 3 Dec 2026 · 1:56 PM PST.
 - **Not yet verified. Single source. [PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion, pafex](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-pypi-devgating-backdoor):** Check whether any environment or CI runner installed one of these packages; if so, investigate it as possibly compromised while the report is confirmed. Source: [Discussed on X](https://x.com/infrastack_ai/status/2128550700171067562).
 - **Not yet verified. [Zimbra Collaboration Suite (OnlyOffice integration)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-zimbra-onlyoffice-93646):** Check whether your Zimbra servers run the OnlyOffice integration and which ZCS version; watch Zimbra's security advisories for a complete fix. Source: [Discussed on X](https://x.com/zafept/status/2128513695152066640) · [Discussed on X](https://x.com/UpwindMDR/status/2128510790768402816).
 - **Not yet verified. [Apache Knox (gateway)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-knox):** Check whether you run an Apache Knox gateway and which version; watch the Apache Knox security announcement and apply its fixed release once confirmed. Source: [Discussed on X](https://x.com/vulnipulse/status/2128459003818807641) · [Discussed on X](https://x.com/vulnipulse/status/2128458992183882158).
+- **Not yet verified. [Apache OFBiz](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-ofbiz-24-09-09):** Check whether you run Apache OFBiz and read the Apache OFBiz security page and 24.09.09 release notes before planning an upgrade. Source: [Discussed on X](https://x.com/Daily_CyberSec/status/2128652568708485188) · [Discussed on Bluesky](https://bsky.app/profile/securityonline.bsky.social/post/3n3sivc22lb22).
+- **Not yet verified. Single source. [iTerm2 (macOS terminal)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-iterm2-kitty-graphics-rce):** If you use iTerm2 on macOS, check your version and watch iTerm2's release notes for the 3.7.9 security fix; avoid printing untrusted files in the terminal meanwhile. Source: [Discussed on X](https://x.com/iototsecnews/status/2128656512428167380).
 - **Not yet verified. Single source. [Open Cluster Management (OCM) / Red Hat Advanced Cluster Management hub](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-open-cluster-management-hub-takeover):** If you run OCM or Red Hat Advanced Cluster Management as a hub, check your version against the project's advisory and watch for confirmation of the public exploit. Source: [Discussed on X](https://x.com/infrastack_ai/status/2128525110181294415).
 - **Not yet verified. [Apache Camel (camel-netty-http)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-apache-camel-netty-http-115689):** Check whether your Camel applications use camel-netty-http with NettyHttpSecurityConfiguration; watch the Apache Camel security page for the fixed releases. Source: [Discussed on X](https://x.com/threatfeedapp/status/2128510334159749468) · [Discussed on X](https://x.com/JeffLiford/status/2128496296243642752).
 
@@ -37,6 +39,7 @@ No items for this audience in this edition.
 - **[Mastodon (self-hosted server)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-mastodon-server) — Act soon / Update:** Upgrade Mastodon servers to 5.0.0, 4.7.7, 4.6.13, 4.5.23 or 4.4.30 or a later release on the same branch.
 - **[Langflow OSS (AI agent and flow builder)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-langflow-oss) — Act soon / Update:** Upgrade every Langflow OSS deployment to 1.13.1 or later.
 - **[certifi (Python root certificate bundle)](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-python-certifi-emsign-144304) — Act soon / Update:** Update certifi to 2026.10.18 or later in Python environments, containers and vendored copies that use it to verify TLS.
+- **[Veeam Backup &amp; Replication](https://jluethe.github.io/patch-these/digests/2026-12-03/#item-veeam-backup-replication-108144) — Act soon / Update:** Upgrade Veeam Backup &amp; Replication 13 to 13.1.2 (build 13.1.2.57) or later; 13.0.x users must move to 13.1.2 or later.
 
 <!-- END GENERATED EDITION -->
 

@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-03T21:56:37Z",
+  "updated_at": "2026-12-04T02:12:00Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -68,6 +68,15 @@
       "summary": "2 PM PT run: added an early signal for three critical IBM Financial Transaction Manager RCE CVEs (CVE-2026-18168, CVE-2026-18155, CVE-2026-18160).",
       "item_ids": [
         "ibm-ftm-18168"
+      ]
+    },
+    {
+      "at": "2026-12-04T02:12:00Z",
+      "summary": "6 PM PT social run: added a verified Act soon item for Veeam Backup & Replication CVE-2026-108144 and CVE-2026-108145 (KB4948), and early signals (not yet verified) for Apache OFBiz 24.09.09 and an iTerm2 terminal command-execution fix.",
+      "item_ids": [
+        "veeam-backup-replication-108144",
+        "apache-ofbiz-24-09-09",
+        "iterm2-kitty-graphics-rce"
       ]
     }
   ],
@@ -468,6 +477,100 @@
           "checked_at": "2026-12-03T12:01:30Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-ofbiz-24-09-09",
+      "product": "Apache OFBiz",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Posts say Apache OFBiz 24.09.09 fixes 33 vulnerabilities, including remote code execution; OFBiz flaws have been exploited before.",
+      "cves": [
+        "CVE-2026-133677"
+      ],
+      "affected": "Per posts: Apache OFBiz releases before 24.09.09.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts from Daily CyberSecurity on X, Bluesky and infosec.exchange say Apache OFBiz 24.09.09 fixes 33 vulnerabilities, including remote code execution, payment forgery and access control bugs, and tag CVE-2026-133677.",
+      "action": "Check whether you run Apache OFBiz and read the Apache OFBiz security page and 24.09.09 release notes before planning an upgrade.",
+      "gaps": "No Apache OFBiz advisory or CVE record was read this run; the CVE list, severities, affected versions and fix are unconfirmed. No exploitation is reported. CISA KEV and FIRST EPSS were not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apache-ofbiz-24-09-09-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Daily_CyberSec/status/2128652568708485188",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-ofbiz-24-09-09-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/securityonline.bsky.social/post/3n3sivc22lb22",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apache-ofbiz-24-09-09-post-2",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117725140067644079",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iterm2-kitty-graphics-rce",
+      "product": "iTerm2 (macOS terminal)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post says displaying crafted text or logs in iTerm2 3.6.1 to 3.7.8 can run unintended shell commands, fixed in 3.7.9.",
+      "cves": [],
+      "affected": "Per a post: iTerm2 3.6.1 through 3.7.8.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X (iototsecnews, summarizing a report) says iTerm2 versions 3.6.1 through 3.7.8 mishandle control characters in Kitty graphics protocol error responses, so showing crafted text or log output in the terminal could run unintended shell commands, and that 3.7.9 fixes it. No CVE id is named.",
+      "action": "If you use iTerm2 on macOS, check your version and watch iTerm2's release notes for the 3.7.9 security fix; avoid printing untrusted files in the terminal meanwhile.",
+      "gaps": "iTerm2's own release notes or advisory were not read this run; the affected range, fixed version and CVE are unconfirmed. No exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "iterm2-kitty-graphics-rce-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/iototsecnews/status/2128656512428167380",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
@@ -1626,6 +1729,157 @@
           "id": "certifi-144304-post-0",
           "kind": "social_report",
           "url": "https://x.com/EnclaveRadar/status/2128557931163500605",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veeam-backup-replication-108144",
+      "product": "Veeam Backup & Replication",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Veeam rates CVE-2026-108144 critical (CVSS 4.0 9.5): an unauthenticated attacker can get Backup Administrator rights on a Windows backup server while an Enterprise Manager registration is pending. Backup servers are frequent ransomware targets. No exploitation has been reported.",
+      "cves": [
+        "CVE-2026-108144",
+        "CVE-2026-108145"
+      ],
+      "affected": "Veeam Backup & Replication 13.1.1.18 and all earlier version 13 builds (Windows-based for CVE-2026-108144; Windows-based and Veeam Software Appliance for CVE-2026-108145). Veeam says 12.x is not affected by these two, and 13.0.x will get no fix.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Veeam Backup & Replication",
+          "version": "13.1.2 (build 13.1.2.57)",
+          "platform": null,
+          "branch": "13.1",
+          "cves": [
+            "CVE-2026-108144",
+            "CVE-2026-108145"
+          ],
+          "source_ids": [
+            "veeam-kb4948"
+          ]
+        }
+      ],
+      "summary": "Veeam KB4948 (updated December 1, 2026) lists CVE-2026-108144, critical (CVSS 4.0 9.5): an unauthenticated remote attacker can obtain Backup Administrator privileges on a Windows-based Veeam Backup Server while a Veeam Backup Enterprise Manager registration is pending. The same update lists CVE-2026-108145, critical (9.4), which lets a user with the Backup Operator role run commands on the backup server as the Veeam Backup Service. Both are fixed in Veeam Backup & Replication 13.1.2 (build 13.1.2.57); Veeam will not patch 13.0.x.",
+      "action": "Upgrade Veeam Backup & Replication 13 to 13.1.2 (build 13.1.2.57) or later; 13.0.x users must move to 13.1.2 or later.",
+      "steps": [
+        "Check your Veeam Backup & Replication build; versions 13.1.1.18 and earlier 13 builds are affected.",
+        "Upgrade to 13.1.2 (build 13.1.2.57) or later. There will be no fix for 13.0.x.",
+        "Avoid leaving an Enterprise Manager registration pending on unpatched servers, and limit network access to the backup server."
+      ],
+      "gaps": "13.1.2 build 13.1.2.57 is the fixed build Veeam lists; this run did not confirm whether a newer build exists. FIRST EPSS had no score for either CVE on 2026-12-03. CVSS scores are Veeam's CVSS 4.0 ratings (the NVD record comes from the HackerOne CNA). KB4948 lists more fixed flaws in 13.1.2, including CVE-2026-108142 and CVE-2026-108557, which this item does not cover separately.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-108144",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-108145",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-108144",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "veeam-108144-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-108145",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "veeam-108144-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-108144",
+          "score": 9.5,
+          "version": "4.0",
+          "authority": "Veeam (vendor advisory)",
+          "source_ids": [
+            "veeam-kb4948"
+          ]
+        },
+        {
+          "cve": "CVE-2026-108145",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "Veeam (vendor advisory)",
+          "source_ids": [
+            "veeam-kb4948"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "veeam-kb4948",
+          "kind": "vendor_advisory",
+          "url": "https://www.veeam.com/kb4948",
+          "label": "Veeam KB4948: Vulnerabilities Resolved in Veeam Backup & Replication 13.1.2",
+          "checked_at": "2026-12-04T02:08:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "veeam-108144-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108144",
+          "label": "NVD record for CVE-2026-108144",
+          "checked_at": "2026-12-04T02:09:00Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "veeam-108144-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03 (not listed)",
+          "checked_at": "2026-12-03T23:59:30Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "veeam-108144-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-108144,CVE-2026-108145",
+          "label": "FIRST EPSS, score date 2026-12-03 (no score)",
+          "checked_at": "2026-12-04T02:10:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "veeam-108144-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/offsitedark/status/2128652137429090380",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
