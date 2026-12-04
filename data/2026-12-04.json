@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-04",
+  "coverage_start": "2026-12-03",
+  "coverage_end": "2026-12-04",
+  "published_at": "2026-12-04T08:21:37Z",
+  "updated_at": "2026-12-04T08:21:37Z",
+  "corrections": [
+    {
+      "at": "2026-12-04T08:21:37Z",
+      "summary": "First run of the day (midnight PT): added a verified Act soon item for the Bito AI extension for VS Code and Cursor, an unpatched local-server flaw chain Akamai disclosed on December 3; disable or uninstall it until a fix ships.",
+      "item_ids": [
+        "bito-ai-extension"
+      ]
+    }
+  ],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "bito-ai-extension",
+      "product": "Bito AI Code Reviews extension for VS Code and Cursor",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "priority_reason": "Akamai published full details of an unpatched chain in the latest Bito extension that lets a malicious webpage, browser extension or local script run commands on the developer's machine, and Bito has not responded or shipped a fix.",
+      "cves": [],
+      "affected": "Bito extension versions 1.6.8 and 1.7.0 (the latest release at publication) for Visual Studio Code and Cursor, per Akamai.",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "On December 3, 2026 Akamai (LayerX research) disclosed that the Bito AI code review extension for VS Code and Cursor starts a local HTTP server that accepts requests without authentication. Akamai says code that can reach the port, including malicious webpages, browser extensions and package install scripts, can find it within seconds and chain path traversal and command injection to read source code, API keys and SSH private keys, steal the Bito session token, change files and run commands as the developer. The extension has more than 950,000 Marketplace installs. Akamai reported the issue in June 2026; Bito had not responded and no CVE was assigned when the research was published. No exploitation in the wild is reported.",
+      "action": "If you or your developers use the Bito extension in VS Code or Cursor, disable or uninstall it until Bito ships a fix.",
+      "steps": [
+        "Disable or uninstall the Bito extension in VS Code and Cursor until a fixed version is available.",
+        "Because signing out does not invalidate the session token, ask Bito support to revoke existing tokens.",
+        "Rotate SSH keys and API keys stored in workspaces that were open while the extension ran, and review recently changed files, shell start-up files and Git hooks for tampering, as Akamai advises."
+      ],
+      "gaps": "No vendor advisory or fixed version exists, and no CVE id was assigned as of Akamai's publication. Akamai does not report exploitation in the wild.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "bito-akamai-research",
+          "kind": "researcher_report",
+          "url": "https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution",
+          "label": "Akamai security research: Bito flaw exposes 950K installs to command execution (Dec 3, 2026)",
+          "checked_at": "2026-12-04T08:21:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "bito-ai-extension-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Jrenou/status/2128760525374857297",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
