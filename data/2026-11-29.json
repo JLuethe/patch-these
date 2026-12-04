@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-28",
   "coverage_end": "2026-11-29",
   "published_at": "2026-11-29T14:02:45Z",
-  "updated_at": "2026-12-01T14:07:53Z",
+  "updated_at": "2026-12-04T00:03:00Z",
   "corrections": [
     {
       "at": "2026-11-29T17:58:00Z",
@@ -58,6 +58,13 @@
       "summary": "Promoted the Cacti GHSA-5x85-g4vc-gq53 item to verified Act now: the Cacti advisory confirms Cacti 1.2.31 and earlier are affected, ties the flaw to the 4HTTP2ROOT / 4HTTP2SHELL guest-access chain (it is not a separate flaw, as this item first said), and offers a 1.2.31 maintenance patch ahead of 1.2.32. Previdian reports 1,841 exploitation attempts since 27 November.",
       "item_ids": [
         "cacti-ghsa-5x85"
+      ]
+    },
+    {
+      "at": "2026-12-04T00:03:00Z",
+      "summary": "Promoted the RabbitMQ OAuth2 authentication bypass early signal to verified: RabbitMQ advisory GHSA-cfvg-5q96-8mhm and the CVE record confirm CVE-2026-144233, fixed in 4.4.1, 4.3.8 and 4.2.13.",
+      "item_ids": [
+        "rabbitmq-oauth2-auth-bypass"
       ]
     }
   ],
@@ -193,25 +200,156 @@
       "product": "RabbitMQ",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "Posts say a RabbitMQ authentication bypass lets anonymous users obtain admin OAuth2 tokens and that proof-of-concept details are public.",
-      "cves": [],
-      "affected": "Per posts: RabbitMQ releases before 4.4.1; configurations affected are not stated.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. Posts on X, Bluesky and infosec.exchange from Daily CyberSecurity say an authentication bypass in RabbitMQ lets anonymous users mint admin OAuth2 tokens, that proof-of-concept details are public, and that RabbitMQ 4.4.1 fixes it along with five other flaws. The posts name no CVE id.",
-      "action": "Check whether you run RabbitMQ with OAuth2 authentication or an exposed management interface, and watch RabbitMQ's security advisories and 4.4.1 release notes.",
-      "gaps": "No RabbitMQ advisory was read this run; the CVE id, affected versions, required configuration and fix are unconfirmed.",
+      "action_type": "update",
+      "priority_reason": "RabbitMQ rates CVE-2026-144233 critical: an unauthenticated attacker can mint privileged tokens through the management plugin's OAuth2 token proxy on deployments using OAuth2 for the management UI. No exploitation has been confirmed.",
+      "cves": [
+        "CVE-2026-144233"
+      ],
+      "affected": "RabbitMQ rabbitmq-server 4.4.0 before 4.4.1, 4.3.3 before 4.3.8, and 4.2.9 before 4.2.13, on deployments configured for OAuth2 management sign-in.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "rabbitmq-server",
+          "version": "4.4.1",
+          "platform": null,
+          "branch": "4.4",
+          "cves": [
+            "CVE-2026-144233"
+          ],
+          "source_ids": [
+            "rabbitmq-ghsa-cfvg-5q96-8mhm"
+          ]
+        },
+        {
+          "component": "rabbitmq-server",
+          "version": "4.3.8",
+          "platform": null,
+          "branch": "4.3",
+          "cves": [
+            "CVE-2026-144233"
+          ],
+          "source_ids": [
+            "rabbitmq-ghsa-cfvg-5q96-8mhm"
+          ]
+        },
+        {
+          "component": "rabbitmq-server",
+          "version": "4.2.13",
+          "platform": null,
+          "branch": "4.2",
+          "cves": [
+            "CVE-2026-144233"
+          ],
+          "source_ids": [
+            "rabbitmq-ghsa-cfvg-5q96-8mhm"
+          ]
+        }
+      ],
+      "summary": "RabbitMQ advisory GHSA-cfvg-5q96-8mhm (published November 27, 2026, critical) and the CVE record for CVE-2026-144233 say the management plugin's OAuth2 token-endpoint proxy accepts requests without caller authentication and adds the broker's configured client secret. On deployments set up for OAuth2 management sign-in, an unauthenticated attacker can obtain a signed token with chosen scopes that the management API and the AMQP 0-9-1 listener accept. Fixed in 4.4.1, 4.3.8 and 4.2.13.",
+      "action": "Update rabbitmq-server to 4.4.1 or later, 4.3.8 or later, or 4.2.13 or later on your branch, prioritizing brokers that use OAuth2 for the management UI.",
+      "gaps": "The newest public releases found were 4.4.1 and 4.3.8 on GitHub; 4.2.13 was not on the public releases page. FIRST EPSS had no score for CVE-2026-144233 on 2026-12-03. CVSS scores are VulnCheck's (CNA); NVD had not added its own. No exploitation has been reported by a primary source.",
       "exploitation": {
         "status": "unknown",
-        "source_ids": []
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-144233",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
       },
-      "kev": [],
-      "cvss": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-144233",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "rabbitmq-144233-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144233",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "VulnCheck (CNA)",
+          "source_ids": [
+            "rabbitmq-144233-nvd"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144233",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "VulnCheck (CNA)",
+          "source_ids": [
+            "rabbitmq-144233-nvd"
+          ]
+        }
+      ],
       "epss": [],
       "sources": [
+        {
+          "id": "rabbitmq-ghsa-cfvg-5q96-8mhm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm",
+          "label": "RabbitMQ advisory GHSA-cfvg-5q96-8mhm",
+          "checked_at": "2026-12-04T00:01:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "rabbitmq-144233-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144233",
+          "label": "NVD record for CVE-2026-144233 (VulnCheck CNA description and CVSS)",
+          "checked_at": "2026-12-04T00:00:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "rabbitmq-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rabbitmq/rabbitmq-server/releases",
+          "label": "RabbitMQ releases on GitHub",
+          "checked_at": "2026-12-04T00:01:30Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "rabbitmq-144233-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03 (not listed)",
+          "checked_at": "2026-12-03T23:59:30Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "rabbitmq-144233-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-144233",
+          "label": "FIRST EPSS, score date 2026-12-03 (no score)",
+          "checked_at": "2026-12-03T23:59:50Z",
+          "supports": [
+            "epss"
+          ]
+        },
         {
           "id": "rabbitmq-oauth2-auth-bypass-post-0",
           "kind": "social_report",
@@ -241,7 +379,22 @@
           "supports": [
             "summary"
           ]
+        },
+        {
+          "id": "rabbitmq-144233-post-3",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stemshop.bsky.social/post/3n3sbxhfw3e2x",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
         }
+      ],
+      "steps": [
+        "Check whether management.oauth_client_secret or OAuth2 management sign-in is configured on your brokers.",
+        "Update to 4.4.1, 4.3.8 or 4.2.13 (or later) for your release branch.",
+        "Restrict network access to the management interface, and review the scopes your OAuth2 provider grants to the broker's client."
       ]
     },
     {
