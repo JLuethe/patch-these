@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-03",
   "coverage_end": "2026-12-04",
   "published_at": "2026-12-04T08:21:37Z",
-  "updated_at": "2026-12-04T10:24:17Z",
+  "updated_at": "2026-12-04T12:26:49Z",
   "corrections": [
     {
       "at": "2026-12-04T08:21:37Z",
@@ -18,6 +18,13 @@
       "summary": "2 AM PT run: added a verified Act soon item for self-hosted LISTSERV; Ethiack published an unauthenticated remote code execution chain fixed in LISTSERV 17.5-2026a.",
       "item_ids": [
         "listserv-17-5-2026a"
+      ]
+    },
+    {
+      "at": "2026-12-04T12:26:49Z",
+      "summary": "4 AM PT run: added a verified Act now item for Acquia customers; Acquia says attackers may have copied environment variables and other credentials from customer environments and asks every customer to rotate them.",
+      "item_ids": [
+        "acquia-incident-2026-11"
       ]
     }
   ],
@@ -152,6 +159,67 @@
           "id": "listserv-17-5-2026a-post-0",
           "kind": "social_report",
           "url": "https://x.com/ethiack/status/2128794425178394636",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acquia-incident-2026-11",
+      "product": "Acquia Cloud Platform and related Acquia services (Drupal hosting)",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "rotate",
+      "priority_reason": "Acquia says attackers may have copied configuration data, including environment variables that can hold credentials, from customer environments, and tells every customer and partner to delete and reissue stored credentials now if they have not already.",
+      "cves": [],
+      "affected": "All Acquia customers and partners, per Acquia. Extra steps apply to Cloud API tokens created before May 9, 2025, Acquia DAM API integrations, log forwarding destinations, self-managed SSL/TLS certificates, Acquia Search powered by SearchStax and SSH keys used with Acquia.",
+      "fix_status": "not_applicable",
+      "fixes": [],
+      "summary": "Acquia, the company behind Drupal hosting on Acquia Cloud Platform, is responding to a security incident it first disclosed on November 24, 2026. Its preliminary findings say unauthorized individuals may have copied configuration data held in customer environments, including environment variables that may contain credentials, and the investigation is ongoing. Acquia's customer action page, last updated December 3, 2026, asks every customer and partner to delete and reissue credentials stored in Acquia environments and Pipelines, block the malicious IP addresses listed on Acquia Status, and review logs from mid-November.",
+      "action": "If you host on Acquia, delete and reissue every credential stored in or readable from your Acquia environments now, following Acquia's customer action page.",
+      "steps": [
+        "Delete and reissue credentials stored in Acquia environments and Pipelines, including environment variables, Pipelines secrets, secrets files, configuration and database-held credentials; permanently delete the old ones rather than only disabling them.",
+        "If your SAML private key and certificate are stored on the environment, generate a new key and certificate and remove the old ones.",
+        "Replace Cloud API tokens created before May 9, 2025, rotate log forwarding credentials, SearchStax tokens and Acquia DAM API tokens, and replace self-managed SSL/TLS certificates, as Acquia lists.",
+        "Review the SSH keys on your Acquia account and replace any private key stored in Acquia.",
+        "Block the malicious IP addresses listed on Acquia Status and review provider access logs from November 19, 2026, 09:59 UTC, and other logs from November 16, 2026."
+      ],
+      "gaps": "Acquia says its investigation is ongoing and it has not confirmed which customers' data was affected; it will notify affected accounts directly. No CVE applies.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "acquia-customer-actions"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "acquia-customer-actions",
+          "kind": "vendor_advisory",
+          "url": "https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident",
+          "label": "Acquia: Customer and Partner actions, November 2026 security incident (updated Dec 3, 2026)",
+          "checked_at": "2026-12-04T12:26:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "acquia-incident-2026-11-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Dinosn/status/2128826321199337524",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
