@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-03",
   "coverage_end": "2026-12-04",
   "published_at": "2026-12-04T08:21:37Z",
-  "updated_at": "2026-12-04T16:23:20Z",
+  "updated_at": "2026-12-04T18:30:39Z",
   "corrections": [
     {
       "at": "2026-12-04T08:21:37Z",
@@ -41,6 +41,13 @@
       "summary": "8 AM PT run: added a verified Act soon item for Ktor; JetBrains published seven security fixes in Ktor 3.6.2, including authentication bypasses in LDAP, JWT issuer and multi-provider authentication (3.5.3 and 3.4.4 carry some of them).",
       "item_ids": [
         "ktor"
+      ]
+    },
+    {
+      "at": "2026-12-04T18:30:39Z",
+      "summary": "Feed wake (10:28 AM PT): added a verified Act soon item for ClamAV; ClamAV 1.5.5 and 1.4.7 fix ten scanner flaws (CVE-2026-76411 and nine others), and Cisco's updated advisory lists fixed Secure Endpoint Connector releases.",
+      "item_ids": [
+        "clamav-2026-11"
       ]
     }
   ],
@@ -1033,6 +1040,368 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clamav-2026-11",
+      "product": "ClamAV (and Cisco Secure Endpoint Connector)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "ClamAV 1.5.5 and 1.4.7 fix ten flaws that a crafted file or email reaching the scanner can trigger; Cisco rates them High on Windows Secure Endpoint Connectors. No exploitation is reported and none is in CISA KEV, so schedule the update.",
+      "cves": [
+        "CVE-2026-76411",
+        "CVE-2026-76414",
+        "CVE-2026-76415",
+        "CVE-2026-76416",
+        "CVE-2026-76417",
+        "CVE-2026-76421",
+        "CVE-2026-76422",
+        "CVE-2026-76430",
+        "CVE-2026-76515",
+        "CVE-2026-76516"
+      ],
+      "affected": "Per the ClamAV project: ClamAV through 1.5.4 (the oldest affected version differs by flaw, from 0.71 to 0.105.0). Per Cisco: Secure Endpoint Connector for Windows before 8.6.4, for Linux before 1.29.3 and for Mac before 1.27.5.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "ClamAV",
+          "version": "1.5.5",
+          "platform": null,
+          "branch": "1.5",
+          "cves": [
+            "CVE-2026-76411",
+            "CVE-2026-76414",
+            "CVE-2026-76415",
+            "CVE-2026-76416",
+            "CVE-2026-76417",
+            "CVE-2026-76421",
+            "CVE-2026-76422",
+            "CVE-2026-76430",
+            "CVE-2026-76515",
+            "CVE-2026-76516"
+          ],
+          "source_ids": [
+            "clamav-blog"
+          ]
+        },
+        {
+          "component": "ClamAV",
+          "version": "1.4.7",
+          "platform": null,
+          "branch": "1.4",
+          "cves": [
+            "CVE-2026-76411",
+            "CVE-2026-76414",
+            "CVE-2026-76415",
+            "CVE-2026-76416",
+            "CVE-2026-76417",
+            "CVE-2026-76421",
+            "CVE-2026-76422",
+            "CVE-2026-76430",
+            "CVE-2026-76515",
+            "CVE-2026-76516"
+          ],
+          "source_ids": [
+            "clamav-blog"
+          ]
+        },
+        {
+          "component": "Cisco Secure Endpoint Connector",
+          "version": "8.6.4",
+          "platform": "Windows",
+          "branch": null,
+          "cves": [
+            "CVE-2026-76411",
+            "CVE-2026-76414",
+            "CVE-2026-76415",
+            "CVE-2026-76416",
+            "CVE-2026-76417",
+            "CVE-2026-76421",
+            "CVE-2026-76422",
+            "CVE-2026-76430",
+            "CVE-2026-76515",
+            "CVE-2026-76516"
+          ],
+          "source_ids": [
+            "clamav-cisco"
+          ]
+        },
+        {
+          "component": "Cisco Secure Endpoint Connector",
+          "version": "1.29.3",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [
+            "CVE-2026-76411",
+            "CVE-2026-76414",
+            "CVE-2026-76415",
+            "CVE-2026-76416",
+            "CVE-2026-76417",
+            "CVE-2026-76421",
+            "CVE-2026-76422",
+            "CVE-2026-76430",
+            "CVE-2026-76515",
+            "CVE-2026-76516"
+          ],
+          "source_ids": [
+            "clamav-cisco"
+          ]
+        },
+        {
+          "component": "Cisco Secure Endpoint Connector",
+          "version": "1.27.5",
+          "platform": "macOS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-76411",
+            "CVE-2026-76414",
+            "CVE-2026-76415",
+            "CVE-2026-76416",
+            "CVE-2026-76417",
+            "CVE-2026-76421",
+            "CVE-2026-76422",
+            "CVE-2026-76430",
+            "CVE-2026-76515",
+            "CVE-2026-76516"
+          ],
+          "source_ids": [
+            "clamav-cisco"
+          ]
+        }
+      ],
+      "summary": "The ClamAV project released 1.5.5 and 1.4.7 on November 18, 2026 with fixes for ten flaws in its scanning of email URLs, CHM, OLE2, InstallShield, XAR, UPX-packed and yC-packed files, and in its debug logging. A crafted file or email that ClamAV scans can crash the scanner, make it skip configured size and time limits, or exhaust memory or temporary storage; the project says some of the flaws can also read or write out of bounds. Cisco's advisory (updated December 4, 2026) lists fixed Secure Endpoint Connector releases and rates the flaws High (CVSS 7.5) on Windows, where the scanner runs with high privileges, and Medium elsewhere. Cisco reports no public announcements or malicious use, and none of the ten CVEs is in the CISA KEV catalog.",
+      "action": "Update ClamAV to 1.5.5 or later, or 1.4.7 or later on the 1.4 line (or your distribution's patched package); update Cisco Secure Endpoint Connector to 8.6.4 (Windows), 1.29.3 (Linux) or 1.27.5 (Mac) or later.",
+      "steps": [
+        "Update ClamAV on mail gateways, file servers and upload scanners to 1.5.5, or 1.4.7 if you stay on the 1.4 line, or to your distribution's patched package.",
+        "Check that Cisco Secure Endpoint Connectors have updated to 8.6.4 (Windows), 1.29.3 (Linux) or 1.27.5 (Mac); depending on policy, the Secure Endpoint portal may update them automatically.",
+        "Restart clamd and services that embed libclamav after the update."
+      ],
+      "gaps": "The ClamAV announcement does not mention series older than 1.4. Cisco lists the Secure Endpoint Private Cloud connector repository update as 'TBD (Nov 2026)'. Cisco's CVSS rating covers its products; no upstream CVSS score was read.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-76411",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76414",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76415",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76416",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76417",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76421",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76422",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76430",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76515",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76516",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "clamav-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-76411",
+          "probability": 0.00645,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76414",
+          "probability": 0.00645,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76415",
+          "probability": 0.00645,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76416",
+          "probability": 0.00587,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76417",
+          "probability": 0.00587,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76421",
+          "probability": 0.00584,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76422",
+          "probability": 0.00587,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76430",
+          "probability": 0.00587,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76515",
+          "probability": 0.00587,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-76516",
+          "probability": 0.00447,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "clamav-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "clamav-blog",
+          "kind": "vendor_advisory",
+          "url": "https://blog.clamav.net/2026/11/",
+          "label": "ClamAV blog: ClamAV 1.5.5 & 1.4.7 security patch release (Nov 18, 2026)",
+          "checked_at": "2026-12-04T18:30:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "clamav-cisco",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
+          "label": "Cisco advisory cisco-sa-clamav-multi-e93M3vdA (v1.2, Dec 4, 2026)",
+          "checked_at": "2026-12-04T18:30:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "clamav-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T18:30:39Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "clamav-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-76411,CVE-2026-76414,CVE-2026-76415,CVE-2026-76416,CVE-2026-76417,CVE-2026-76421,CVE-2026-76422,CVE-2026-76430,CVE-2026-76515,CVE-2026-76516",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-04T18:30:39Z",
+          "supports": [
+            "epss"
           ]
         }
       ]

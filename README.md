@@ -13,12 +13,13 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-04.md) · [Structured data](data/2026-12-04.json)
 
-Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 8:23 AM PST.
+Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 10:30 AM PST.
 
 ### For everyone
 
 - **[Bito AI Code Reviews extension for VS Code and Cursor](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-bito-ai-extension) — Act soon / Mitigate:** If you or your developers use the Bito extension in VS Code or Cursor, disable or uninstall it until Bito ships a fix.
 - **[Mercurial (hg)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-mercurial) — Act soon / Update:** Upgrade Mercurial to 7.2.6 or your distribution's patched package; on servers, also turn off web.archivesubrepos.
+- **[ClamAV (and Cisco Secure Endpoint Connector)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-clamav-2026-11) — Act soon / Update:** Update ClamAV to 1.5.5 or later, or 1.4.7 or later on the 1.4 line (or your distribution's patched package); update Cisco Secure Endpoint Connector to 8.6.4 (Windows), 1.29.3 (Linux) or 1.27.5 (Mac) or later.
 
 ### For app and server owners
 
@@ -28,6 +29,7 @@ Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 8:23 AM PST.
 - **[ManageEngine Applications Manager](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-manageengine-applications-manager) — Act soon / Update:** Update Applications Manager to build 182900 or later (or 182006 to 182009 on that series) using the latest service pack, and keep the server off untrusted networks until it is updated.
 - **[Mercurial (hg)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-mercurial) — Act soon / Update:** Upgrade Mercurial to 7.2.6 or your distribution's patched package; on servers, also turn off web.archivesubrepos.
 - **[Ktor (Kotlin web framework)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-ktor) — Act soon / Update:** Update Ktor to 3.6.2 or later. If you must stay on the 3.5 or 3.4 line, 3.5.3 or 3.4.4 fixes only some of these flaws, so plan the move to 3.6.2.
+- **[ClamAV (and Cisco Secure Endpoint Connector)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-clamav-2026-11) — Act soon / Update:** Update ClamAV to 1.5.5 or later, or 1.4.7 or later on the 1.4 line (or your distribution's patched package); update Cisco Secure Endpoint Connector to 8.6.4 (Windows), 1.29.3 (Linux) or 1.27.5 (Mac) or later.
 
 <!-- END GENERATED EDITION -->
 
