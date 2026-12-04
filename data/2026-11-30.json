@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-29",
   "coverage_end": "2026-11-30",
   "published_at": "2026-11-30T14:01:52Z",
-  "updated_at": "2026-12-03T02:00:40Z",
+  "updated_at": "2026-12-04T14:28:50Z",
   "corrections": [
     {
       "at": "2026-11-30T17:54:28Z",
@@ -88,6 +88,13 @@
       "summary": "Pion DTLS: two new GitHub advisories (CVE-2026-135389, CVE-2026-135390) need github.com/pion/dtls/v3 3.1.14 or later (or v4 4.0.0-rc.6 or later); 3.1.13 is no longer enough. Action and fixes updated.",
       "item_ids": [
         "pion-dtls-135388"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:28:50Z",
+      "summary": "6 AM PT Dec 4 correction: the React2Keys early signal is now verified and Act now. CISA KEV lists CVE-2025-55182 (added Dec 5, 2025) and CloudSEK's report describes the credential-theft campaign; update React/Next.js to a patched release and rotate secrets on servers that were exposed.",
+      "item_ids": [
+        "react2keys-react2shell-55182"
       ]
     }
   ],
@@ -1287,34 +1294,142 @@
       "product": "React Server Components / Next.js",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "Posts citing a CloudSEK report say an automated campaign used React2Shell (CVE-2025-55182) on unpatched React Server Components and Next.js servers to steal more than 50,000 credentials.",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA KEV has listed React2Shell (CVE-2025-55182) as exploited since December 5, 2025, and CloudSEK reports an automated campaign used it from November 9 to 19, 2026 to steal credentials from more than 19,000 hosts.",
       "cves": [
         "CVE-2025-55182"
       ],
-      "affected": "Per posts: unpatched servers running React Server Components, including Next.js apps, still vulnerable to CVE-2025-55182.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. Posts on X citing a CloudSEK report published November 30 say a campaign it calls React2Keys exploited React2Shell (CVE-2025-55182) on unpatched React Server Components and Next.js servers from November 9 to 19, 2026, taking more than 50,000 cloud, AI-provider, database and payment credentials from at least 19,000 hosts at about 400 organizations. Posts say the attackers watched Certificate Transparency logs to find new sites within minutes and that some added SSH keys.",
-      "action": "Check whether any React Server Components or Next.js server you run was unpatched for CVE-2025-55182 in November; if so, investigate it for compromise and plan to rotate the secrets stored on it.",
-      "gaps": "The CloudSEK report was not read this run; campaign dates, victim counts and indicators come from posts only. CVE-2025-55182 itself is an older, previously reported flaw; whether this campaign's claims are accurate is unconfirmed.",
+      "affected": "Apps that use React Server Components through a framework or bundler (including Next.js) on React versions without the fix; React's advisory says apps whose React code does not use a server are not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "React Server Components packages",
+          "version": "19.0.1",
+          "platform": null,
+          "branch": "19.0",
+          "cves": [
+            "CVE-2025-55182"
+          ],
+          "source_ids": [
+            "react2keys-react-advisory"
+          ]
+        },
+        {
+          "component": "React Server Components packages",
+          "version": "19.1.2",
+          "platform": null,
+          "branch": "19.1",
+          "cves": [
+            "CVE-2025-55182"
+          ],
+          "source_ids": [
+            "react2keys-react-advisory"
+          ]
+        },
+        {
+          "component": "React Server Components packages",
+          "version": "19.2.1",
+          "platform": null,
+          "branch": "19.2",
+          "cves": [
+            "CVE-2025-55182"
+          ],
+          "source_ids": [
+            "react2keys-react-advisory"
+          ]
+        }
+      ],
+      "summary": "CloudSEK's November 30 report describes React2Keys, a fully automated campaign that exploited React2Shell (CVE-2025-55182), an unauthenticated remote code execution flaw in React Server Components used by Next.js, to harvest environment variables, cloud, database, AI-provider, payment and other credentials from exposed servers tied to more than 400 organizations. It says the actor watched Certificate Transparency logs to find new sites within minutes. CISA KEV lists CVE-2025-55182 (added December 5, 2025).",
+      "action": "Update React and your framework (such as Next.js) to the newest patched release on your line from React's advisory, then treat any server that was unpatched in November as compromised and rotate the secrets it held.",
+      "gaps": "React's advisory lists later fixes for other React Server Components CVEs; the versions here are the minimum for CVE-2025-55182 only. CloudSEK's victim counts come from material it recovered from the attacker and are not independently confirmed. The rotation and review steps are general advice.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": [],
+        "status": "confirmed",
+        "source_ids": [
+          "react2keys-react2shell-55182-cisa-kev",
+          "react2keys-cloudsek"
+        ],
         "by_cve": [
           {
             "cve": "CVE-2025-55182",
-            "status": "unknown",
-            "source_ids": []
+            "status": "confirmed",
+            "source_ids": [
+              "react2keys-react2shell-55182-cisa-kev",
+              "react2keys-cloudsek"
+            ]
           }
         ]
       },
-      "kev": [],
+      "kev": [
+        {
+          "cve": "CVE-2025-55182",
+          "listed": true,
+          "date_added": "2025-12-05",
+          "source_ids": [
+            "react2keys-react2shell-55182-cisa-kev"
+          ]
+        }
+      ],
       "cvss": [],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2025-55182",
+          "probability": 0.99731,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "react2keys-react2shell-55182-epss"
+          ]
+        }
+      ],
       "sources": [
+        {
+          "id": "react2keys-cloudsek",
+          "kind": "researcher_report",
+          "url": "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft",
+          "label": "CloudSEK: React2Keys (Nov 30, 2026)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "exploitation",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "react2keys-react-advisory",
+          "kind": "vendor_advisory",
+          "url": "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components",
+          "label": "React: Critical Security Vulnerability in React Server Components",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "fixes",
+            "affected",
+            "action",
+            "steps",
+            "gaps"
+          ]
+        },
+        {
+          "id": "react2keys-react2shell-55182-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "kev",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "react2keys-react2shell-55182-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-55182",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
         {
           "id": "react2keys-react2shell-55182-post-0",
           "kind": "social_report",
@@ -1345,6 +1460,11 @@
             "summary"
           ]
         }
+      ],
+      "steps": [
+        "Update React Server Components packages and your framework to the newest patched release on your line, as listed in React's advisory (19.0.1, 19.1.2 or 19.2.1 at minimum for CVE-2025-55182).",
+        "Check whether any server you run was unpatched and reachable in November 2026.",
+        "On such servers, rotate the environment variables, cloud, database and API credentials they held, and look for added SSH keys."
       ]
     },
     {

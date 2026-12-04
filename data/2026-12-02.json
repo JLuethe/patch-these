@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-04T06:17:23Z",
+  "updated_at": "2026-12-04T14:28:50Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -130,6 +130,15 @@
       "summary": "Promoted the N-able N-central early signal to verified Act now: CVE-2026-18577 is a known-exploited authentication bypass (CISA KEV since August 3, 2026), fixed in 2026.3.1 Hotfix 2 (build 2026.3.1.10). Added the fix, KEV, CVSS and EPSS.",
       "item_ids": [
         "n-able-n-central-18577"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:28:50Z",
+      "summary": "6 AM PT Dec 4 correction: Veeam Service Provider Console (CVE-2026-58072, CVE-2026-58073) is now verified and Act now: Canada's Cyber Centre says open-source reporting indicates both are exploited; update to 9.3.0.35057 or later. TeamCity CVE-2026-136858 moved to Act now: watchTowr reports exploitation attempts against its honeypots on December 3. The Zimbra item is now verified from Rapid7's write-up: nine flaws, four fixed in ZCS 10.1.20/10.1.21, five unfixed; audit loginAs grants.",
+      "item_ids": [
+        "veeam-vspc-58072",
+        "teamcity-136858",
+        "zimbra-rapid7-93627"
       ]
     }
   ],
@@ -1749,23 +1758,55 @@
       "product": "Veeam Service Provider Console",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "A post says Canada's Cyber Centre reports that two critical Veeam Service Provider Console flaws, CVE-2026-58072 and CVE-2026-58073, are being exploited in the wild and can be chained for unauthenticated remote code execution.",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "Canada's Cyber Centre updated its Veeam advisory on December 2 to say open-source reporting indicates CVE-2026-58072 and CVE-2026-58073 in Veeam Service Provider Console are being exploited in the wild; Veeam fixed both in August.",
       "cves": [
         "CVE-2026-58072",
         "CVE-2026-58073"
       ],
-      "affected": "Per a post: Veeam Service Provider Console builds before 9.3.0.35057; not yet confirmed against Veeam's advisory.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. A post says Canada's Cyber Centre cites open-source reporting that CVE-2026-58072 (arbitrary file write on the management server, leading to code execution) and CVE-2026-58073 (impersonating a managed agent to get its credentials) in Veeam Service Provider Console are being exploited, and that together they give an unauthenticated attacker code execution. The post says Veeam fixed both in VSPC 9.3.0.35057 in August.",
-      "action": "Check whether you run Veeam Service Provider Console and which build it is on; confirm Veeam's fixed build and the Cyber Centre report before relying on the version in posts.",
-      "gaps": "Not confirmed by a primary source this run: the Cyber Centre alert and Veeam's advisory were not opened, so the exploitation claim, the chaining and the 9.3.0.35057 fix come from one post. CISA KEV (catalog 2026.11.30) lists neither CVE. FIRST EPSS on 2026-12-02: CVE-2026-58072 0.00474, CVE-2026-58073 0.00317.",
+      "affected": "Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds (Veeam KB4893).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Veeam Service Provider Console",
+          "version": "9.3.0.35057",
+          "platform": null,
+          "branch": "9.3",
+          "cves": [
+            "CVE-2026-58072",
+            "CVE-2026-58073"
+          ],
+          "source_ids": [
+            "veeam-kb4893"
+          ]
+        }
+      ],
+      "summary": "Veeam's KB4893 (August 4, 2026) says CVE-2026-58072 lets an attacker write arbitrary files on the Service Provider Console management server, which can lead to remote code execution (CVSS 4.0 9.0, needs a low-privileged account), and CVE-2026-58073 lets an unauthenticated attacker impersonate a managed agent and obtain that agent's credentials (CVSS 4.0 9.5). Both are fixed in 9.3.0.35057. On December 2 Canada's Cyber Centre added that open-source reporting indicates both are being exploited in the wild; it does not name the reporting or the attackers.",
+      "action": "Update every Veeam Service Provider Console server to 9.3.0.35057 or a later release now, and limit which networks can reach it.",
+      "gaps": "The Cyber Centre cites unnamed open-source reporting and gives no detail; Veeam's KB4893 does not mention exploitation. CISA KEV (catalog 2026.12.03) lists neither CVE. The newest VSPC build was not checked against Veeam's build list. The review step is general advice.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "reported",
+        "source_ids": [
+          "veeam-vspc-cyber-centre"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-58072",
+            "status": "reported",
+            "source_ids": [
+              "veeam-vspc-cyber-centre"
+            ]
+          },
+          {
+            "cve": "CVE-2026-58073",
+            "status": "reported",
+            "source_ids": [
+              "veeam-vspc-cyber-centre"
+            ]
+          }
+        ]
       },
       "kev": [
         {
@@ -1785,9 +1826,91 @@
           ]
         }
       ],
-      "cvss": [],
-      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-58072",
+          "score": 9.0,
+          "version": "4.0",
+          "authority": "Veeam",
+          "source_ids": [
+            "veeam-kb4893"
+          ]
+        },
+        {
+          "cve": "CVE-2026-58073",
+          "score": 9.5,
+          "version": "4.0",
+          "authority": "Veeam",
+          "source_ids": [
+            "veeam-kb4893"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-58072",
+          "probability": 0.00474,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "veeam-vspc-58072-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-58073",
+          "probability": 0.00317,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "veeam-vspc-58072-epss"
+          ]
+        }
+      ],
       "sources": [
+        {
+          "id": "veeam-vspc-cyber-centre",
+          "kind": "government_alert",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777",
+          "label": "Canadian Centre for Cyber Security: Veeam security advisory (AV26-777) – Update 1 (Dec 2, 2026)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "exploitation",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "veeam-kb4893",
+          "kind": "vendor_advisory",
+          "url": "https://www.veeam.com/kb4893",
+          "label": "Veeam KB4893: Vulnerabilities Resolved in Veeam Service Provider Console 9.3",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "veeam-vspc-58072-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "veeam-vspc-58072-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-58072,CVE-2026-58073",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
         {
           "id": "veeam-vspc-58072-post-0",
           "kind": "social_report",
@@ -1799,15 +1922,20 @@
           ]
         },
         {
-          "id": "veeam-vspc-58072-cisa-kev",
-          "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-02T20:01:46Z",
+          "id": "veeam-vspc-58072-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@BleepingComputer/117727656177663177",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
           "supports": [
-            "kev"
+            "summary"
           ]
         }
+      ],
+      "steps": [
+        "Update every Veeam Service Provider Console server to 9.3.0.35057 or a later release.",
+        "Limit which networks can reach the console and its managed-agent connections.",
+        "If a console was reachable from outside while unpatched, review it for unknown managed agents and unexpected changes before trusting it."
       ]
     },
     {
@@ -1816,9 +1944,9 @@
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
-      "priority": "act_soon",
+      "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "JetBrains says CVE-2026-136858 lets an unauthenticated attacker who can reach a TeamCity On-Premises server impersonate an authorized build agent, intercept builds, read build secrets and tamper with artifacts. All On-Premises versions are affected.",
+      "priority_reason": "watchTowr reports attackers attempted to exploit CVE-2026-136858 against its honeypot network on December 3, a day after JetBrains disclosed it; the flaw lets an unauthenticated attacker who can reach a TeamCity On-Premises server impersonate a build agent and read build secrets.",
       "cves": [
         "CVE-2026-136858"
       ],
@@ -1862,12 +1990,14 @@
           ]
         }
       ],
-      "summary": "JetBrains' blog says CVE-2026-136858 affects all TeamCity On-Premises versions: an unauthenticated attacker who can reach the server over HTTP(S) can impersonate an existing authorized build agent, intercept builds, access build secrets and tamper with build results and artifacts. It is fixed in 2026.1.7, 2026.2.3 and 2026.3, and a security patch plugin is available for 2021.2 and later. JetBrains found no evidence of exploitation on TeamCity Cloud.",
+      "summary": "JetBrains' blog says CVE-2026-136858 affects all TeamCity On-Premises versions: an unauthenticated attacker who can reach the server over HTTP(S) can impersonate an existing authorized build agent, intercept builds, access build secrets and tamper with build results and artifacts. It is fixed in 2026.1.7, 2026.2.3 and 2026.3, and a security patch plugin is available for 2021.2 and later. JetBrains found no evidence of exploitation on TeamCity Cloud. On December 4 watchTowr reported that its Attacker Eye honeypot network observed exploitation attempts on December 3, with attackers guessing build-agent IDs, which can start at 1.",
       "action": "Update TeamCity On-Premises to 2026.1.7, 2026.2.3, 2026.3 or later; if you cannot update yet, install JetBrains' security patch plugin.",
-      "gaps": "JetBrains reports no exploitation of TeamCity Cloud and does not comment on On-Premises exploitation. CISA KEV (catalog 2026.11.30) does not list CVE-2026-136858, and FIRST EPSS had no score on 2026-12-03. No numeric CVSS score was read from JetBrains. The network-access step is general advice.",
+      "gaps": "watchTowr reports exploitation attempts against its own honeypots; no confirmed victim compromise is published. CISA KEV (catalog 2026.12.03) does not list CVE-2026-136858. FIRST EPSS 0.0154 (2026-12-03). JetBrains' advice to search teamcity-server.log for agent-token mismatches is in its blog.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "reported",
+        "source_ids": [
+          "teamcity-136858-watchtowr"
+        ]
       },
       "kev": [
         {
@@ -1880,7 +2010,16 @@
         }
       ],
       "cvss": [],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-136858",
+          "probability": 0.0154,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "teamcity-136858-epss"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "jetbrains-teamcity-136858",
@@ -1893,16 +2032,6 @@
             "affected",
             "fixes",
             "action"
-          ]
-        },
-        {
-          "id": "teamcity-136858-cisa-kev",
-          "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-03T13:58:46Z",
-          "supports": [
-            "kev"
           ]
         },
         {
@@ -1920,6 +2049,48 @@
           "kind": "social_report",
           "url": "https://x.com/DarkWebInformer/status/2128196956438790543",
           "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "teamcity-136858-watchtowr",
+          "kind": "researcher_report",
+          "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/",
+          "label": "watchTowr: JetBrains TeamCity Authentication Bypass (CVE-2026-136858), exploited in the wild (Dec 4, 2026)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "exploitation",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "teamcity-136858-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "teamcity-136858-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-136858",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "teamcity-136858-post-2",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@watchTowr/117724341275330014",
+          "label": "Discussed on Mastodon",
           "checked_at": null,
           "supports": [
             "summary"
@@ -2185,20 +2356,56 @@
       "product": "Zimbra Collaboration Suite",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "monitor",
-      "action_type": "investigate",
-      "priority_reason": "Posts describe a Rapid7 write-up of nine Zimbra Collaboration Suite flaws, including CVE-2026-93627 and CVE-2026-93628, that they say let unauthenticated senders forge calendar responses and trigger stored XSS in webmail, with several said to remain unfixed.",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Rapid7 published nine Zimbra Collaboration Suite flaws, with technical analyses, that let an unauthenticated sender forge calendar changes or run stored XSS in webmail and then keep mailbox access through a loginAs grant that survives a password reset; Zimbra has fixed four of them and five have no public fix.",
       "cves": [
         "CVE-2026-93627",
-        "CVE-2026-93628"
+        "CVE-2026-93628",
+        "CVE-2026-93629",
+        "CVE-2026-93647",
+        "CVE-2026-93648",
+        "CVE-2026-93641",
+        "CVE-2026-93642",
+        "CVE-2026-50054",
+        "CVE-2026-137843"
       ],
-      "affected": "Per posts: Zimbra Collaboration Suite Classic and Modern webmail; affected and fixed versions per CVE not yet confirmed.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. Posts say a second Rapid7 write-up covers nine Zimbra Collaboration Suite flaws in which an unauthenticated sender can forge calendar replies and run stored cross-site scripting in Classic and Modern webmail, and one post says an attacker could plant a loginAs privilege that survives a password reset. Posts say several of the flaws remain unpatched and that proof-of-concept code is public.",
-      "action": "Check whether you run Zimbra Collaboration Suite and which version; read Rapid7's write-up and Zimbra's security center for which of the nine flaws are fixed.",
-      "gaps": "Not confirmed by a primary source this run: the Rapid7 write-up and Zimbra advisories were not opened, so the list of nine flaws, the unpatched status and the proof-of-concept claim come from posts. CISA KEV (catalog 2026.11.30) lists neither CVE. FIRST EPSS 0.00319 for each (2026-12-02).",
+      "affected": "Zimbra Collaboration Suite Classic and Modern web clients. Rapid7 lists ZCS 10.1.21 as the fix for CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647 and ZCS 10.1.20 for CVE-2026-50054; it lists no public fix for CVE-2026-93627, CVE-2026-93628, CVE-2026-93629, CVE-2026-93648 and CVE-2026-137843 (the CVE record lists 10.1.0 through 10.1.21 as affected for CVE-2026-137843; Rapid7's tracker says through 10.1.22).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Zimbra Collaboration Suite",
+          "version": "10.1.21",
+          "platform": null,
+          "branch": "10.1",
+          "cves": [
+            "CVE-2026-93641",
+            "CVE-2026-93642",
+            "CVE-2026-93647"
+          ],
+          "source_ids": [
+            "zimbra-rapid7-part2",
+            "zimbra-advisories"
+          ]
+        },
+        {
+          "component": "Zimbra Collaboration Suite",
+          "version": "10.1.20",
+          "platform": null,
+          "branch": "10.1",
+          "cves": [
+            "CVE-2026-50054"
+          ],
+          "source_ids": [
+            "zimbra-rapid7-part2",
+            "zimbra-advisories"
+          ]
+        }
+      ],
+      "summary": "Rapid7's second Zimbra post (December 2026) covers nine flaws: three let an unauthenticated sender cancel, modify or inject calendar meetings and forge RSVPs during mail delivery; four are stored XSS in the Classic and Modern web clients triggered by calendar messages or forged share invitations; and two (CVE-2026-50054 and CVE-2026-137843) let an attacker who has the victim's session grant their own account the loginAs right, keeping read, send and delete access to the mailbox after the owner changes their password. CVE-2026-137843 is an incomplete fix: 10.1.20 blocked the grant in one handler but a legacy handler still accepts it. Rapid7 says ZCS 10.1.22 (December 2) updates NGINX but leaves the remaining calendar, Scheduler and delegation flaws unchanged.",
+      "action": "Update ZCS to 10.1.22 or a later release, then review every account's ACLs for loginAs grants and remove any that were not deliberately assigned; five of the flaws still have no fix.",
+      "gaps": "Five of the nine flaws have no public fix. No exploitation in the wild is reported; Rapid7's tracker includes proof-of-concept detail. CISA KEV (catalog 2026.12.03) lists none of the nine. FIRST EPSS had no score for CVE-2026-93648 or CVE-2026-137843.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -2219,11 +2426,182 @@
           "source_ids": [
             "zimbra-rapid7-93627-cisa-kev"
           ]
+        },
+        {
+          "cve": "CVE-2026-93629",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93647",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93648",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93641",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93642",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-50054",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-137843",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "zimbra-rapid7-93627-cisa-kev"
+          ]
         }
       ],
       "cvss": [],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-93627",
+          "probability": 0.00319,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "zimbra-rapid7-93627-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93628",
+          "probability": 0.00319,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "zimbra-rapid7-93627-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93629",
+          "probability": 0.00344,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "zimbra-rapid7-93627-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93647",
+          "probability": 0.00229,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "zimbra-rapid7-93627-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93641",
+          "probability": 0.00273,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "zimbra-rapid7-93627-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93642",
+          "probability": 0.00229,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "zimbra-rapid7-93627-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-50054",
+          "probability": 0.00178,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "zimbra-rapid7-93627-epss"
+          ]
+        }
+      ],
       "sources": [
+        {
+          "id": "zimbra-rapid7-part2",
+          "kind": "researcher_report",
+          "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/",
+          "label": "Rapid7: Calendar Forgery and Stored XSS in Zimbra (Part 2)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "zimbra-advisories",
+          "kind": "vendor_advisory",
+          "url": "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories",
+          "label": "Zimbra Security Advisories (10.1.22 newest listed)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "zimbra-137843-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-137843",
+          "label": "CVE-2026-137843 record",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "zimbra-rapid7-93627-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "zimbra-rapid7-93627-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-93627,CVE-2026-93628,CVE-2026-93629,CVE-2026-93647,CVE-2026-93648,CVE-2026-93641,CVE-2026-93642,CVE-2026-50054,CVE-2026-137843",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
         {
           "id": "zimbra-rapid7-93627-post-0",
           "kind": "social_report",
@@ -2245,15 +2623,21 @@
           ]
         },
         {
-          "id": "zimbra-rapid7-93627-cisa-kev",
-          "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-02T22:02:18Z",
+          "id": "zimbra-rapid7-93627-post-2",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@edwardk/117727451636988476",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
           "supports": [
-            "kev"
+            "summary"
           ]
         }
+      ],
+      "steps": [
+        "Upgrade ZCS to the latest supported release (10.1.21 or later fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647; 10.1.20 fixes CVE-2026-50054).",
+        "Review account ACLs for loginAs grants and remove any entry that was not deliberately assigned; upgrading does not remove grants created before the update.",
+        "Monitor loginAs grants outside the Delegates interface; password changes and session revocation alone do not end that access.",
+        "Watch Rapid7's tracker and Zimbra's advisories for fixes to the remaining findings."
       ]
     },
     {

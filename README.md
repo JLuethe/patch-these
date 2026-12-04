@@ -13,16 +13,20 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-04.md) · [Structured data](data/2026-12-04.json)
 
-Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 4:26 AM PST.
+Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 6:28 AM PST.
 
 ### For everyone
 
 - **[Bito AI Code Reviews extension for VS Code and Cursor](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-bito-ai-extension) — Act soon / Mitigate:** If you or your developers use the Bito extension in VS Code or Cursor, disable or uninstall it until Bito ships a fix.
+- **[Mercurial (hg)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-mercurial) — Act soon / Update:** Upgrade Mercurial to 7.2.6 or your distribution's patched package; on servers, also turn off web.archivesubrepos.
 
 ### For app and server owners
 
 - **[Acquia Cloud Platform and related Acquia services (Drupal hosting)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-acquia-incident-2026-11) — Act now / Rotate credentials:** If you host on Acquia, delete and reissue every credential stored in or readable from your Acquia environments now, following Acquia's customer action page.
+- **[OpenEMR (self-hosted electronic health records)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-openemr) — Act now / Update:** Update OpenEMR to 8.5.0 or later now; if a server was reachable from the internet while unpatched, check it for webshells and unknown SSH keys and rotate its credentials.
 - **[L-Soft LISTSERV (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-listserv-17-5-2026a) — Act soon / Update:** Upgrade self-hosted LISTSERV servers to 17.5-2026a now.
+- **[ManageEngine Applications Manager](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-manageengine-applications-manager) — Act soon / Update:** Update Applications Manager to build 182900 or later (or 182006 to 182009 on that series) using the latest service pack, and keep the server off untrusted networks until it is updated.
+- **[Mercurial (hg)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-mercurial) — Act soon / Update:** Upgrade Mercurial to 7.2.6 or your distribution's patched package; on servers, also turn off web.archivesubrepos.
 
 <!-- END GENERATED EDITION -->
 

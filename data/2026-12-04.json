@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-03",
   "coverage_end": "2026-12-04",
   "published_at": "2026-12-04T08:21:37Z",
-  "updated_at": "2026-12-04T12:26:49Z",
+  "updated_at": "2026-12-04T14:28:50Z",
   "corrections": [
     {
       "at": "2026-12-04T08:21:37Z",
@@ -25,6 +25,15 @@
       "summary": "4 AM PT run: added a verified Act now item for Acquia customers; Acquia says attackers may have copied environment variables and other credentials from customer environments and asks every customer to rotate them.",
       "item_ids": [
         "acquia-incident-2026-11"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:28:50Z",
+      "summary": "6 AM PT run: added a verified Act now item for OpenEMR (VulnCheck reports eight flaws exploited to steal credentials and plant webshells; update to 8.5.0), and verified Act soon items for ManageEngine Applications Manager (unauthenticated command execution, CVE-2026-121827, fixed in 182900) and Mercurial 7.2.6 (critical security release). Corrections on the December 2 edition (Veeam Service Provider Console now reported exploited, TeamCity exploitation attempts reported, Zimbra Rapid7 research verified) and the November 30 edition (React2Keys verified; CVE-2025-55182 is in CISA KEV).",
+      "item_ids": [
+        "openemr",
+        "manageengine-applications-manager",
+        "mercurial"
       ]
     }
   ],
@@ -220,6 +229,546 @@
           "id": "acquia-incident-2026-11-post-0",
           "kind": "social_report",
           "url": "https://x.com/Dinosn/status/2128826321199337524",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openemr",
+      "product": "OpenEMR (self-hosted electronic health records)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "VulnCheck reports that attackers exploited eight OpenEMR vulnerabilities against its internet-facing OpenEMR canaries from November 9 to 27, 2026, stealing database credentials, planting webshells and installing an SSH backdoor.",
+      "cves": [
+        "CVE-2026-124469",
+        "CVE-2026-124450",
+        "CVE-2026-124490",
+        "CVE-2026-124446",
+        "CVE-2026-24849",
+        "CVE-2026-126443",
+        "CVE-2026-32238",
+        "CVE-2026-124488"
+      ],
+      "affected": "Per each CVE record: OpenEMR before 8.3.0 for CVE-2026-124469, CVE-2026-124450, CVE-2026-124490, CVE-2026-124446 and CVE-2026-124488; before 8.5.0 for CVE-2026-126443; before 8.0.0.2 for CVE-2026-32238; before 7.0.4 for CVE-2026-24849.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "OpenEMR",
+          "version": "8.3.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-124469",
+            "CVE-2026-124450",
+            "CVE-2026-124490",
+            "CVE-2026-124446",
+            "CVE-2026-124488"
+          ],
+          "source_ids": [
+            "openemr-cve-records"
+          ]
+        },
+        {
+          "component": "OpenEMR",
+          "version": "8.5.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-126443"
+          ],
+          "source_ids": [
+            "openemr-cve-records"
+          ]
+        },
+        {
+          "component": "OpenEMR",
+          "version": "8.0.0.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-32238"
+          ],
+          "source_ids": [
+            "openemr-cve-records"
+          ]
+        },
+        {
+          "component": "OpenEMR",
+          "version": "7.0.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-24849"
+          ],
+          "source_ids": [
+            "openemr-cve-records"
+          ]
+        }
+      ],
+      "summary": "VulnCheck's December 4 report says its OpenEMR canary servers in seven countries recorded 1,053 attacks from 14 IP addresses between November 9 and 27, 2026, using eight OpenEMR flaws: Fee Sheet SQL injection, FaxSMS file read/write path traversal, a Patient Finder authorization bypass, a backup command injection and an encounter-form bypass. Attackers logged in, read the database credentials file, planted PHP webshells and, in one campaign, installed a multi-architecture implant with an SSH backdoor. The flaws need an OpenEMR login, and VulnCheck saw attackers use the default admin credentials. OpenEMR 8.5.0, the newest release, is at or above every fixed version.",
+      "action": "Update OpenEMR to 8.5.0 or later now; if a server was reachable from the internet while unpatched, check it for webshells and unknown SSH keys and rotate its credentials.",
+      "steps": [
+        "Update every OpenEMR server to 8.5.0 or a later release.",
+        "If you cannot update right away, remove direct internet access to OpenEMR.",
+        "Make sure no account still uses default credentials.",
+        "On servers that were reachable while vulnerable, look for unexpected PHP files and SSH keys and compare connections against the indicators in VulnCheck's report.",
+        "If a server was compromised, change the database credentials stored in its configuration and other secrets it held."
+      ],
+      "gaps": "Exploitation is reported from VulnCheck's canary (honeypot) network; no victim count for real deployments is published. CISA KEV (catalog 2026.12.03) lists none of the eight CVEs. OpenEMR's own security notes were not read; fixed versions come from each CVE record and the newest release from OpenEMR's GitHub releases.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "openemr-vulncheck"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-124469",
+            "status": "confirmed",
+            "source_ids": [
+              "openemr-vulncheck"
+            ]
+          },
+          {
+            "cve": "CVE-2026-124450",
+            "status": "confirmed",
+            "source_ids": [
+              "openemr-vulncheck"
+            ]
+          },
+          {
+            "cve": "CVE-2026-124490",
+            "status": "confirmed",
+            "source_ids": [
+              "openemr-vulncheck"
+            ]
+          },
+          {
+            "cve": "CVE-2026-124446",
+            "status": "confirmed",
+            "source_ids": [
+              "openemr-vulncheck"
+            ]
+          },
+          {
+            "cve": "CVE-2026-24849",
+            "status": "confirmed",
+            "source_ids": [
+              "openemr-vulncheck"
+            ]
+          },
+          {
+            "cve": "CVE-2026-126443",
+            "status": "confirmed",
+            "source_ids": [
+              "openemr-vulncheck"
+            ]
+          },
+          {
+            "cve": "CVE-2026-32238",
+            "status": "confirmed",
+            "source_ids": [
+              "openemr-vulncheck"
+            ]
+          },
+          {
+            "cve": "CVE-2026-124488",
+            "status": "confirmed",
+            "source_ids": [
+              "openemr-vulncheck"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-124469",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "openemr-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124450",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "openemr-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124490",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "openemr-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124446",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "openemr-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-24849",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "openemr-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126443",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "openemr-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-32238",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "openemr-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124488",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "openemr-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-124469",
+          "probability": 0.00473,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "openemr-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124450",
+          "probability": 0.03597,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "openemr-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124490",
+          "probability": 0.0055,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "openemr-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124446",
+          "probability": 0.00535,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "openemr-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-24849",
+          "probability": 0.02124,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "openemr-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126443",
+          "probability": 0.00379,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "openemr-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-32238",
+          "probability": 0.02127,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "openemr-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124488",
+          "probability": 0.00308,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "openemr-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "openemr-vulncheck",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/blog/openemr-under-siege",
+          "label": "VulnCheck: OpenEMR Electronic Health Record Platform Under Siege (Dec 4, 2026)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "exploitation",
+            "summary",
+            "priority_reason",
+            "steps",
+            "action",
+            "gaps"
+          ]
+        },
+        {
+          "id": "openemr-cve-records",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-124469",
+          "label": "CVE records for the eight CVEs (CVE-2026-124469, -124450, -124490, -124446, -124488 and -126443 by VulnCheck; CVE-2026-24849 and CVE-2026-32238 by GitHub)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "openemr-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openemr/openemr/releases/tag/v8_5_0",
+          "label": "OpenEMR 8.5.0 release (newest on GitHub releases, Oct 27, 2026)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "openemr-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "openemr-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-124469,CVE-2026-124450,CVE-2026-124490,CVE-2026-124446,CVE-2026-24849,CVE-2026-126443,CVE-2026-32238,CVE-2026-124488",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "openemr-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/catc0n/status/2128843616374428108",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "openemr-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@BleepingComputer/117728184890928884",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manageengine-applications-manager",
+      "product": "ManageEngine Applications Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "ManageEngine says builds 182800 and below open a management socket that lets an unauthenticated attacker with network access run commands as the service account, read stored credentials and write files; the CVE was published on December 4 and no exploitation is reported.",
+      "cves": [
+        "CVE-2026-121827"
+      ],
+      "affected": "ManageEngine Applications Manager version 182800 and below.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "ManageEngine Applications Manager",
+          "version": "182900",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-121827"
+          ],
+          "source_ids": [
+            "meam-vendor"
+          ]
+        },
+        {
+          "component": "ManageEngine Applications Manager",
+          "version": "182006 to 182009",
+          "platform": null,
+          "branch": "182000 series",
+          "cves": [
+            "CVE-2026-121827"
+          ],
+          "source_ids": [
+            "meam-vendor"
+          ]
+        }
+      ],
+      "summary": "ManageEngine's advisory says Applications Manager opened a management socket on all network interfaces that processed requests without authentication; some requests ran an operating system command, others returned the internal authorization database or wrote files to arbitrary paths. An unauthenticated attacker who can reach the socket can run commands with the service account's privileges and read stored credentials. ManageEngine fixed it on November 3, 2026 in build 182900 (and 182006 to 182009), which no longer opens the port.",
+      "action": "Update Applications Manager to build 182900 or later (or 182006 to 182009 on that series) using the latest service pack, and keep the server off untrusted networks until it is updated.",
+      "gaps": "ManageEngine rates it High; posts and the CVE record carry a 9.8 score that was not checked against a scoring authority. The newest Applications Manager build was not checked. CISA KEV (catalog 2026.12.03) does not list it and FIRST EPSS had no score yet. No exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-121827",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "manageengine-applications-manager-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "meam-vendor",
+          "kind": "vendor_advisory",
+          "url": "https://www.manageengine.com/products/applications_manager/security-updates/security-updates-cve-2026-121827.html",
+          "label": "ManageEngine: CVE-2026-121827, Applications Manager",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "meam-cve-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-121827",
+          "label": "CVE-2026-121827 (ZohoCorp, published Dec 4, 2026)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "manageengine-applications-manager-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "meam-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/mitigata/status/2128846602014191986",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mercurial",
+      "product": "Mercurial (hg)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "The Mercurial project calls 7.2.6 a critical security release: four flaws that can be combined allow code execution on clients that handle untrusted repositories and remote code execution on servers that untrusted people can push to.",
+      "cves": [],
+      "affected": "Per the Mercurial project: HG-SA-2026-001 and HG-SA-2026-004 affect all versions (Windows included), HG-SA-2026-002 affects 7.1 to 7.2.5, and HG-SA-2026-003 affects 2.6 to 7.2.5.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Mercurial",
+          "version": "7.2.6",
+          "platform": null,
+          "branch": "7.2",
+          "cves": [],
+          "source_ids": [
+            "hg-release"
+          ]
+        }
+      ],
+      "summary": "Mercurial 7.2.6, released December 3, 2026, fixes four advisories (HG-SA-2026-001 to 004): unsafe .hg/ paths and symlink writes through hg archive and similar commands, an integrity-check bypass through cache poisoning, a symlink race during parallel updates, and configuration injection through a malformed .hgsub. You are exposed if you clone, pull, unbundle or apply patches from a source you do not fully trust, or run hg archive, hg cat or hg diff on such revisions; servers that accept pushes from untrusted people are exposed too. No CVE ids are named and no exploitation is reported.",
+      "action": "Upgrade Mercurial to 7.2.6 or your distribution's patched package; on servers, also turn off web.archivesubrepos.",
+      "steps": [
+        "Upgrade to Mercurial 7.2.6, or to the patched package of your distribution.",
+        "If you have enabled web.archivesubrepos on a server, turn it off, even after upgrading.",
+        "Do not run hg inside archives of untrusted repositories made before 7.2.6.",
+        "Apply patches from untrusted changesets with hg import, not with patch.",
+        "If a command now aborts with 'path contains illegal component: .hg/...', treat the repository as holding a malicious changeset accepted before the upgrade."
+      ],
+      "gaps": "No CVE ids are named. No new upstream releases are planned for older series; the project provides backported patches to distributions. No exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "hg-release",
+          "kind": "vendor_advisory",
+          "url": "https://www.mercurial-scm.org/news/2026/0009-release-7.2.6.html",
+          "label": "Mercurial 7.2.6 released (Dec 3, 2026)",
+          "checked_at": "2026-12-04T14:26:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "hg-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/2logics/status/2128844293859094833",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
