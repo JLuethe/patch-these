@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-03T13:58:46Z",
+  "updated_at": "2026-12-04T01:59:57Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -116,6 +116,13 @@
       "item_ids": [
         "vbulletin-137330",
         "teamcity-136858"
+      ]
+    },
+    {
+      "at": "2026-12-04T01:59:57Z",
+      "summary": "Laravel published a second denial-of-service advisory, GHSA-c25c-x5r7-2v5m (CVE-2026-142610, numeric validation rules), fixed in 13.44.1 and 12.74.0; 13.x apps now need 13.44.1 or later rather than 13.38.0. Added the CVE, its fix, the vendor workaround and EPSS for both CVEs.",
+      "item_ids": [
+        "laravel-framework"
       ]
     }
   ],
@@ -2141,11 +2148,12 @@
       "verification": "verified",
       "priority": "act_soon",
       "action_type": "update",
-      "priority_reason": "GitHub rates GHSA-8h64-cpq2-9h2g (CVE-2026-142612) High (CVSS 3.1 7.5): an unauthenticated denial of service in a very widely used PHP framework, with fixed releases out and no exploitation documented.",
+      "priority_reason": "GitHub rates GHSA-8h64-cpq2-9h2g (CVE-2026-142612) and GHSA-c25c-x5r7-2v5m (CVE-2026-142610) High (CVSS 3.1 7.5): unauthenticated denials of service in a very widely used PHP framework, with fixed releases out and no exploitation documented.",
       "cves": [
-        "CVE-2026-142612"
+        "CVE-2026-142612",
+        "CVE-2026-142610"
       ],
-      "affected": "Composer package laravel/framework 13.0.0 up to (not including) 13.38.0, and all versions before 12.74.0.",
+      "affected": "CVE-2026-142612: Composer package laravel/framework 13.0.0 up to (not including) 13.38.0, and all versions before 12.74.0. CVE-2026-142610: laravel/framework 13.0.0 up to (not including) 13.44.1, and all versions before 12.74.0.",
       "fix_status": "available",
       "fixes": [
         {
@@ -2162,6 +2170,18 @@
         },
         {
           "component": "laravel/framework",
+          "version": "13.44.1",
+          "platform": null,
+          "branch": "13.x",
+          "cves": [
+            "CVE-2026-142610"
+          ],
+          "source_ids": [
+            "laravel-ghsa-c25c"
+          ]
+        },
+        {
+          "component": "laravel/framework",
           "version": "12.74.0",
           "platform": null,
           "branch": "12.x",
@@ -2171,15 +2191,27 @@
           "source_ids": [
             "laravel-ghsa-8h64"
           ]
+        },
+        {
+          "component": "laravel/framework",
+          "version": "12.74.0",
+          "platform": null,
+          "branch": "12.x",
+          "cves": [
+            "CVE-2026-142610"
+          ],
+          "source_ids": [
+            "laravel-ghsa-c25c"
+          ]
         }
       ],
-      "summary": "GitHub advisory GHSA-8h64-cpq2-9h2g (CVE-2026-142612) says a specially crafted JSON request of ordinary size can make a Laravel application use far too much CPU and memory, so an unauthenticated attacker sending a few such requests at once can tie up every PHP worker and take the application offline. Fixed in 13.38.0 and 12.74.0. CISA KEV does not list the CVE and no exploitation is documented.",
-      "action": "Update laravel/framework to 13.38.0 or later on 13.x, or 12.74.0 or later on 12.x; apps on older major versions should move to a fixed 12.x or 13.x release.",
+      "summary": "GitHub advisory GHSA-8h64-cpq2-9h2g (CVE-2026-142612) says a specially crafted JSON request of ordinary size can make a Laravel application use far too much CPU and memory, so an unauthenticated attacker sending a few such requests at once can tie up every PHP worker and take the application offline; fixed in 13.38.0 and 12.74.0. A second advisory, GHSA-c25c-x5r7-2v5m (CVE-2026-142610), says the multiple_of validation rule, and the gt, gte, lt and lte rules when they compare against another numeric field, do not bound the exponent of numeric input, so a request with an extreme exponent can cause excessive memory and CPU use; apps are affected when these rules check an unbounded numeric field. It is fixed in 13.44.1 and 12.74.0, so 13.x apps need 13.44.1. CISA KEV lists neither CVE and no exploitation is documented.",
+      "action": "Update laravel/framework to 13.44.1 or later on 13.x, or 12.74.0 or later on 12.x; apps on older major versions should move to a fixed 12.x or 13.x release.",
       "steps": [
         "Check the installed version with composer show laravel/framework.",
-        "Run composer update laravel/framework to reach 13.38.0 or later (13.x) or 12.74.0 or later (12.x), then redeploy."
+        "Run composer update laravel/framework to reach 13.44.1 or later (13.x) or 12.74.0 or later (12.x), then redeploy.",
+        "Until you can update, bound numeric fields before multiple_of, gt, gte, lt or lte and stop on failure, for example bail|numeric|min:0|max:100|multiple_of:2."
       ],
-      "gaps": "FIRST EPSS had no score for this CVE when checked.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [],
@@ -2188,12 +2220,25 @@
             "cve": "CVE-2026-142612",
             "status": "unknown",
             "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-142610",
+            "status": "unknown",
+            "source_ids": []
           }
         ]
       },
       "kev": [
         {
           "cve": "CVE-2026-142612",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "laravel-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142610",
           "listed": false,
           "date_added": null,
           "source_ids": [
@@ -2210,9 +2255,35 @@
           "source_ids": [
             "laravel-ghsa-8h64"
           ]
+        },
+        {
+          "cve": "CVE-2026-142610",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "laravel-ghsa-c25c"
+          ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-142612",
+          "probability": 0.00643,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "laravel-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142610",
+          "probability": 0.00677,
+          "score_date": "2026-12-03",
+          "source_ids": [
+            "laravel-epss"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "laravel-ghsa-8h64",
@@ -2230,11 +2301,26 @@
           ]
         },
         {
+          "id": "laravel-ghsa-c25c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-c25c-x5r7-2v5m",
+          "label": "GitHub advisory GHSA-c25c-x5r7-2v5m (Laravel)",
+          "checked_at": "2026-12-04T01:59:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
           "id": "laravel-releases",
           "kind": "vendor_advisory",
           "url": "https://github.com/laravel/framework/releases",
-          "label": "laravel/framework releases (13.45.0 and 12.75.0 newest on 1 Dec)",
-          "checked_at": "2026-12-03T01:59:36Z",
+          "label": "laravel/framework releases (13.45.0 and 12.75.0 newest on 3 Dec)",
+          "checked_at": "2026-12-04T01:59:30Z",
           "supports": [
             "fixes",
             "action"
@@ -2244,10 +2330,20 @@
           "id": "laravel-cisa-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-03T01:59:36Z",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
+          "checked_at": "2026-12-04T01:59:30Z",
           "supports": [
             "kev"
+          ]
+        },
+        {
+          "id": "laravel-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-142612,CVE-2026-142610",
+          "label": "FIRST EPSS scores, 2026-12-03",
+          "checked_at": "2026-12-04T01:59:30Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
