@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-05.md) · [Structured data](data/2026-12-05.json)
 
-Coverage: 4–5 December 2026. Updated: 5 Dec 2026 · 2:22 AM PST.
+Coverage: 4–5 December 2026. Updated: 5 Dec 2026 · 4:19 AM PST.
 
 ### Early signals: not yet verified
 
@@ -27,7 +27,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
-No items for this audience in this edition.
+- **[Xen hypervisor (x86)](https://jluethe.github.io/patch-these/digests/2026-12-05/#item-xen-xsa-543) — Act soon / Update:** If you run x86 Xen hosts with HVM or PVH guests, install your vendor's or distribution's Xen update that includes XSA-543 as soon as it is available, then reboot the host into the patched hypervisor.
 
 <!-- END GENERATED EDITION -->
 

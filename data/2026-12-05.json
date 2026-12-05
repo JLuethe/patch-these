@@ -4,8 +4,16 @@
   "coverage_start": "2026-12-04",
   "coverage_end": "2026-12-05",
   "published_at": "2026-12-05T08:25:01Z",
-  "updated_at": "2026-12-05T10:22:54Z",
-  "corrections": [],
+  "updated_at": "2026-12-05T12:19:01Z",
+  "corrections": [
+    {
+      "at": "2026-12-05T12:19:01Z",
+      "summary": "Added a verified item for Xen XSA-543 (CVE-2026-142564), a guest-to-host flaw on x86 with no mitigation.",
+      "item_ids": [
+        "xen-xsa-543"
+      ]
+    }
+  ],
   "featured_item_ids": [],
   "items": [
     {
@@ -265,6 +273,118 @@
           "id": "pyp-post-0",
           "kind": "social_report",
           "url": "https://x.com/redsolpl/status/2129140001304899922",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xen-xsa-543",
+      "product": "Xen hypervisor (x86)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Xen says a malicious HVM or PVH guest on any x86 Xen 4.0 or later host can keep a writable mapping to memory it gave back, which can lead to privilege escalation, a host-wide denial of service or information leaks. There is no mitigation, and the patch went out without the usual embargo because the bug was also reported in public.",
+      "cves": [
+        "CVE-2026-142564"
+      ],
+      "affected": "Xen 4.0 and later on x86, when an HVM or PVH guest is the attacker, per XSA-543. Arm systems and Xen 3.4 and older are not affected. Qubes OS is affected (QSB-126).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Xen hypervisor",
+          "version": "XSA-543 patch (xsa543.patch)",
+          "platform": "x86",
+          "branch": "xen-unstable through 4.17.x",
+          "cves": [
+            "CVE-2026-142564"
+          ],
+          "source_ids": [
+            "xsa543-advisory"
+          ]
+        }
+      ],
+      "summary": "Xen Security Advisory 543, published December 3, says that when an x86 HVM or PVH guest unmaps a grant, Xen checks that the right page is mapped but not whether the mapping is the read-only or the writable one. A guest that maps the same page both ways can therefore drop the writable mapping from Xen's records while keeping it. Xen says this can lead to privilege escalation, a denial of service affecting the whole host, and information leaks. It is the same problem XSA-234 fixed for PV guests. AMD found it with an automated scan. Qubes OS says in QSB-126 that a compromised HVM or PVH qube could use it to compromise other qubes, including dom0, and that patched packages are in testing. CISA KEV does not list the CVE, and FIRST EPSS has no score for it yet.",
+      "action": "If you run x86 Xen hosts with HVM or PVH guests, install your vendor's or distribution's Xen update that includes XSA-543 as soon as it is available, then reboot the host into the patched hypervisor.",
+      "steps": [
+        "List x86 hosts running Xen 4.0 or later, including Qubes OS machines and appliances built on Xen.",
+        "Install the Xen package from your vendor or distribution that includes the XSA-543 fix, or apply the Xen Project patch if you build Xen yourself.",
+        "Reboot each host so the patched hypervisor is running.",
+        "Qubes OS users: install the updates listed in QSB-126 once they leave testing, then restart."
+      ],
+      "gaps": "No exploitation is reported. Which distribution and cloud packages already carry the fix is not yet known; Qubes says its packages are still in testing. EPSS has no score yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142564",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "xsa543-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "xsa543-advisory",
+          "kind": "vendor_advisory",
+          "url": "https://xenbits.xen.org/xsa/advisory-543.html",
+          "label": "Xen Security Advisory XSA-543 (CVE-2026-142564)",
+          "checked_at": "2026-12-05T12:19:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "xsa543-qubes",
+          "kind": "vendor_advisory",
+          "url": "https://www.qubes-os.org/news/2026/12/05/qsb-126/",
+          "label": "Qubes OS QSB-126",
+          "checked_at": "2026-12-05T12:19:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "steps"
+          ]
+        },
+        {
+          "id": "xsa543-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (feed-cache snapshot)",
+          "checked_at": "2026-12-05T12:19:01Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "xsa543-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-142564",
+          "label": "FIRST EPSS API (no score yet)",
+          "checked_at": "2026-12-05T12:19:01Z",
+          "supports": [
+            "gaps"
+          ]
+        },
+        {
+          "id": "xsa543-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/sysxplore/status/2129161072082854123",
           "label": "Posted on X",
           "checked_at": null,
           "supports": [
