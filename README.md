@@ -9,32 +9,23 @@ Verified Act now items are listed first. Read by audience, search for a product 
 **[Website](https://jluethe.github.io/patch-these/)** · **[Choose an Atom feed](https://jluethe.github.io/patch-these/subscribe/)** · **[Latest JSON](https://jluethe.github.io/patch-these/latest.json)** · **[Methodology](METHODOLOGY.md)**
 
 <!-- BEGIN GENERATED EDITION -->
-## Latest edition — 4 December 2026
+## Latest edition — 5 December 2026
 
-[Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-04.md) · [Structured data](data/2026-12-04.json)
+[Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-05.md) · [Structured data](data/2026-12-05.json)
 
-Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 10:28 PM PST.
+Coverage: 4–5 December 2026. Updated: 5 Dec 2026 · 12:25 AM PST.
 
 ### Early signals: not yet verified
 
-- **Not yet verified. Independence unconfirmed. Exploitation report. [G.SKILL software downloads (gskill.com), including Trident Z Lighting Control](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-gskill-website-downloads):** Check whether anyone downloaded G.SKILL software from gskill.com in recent days and look for a 'TechMaxliteTechSoft' folder or unfamiliar startup apps; if found, treat the PC as compromised and change passwords from a clean device. Avoid G.SKILL downloads until the company responds. Source: [BleepingComputer: G.SKILL website hacked to distribute malware in software downloads](https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/) · [Discussed on Bluesky](https://bsky.app/profile/bleepingcomputer.com/post/3n3us2s7odk2u).
+- **Not yet verified. Independence unconfirmed. Exploitation report. [OpenHands Cloud (hosted AI coding agent service)](https://jluethe.github.io/patch-these/digests/2026-12-05/#item-openhands-cloud):** Check whether you or your team use OpenHands Cloud and look for OpenHands' December incident email. If you connected LLM keys, Git tokens, MCP variables or other secrets, the notice recommends rotating them; also review those providers' usage logs for activity you don't recognize. Source: [Hacker News: post quoting OpenHands' December 3 incident email](https://news.ycombinator.com/item?id=50770897) · [OpenHands Cloud status page](https://statuspage.incident.io/openhands/).
 
 ### For everyone
 
-- **[Bito AI Code Reviews extension for VS Code and Cursor](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-bito-ai-extension) — Act soon / Mitigate:** If you or your developers use the Bito extension in VS Code or Cursor, disable or uninstall it until Bito ships a fix.
-- **[Mercurial (hg)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-mercurial) — Act soon / Update:** Upgrade Mercurial to 7.2.6 or your distribution's patched package; on servers, also turn off web.archivesubrepos.
-- **[ClamAV (and Cisco Secure Endpoint Connector)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-clamav-2026-11) — Act soon / Update:** Update ClamAV to 1.5.5 or later, or 1.4.7 or later on the 1.4 line (or your distribution's patched package); update Cisco Secure Endpoint Connector to 8.6.4 (Windows), 1.29.3 (Linux) or 1.27.5 (Mac) or later.
+No items for this audience in this edition.
 
 ### For app and server owners
 
-- **[Acquia Cloud Platform and related Acquia services (Drupal hosting)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-acquia-incident-2026-11) — Act now / Rotate credentials:** If you host on Acquia, delete and reissue every credential stored in or readable from your Acquia environments now, following Acquia's customer action page.
-- **[OpenEMR (self-hosted electronic health records)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-openemr) — Act now / Update:** Update OpenEMR to 8.5.0 or later now; if a server was reachable from the internet while unpatched, check it for webshells and unknown SSH keys and rotate its credentials.
-- **[Istio service mesh (istiod, ztunnel)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-istio) — Act soon / Update:** Upgrade Istio to 1.32.1, 1.31.5 or 1.30.9 or later. If you use ambient mode with trust-domain conditions in AuthorizationPolicy, review those policies first, because the fix changes how they match traffic. Until you upgrade, keep istiod ports 15010 and 15012 reachable only from the mesh.
-- **[L-Soft LISTSERV (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-listserv-17-5-2026a) — Act soon / Update:** Upgrade self-hosted LISTSERV servers to 17.5-2026a now.
-- **[ManageEngine Applications Manager](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-manageengine-applications-manager) — Act soon / Update:** Update Applications Manager to build 182900 or later (or 182006 to 182009 on that series) using the latest service pack, and keep the server off untrusted networks until it is updated.
-- **[Mercurial (hg)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-mercurial) — Act soon / Update:** Upgrade Mercurial to 7.2.6 or your distribution's patched package; on servers, also turn off web.archivesubrepos.
-- **[Ktor (Kotlin web framework)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-ktor) — Act soon / Update:** Update Ktor to 3.6.2 or later. If you must stay on the 3.5 or 3.4 line, 3.5.3 or 3.4.4 fixes only some of these flaws, so plan the move to 3.6.2.
-- **[ClamAV (and Cisco Secure Endpoint Connector)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-clamav-2026-11) — Act soon / Update:** Update ClamAV to 1.5.5 or later, or 1.4.7 or later on the 1.4 line (or your distribution's patched package); update Cisco Secure Endpoint Connector to 8.6.4 (Windows), 1.29.3 (Linux) or 1.27.5 (Mac) or later.
+No items for this audience in this edition.
 
 <!-- END GENERATED EDITION -->
 

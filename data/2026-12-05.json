@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-05",
+  "coverage_start": "2026-12-04",
+  "coverage_end": "2026-12-05",
+  "published_at": "2026-12-05T08:25:01Z",
+  "updated_at": "2026-12-05T08:25:01Z",
+  "corrections": [],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "openhands-cloud",
+      "product": "OpenHands Cloud (hosted AI coding agent service)",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A Hacker News post quotes an email in which OpenHands says attackers broke into parts of OpenHands Cloud on December 3 through several zero-day vulnerabilities, searched agent traces for leaked tokens, and recommends that users rotate connected secrets.",
+      "cves": [],
+      "affected": "Per the quoted notice: OpenHands Cloud users who connected API keys or secrets to the service (LLM provider keys, Git tokens, MCP variables and other secrets), especially any that appeared in agent traces. Self-hosted OpenHands is not mentioned.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified: we found no public OpenHands statement; the text comes from an emailed notice quoted on Hacker News. It says OpenHands detected unauthorized access to parts of OpenHands Cloud on December 3, took affected services offline, rotated all production credentials, patched the exploited holes in its own and third-party services, and restored service. The attack aimed at harvesting tokens and tried to steal LLM provider keys. OpenHands says it does not believe user-owned keys, which are encrypted at rest, were accessed, but the attacker searched agent traces for leaked tokens. Two third-party vendors were told about zero-day flaws used in the attack; they are not named. The OpenHands Cloud status page still shows an ongoing disruption affecting availability and login.",
+      "action": "Check whether you or your team use OpenHands Cloud and look for OpenHands' December incident email. If you connected LLM keys, Git tokens, MCP variables or other secrets, the notice recommends rotating them; also review those providers' usage logs for activity you don't recognize.",
+      "gaps": "OpenHands has not published the notice anywhere we could find; it is quoted by a third party on Hacker News. The two third-party products with zero-day flaws are not named, and what data in agent traces was exposed and how many users are affected are unknown.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "openhands-hn-notice"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://news.ycombinator.com/item?id=50770897",
+        "original_published_at": "2026-12-05T06:29:36Z",
+        "first_seen_at": "2026-12-05T08:18:52.433Z",
+        "detected_via": "x:exploitation"
+      },
+      "sources": [
+        {
+          "id": "openhands-hn-notice",
+          "kind": "researcher_report",
+          "url": "https://news.ycombinator.com/item?id=50770897",
+          "label": "Hacker News: post quoting OpenHands' December 3 incident email",
+          "checked_at": "2026-12-05T08:25:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "openhands-status",
+          "kind": "vendor_advisory",
+          "url": "https://statuspage.incident.io/openhands/",
+          "label": "OpenHands Cloud status page",
+          "checked_at": "2026-12-05T08:25:01Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "openhands-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2129108078868246543",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
