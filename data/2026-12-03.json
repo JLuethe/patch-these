@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-05T06:28:01Z",
+  "updated_at": "2026-12-05T18:27:14Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -100,6 +100,13 @@
       "item_ids": [
         "pypi-devgating-backdoor"
       ]
+    },
+    {
+      "at": "2026-12-05T18:27:14Z",
+      "summary": "Added tesec 2.7.0, which GitHub advisory GHSA-6f8m-mxh2-hq2c (December 5) lists as part of the same PyPI malware campaign.",
+      "item_ids": [
+        "pypi-devgating-backdoor"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -189,11 +196,11 @@
       "action_type": "investigate",
       "priority_reason": "Island researchers documented a malicious PyPI campaign whose persistence survives pip uninstall, and GitHub now lists basic-crypt as malware.",
       "cves": [],
-      "affected": "Per Island: PyPI packages webreader and pafer (wave 1), resion and pafex (wave 2), colook and basic-crypt (wave 2b), and mailreader 2.7.1 and 2.7.2 with confext 0.7.2 (wave 3). GitHub's advisory lists basic-crypt 1.5.2, 1.5.3 and 1.5.4.",
+      "affected": "Per Island: PyPI packages webreader and pafer (wave 1), resion and pafex (wave 2), colook and basic-crypt (wave 2b), and mailreader 2.7.1 and 2.7.2 with confext 0.7.2 (wave 3). GitHub's advisory lists basic-crypt 1.5.2, 1.5.3 and 1.5.4. GitHub advisory GHSA-6f8m-mxh2-hq2c (published December 5, 2026, from OpenSSF malicious-packages data) adds tesec 2.7.0 to the same package-pair campaign.",
       "fix_status": "not_applicable",
       "fixes": [],
       "summary": "Island security researchers (blog, December 2, 2026) describe a PyPI malware campaign active since September 25, 2026, in four waves of paired packages: a working front package and a helper from a different account that loads the hidden payload. Once active, it drops a .pth file that keeps it running in every later Python process, including after the package is uninstalled, and fetches further code from an attacker-controlled location; an earlier wave delivered a remote-access trojan. The newest version appeared December 1. GitHub published advisory GHSA-6433-wpvf-g5qv on December 5 marking basic-crypt as malware with no patched version.",
-      "action": "Check developer machines, CI runners and images for any of these packages. If found, remove them, look for unfamiliar .pth files in site-packages (Island names py_abi2-log.pth and a modified distutils-precedence.pth), treat the environment as compromised, and rotate credentials it could reach.",
+      "action": "Check developer machines, CI runners and images for any of these packages (including tesec 2.7.0). If found, remove them, look for unfamiliar .pth files in site-packages (Island names py_abi2-log.pth and a modified distutils-precedence.pth), treat the environment as compromised, and rotate credentials it could reach.",
       "gaps": "Only basic-crypt has a GitHub malware advisory so far; the other package names come from Island's report. Whether all packages are now removed from PyPI was not checked.",
       "exploitation": {
         "status": "unknown",
@@ -237,6 +244,17 @@
           "supports": [
             "summary",
             "affected"
+          ]
+        },
+        {
+          "id": "pypi-devgating-backdoor-ghsa-tesec",
+          "kind": "researcher_report",
+          "url": "https://github.com/advisories/GHSA-6f8m-mxh2-hq2c",
+          "label": "GitHub advisory GHSA-6f8m-mxh2-hq2c: Malicious code in tesec (PyPI)",
+          "checked_at": "2026-12-05T18:27:14Z",
+          "supports": [
+            "affected",
+            "action"
           ]
         }
       ]
