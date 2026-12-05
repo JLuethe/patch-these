@@ -4,13 +4,20 @@
   "coverage_start": "2026-12-04",
   "coverage_end": "2026-12-05",
   "published_at": "2026-12-05T08:25:01Z",
-  "updated_at": "2026-12-05T12:19:01Z",
+  "updated_at": "2026-12-05T14:25:01Z",
   "corrections": [
     {
       "at": "2026-12-05T12:19:01Z",
       "summary": "Added a verified item for Xen XSA-543 (CVE-2026-142564), a guest-to-host flaw on x86 with no mitigation.",
       "item_ids": [
         "xen-xsa-543"
+      ]
+    },
+    {
+      "at": "2026-12-05T14:25:01Z",
+      "summary": "Added an early signal for Essential Widgets for WordPress (CVE-2026-142685), a published 9.8 administrator account takeover flaw that is not yet checked against the plugin author's fix.",
+      "item_ids": [
+        "essential-widgets"
       ]
     }
   ],
@@ -385,6 +392,103 @@
           "id": "xsa543-post-0",
           "kind": "social_report",
           "url": "https://x.com/sysxplore/status/2129161072082854123",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essential-widgets",
+      "product": "Essential Widgets (WordPress plugin by Catch Themes)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "The CVE record rates this flaw 9.8 and says an unauthenticated visitor can take over an administrator account on sites running Essential Widgets 3.2.1 or older; it was published on December 5 and is spreading in posts on X, Bluesky and Mastodon.",
+      "cves": [
+        "CVE-2026-142685"
+      ],
+      "affected": "Essential Widgets for WordPress, all versions up to and including 3.2.1, per the CVE record (CNA: Wordfence).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Published CVE, not yet checked: CVE-2026-142685, published by Wordfence on December 5, says the Essential Widgets plugin for WordPress lets an unauthenticated attacker take over an administrator account through a missing check in one of its shortcodes. The CVE record rates it 9.8 (CVSS 3.1). It is not in CISA KEV, FIRST EPSS has no score for it yet, and we found no report of attacks.",
+      "action": "Check whether any of your WordPress sites run Essential Widgets and which version. If it is 3.2.1 or older, look on the plugin's WordPress.org page and in Wordfence's advisory for a fixed release, and disable the plugin until you can update.",
+      "gaps": "We have not confirmed a fixed version from the plugin author or Wordfence; Wordfence's advisory page did not load for us. The posts we saw repeat the CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142685",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ew-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142685",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Wordfence",
+          "source_ids": [
+            "ew-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-142685",
+        "original_published_at": "2026-12-05T09:28:58Z",
+        "first_seen_at": "2026-12-05T14:14:48Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "sources": [
+        {
+          "id": "ew-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-142685",
+          "label": "CVE-2026-142685 record (CNA: Wordfence)",
+          "checked_at": "2026-12-05T14:25:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ew-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (2026.12.04)",
+          "checked_at": "2026-12-05T14:25:01Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "ew-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/patchthecve.bsky.social/post/3n3web3lfdq2j",
+          "label": "Posted on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "ew-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/WindowsFAQs/status/2129200830586769741",
           "label": "Posted on X",
           "checked_at": null,
           "supports": [
