@@ -168,6 +168,11 @@ def test_collect_writes_candidates_report_and_checkpoints(network, tmp_path, cap
     assert states["bluesky:file_request:ssrf"] == "failed"
     assert states["bluesky:auth:auth-bypass"] == "ok" and states["bluesky:privilege:container-escape"] == "empty"
     assert report["totals"]["failed"] == 1 and report["candidates"] == len(candidates)
+    failed = report["source_failures"]["new"]
+    assert [entry["source"] for entry in failed] == ["bluesky:file_request:ssrf"]
+    assert failed[0]["last_error"] == "HTTP 500" and failed[0]["first_failed"] == sc.iso(NOW)
+    ledger = json.loads((tmp_path / "failures.json").read_text())["failures"]
+    assert ledger["bluesky:file_request:ssrf"]["last_error"] == "HTTP 500"
     saved = json.loads((tmp_path / "social-report.json").read_text())
     assert saved["totals"] == report["totals"]
 
@@ -218,6 +223,27 @@ def test_without_a_token_search_is_reported_failed_and_tags_still_run(network, m
     assert not any(host == "mastodon.social" and token for host, token in network.calls)
 
 
+def test_a_failed_query_is_new_and_a_later_success_resolves_it(tmp_path, monkeypatch):
+    monkeypatch.setenv("PT_STATE_DIR", str(tmp_path))
+    monkeypatch.delenv("MASTODON_TOKEN", raising=False)
+    monkeypatch.setattr(sc, "load_config", lambda root: author_only_config())
+    calls = {"n": 0}
+
+    def fake(url, token=None):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise sc.FetchError("HTTP 503")
+        return {"feed": [{"post": bsky("a.b", "lead", 10)}]}
+
+    monkeypatch.setattr(sc, "http_get", fake)
+    first = sc.collect({"bluesky"}, pause=0, now=NOW)
+    assert first["source_failures"]["new"] == [{
+        "source": "bluesky:watch:a.b", "first_failed": sc.iso(NOW), "last_seen": sc.iso(NOW), "last_error": "HTTP 503"}]
+    second = sc.collect({"bluesky"}, pause=0, now=NOW + timedelta(hours=2))
+    assert [entry["source"] for entry in second["source_failures"]["resolved"]] == ["bluesky:watch:a.b"]
+    assert json.loads((tmp_path / "failures.json").read_text())["failures"] == {}
+
+
 def test_dry_run_writes_no_state(network, tmp_path):
     sc.collect({"bluesky"}, pause=0, now=NOW, dry_run=True)
     assert list(tmp_path.iterdir()) == []
@@ -245,6 +271,9 @@ def test_x_plan_and_record_share_the_report_and_checkpoints(network, tmp_path):
     report = json.loads((tmp_path / "social-report.json").read_text())
     states = {row["id"]: row["state"] for row in report["queries"]}
     assert states["x:auth"] == "ok" and states["x:catchup"] == "incomplete" and states["x:zero_day"] == "failed"
+    failures = json.loads((tmp_path / "failures.json").read_text())["failures"]
+    assert failures["x:zero_day"]["last_error"] == "rate limited"
+    assert "x:auth" not in failures and "x:catchup" not in failures
     assert "bluesky:auth:auth-bypass" in states, "X rows join the collector's report"
     candidates = json.loads((tmp_path / "social-candidates.json").read_text())
     assert len(candidates) == before + 2
@@ -326,7 +355,37 @@ def test_mastodon_search_only_asks_for_posts_after_the_checkpoint(monkeypatch):
     sc.mastodon_search("mastodon.social", "CVE", 20, "tok", NOW - timedelta(hours=2), NOW)(None)
     params = parse_qs(urlsplit(urls[0]).query)
     assert "min_id" not in params, "status IDs are opaque and server-local"
-    assert params["q"] == ["CVE after:2026-11-27T15:59:59Z before:2026-11-27T18:00:01Z"]
+    assert params["q"] == ["CVE after:2026-11-26 before:2026-11-28"]
+
+
+def test_mastodon_search_uses_utc_dates_and_the_local_window_trims(monkeypatch):
+    urls = []
+    since = NOW - timedelta(hours=2)
+
+    def status(when, sid):
+        return {"id": sid, "url": f"https://m.s/@u/{sid}", "created_at": sc.iso(when),
+                "content": "<p>CVE</p>", "account": {"acct": "u", "bot": False}}
+
+    def fake(url, token=None):
+        urls.append(url)
+        return {"statuses": [
+            status(since - timedelta(seconds=1), "before"),
+            status(since, "start"),
+            status(NOW, "end"),
+            status(NOW + timedelta(seconds=1), "after"),
+        ]}
+
+    monkeypatch.setattr(sc, "http_get", fake)
+    fetch = sc.mastodon_search("mastodon.social", "CVE", 20, "tok", since, NOW)
+    outcome = sc.run_query(sc.Query("mastodon.social:search:cve", "mastodon", "search", "CVE", 1, fetch,
+                                    window_end=NOW, chronological=False), since)
+    assert [post.url.rsplit("/", 1)[-1] for post, _ in outcome.kept] == ["start", "end"]
+    pacific = timezone(timedelta(hours=-8))
+    local_since = datetime(2026, 11, 27, 20, 0, tzinfo=pacific)  # 2026-11-28 04:00 UTC
+    local_until = datetime(2026, 11, 27, 22, 0, tzinfo=pacific)  # 2026-11-28 06:00 UTC
+    sc.mastodon_search("mastodon.social", "CVE", 20, "tok", local_since, local_until)(None)
+    params = parse_qs(urlsplit(urls[-1]).query)
+    assert params["q"] == ["CVE after:2026-11-27 before:2026-11-29"]
 
 
 def test_filtered_empty_page_does_not_hide_later_posts():
