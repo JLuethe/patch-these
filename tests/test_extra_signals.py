@@ -84,19 +84,21 @@ def test_external_sources_match_keywords_and_survive_failures(monkeypatch):
                                     {"objectID": "3", "title": "Cooking tips", "points": 99, "created_at": fresh}]},
         "lobste.rs/t/security": [{"title": "Auth bypass in Bar", "created_at": fresh, "comments_url": "https://lobste.rs/s/x", "score": 3},
                                  {"title": "Old", "created_at": old}],
-        "lobste.rs/t/vuln": ex.FetchError("HTTP 404"),
-        "reddit.com": ex.FetchError("HTTP 403"),
+        "lobste.rs/t/missing": ex.FetchError("HTTP 404"),
         "t.me/s/": tg,
     })
     cfg = json.loads(json.dumps(CFG))
     cfg["hacker_news"]["queries"] = ["CVE"]
+    cfg["lobsters"]["tags"] = ["security", "missing"]
     cfg["telegram"]["channels"] = ["chan"]
     result = ex.cmd_external(cfg, hours=1)
     sources = sorted(r["source"] for r in result["rows"])
     assert sources == ["hacker-news", "lobsters", "telegram:chan"]
     assert result["rows"][0]["cves"] == ["CVE-2026-1111"] or any(r["cves"] == ["CVE-2026-1111"] for r in result["rows"])
-    assert set(result["errors"]) == {"lobsters:vuln", "reddit:netsec", "reddit:sysadmin"}
+    assert set(result["errors"]) == {"lobsters:missing"}
+    assert [entry["source"] for entry in result["source_failures"]["new"]] == ["lobsters:missing"]
     assert all("not yet verified" in r["note"] for r in result["rows"])
+    assert "reddit" not in cfg
 
 
 def test_cve_delta_flags_a_cna_spike_but_not_routine_cnas(monkeypatch):

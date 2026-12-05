@@ -482,7 +482,7 @@
             "default": 1,
             "catchup": 4
           },
-          "note": "Bound relevance search with documented after:/before: timestamps, then filter the exact window locally. Never synthesize a Mastodon status ID from a publication time or stop relevance search at one old result. Resume incomplete bounded queries with their saved offset."
+          "note": "Bound relevance search with after:/before: calendar dates (YYYY-MM-DD), widened by one day on each side, then filter the exact window locally. A full ISO timestamp is rejected with HTTP 422. Never synthesize a Mastodon status ID from a publication time or stop relevance search at one old result. Resume incomplete bounded queries with their saved offset."
         },
         "tags": [
           "cve",

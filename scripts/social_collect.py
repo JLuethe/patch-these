@@ -12,6 +12,8 @@ Mastodon query newest first over the window since that query's checkpoint
   social-checkpoints.json  per-query checkpoints
   social-report-history.jsonl  one compact line per run (kept when the next run
                            replaces social-report.json); `history` prints the trend
+  failures.json            sources currently failing (shared with extra_signals.py);
+                           a failure records or updates an entry, a success removes it
 
 Each query reads at most its page budget (never more than rules.page_ceiling pages). Its state is
   ok          the window was covered and posts were kept
@@ -77,6 +79,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from seen_posts import normalize  # noqa: E402
+import source_failures  # noqa: E402
 import x_budget as budget_ledger  # noqa: E402
 
 DEFAULT_STATE_DIR = "/workspace/pt-state"
@@ -368,21 +371,30 @@ def mastodon_timeline(url: str, limit: int, token: str | None = None, since_id: 
     return fetch
 
 
+def _search_day(when: datetime, shift_days: int) -> str:
+    """Calendar date (UTC) shifted by whole days. mastodon.social rejects a timestamp here."""
+    return (when.astimezone(timezone.utc).date() + timedelta(days=shift_days)).isoformat()
+
+
 def mastodon_search(host: str, term: str, limit: int, token: str | None,
                     since: datetime | None = None, until: datetime | None = None):
     """Bound relevance search by publication time, never by a fabricated status ID.
 
     Mastodon IDs are local to the server and are not publication timestamps for
-    federated posts. The documented after:/before: operators accept ISO8601.
-    Their strict bounds overlap by one second; run_query applies the exact window.
+    federated posts. mastodon.social's after:/before: operators take a calendar
+    date (YYYY-MM-DD). A full ISO timestamp is rejected with HTTP 422
+    "Invalid date supplied": the search term stops at the first colon, so
+    "2026-12-05T02:47:00Z" is read as the invalid date "2026-12-05T02". The
+    dates are widened by one day on each side. run_query then drops posts
+    outside the exact window.
     """
     def fetch(cursor):
         offset = int(cursor or 0)
         text = term
         if since is not None:
-            text += " after:" + iso(since - timedelta(seconds=1))
+            text += " after:" + _search_day(since, -1)
         if until is not None:
-            text += " before:" + iso(until + timedelta(seconds=1))
+            text += " before:" + _search_day(until, 1)
         params = {"q": text, "type": "statuses", "limit": limit, "resolve": "false", "offset": offset}
         data = http_get(f"https://{host}/api/v2/search?{urlencode(params)}", token)
         statuses = (data or {}).get("statuses") or []
@@ -601,6 +613,40 @@ def merge_candidates(existing: list[dict], new_rows: list[dict]) -> list[dict]:
     return rows
 
 
+def source_outcome(row: dict) -> str | None:
+    """An error string when this query failed, or None when the source responded."""
+    state, error = row.get("state"), row.get("error")
+    if state == "failed" or (state == "incomplete" and error):
+        return error or "failed"
+    return None
+
+
+def note_source_results(rows: list[dict], now: datetime) -> dict:
+    """Record query failures and clear sources that responded. Never raises into the run."""
+    outcomes: dict[str, str | None] = {}
+    for row in rows:
+        source = row.get("id")
+        if source:
+            outcomes[source] = source_outcome(row)
+    try:
+        return source_failures.apply(outcomes, now)
+    except (OSError, ValueError) as error:
+        return {"new": [], "resolved": [], "ongoing": [], "error": type(error).__name__}
+
+
+def attach_source_failures(report: dict, delta: dict) -> dict:
+    """Fold a failure-ledger delta into the run report. A later success drops an earlier 'new'."""
+    current = report.setdefault("source_failures", {"new": [], "resolved": [], "ongoing": []})
+    current["new"].extend(delta.get("new") or [])
+    current["resolved"].extend(delta.get("resolved") or [])
+    resolved = {entry["source"] for entry in current["resolved"]}
+    current["new"] = [entry for entry in current["new"] if entry["source"] not in resolved]
+    current["ongoing"] = list(delta.get("ongoing") or [])
+    if delta.get("error"):
+        current["error"] = delta["error"]
+    return current
+
+
 def totals(rows: list[dict]) -> dict:
     counts = {state: 0 for state in STATES}
     for row in rows:
@@ -773,6 +819,7 @@ def collect(platforms: set[str], since: datetime | None = None, dry_run: bool = 
     report = {"run_started_at": started, "finished_at": iso(utcnow()), "platforms": sorted(platforms),
               "queries": rows, "totals": totals(rows), "candidates": len(candidates)}
     if not dry_run:
+        attach_source_failures(report, note_source_results(rows, now))
         previous = read_json(directory / "social-report.json", {})
         if previous.get("run_started_at") != report["run_started_at"]:
             archive_report(directory, previous)
@@ -1007,6 +1054,11 @@ def record(args, now: datetime | None = None) -> dict:
             new_rows.append(item)
         candidates = merge_candidates(candidates, new_rows)
     report["candidates"] = len(candidates)
+    delta = note_source_results([row], now)
+    attach_source_failures(report, delta)
+    for kind in ("new", "resolved"):
+        for entry in delta.get(kind) or []:
+            print(f"source failure {kind}: {entry['source']}: {entry.get('last_error')}", file=sys.stderr)
     write_json(directory / "social-candidates.json", candidates)
     write_json(directory / "social-report.json", report)
     archive_report(directory, report)
@@ -1026,6 +1078,13 @@ def summary_lines(report: dict) -> list[str]:
         if row["state"] in ("incomplete", "failed"):
             detail = row.get("error") or f"oldest reached {row.get('oldest_reached')}, window start {row.get('window_start')}"
             lines.append(f"  {row['state']:<10} {row['id']} ({row['pages']}/{row['max_pages']} pages): {detail}")
+    fail = report.get("source_failures") or {}
+    if any(fail.get(kind) for kind in ("new", "resolved", "ongoing")):
+        lines.append(f"source failures: {len(fail.get('new') or [])} new, "
+                     f"{len(fail.get('resolved') or [])} resolved, {len(fail.get('ongoing') or [])} ongoing")
+        for kind in ("new", "resolved"):
+            for entry in fail.get(kind) or []:
+                lines.append(f"  {kind:<10} {entry['source']}: {entry.get('last_error')}")
     return lines
 
 
