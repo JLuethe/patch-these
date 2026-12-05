@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-04T06:20:53Z",
+  "updated_at": "2026-12-05T06:28:01Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -93,6 +93,13 @@
       "item_ids": [
         "openmage-lts"
       ]
+    },
+    {
+      "at": "2026-12-05T06:28:01Z",
+      "summary": "Confirmed the PyPI DevGating early signal: Island's December 2 research and GitHub advisory GHSA-6433-wpvf-g5qv (basic-crypt marked as malware) confirm the campaign; package list, persistence details and cleanup steps updated.",
+      "item_ids": [
+        "pypi-devgating-backdoor"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -177,17 +184,17 @@
       "product": "PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion, pafex",
       "audience": "applications_and_servers",
       "kind": "supply_chain",
-      "verification": "early_signal",
+      "verification": "verified",
       "priority": "act_soon",
       "action_type": "investigate",
-      "priority_reason": "A post claims a backdoor in several PyPI packages persists after uninstall and that some were still on PyPI on December 2.",
+      "priority_reason": "Island researchers documented a malicious PyPI campaign whose persistence survives pip uninstall, and GitHub now lists basic-crypt as malware.",
       "cves": [],
-      "affected": "Per the post: PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion and pafex.",
-      "fix_status": "unknown",
+      "affected": "Per Island: PyPI packages webreader and pafer (wave 1), resion and pafex (wave 2), colook and basic-crypt (wave 2b), and mailreader 2.7.1 and 2.7.2 with confext 0.7.2 (wave 3). GitHub's advisory lists basic-crypt 1.5.2, 1.5.3 and 1.5.4.",
+      "fix_status": "not_applicable",
       "fixes": [],
-      "summary": "Not yet verified. A post from infrastack_ai on X claims a campaign it calls DevGating planted a backdoor in the PyPI packages mailreader, confext, colook, basic-crypt, webreader, pafer, resion and pafex. The post says the backdoor hides from sandbox scans and installs a .pth file that keeps it running on every Python start, including in CI, after the package is uninstalled.",
-      "action": "Check whether any environment or CI runner installed one of these packages; if so, investigate it as possibly compromised while the report is confirmed.",
-      "gaps": "Not confirmed by a primary source this run: no PyPI, registry security or original researcher report was opened. Package names, persistence details and the claimed in-the-wild use come only from the post.",
+      "summary": "Island security researchers (blog, December 2, 2026) describe a PyPI malware campaign active since September 25, 2026, in four waves of paired packages: a working front package and a helper from a different account that loads the hidden payload. Once active, it drops a .pth file that keeps it running in every later Python process, including after the package is uninstalled, and fetches further code from an attacker-controlled location; an earlier wave delivered a remote-access trojan. The newest version appeared December 1. GitHub published advisory GHSA-6433-wpvf-g5qv on December 5 marking basic-crypt as malware with no patched version.",
+      "action": "Check developer machines, CI runners and images for any of these packages. If found, remove them, look for unfamiliar .pth files in site-packages (Island names py_abi2-log.pth and a modified distutils-precedence.pth), treat the environment as compromised, and rotate credentials it could reach.",
+      "gaps": "Only basic-crypt has a GitHub malware advisory so far; the other package names come from Island's report. Whether all packages are now removed from PyPI was not checked.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -196,6 +203,31 @@
       "cvss": [],
       "epss": [],
       "sources": [
+        {
+          "id": "pypi-devgating-island",
+          "kind": "researcher_report",
+          "url": "https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer",
+          "label": "Island: DevGating, the PyPI malware that stays silent until it finds a developer (Dec 2, 2026)",
+          "checked_at": "2026-12-05T06:28:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "pypi-devgating-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-6433-wpvf-g5qv",
+          "label": "GitHub advisory GHSA-6433-wpvf-g5qv: Malicious code in basic-crypt (PyPI)",
+          "checked_at": "2026-12-05T06:28:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "gaps"
+          ]
+        },
         {
           "id": "pypi-devgating-backdoor-post-0",
           "kind": "social_report",

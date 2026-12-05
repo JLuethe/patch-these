@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-04.md) · [Structured data](data/2026-12-04.json)
 
-Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 2:23 PM PST.
+Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 10:28 PM PST.
 
 ### Early signals: not yet verified
 
@@ -29,6 +29,7 @@ Coverage: 3–4 December 2026. Updated: 4 Dec 2026 · 2:23 PM PST.
 
 - **[Acquia Cloud Platform and related Acquia services (Drupal hosting)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-acquia-incident-2026-11) — Act now / Rotate credentials:** If you host on Acquia, delete and reissue every credential stored in or readable from your Acquia environments now, following Acquia's customer action page.
 - **[OpenEMR (self-hosted electronic health records)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-openemr) — Act now / Update:** Update OpenEMR to 8.5.0 or later now; if a server was reachable from the internet while unpatched, check it for webshells and unknown SSH keys and rotate its credentials.
+- **[Istio service mesh (istiod, ztunnel)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-istio) — Act soon / Update:** Upgrade Istio to 1.32.1, 1.31.5 or 1.30.9 or later. If you use ambient mode with trust-domain conditions in AuthorizationPolicy, review those policies first, because the fix changes how they match traffic. Until you upgrade, keep istiod ports 15010 and 15012 reachable only from the mesh.
 - **[L-Soft LISTSERV (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-listserv-17-5-2026a) — Act soon / Update:** Upgrade self-hosted LISTSERV servers to 17.5-2026a now.
 - **[ManageEngine Applications Manager](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-manageengine-applications-manager) — Act soon / Update:** Update Applications Manager to build 182900 or later (or 182006 to 182009 on that series) using the latest service pack, and keep the server off untrusted networks until it is updated.
 - **[Mercurial (hg)](https://jluethe.github.io/patch-these/digests/2026-12-04/#item-mercurial) — Act soon / Update:** Upgrade Mercurial to 7.2.6 or your distribution's patched package; on servers, also turn off web.archivesubrepos.

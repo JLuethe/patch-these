@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-03",
   "coverage_end": "2026-12-04",
   "published_at": "2026-12-04T08:21:37Z",
-  "updated_at": "2026-12-04T22:23:07Z",
+  "updated_at": "2026-12-05T06:28:01Z",
   "corrections": [
     {
       "at": "2026-12-04T08:21:37Z",
@@ -55,6 +55,13 @@
       "summary": "Added an early signal: BleepingComputer reports G.SKILL's website download links were hijacked to deliver a Windows backdoor; G.SKILL has not confirmed.",
       "item_ids": [
         "gskill-website-downloads"
+      ]
+    },
+    {
+      "at": "2026-12-05T06:28:01Z",
+      "summary": "Added Istio: upgrade to 1.32.1, 1.31.5 or 1.30.9 for the December 2 security bulletin (unauthenticated istiod crash, identity impersonation, ambient authorization bypass), whose GitHub advisories appeared December 4.",
+      "item_ids": [
+        "istio"
       ]
     }
   ],
@@ -139,6 +146,99 @@
           "id": "gskill-post-2",
           "kind": "social_report",
           "url": "https://x.com/infrastack_ai/status/2128976112856531270",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istio",
+      "product": "Istio service mesh (istiod, ztunnel)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Istio's December 2 bulletin fixes an unauthenticated istiod crash that can take down the control plane mesh-wide, plus a workload identity impersonation and an ambient-mode authorization bypass; no exploitation is reported.",
+      "cves": [],
+      "affected": "Per ISTIO-SECURITY-2026-010: Istio 1.32.0, 1.31.0 to 1.31.4, and 1.30.0 to 1.30.8. Some flaws apply only to specific setups (external certificate signers that copy CSR SANs, such as istio-csr with the cert-manager CA Issuer; ambient mode AuthorizationPolicy using trust domain fields; PILOT_ENABLE_GATEWAY_API=false; waypoints).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Istio",
+          "version": "1.32.1",
+          "platform": null,
+          "branch": "1.32",
+          "cves": [],
+          "source_ids": [
+            "istio-sec-2026-010"
+          ]
+        },
+        {
+          "component": "Istio",
+          "version": "1.31.5",
+          "platform": null,
+          "branch": "1.31",
+          "cves": [],
+          "source_ids": [
+            "istio-sec-2026-010"
+          ]
+        },
+        {
+          "component": "Istio",
+          "version": "1.30.9",
+          "platform": null,
+          "branch": "1.30",
+          "cves": [],
+          "source_ids": [
+            "istio-sec-2026-010"
+          ]
+        }
+      ],
+      "summary": "Istio security bulletin ISTIO-SECURITY-2026-010 (December 2, 2026, CVSS up to 8.6) fixes seven issues. The most serious, GHSA-r567-vfff-9c27, lets a request with no credentials on istiod port 15010 crash istiod, and repeating it keeps the control plane down, disrupting configuration, certificate issuance and webhooks mesh-wide. GHSA-jjv7-h974-mjch lets a workload obtain a certificate with a second, hidden identity when an external signer copies CSR SANs, which could expose another namespace's TLS key or the mesh CA key in the istio-csr layout. GHSA-2crx-44xc-8wq7 means ztunnel did not enforce trust domain fields in ambient-mode AuthorizationPolicy, so DENY rules could fail to apply. The rest are istiod crashes or resource exhaustion triggerable by users who can create certain resources, and reserved internal annotations that could alter validation. GitHub published these advisories, and those from the earlier October and November Istio bulletins, on December 4. No exploitation is reported.",
+      "action": "Upgrade Istio to 1.32.1, 1.31.5 or 1.30.9 or later. If you use ambient mode with trust-domain conditions in AuthorizationPolicy, review those policies first, because the fix changes how they match traffic. Until you upgrade, keep istiod ports 15010 and 15012 reachable only from the mesh.",
+      "gaps": "The bulletin lists GHSA ids but no CVE ids, so CVE ids are not shown here and no KEV or EPSS lookup was made. The October 21 and November 6 Istio bulletins (fixed in 1.31.4 and 1.30.8 or earlier) are covered by the same upgrade but were not reviewed item by item.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "istio-sec-2026-010",
+          "kind": "vendor_advisory",
+          "url": "https://istio.io/latest/news/security/istio-security-2026-010/",
+          "label": "Istio: ISTIO-SECURITY-2026-010 (Dec 2, 2026)",
+          "checked_at": "2026-12-05T06:28:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "istio-bulletins",
+          "kind": "vendor_advisory",
+          "url": "https://istio.io/latest/news/security/",
+          "label": "Istio security bulletins index",
+          "checked_at": "2026-12-05T06:28:01Z",
+          "supports": [
+            "gaps",
+            "affected"
+          ]
+        },
+        {
+          "id": "istio-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/likasanma/status/2129082341205110850",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
