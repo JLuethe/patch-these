@@ -78,7 +78,7 @@ The main job of each run is finding new things on X, Bluesky and Mastodon, espec
 | `advisory_allowance` | `"security advisory"`, one page on X |
 | `teaser` (contextual) | `"details soon"`, `"writeup soon"`, `"coordinated disclosure"`, `"responsible disclosure"`, `"disclosure timeline"`, `"pre-auth"`, `preauth` |
 | `scanning` (contextual) | `"scanning activity"`, `"mass scanning"`, `"exploitation activity"`, `honeypot`, `"started scanning"` |
-| `pre_cve_ids` | `"ZDI-CAN"`, `GHSA`, `EUVD`, `"CVE requested"`: identifiers that exist before a CVE is published |
+| `pre_cve_ids` (contextual) | `"ZDI-CAN"`, `GHSA`, `EUVD`, `"CVE requested"`: identifiers that exist before a CVE is published, kept only with a security word nearby (bare GHSA on X is mostly Georgia high-school sports) |
 | `firsthand` (contextual) | `"we're seeing"`, `"we are seeing"`, `"our honeypots"`, `"in our logs"`, `"IR engagement"`, `"observed exploitation"`, `"seeing exploitation"` |
 | `silent_fix` (contextual) | `"silently patched"`, `"silent fix"`, `"quietly patched"`, `"out-of-band"`, `"emergency patch"`, `"emergency update"`, `hotfix` |
 | `edge_exploitation` (contextual) | Ivanti, NetScaler, Citrix, FortiGate, FortiOS, `"PAN-OS"`, GlobalProtect, SonicWall, `"Cisco ASA"`, `"BIG-IP"`, Juniper, `"Check Point"`, MOVEit, Confluence, ScreenConnect, CrushFTP, Zimbra, Veeam, only with exploitation wording (`exploited`, `exploitation`, `"in the wild"`, `compromised`, `webshell`, `"zero-day"`, `0day`, `scanning`, `attacks`) |
