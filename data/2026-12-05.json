@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-04",
   "coverage_end": "2026-12-05",
   "published_at": "2026-12-05T08:25:01Z",
-  "updated_at": "2026-12-05T08:25:01Z",
+  "updated_at": "2026-12-05T10:22:54Z",
   "corrections": [],
   "featured_item_ids": [],
   "items": [
@@ -70,6 +70,202 @@
           "kind": "social_report",
           "url": "https://x.com/infrastack_ai/status/2129108078868246543",
           "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-events-calendar-rce",
+      "product": "The Events Calendar (WordPress plugin by StellarWP)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A WordPress management firm says two unauthenticated remote code execution flaws in The Events Calendar, a plugin with more than 600,000 active installs, are being exploited in the wild. It does not say who observed the attacks.",
+      "cves": [
+        "CVE-2026-78006",
+        "CVE-2026-78159"
+      ],
+      "affected": "Sites running The Events Calendar before 6.17.4.1, per Wordfence's CVE records. One flaw needs comments enabled and shown on event pages.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified: System Force IT, a UK firm that manages WordPress sites, wrote on December 5 that CVE-2026-78006 and CVE-2026-78159 in The Events Calendar are being actively exploited and that attackers are scanning for unpatched sites. Wordfence reported both flaws in September as unauthenticated paths to code execution or an administrator password reset, rated CVSS 9.8. We found no Wordfence, StellarWP or CISA statement about attacks. Neither CVE is in CISA KEV; FIRST EPSS rates them about 2.8% and 1.7%.",
+      "action": "Check whether any of your WordPress sites run The Events Calendar and which version, using the plugin's own changelog and Wordfence's advisory. If a site has been on an old version, review it for new admin accounts, unknown plugins and changed files.",
+      "gaps": "The exploitation claim comes from one managed-service blog that cites no telemetry or source. Wordfence, StellarWP and CISA have not confirmed attacks that we found.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "tec-systemforce"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-78006",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "tec-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-78159",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "tec-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-78006",
+          "probability": 0.02773,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "tec-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-78159",
+          "probability": 0.01723,
+          "score_date": "2026-12-04",
+          "source_ids": [
+            "tec-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://systemforce.co.uk/blog/2026/12/05/events-calendar-plugin-cve-2026-78006-78159-rce-exploited/",
+        "original_published_at": "2026-12-05T09:00:00Z",
+        "first_seen_at": "2026-12-05T10:17:54.438Z",
+        "detected_via": "x:exploitation"
+      },
+      "sources": [
+        {
+          "id": "tec-systemforce",
+          "kind": "researcher_report",
+          "url": "https://systemforce.co.uk/blog/2026/12/05/events-calendar-plugin-cve-2026-78006-78159-rce-exploited/",
+          "label": "System Force IT: Events Calendar plugin flaws exploited",
+          "checked_at": "2026-12-05T10:22:54Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "tec-cve-78006",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-78006",
+          "label": "CVE-2026-78006 record (CNA: Wordfence)",
+          "checked_at": "2026-12-05T10:22:54Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "tec-wordfence",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/the-events-calendar/the-events-calendar-6174-unauthenticated-php-object-injection-to-remote-code-execution",
+          "label": "Wordfence advisory: The Events Calendar <= 6.17.4",
+          "checked_at": "2026-12-05T10:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "tec-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (feed-cache snapshot)",
+          "checked_at": "2026-12-05T10:22:54Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "tec-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-78006,CVE-2026-78159",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-05T10:22:54Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "tec-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/systemforce/status/2129138841105658325",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pyparserdecode-fake-poc",
+      "product": "pyparserdecode / py-parsedecode (malicious PyPI packages behind a fake Telegram Desktop exploit repository)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "SafeDep reports that a GitHub repository posing as an exploit for a nonexistent Telegram Desktop flaw installs an information stealer on Windows through a malicious PyPI dependency, and that the operator re-uploaded it under a new name after PyPI quarantined the first one.",
+      "cves": [],
+      "affected": "Anyone who installed the PyPI package pyparserdecode or py-parsedecode, usually by running the fake Telegram Desktop proof-of-concept repository, per SafeDep. Telegram Desktop itself is not affected: SafeDep says the advertised flaw does not exist.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified: SafeDep wrote on December 4 that a GitHub repository advertising code for a Telegram Desktop remote code execution bug is a trap. Its pinned dependency, the PyPI package pyparserdecode, poses as the popular pyparsing library and installs Epsilon Stealer on Windows when imported. SafeDep's December 5 update says PyPI quarantined pyparserdecode and the same malware reappeared as py-parsedecode 3.3.4, which the repository switched to. The CVE id it cites is fake, so we do not list it.",
+      "action": "Check developer and research machines for the pyparserdecode or py-parsedecode packages, and do not run unvetted exploit repositories outside an isolated machine. If either package was installed on Windows, treat the machine as compromised and rotate browser-saved passwords, session tokens and wallet keys from a clean device.",
+      "gaps": "Only SafeDep's research describes this so far; we have not seen PyPI's or GitHub's own notice, and the number of victims is unknown.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "pyp-safedep"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer",
+        "original_published_at": "2026-12-04T00:00:00Z",
+        "first_seen_at": "2026-12-05T10:19:24.583Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "pyp-safedep",
+          "kind": "researcher_report",
+          "url": "https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer",
+          "label": "SafeDep: Fake Telegram CVE exploit installs Epsilon Stealer",
+          "checked_at": "2026-12-05T10:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "pyp-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/redsolpl/status/2129140001304899922",
+          "label": "Posted on X",
           "checked_at": null,
           "supports": [
             "summary"
