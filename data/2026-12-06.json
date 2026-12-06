@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-06",
+  "coverage_start": "2026-12-05",
+  "coverage_end": "2026-12-06",
+  "published_at": "2026-12-06T08:19:50Z",
+  "updated_at": "2026-12-06T08:19:50Z",
+  "corrections": [],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "rongyuan-keyboard-driver-web-macro-injection",
+      "product": "RongYuan unified keyboard driver (sold under Akko, Epomaker, MonsGeek, AJAZZ and other brands)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A researcher reports that the keyboard configuration app's local web service accepts commands from any website with no authentication, letting a web page write keystroke macros into the keyboard. There is no patch, CVE or vendor statement, a proof of concept is public, only one keyboard model has been tested, and recent Chrome and Edge versions ask before sites reach local services.",
+      "cves": [],
+      "affected": "Per the researcher, the RongYuan unified driver for Windows (tested: AJAZZ Driver V2.1.91 with an AJAZZ ALUX68 PLUS keyboard). Other builds, brands and macOS are untested in public.",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "Not yet verified. Researcher Elvin Latifli reports that the RongYuan keyboard driver, an Electron app many keyboard brands rebrand, runs a local service on 127.0.0.1 port 3814 that has no authentication and accepts requests from any website's origin. Per the report, a web page you visit could rewrite your keyboard's macros or key mapping, so a later keypress types commands you did not intend. Netsec101 rates it medium: the attack needs the driver running and the browser to allow the local connection. There is no CVE yet (the researcher says one was requested) and no vendor statement or fixed driver.",
+      "action": "Check whether a RongYuan-based keyboard driver (Akko, Epomaker, MonsGeek, AJAZZ and similar) runs in your system tray; if it does, quit it after setting up the keyboard, turn off its auto-start, and review stored macros for anything you did not create. Keep your browser's local network access setting on Ask or Block, and watch for a driver update from your keyboard brand.",
+      "gaps": "Not independently reproduced; no vendor statement, CVE, CERT/CC note or fixed driver found as of December 6, 2026. The origin is the researcher's GitHub repository, which hosts a working proof of concept, so it is not linked here. Which brands and driver versions are affected beyond the one tested model is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-06T08:14:10Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "rongyuan-netsec101",
+          "kind": "researcher_report",
+          "url": "https://netsec101.com/2026/12/06/rongyuan-keyboard-driver-cswsh-macro-injection/",
+          "label": "Netsec101: RongYuan keyboard driver lets web pages rewrite macros, researcher says (December 6, 2026)",
+          "checked_at": "2026-12-06T08:19:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "rongyuan-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Netsec101Com/status/2129483619840451044",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultramob-ios-spyware-2026-12",
+      "product": "iPhone and Android: UltraMob spyware (\"MySupport\" app, \"Smart Scan\" APK)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "The Hacker News reports Osservatorio Nessuno's finding that an Italian spyware vendor's app sat on the App Store for six months and one version used a public iOS sandbox escape (bad_query) that Apple has since patched. The app is gone from the App Store and targeted users in Italy, so most readers only need to stay on a current iOS release and avoid sideloading.",
+      "cves": [],
+      "affected": "Per the report: iPhones running iOS 26.0 to 26.6.1 (and iOS 27.0 beta 4) with the MySupport app (com.mkv.MobAssistance) installed, and Android phones where the Smart Scan APK was sideloaded from fake Italian mobile-operator support pages.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified from the primary report. The Hacker News, citing Italian digital rights group Osservatorio Nessuno, reports that spyware called UltraMob, attributed to Robco SpA, was listed on Apple's App Store as \"MySupport\" from March 31, 2026 for about six months, with fewer than 5,000 downloads, targeting users in Italy. Version 1.1.7 (September 30, 2026) reportedly embedded the bad_query sandbox escape, made public in August 2026, to read WhatsApp data; it works only on iOS 26.0 to 26.6.1 and has since been patched by Apple. An Android version spread through fake support pages of Italian mobile operators that tell victims to turn off Google Play Protect.",
+      "action": "Check that your iPhone runs the latest iOS release and that an app called MySupport is not installed. On Android, check for an app called Smart Scan and never turn off Google Play Protect or sideload an app because a support page tells you to.",
+      "gaps": "We have not read Osservatorio Nessuno's report first-hand or found its URL, and the iOS release and any CVE that fixed bad_query are not confirmed here. Apple has not commented in the sources we read.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "ultramob-thn"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-06T08:13:53Z",
+        "detected_via": "x:privilege"
+      },
+      "sources": [
+        {
+          "id": "ultramob-thn",
+          "kind": "researcher_report",
+          "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+          "label": "The Hacker News: Commercial iPhone spyware UltraMob went undetected on Apple's App Store for six months (December 5, 2026)",
+          "checked_at": "2026-12-06T08:19:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "ultramob-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/pbssubhash/status/2129481948364185991",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
