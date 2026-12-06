@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-04",
   "coverage_end": "2026-12-05",
   "published_at": "2026-12-05T08:25:01Z",
-  "updated_at": "2026-12-05T20:15:59Z",
+  "updated_at": "2026-12-06T02:22:41Z",
   "corrections": [
     {
       "at": "2026-12-05T12:19:01Z",
@@ -34,6 +34,14 @@
       "summary": "Added a verified Act soon item for the Mbed TLS TLS client flaw CVE-2026-115490 (advisory dated November 16; fixed in 3.6.8, 4.1.2 and 4.3.0).",
       "item_ids": [
         "mbed-tls-115490"
+      ]
+    },
+    {
+      "at": "2026-12-06T02:22:41Z",
+      "summary": "Added a verified Act now item for the Pipedream breach (API keys taken through a Workspace Invitation flaw; rotate stored keys) and a verified Act soon item for LiteLLM Enterprise proxy CVE-2026-145672 (fixed in 1.103.10, 1.104.8, 1.105.6 and 1.106.5).",
+      "item_ids": [
+        "pipedream-incident-2026-12",
+        "litellm-145672"
       ]
     }
   ],
@@ -840,6 +848,180 @@
           "kind": "social_report",
           "url": "https://hachyderm.io/@cpu/117735478886975601",
           "label": "Posted on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pipedream-incident-2026-12",
+      "product": "Pipedream (workflow and API integration platform)",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "rotate",
+      "priority_reason": "Pipedream says an attacker exploited a flaw in its Workspace Invitation system on December 3, joined a limited number of customer workspaces, took some static API keys and made calls to third-party systems on behalf of some end users. The service is offline while it remediates.",
+      "cves": [],
+      "affected": "Per Pipedream: a limited number of Pipedream workspaces whose static API keys were exfiltrated, and some of those customers' end users on whose behalf the attacker called third-party systems. Pipedream says it has contacted affected customers and vendors with known impact.",
+      "fix_status": "not_applicable",
+      "fixes": [],
+      "summary": "Pipedream's status page update of December 5 (20:22 UTC) says that on December 2 an attacker exploited a vulnerability to get into its development environment and copy some of its code; Pipedream detected and mitigated that the same day. On December 3 the attacker exploited a separate vulnerability in the Workspace Invitation system to join a limited number of workspaces, exfiltrate some static API keys and make calls on behalf of some end users to third-party systems. Pipedream says it fixed that flaw, removed known attacker access and rotated credentials widely. After more attempts to regain access on December 4 it took the whole service offline; the incident is still marked investigating.",
+      "action": "If you use Pipedream, rotate the static API keys and tokens stored in your workspaces now, even if Pipedream has not contacted you, and review the connected services' logs for calls you don't recognize since December 2.",
+      "steps": [
+        "Rotate static API keys and tokens stored in Pipedream workspaces, and revoke connected-account access where the provider allows it.",
+        "Review audit or usage logs at the connected services for activity since December 2, 2026 that you don't recognize.",
+        "If you build on Pipedream Connect for your own users, follow Pipedream's request to notify impacted end users."
+      ],
+      "gaps": "Pipedream has not said how many workspaces or keys were affected, which third-party services were called, or when the service will return.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "pipedream-status"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pipedream-status",
+          "kind": "vendor_advisory",
+          "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
+          "label": "Pipedream status: Outage incident, update of December 5, 2026",
+          "checked_at": "2026-12-06T02:22:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "pipedream-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2129315942396248435",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "litellm-145672",
+      "product": "LiteLLM proxy (BerriAI), Enterprise-licensed deployments",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "BerriAI's advisory rates this critical: an unauthenticated request to a LiteLLM proxy running with an Enterprise license can leak the proxy's master key and provider API keys, giving full admin access. No exploitation is reported; the CVE was assigned on December 6 UTC for an advisory published October 27.",
+      "cves": [
+        "CVE-2026-145672"
+      ],
+      "affected": "LiteLLM proxies with an active Enterprise license running versions before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6 and 1.106.x before 1.106.5. Open-source deployments without a license are not affected, per BerriAI.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "LiteLLM proxy (litellm on PyPI)",
+          "version": "1.103.10, 1.104.8, 1.105.6 or 1.106.5",
+          "platform": "all",
+          "branch": "1.103.x, 1.104.x, 1.105.x, 1.106.x",
+          "cves": [
+            "CVE-2026-145672"
+          ],
+          "source_ids": [
+            "litellm-ghsa"
+          ]
+        }
+      ],
+      "summary": "BerriAI's GitHub advisory GHSA-w4c7-34wj-hqm8 (published October 27, 2026) says an unauthenticated request to an LLM route on an Enterprise-licensed LiteLLM proxy could make the proxy read a local file and send it to an outside address, exposing LITELLM_MASTER_KEY and provider API keys; in some setups that leads to code execution. VulnCheck assigned CVE-2026-145672 on December 6 UTC and rates it 10.0 (CVSS 4.0). It is not in CISA KEV, FIRST EPSS has no score yet, and we found no report of attacks.",
+      "action": "If you run a LiteLLM proxy with an Enterprise license, update to 1.103.10, 1.104.8, 1.105.6 or 1.106.5 or later, then rotate the master key and provider API keys if the proxy was reachable by untrusted clients.",
+      "gaps": "No exploitation data yet; EPSS has not scored the CVE.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145672",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "litellm-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145672",
+          "score": 10.0,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "litellm-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "litellm-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8",
+          "label": "BerriAI GitHub advisory GHSA-w4c7-34wj-hqm8",
+          "checked_at": "2026-12-06T02:22:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "litellm-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145672",
+          "label": "CVE-2026-145672 record (CNA: VulnCheck)",
+          "checked_at": "2026-12-06T02:22:41Z",
+          "supports": [
+            "cvss",
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "litellm-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (2026.12.04)",
+          "checked_at": "2026-12-06T02:22:41Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "litellm-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-145672",
+          "label": "FIRST EPSS (no score yet)",
+          "checked_at": "2026-12-06T02:22:41Z",
+          "supports": [
+            "gaps"
+          ]
+        },
+        {
+          "id": "litellm-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ndayland/status/2129398824296911097",
+          "label": "Posted on X",
           "checked_at": null,
           "supports": [
             "summary"

@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-05.md) · [Structured data](data/2026-12-05.json)
 
-Coverage: 4–5 December 2026. Updated: 5 Dec 2026 · 12:15 PM PST.
+Coverage: 4–5 December 2026. Updated: 5 Dec 2026 · 6:22 PM PST.
 
 ### Early signals: not yet verified
 
@@ -31,8 +31,10 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[Pipedream (workflow and API integration platform)](https://jluethe.github.io/patch-these/digests/2026-12-05/#item-pipedream-incident-2026-12) — Act now / Rotate credentials:** If you use Pipedream, rotate the static API keys and tokens stored in your workspaces now, even if Pipedream has not contacted you, and review the connected services' logs for calls you don't recognize since December 2.
 - **[Xen hypervisor (x86)](https://jluethe.github.io/patch-these/digests/2026-12-05/#item-xen-xsa-543) — Act soon / Update:** If you run x86 Xen hosts with HVM or PVH guests, install your vendor's or distribution's Xen update that includes XSA-543 as soon as it is available, then reboot the host into the patched hypervisor.
 - **[Mbed TLS (TLS client)](https://jluethe.github.io/patch-these/digests/2026-12-05/#item-mbed-tls-115490) — Act soon / Update:** If you build or run software that uses Mbed TLS as a TLS client, update to Mbed TLS 3.6.8, 4.1.2 or 4.3.0 (or a later maintained release), or install the vendor or distribution update that includes it.
+- **[LiteLLM proxy (BerriAI), Enterprise-licensed deployments](https://jluethe.github.io/patch-these/digests/2026-12-05/#item-litellm-145672) — Act soon / Update:** If you run a LiteLLM proxy with an Enterprise license, update to 1.103.10, 1.104.8, 1.105.6 or 1.106.5 or later, then rotate the master key and provider API keys if the proxy was reachable by untrusted clients.
 
 <!-- END GENERATED EDITION -->
 
