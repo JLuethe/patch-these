@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-04",
   "coverage_end": "2026-12-05",
   "published_at": "2026-12-05T08:25:01Z",
-  "updated_at": "2026-12-06T02:22:41Z",
+  "updated_at": "2026-12-06T04:22:17Z",
   "corrections": [
     {
       "at": "2026-12-05T12:19:01Z",
@@ -42,6 +42,13 @@
       "item_ids": [
         "pipedream-incident-2026-12",
         "litellm-145672"
+      ]
+    },
+    {
+      "at": "2026-12-06T04:22:17Z",
+      "summary": "Added an early signal for a reported Mixpanel security incident: per BleepingComputer, Mixpanel says attackers got in through a flaw in third-party open-source software; recreate export/query credentials and reconnect OAuth apps.",
+      "item_ids": [
+        "mixpanel-incident-2026-12"
       ]
     }
   ],
@@ -1022,6 +1029,77 @@
           "kind": "social_report",
           "url": "https://x.com/ndayland/status/2129398824296911097",
           "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixpanel-incident-2026-12",
+      "product": "Mixpanel (product analytics platform)",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "BleepingComputer reports that Mixpanel published a security update on December 5 saying attackers exploited a vulnerability in third-party open-source software used by its web application to get into its systems this week, affecting a subset of customers. Mixpanel's own status page shows old API secrets, OAuth tokens and service accounts were invalidated and must be recreated.",
+      "cves": [],
+      "affected": "Per the reported Mixpanel statement: a subset of Mixpanel customers, whom Mixpanel says it has notified directly. All Mixpanel users were signed out, project API secrets no longer work for the export and query APIs, and third-party OAuth app connections were revoked.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified from Mixpanel directly: we could not find the security update itself, so this rests on BleepingComputer's December 5 report quoting it. Per that report, Mixpanel says the incident began earlier this week, stemmed from a flaw in third-party open-source software used by its web application, and has been addressed; Mixpanel patched the flaw, blocked the attackers, signed out all users, rotated internal credentials, disabled API-secret authentication for export and query APIs (service accounts only now), revoked third-party OAuth access and purged cached content. Mixpanel's status page separately shows an 'authentication issues affecting query/export endpoints' incident from December 1 to 5 that required customers to create new credentials. This is separate from Mixpanel's November 2025 breach.",
+      "action": "If you use Mixpanel, check for a direct notice from Mixpanel, create new service-account credentials for export or query integrations, reconnect any third-party OAuth apps, and watch for phishing emails asking for credentials or payment.",
+      "gaps": "Mixpanel has not said which software flaw was exploited, how many customers were affected, or what data may have been exposed, and we have not read its statement first-hand.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "mixpanel-bleeping"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://x.com/Dinosn/status/2129405270161826287",
+        "original_published_at": "2026-12-06T02:39:13Z",
+        "first_seen_at": "2026-12-06T04:15:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "mixpanel-bleeping",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+          "label": "BleepingComputer: Mixpanel discloses new security breach impacting customers (December 5, 2026)",
+          "checked_at": "2026-12-06T04:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "mixpanel-status",
+          "kind": "vendor_advisory",
+          "url": "https://www.mixpanelstatus.com/",
+          "label": "Mixpanel status: authentication issues affecting query/export endpoints (resolved December 5, 2026)",
+          "checked_at": "2026-12-06T04:22:17Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "mixpanel-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Dinosn/status/2129405270161826287",
+          "label": "Discussed on X",
           "checked_at": null,
           "supports": [
             "summary"
