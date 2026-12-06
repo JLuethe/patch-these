@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-06.md) · [Structured data](data/2026-12-06.json)
 
-Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 8:26 AM PST.
+Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 10:17 AM PST.
 
 ### Early signals: not yet verified
 
@@ -33,6 +33,7 @@ Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 8:26 AM PST.
 - **[pnpm package manager (v12)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-pnpm) — Act soon / Update:** If you use pnpm 12 with enable-global-virtual-store turned on, update pnpm to 12.10.0 or a later 12.x release (12.26.0 is current) on developer machines and CI runners.
 - **[FireBox popup builder plugin for WordPress](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-firebox-wp-142640) — Act soon / Update:** If your WordPress site uses FireBox, update it to 3.1.18 or later, then check for administrator accounts or changes you do not recognize.
 - **[BN254 elliptic curve (Tornado Cash, RAILGUN, Privacy Pools and other SNARK-based systems)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-bn254-curve-warning) — Act soon / Mitigate:** If you have Tornado Cash deposits, withdraw them calmly over the coming weeks to a wallet you control, and never give your note to anyone; if you run a rollup, bridge or app that verifies BN254 proofs, review your exposure now.
+- **[WooCommerce Multilingual &amp; Multicurrency plugin for WordPress](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-woocommerce-multilingual-141060) — Act soon / Update:** If your WordPress store uses WooCommerce Multilingual &amp; Multicurrency, update it to 5.9.2 or later now.
 
 <!-- END GENERATED EDITION -->
 

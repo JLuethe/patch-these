@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-05",
   "coverage_end": "2026-12-06",
   "published_at": "2026-12-06T08:19:50Z",
-  "updated_at": "2026-12-06T16:26:41Z",
+  "updated_at": "2026-12-06T18:17:56Z",
   "corrections": [
     {
       "at": "2026-12-06T10:21:41Z",
@@ -30,6 +30,13 @@
         "extendthemes-kubio-supply-chain",
         "firebox-wp-142640",
         "bn254-curve-warning"
+      ]
+    },
+    {
+      "at": "2026-12-06T18:17:56Z",
+      "summary": "Added an Act soon item for the WooCommerce Multilingual & Multicurrency unauthenticated code execution flaw (CVE-2026-141060).",
+      "item_ids": [
+        "woocommerce-multilingual-141060"
       ]
     }
   ],
@@ -793,6 +800,112 @@
           "id": "bn254-post-0",
           "kind": "social_report",
           "url": "https://x.com/openwikipedia/status/2129592160114622741",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woocommerce-multilingual-141060",
+      "product": "WooCommerce Multilingual & Multicurrency plugin for WordPress",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Patchstack rates this 9.4 and says an unauthenticated attacker can run code on the site's server, the kind of flaw used in mass-exploit campaigns. A fixed version is available; no exploitation is reported yet.",
+      "cves": [
+        "CVE-2026-141060"
+      ],
+      "affected": "WooCommerce Multilingual & Multicurrency (OnTheGoSystems) before 5.9.2, per Patchstack and the CVE record.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "WooCommerce Multilingual & Multicurrency plugin",
+          "version": "5.9.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-141060"
+          ],
+          "source_ids": [
+            "wcml-patchstack"
+          ]
+        }
+      ],
+      "summary": "Patchstack's advisory, published December 3, 2026, says WooCommerce Multilingual & Multicurrency before 5.9.2 has a code injection flaw that an unauthenticated attacker can use to run their own code on the site's server and take it over. Version 5.9.2 fixes it. The CVE record was published on December 5. CISA KEV does not list the CVE.",
+      "action": "If your WordPress store uses WooCommerce Multilingual & Multicurrency, update it to 5.9.2 or later now.",
+      "gaps": "No exploitation is reported. Patchstack has not published technical details.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141060",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "wcml-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-141060",
+          "score": 9.4,
+          "version": "3.1",
+          "authority": "Patchstack (CNA)",
+          "source_ids": [
+            "wcml-cve-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wcml-patchstack",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/woocommerce-multilingual/vulnerability/wordpress-woocommerce-multilingual-multicurrency-plugin-5-9-2-arbitrary-code-execution-vulnerability",
+          "label": "Patchstack: WooCommerce Multilingual & Multicurrency < 5.9.2 arbitrary code execution (CVE-2026-141060)",
+          "checked_at": "2026-12-06T18:17:56Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wcml-cve-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-141060",
+          "label": "CVE-2026-141060 record",
+          "checked_at": "2026-12-06T18:17:56Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "wcml-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-06T18:17:40Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "wcml-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackerWire/status/2129614344799526929",
           "label": "Posted on X",
           "checked_at": null,
           "supports": [
