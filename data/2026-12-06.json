@@ -4,10 +4,92 @@
   "coverage_start": "2026-12-05",
   "coverage_end": "2026-12-06",
   "published_at": "2026-12-06T08:19:50Z",
-  "updated_at": "2026-12-06T08:19:50Z",
-  "corrections": [],
+  "updated_at": "2026-12-06T10:21:41Z",
+  "corrections": [
+    {
+      "at": "2026-12-06T10:21:41Z",
+      "summary": "Added an early signal for unverified reports of a remote code execution exploit in Source 1 engine games.",
+      "item_ids": [
+        "source-engine-rce-claims-2026-12"
+      ]
+    }
+  ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "source-engine-rce-claims-2026-12",
+      "product": "Valve Source engine games (Team Fortress 2, Portal 2, Garry's Mod, Left 4 Dead, Counter-Strike: Source and others)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Gaming community posts claim a remote code execution exploit affecting Source 1 games is being used on multiplayer servers after the Portal 2 source code leaked. No researcher writeup or Valve statement confirms it, and another community member called the claims unverified rumors, so this stays a watch item; the precaution of avoiding unknown multiplayer servers costs little.",
+      "cves": [],
+      "affected": "Per the posts: Source 1 engine games, multiplayer in particular and Portal 2 most often named. Which games, builds or platforms are actually vulnerable is unconfirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. After the Portal 2 source code reportedly leaked around December 2, 2026, Bluesky posts and a YouTube PSA say a remote code execution exploit for Source 1 games has been found and used in the wild. One post quotes a Discord message saying it could run code on game servers or on a player's own PC when they join a multiplayer server. Another quoted community member says the claims are unverified rumors spread mainly through Discord announcements. We found no Valve statement, CVE or technical writeup.",
+      "action": "If you or your kids play Source engine games such as Team Fortress 2, Portal 2, Garry's Mod or Left 4 Dead, check Valve's and the game's official news before joining community multiplayer servers, and consider staying off them until Valve comments. Keep Steam and the games updated.",
+      "gaps": "No Valve statement, researcher writeup, CVE or confirmed in-the-wild case found as of 02:00 PT December 6, 2026. The claims trace back to Discord messages we cannot link. Affected games and whether single-player is at risk are unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-06T06:18:38Z",
+        "detected_via": "bluesky"
+      },
+      "sources": [
+        {
+          "id": "source-rce-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/eeeeeeeeee000.bsky.social/post/3n3yfevmiok2e",
+          "label": "Discussed on Bluesky (quotes the Discord claim)",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "source-rce-post-1",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/popittart.bsky.social/post/3n3xyrrj6ms2l",
+          "label": "Discussed on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "source-rce-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/eeeeeeeeee000.bsky.social/post/3n3ygogfog22z",
+          "label": "Discussed on Bluesky (quotes a statement calling the claims unverified)",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "gaps"
+          ]
+        },
+        {
+          "id": "source-rce-leak-news",
+          "kind": "researcher_report",
+          "url": "https://www.thefpsreview.com/2026/12/02/portal-2s-full-source-code-has-leaked-and-half-life-2-episode-three-is-haunting-it-again/",
+          "label": "The FPS Review: Portal 2's full source code has leaked (December 2, 2026)",
+          "checked_at": "2026-12-06T10:21:41Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "rongyuan-keyboard-driver-web-macro-injection",
       "product": "RongYuan unified keyboard driver (sold under Akko, Epomaker, MonsGeek, AJAZZ and other brands)",
