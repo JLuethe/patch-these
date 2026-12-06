@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-05",
   "coverage_end": "2026-12-06",
   "published_at": "2026-12-06T08:19:50Z",
-  "updated_at": "2026-12-06T10:21:41Z",
+  "updated_at": "2026-12-06T14:25:54Z",
   "corrections": [
     {
       "at": "2026-12-06T10:21:41Z",
@@ -12,10 +12,87 @@
       "item_ids": [
         "source-engine-rce-claims-2026-12"
       ]
+    },
+    {
+      "at": "2026-12-06T14:25:54Z",
+      "summary": "Added verified Act soon items for the Shibboleth Service Provider OpenSAML flaw (CVE-2026-145755) and the pnpm v12 global virtual store flaw (CVE-2026-145650), an early signal for a claimed public exploit of a Linux eBPF verifier bug with no CVE, and new posts on the Source engine exploit claims.",
+      "item_ids": [
+        "shibboleth-sp-opensaml",
+        "pnpm",
+        "linux-bpf-verifier-untrusted-pointer",
+        "source-engine-rce-claims-2026-12"
+      ]
     }
   ],
-  "featured_item_ids": [],
+  "featured_item_ids": [
+    "shibboleth-sp-opensaml"
+  ],
   "items": [
+    {
+      "id": "linux-bpf-verifier-untrusted-pointer",
+      "product": "Linux kernel (eBPF verifier)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A post says a local privilege escalation in the Linux eBPF verifier, fixed upstream in July 2026 but with no CVE yet, now has a public exploit and likely affects AlmaLinux 10; that is one unconfirmed claim, so this is a check, not a confirmed exposure.",
+      "cves": [],
+      "affected": "Per the post: Linux kernels without the upstream fix \"bpf: Propagate untrusted pointer state in commuted arithmetic\", likely including AlmaLinux 10. Which distribution kernels are affected, and under which settings, is unconfirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A post on X says a Linux local privilege escalation with no CVE assigned has a public proof of concept and a demonstration, that it looks likely to affect AlmaLinux 10, and that the poster has reported it to AlmaLinux. It links the upstream kernel fix, an eBPF verifier change from July 2026 that corrects how pointer state is tracked in some arithmetic. That upstream commit exists. We found no distribution advisory or CVE for it.",
+      "action": "Check whether your Linux servers run a kernel that includes the upstream eBPF verifier fix, and watch your distribution, AlmaLinux and RHEL in particular, for an advisory or kernel update.",
+      "gaps": "Single source. No CVE, no distribution advisory, and no independent confirmation of the exploit; when the proof of concept appeared is unknown. Whether unprivileged users can reach the bug on default distribution settings is not established. The original exploit author was not identified.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/hacker_infra/status/2129566029760410058",
+        "original_published_at": "2026-12-06T13:18:01Z",
+        "first_seen_at": "2026-12-06T14:18:38Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "linux-bpf-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/hacker_infra/status/2129566029760410058",
+          "label": "Posted on X (Japanese)",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "linux-bpf-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/hacker_infra/status/2129573324900679961",
+          "label": "Posted on X (follow-up, says it was reported to AlmaLinux)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "linux-bpf-commit",
+          "kind": "vendor_advisory",
+          "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=cdf19b1b3c01791de074ce282089131026f52261",
+          "label": "Upstream Linux commit cdf19b1b3c01 (bpf: Propagate untrusted pointer state in commuted arithmetic)",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
     {
       "id": "source-engine-rce-claims-2026-12",
       "product": "Valve Source engine games (Team Fortress 2, Portal 2, Garry's Mod, Left 4 Dead, Counter-Strike: Source and others)",
@@ -29,9 +106,9 @@
       "affected": "Per the posts: Source 1 engine games, multiplayer in particular and Portal 2 most often named. Which games, builds or platforms are actually vulnerable is unconfirmed.",
       "fix_status": "unknown",
       "fixes": [],
-      "summary": "Not yet verified. After the Portal 2 source code reportedly leaked around December 2, 2026, Bluesky posts and a YouTube PSA say a remote code execution exploit for Source 1 games has been found and used in the wild. One post quotes a Discord message saying it could run code on game servers or on a player's own PC when they join a multiplayer server. Another quoted community member says the claims are unverified rumors spread mainly through Discord announcements. We found no Valve statement, CVE or technical writeup.",
+      "summary": "Not yet verified. After the Portal 2 source code reportedly leaked around December 2, 2026, Bluesky and X posts and a YouTube PSA say a remote code execution exploit for Source 1 games has been found and used in the wild. One post quotes a Discord message saying it could run code on game servers or on a player's own PC when they join a multiplayer server. Another quoted community member says the claims are unverified rumors spread mainly through Discord announcements. On December 6 a researcher on X said they had reported a different Source engine code execution bug to Valve through HackerOne and that several such exploits now appear to be public. We found no Valve statement, CVE or technical writeup.",
       "action": "If you or your kids play Source engine games such as Team Fortress 2, Portal 2, Garry's Mod or Left 4 Dead, check Valve's and the game's official news before joining community multiplayer servers, and consider staying off them until Valve comments. Keep Steam and the games updated.",
-      "gaps": "No Valve statement, researcher writeup, CVE or confirmed in-the-wild case found as of 02:00 PT December 6, 2026. The claims trace back to Discord messages we cannot link. Affected games and whether single-player is at risk are unknown.",
+      "gaps": "No Valve statement, CVE or confirmed in-the-wild case found as of 06:00 PT December 6, 2026. The claims trace back to Discord messages we cannot link. The researcher's HackerOne report is a separate bug and does not confirm the in-the-wild claims. Affected games and whether single-player is at risk are unknown.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -86,6 +163,28 @@
           "checked_at": "2026-12-06T10:21:41Z",
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "source-rce-post-3",
+          "kind": "social_report",
+          "url": "https://x.com/makemake_kbo/status/2129558750608679088",
+          "label": "Posted on X (researcher says a separate Source engine RCE was reported to Valve via HackerOne)",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "gaps"
+          ]
+        },
+        {
+          "id": "source-rce-post-4",
+          "kind": "social_report",
+          "url": "https://x.com/ggmania/status/2129553902701834700",
+          "label": "Posted on X (lists the games named in the warning)",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
           ]
         }
       ]
@@ -198,6 +297,269 @@
           "kind": "social_report",
           "url": "https://x.com/pbssubhash/status/2129481948364185991",
           "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shibboleth-sp-opensaml",
+      "product": "Shibboleth Service Provider (OpenSAML C++ library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Shibboleth calls this a critical flaw that lets an unauthenticated attacker forge a login session on any site protected by the Service Provider, through an endpoint that is on by default; no exploitation is reported yet, but a fix and a mitigation are both available.",
+      "cves": [
+        "CVE-2026-145755"
+      ],
+      "affected": "OpenSAML C++ library before 3.3.2, as used by the Shibboleth Service Provider (on Windows, Service Provider releases before 3.6.1), per the Shibboleth advisory of November 30, 2026 and the CVE record.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "OpenSAML C++ library",
+          "version": "3.3.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-145755"
+          ],
+          "source_ids": [
+            "shib-secadv-20261130",
+            "shib-opensaml-downloads"
+          ]
+        },
+        {
+          "component": "Shibboleth Service Provider",
+          "version": "3.6.1",
+          "platform": "Windows",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145755"
+          ],
+          "source_ids": [
+            "shib-secadv-20261130",
+            "shib-sp-downloads"
+          ]
+        }
+      ],
+      "summary": "The Shibboleth project's advisory of November 30, 2026 says the Service Provider software combines OpenSAML message processing and security features in a way that accepts forged SAML assertions sent to the SAML 2 Enhanced Client/Proxy (ECP) endpoint, which is enabled by default. The forged messages can appear to come from any trusted identity provider and carry any data, so an attacker without credentials can create a session and get past access controls on protected resources. A similar bug in the SOAP endpoints allows forged messages such as logout requests. The fix is OpenSAML 3.3.2, included in Service Provider 3.6.1 on Windows. CISA KEV does not list the CVE.",
+      "action": "If you run the Shibboleth Service Provider, update the OpenSAML C++ library to 3.3.2 or later (on Windows, Service Provider 3.6.1 or later) and restart shibd; if you cannot patch yet, disable or block inbound ECP as the Shibboleth wiki describes.",
+      "steps": [
+        "Update the OpenSAML library to V3.3.2 or later; on Windows, install Service Provider V3.6.1 or later, which includes it.",
+        "After updating, check that shibd.log at startup reports OpenSAML 3.3.2.",
+        "On Linux, older libsaml packages left installed are not a problem if the shibboleth package itself is new enough, but removing them is a good idea.",
+        "If you cannot patch right away, mitigate by disabling or blocking inbound support for the ECP profile, following the Shibboleth wiki page linked from the advisory."
+      ],
+      "gaps": "No exploitation is reported. Which Linux distribution packages already carry OpenSAML 3.3.2 was not checked. The CVE record was published on December 6, six days after the vendor advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145755",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "shib-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145755",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "MITRE (CNA)",
+          "source_ids": [
+            "shib-cve-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "shib-secadv-20261130",
+          "kind": "vendor_advisory",
+          "url": "https://shibboleth.net/community/advisories/secadv_20261130.txt",
+          "label": "Shibboleth Service Provider Security Advisory, 30 November 2026",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "shib-opensaml-downloads",
+          "kind": "vendor_advisory",
+          "url": "https://shibboleth.net/downloads/c++-opensaml/",
+          "label": "Shibboleth downloads: OpenSAML C++ releases (3.3.2 newest, Nov 30, 2026)",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "shib-sp-downloads",
+          "kind": "vendor_advisory",
+          "url": "https://shibboleth.net/downloads/service-provider/",
+          "label": "Shibboleth downloads: Service Provider releases (3.6.1 newest stable, Nov 30, 2026)",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "shib-cve-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145755",
+          "label": "CVE-2026-145755 record",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "shib-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "shib-post-0",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/patchthecve.bsky.social/post/3n3yur6hw5k2k",
+          "label": "Posted on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pnpm",
+      "product": "pnpm package manager (v12)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "A malicious dependency, even a transitive one, can write files outside pnpm's store at install time on projects that turned on the global virtual store, which can lead to code execution through files such as git hooks; a fixed release has been out since November 20 and no exploitation is reported.",
+      "cves": [
+        "CVE-2026-145650"
+      ],
+      "affected": "pnpm 12.0.0 up to but not including 12.10.0, when enable-global-virtual-store is enabled and an install resolves dependencies (no or stale lockfile, pnpm add, pnpm update), per GHSA-jg5c-8mvg-5wph and the CVE record.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "pnpm (npm package)",
+          "version": "12.10.0",
+          "platform": null,
+          "branch": "12.x",
+          "cves": [
+            "CVE-2026-145650"
+          ],
+          "source_ids": [
+            "pnpm-ghsa"
+          ]
+        }
+      ],
+      "summary": "pnpm's advisory GHSA-jg5c-8mvg-5wph, published November 20, 2026, says pnpm v12 copies a dependency's manifest version string into the global virtual store path without checking it, so a crafted dependency can make a fresh or resolving install write and overwrite files outside the store. The CVE record, published December 6, says attackers could overwrite files such as git hooks to get code execution. It applies only when enable-global-virtual-store is turned on. pnpm 12.10.0 fixes it, and the newest release on npm is 12.26.0. CISA KEV does not list the CVE.",
+      "action": "If you use pnpm 12 with enable-global-virtual-store turned on, update pnpm to 12.10.0 or a later 12.x release (12.26.0 is current) on developer machines and CI runners.",
+      "gaps": "No exploitation is reported. pnpm 10 and 11 are not listed as affected in the advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145650",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "pnpm-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145650",
+          "score": 10.0,
+          "version": "4.0",
+          "authority": "VulnCheck (CNA)",
+          "source_ids": [
+            "pnpm-cve-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pnpm-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pnpm/pnpm/security/advisories/GHSA-jg5c-8mvg-5wph",
+          "label": "pnpm advisory GHSA-jg5c-8mvg-5wph",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "pnpm-npm-registry",
+          "kind": "vendor_advisory",
+          "url": "https://registry.npmjs.org/-/package/pnpm/dist-tags",
+          "label": "npm registry: pnpm release tags (latest 12.26.0)",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "pnpm-cve-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145650",
+          "label": "CVE-2026-145650 record",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "pnpm-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "pnpm-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/vuln_tracker/status/2129566527758426415",
+          "label": "Posted on X",
           "checked_at": null,
           "supports": [
             "summary"

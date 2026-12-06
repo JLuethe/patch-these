@@ -13,10 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-06.md) · [Structured data](data/2026-12-06.json)
 
-Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 2:21 AM PST.
+Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 6:25 AM PST.
 
 ### Early signals: not yet verified
 
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Linux kernel (eBPF verifier)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-linux-bpf-verifier-untrusted-pointer):** Check whether your Linux servers run a kernel that includes the upstream eBPF verifier fix, and watch your distribution, AlmaLinux and RHEL in particular, for an advisory or kernel update. Source: [Posted on X (Japanese)](https://x.com/hacker_infra/status/2129566029760410058) · [Posted on X (follow-up, says it was reported to AlmaLinux)](https://x.com/hacker_infra/status/2129573324900679961).
 - **Not yet verified. Independence unconfirmed. Exploitation report. [Valve Source engine games (Team Fortress 2, Portal 2, Garry's Mod, Left 4 Dead, Counter-Strike: Source and others)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-source-engine-rce-claims-2026-12):** If you or your kids play Source engine games such as Team Fortress 2, Portal 2, Garry's Mod or Left 4 Dead, check Valve's and the game's official news before joining community multiplayer servers, and consider staying off them until Valve comments. Keep Steam and the games updated. Source: [Discussed on Bluesky (quotes the Discord claim)](https://bsky.app/profile/eeeeeeeeee000.bsky.social/post/3n3yfevmiok2e) · [Discussed on Bluesky](https://bsky.app/profile/popittart.bsky.social/post/3n3xyrrj6ms2l).
 - **Not yet verified. Independence unconfirmed. New report. [RongYuan unified keyboard driver (sold under Akko, Epomaker, MonsGeek, AJAZZ and other brands)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-rongyuan-keyboard-driver-web-macro-injection):** Check whether a RongYuan-based keyboard driver (Akko, Epomaker, MonsGeek, AJAZZ and similar) runs in your system tray; if it does, quit it after setting up the keyboard, turn off its auto-start, and review stored macros for anything you did not create. Keep your browser's local network access setting on Ask or Block, and watch for a driver update from your keyboard brand. Source: [Netsec101: RongYuan keyboard driver lets web pages rewrite macros, researcher says (December 6, 2026)](https://netsec101.com/2026/12/06/rongyuan-keyboard-driver-cswsh-macro-injection/) · [Discussed on X](https://x.com/Netsec101Com/status/2129483619840451044).
 - **Not yet verified. Independence unconfirmed. Exploitation report. [iPhone and Android: UltraMob spyware ("MySupport" app, "Smart Scan" APK)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-ultramob-ios-spyware-2026-12):** Check that your iPhone runs the latest iOS release and that an app called MySupport is not installed. On Android, check for an app called Smart Scan and never turn off Google Play Protect or sideload an app because a support page tells you to. Source: [The Hacker News: Commercial iPhone spyware UltraMob went undetected on Apple's App Store for six months (December 5, 2026)](https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html) · [Discussed on X](https://x.com/pbssubhash/status/2129481948364185991).
@@ -27,7 +28,8 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
-No items for this audience in this edition.
+- **[Shibboleth Service Provider (OpenSAML C++ library)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-shibboleth-sp-opensaml) — Act soon / Update:** If you run the Shibboleth Service Provider, update the OpenSAML C++ library to 3.3.2 or later (on Windows, Service Provider 3.6.1 or later) and restart shibd; if you cannot patch yet, disable or block inbound ECP as the Shibboleth wiki describes.
+- **[pnpm package manager (v12)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-pnpm) — Act soon / Update:** If you use pnpm 12 with enable-global-virtual-store turned on, update pnpm to 12.10.0 or a later 12.x release (12.26.0 is current) on developer machines and CI runners.
 
 <!-- END GENERATED EDITION -->
 
