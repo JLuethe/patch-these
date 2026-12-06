@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-05",
   "coverage_end": "2026-12-06",
   "published_at": "2026-12-06T08:19:50Z",
-  "updated_at": "2026-12-06T14:25:54Z",
+  "updated_at": "2026-12-06T16:26:41Z",
   "corrections": [
     {
       "at": "2026-12-06T10:21:41Z",
@@ -22,9 +22,19 @@
         "linux-bpf-verifier-untrusted-pointer",
         "source-engine-rce-claims-2026-12"
       ]
+    },
+    {
+      "at": "2026-12-06T16:26:41Z",
+      "summary": "Added an Act now item for the ExtendThemes/Kubio WordPress supply chain compromise, and Act soon items for the FireBox WordPress plugin admin takeover flaw (CVE-2026-142640) and the Ethereum Foundation's BN254 curve warning.",
+      "item_ids": [
+        "extendthemes-kubio-supply-chain",
+        "firebox-wp-142640",
+        "bn254-curve-warning"
+      ]
     }
   ],
   "featured_item_ids": [
+    "extendthemes-kubio-supply-chain",
     "shibboleth-sp-opensaml"
   ],
   "items": [
@@ -559,6 +569,230 @@
           "id": "pnpm-post-0",
           "kind": "social_report",
           "url": "https://x.com/vuln_tracker/status/2129566527758426415",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extendthemes-kubio-supply-chain",
+      "product": "Kubio AI Page Builder and other ExtendThemes WordPress plugins",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "priority_reason": "Wordfence confirmed live attacks on December 6: poisoned vendor notification feeds ran attacker JavaScript in wp-admin through Kubio (80,000+ installs), creating visible and hidden administrator accounts. The plugins are closed on WordPress.org and a downloadable fix is not available yet.",
+      "cves": [],
+      "affected": "Kubio AI Page Builder 2.9.5 and earlier (payload seen executing), and Colibri Page Builder 1.0.392, Mesmerize Companion 1.6.179, One Page Express Companion 1.6.55, Materialis Companion 1.3.61, SiteLeads 1.3.0, iConvert Email Marketer 1.2.1, iConvert Promoter 1.3.0 and earlier (same unescaped notification handling), per Wordfence.",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "Wordfence reports an active supply chain compromise of the WordPress vendor ExtendThemes. Attackers did not change plugin code; they took control of the vendor's remote notification feeds, which the plugins show as dashboard notices without escaping them. When an administrator opened wp-admin on a site running Kubio, the injected script created rogue administrator accounts, installed a fake plugin named WP Object Cache Extension, added a hidden administrator through a must-use plugin, and sent the credentials to the attackers. Wordfence saw the payload run only through Kubio; the four older plugins fetched it but did not display it in tests, though their handling is also vulnerable. WordPress.org closed all eight plugins on December 6 and committed a Kubio fix (2.9.5.1), which is not downloadable while the plugin is closed. No CVE is assigned yet.",
+      "action": "If you run Kubio or another ExtendThemes plugin, check now for administrator accounts you do not recognize (including in the database, since one is hidden), the wp-object-cache-ext plugin folder and unexpected must-use plugins; block or deactivate the plugin until a fixed version can be downloaded.",
+      "steps": [
+        "Review administrator accounts, and also check the wp_users and wp_usermeta tables directly, because the hidden account does not show in the WordPress user list and its registration date is backdated.",
+        "Look for a wp-content/plugins/wp-object-cache-ext folder (even if inactive) and unexpected files in wp-content/mu-plugins.",
+        "Until a fixed version is downloadable, block the plugin's notification feed requests as Wordfence describes, or temporarily deactivate the plugin.",
+        "If you find signs of compromise, treat the site as compromised: have the rogue accounts, fake plugin and must-use plugin removed by someone qualified, then rotate all administrator passwords, end active sessions and regenerate the security keys and salts in wp-config.php.",
+        "Use the indicators in the Wordfence post to check transients and server logs."
+      ],
+      "gaps": "How the attackers took over the feeds is not known, and removal of the malicious notices from the vendor feeds was not confirmed when Wordfence published. Fixed versions for the plugins other than Kubio were not confirmed. No CVE is assigned yet.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "kubio-wordfence"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "kubio-wordfence",
+          "kind": "researcher_report",
+          "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/",
+          "label": "Wordfence: Supply Chain Compromise in ExtendThemes Ecosystem via Poisoned Notification Feeds (Dec 6, 2026)",
+          "checked_at": "2026-12-06T16:26:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "kubio-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/DFIR_Radar/status/2129592361797787858",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firebox-wp-142640",
+      "product": "FireBox popup builder plugin for WordPress",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Wordfence rates this 9.8: an unauthenticated attacker can take over an administrator account on any site running FireBox 3.1.17 or earlier. A fix has been out since the December 4 disclosure; one post says Patchstack marks it as exploited, which we could not confirm.",
+      "cves": [
+        "CVE-2026-142640"
+      ],
+      "affected": "FireBox – WooCommerce Popup Builder, Exit Intent Popup, Email Optin & Cart Abandonment plugin, all versions up to and including 3.1.17, per Wordfence.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "FireBox WordPress plugin",
+          "version": "3.1.18",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-142640"
+          ],
+          "source_ids": [
+            "firebox-wordfence"
+          ]
+        }
+      ],
+      "summary": "Wordfence says the FireBox plugin's navigation menu shortcode passes an attacker-supplied value on to WordPress without checking it, which lets an unauthenticated attacker take over an administrator account. It affects all versions through 3.1.17 and was published on December 4, 2026. Version 3.1.18 fixes it. CISA KEV does not list the CVE.",
+      "action": "If your WordPress site uses FireBox, update it to 3.1.18 or later, then check for administrator accounts or changes you do not recognize.",
+      "gaps": "A post says Patchstack marks the flaw as known to be exploited; Patchstack's public FireBox page did not show that when checked, so exploitation is unconfirmed. Install count was not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142640",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "firebox-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142640",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Wordfence (CNA)",
+          "source_ids": [
+            "firebox-wordfence"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "firebox-wordfence",
+          "kind": "researcher_report",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/firebox/firebox-3117-unauthenticated-privilege-escalation-via-administrator-account-takeover",
+          "label": "Wordfence Intelligence: FireBox <= 3.1.17 unauthenticated privilege escalation (CVE-2026-142640)",
+          "checked_at": "2026-12-06T16:26:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "firebox-patchstack",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/firebox",
+          "label": "Patchstack: FireBox vulnerability history",
+          "checked_at": "2026-12-06T16:26:41Z",
+          "supports": [
+            "gaps"
+          ]
+        },
+        {
+          "id": "firebox-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-06T14:24:06Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "firebox-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/EverThreadLive/status/2129608466125775090",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "gaps",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bn254-curve-warning",
+      "product": "BN254 elliptic curve (Tornado Cash, RAILGUN, Privacy Pools and other SNARK-based systems)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "priority_reason": "The Ethereum Foundation says BN254 should now be treated as insecure even against ordinary (non-quantum) attackers, and recommends that Tornado Cash users withdraw their funds in the coming weeks.",
+      "cves": [],
+      "affected": "Systems that rely on BN254 proofs, including Tornado Cash, RAILGUN, Privacy Pools and some rollups, bridges and applications on any chain. Ethereum L1 and ETH or tokens in ordinary wallets are not affected, per the Ethereum Foundation.",
+      "fix_status": "not_applicable",
+      "fixes": [],
+      "summary": "In a December 6, 2026 security warning, the Ethereum Foundation says BN254, the elliptic curve behind Tornado Cash and many other SNARK-based systems, should be treated as insecure, including against classical attackers. Ethereum itself is not at risk, and ordinary wallets need no action. Tornado Cash users are advised to withdraw calmly over the coming weeks, one transaction per deposit, to a wallet they control. Users of RAILGUN, Privacy Pools and similar tools should follow those projects' guidance, and rollups, bridges and apps that use BN254 proofs should re-examine their defenses.",
+      "action": "If you have Tornado Cash deposits, withdraw them calmly over the coming weeks to a wallet you control, and never give your note to anyone; if you run a rollup, bridge or app that verifies BN254 proofs, review your exposure now.",
+      "steps": [
+        "Tornado Cash users: withdraw each deposit to a wallet you control, using a fresh address per withdrawal for better privacy.",
+        "Never share your Tornado Cash note, and only enter it into an interface you trust; expect fake sites and fake recovery services.",
+        "RAILGUN, Privacy Pools and other BN254-based privacy tools: follow the guidance those projects publish.",
+        "Rollup, bridge and application operators: review where you rely on BN254 proofs and your defense in depth."
+      ],
+      "gaps": "The Ethereum Foundation post does not give a timeline for a practical attack. Guidance from RAILGUN, Privacy Pools and affected rollups was not checked this run.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "bn254-ef-blog",
+          "kind": "vendor_advisory",
+          "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+          "label": "Ethereum Foundation: A security warning about the BN254 curve (Dec 6, 2026)",
+          "checked_at": "2026-12-06T16:26:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bn254-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/openwikipedia/status/2129592160114622741",
           "label": "Posted on X",
           "checked_at": null,
           "supports": [
