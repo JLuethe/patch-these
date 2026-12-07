@@ -13,17 +13,19 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-07.md) · [Structured data](data/2026-12-07.json)
 
-Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 8:01 AM PST.
+Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 8:23 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. New report. [Telegram apps (iOS, Android, desktop)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-telegram-voice-message-rce-2026-12):** Check that Telegram is updated to the newest version from your app store or telegram.org on every phone and computer you use it on, and watch for Telegram's own confirmation of the fix. Until you have updated, don't play voice or audio messages from people you don't know. Source: [Kirill Firsov on X: Telegram RCE disclosure](https://x.com/k_firsov/status/2129867812432732298) · [Kirill Firsov on X: reported to Telegram, fix shipped](https://x.com/k_firsov/status/2129867818325975220).
+- **Not yet verified. Independence unconfirmed. Exploitation report. [HashiCorp release pipeline (Vault, Packer, Consul, Terraform AWS/Google/Azure/HCP providers)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-hashicorp-ci-credential-theft-2026-12):** Pin HashiCorp tool and Terraform provider versions and turn off automatic upgrades until HashiCorp confirms the credentials are rotated. Check any new release against a second source before installing, and don't copy install commands from developer.hashicorp.com without checking them. Watch HashiCorp's security bulletins. Source: [Aikido Security: Stolen HashiCorp release keys](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) · [Aikido Security on X](https://x.com/AikidoSecurity/status/2129867471049949671).
 - **Not yet verified. Single source. New report. [React (server-side packages)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-react-server-rce-claim-2026-12):** If you render React on the server, keep React packages on the latest release and watch the React blog and GitHub security advisories for a fix. Source: [Serkan Ozal (IronBee) on X](https://x.com/serkan_ozal/status/2129938042458710279).
 
 ### For everyone
 
 - **[TeamViewer clients (Full Client, Host, QuickSupport, Portable, mobile apps)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-teamviewer-tv-2026-1017) — Act now / Update:** Update every TeamViewer app on your computers, phones and servers now: desktop clients to 15.84.7 (15.64.12 on Windows 7 and 8), and mobile apps through the app store. If you can't update a device right away, stop the TeamViewer app and service on it until you can. Version 13.2 and 14.7 clients need their own fixed builds; see the bulletin.
 - **[7-Zip](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-7zip-125742) — Act soon / Update:** Install 7-Zip 26.06 or later from 7-zip.org on every computer that has it; it does not update itself. Apps that bundle 7-Zip code need their own updates.
+- **[D-Link DCS-6501LH camera](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-dlink-dcs-6501lh-145890) — Act soon / Mitigate:** If you have a DCS-6501LH, make sure its RTSP and streaming ports are not reachable from the internet (no port forwarding or UPnP), keep it on a separate network if you can, and check D-Link's support page for firmware or end-of-life notices. Consider replacing it if no fix arrives.
 
 ### For app and server owners
 
@@ -32,6 +34,7 @@ Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 8:01 AM PST.
 - **[Tigera Calico, Calico Enterprise and Calico Cloud (Kubernetes networking)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-calico-flexvol-129109) — Act soon / Update:** Upgrade Calico to 3.32.4 or 3.33.1, Calico Enterprise to 3.22.9 or 3.23.4, or Calico Cloud to 24.1.2. Until then, enforce the Pod Security Standards restricted profile on namespaces where untrusted users can create pods.
 - **[Mogh Tech Komodo and Komodo Periphery (self-hosted Docker management)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-komodo-133538-133539) — Act soon / Update:** If you run Komodo, set your own token signing secret (or leave it empty so Komodo generates a random one) and restart. Move any Periphery v1 agents to v2. Keep Komodo and Periphery ports off the internet.
 - **[MySQL Server (Oracle and Ubuntu packages)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-mysql-oracle-cspu-2026-11) — Act soon / Update:** Update MySQL Server to 8.4.13.1 or 9.7.4.1 or later on those branches, or install your distribution's fixed package (on Ubuntu, apply USN-9532-1). For MySQL 26.10 and MySQL Cluster, follow Oracle's MySQL patch availability document from the advisory. Until patched, keep MySQL ports reachable only from trusted application hosts.
+- **[Apereo CAS (single sign-on server)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-apereo-cas-spel-llm-campaign) — Act soon / Update:** Update Apereo CAS to 7.3.8.3 or later. Limit outbound network access from CAS servers and watch for unexpected processes started by the CAS Java process. If you ran an older version exposed to the internet, check for signs of compromise using CrowdStrike's indicators.
 
 <!-- END GENERATED EDITION -->
 

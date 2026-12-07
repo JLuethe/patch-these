@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-06",
   "coverage_end": "2026-12-07",
   "published_at": "2026-12-07T10:20:58Z",
-  "updated_at": "2026-12-07T16:01:41Z",
+  "updated_at": "2026-12-07T16:23:51Z",
   "corrections": [
     {
       "at": "2026-12-07T12:17:45Z",
@@ -28,6 +28,15 @@
       "summary": "Added an Act soon item for MySQL Server: Oracle's November 2026 Critical Security Patch Update (MySQL 8.4.13.1 and 9.7.4.1; Ubuntu USN-9532-1), led by CVE-2026-114952 (CVSS 9.1, unauthenticated network access).",
       "item_ids": [
         "mysql-oracle-cspu-2026-11"
+      ]
+    },
+    {
+      "at": "2026-12-07T16:23:51Z",
+      "summary": "Added an Act soon early signal for reported theft of HashiCorp release-signing credentials from its CI (Aikido Security), an Act soon item for Apereo CAS after CrowdStrike reported exploitation of a no-CVE injection flaw (update to 7.3.8.3), and an Act soon item for four unpatched D-Link DCS-6501LH camera flaws.",
+      "item_ids": [
+        "hashicorp-ci-credential-theft-2026-12",
+        "apereo-cas-spel-llm-campaign",
+        "dlink-dcs-6501lh-145890"
       ]
     }
   ],
@@ -1213,6 +1222,280 @@
           "checked_at": "2026-12-07T16:01:12Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hashicorp-ci-credential-theft-2026-12",
+      "product": "HashiCorp release pipeline (Vault, Packer, Consul, Terraform AWS/Google/Azure/HCP providers)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A security firm reports that attackers took HashiCorp's release-signing and publishing credentials from its CI system. No tampered release has been found, but those credentials are what someone would need to ship a malicious Vault or Terraform provider release. HashiCorp has not confirmed or said the credentials are rotated.",
+      "cves": [],
+      "affected": "Per Aikido Security: CI/CD secrets left at least the hashicorp/vault, packer, dev-portal and terraform-provider-aws, -google and -azurerm repositories (very likely terraform-provider-hcp too). No malicious code was found in any release, release branch, default branch or developer-site deploy.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Aikido Security reported on December 7 that on December 5 two HashiCorp bot accounts pushed branches to 12 hashicorp GitHub repositories with workflows and tests that stole CI/CD secrets. It says the stolen credentials appear to include release keys, credentials for HashiCorp's Signore signing service, an Artifactory token, a Terraform Registry sync token, GitHub tokens and a Vercel token for developer.hashicorp.com. The Register and others reported the same, citing Aikido.",
+      "action": "Pin HashiCorp tool and Terraform provider versions and turn off automatic upgrades until HashiCorp confirms the credentials are rotated. Check any new release against a second source before installing, and don't copy install commands from developer.hashicorp.com without checking them. Watch HashiCorp's security bulletins.",
+      "gaps": "No HashiCorp statement yet. Details come from one research firm. Which signing keys were exposed and whether any release was signed with them is unknown.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "hc-aikido"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://x.com/AikidoSecurity/status/2129867471049949671",
+        "original_published_at": "2026-12-07T09:15:50Z",
+        "first_seen_at": "2026-12-07T16:18:07Z",
+        "detected_via": "x:watchlist2"
+      },
+      "sources": [
+        {
+          "id": "hc-aikido",
+          "kind": "researcher_report",
+          "url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+          "label": "Aikido Security: Stolen HashiCorp release keys",
+          "checked_at": "2026-12-07T16:23:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "hc-aikido-x",
+          "kind": "social_report",
+          "url": "https://x.com/AikidoSecurity/status/2129867471049949671",
+          "label": "Aikido Security on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "hc-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/Dinosn/status/2129952725697986818",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apereo-cas-spel-llm-campaign",
+      "product": "Apereo CAS (single sign-on server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CrowdStrike says an attacker broke into three Apereo CAS single sign-on servers in October through an unauthenticated injection flaw that has no CVE, so scanners won't flag it. SSO servers hold the keys to everything behind them.",
+      "cves": [],
+      "affected": "Apereo CAS versions before 7.3.8.3, per CrowdStrike's recommendation. Apereo's own affected-version list was not checked.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Apereo CAS",
+          "version": "7.3.8.3",
+          "platform": null,
+          "branch": "7.3",
+          "cves": [],
+          "source_ids": [
+            "cas-crowdstrike"
+          ]
+        }
+      ],
+      "summary": "CrowdStrike reported on December 7 that between October 4 and 9 an unknown attacker, helped by an LLM agent, compromised three Apereo CAS deployments. The likely way in was an unauthenticated Spring Expression Language injection flaw with no CVE. Follow-on activity included credential theft and attempted lateral movement, plus a failed attempt to escape a container with a Linux kernel bug.",
+      "action": "Update Apereo CAS to 7.3.8.3 or later. Limit outbound network access from CAS servers and watch for unexpected processes started by the CAS Java process. If you ran an older version exposed to the internet, check for signs of compromise using CrowdStrike's indicators.",
+      "gaps": "No CVE. Apereo's own advisory for this flaw and its affected versions were not checked. Exploitation details come from one vendor report.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cas-crowdstrike"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-07T16:17:55Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cas-crowdstrike",
+          "kind": "researcher_report",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+          "label": "CrowdStrike: LLM-assisted campaign against Apereo CAS",
+          "checked_at": "2026-12-07T16:23:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cas-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/redsolpl/status/2129970161604276589",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dcs-6501lh-145890",
+      "product": "D-Link DCS-6501LH camera",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "priority_reason": "Four critical flaws in the camera's video streaming services can be triggered over the network without a password, public exploit details exist according to VulDB, and D-Link has not published a fix.",
+      "cves": [
+        "CVE-2026-145890",
+        "CVE-2026-145892",
+        "CVE-2026-145893",
+        "CVE-2026-145894"
+      ],
+      "affected": "D-Link DCS-6501LH firmware 3.03.02 (RTSP server and mydlink StreamProxy).",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "VulDB published CVE-2026-145890, -145892, -145893 and -145894 on December 7: memory-safety flaws in the RTSP server and mydlink StreamProxy of the D-Link DCS-6501LH that a remote attacker can trigger without logging in. VulDB says exploit details are public. One analysis on X says only crashes and memory leaks have been shown so far, not code execution. No attacks have been reported and CISA KEV does not list them.",
+      "action": "If you have a DCS-6501LH, make sure its RTSP and streaming ports are not reachable from the internet (no port forwarding or UPnP), keep it on a separate network if you can, and check D-Link's support page for firmware or end-of-life notices. Consider replacing it if no fix arrives.",
+      "gaps": "No D-Link advisory was found, and it is unknown whether the model is still supported. Scores come from VulDB.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145890",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145892",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145893",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145894",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145890",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145892",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145893",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145894",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dl-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145893",
+          "label": "CVE-2026-145890/145892/145893/145894 records (VulDB CNA)",
+          "checked_at": "2026-12-07T16:23:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "dl-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-07T16:23:51Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "dl-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2129938874734452976",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
