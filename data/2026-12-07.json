@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-06",
   "coverage_end": "2026-12-07",
   "published_at": "2026-12-07T10:20:58Z",
-  "updated_at": "2026-12-07T16:23:51Z",
+  "updated_at": "2026-12-07T18:19:35Z",
   "corrections": [
     {
       "at": "2026-12-07T12:17:45Z",
@@ -37,6 +37,13 @@
         "hashicorp-ci-credential-theft-2026-12",
         "apereo-cas-spel-llm-campaign",
         "dlink-dcs-6501lh-145890"
+      ]
+    },
+    {
+      "at": "2026-12-07T18:19:35Z",
+      "summary": "Added an Act soon item for two unauthenticated remote code execution flaws in Progress WhatsUp Gold fixed in 26.1.0.",
+      "item_ids": [
+        "whatsup-gold-124048-124049"
       ]
     }
   ],
@@ -1492,6 +1499,131 @@
           "id": "dl-post-0",
           "kind": "social_report",
           "url": "https://x.com/EnclaveRadar/status/2129938874734452976",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whatsup-gold-124048-124049",
+      "product": "Progress WhatsUp Gold",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Two flaws let anyone who can reach a WhatsUp Gold server run code on it without logging in. WhatsUp Gold has been a popular attack target in past years, and a network monitoring server usually holds credentials for many other devices. No attacks are reported yet.",
+      "cves": [
+        "CVE-2026-124048",
+        "CVE-2026-124049"
+      ],
+      "affected": "WhatsUp Gold versions before 26.1.0 (the bulletin's header also says \"2026.1.0 and below\"; the CVE records and release notes give 26.1.0 as the fix).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "WhatsUp Gold",
+          "version": "26.1.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-124048",
+            "CVE-2026-124049"
+          ],
+          "source_ids": [
+            "wug-bulletin"
+          ]
+        }
+      ],
+      "summary": "Progress published a December 2026 WhatsUp Gold security bulletin with about 15 fixes. The two most serious are an unauthenticated insecure-deserialization flaw in a backup service (CVE-2026-124048, CVSS 9.8) and an unauthenticated remote code execution flaw in a WCF service (CVE-2026-124049, CVSS 8.0). The rest are cross-site scripting, missing authorization and SQL injection issues.",
+      "action": "Upgrade WhatsUp Gold to 26.1.0. Until then, make sure the server is not reachable from the internet and limit access to its network services to admin hosts. If your version is out of support, move to a supported release.",
+      "gaps": "The bulletin's header says 2026.1.0 and below are affected, while the CVE records say versions before 26.1.0; check the build number after upgrading. No exploitation reports were found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-124048",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "wug-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124049",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "wug-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-124048",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Progress (CNA)",
+          "source_ids": [
+            "wug-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-124049",
+          "score": 8,
+          "version": "3.1",
+          "authority": "Progress (CNA)",
+          "source_ids": [
+            "wug-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wug-bulletin",
+          "kind": "vendor_advisory",
+          "url": "https://community.progress.com/s/article/WhatsUp-Gold-Security-Bulletin-December-2026",
+          "label": "Progress: WhatsUp Gold Security Bulletin, December 2026",
+          "checked_at": "2026-12-07T18:19:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "gaps"
+          ]
+        },
+        {
+          "id": "wug-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-124048",
+          "label": "CVE-2026-124048 and CVE-2026-124049 records (Progress CNA)",
+          "checked_at": "2026-12-07T18:19:35Z",
+          "supports": [
+            "cvss",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wug-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-07T18:19:35Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "wug-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ParameterWatch/status/2130000723526221955",
           "label": "Posted on X",
           "checked_at": null,
           "supports": [

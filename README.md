@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-07.md) · [Structured data](data/2026-12-07.json)
 
-Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 8:23 AM PST.
+Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 10:19 AM PST.
 
 ### Early signals: not yet verified
 
@@ -35,6 +35,7 @@ Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 8:23 AM PST.
 - **[Mogh Tech Komodo and Komodo Periphery (self-hosted Docker management)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-komodo-133538-133539) — Act soon / Update:** If you run Komodo, set your own token signing secret (or leave it empty so Komodo generates a random one) and restart. Move any Periphery v1 agents to v2. Keep Komodo and Periphery ports off the internet.
 - **[MySQL Server (Oracle and Ubuntu packages)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-mysql-oracle-cspu-2026-11) — Act soon / Update:** Update MySQL Server to 8.4.13.1 or 9.7.4.1 or later on those branches, or install your distribution's fixed package (on Ubuntu, apply USN-9532-1). For MySQL 26.10 and MySQL Cluster, follow Oracle's MySQL patch availability document from the advisory. Until patched, keep MySQL ports reachable only from trusted application hosts.
 - **[Apereo CAS (single sign-on server)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-apereo-cas-spel-llm-campaign) — Act soon / Update:** Update Apereo CAS to 7.3.8.3 or later. Limit outbound network access from CAS servers and watch for unexpected processes started by the CAS Java process. If you ran an older version exposed to the internet, check for signs of compromise using CrowdStrike's indicators.
+- **[Progress WhatsUp Gold](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-whatsup-gold-124048-124049) — Act soon / Update:** Upgrade WhatsUp Gold to 26.1.0. Until then, make sure the server is not reachable from the internet and limit access to its network services to admin hosts. If your version is out of support, move to a supported release.
 
 <!-- END GENERATED EDITION -->
 
