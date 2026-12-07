@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-07.md) · [Structured data](data/2026-12-07.json)
 
-Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 2:20 AM PST.
+Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 4:17 AM PST.
 
 ### Early signals: not yet verified
 
@@ -21,10 +21,11 @@ Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 2:20 AM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[TeamViewer clients (Full Client, Host, QuickSupport, Portable, mobile apps)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-teamviewer-tv-2026-1017) — Act now / Update:** Update every TeamViewer app on your computers, phones and servers now: desktop clients to 15.84.7 (15.64.12 on Windows 7 and 8), and mobile apps through the app store. If you can't update a device right away, stop the TeamViewer app and service on it until you can. Version 13.2 and 14.7 clients need their own fixed builds; see the bulletin.
 
 ### For app and server owners
 
+- **[TeamViewer clients (Full Client, Host, QuickSupport, Portable, mobile apps)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-teamviewer-tv-2026-1017) — Act now / Update:** Update every TeamViewer app on your computers, phones and servers now: desktop clients to 15.84.7 (15.64.12 on Windows 7 and 8), and mobile apps through the app store. If you can't update a device right away, stop the TeamViewer app and service on it until you can. Version 13.2 and 14.7 clients need their own fixed builds; see the bulletin.
 - **[ONLYOFFICE Workspace (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-onlyoffice-workspace-142118-142119) — Act soon / Update:** If you host ONLYOFFICE Workspace, update it to 12.9.0 or later. If you can't update right away, keep the Workspace portal off the public internet.
 
 <!-- END GENERATED EDITION -->
