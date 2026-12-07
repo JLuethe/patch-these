@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-06.md) · [Structured data](data/2026-12-06.json)
 
-Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 4:19 PM PST.
+Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 6:28 PM PST.
 
 ### Early signals: not yet verified
 
@@ -30,6 +30,7 @@ Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 4:19 PM PST.
 
 ### For app and server owners
 
+- **[Microsoft Exchange Server Subscription Edition](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-exchange-se-145693) — Act now / Mitigate:** Make sure the Exchange Emergency Mitigation (EM) Service is enabled on Exchange SE servers running the June 2026 update or later, and confirm the mitigation is applied with the Exchange Health Checker. If you can't use the EM Service, apply the mitigation manually with Microsoft's Exchange on-premises Mitigation Tool (EOMT), as Microsoft's advisory describes. Have users stop opening Outlook on the web in Internet Explorer or Edge IE mode, which the mitigation does not protect. Install the permanent update when Microsoft releases it.
 - **[Kubio AI Page Builder and other ExtendThemes WordPress plugins](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-extendthemes-kubio-supply-chain) — Act now / Check applicability:** If you run Kubio or another ExtendThemes plugin, check now for administrator accounts you do not recognize (including in the database, since one is hidden), the wp-object-cache-ext plugin folder and unexpected must-use plugins; block or deactivate the plugin until a fixed version can be downloaded.
 - **[Shibboleth Service Provider (OpenSAML C++ library)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-shibboleth-sp-opensaml) — Act soon / Update:** If you run the Shibboleth Service Provider, update the OpenSAML C++ library to 3.3.2 or later (on Windows, Service Provider 3.6.1 or later) and restart shibd; if you cannot patch yet, disable or block inbound ECP as the Shibboleth wiki describes.
 - **[pnpm package manager (v12)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-pnpm) — Act soon / Update:** If you use pnpm 12 with enable-global-virtual-store turned on, update pnpm to 12.10.0 or a later 12.x release (12.26.0 is current) on developer machines and CI runners.
