@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-05",
   "coverage_end": "2026-12-06",
   "published_at": "2026-12-06T08:19:50Z",
-  "updated_at": "2026-12-06T22:19:18Z",
+  "updated_at": "2026-12-07T00:19:03Z",
   "corrections": [
     {
       "at": "2026-12-06T10:21:41Z",
@@ -53,6 +53,13 @@
       "item_ids": [
         "teamviewer-tv-2026-1015",
         "undici-141996-141997"
+      ]
+    },
+    {
+      "at": "2026-12-07T00:19:03Z",
+      "summary": "Added an Act soon item for a GitHub Enterprise Server flaw (CVE-2026-135458) that could let any signed-in user get root code execution; fixed in 3.19.18, 3.20.14, 3.21.12 and 3.22.7.",
+      "item_ids": [
+        "github-enterprise-server-135458"
       ]
     }
   ],
@@ -1425,6 +1432,147 @@
           "kind": "social_report",
           "url": "https://x.com/securityLab_jp/status/2129697686601474218",
           "label": "Posted on X (Japanese)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github-enterprise-server-135458",
+      "product": "GitHub Enterprise Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Any ordinary signed-in user on a self-hosted GitHub Enterprise Server could potentially get root code execution on the appliance, and private mode does not stop it. A fix is out; no exploitation is reported.",
+      "cves": [
+        "CVE-2026-135458"
+      ],
+      "affected": "GitHub Enterprise Server 3.19.0 through 3.19.17, 3.20.0 through 3.20.13, 3.21.0 through 3.21.11 and 3.22.0 through 3.22.6 (all versions before 3.23). GitHub.com is not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "GitHub Enterprise Server",
+          "version": "3.19.18",
+          "platform": null,
+          "branch": "3.19",
+          "cves": [
+            "CVE-2026-135458"
+          ],
+          "source_ids": [
+            "ghes-cve-135458"
+          ]
+        },
+        {
+          "component": "GitHub Enterprise Server",
+          "version": "3.20.14",
+          "platform": null,
+          "branch": "3.20",
+          "cves": [
+            "CVE-2026-135458"
+          ],
+          "source_ids": [
+            "ghes-cve-135458"
+          ]
+        },
+        {
+          "component": "GitHub Enterprise Server",
+          "version": "3.21.12",
+          "platform": null,
+          "branch": "3.21",
+          "cves": [
+            "CVE-2026-135458"
+          ],
+          "source_ids": [
+            "ghes-cve-135458"
+          ]
+        },
+        {
+          "component": "GitHub Enterprise Server",
+          "version": "3.22.7",
+          "platform": null,
+          "branch": "3.22",
+          "cves": [
+            "CVE-2026-135458"
+          ],
+          "source_ids": [
+            "ghes-cve-135458"
+          ]
+        }
+      ],
+      "summary": "GitHub fixed CVE-2026-135458 (CVSS 4.0: 8.5) in GitHub Enterprise Server. A flaw in how the server checks Git LFS objects let a normal authenticated user make the appliance send internally authenticated requests to services the attacker chose, which could lead to root code execution through a downstream service. No administrator role or victim action is needed, and private mode does not prevent it. It was reported through GitHub's bug bounty program. CISA KEV does not list it, and no exploitation is reported.",
+      "action": "Upgrade GitHub Enterprise Server to 3.19.18, 3.20.14, 3.21.12, 3.22.7 or 3.23. Until you can, limit who has accounts on the appliance and restrict network access to it.",
+      "gaps": "No exploitation is reported. GitHub's release notes were not read directly; the fix versions come from GitHub's CVE record, which links them.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-135458",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ghes-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-135458",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "GitHub (CNA)",
+          "source_ids": [
+            "ghes-cve-135458"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghes-cve-135458",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-135458",
+          "label": "CVE-2026-135458 record (GitHub CNA)",
+          "checked_at": "2026-12-07T00:19:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "ghes-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-07T00:19:03Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "ghes-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/MalwareBibleJP/status/2129712248067441087",
+          "label": "Posted on X (Japanese)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "ghes-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/latenightfoundr/status/2129726083784397135",
+          "label": "Posted on X",
           "checked_at": null,
           "supports": [
             "summary"

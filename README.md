@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-06.md) · [Structured data](data/2026-12-06.json)
 
-Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 2:19 PM PST.
+Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 4:19 PM PST.
 
 ### Early signals: not yet verified
 
@@ -38,6 +38,7 @@ Coverage: 5–6 December 2026. Updated: 6 Dec 2026 · 2:19 PM PST.
 - **[WooCommerce Multilingual &amp; Multicurrency plugin for WordPress](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-woocommerce-multilingual-141060) — Act soon / Update:** If your WordPress store uses WooCommerce Multilingual &amp; Multicurrency, update it to 5.9.2 or later now.
 - **[undici (Node.js HTTP client)](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-undici-141996-141997) — Act soon / Update:** Update undici in your Node.js services and lockfiles to 6.29.2, 7.30.4 or 8.14.1 or later. If you use the redirect interceptor with a TLS servername and cannot update yet, follow the record's workaround: compose the dns interceptor inside the redirect interceptor, or follow redirects in your own code. If you use EnvHttpProxyAgent and cannot update yet, pass the same TLS options as both requestTls and connect.
 - **[TeamViewer Full Client, Host and Portable](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-teamviewer-tv-2026-1015) — Act soon / Update:** Update TeamViewer to 15.84 or later on every computer that has it installed, including unattended Host installs. If you are on a legacy branch, install the fixed legacy build listed in the bulletin. Until then, only connect to devices you trust.
+- **[GitHub Enterprise Server](https://jluethe.github.io/patch-these/digests/2026-12-06/#item-github-enterprise-server-135458) — Act soon / Update:** Upgrade GitHub Enterprise Server to 3.19.18, 3.20.14, 3.21.12, 3.22.7 or 3.23. Until you can, limit who has accounts on the appliance and restrict network access to it.
 
 <!-- END GENERATED EDITION -->
 
