@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-05",
   "coverage_end": "2026-12-06",
   "published_at": "2026-12-06T08:19:50Z",
-  "updated_at": "2026-12-07T06:26:24Z",
+  "updated_at": "2026-12-07T18:30:24Z",
   "corrections": [
     {
       "at": "2026-12-06T10:21:41Z",
@@ -86,6 +86,13 @@
         "nhn-cloud-nvidia-gpu-driver-2026-12",
         "apache-submarine-129817"
       ]
+    },
+    {
+      "at": "2026-12-07T18:30:24Z",
+      "summary": "CISA added the exploited Exchange Server SE flaw CVE-2026-145693 to KEV on December 7 (federal deadline December 10). Microsoft updated its mitigation tool and says Exchange 2016 and 2019 should be treated as permanently vulnerable; the advice now covers both.",
+      "item_ids": [
+        "exchange-se-145693"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -105,12 +112,12 @@
       "cves": [
         "CVE-2026-145693"
       ],
-      "affected": "Microsoft Exchange Server Subscription Edition RTM (on-premises), per Microsoft's Security Update Guide. Exchange Online is not mentioned as affected.",
+      "affected": "Microsoft Exchange Server Subscription Edition (SE), any update level (on-premises), per Microsoft's Security Update Guide and Exchange Team blog. Exchange Online is not affected. Microsoft says out-of-support Exchange 2016 and 2019 should be considered permanently vulnerable.",
       "fix_status": "unavailable",
       "fixes": [],
-      "summary": "On December 6 Microsoft published CVE-2026-145693 (CVSS 3.1: 9.3), a cross-site scripting flaw in Exchange Server that it rates Critical and marks as exploited. An unauthenticated attacker can send a crafted email; when the recipient opens it in Outlook on the web, script runs in that user's session and can read or send mail as them. Microsoft calls its guidance an emergency mitigation, not a permanent security update. It is the same mitigation Microsoft released in May for an earlier exploited Exchange flaw, so servers that still have that mitigation applied are already covered. CISA KEV did not list it when checked.",
-      "action": "Make sure the Exchange Emergency Mitigation (EM) Service is enabled on Exchange SE servers running the June 2026 update or later, and confirm the mitigation is applied with the Exchange Health Checker. If you can't use the EM Service, apply the mitigation manually with Microsoft's Exchange on-premises Mitigation Tool (EOMT), as Microsoft's advisory describes. Have users stop opening Outlook on the web in Internet Explorer or Edge IE mode, which the mitigation does not protect. Install the permanent update when Microsoft releases it.",
-      "gaps": "Microsoft has not published a permanent security update or KB article yet. Microsoft did not say who is exploiting it or how widely. Its product listing names only Subscription Edition; whether Exchange 2016 or 2019 are also affected was not confirmed.",
+      "summary": "On December 6 Microsoft published CVE-2026-145693 (CVSS 3.1: 9.3), a cross-site scripting flaw in Exchange Server that it rates Critical and marks as exploited. An unauthenticated attacker can send a crafted email; when the recipient opens it in Outlook on the web, script runs in that user's session and can read or send mail as them. Microsoft calls its guidance an emergency mitigation, not a permanent security update. It is the same mitigation Microsoft released in May for an earlier exploited Exchange flaw, so servers that still have that mitigation applied are already covered. CISA added it to its Known Exploited Vulnerabilities catalog on December 7, with a December 10 deadline for U.S. federal agencies.",
+      "action": "Make sure the Exchange Emergency Mitigation (EM) Service is enabled on Exchange SE servers running the June 2026 update or later, and confirm the mitigation is applied with the Exchange Health Checker; Microsoft says the updated mitigation definition was still reaching some servers on December 7. If you can't use the EM Service, download the latest Exchange on-premises Mitigation Tool (EOMT), which Microsoft updated on December 7, and apply the mitigation as its advisory describes. If you still run Exchange 2016 or 2019, plan to move off them: Microsoft says they are out of support and will stay vulnerable. Have users stop opening Outlook on the web in Internet Explorer or Edge IE mode, which the mitigation does not protect. Install the permanent update when Microsoft releases it.",
+      "gaps": "Microsoft has not published a permanent security update or KB article yet. Microsoft did not say who is exploiting it or how widely. No FIRST EPSS score was available when checked.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
@@ -120,8 +127,8 @@
       "kev": [
         {
           "cve": "CVE-2026-145693",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-07",
           "source_ids": [
             "exch-cisa-kev"
           ]
@@ -145,7 +152,7 @@
           "kind": "vendor_advisory",
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
           "label": "Microsoft Security Update Guide: CVE-2026-145693",
-          "checked_at": "2026-12-07T02:28:45Z",
+          "checked_at": "2026-12-07T18:30:24Z",
           "supports": [
             "summary",
             "affected",
@@ -156,11 +163,23 @@
           ]
         },
         {
+          "id": "exch-blog-145693",
+          "kind": "vendor_advisory",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+          "label": "Exchange Team blog: Addressing CVE-2026-145693",
+          "checked_at": "2026-12-07T18:30:24Z",
+          "supports": [
+            "affected",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
           "id": "exch-cisa-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog",
-          "checked_at": "2026-12-07T02:28:45Z",
+          "checked_at": "2026-12-07T18:30:24Z",
           "supports": [
             "kev"
           ]
