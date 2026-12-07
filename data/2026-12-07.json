@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-06",
   "coverage_end": "2026-12-07",
   "published_at": "2026-12-07T10:20:58Z",
-  "updated_at": "2026-12-07T18:19:35Z",
+  "updated_at": "2026-12-07T20:22:50Z",
   "corrections": [
     {
       "at": "2026-12-07T12:17:45Z",
@@ -44,6 +44,13 @@
       "summary": "Added an Act soon item for two unauthenticated remote code execution flaws in Progress WhatsUp Gold fixed in 26.1.0.",
       "item_ids": [
         "whatsup-gold-124048-124049"
+      ]
+    },
+    {
+      "at": "2026-12-07T20:22:50Z",
+      "summary": "Added an Act soon item for two critical use-after-free flaws in Zeek fixed in 8.0.12 and 9.0.2, which the Zeek team says were reported with credible remote code execution exploits.",
+      "item_ids": [
+        "zeek-8012-902-uaf"
       ]
     }
   ],
@@ -1628,6 +1635,121 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zeek-8012-902-uaf",
+      "product": "Zeek network security monitor",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Zeek fixed two critical use-after-free flaws that can be reached through the network traffic a Zeek sensor inspects, and the Zeek team says they were reported with credible remote code execution exploits. A sensor sees untrusted traffic by design. No attacks are reported.",
+      "cves": [],
+      "affected": "Zeek 8.0 releases before 8.0.12 and 9.0 releases before 9.0.2, per the Zeek release notes. The advisories have no CVE ids yet.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Zeek",
+          "version": "9.0.2",
+          "platform": null,
+          "branch": "9.0",
+          "cves": [],
+          "source_ids": [
+            "zeek-902-release"
+          ]
+        },
+        {
+          "component": "Zeek",
+          "version": "8.0.12",
+          "platform": null,
+          "branch": "8.0",
+          "cves": [],
+          "source_ids": [
+            "zeek-8012-release"
+          ]
+        }
+      ],
+      "summary": "Zeek 8.0.12 and 9.0.2, released December 2, fix six security issues. Two are rated critical: a use-after-free in IP packet analysis caused by tunneled IP fragment key collisions (GHSA-qq2q-8rg5-gmxc), and a use-after-free in SMTP BDAT handling (GHSA-7jx4-r6g7-37xj). The others are two medium out-of-bounds writes in Broker deserialization, a medium DCE-RPC detection-evasion issue and a low crash in from_json(). On December 7 the Zeek team said the critical flaws came with credible remote code execution exploits and asked everyone to update now rather than wait for their usual patch cycle.",
+      "action": "Upgrade Zeek sensors to 9.0.2 (9.0 branch) or 8.0.12 (8.0 branch). Until then, treat each sensor host as exposed to the traffic it monitors and keep its management access restricted.",
+      "gaps": "No CVE ids are assigned yet, and GitHub shows no CVSS score on the advisories. The release notes do not say whether older, unsupported branches are affected. No exploitation in the wild is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "zeek-902-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/zeek/zeek/releases/tag/v9.0.2",
+          "label": "Zeek 9.0.2 release notes (GitHub)",
+          "checked_at": "2026-12-07T20:20:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "zeek-8012-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/zeek/zeek/releases/tag/v8.0.12",
+          "label": "Zeek 8.0.12 release notes (GitHub)",
+          "checked_at": "2026-12-07T20:20:00Z",
+          "supports": [
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "zeek-ghsa-ip",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/zeek/zeek/security/advisories/GHSA-qq2q-8rg5-gmxc",
+          "label": "Zeek advisory GHSA-qq2q-8rg5-gmxc (critical)",
+          "checked_at": "2026-12-07T20:20:00Z",
+          "supports": [
+            "summary",
+            "gaps"
+          ]
+        },
+        {
+          "id": "zeek-ghsa-smtp",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/zeek/zeek/security/advisories/GHSA-7jx4-r6g7-37xj",
+          "label": "Zeek advisory GHSA-7jx4-r6g7-37xj (critical)",
+          "checked_at": "2026-12-07T20:20:00Z",
+          "supports": [
+            "summary",
+            "gaps"
+          ]
+        },
+        {
+          "id": "zeek-post-bsky",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/zeek.org/post/3n444t6mldc2x",
+          "label": "Zeek project on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "zeek-post-masto",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@zeek/117746815774574620",
+          "label": "Zeek project on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "priority_reason"
           ]
         }
       ]
