@@ -1,0 +1,222 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-07",
+  "coverage_start": "2026-12-06",
+  "coverage_end": "2026-12-07",
+  "published_at": "2026-12-07T10:20:58Z",
+  "updated_at": "2026-12-07T10:20:58Z",
+  "corrections": [],
+  "featured_item_ids": [
+    "onlyoffice-workspace-142118-142119"
+  ],
+  "items": [
+    {
+      "id": "telegram-voice-message-rce-2026-12",
+      "product": "Telegram apps (iOS, Android, desktop)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A security researcher says playing a crafted voice message could run an attacker's code in Telegram on every platform, in all versions released before a fix he says Telegram has already shipped. Telegram has not published an advisory, so this is unconfirmed, but updating the app is cheap.",
+      "cves": [],
+      "affected": "Per researcher Kirill Firsov: Telegram on iOS, Android and desktop, in every version released before the fix. No fixed version numbers have been published.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. On December 7, researcher Kirill Firsov (@k_firsov) posted a short video showing Telegram Desktop on macOS running code after he played a crafted M4A audio file, and said the flaw affects Telegram on iOS, Android and desktop. He says he reported it to Telegram Security first and that Telegram confirmed a fix has already shipped. The CyberSec Guru reported the same and found no CVE or root-cause write-up. No attacks using it have been reported.",
+      "action": "Check that Telegram is updated to the newest version from your app store or telegram.org on every phone and computer you use it on, and watch for Telegram's own confirmation of the fix. Until you have updated, don't play voice or audio messages from people you don't know.",
+      "gaps": "Telegram has not published an advisory or named fixed versions. There is no CVE. Details come from the researcher's posts and one news report.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/k_firsov/status/2129867812432732298",
+        "original_published_at": "2026-12-07T09:17:12Z",
+        "first_seen_at": "2026-12-07T10:13:20Z",
+        "detected_via": "mastodon.social:tag:vulnerability"
+      },
+      "sources": [
+        {
+          "id": "tg-firsov",
+          "kind": "social_report",
+          "url": "https://x.com/k_firsov/status/2129867812432732298",
+          "label": "Kirill Firsov on X: Telegram RCE disclosure",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "tg-firsov-fix",
+          "kind": "social_report",
+          "url": "https://x.com/k_firsov/status/2129867818325975220",
+          "label": "Kirill Firsov on X: reported to Telegram, fix shipped",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "tg-csg",
+          "kind": "researcher_report",
+          "url": "https://thecybersecguru.com/exploits/telegram-rce-voice-message-m4a/",
+          "label": "The CyberSec Guru: Telegram RCE via voice message",
+          "checked_at": "2026-12-07T10:20:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-workspace-142118-142119",
+      "product": "ONLYOFFICE Workspace (self-hosted)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Two critical flaws let an unauthenticated attacker become a Workspace administrator (CVE-2026-142118) or, on Linux/Mono installs, run commands on the server (CVE-2026-142119). ONLYOFFICE Workspace 12.9.0, released November 18, fixes both. No exploitation is reported.",
+      "cves": [
+        "CVE-2026-142118",
+        "CVE-2026-142119"
+      ],
+      "affected": "ONLYOFFICE Workspace 12.8.0 and earlier, per the CVE records. CVE-2026-142119 affects installs running on Mono (Linux).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "ONLYOFFICE Workspace",
+          "version": "12.9.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-142118",
+            "CVE-2026-142119"
+          ],
+          "source_ids": [
+            "oo-cve-142118",
+            "oo-cve-142119",
+            "oo-blog"
+          ]
+        }
+      ],
+      "summary": "CVE records published December 7 by Airbus as CNA say ONLYOFFICE Workspace 12.8.0 and earlier sign login tokens with a shared default key, so an attacker who knows the key can forge tokens and get administrator access (CVE-2026-142118). They also say Workspace on Mono does not check the integrity of ASP.NET ViewState data on a sign-in page, which allows unauthenticated command execution as the ONLYOFFICE service account (CVE-2026-142119). Both list 12.9.0 as unaffected. ONLYOFFICE's 12.9.0 release post of November 18 describes a unique security key for every installation. CISA KEV does not list either CVE, and FIRST EPSS has no score yet.",
+      "action": "If you host ONLYOFFICE Workspace, update it to 12.9.0 or later. If you can't update right away, keep the Workspace portal off the public internet.",
+      "gaps": "No exploitation is reported. ONLYOFFICE's release post does not name the CVEs; the fixed version comes from the CVE records.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142118",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "oo-cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142119",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "oo-cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142118",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Airbus (CNA)",
+          "source_ids": [
+            "oo-cve-142118"
+          ]
+        },
+        {
+          "cve": "CVE-2026-142119",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Airbus (CNA)",
+          "source_ids": [
+            "oo-cve-142119"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "oo-cve-142118",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-142118",
+          "label": "CVE-2026-142118 record (Airbus CNA)",
+          "checked_at": "2026-12-07T10:20:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "oo-cve-142119",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-142119",
+          "label": "CVE-2026-142119 record (Airbus CNA)",
+          "checked_at": "2026-12-07T10:20:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "oo-blog",
+          "kind": "vendor_advisory",
+          "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9",
+          "label": "ONLYOFFICE Workspace 12.9.0 release post",
+          "checked_at": "2026-12-07T10:20:58Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "oo-cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-07T10:20:58Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "oo-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ParameterWatch/status/2129879951818236228",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
