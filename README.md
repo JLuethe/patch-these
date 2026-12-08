@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-07.md) · [Structured data](data/2026-12-07.json)
 
-Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 10:23 PM PST.
+Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 10:26 PM PST.
 
 ### Early signals: not yet verified
 
@@ -43,6 +43,7 @@ Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 10:23 PM PST.
 - **[SAP Commerce Cloud, SAP HANA, SAP Web Dispatcher and SAP Cloud SDK for JavaScript](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-sap-patchday-2026-12) — Act soon / Update:** If you run SAP Commerce Cloud, SAP HANA or SAP Web Dispatcher, review SAP Security Notes 3847861, 3804938 and 3808549 in the SAP support portal and apply them. For Commerce Cloud, confirm with SAP whether any action is needed on your side. Keep HANA SQL ports off untrusted networks. If you build with the SAP Cloud SDK for JavaScript OpenAPI Generator, update it to 4.9.2 or later and only generate clients from specifications you trust.
 - **[Hitachi JP1/IT Desktop Management 2](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-hitachi-jp1-itdm2-2026-1138) — Act soon / Update:** If you run JP1/IT Desktop Management 2 Manager or Operations Director, upgrade to 13-50-07 or 12-60-14. On other release lines, contact Hitachi support for the fixed version. Until then, allow only managed endpoints and admin hosts to reach these servers.
 - **[unzipper (npm)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-unzipper-59972) — Act soon / Update:** Update unzipper to the latest version (0.12.5) in your projects and lockfiles, including where it comes in as a dependency. Until then, extract untrusted ZIP files only into a dedicated folder whose name is not a prefix of other folders.
+- **[Netty (Java networking library)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-netty-2026-12-security) — Act soon / Update:** Upgrade Netty to 4.2.22.Final or 4.1.142.Final in your applications, including where it arrives through frameworks or other dependencies, and rebuild. Netty 4.1 reaches end of life on July 1, 2027, so plan the move to 4.2.
 
 <!-- END GENERATED EDITION -->
 

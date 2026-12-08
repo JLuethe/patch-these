@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-06",
   "coverage_end": "2026-12-07",
   "published_at": "2026-12-07T10:20:58Z",
-  "updated_at": "2026-12-08T06:23:21Z",
+  "updated_at": "2026-12-08T06:26:26Z",
   "corrections": [
     {
       "at": "2026-12-07T12:17:45Z",
@@ -90,6 +90,13 @@
         "unzipper-59972",
         "dlink-dcs-931l-146728",
         "sap-patchday-2026-12"
+      ]
+    },
+    {
+      "at": "2026-12-08T06:26:26Z",
+      "summary": "Added an Act soon item for Netty 4.2.22.Final and 4.1.142.Final, which fix about 20 security flaws (CVE ids pending).",
+      "item_ids": [
+        "netty-2026-12-security"
       ]
     }
   ],
@@ -2971,6 +2978,90 @@
           "checked_at": null,
           "supports": [
             "gaps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netty-2026-12-security",
+      "product": "Netty (Java networking library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Netty's maintainers released 4.2.22.Final and 4.1.142.Final with fixes for about 20 security flaws, including HTTP request smuggling, an out-of-bounds write in netty-buffer and improper certificate validation, and strongly recommend upgrading. Netty sits underneath a large share of Java servers and clients. Severities and CVE ids are not published yet.",
+      "cves": [],
+      "affected": "Netty 4.2 before 4.2.22.Final and Netty 4.1 before 4.1.142.Final. Affected modules include netty-codec-http, netty-codec-http2, netty-codec-http3, netty-handler, netty-handler-ssl-ocsp, netty-buffer, netty-codec-haproxy, netty-codec-stomp and the kqueue transport (4.2 also lists netty-codec-classes-quic).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Netty",
+          "version": "4.2.22.Final",
+          "platform": null,
+          "branch": "4.2",
+          "cves": [],
+          "source_ids": [
+            "netty-4222"
+          ]
+        },
+        {
+          "component": "Netty",
+          "version": "4.1.142.Final",
+          "platform": null,
+          "branch": "4.1",
+          "cves": [],
+          "source_ids": [
+            "netty-41142"
+          ]
+        }
+      ],
+      "summary": "On December 7 the Netty project released 4.2.22.Final and 4.1.142.Final and said they contain security fixes for issues including resource exhaustion, HTTP request smuggling and inconsistent HTTP/2 and HTTP/3 request handling, improper certificate validation and OCSP revocation checking, and an out-of-bounds write in netty-buffer. A Netty maintainer said the advisories will be published within a few days, once CVE ids are assigned. No attacks have been reported.",
+      "action": "Upgrade Netty to 4.2.22.Final or 4.1.142.Final in your applications, including where it arrives through frameworks or other dependencies, and rebuild. Netty 4.1 reaches end of life on July 1, 2027, so plan the move to 4.2.",
+      "gaps": "No CVE ids, severity scores or per-issue affected versions have been published yet, so the impact of each fix is unknown; the release notes list placeholder CVE ids. Which frameworks have shipped updated Netty versions was not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "netty-4222",
+          "kind": "vendor_advisory",
+          "url": "https://netty.io/news/2026/12/07/4-2-22-Final.html",
+          "label": "Netty 4.2.22.Final release notes",
+          "checked_at": "2026-12-08T06:25:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "netty-41142",
+          "kind": "vendor_advisory",
+          "url": "https://netty.io/news/2026/12/07/4-1-142-Final.html",
+          "label": "Netty 4.1.142.Final release notes",
+          "checked_at": "2026-12-08T06:25:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "netty-post-0",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@chrisvest/117748895210110297",
+          "label": "Posted on Mastodon by a Netty maintainer",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
