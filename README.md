@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-07.md) · [Structured data](data/2026-12-07.json)
 
-Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 4:22 PM PST.
+Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 6:22 PM PST.
 
 ### Early signals: not yet verified
 
@@ -26,6 +26,7 @@ Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 4:22 PM PST.
 - **[TeamViewer clients (Full Client, Host, QuickSupport, Portable, mobile apps)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-teamviewer-tv-2026-1017) — Act now / Update:** Update every TeamViewer app on your computers, phones and servers now: desktop clients to 15.84.7 (15.64.12 on Windows 7 and 8), and mobile apps through the app store. If you can't update a device right away, stop the TeamViewer app and service on it until you can. Version 13.2 and 14.7 clients need their own fixed builds; see the bulletin.
 - **[7-Zip](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-7zip-125742) — Act soon / Update:** Install 7-Zip 26.06 or later from 7-zip.org on every computer that has it; it does not update itself. Apps that bundle 7-Zip code need their own updates.
 - **[D-Link DCS-6501LH camera](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-dlink-dcs-6501lh-145890) — Act soon / Mitigate:** If you have a DCS-6501LH, make sure its RTSP and streaming ports are not reachable from the internet (no port forwarding or UPnP), keep it on a separate network if you can, and check D-Link's support page for firmware or end-of-life notices. Consider replacing it if no fix arrives.
+- **[D-Link DCS-931L and DCS-932L cameras](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-dlink-dcs-931l-146728) — Act soon / Replace:** If you have a DCS-931L or DCS-932L, plan to replace it. Until then, make sure its web interface is not reachable from the internet (no port forwarding or UPnP), change any default or shared password, and keep it on a separate network if you can.
 
 ### For app and server owners
 

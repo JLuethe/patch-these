@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-06",
   "coverage_end": "2026-12-07",
   "published_at": "2026-12-07T10:20:58Z",
-  "updated_at": "2026-12-08T00:22:42Z",
+  "updated_at": "2026-12-08T02:22:08Z",
   "corrections": [
     {
       "at": "2026-12-07T12:17:45Z",
@@ -65,6 +65,13 @@
       "summary": "Added an Act soon item for two CVSS 10.0 MaxKey single sign-on account-takeover flaws (CVE-2026-96783, CVE-2026-96784).",
       "item_ids": [
         "maxkey-96783-96784"
+      ]
+    },
+    {
+      "at": "2026-12-08T02:22:08Z",
+      "summary": "Added an Act soon item for two critical command-injection flaws in the unsupported D-Link DCS-931L and DCS-932L cameras (CVE-2026-146728, CVE-2026-146729); no fix is coming, so plan to replace them.",
+      "item_ids": [
+        "dlink-dcs-931l-146728"
       ]
     }
   ],
@@ -2067,6 +2074,125 @@
           "kind": "social_report",
           "url": "https://x.com/superdoccimo/status/2130086215093244292",
           "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dcs-931l-146728",
+      "product": "D-Link DCS-931L and DCS-932L cameras",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "replace",
+      "priority_reason": "Two critical command-injection flaws (CVSS 3.1 9.9) let someone with a login to the camera's web interface take full control of it, VulDB says exploit details are public, and the CVE records say D-Link no longer supports these models, so no fix is coming.",
+      "cves": [
+        "CVE-2026-146728",
+        "CVE-2026-146729"
+      ],
+      "affected": "D-Link DCS-931L firmware 1.12.02 and 1.12.03 (CVE-2026-146728 and CVE-2026-146729) and DCS-932L firmware 1.12.02 and 1.12.03 (CVE-2026-146729).",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "VulDB published CVE-2026-146728 and CVE-2026-146729 on December 8 (UTC): OS command injection in the network and wireless settings functions of the D-Link DCS-931L and DCS-932L web interface. A remote attacker with a low-privileged login can run commands on the camera (CVSS 3.1 9.9, CVSS 4.0 9.4). The records say exploit details are public and that the affected models are no longer supported by D-Link. No attacks have been reported and CISA KEV does not list them.",
+      "action": "If you have a DCS-931L or DCS-932L, plan to replace it. Until then, make sure its web interface is not reachable from the internet (no port forwarding or UPnP), change any default or shared password, and keep it on a separate network if you can.",
+      "gaps": "No D-Link advisory was found for these CVEs; the end-of-support statement comes from the CVE records. Scores come from VulDB. FIRST EPSS had no score yet when checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-146728",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl931-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146729",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl931-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146728",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl931-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146729",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl931-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dl931-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-146728",
+          "label": "CVE-2026-146728 and CVE-2026-146729 records (VulDB CNA)",
+          "checked_at": "2026-12-08T02:21:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "dl931-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-08T02:21:08Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "dl931-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-146728,CVE-2026-146729",
+          "label": "FIRST EPSS (no score yet)",
+          "checked_at": "2026-12-08T02:21:08Z",
+          "supports": [
+            "gaps"
+          ]
+        },
+        {
+          "id": "dl931-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ParameterWatch/status/2130121562133299479",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dl931-post-1",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117748101012391771",
+          "label": "Posted on Mastodon",
           "checked_at": null,
           "supports": [
             "summary"
