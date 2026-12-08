@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-04T20:26:29Z",
+  "updated_at": "2026-12-08T12:21:02Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -146,6 +146,13 @@
       "summary": "PingIDM promoted from early signal to verified Act now: CISA added CVE-2026-80325 and the related CVE-2026-80326 to KEV on 2026-12-04; affected ranges and scores now come from the CVE records.",
       "item_ids": [
         "pingidm-80325"
+      ]
+    },
+    {
+      "at": "2026-12-08T12:21:02Z",
+      "summary": "Jira Software Data Center (CVE-2026-21606, CVE-2026-21607) raised to Act now: exploitation attempts are now reported, citing Shadowserver honeypot sensors.",
+      "item_ids": [
+        "jira-software-data-center"
       ]
     }
   ],
@@ -3049,9 +3056,9 @@
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
-      "priority": "act_soon",
+      "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "Two unauthenticated remote file-disclosure flaws (CVE-2026-21606, CVE-2026-21607; Atlassian CVSS 4.0 8.7) affect Jira Software Data Center 10.3.26 and 11.3.12, and Atlassian lists fixed releases; CISA KEV does not list either CVE.",
+      "priority_reason": "Two unauthenticated remote file-disclosure flaws (CVE-2026-21606, CVE-2026-21607; Atlassian CVSS 4.0 8.7) affect Jira Software Data Center 10.3.26 and 11.3.12, and exploitation attempts against them are now reported; fixed releases are available. CISA KEV does not list either CVE.",
       "cves": [
         "CVE-2026-21606",
         "CVE-2026-21607"
@@ -3088,26 +3095,32 @@
           ]
         }
       ],
-      "summary": "Atlassian disclosed two path traversal flaws in Jira Software Data Center (CVE-2026-21606 and CVE-2026-21607) that let an unauthenticated attacker read protected resources and web application files outside the intended directories. Both were introduced in 10.3.26 and 11.3.12 and are fixed in 10.3.27 and 11.3.13.",
+      "summary": "Atlassian disclosed two path traversal flaws in Jira Software Data Center (CVE-2026-21606 and CVE-2026-21607) that let an unauthenticated attacker read protected resources and web application files outside the intended directories. Both were introduced in 10.3.26 and 11.3.12 and are fixed in 10.3.27 and 11.3.13. On December 8, Daily Security Review reported that both flaws are drawing exploit attempts, citing Shadowserver, which said it sees exploitation attempts in its honeypot sensors and counted 332 exposed vulnerable instances on December 6. No compromised organizations have been named.",
       "action": "Upgrade Jira Software Data Center 11.3.12 to 11.3.13 or later and 10.3.26 to 10.3.27 or later; Atlassian recommends moving to the latest release.",
       "steps": [
         "Jira Software Data Center 11.3: upgrade to 11.3.13 or later.",
         "Jira Software Data Center 10.3: upgrade to 10.3.27 or later."
       ],
-      "gaps": "Atlassian's security bulletin page (confluence.atlassian.com pageId 1874690748) was not opened; fixed versions come from Atlassian's public JSWSERVER-27106 and JSWSERVER-27107 tickets and its CVE text in NVD. A honeypot operator's X post (linked) reports exploitation attempts on 2 December 2026 and other posts report public proof-of-concept code; neither is confirmed by Atlassian or CISA, so exploitation stays unknown. FIRST EPSS 0.00448 for each CVE (2026-12-01).",
+      "gaps": "Atlassian's security bulletin page (confluence.atlassian.com pageId 1874690748) was not opened; fixed versions come from Atlassian's public JSWSERVER-27106 and JSWSERVER-27107 tickets and its CVE text in NVD. Exploitation attempts are reported by Shadowserver and in news coverage, not by Atlassian or CISA; no successful compromise has been described. FIRST EPSS 0.00448 for each CVE (2026-12-01).",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": [],
+        "status": "reported",
+        "source_ids": [
+          "jira-dsr-attacks"
+        ],
         "by_cve": [
           {
             "cve": "CVE-2026-21606",
-            "status": "unknown",
-            "source_ids": []
+            "status": "reported",
+            "source_ids": [
+              "jira-dsr-attacks"
+            ]
           },
           {
             "cve": "CVE-2026-21607",
-            "status": "unknown",
-            "source_ids": []
+            "status": "reported",
+            "source_ids": [
+              "jira-dsr-attacks"
+            ]
           }
         ]
       },
@@ -3258,6 +3271,29 @@
           "checked_at": null,
           "supports": [
             "gaps"
+          ]
+        },
+        {
+          "id": "jira-dsr-attacks",
+          "kind": "researcher_report",
+          "url": "https://dailysecurityreview.com/resources/jira-data-center-flaws-cve-2026-21606-cve-2026-21607-attacked/",
+          "label": "Daily Security Review report on exploit attempts",
+          "checked_at": "2026-12-08T12:21:02Z",
+          "supports": [
+            "exploitation",
+            "summary",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "jira-software-data-center-post-2",
+          "kind": "social_report",
+          "url": "https://x.com/Shadowserver/status/2130017820931183101",
+          "label": "Posted on X by Shadowserver",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
