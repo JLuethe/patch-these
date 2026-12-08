@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-08T14:44:30Z",
+  "updated_at": "2026-12-08T18:17:32Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -12,6 +12,15 @@
       "item_ids": [
         "openshift-olm-133354",
         "sylius-paypal-97388"
+      ]
+    },
+    {
+      "at": "2026-12-08T18:17:32Z",
+      "summary": "Added Act soon items for the Ivanti IT Service Management unauthenticated RCE (CVE-2026-126124, CVSS 10.0, fixed) and the Quiz And Survey Master WordPress plugin flaw (CVE-2026-141056, fixed in 11.3.3, exploitation not confirmed), and a Monitor item for the Fortinet FortiAnalyzer/FortiManager OFTP SSRF (CVE-2026-126260).",
+      "item_ids": [
+        "ivanti-itsm-126124",
+        "fortianalyzer-manager-126260",
+        "quiz-survey-master-141056"
       ]
     }
   ],
@@ -229,6 +238,343 @@
             "cvss",
             "priority_reason",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ivanti-itsm-126124",
+      "product": "Ivanti IT Service Management (cloud and on-premises)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Ivanti's CVE record rates this unauthenticated deserialization flaw CVSS 10.0: a remote attacker with no login can run code on the ITSM server. A fix exists. No exploitation has been reported and the CVE is not in CISA KEV.",
+      "cves": [
+        "CVE-2026-126124"
+      ],
+      "affected": "Ivanti IT Service Management before 2026.3.1.3, and Ivanti IT Service Management (On-Prem) on the 2025.3, 2025.4, 2026.1 and 2026.2 branches without the November 2026 Security Patch.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Ivanti IT Service Management",
+          "version": "2026.3.1.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-126124"
+          ],
+          "source_ids": [
+            "ivanti-cve"
+          ]
+        },
+        {
+          "component": "Ivanti IT Service Management (On-Prem) November 2026 Security Patch",
+          "version": "Nov 2026 Security Patch",
+          "platform": null,
+          "branch": "2025.3, 2025.4, 2026.1, 2026.2",
+          "cves": [
+            "CVE-2026-126124"
+          ],
+          "source_ids": [
+            "ivanti-cve"
+          ]
+        }
+      ],
+      "summary": "On December 8 Ivanti published CVE-2026-126124 (CVSS 3.1: 10.0) for deserialization of untrusted data in Ivanti IT Service Management that lets a remote unauthenticated attacker achieve remote code execution. The CVE record lists the fix as version 2026.3.1.3, or the November 2026 Security Patch on the on-premises 2025.3, 2025.4, 2026.1 and 2026.2 branches.",
+      "action": "If you run Ivanti ITSM, check your version against the CVE record and Ivanti's ITSM advisory (linked from the record). Install 2026.3.1.3, or the November 2026 Security Patch if you are on-premises, and limit who can reach the ITSM web interface from the internet until you have.",
+      "gaps": "Ivanti's own advisory page would not load for me, so the facts come from the CVE record Ivanti published. No exploitation was reported in the sources read. FIRST had no EPSS score yet. Ivanti's bulletin may cover other CVEs that I did not check.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-126124",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ivanti-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-126124",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "Ivanti (CNA)",
+          "source_ids": [
+            "ivanti-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ivanti-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-126124",
+          "label": "CVE-2026-126124 record (Ivanti CNA)",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ivanti-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "priority_reason",
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fortianalyzer-manager-126260",
+      "product": "Fortinet FortiAnalyzer and FortiManager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "priority_reason": "Fortinet's advisory (published November 10) says an attacker who can reach the OFTP port can send crafted packets that make the server issue requests, with no login. Fortinet rates it CVSS 9.0, lists fixes, and marks it not known to be exploited. The CVE id was only published December 8, so posts are circulating now.",
+      "cves": [
+        "CVE-2026-126260"
+      ],
+      "affected": "FortiAnalyzer and FortiManager 8.0.0, 7.6.0 through 7.6.7, and 7.4.0 through 7.4.11. Version 7.2 is not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "FortiAnalyzer and FortiManager",
+          "version": "8.0.1",
+          "platform": null,
+          "branch": "8.0",
+          "cves": [
+            "CVE-2026-126260"
+          ],
+          "source_ids": [
+            "forti-psirt"
+          ]
+        },
+        {
+          "component": "FortiAnalyzer and FortiManager",
+          "version": "7.6.8",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-126260"
+          ],
+          "source_ids": [
+            "forti-psirt"
+          ]
+        },
+        {
+          "component": "FortiAnalyzer and FortiManager",
+          "version": "7.4.12",
+          "platform": null,
+          "branch": "7.4",
+          "cves": [
+            "CVE-2026-126260"
+          ],
+          "source_ids": [
+            "forti-psirt"
+          ]
+        }
+      ],
+      "summary": "Fortinet advisory FG-IR-26-274 (published November 10) describes a server-side request forgery flaw (CWE-918) in the OFTP service of FortiAnalyzer and FortiManager, tracked as CVE-2026-126260. Fortinet lists it as unauthenticated, internally discovered, and not known to be exploited, and names fixed releases 8.0.1, 7.6.8 and 7.4.12.",
+      "action": "If you run FortiAnalyzer or FortiManager, check your version against Fortinet's FG-IR-26-274 and upgrade to the fixed release for your branch. Make sure the OFTP port is not reachable from untrusted networks.",
+      "gaps": "No exploitation reported. FIRST had no EPSS score yet. Fortinet rates the flaw CVSS 9.0; scores quoted elsewhere may differ.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-126260",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "forti-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-126260",
+          "score": 9.0,
+          "version": "3.1",
+          "authority": "Fortinet (CNA)",
+          "source_ids": [
+            "forti-psirt"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "forti-psirt",
+          "kind": "vendor_advisory",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-274",
+          "label": "Fortinet PSIRT FG-IR-26-274",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "forti-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-126260",
+          "label": "CVE-2026-126260 record (Fortinet CNA)",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "forti-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "priority_reason",
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz-survey-master-141056",
+      "product": "Quiz And Survey Master (WordPress plugin, quiz-master-next)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Patchstack rates this unauthenticated PHP object injection (CVSS 9.8) high priority and says flaws like it are used in mass-exploit campaigns, but its page says it is expected to become exploited, not that exploitation is confirmed. A fixed plugin version exists. It is not in CISA KEV.",
+      "cves": [
+        "CVE-2026-141056"
+      ],
+      "affected": "Quiz And Survey Master plugin versions before 11.3.3.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Quiz And Survey Master",
+          "version": "11.3.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-141056"
+          ],
+          "source_ids": [
+            "qsm-patchstack"
+          ]
+        }
+      ],
+      "summary": "Patchstack published CVE-2026-141056 (CVSS 3.1: 9.8) on December 5 for deserialization of untrusted data (PHP object injection) in the Quiz And Survey Master WordPress plugin before 11.3.3. Patchstack's database page lists 11.3.3 as the patched version and calls the flaw highly dangerous and expected to become exploited.",
+      "action": "If any of your WordPress sites use Quiz And Survey Master, update it to 11.3.3 or later now, and check the site for unexpected admin users or files. If you cannot update, deactivate the plugin.",
+      "gaps": "Exploitation is not confirmed: Patchstack's page text says 'expected to become exploited', although its page also carries a 'Known to be exploited (KEV)' label I could not tie to a source. Not in CISA KEV. EPSS is low (0.008) as of December 8.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141056",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "qsm-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-141056",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Patchstack (CNA)",
+          "source_ids": [
+            "qsm-cve"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-141056",
+          "probability": 0.0079,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "qsm-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "qsm-patchstack",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/quiz-master-next/vulnerability/wordpress-quiz-and-survey-master-plugin-11-3-3-php-object-injection-vulnerability",
+          "label": "Patchstack: Quiz And Survey Master < 11.3.3 PHP object injection",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "qsm-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-141056",
+          "label": "CVE-2026-141056 record (Patchstack CNA)",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "affected"
+          ]
+        },
+        {
+          "id": "qsm-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-141056",
+          "label": "FIRST EPSS",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "gaps",
+            "epss"
+          ]
+        },
+        {
+          "id": "qsm-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-08T18:17:32Z",
+          "supports": [
+            "priority_reason",
+            "kev"
           ]
         }
       ]
