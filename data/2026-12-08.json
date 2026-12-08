@@ -40,7 +40,7 @@
     },
     {
       "at": "2026-12-08T20:40:01Z",
-      "summary": "Promoted the CVE-2026-142748 early signal to verified after reading Microsoft's advisory: the flaw is in the .NET Framework ASP.NET runtime compilation pipeline, CVSS 9.8, fixed in the December 2026 .NET Framework security updates (fixed builds listed). Microsoft reports no exploitation and CISA KEV does not list it.",
+      "summary": "Promoted the CVE-2026-142748 early signal to verified after reading Microsoft's advisory: the flaw is in the .NET Framework ASP.NET runtime compilation pipeline, CVSS 9.8, fixed in the December 2026 .NET Framework security updates (fixed builds listed). Microsoft reports no exploitation (assessment: Exploitation More Likely) and CISA KEV does not list it.",
       "item_ids": [
         "nemesiis-iis-dotnet-142748"
       ]
@@ -782,7 +782,7 @@
       "verification": "verified",
       "priority": "act_soon",
       "action_type": "update",
-      "priority_reason": "Microsoft's advisory rates it critical (CVSS 9.8): an unauthenticated attacker can run code over the network on a vulnerable ASP.NET application that uses runtime compilation, and security updates shipped today. Microsoft's data does not report exploitation and CISA has not listed it, but an unauthenticated network flaw on internet-facing web apps is worth patching soon.",
+      "priority_reason": "Microsoft's advisory rates it critical (CVSS 9.8): an unauthenticated attacker can run code over the network on a vulnerable ASP.NET application that uses runtime compilation, and security updates shipped today. Microsoft marks it not yet exploited but rates it 'Exploitation More Likely', and CISA has not listed it; an unauthenticated network flaw on internet-facing web apps it is worth patching soon.",
       "cves": [
         "CVE-2026-142748"
       ],
@@ -946,9 +946,9 @@
           ]
         }
       ],
-      "summary": "CVE-2026-142748 is a code injection flaw in the .NET Framework ASP.NET runtime compilation pipeline. Microsoft says an unauthenticated attacker could execute code with the permissions of the affected web application over the network, with no user interaction. It was fixed in the December 2026 security updates. Microsoft's advisory does not say it is exploited, and it is not in CISA's KEV catalog. Researcher posts calling it 'NemesIIS' and describing it as exploitable by default on IIS are consistent with the advisory but are not what this item relies on.",
+      "summary": "CVE-2026-142748 is a code injection flaw in the .NET Framework ASP.NET runtime compilation pipeline. Microsoft says an unauthenticated attacker could execute code with the permissions of the affected web application over the network, with no user interaction. It was fixed in the December 2026 security updates. Microsoft's advisory lists it as not exploited and not publicly disclosed, with an exploitability assessment of 'Exploitation More Likely', and it is not in CISA's KEV catalog. Researcher posts calling it 'NemesIIS' and describing it as exploitable by default on IIS are consistent with the advisory but are not what this item relies on.",
       "action": "Install today's .NET Framework security update for your Windows version (see fixes: KB numbers and fixed builds), then restart. Do internet-facing IIS and ASP.NET servers first. Check the .NET Framework file version on each server against the fixed build for its release. Servers running .NET 5+ or .NET Core are not affected. If you cannot patch right away, restrict access to affected web applications.",
-      "gaps": "Exploitation status is not confirmed either way: Microsoft's advisory was read but gives no exploitation report, and the FIRST EPSS score was not available yet. The researcher write-up is withheld and was not used.",
+      "gaps": "Exploitation status is not confirmed either way: Microsoft's advisory was read and reports no exploitation as of its December 8 release, and the FIRST EPSS score was not available yet. The researcher write-up is withheld and was not used.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
