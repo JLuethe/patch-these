@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-06",
   "coverage_end": "2026-12-07",
   "published_at": "2026-12-07T10:20:58Z",
-  "updated_at": "2026-12-07T20:22:50Z",
+  "updated_at": "2026-12-08T00:11:58Z",
   "corrections": [
     {
       "at": "2026-12-07T12:17:45Z",
@@ -51,6 +51,13 @@
       "summary": "Added an Act soon item for two critical use-after-free flaws in Zeek fixed in 8.0.12 and 9.0.2, which the Zeek team says were reported with credible remote code execution exploits.",
       "item_ids": [
         "zeek-8012-902-uaf"
+      ]
+    },
+    {
+      "at": "2026-12-08T00:11:58Z",
+      "summary": "Added an Act soon item for CVE-2026-143532, a Linux kernel flaw that lets unprivileged local users hijack TCP ports, fixed in the current stable kernels.",
+      "item_ids": [
+        "linux-kernel-tcp-port-hijack"
       ]
     }
   ],
@@ -1750,6 +1757,180 @@
           "supports": [
             "summary",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-tcp-port-hijack",
+      "product": "Linux kernel (TCP port binding)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Any unprivileged local user, process or sandboxed app on an unpatched Linux system can take over a TCP port that another service is listening on and receive that service's traffic. Every kernel since 4.11 is affected in any configuration, there is no general workaround, and the researcher has published a working proof of concept. No attacks are reported.",
+      "cves": [
+        "CVE-2026-143532"
+      ],
+      "affected": "Linux kernels from 4.11 up to the fixed stable releases listed below, in any configuration. Services listening on TCP at 0.0.0.0 are the ones that can be hijacked.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Linux kernel",
+          "version": "6.1.194",
+          "platform": null,
+          "branch": "6.1",
+          "cves": [
+            "CVE-2026-143532"
+          ],
+          "source_ids": [
+            "tcp-oss"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.6.164",
+          "platform": null,
+          "branch": "6.6",
+          "cves": [
+            "CVE-2026-143532"
+          ],
+          "source_ids": [
+            "tcp-oss"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.12.121",
+          "platform": null,
+          "branch": "6.12",
+          "cves": [
+            "CVE-2026-143532"
+          ],
+          "source_ids": [
+            "tcp-oss"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.18.67",
+          "platform": null,
+          "branch": "6.18",
+          "cves": [
+            "CVE-2026-143532"
+          ],
+          "source_ids": [
+            "tcp-oss"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "7.3.8",
+          "platform": null,
+          "branch": "7.3",
+          "cves": [
+            "CVE-2026-143532"
+          ],
+          "source_ids": [
+            "tcp-oss"
+          ]
+        }
+      ],
+      "summary": "On December 7 researcher Juan Agustin Niccolini disclosed CVE-2026-143532 on the oss-security list. A shortcut in the kernel's TCP port binding code, added in Linux 4.11 (2017), skips a conflict check, so an unprivileged user can bind to a port another process is already using and receive its connections. The kernel CNA rates it CVSS 7.8. Fixes are in Linux 7.4-rc4 and the stable releases 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8.",
+      "action": "Install your distribution's kernel update that includes the CVE-2026-143532 fix, then reboot. Do this first on shared, multi-user and container hosts where untrusted code runs next to network services. Until you can reboot, check your distribution's advisory for interim guidance.",
+      "gaps": "Distribution kernel packages may lag the upstream stable releases; check your vendor's advisory for the package version. The researcher says no general mitigation exists without side effects. No exploitation in the wild is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-143532",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "tcp-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-143532",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "Linux kernel CNA",
+          "source_ids": [
+            "tcp-oss"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-143532",
+          "probability": 0.00388,
+          "score_date": "2026-12-07",
+          "source_ids": [
+            "tcp-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "tcp-oss",
+          "kind": "researcher_report",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+          "label": "oss-security: CVE-2026-143532 Linux TCP port hijack by unprivileged users",
+          "checked_at": "2026-12-07T22:20:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action",
+            "gaps"
+          ]
+        },
+        {
+          "id": "tcp-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-143532",
+          "label": "CVE-2026-143532 record (Linux kernel CNA)",
+          "checked_at": "2026-12-07T22:20:00Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "tcp-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-07T22:20:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "tcp-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-143532",
+          "label": "FIRST EPSS",
+          "checked_at": "2026-12-07T22:20:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "tcp-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@harrysintonen/117747210704282835",
+          "label": "Posted on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]

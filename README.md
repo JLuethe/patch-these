@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-07.md) · [Structured data](data/2026-12-07.json)
 
-Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 12:22 PM PST.
+Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 4:11 PM PST.
 
 ### Early signals: not yet verified
 
@@ -37,6 +37,7 @@ Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 12:22 PM PST.
 - **[Apereo CAS (single sign-on server)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-apereo-cas-spel-llm-campaign) — Act soon / Update:** Update Apereo CAS to 7.3.8.3 or later. Limit outbound network access from CAS servers and watch for unexpected processes started by the CAS Java process. If you ran an older version exposed to the internet, check for signs of compromise using CrowdStrike's indicators.
 - **[Progress WhatsUp Gold](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-whatsup-gold-124048-124049) — Act soon / Update:** Upgrade WhatsUp Gold to 26.1.0. Until then, make sure the server is not reachable from the internet and limit access to its network services to admin hosts. If your version is out of support, move to a supported release.
 - **[Zeek network security monitor](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-zeek-8012-902-uaf) — Act soon / Update:** Upgrade Zeek sensors to 9.0.2 (9.0 branch) or 8.0.12 (8.0 branch). Until then, treat each sensor host as exposed to the traffic it monitors and keep its management access restricted.
+- **[Linux kernel (TCP port binding)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-linux-kernel-tcp-port-hijack) — Act soon / Update:** Install your distribution's kernel update that includes the CVE-2026-143532 fix, then reboot. Do this first on shared, multi-user and container hosts where untrusted code runs next to network services. Until you can reboot, check your distribution's advisory for interim guidance.
 
 <!-- END GENERATED EDITION -->
 
