@@ -4,8 +4,17 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-08T10:26:24Z",
-  "corrections": [],
+  "updated_at": "2026-12-08T14:44:30Z",
+  "corrections": [
+    {
+      "at": "2026-12-08T14:44:30Z",
+      "summary": "Added Act soon items for the Red Hat OpenShift Operator Lifecycle Manager privilege escalation (CVE-2026-133354) and the Sylius PayPal plugin refund webhook flaw (CVE-2026-97388, fixed in 1.7.9 and 2.0.11).",
+      "item_ids": [
+        "openshift-olm-133354",
+        "sylius-paypal-97388"
+      ]
+    }
+  ],
   "featured_item_ids": [],
   "items": [
     {
@@ -66,6 +75,160 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openshift-olm-133354",
+      "product": "Red Hat OpenShift Container Platform 4 and 5 (Operator Lifecycle Manager, OLMv0)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "priority_reason": "Red Hat rates this CVSS 9.9: a user who already has namespace-level edit or admin rights can, through automatically aggregated permissions on operator custom resources, gain access to cluster resources and in some operator setups reach cluster-admin. It matters most on shared, multi-tenant clusters. No exploitation has been reported.",
+      "cves": [
+        "CVE-2026-133354"
+      ],
+      "affected": "Red Hat OpenShift Container Platform 4 (openshift4/ose-operator-lifecycle-manager and its rhel9 build) and OpenShift Container Platform 5 (openshift5/ose-operator-lifecycle-manager-rhel9), listed as affected in the CVE record on December 8.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "On December 8 Red Hat published CVE-2026-133354 (CVSS 3.1: 9.9, Red Hat severity Important). OpenShift's Operator Lifecycle Manager (OLMv0) creates cluster roles for the custom resource types that installed operators own and labels them so Kubernetes folds them into the built-in admin and edit roles. A tenant who already holds namespace-scoped edit or admin can therefore inherit rights over those operator resources and, depending on the operator, escalate to cluster-admin. Red Hat's statement says new releases disable role aggregation by default, with an allowlist for APIs that need it, and that existing clusters should set OLMConfig according to its remediation guidance.",
+      "action": "If you run OpenShift with more than one team or tenant, open Red Hat's CVE-2026-133354 page, find the OLMConfig remediation guidance and the release that carries the new default, and apply it. Until then, review who holds namespace-scoped edit or admin on clusters that have operators installed, and limit that access where you can.",
+      "gaps": "The Red Hat pages I could read name no fixed OpenShift release or errata, and the CVSS entry is still marked draft in Red Hat's security data, so the fixed version, the exact OLMConfig setting and the score may change. No exploitation was reported in the sources read.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-133354",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Red Hat (CNA)",
+          "source_ids": [
+            "rh-cve-133354"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rh-cve-133354",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-133354",
+          "label": "CVE-2026-133354 record (Red Hat CNA)",
+          "checked_at": "2026-12-08T14:44:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "rh-cve-page",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-133354",
+          "label": "Red Hat CVE-2026-133354 security data",
+          "checked_at": "2026-12-08T14:44:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "gaps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "olm-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2130306634408665341",
+          "label": "Posted on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sylius-paypal-97388",
+      "product": "Sylius PayPal Plugin (PayPal Commerce Platform for Sylius)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "The plugin's PayPal refund webhook can be called without authentication and, per the CVE record, lets an outside party capture the shop's PayPal access token and trigger real refunds. It is rated CVSS 10, and fixed versions exist. No exploitation has been reported.",
+      "cves": [
+        "CVE-2026-97388"
+      ],
+      "affected": "Sylius PayPal Plugin before 1.7.9, and 2.0.x before 2.0.11, per the CVE record.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Sylius PayPal Plugin",
+          "version": "1.7.9",
+          "platform": null,
+          "branch": "1.7",
+          "cves": [
+            "CVE-2026-97388"
+          ],
+          "source_ids": [
+            "sylius-cve-97388"
+          ]
+        },
+        {
+          "component": "Sylius PayPal Plugin",
+          "version": "2.0.11",
+          "platform": null,
+          "branch": "2.0",
+          "cves": [
+            "CVE-2026-97388"
+          ],
+          "source_ids": [
+            "sylius-cve-97388"
+          ]
+        }
+      ],
+      "summary": "On December 7 a CVE record (CVSS 3.1: 10.0) was published for the Sylius PayPal plugin. The unauthenticated refund webhook accepts a URL from the request and fetches it with the merchant's PayPal OAuth access token attached, without checking that the request came from PayPal. That can expose the token and allow server-side request forgery, and a crafted response can mark an existing order as refunded, triggering a real refund. The record says the issue is fixed in versions 1.7.9 and 2.0.11.",
+      "action": "If your Sylius shop uses the PayPal plugin, update it to 1.7.9 (1.7 branch) or 2.0.11 (2.0 branch). Check your PayPal account activity and refund history for refunds or API calls you did not expect, and consider rotating the PayPal credentials the plugin uses.",
+      "gaps": "The record says the stolen token can be used only while it remains valid; how long that is was not stated. No exploitation was reported in the sources read.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-97388",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "GitHub (CNA)",
+          "source_ids": [
+            "sylius-cve-97388"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "sylius-cve-97388",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-97388",
+          "label": "CVE-2026-97388 record (GitHub CNA)",
+          "checked_at": "2026-12-08T14:44:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
           ]
         }
       ]

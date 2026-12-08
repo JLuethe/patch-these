@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-08.md) · [Structured data](data/2026-12-08.json)
 
-Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 2:26 AM PST.
+Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 6:44 AM PST.
 
 ### For everyone
 
@@ -22,6 +22,8 @@ No items for this audience in this edition.
 ### For app and server owners
 
 - **[MISP (threat intelligence sharing platform)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-misp-2-5-54-security) — Act soon / Update:** Update MISP to 2.5.54, or pull the updated misp-docker images. Read the release's upgrade notes first: several actions now require POST and some API calls behave differently, so scripts that call MISP may need changes.
+- **[Red Hat OpenShift Container Platform 4 and 5 (Operator Lifecycle Manager, OLMv0)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-openshift-olm-133354) — Act soon / Mitigate:** If you run OpenShift with more than one team or tenant, open Red Hat's CVE-2026-133354 page, find the OLMConfig remediation guidance and the release that carries the new default, and apply it. Until then, review who holds namespace-scoped edit or admin on clusters that have operators installed, and limit that access where you can.
+- **[Sylius PayPal Plugin (PayPal Commerce Platform for Sylius)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-sylius-paypal-97388) — Act soon / Update:** If your Sylius shop uses the PayPal plugin, update it to 1.7.9 (1.7 branch) or 2.0.11 (2.0 branch). Check your PayPal account activity and refund history for refunds or API calls you did not expect, and consider rotating the PayPal credentials the plugin uses.
 
 <!-- END GENERATED EDITION -->
 
