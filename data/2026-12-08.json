@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-08T20:40:01Z",
+  "updated_at": "2026-12-08T22:32:00Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -43,6 +43,14 @@
       "summary": "Promoted the CVE-2026-142748 early signal to verified after reading Microsoft's advisory: the flaw is in the .NET Framework ASP.NET runtime compilation pipeline, CVSS 9.8, fixed in the December 2026 .NET Framework security updates (fixed builds listed). Microsoft reports no exploitation (assessment: Exploitation More Likely) and CISA KEV does not list it.",
       "item_ids": [
         "nemesiis-iis-dotnet-142748"
+      ]
+    },
+    {
+      "at": "2026-12-08T22:32:00Z",
+      "summary": "Added early signals (not yet verified) for Azure API Management CVE-2026-139934 (reported as exploited in Patch Tuesday posts) and the Windows http.sys 'iis2bleed' leak CVE-2026-145705.",
+      "item_ids": [
+        "azure-apim-139934",
+        "iis2bleed-http-sys-145705"
       ]
     }
   ],
@@ -1041,6 +1049,128 @@
           "kind": "social_report",
           "url": "https://x.com/dok2001/status/2130392599882322011",
           "label": "@dok2001 on X: .NET Framework RCE briefing",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "fixes": [],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "id": "azure-apim-139934",
+      "product": "Microsoft Azure API Management",
+      "priority": "act_soon",
+      "priority_reason": "Several posts about Microsoft's December Patch Tuesday say this Azure API Management flaw is one of two already exploited in the wild and that it can expose credentials or secrets. I have not read Microsoft's advisory, so treat it as unconfirmed, but if you run API Management the check is quick.",
+      "cves": [
+        "CVE-2026-139934"
+      ],
+      "affected": "Per posts: Azure API Management. Affected configurations and any customer steps are not confirmed.",
+      "summary": "Not yet verified. Posts on December 8 about Microsoft's December Patch Tuesday, including one from Qualys, say two flaws are exploited in the wild: the Exchange OWA issue and CVE-2026-139934 in Azure API Management, described as privilege escalation or credential theft. One post says customers must replace secrets. I did not read Microsoft's advisory, and I did not look up its score or exploitation status.",
+      "action": "If you run Azure API Management, check Microsoft's advisory for CVE-2026-139934 today to see whether any steps are needed on your side, such as replacing secrets or keys, and review access logs for unexpected use of them.",
+      "gaps": "Microsoft's advisory, affected configuration, customer steps, CVSS and whether exploitation is real were not checked. The posts are Patch Tuesday summaries.",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://x.com/qualys/status/2130418407828763060",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-08T22:20:00Z",
+        "detected_via": "x:zero_day"
+      },
+      "sources": [
+        {
+          "id": "apim-qualys",
+          "kind": "social_report",
+          "url": "https://x.com/qualys/status/2130418407828763060",
+          "label": "Qualys on X: December Patch Tuesday, two exploited",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apim-chris",
+          "kind": "social_report",
+          "url": "https://x.com/chris_uk2026/status/2130420769171595285",
+          "label": "@chris_uk2026 on X: two exploited zero-days",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "apim-tke",
+          "kind": "social_report",
+          "url": "https://x.com/tke_soc/status/2130420968590098610",
+          "label": "@tke_soc on X: Azure APIM secrets must be replaced",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "fixes": [],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "id": "iis2bleed-http-sys-145705",
+      "product": "Windows http.sys (IIS)",
+      "priority": "act_soon",
+      "priority_reason": "Posts say this December Windows fix lets an unauthenticated attacker over HTTP/2 read server memory that includes an IIS machineKey, which can open the way to code execution on ASP.NET sites. It is unconfirmed here, and IIS servers are already a priority today.",
+      "cves": [
+        "CVE-2026-145705"
+      ],
+      "affected": "Per posts: IIS servers using Windows http.sys with HTTP/2. Exact Windows versions are not confirmed.",
+      "summary": "Not yet verified. On December 8 several posts described 'iis2bleed' (CVE-2026-145705, CVSS 7.5 per one post), an HTTP/2 over-read in http.sys that leaks the IIS config and machineKey without login, fixed in today's cumulative update. One post says a leaked machineKey can lead to code execution. I did not read Microsoft's advisory.",
+      "action": "If you run IIS with HTTP/2, check Microsoft's advisory for CVE-2026-145705, install the December cumulative update after confirming it applies, and ask whether machineKeys on exposed servers should be rotated.",
+      "gaps": "Microsoft's advisory, affected builds, score and exploitation status were not checked. Posts are from individual accounts, not Microsoft.",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://x.com/andr4uz/status/2130417492715864404",
+        "original_published_at": "2026-12-08T21:41:26Z",
+        "first_seen_at": "2026-12-08T22:20:00Z",
+        "detected_via": "x:zero_day"
+      },
+      "sources": [
+        {
+          "id": "iis2b-andr",
+          "kind": "social_report",
+          "url": "https://x.com/andr4uz/status/2130417492715864404",
+          "label": "@andr4uz on X: iis2bleed",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "iis2b-icl",
+          "kind": "social_report",
+          "url": "https://x.com/iCleanAI/status/2130413620475609185",
+          "label": "@iCleanAI on X: iis2bleed and NemesIIS",
           "checked_at": null,
           "supports": [
             "summary"

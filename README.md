@@ -13,7 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-08.md) · [Structured data](data/2026-12-08.json)
 
-Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 12:40 PM PST.
+Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 2:32 PM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Microsoft Azure API Management](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-azure-apim-139934):** If you run Azure API Management, check Microsoft's advisory for CVE-2026-139934 today to see whether any steps are needed on your side, such as replacing secrets or keys, and review access logs for unexpected use of them. Source: [Qualys on X: December Patch Tuesday, two exploited](https://x.com/qualys/status/2130418407828763060) · [@chris\_uk2026 on X: two exploited zero-days](https://x.com/chris_uk2026/status/2130420769171595285).
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Windows http.sys (IIS)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-iis2bleed-http-sys-145705):** If you run IIS with HTTP/2, check Microsoft's advisory for CVE-2026-145705, install the December cumulative update after confirming it applies, and ask whether machineKeys on exposed servers should be rotated. Source: [@andr4uz on X: iis2bleed](https://x.com/andr4uz/status/2130417492715864404) · [@iCleanAI on X: iis2bleed and NemesIIS](https://x.com/iCleanAI/status/2130413620475609185).
 
 ### For everyone
 
