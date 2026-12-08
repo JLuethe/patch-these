@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-08T20:40:00Z",
+  "updated_at": "2026-12-08T20:40:01Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -34,6 +34,13 @@
     {
       "at": "2026-12-08T20:40:00Z",
       "summary": "Added an early signal (not yet verified) for the reported IIS and .NET Framework pre-authentication code execution flaw CVE-2026-142748 ('NemesIIS').",
+      "item_ids": [
+        "nemesiis-iis-dotnet-142748"
+      ]
+    },
+    {
+      "at": "2026-12-08T20:40:01Z",
+      "summary": "Promoted the CVE-2026-142748 early signal to verified after reading Microsoft's advisory: the flaw is in the .NET Framework ASP.NET runtime compilation pipeline, CVSS 9.8, fixed in the December 2026 .NET Framework security updates (fixed builds listed). Microsoft reports no exploitation and CISA KEV does not list it.",
       "item_ids": [
         "nemesiis-iis-dotnet-142748"
       ]
@@ -769,28 +776,206 @@
     },
     {
       "id": "nemesiis-iis-dotnet-142748",
-      "product": "Microsoft IIS and .NET Framework (ASP.NET apps)",
+      "product": "Microsoft .NET Framework (ASP.NET applications, including those on IIS)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "A researcher who says he reported the flaw says it gives remote code execution before login on default IIS setups running .NET Framework apps, and a well-known analyst calls it exploitable out of the box on internet-facing servers. Microsoft's own advisory has not been checked yet, so treat this as unconfirmed but worth checking today.",
+      "action_type": "update",
+      "priority_reason": "Microsoft's advisory rates it critical (CVSS 9.8): an unauthenticated attacker can run code over the network on a vulnerable ASP.NET application that uses runtime compilation, and security updates shipped today. Microsoft's data does not report exploitation and CISA has not listed it, but an unauthenticated network flaw on internet-facing web apps is worth patching soon.",
       "cves": [
         "CVE-2026-142748"
       ],
-      "affected": "Per the posts: internet-facing IIS servers running web apps on .NET Framework in the stock configuration, including apps such as Outlook on the web. Exact versions are not confirmed.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. On December 8 the researcher @hash_kitten posted that he reported 'NemesIIS' (CVE-2026-142748), a chain of logic bugs in IIS and ASP.NET that leads to pre-authentication code execution by default for apps on .NET Framework. Analyst Kevin Beaumont (GossiTheDog) says to put it on your radar for immediate patching if internet facing and that the technical write-up is being withheld. Another post says it was part of today's .NET Framework update and that Cloudflare WAF has mitigation rules. I did not read Microsoft's advisory. The posts describe no attacks in the wild.",
-      "action": "Check whether you run internet-facing IIS servers with .NET Framework apps. Look for Microsoft's advisory for CVE-2026-142748 and today's .NET Framework and Windows updates, and plan to apply them quickly once you confirm the fix applies to your systems.",
-      "gaps": "Microsoft's advisory, affected versions, fixed builds, CVSS and exploitation status were not checked. No exploitation is reported in the posts. The technical write-up is being withheld.",
+      "affected": "Microsoft .NET Framework 3.5, 4.6.2 through 4.8.1 on supported Windows 10, Windows 11 and Windows Server releases (ASP.NET applications that use runtime compilation, which can include third-party frameworks). Microsoft says .NET 5 and later and .NET Core are not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": ".NET Framework 3.5 and 4.6.2/4.7/4.7.1/4.7.2",
+          "version": "4.7.4152.0 (KB5134786)",
+          "platform": "Windows 10 1607, Windows Server 2016",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.6.2/4.7/4.7.1/4.7.2 or 4.7.2",
+          "version": "4.7.4152.0 (KB5137290)",
+          "platform": "Windows Server 2019, Windows 10 1809",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.8",
+          "version": "4.8.4813.0 (KB5137289)",
+          "platform": "Windows 10 1809, Windows Server 2019",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.8",
+          "version": "4.8.4813.0 (KB5137288)",
+          "platform": "Windows 10 21H2 and 22H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.8",
+          "version": "4.8.4813.0 (KB5137287)",
+          "platform": "Windows Server 2022",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.8.1",
+          "version": "4.8.9366.0 (KB5137285)",
+          "platform": "Windows 10 21H2 and 22H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.8.1",
+          "version": "4.8.9366.0 (KB5137286)",
+          "platform": "Windows 11 23H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.8.1",
+          "version": "4.8.9366.0 (KB5137282)",
+          "platform": "Windows 11 24H2 and 25H2, Windows Server 2025",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.8.1",
+          "version": "4.8.10011.0 (KB5137299)",
+          "platform": "Windows 11 26H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5 and 4.8.1",
+          "version": "4.8.9366.0 (KB5137284)",
+          "platform": "Windows Server 2022",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 4.8",
+          "version": "4.8.4813.0 (KB5137295)",
+          "platform": "Windows 10 1607, Windows Server 2016",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 4.8.1",
+          "version": "4.8.9366.0 (KB5137297)",
+          "platform": "Windows 11 26H1",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        },
+        {
+          "component": ".NET Framework 3.5",
+          "version": "2.0.50727.9192 (KB5138063)",
+          "platform": "Windows 11 26H1",
+          "branch": null,
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-142748 is a code injection flaw in the .NET Framework ASP.NET runtime compilation pipeline. Microsoft says an unauthenticated attacker could execute code with the permissions of the affected web application over the network, with no user interaction. It was fixed in the December 2026 security updates. Microsoft's advisory does not say it is exploited, and it is not in CISA's KEV catalog. Researcher posts calling it 'NemesIIS' and describing it as exploitable by default on IIS are consistent with the advisory but are not what this item relies on.",
+      "action": "Install today's .NET Framework security update for your Windows version (see fixes: KB numbers and fixed builds), then restart. Do internet-facing IIS and ASP.NET servers first. Check the .NET Framework file version on each server against the fixed build for its release. Servers running .NET 5+ or .NET Core are not affected. If you cannot patch right away, restrict access to affected web applications.",
+      "gaps": "Exploitation status is not confirmed either way: Microsoft's advisory was read but gives no exploitation report, and the FIRST EPSS score was not available yet. The researcher write-up is withheld and was not used.",
       "exploitation": {
         "status": "unknown",
-        "source_ids": []
+        "source_ids": [
+          "nemesiis-msrc"
+        ]
       },
-      "kev": [],
-      "cvss": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-142748",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nemesiis-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142748",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Microsoft (CNA)",
+          "source_ids": [
+            "nemesiis-msrc"
+          ]
+        }
+      ],
       "epss": [],
       "discovery": {
         "type": "advisory_echo",
@@ -800,6 +985,34 @@
         "detected_via": "mastodon:watch:GossiTheDog@cyberplace.social"
       },
       "sources": [
+        {
+          "id": "nemesiis-msrc",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "label": "Microsoft MSRC: CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+          "checked_at": "2026-12-08T20:30:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nemesiis-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-08T20:30:51Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
         {
           "id": "nemesiis-hk",
           "kind": "social_report",

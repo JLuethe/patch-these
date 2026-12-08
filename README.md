@@ -15,10 +15,6 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 12:40 PM PST.
 
-### Early signals: not yet verified
-
-- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Microsoft IIS and .NET Framework (ASP.NET apps)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-nemesiis-iis-dotnet-142748):** Check whether you run internet-facing IIS servers with .NET Framework apps. Look for Microsoft's advisory for CVE-2026-142748 and today's .NET Framework and Windows updates, and plan to apply them quickly once you confirm the fix applies to your systems. Source: [@hash\_kitten on X: NemesIIS disclosure](https://x.com/hash_kitten/status/2130370721524351417) · [GossiTheDog on Mastodon: patch internet-facing IIS](https://cyberplace.social/@GossiTheDog/117752480022771217).
-
 ### For everyone
 
 No items for this audience in this edition.
@@ -32,6 +28,7 @@ No items for this audience in this edition.
 - **[Quiz And Survey Master (WordPress plugin, quiz-master-next)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-quiz-survey-master-141056) — Act soon / Update:** If any of your WordPress sites use Quiz And Survey Master, update it to 11.3.3 or later now, and check the site for unexpected admin users or files. If you cannot update, deactivate the plugin.
 - **[Ivanti Virtual Traffic Manager](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-ivanti-vtm-141275) — Act soon / Update:** If you run Ivanti Virtual Traffic Manager, check your version and upgrade to 22.9R7 or later using Ivanti's advisory linked from the CVE record. Until then, make sure the administration interface is not reachable from untrusted networks.
 - **[WatchGuard System Manager](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-watchguard-wsm-142511) — Act soon / Update:** If you run WatchGuard System Manager, upgrade to 2026.5 or later, and make sure the Management Server is not reachable from untrusted networks.
+- **[Microsoft .NET Framework (ASP.NET applications, including those on IIS)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-nemesiis-iis-dotnet-142748) — Act soon / Update:** Install today's .NET Framework security update for your Windows version (see fixes: KB numbers and fixed builds), then restart. Do internet-facing IIS and ASP.NET servers first. Check the .NET Framework file version on each server against the fixed build for its release. Servers running .NET 5+ or .NET Core are not affected. If you cannot patch right away, restrict access to affected web applications.
 - **[Fortinet FortiAnalyzer and FortiManager](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-fortianalyzer-manager-126260) — Monitor / Update:** If you run FortiAnalyzer or FortiManager, check your version against Fortinet's FG-IR-26-274 and upgrade to the fixed release for your branch. Make sure the OFTP port is not reachable from untrusted networks.
 
 <!-- END GENERATED EDITION -->
