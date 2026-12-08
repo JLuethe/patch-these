@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-07.md) · [Structured data](data/2026-12-07.json)
 
-Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 8:21 PM PST.
+Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 10:23 PM PST.
 
 ### Early signals: not yet verified
 
@@ -40,7 +40,9 @@ Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 8:21 PM PST.
 - **[Zeek network security monitor](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-zeek-8012-902-uaf) — Act soon / Update:** Upgrade Zeek sensors to 9.0.2 (9.0 branch) or 8.0.12 (8.0 branch). Until then, treat each sensor host as exposed to the traffic it monitors and keep its management access restricted.
 - **[Linux kernel (TCP port binding)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-linux-kernel-tcp-port-hijack) — Act soon / Update:** Install your distribution's kernel update that includes the CVE-2026-143532 fix, then reboot. Do this first on shared, multi-user and container hosts where untrusted code runs next to network services. Until you can reboot, check your distribution's advisory for interim guidance.
 - **[MaxKey single sign-on (Dromara)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-maxkey-96783-96784) — Act soon / Check applicability:** If you run MaxKey, check which version you have. The project released 4.2.0 on October 21, but its advisories don't confirm that 4.2.0 fixes either flaw, so ask the maintainers or watch the advisories before relying on it. Until you've confirmed a fix, keep MaxKey's login endpoints off the internet and review recent administrator logins and changes to apps and users.
-- **[SAP Commerce Cloud, SAP HANA and SAP Web Dispatcher](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-sap-patchday-2026-12) — Act soon / Update:** If you run SAP Commerce Cloud, SAP HANA or SAP Web Dispatcher, review SAP Security Notes 3847861, 3804938 and 3808549 in the SAP support portal and apply them. For Commerce Cloud, confirm with SAP whether any action is needed on your side. Keep HANA SQL ports off untrusted networks.
+- **[SAP Commerce Cloud, SAP HANA, SAP Web Dispatcher and SAP Cloud SDK for JavaScript](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-sap-patchday-2026-12) — Act soon / Update:** If you run SAP Commerce Cloud, SAP HANA or SAP Web Dispatcher, review SAP Security Notes 3847861, 3804938 and 3808549 in the SAP support portal and apply them. For Commerce Cloud, confirm with SAP whether any action is needed on your side. Keep HANA SQL ports off untrusted networks. If you build with the SAP Cloud SDK for JavaScript OpenAPI Generator, update it to 4.9.2 or later and only generate clients from specifications you trust.
+- **[Hitachi JP1/IT Desktop Management 2](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-hitachi-jp1-itdm2-2026-1138) — Act soon / Update:** If you run JP1/IT Desktop Management 2 Manager or Operations Director, upgrade to 13-50-07 or 12-60-14. On other release lines, contact Hitachi support for the fixed version. Until then, allow only managed endpoints and admin hosts to reach these servers.
+- **[unzipper (npm)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-unzipper-59972) — Act soon / Update:** Update unzipper to the latest version (0.12.5) in your projects and lockfiles, including where it comes in as a dependency. Until then, extract untrusted ZIP files only into a dedicated folder whose name is not a prefix of other folders.
 
 <!-- END GENERATED EDITION -->
 
