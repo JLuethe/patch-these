@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-08.md) · [Structured data](data/2026-12-08.json)
 
-Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 10:17 AM PST.
+Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 10:26 AM PST.
 
 ### For everyone
 
@@ -26,6 +26,8 @@ No items for this audience in this edition.
 - **[Sylius PayPal Plugin (PayPal Commerce Platform for Sylius)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-sylius-paypal-97388) — Act soon / Update:** If your Sylius shop uses the PayPal plugin, update it to 1.7.9 (1.7 branch) or 2.0.11 (2.0 branch). Check your PayPal account activity and refund history for refunds or API calls you did not expect, and consider rotating the PayPal credentials the plugin uses.
 - **[Ivanti IT Service Management (cloud and on-premises)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-ivanti-itsm-126124) — Act soon / Update:** If you run Ivanti ITSM, check your version against the CVE record and Ivanti's ITSM advisory (linked from the record). Install 2026.3.1.3, or the November 2026 Security Patch if you are on-premises, and limit who can reach the ITSM web interface from the internet until you have.
 - **[Quiz And Survey Master (WordPress plugin, quiz-master-next)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-quiz-survey-master-141056) — Act soon / Update:** If any of your WordPress sites use Quiz And Survey Master, update it to 11.3.3 or later now, and check the site for unexpected admin users or files. If you cannot update, deactivate the plugin.
+- **[Ivanti Virtual Traffic Manager](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-ivanti-vtm-141275) — Act soon / Update:** If you run Ivanti Virtual Traffic Manager, check your version and upgrade to 22.9R7 or later using Ivanti's advisory linked from the CVE record. Until then, make sure the administration interface is not reachable from untrusted networks.
+- **[WatchGuard System Manager](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-watchguard-wsm-142511) — Act soon / Update:** If you run WatchGuard System Manager, upgrade to 2026.5 or later, and make sure the Management Server is not reachable from untrusted networks.
 - **[Fortinet FortiAnalyzer and FortiManager](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-fortianalyzer-manager-126260) — Monitor / Update:** If you run FortiAnalyzer or FortiManager, check your version against Fortinet's FG-IR-26-274 and upgrade to the fixed release for your branch. Make sure the OFTP port is not reachable from untrusted networks.
 
 <!-- END GENERATED EDITION -->
