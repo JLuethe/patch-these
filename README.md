@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-08.md) · [Structured data](data/2026-12-08.json)
 
-Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 10:26 AM PST.
+Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 12:40 PM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Microsoft IIS and .NET Framework (ASP.NET apps)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-nemesiis-iis-dotnet-142748):** Check whether you run internet-facing IIS servers with .NET Framework apps. Look for Microsoft's advisory for CVE-2026-142748 and today's .NET Framework and Windows updates, and plan to apply them quickly once you confirm the fix applies to your systems. Source: [@hash\_kitten on X: NemesIIS disclosure](https://x.com/hash_kitten/status/2130370721524351417) · [GossiTheDog on Mastodon: patch internet-facing IIS](https://cyberplace.social/@GossiTheDog/117752480022771217).
 
 ### For everyone
 

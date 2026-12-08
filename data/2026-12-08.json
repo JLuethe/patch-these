@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-08T18:26:31Z",
+  "updated_at": "2026-12-08T20:40:00Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -29,6 +29,13 @@
       "item_ids": [
         "ivanti-vtm-141275",
         "watchguard-wsm-142511"
+      ]
+    },
+    {
+      "at": "2026-12-08T20:40:00Z",
+      "summary": "Added an early signal (not yet verified) for the reported IIS and .NET Framework pre-authentication code execution flaw CVE-2026-142748 ('NemesIIS').",
+      "item_ids": [
+        "nemesiis-iis-dotnet-142748"
       ]
     }
   ],
@@ -756,6 +763,74 @@
           "supports": [
             "priority_reason",
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nemesiis-iis-dotnet-142748",
+      "product": "Microsoft IIS and .NET Framework (ASP.NET apps)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A researcher who says he reported the flaw says it gives remote code execution before login on default IIS setups running .NET Framework apps, and a well-known analyst calls it exploitable out of the box on internet-facing servers. Microsoft's own advisory has not been checked yet, so treat this as unconfirmed but worth checking today.",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "affected": "Per the posts: internet-facing IIS servers running web apps on .NET Framework in the stock configuration, including apps such as Outlook on the web. Exact versions are not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. On December 8 the researcher @hash_kitten posted that he reported 'NemesIIS' (CVE-2026-142748), a chain of logic bugs in IIS and ASP.NET that leads to pre-authentication code execution by default for apps on .NET Framework. Analyst Kevin Beaumont (GossiTheDog) says to put it on your radar for immediate patching if internet facing and that the technical write-up is being withheld. Another post says it was part of today's .NET Framework update and that Cloudflare WAF has mitigation rules. I did not read Microsoft's advisory. The posts describe no attacks in the wild.",
+      "action": "Check whether you run internet-facing IIS servers with .NET Framework apps. Look for Microsoft's advisory for CVE-2026-142748 and today's .NET Framework and Windows updates, and plan to apply them quickly once you confirm the fix applies to your systems.",
+      "gaps": "Microsoft's advisory, affected versions, fixed builds, CVSS and exploitation status were not checked. No exploitation is reported in the posts. The technical write-up is being withheld.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://x.com/hash_kitten/status/2130370721524351417",
+        "original_published_at": "2026-12-08T18:35:35Z",
+        "first_seen_at": "2026-12-08T20:04:14Z",
+        "detected_via": "mastodon:watch:GossiTheDog@cyberplace.social"
+      },
+      "sources": [
+        {
+          "id": "nemesiis-hk",
+          "kind": "social_report",
+          "url": "https://x.com/hash_kitten/status/2130370721524351417",
+          "label": "@hash_kitten on X: NemesIIS disclosure",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "nemesiis-gossi",
+          "kind": "social_report",
+          "url": "https://cyberplace.social/@GossiTheDog/117752480022771217",
+          "label": "GossiTheDog on Mastodon: patch internet-facing IIS",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "nemesiis-dok",
+          "kind": "social_report",
+          "url": "https://x.com/dok2001/status/2130392599882322011",
+          "label": "@dok2001 on X: .NET Framework RCE briefing",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
