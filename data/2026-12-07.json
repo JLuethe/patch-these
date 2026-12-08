@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-06",
   "coverage_end": "2026-12-07",
   "published_at": "2026-12-07T10:20:58Z",
-  "updated_at": "2026-12-08T02:22:08Z",
+  "updated_at": "2026-12-08T04:21:18Z",
   "corrections": [
     {
       "at": "2026-12-07T12:17:45Z",
@@ -72,6 +72,14 @@
       "summary": "Added an Act soon item for two critical command-injection flaws in the unsupported D-Link DCS-931L and DCS-932L cameras (CVE-2026-146728, CVE-2026-146729); no fix is coming, so plan to replace them.",
       "item_ids": [
         "dlink-dcs-931l-146728"
+      ]
+    },
+    {
+      "at": "2026-12-08T04:21:18Z",
+      "summary": "Updated the D-Link DCS-931L item with three more critical CVEs (CVE-2026-146730 to CVE-2026-146732), including one that needs no login (CVSS 10.0); added an Act soon item for SAP's December Patch Day (SAP Commerce Cloud CVSS 10.0, SAP HANA, SAP Web Dispatcher).",
+      "item_ids": [
+        "dlink-dcs-931l-146728",
+        "sap-patchday-2026-12"
       ]
     }
   ],
@@ -2089,17 +2097,20 @@
       "verification": "verified",
       "priority": "act_soon",
       "action_type": "replace",
-      "priority_reason": "Two critical command-injection flaws (CVSS 3.1 9.9) let someone with a login to the camera's web interface take full control of it, VulDB says exploit details are public, and the CVE records say D-Link no longer supports these models, so no fix is coming.",
+      "priority_reason": "Five critical flaws (CVSS 3.1 9.9 to 10) let an attacker take full control of the camera through its web interface; one of them (CVE-2026-146731) needs no login at all. VulDB says exploit details are public, and the CVE records say D-Link no longer supports these models, so no fix is coming.",
       "cves": [
         "CVE-2026-146728",
-        "CVE-2026-146729"
+        "CVE-2026-146729",
+        "CVE-2026-146730",
+        "CVE-2026-146731",
+        "CVE-2026-146732"
       ],
-      "affected": "D-Link DCS-931L firmware 1.12.02 and 1.12.03 (CVE-2026-146728 and CVE-2026-146729) and DCS-932L firmware 1.12.02 and 1.12.03 (CVE-2026-146729).",
+      "affected": "D-Link DCS-931L firmware 1.12.02 and 1.12.03 (CVE-2026-146728 to CVE-2026-146731), DCS-931L firmware up to 1.13.0 (CVE-2026-146732), and DCS-932L firmware 1.12.02 and 1.12.03 (CVE-2026-146729).",
       "fix_status": "unavailable",
       "fixes": [],
-      "summary": "VulDB published CVE-2026-146728 and CVE-2026-146729 on December 8 (UTC): OS command injection in the network and wireless settings functions of the D-Link DCS-931L and DCS-932L web interface. A remote attacker with a low-privileged login can run commands on the camera (CVSS 3.1 9.9, CVSS 4.0 9.4). The records say exploit details are public and that the affected models are no longer supported by D-Link. No attacks have been reported and CISA KEV does not list them.",
+      "summary": "VulDB published five CVEs for the D-Link DCS-931L web interface on December 8 (UTC), one also affecting the DCS-932L. CVE-2026-146728, CVE-2026-146729 and CVE-2026-146732 are command-injection flaws and CVE-2026-146730 is a stack buffer overflow, all needing a low-privileged login (CVSS 3.1 9.9). CVE-2026-146731 is an OS command injection that needs no login (CVSS 3.1 10.0). The records say exploit details are public and that the affected models are no longer supported by D-Link. No attacks have been reported and CISA KEV does not list them.",
       "action": "If you have a DCS-931L or DCS-932L, plan to replace it. Until then, make sure its web interface is not reachable from the internet (no port forwarding or UPnP), change any default or shared password, and keep it on a separate network if you can.",
-      "gaps": "No D-Link advisory was found for these CVEs; the end-of-support statement comes from the CVE records. Scores come from VulDB. FIRST EPSS had no score yet when checked.",
+      "gaps": "No D-Link advisory was found for these CVEs; the end-of-support statement comes from the CVE records. Scores come from VulDB. FIRST EPSS had no score yet for any of the five when checked.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -2115,6 +2126,30 @@
         },
         {
           "cve": "CVE-2026-146729",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl931-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146730",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl931-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146731",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl931-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146732",
           "listed": false,
           "date_added": null,
           "source_ids": [
@@ -2140,6 +2175,33 @@
           "source_ids": [
             "dl931-cve"
           ]
+        },
+        {
+          "cve": "CVE-2026-146730",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl931-cve2"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146731",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl931-cve2"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146732",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "VulDB (CNA)",
+          "source_ids": [
+            "dl931-cve2"
+          ]
         }
       ],
       "epss": [],
@@ -2159,11 +2221,24 @@
           ]
         },
         {
+          "id": "dl931-cve2",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-146731",
+          "label": "CVE-2026-146730, CVE-2026-146731 and CVE-2026-146732 records (VulDB CNA)",
+          "checked_at": "2026-12-08T04:20:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
           "id": "dl931-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog",
-          "checked_at": "2026-12-08T02:21:08Z",
+          "checked_at": "2026-12-08T04:20:18Z",
           "supports": [
             "kev"
           ]
@@ -2171,9 +2246,9 @@
         {
           "id": "dl931-epss",
           "kind": "score_service",
-          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-146728,CVE-2026-146729",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-146728,CVE-2026-146729,CVE-2026-146730,CVE-2026-146731,CVE-2026-146732",
           "label": "FIRST EPSS (no score yet)",
-          "checked_at": "2026-12-08T02:21:08Z",
+          "checked_at": "2026-12-08T04:20:18Z",
           "supports": [
             "gaps"
           ]
@@ -2193,6 +2268,206 @@
           "kind": "social_report",
           "url": "https://infosec.exchange/@offseq/117748101012391771",
           "label": "Posted on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "dl931-post-2",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n44v4m2qgn25",
+          "label": "Posted on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sap-patchday-2026-12",
+      "product": "SAP Commerce Cloud, SAP HANA and SAP Web Dispatcher",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "SAP's December Security Patch Day includes a CVSS 10.0 missing-authorization flaw in SAP Commerce Cloud (yForms) that an unauthenticated attacker can use to change content, plus unauthenticated memory-corruption flaws in SAP HANA (9.1) and SAP Web Dispatcher (9.0). No attacks have been reported.",
+      "cves": [
+        "CVE-2026-120171",
+        "CVE-2026-120172",
+        "CVE-2026-120161"
+      ],
+      "affected": "SAP Commerce Cloud (yForms) COM_CLOUD 2211-JDK21 (CVE-2026-120171); SAP HANA HDB 2.00 network protocol handler (CVE-2026-120172); SAP Web Dispatcher EPP processing, including WEBDISP 7.22_EXT and HDB 2.00 (CVE-2026-120161). See each SAP note for the full version list.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "SAP Commerce Cloud (yForms)",
+          "version": "SAP Security Note 3847861",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-120171"
+          ],
+          "source_ids": [
+            "sap-cve-120171"
+          ]
+        },
+        {
+          "component": "SAP HANA",
+          "version": "SAP Security Note 3804938",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-120172"
+          ],
+          "source_ids": [
+            "sap-cve-120172"
+          ]
+        },
+        {
+          "component": "SAP Web Dispatcher",
+          "version": "SAP Security Note 3808549",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-120161"
+          ],
+          "source_ids": [
+            "sap-cve-120161"
+          ]
+        }
+      ],
+      "summary": "SAP published CVE records for its December 2026 Security Patch Day on December 8 (UTC). CVE-2026-120171: a configuration issue in affected SAP Commerce Cloud deployments exposed a component externally, letting an unauthenticated attacker perform unauthorized operations such as modifying content (CVSS 3.1 10.0). CVE-2026-120172: an unauthenticated attacker who can reach SAP HANA's SQL ports can corrupt memory, crashing the indexserver and leaking up to 256 bytes (CVSS 9.1). CVE-2026-120161: a malformed Extended Passport header can corrupt memory in SAP Web Dispatcher under a specific undocumented configuration (CVSS 9.0). CISA KEV does not list them.",
+      "action": "If you run SAP Commerce Cloud, SAP HANA or SAP Web Dispatcher, review SAP Security Notes 3847861, 3804938 and 3808549 in the SAP support portal and apply them. For Commerce Cloud, confirm with SAP whether any action is needed on your side. Keep HANA SQL ports off untrusted networks.",
+      "gaps": "SAP's public December 2026 Patch Day page was not up yet when checked (404), and the SAP notes need an SAP login, so whether Commerce Cloud customers must act themselves, and the full fix details, were read only from the CVE records. FIRST EPSS had no scores yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-120171",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "sap-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120172",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "sap-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120161",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "sap-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-120171",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "SAP (CNA)",
+          "source_ids": [
+            "sap-cve-120171"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120172",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "SAP (CNA)",
+          "source_ids": [
+            "sap-cve-120172"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120161",
+          "score": 9.0,
+          "version": "3.1",
+          "authority": "SAP (CNA)",
+          "source_ids": [
+            "sap-cve-120161"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "sap-cve-120171",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-120171",
+          "label": "CVE-2026-120171 record (SAP CNA)",
+          "checked_at": "2026-12-08T04:20:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "sap-cve-120172",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-120172",
+          "label": "CVE-2026-120172 record (SAP CNA)",
+          "checked_at": "2026-12-08T04:20:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        },
+        {
+          "id": "sap-cve-120161",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-120161",
+          "label": "CVE-2026-120161 record (SAP CNA)",
+          "checked_at": "2026-12-08T04:20:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        },
+        {
+          "id": "sap-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-08T04:20:18Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "sap-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117748636499473382",
+          "label": "Posted on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "sap-post-1",
+          "kind": "social_report",
+          "url": "https://x.com/SecWireDaily/status/2130151137068064908",
+          "label": "Posted on X",
           "checked_at": null,
           "supports": [
             "summary"
