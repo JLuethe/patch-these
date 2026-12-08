@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-07.md) · [Structured data](data/2026-12-07.json)
 
-Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 4:11 PM PST.
+Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 4:22 PM PST.
 
 ### Early signals: not yet verified
 
@@ -38,6 +38,7 @@ Coverage: 6–7 December 2026. Updated: 7 Dec 2026 · 4:11 PM PST.
 - **[Progress WhatsUp Gold](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-whatsup-gold-124048-124049) — Act soon / Update:** Upgrade WhatsUp Gold to 26.1.0. Until then, make sure the server is not reachable from the internet and limit access to its network services to admin hosts. If your version is out of support, move to a supported release.
 - **[Zeek network security monitor](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-zeek-8012-902-uaf) — Act soon / Update:** Upgrade Zeek sensors to 9.0.2 (9.0 branch) or 8.0.12 (8.0 branch). Until then, treat each sensor host as exposed to the traffic it monitors and keep its management access restricted.
 - **[Linux kernel (TCP port binding)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-linux-kernel-tcp-port-hijack) — Act soon / Update:** Install your distribution's kernel update that includes the CVE-2026-143532 fix, then reboot. Do this first on shared, multi-user and container hosts where untrusted code runs next to network services. Until you can reboot, check your distribution's advisory for interim guidance.
+- **[MaxKey single sign-on (Dromara)](https://jluethe.github.io/patch-these/digests/2026-12-07/#item-maxkey-96783-96784) — Act soon / Check applicability:** If you run MaxKey, check which version you have. The project released 4.2.0 on October 21, but its advisories don't confirm that 4.2.0 fixes either flaw, so ask the maintainers or watch the advisories before relying on it. Until you've confirmed a fix, keep MaxKey's login endpoints off the internet and review recent administrator logins and changes to apps and users.
 
 <!-- END GENERATED EDITION -->
 
