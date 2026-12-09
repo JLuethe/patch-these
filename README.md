@@ -13,12 +13,13 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-09.md) · [Structured data](data/2026-12-09.json)
 
-Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 10:18 AM PST.
+Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 12:30 PM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Adobe ColdFusion 2023 and 2025](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-adobe-coldfusion-130526):** If you run Adobe ColdFusion 2023 or 2025, check Adobe's bulletin APSB26-192 and see whether your servers have the December 8, 2026 update. Review internet-facing servers first, and limit access to the ColdFusion administrator interface to your management network. Source: [Adobe Security Bulletin APSB26-192: ColdFusion](https://www.adobe.com/trust/security/products/coldfusion/apsb26-192.html) · [Upwind on X: ColdFusion XXE unauthenticated RCE CVE-2026-130526](https://x.com/UpwindMDR/status/2130567305113334198).
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [OpenSSH for Windows (Windows 10, 11 and Windows Server with the OpenSSH server running)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-openssh-windows-125570):** Install the December 8, 2026 Windows security updates on every Windows host that runs the OpenSSH server (sshd), including Ansible and other automation targets, and prioritise hosts reachable from the internet or untrusted networks. If you cannot patch yet, restrict inbound SSH to your management network or stop the OpenSSH server on hosts that do not need it. Source: [Microsoft Security Response Center: CVE-2026-125570 OpenSSH for Windows Remote Code Execution Vulnerability](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570) · [AzmyBlog on X: OpenSSH for Windows pre-auth RCE CVE-2026-125570](https://x.com/AzmyBlog/status/2130598998537060834).
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Erlang/OTP (inet\_drv TCP sockets)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-erlang-otp-inet-drv-128875):** Check whether any of your Erlang or Elixir services listen on TCP with the read\_ahead socket option turned off (RabbitMQ, Phoenix and similar apps usually do not). If they do, read the Erlang/OTP advisory GHSA-2vvw-vjfq-f59r for the fixed releases and workaround. Source: [Erlang/OTP advisory GHSA-2vvw-vjfq-f59r: heap buffer overflow in inet\_drv TCP packet parsing](https://github.com/erlang/otp/security/advisories/GHSA-2vvw-vjfq-f59r) · [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
 
 ### For everyone
 

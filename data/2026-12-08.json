@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-09T18:18:41Z",
+  "updated_at": "2026-12-09T20:30:00Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -101,6 +101,13 @@
       "summary": "CISA added .NET Framework CVE-2026-142748 to the KEV catalog on 2026-12-09. Raised from Act soon to Act now and marked exploitation confirmed.",
       "item_ids": [
         "nemesiis-iis-dotnet-142748"
+      ]
+    },
+    {
+      "at": "2026-12-09T20:30:00Z",
+      "summary": "Raised Ivanti ITSM CVE-2026-126124 from Act soon to Act now after Previdian reported an attack attempt against an Ivanti ITSM honeypot; the targeted CVE is not established, so exploitation stays unconfirmed.",
+      "item_ids": [
+        "ivanti-itsm-126124"
       ]
     }
   ],
@@ -328,9 +335,9 @@
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
-      "priority": "act_soon",
+      "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "Ivanti's CVE record rates this unauthenticated deserialization flaw CVSS 10.0: a remote attacker with no login can run code on the ITSM server. A fix exists. No exploitation has been reported and the CVE is not in CISA KEV.",
+      "priority_reason": "Ivanti's CVE record rates this unauthenticated deserialization flaw CVSS 10.0, a fix exists, and on December 9 security firm Previdian reported an attack attempt against an Ivanti ITSM decoy system that it has not yet tied to this CVE or to two similar September ones. Ivanti has said it has no evidence of exploitation, and the CVE is not in CISA KEV.",
       "cves": [
         "CVE-2026-126124"
       ],
@@ -362,9 +369,9 @@
           ]
         }
       ],
-      "summary": "On December 8 Ivanti published CVE-2026-126124 (CVSS 3.1: 10.0) for deserialization of untrusted data in Ivanti IT Service Management that lets a remote unauthenticated attacker achieve remote code execution. The CVE record lists the fix as version 2026.3.1.3, or the November 2026 Security Patch on the on-premises 2025.3, 2025.4, 2026.1 and 2026.2 branches.",
-      "action": "If you run Ivanti ITSM, check your version against the CVE record and Ivanti's ITSM advisory (linked from the record). Install 2026.3.1.3, or the November 2026 Security Patch if you are on-premises, and limit who can reach the ITSM web interface from the internet until you have.",
-      "gaps": "Ivanti's own advisory page would not load for me, so the facts come from the CVE record Ivanti published. No exploitation was reported in the sources read. FIRST had no EPSS score yet. Ivanti's bulletin may cover other CVEs that I did not check.",
+      "summary": "On December 8 Ivanti published CVE-2026-126124 (CVSS 3.1: 10.0) for deserialization of untrusted data in Ivanti IT Service Management that lets a remote unauthenticated attacker achieve remote code execution. The CVE record lists the fix as version 2026.3.1.3, or the November 2026 Security Patch on the on-premises 2025.3, 2025.4, 2026.1 and 2026.2 branches. On December 9 Previdian reported that its honeypot caught an attempt to run commands on an Ivanti ITSM system through a deserialization request, a day after the CVE was published. Previdian could not say whether the attempt targeted CVE-2026-126124 or two similar flaws patched in September, and SecurityWeek found no other reports of exploitation.",
+      "action": "If you run Ivanti ITSM, check your version against the CVE record and Ivanti's ITSM advisory (linked from the record). Install 2026.3.1.3, or the November 2026 Security Patch if you are on-premises, and limit who can reach the ITSM web interface from the internet until you have. Also confirm the September 2026 ITSM fixes are installed.",
+      "gaps": "Ivanti's own advisory page would not load for me, so the facts come from the CVE record Ivanti published. Exploitation of this CVE is not established: Previdian's attempt could not be matched to a specific CVE and Ivanti reported no known exploitation. FIRST had no EPSS score for CVE-2026-126124 on December 8; a score of about 3% was listed on December 9. Ivanti's bulletin may cover other CVEs that I did not check.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -390,7 +397,16 @@
           ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-126124",
+          "probability": 0.02989,
+          "score_date": "2026-12-09",
+          "source_ids": [
+            "ivanti-epss"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "ivanti-cve",
@@ -416,6 +432,41 @@
           "supports": [
             "priority_reason",
             "kev"
+          ]
+        },
+        {
+          "id": "ivanti-previdian",
+          "kind": "researcher_report",
+          "url": "https://blog.previdian.com/ivanti-itsm-exploitation-attempts/",
+          "label": "Previdian: Ivanti ITSM exploitation attempts",
+          "checked_at": "2026-12-09T20:27:00Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "ivanti-secweek",
+          "kind": "researcher_report",
+          "url": "https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/",
+          "label": "SecurityWeek: Hackers Target Ivanti ITSM a Day After Max-Severity Flaw Comes to Light",
+          "checked_at": "2026-12-09T20:27:00Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "ivanti-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-126124",
+          "label": "FIRST EPSS for CVE-2026-126124",
+          "checked_at": "2026-12-09T20:27:00Z",
+          "supports": [
+            "epss",
+            "gaps"
           ]
         }
       ]

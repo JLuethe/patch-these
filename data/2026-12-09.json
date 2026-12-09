@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-09T18:18:41Z",
+  "updated_at": "2026-12-09T20:30:00Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -51,6 +51,13 @@
         "f5-bigip-apm-145717",
         "f5-ai-guardrails-144435",
         "cisco-esa-code-injection-131530"
+      ]
+    },
+    {
+      "at": "2026-12-09T20:30:00Z",
+      "summary": "Added early signal: Erlang/OTP CVE-2026-128875 (published advisory seen in posts; claim of a public exploit unconfirmed).",
+      "item_ids": [
+        "erlang-otp-inet-drv-128875"
       ]
     }
   ],
@@ -1208,6 +1215,85 @@
           "kind": "social_report",
           "url": "https://x.com/SecurityAr58409/status/2130724905222070543",
           "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erlang-otp-inet-drv-128875",
+      "product": "Erlang/OTP (inet_drv TCP sockets)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "fixes": [],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-128875",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "erl-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "priority": "monitor",
+      "priority_reason": "The Erlang/OTP project published an advisory on December 9 for a memory-corruption flaw in its default TCP socket code. It only applies to servers using an uncommon socket option combination, and the project calls the code-execution case a scenario, so applicability has to be checked first. The CVE is not in CISA KEV.",
+      "cves": [
+        "CVE-2026-128875"
+      ],
+      "affected": "Per the Erlang/OTP advisory: OTP 26.2.5.3 and later 26.x, and 27.1 and later, for servers that listen on TCP with read_ahead turned off together with certain packet modes. The advisory lists fixed releases.",
+      "summary": "Not yet verified. A December 9 post claims a public exploit is out for CVE-2026-128875, a heap buffer overflow in Erlang/OTP's default TCP socket packet parsing (CVSS 4.0: 9.2 in the advisory's worst-case scenario). The project's GitHub advisory GHSA-2vvw-vjfq-f59r says a remote peer can crash the Erlang VM, and that in the worst case, when the server echoes received data back, it could be a step toward code execution. The advisory does not mention a public exploit, and I did not find one.",
+      "action": "Check whether any of your Erlang or Elixir services listen on TCP with the read_ahead socket option turned off (RabbitMQ, Phoenix and similar apps usually do not). If they do, read the Erlang/OTP advisory GHSA-2vvw-vjfq-f59r for the fixed releases and workaround.",
+      "gaps": "This item is a published advisory seen in posts, not early detection. The claim of a public exploit comes from one aggregator account and is unconfirmed. The advisory was read once and not cross-checked. CISA KEV did not list the CVE on December 9, and FIRST had no EPSS score. No exploitation has been reported.",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/erlang/otp/security/advisories/GHSA-2vvw-vjfq-f59r",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-09T20:20:05Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "sources": [
+        {
+          "id": "erl-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/erlang/otp/security/advisories/GHSA-2vvw-vjfq-f59r",
+          "label": "Erlang/OTP advisory GHSA-2vvw-vjfq-f59r: heap buffer overflow in inet_drv TCP packet parsing",
+          "checked_at": "2026-12-09T20:27:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "erl-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-09T20:25:00Z",
+          "supports": [
+            "priority_reason",
+            "kev"
+          ]
+        },
+        {
+          "id": "erl-enclave",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2130742281992823117",
+          "label": "EnclaveRadar on X: public exploit claim for Erlang OTP CVE-2026-128875",
           "checked_at": null,
           "supports": [
             "summary"
