@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-09T20:30:30Z",
+  "updated_at": "2026-12-09T22:30:00Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -66,6 +66,13 @@
       "item_ids": [
         "linux-kernel-bpf-reuseport-52910",
         "whatsapp-android-ad-reply-23871"
+      ]
+    },
+    {
+      "at": "2026-12-09T22:30:00Z",
+      "summary": "Added Apache HTTP Server 2.4.72 (CVE-2026-137827, mod_http2), Act soon.",
+      "item_ids": [
+        "apache-httpd-2-4-72-137827"
       ]
     }
   ],
@@ -1604,6 +1611,92 @@
             "fixes",
             "action",
             "gaps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-httpd-2-4-72-137827",
+      "product": "Apache HTTP Server (mod_http2 and mod_ssl)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "The Apache HTTP Server project rates CVE-2026-137827, a heap-corruption flaw in mod_http2 that could lead to remote code execution, as Critical, and a fixed release is out. It only applies to servers with HTTP/2 and reverse DNS lookups of clients turned on. It is not in CISA KEV and no exploitation was found.",
+      "cves": [
+        "CVE-2026-137827"
+      ],
+      "affected": "Apache HTTP Server 2.4.17 through 2.4.71 with HTTP/2 enabled and a configuration that looks up client host names (for example HostnameLookups On or Require host). The same release fixes 13 other flaws, including two Important mod_ssl and mod_http2 flaws that an unauthenticated client can use to crash a process.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Apache HTTP Server",
+          "version": "2.4.72",
+          "platform": null,
+          "branch": "2.4",
+          "cves": [
+            "CVE-2026-137827"
+          ],
+          "source_ids": [
+            "httpd-vulns"
+          ]
+        }
+      ],
+      "summary": "Apache HTTP Server 2.4.72, released December 9, fixes 14 security flaws (1 critical, 4 important, 4 moderate, 5 low). The critical one, CVE-2026-137827, is a missing-synchronization bug in mod_http2 that lets a remote attacker corrupt memory and crash a worker process, possibly leading to remote code execution, through concurrent HTTP/2 requests when the server does reverse DNS lookups of clients. The project lists no exploitation.",
+      "action": "If you run Apache HTTP Server 2.4, update to 2.4.72 or the build your Linux distribution ships for it, then check the version. Until then, see whether your configuration enables HTTP/2 together with host name lookups, and turn the lookups off if you do not need them.",
+      "gaps": "I read the Apache project's 2.4 vulnerabilities page for the critical flaw and the first few important ones, and did not read the details of the other flaws or distribution packages. FIRST had no EPSS score for CVE-2026-137827 on December 9. No exploitation has been reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137827",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "httpd-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "httpd-vulns",
+          "kind": "vendor_advisory",
+          "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+          "label": "Apache HTTP Server 2.4 vulnerabilities: fixed in 2.4.72",
+          "checked_at": "2026-12-09T22:28:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "httpd-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-09T22:28:00Z",
+          "supports": [
+            "priority_reason",
+            "kev"
+          ]
+        },
+        {
+          "id": "httpd-upwind",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2130788369403609245",
+          "label": "Upwind on X: Apache HTTP Server 2.4.72 security release",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]

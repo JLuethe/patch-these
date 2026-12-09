@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-09.md) · [Structured data](data/2026-12-09.json)
 
-Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 12:30 PM PST.
+Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 2:30 PM PST.
 
 ### Early signals: not yet verified
 
@@ -36,6 +36,7 @@ Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 12:30 PM PST.
 - **[Linux kernel](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-linux-kernel-bpf-reuseport-52910) — Act now / Update:** Install your distribution's kernel update that includes this fix, or move to a stable kernel at or above the fixed version for your branch (5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36 or 7.0.13), then reboot into it. Prioritize multi-user hosts, shared build systems, and container hosts, where untrusted users or workloads can run code locally. CISA's due date for US federal agencies is 2026-12-12.
 - **[Microsoft Exchange Server Subscription Edition](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-exchange-se-139917) — Act soon / Update:** Install KB5133455 (build 15.02.2562.058) on Exchange Server Subscription Edition servers in your normal Exchange patch window, and check the build number afterwards. If you use federation trust, prioritize it. Follow Microsoft's update instructions for Exchange, including running the installer elevated.
 - **[django CMS (Python package django-cms)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-django-cms-ghsa-2026-12) — Act soon / Update:** If you run django CMS, upgrade django-cms to 5.0.12 or 5.1.3 (or later on your branch), which include both fixes. Versions older than 5.0 (3.x and 4.x) have no listed fix in these advisories: plan a move to 5.0.12 or later and review who holds delegated administrator rights meanwhile.
+- **[Apache HTTP Server (mod\_http2 and mod\_ssl)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-apache-httpd-2-4-72-137827) — Act soon / Update:** If you run Apache HTTP Server 2.4, update to 2.4.72 or the build your Linux distribution ships for it, then check the version. Until then, see whether your configuration enables HTTP/2 together with host name lookups, and turn the lookups off if you do not need them.
 
 <!-- END GENERATED EDITION -->
 
