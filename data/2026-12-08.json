@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-09T02:24:50Z",
+  "updated_at": "2026-12-09T04:22:11Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -73,6 +73,13 @@
       "item_ids": [
         "azure-apim-139934",
         "entra-connect-syncjacking-20961"
+      ]
+    },
+    {
+      "at": "2026-12-09T04:22:11Z",
+      "summary": "Added Chrome 159 (273 security fixes, six Critical) as an Act soon item for end users after reading Google's release notes; no exploitation reported.",
+      "item_ids": [
+        "chrome-159-273-fixes"
       ]
     }
   ],
@@ -1427,6 +1434,186 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chrome-159-273-fixes",
+      "product": "Google Chrome (desktop)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Google Chrome",
+          "version": "159.0.8154.58",
+          "platform": "Linux",
+          "branch": "stable 159",
+          "cves": [
+            "CVE-2026-147933",
+            "CVE-2026-148045",
+            "CVE-2026-147989",
+            "CVE-2026-147913",
+            "CVE-2026-147937",
+            "CVE-2026-147970"
+          ],
+          "source_ids": [
+            "chrome159-rel"
+          ]
+        },
+        {
+          "component": "Google Chrome",
+          "version": "159.0.8154.58/159.0.8154.59",
+          "platform": "Windows",
+          "branch": "stable 159",
+          "cves": [
+            "CVE-2026-147933",
+            "CVE-2026-148045",
+            "CVE-2026-147989",
+            "CVE-2026-147913",
+            "CVE-2026-147937",
+            "CVE-2026-147970"
+          ],
+          "source_ids": [
+            "chrome159-rel"
+          ]
+        },
+        {
+          "component": "Google Chrome",
+          "version": "159.0.8154.58/159.0.8154.59",
+          "platform": "macOS",
+          "branch": "stable 159",
+          "cves": [
+            "CVE-2026-147933",
+            "CVE-2026-148045",
+            "CVE-2026-147989",
+            "CVE-2026-147913",
+            "CVE-2026-147937",
+            "CVE-2026-147970"
+          ],
+          "source_ids": [
+            "chrome159-rel"
+          ]
+        }
+      ],
+      "priority_reason": "Chrome 159 fixes 273 security issues, including six rated Critical (memory-corruption bugs in ANGLE, Dawn, WebAudio and ShapeDetection). Google's release notes do not say any of them is exploited, and none of the six is in CISA's KEV catalog, so this is a prompt-update item rather than an emergency.",
+      "cves": [
+        "CVE-2026-147933",
+        "CVE-2026-148045",
+        "CVE-2026-147989",
+        "CVE-2026-147913",
+        "CVE-2026-147937",
+        "CVE-2026-147970"
+      ],
+      "affected": "Google Chrome on Windows, macOS and Linux before 159.0.8154.58 (Windows and macOS 159.0.8154.58/.59). Chrome for Android 159.0.8154.58 is rolling out on Google Play over the next few days.",
+      "summary": "Google released Chrome 159 to the stable channel on December 8, 2026 with 273 security fixes. Six are rated Critical: CVE-2026-147933 (buffer overflow in ANGLE), CVE-2026-148045 (buffer overflow in Dawn), CVE-2026-147989 (uninitialized variable in Dawn), CVE-2026-147913 (use after free in ANGLE), CVE-2026-147937 (use after free in WebAudio) and CVE-2026-147970 (buffer overflow in ShapeDetection). Google's notes do not report exploitation, and none of the six is in CISA's KEV catalog. The release rolls out over the coming days and weeks.",
+      "action": "Open Chrome's menu, go to Help > About Google Chrome, let it update to 159.0.8154.58 or later, and click Relaunch. Managed fleets should push the new build, and Chromium-based browsers should be updated when their vendors ship the matching fix.",
+      "gaps": "Only the six Critical CVEs are listed; the other 267 fixes were not individually reviewed. Bug details are restricted by Google until most users are updated.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "chrome159-rel"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-147933",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "chrome159-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-148045",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "chrome159-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147989",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "chrome159-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147913",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "chrome159-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147937",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "chrome159-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147970",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "chrome159-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://chromereleases.googleblog.com/2026/12/",
+        "original_published_at": "2026-12-08T00:00:00Z",
+        "first_seen_at": "2026-12-09T04:22:11Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "chrome159-rel",
+          "kind": "vendor_advisory",
+          "url": "https://chromereleases.googleblog.com/2026/12/",
+          "label": "Chrome Releases: Stable Channel Update for Desktop, December 8, 2026",
+          "checked_at": "2026-12-09T04:22:11Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "chrome159-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-09T04:22:11Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "chrome159-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS scores",
+          "checked_at": "2026-12-09T04:22:11Z",
+          "supports": [
+            "epss"
           ]
         }
       ]

@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-08.md) · [Structured data](data/2026-12-08.json)
 
-Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 6:24 PM PST.
+Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 8:22 PM PST.
 
 ### Early signals: not yet verified
 
@@ -22,7 +22,7 @@ Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 6:24 PM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[Google Chrome (desktop)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-chrome-159-273-fixes) — Act soon / Update:** Open Chrome's menu, go to Help &gt; About Google Chrome, let it update to 159.0.8154.58 or later, and click Relaunch. Managed fleets should push the new build, and Chromium-based browsers should be updated when their vendors ship the matching fix.
 
 ### For app and server owners
 
