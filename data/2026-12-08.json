@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-08T22:32:00Z",
+  "updated_at": "2026-12-09T00:50:00Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -51,6 +51,13 @@
       "item_ids": [
         "azure-apim-139934",
         "iis2bleed-http-sys-145705"
+      ]
+    },
+    {
+      "at": "2026-12-09T00:50:00Z",
+      "summary": "Added an early signal (not yet verified) for Kubernetes CVE-2026-124275 (kube-apiserver RCE) and CVE-2026-126533.",
+      "item_ids": [
+        "kubernetes-apiserver-124275"
       ]
     }
   ],
@@ -1174,6 +1181,64 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-apiserver-124275",
+      "product": "Kubernetes (kube-apiserver)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A post says the Kubernetes API server has a remote code execution flaw caused by a data race, and a second flaw that can expose the garbage collector's service account token. OpenShift's own repository shows engineers syncing upstream fixes for both CVEs today, so the fixes appear real, but I have not read the Kubernetes advisory.",
+      "cves": [
+        "CVE-2026-124275",
+        "CVE-2026-126533"
+      ],
+      "affected": "Per the post: kube-apiserver for the first CVE; the garbage collector for the second. Affected and fixed Kubernetes versions are not confirmed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A December 8 Bluesky post relays two Kubernetes CVEs: CVE-2026-124275, remote code execution in kube-apiserver through a data race, and CVE-2026-126533, where crafted owner references can disclose the garbage collector's service account token. Separately, OpenShift opened pull requests on December 8 titled 'Sync upstream CVEs CVE-2026-124275 and CVE-2026-126533', which supports that upstream fixes exist. I did not read the Kubernetes advisory, so the details above are unconfirmed.",
+      "action": "If you run Kubernetes or OpenShift, check the Kubernetes security announcement for CVE-2026-124275 and CVE-2026-126533, and your distribution's advisory, to see if your version is affected. Managed-service customers should check their provider's notice.",
+      "gaps": "Kubernetes' own advisory, affected and fixed versions, CVSS, and exploitation status were not checked. No exploitation is mentioned.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/openshift/kubernetes/pull/2913",
+        "original_published_at": "2026-12-08T17:59:48Z",
+        "first_seen_at": "2026-12-09T00:14:00Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "sources": [
+        {
+          "id": "k8s-openshift",
+          "kind": "researcher_report",
+          "url": "https://github.com/openshift/kubernetes/pull/2913",
+          "label": "OpenShift Kubernetes PR: Sync upstream CVEs CVE-2026-124275 and CVE-2026-126533",
+          "checked_at": "2026-12-09T00:48:00Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "k8s-bsky",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/yonle.waltuh.cyou.ap.brid.gy/post/3n46ypypqvy42",
+          "label": "Bluesky post relaying the two Kubernetes CVEs",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
           ]
         }
       ]
