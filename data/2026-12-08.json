@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-09T04:22:11Z",
+  "updated_at": "2026-12-09T04:51:18Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -80,6 +80,13 @@
       "summary": "Added Chrome 159 (273 security fixes, six Critical) as an Act soon item for end users after reading Google's release notes; no exploitation reported.",
       "item_ids": [
         "chrome-159-273-fixes"
+      ]
+    },
+    {
+      "at": "2026-12-09T04:51:18Z",
+      "summary": "Added Cisco's December 8 advisory on its products that include nginx (Act soon), after reading Cisco's advisory and checking CISA KEV and EPSS. No fixed releases are available for most products yet.",
+      "item_ids": [
+        "cisco-nginx-nov-2026-products"
       ]
     }
   ],
@@ -1612,6 +1619,159 @@
           "url": "https://api.first.org/data/v1/epss",
           "label": "FIRST EPSS scores",
           "checked_at": "2026-12-09T04:22:11Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cisco-nginx-nov-2026-products",
+      "product": "Cisco products that include nginx (Catalyst Center, ISE 3.5, Nexus standalone NX-OS and others)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Cisco's advisory, last updated December 8, says several of its products embed the nginx versions with the remote-code-execution flaws we flagged on November 26, and most of Cisco's fixed releases are still dated December 2026 or later. It lists no workarounds. Cisco does not say any of these flaws is exploited, and none is in CISA's KEV catalog.",
+      "cves": [
+        "CVE-2026-113425",
+        "CVE-2026-121810",
+        "CVE-2026-123007",
+        "CVE-2026-123633",
+        "CVE-2026-123634"
+      ],
+      "affected": "Per Cisco: Catalyst Center, Identity Services Engine release 3.5 only, Nexus 3000/9000 in standalone NX-OS mode, Secure Network Analytics, Crosswork Network Controller, Optical Network Controller, Intersight Virtual Appliance, UCS Fabric Interconnect, Secure Endpoint Private Cloud, Smart Software Manager On-Prem, and others in the advisory's affected-products table. Cisco is still investigating, so the list can grow. Cisco says ASA, FTD, FMC, IOS XE, IOS XR, SD-WAN, MDS 9000 and Nexus 7000 are not affected.",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "Cisco advisory cisco-sa-nginx-nov-2026-e8jska2s (rated High, base score 8.1, version 1.10 of December 8) covers CVE-2026-113425 (mail proxy module), CVE-2026-121810 (HTTP/3), CVE-2026-123007 and CVE-2026-123633 (HTTP/2) and CVE-2026-123634 (resolver) in nginx. Cisco's text names nginx 1.31.9 and 1.30.7 as the fixed releases; our November 26 item names later releases, 1.30.8 and 1.31.10, for the full set of fixes. Cisco's table gives planned fixed releases, many marked as estimates: for example Catalyst Center 3.3.3 and 3.4.1 (dates TBD), ISE 3.5 Patch 5 (December 2026), Nexus standalone NX-OS 10.3.11, 10.5.7 and 10.7.1 (December 2026), and Secure Network Analytics 7.5.3 rollup 202701xx (January 2027). Cisco lists no workarounds. EPSS is 46.0% for CVE-2026-123007, 22.4% for CVE-2026-123633, 18.3% for CVE-2026-123634, 16.4% for CVE-2026-121810 and 14.9% for CVE-2026-113425.",
+      "action": "If you run any Cisco product in the advisory's table, open the advisory, find your product and release, and subscribe to its updates. Install the fixed release once Cisco publishes it. Until then, limit network access to the product's management and web interfaces to trusted networks. Keep checking the advisory, since Cisco says it will add affected products and dates as its investigation continues. Standalone nginx servers are covered by the November 26 item.",
+      "gaps": "Cisco has not published fixed releases for most products, and the dates in its table are estimates. The advisory does not say which of the five CVEs affects which product. I did not check the individual Cisco bug pages. Cisco does not report exploitation.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cisco-nginx-adv"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-113425",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisco-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-121810",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisco-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123007",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisco-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123633",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisco-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123634",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisco-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-113425",
+          "probability": 0.14872,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "cisco-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-121810",
+          "probability": 0.1637,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "cisco-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123007",
+          "probability": 0.45977,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "cisco-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123633",
+          "probability": 0.22445,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "cisco-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123634",
+          "probability": 0.18333,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "cisco-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cisco-nginx-adv",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
+          "label": "Cisco Security Advisory: Vulnerabilities in nginx Affecting Cisco Products: November 2026",
+          "checked_at": "2026-12-09T04:51:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisco-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (version 2026.12.08)",
+          "checked_at": "2026-12-09T04:51:18Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisco-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-113425,CVE-2026-121810,CVE-2026-123007,CVE-2026-123633,CVE-2026-123634",
+          "label": "FIRST EPSS scores, December 8, 2026",
+          "checked_at": "2026-12-09T04:51:18Z",
           "supports": [
             "epss"
           ]

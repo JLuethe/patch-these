@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-08.md) · [Structured data](data/2026-12-08.json)
 
-Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 8:22 PM PST.
+Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 8:51 PM PST.
 
 ### Early signals: not yet verified
 
@@ -36,6 +36,7 @@ Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 8:22 PM PST.
 - **[WatchGuard System Manager](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-watchguard-wsm-142511) — Act soon / Update:** If you run WatchGuard System Manager, upgrade to 2026.5 or later, and make sure the Management Server is not reachable from untrusted networks.
 - **[Microsoft .NET Framework (ASP.NET applications, including those on IIS)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-nemesiis-iis-dotnet-142748) — Act soon / Update:** Install today's .NET Framework security update for your Windows version (see fixes: KB numbers and fixed builds), then restart. Do internet-facing IIS and ASP.NET servers first. Check the .NET Framework file version on each server against the fixed build for its release. Servers running .NET 5+ or .NET Core are not affected. If you cannot patch right away, restrict access to affected web applications.
 - **[Microsoft Entra Connect Sync](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-entra-connect-syncjacking-20961) — Act soon / Mitigate:** Install Microsoft's December 2026 security update for Entra Connect, then watch Entra Connect or Cloud Sync for InvalidHardMatch synchronization errors and fix the account mappings they flag. Limit who can write to synced on-premises accounts.
+- **[Cisco products that include nginx (Catalyst Center, ISE 3.5, Nexus standalone NX-OS and others)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-cisco-nginx-nov-2026-products) — Act soon / Check applicability:** If you run any Cisco product in the advisory's table, open the advisory, find your product and release, and subscribe to its updates. Install the fixed release once Cisco publishes it. Until then, limit network access to the product's management and web interfaces to trusted networks. Keep checking the advisory, since Cisco says it will add affected products and dates as its investigation continues. Standalone nginx servers are covered by the November 26 item.
 - **[Fortinet FortiAnalyzer and FortiManager](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-fortianalyzer-manager-126260) — Monitor / Update:** If you run FortiAnalyzer or FortiManager, check your version against Fortinet's FG-IR-26-274 and upgrade to the fixed release for your branch. Make sure the OFTP port is not reachable from untrusted networks.
 
 <!-- END GENERATED EDITION -->
