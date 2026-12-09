@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-09T14:34:56Z",
+  "updated_at": "2026-12-09T16:22:55Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -34,6 +34,14 @@
       "item_ids": [
         "metabase-sqli-72898",
         "exchange-xss-42897"
+      ]
+    },
+    {
+      "at": "2026-12-09T16:22:55Z",
+      "summary": "Added Cisco Secure Email Gateway CVE-2026-131530 (Act now; Cisco reports active exploitation) and GitLab CVE-2026-85706 (Act now; KEV-listed, public exploit reported) from the social scan.",
+      "item_ids": [
+        "cisco-esa-code-injection-131530",
+        "gitlab-file-read-85706"
       ]
     }
   ],
@@ -661,6 +669,286 @@
           "id": "exchange-xss-42897-post-0",
           "kind": "social_report",
           "url": "https://x.com/ptdbugs/status/2130668391920816529",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cisco-esa-code-injection-131530",
+      "product": "Cisco Secure Email Gateway (Anti-Spam engine)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "Cisco's advisory published December 9 says Cisco PSIRT is aware of active exploitation of this unauthenticated remote root command execution flaw, and no workaround exists.",
+      "cves": [
+        "CVE-2026-131530"
+      ],
+      "affected": "Cisco Secure Email Gateway, physical and virtual, in any configuration, running an Anti-Spam engine version earlier than 3.13.3-118. Secure Email and Web Manager and Secure Web Appliance are not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Cisco Secure Email Gateway Anti-Spam engine",
+          "version": "3.13.3-118",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-131530"
+          ],
+          "source_ids": [
+            "cisco-sa"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-131530 is a code injection flaw (CWE-95) in the Anti-Spam engine of Cisco AsyncOS for Cisco Secure Email Gateway. An unauthenticated attacker can send an email with crafted SMTP headers through an affected device and run commands as root. Cisco scores it CVSS 6.5 but rates its security impact Critical because chained weaknesses lead to root. Cisco says it became aware of active exploitation in December 2026. The fix is Anti-Spam engine 3.13.3-118 or later.",
+      "action": "Check your Anti-Spam engine version with antispamstatus ironport (or antispamstatus multiscan) and update to 3.13.3-118 or later now. Then run grep \"System Security\" system_logs on each appliance, including every cluster member, and contact Cisco TAC if it reports a suspected compromise indicator. There is no workaround.",
+      "steps": [
+        "Run antispamstatus on every appliance and update the Anti-Spam engine to 3.13.3-118 or later.",
+        "Check system_logs for System Security messages and contact Cisco TAC about any compromise indicator.",
+        "Treat appliances that have not been updated as possibly compromised."
+      ],
+      "gaps": "Not in CISA's KEV catalog at the 2026.12.08 feed check. FIRST had no EPSS score for this CVE yet and NVD had no record yet. The advisory does not say who is exploiting it.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisco-sa"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-131530",
+            "status": "confirmed",
+            "source_ids": [
+              "cisco-sa"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-131530",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-131530",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "Cisco",
+          "source_ids": [
+            "cisco-sa"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cisco-sa",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+          "label": "Cisco Security Advisory cisco-sa-esa-code-inj-8zUTerfW",
+          "checked_at": "2026-12-09T16:22:55Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "exploitation",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.08",
+          "checked_at": "2026-12-09T16:22:55Z",
+          "supports": [
+            "kev",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisco-esa-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/mspbrief/status/2130697584259838217",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gitlab-file-read-85706",
+      "product": "GitLab Community Edition and Enterprise Edition",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA lists CVE-2026-85706 in the KEV catalog (added 2026-09-11), and a post on December 9 says a public exploit for unauthenticated file read now exists; FIRST's EPSS score is 0.97.",
+      "cves": [
+        "CVE-2026-85706"
+      ],
+      "affected": "GitLab CE/EE versions from 18.7 before 18.11.12, 19.0 before 19.0.9, 19.1 before 19.1.8, 19.2 before 19.2.6, and 19.3 before 19.3.2.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "GitLab CE/EE",
+          "version": "19.3.2",
+          "platform": null,
+          "branch": "19.3",
+          "cves": [
+            "CVE-2026-85706"
+          ],
+          "source_ids": [
+            "nvd-85706"
+          ]
+        },
+        {
+          "component": "GitLab CE/EE",
+          "version": "19.2.6",
+          "platform": null,
+          "branch": "19.2",
+          "cves": [
+            "CVE-2026-85706"
+          ],
+          "source_ids": [
+            "nvd-85706"
+          ]
+        },
+        {
+          "component": "GitLab CE/EE",
+          "version": "19.1.8",
+          "platform": null,
+          "branch": "19.1",
+          "cves": [
+            "CVE-2026-85706"
+          ],
+          "source_ids": [
+            "nvd-85706"
+          ]
+        },
+        {
+          "component": "GitLab CE/EE",
+          "version": "19.0.9",
+          "platform": null,
+          "branch": "19.0",
+          "cves": [
+            "CVE-2026-85706"
+          ],
+          "source_ids": [
+            "nvd-85706"
+          ]
+        },
+        {
+          "component": "GitLab CE/EE",
+          "version": "18.11.12",
+          "platform": null,
+          "branch": "18.11",
+          "cves": [
+            "CVE-2026-85706"
+          ],
+          "source_ids": [
+            "nvd-85706"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-85706 is a path traversal flaw in GitLab CE/EE that lets an unauthenticated user read files from the server. CISA added it to the KEV catalog on 2026-09-11 as exploited. A post on December 9 says a public exploit now reads server files with a single unauthenticated request, which lowers the effort for attackers. FIRST's EPSS score is 0.97.",
+      "action": "If you run self-managed GitLab, update to the fixed release for your version line (18.11.12, 19.0.9, 19.1.8, 19.2.6 or 19.3.2, or later) and check the version afterwards. If the instance was reachable from the internet before updating, treat secrets stored on the server as possibly exposed and rotate them.",
+      "gaps": "Affected and fixed versions come from the NVD record; I did not read GitLab's own advisory page. The public-exploit claim comes from one social post and I did not open or verify the code.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-85706",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-85706",
+          "listed": true,
+          "date_added": "2026-09-11",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-85706",
+          "probability": 0.97355,
+          "score_date": "2026-12-09",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvd-85706",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85706",
+          "label": "NVD record for CVE-2026-85706",
+          "checked_at": "2026-12-09T16:22:55Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.08",
+          "checked_at": "2026-12-09T16:22:55Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-09",
+          "checked_at": "2026-12-09T16:22:55Z",
+          "supports": [
+            "epss",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gitlab-file-read-85706-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/gorilla_hacker/status/2130688679593001344",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
