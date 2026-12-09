@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-09.md) · [Structured data](data/2026-12-09.json)
 
-Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 4:31 AM PST.
+Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 6:34 AM PST.
 
 ### Early signals: not yet verified
 
@@ -26,6 +26,8 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[Metabase](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-metabase-sqli-72898) — Act now / Update:** If you run Metabase, upgrade now to the fixed build for your release line (for example x.63.5, x.62.9 or x.61.11) and check the version afterwards. If the instance was reachable from the internet before you patched, treat it as possibly compromised: rotate the credentials of every connected database and review administrator accounts and recent configuration changes.
+- **[Microsoft Exchange Server (Outlook Web Access)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-exchange-xss-42897) — Act now / Update:** If you run on-premises Exchange, check the build number on every server and install the Microsoft update that brings it to the fixed build for your version listed above, or a later one. Until then, keep OWA away from the open internet where you can, and check that Exchange's emergency mitigation service is on.
 - **[Microsoft Exchange Server Subscription Edition](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-exchange-se-139917) — Act soon / Update:** Install KB5133455 (build 15.02.2562.058) on Exchange Server Subscription Edition servers in your normal Exchange patch window, and check the build number afterwards. If you use federation trust, prioritize it. Follow Microsoft's update instructions for Exchange, including running the installer elevated.
 - **[django CMS (Python package django-cms)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-django-cms-ghsa-2026-12) — Act soon / Update:** If you run django CMS, upgrade django-cms to 5.0.12 or 5.1.3 (or later on your branch), which include both fixes. Versions older than 5.0 (3.x and 4.x) have no listed fix in these advisories: plan a move to 5.0.12 or later and review who holds delegated administrator rights meanwhile.
 

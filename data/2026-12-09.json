@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-09T12:31:40Z",
+  "updated_at": "2026-12-09T14:34:56Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -26,6 +26,14 @@
       "item_ids": [
         "exchange-se-139917",
         "django-cms-ghsa-2026-12"
+      ]
+    },
+    {
+      "at": "2026-12-09T14:34:56Z",
+      "summary": "Added Metabase CVE-2026-72898 (Act now; KEV entry now flags ransomware use) and Exchange Server CVE-2026-42897 (Act now; KEV-listed, public PoC reported) from the social scan.",
+      "item_ids": [
+        "metabase-sqli-72898",
+        "exchange-xss-42897"
       ]
     }
   ],
@@ -312,6 +320,351 @@
             "action",
             "priority_reason",
             "gaps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metabase-sqli-72898",
+      "product": "Metabase",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA lists CVE-2026-72898 in the KEV catalog (added 2026-08-11) and its entry now says the flaw is known to be used in ransomware campaigns; the flaw needs no login and the fix has been out since August.",
+      "cves": [
+        "CVE-2026-72898"
+      ],
+      "affected": "Metabase releases before the fixed builds: x.58 before x.58.24, x.59 before x.59.21, x.60 before x.60.17, x.61 before x.61.11, x.62 before x.62.9 and x.63 before x.63.5 (x is 0 for open source and 1 for Enterprise).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Metabase",
+          "version": "x.63.5",
+          "platform": null,
+          "branch": "x.63",
+          "cves": [
+            "CVE-2026-72898"
+          ],
+          "source_ids": [
+            "nvd-72898"
+          ]
+        },
+        {
+          "component": "Metabase",
+          "version": "x.62.9",
+          "platform": null,
+          "branch": "x.62",
+          "cves": [
+            "CVE-2026-72898"
+          ],
+          "source_ids": [
+            "nvd-72898"
+          ]
+        },
+        {
+          "component": "Metabase",
+          "version": "x.61.11",
+          "platform": null,
+          "branch": "x.61",
+          "cves": [
+            "CVE-2026-72898"
+          ],
+          "source_ids": [
+            "nvd-72898"
+          ]
+        },
+        {
+          "component": "Metabase",
+          "version": "x.60.17",
+          "platform": null,
+          "branch": "x.60",
+          "cves": [
+            "CVE-2026-72898"
+          ],
+          "source_ids": [
+            "nvd-72898"
+          ]
+        },
+        {
+          "component": "Metabase",
+          "version": "x.59.21",
+          "platform": null,
+          "branch": "x.59",
+          "cves": [
+            "CVE-2026-72898"
+          ],
+          "source_ids": [
+            "nvd-72898"
+          ]
+        },
+        {
+          "component": "Metabase",
+          "version": "x.58.24",
+          "platform": null,
+          "branch": "x.58",
+          "cves": [
+            "CVE-2026-72898"
+          ],
+          "source_ids": [
+            "nvd-72898"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-72898 is an unauthenticated SQL injection (CWE-89, CVSS 10.0) in Metabase's password reset endpoint that can give an attacker administrator access to the instance and to the databases connected to it. CISA added it to the KEV catalog on 2026-08-11 as exploited. CISA's catalog entry now flags it as used in ransomware campaigns, which is new since that listing. FIRST's EPSS score is 0.991.",
+      "action": "If you run Metabase, upgrade now to the fixed build for your release line (for example x.63.5, x.62.9 or x.61.11) and check the version afterwards. If the instance was reachable from the internet before you patched, treat it as possibly compromised: rotate the credentials of every connected database and review administrator accounts and recent configuration changes.",
+      "steps": [
+        "Upgrade to the fixed build for your release line.",
+        "Keep the instance off the open internet until it is patched.",
+        "Rotate stored database credentials and review admin accounts if it was exposed."
+      ],
+      "gaps": "Fixed versions and affected ranges come from the NVD record, which cites Metabase's advisory; I did not read the advisory page itself. I did not find a public report naming the ransomware group or the campaign.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-72898",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-72898",
+          "listed": true,
+          "date_added": "2026-08-11",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-72898",
+          "probability": 0.99095,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvd-72898",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-72898",
+          "label": "NVD record for CVE-2026-72898",
+          "checked_at": "2026-12-09T14:34:56Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.08",
+          "checked_at": "2026-12-09T14:34:56Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "summary"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-08",
+          "checked_at": "2026-12-09T14:34:56Z",
+          "supports": [
+            "epss",
+            "summary"
+          ]
+        },
+        {
+          "id": "metabase-sqli-72898-post-0",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@ssvc/117756647343085064",
+          "label": "Discussed on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exchange-xss-42897",
+      "product": "Microsoft Exchange Server (Outlook Web Access)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA lists CVE-2026-42897 in the KEV catalog (added 2026-05-15), and posts on December 9 say a public proof of concept now exists.",
+      "cves": [
+        "CVE-2026-42897"
+      ],
+      "affected": "Exchange Server 2016 CU23 before build 15.01.2507.069, Exchange Server 2019 CU14 before 15.02.1544.041, Exchange Server 2019 CU15 before 15.02.1748.046, and Exchange Server Subscription Edition RTM before 15.02.2562.043.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Microsoft Exchange Server 2016 CU23",
+          "version": "15.01.2507.069",
+          "platform": "Windows",
+          "branch": "2016 CU23",
+          "cves": [
+            "CVE-2026-42897"
+          ],
+          "source_ids": [
+            "nvd-42897"
+          ]
+        },
+        {
+          "component": "Microsoft Exchange Server 2019 CU14",
+          "version": "15.02.1544.041",
+          "platform": "Windows",
+          "branch": "2019 CU14",
+          "cves": [
+            "CVE-2026-42897"
+          ],
+          "source_ids": [
+            "nvd-42897"
+          ]
+        },
+        {
+          "component": "Microsoft Exchange Server 2019 CU15",
+          "version": "15.02.1748.046",
+          "platform": "Windows",
+          "branch": "2019 CU15",
+          "cves": [
+            "CVE-2026-42897"
+          ],
+          "source_ids": [
+            "nvd-42897"
+          ]
+        },
+        {
+          "component": "Microsoft Exchange Server Subscription Edition",
+          "version": "15.02.2562.043",
+          "platform": "Windows",
+          "branch": "Subscription Edition RTM",
+          "cves": [
+            "CVE-2026-42897"
+          ],
+          "source_ids": [
+            "nvd-42897"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-42897 is a cross-site scripting flaw (CWE-79) in Outlook Web Access on Microsoft Exchange Server that lets an unauthenticated attacker run JavaScript in a user's browser session. NVD lists CVSS 8.1 from Microsoft. CISA added it to the KEV catalog on 2026-05-15 as exploited. Posts on December 9 say a public proof of concept has appeared, which lowers the effort for attackers. FIRST's EPSS score is 0.58.",
+      "action": "If you run on-premises Exchange, check the build number on every server and install the Microsoft update that brings it to the fixed build for your version listed above, or a later one. Until then, keep OWA away from the open internet where you can, and check that Exchange's emergency mitigation service is on.",
+      "gaps": "Fixed build numbers come from the NVD record's affected-version data; I did not read Microsoft's advisory page. The proof-of-concept claim comes from social posts only and I did not open or verify the code.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-42897",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-42897",
+          "listed": true,
+          "date_added": "2026-05-15",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-42897",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "nvd-42897"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-42897",
+          "probability": 0.57963,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvd-42897",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42897",
+          "label": "NVD record for CVE-2026-42897",
+          "checked_at": "2026-12-09T14:34:56Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.08",
+          "checked_at": "2026-12-09T14:34:56Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-08",
+          "checked_at": "2026-12-09T14:34:56Z",
+          "supports": [
+            "epss",
+            "summary"
+          ]
+        },
+        {
+          "id": "exchange-xss-42897-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/ptdbugs/status/2130668391920816529",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
