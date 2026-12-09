@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-09T20:30:00Z",
+  "updated_at": "2026-12-09T20:30:30Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -58,6 +58,14 @@
       "summary": "Added early signal: Erlang/OTP CVE-2026-128875 (published advisory seen in posts; claim of a public exploit unconfirmed).",
       "item_ids": [
         "erlang-otp-inet-drv-128875"
+      ]
+    },
+    {
+      "at": "2026-12-09T20:30:30Z",
+      "summary": "Added two newly KEV-listed items from the feed alert: Linux kernel BPF reuseport race CVE-2026-52910 (Act now, fixed in stable kernels from 5.10.259 up to 7.0.13) and WhatsApp for Android CVE-2026-23871 (Act now, update to 2.26.17.4 or later).",
+      "item_ids": [
+        "linux-kernel-bpf-reuseport-52910",
+        "whatsapp-android-ad-reply-23871"
       ]
     }
   ],
@@ -1297,6 +1305,305 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-bpf-reuseport-52910",
+      "product": "Linux kernel",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-52910 to the KEV catalog on 2026-12-09 with a federal due date of 2026-12-12; FIRST's EPSS score is 0.0016.",
+      "cves": [
+        "CVE-2026-52910"
+      ],
+      "affected": "Linux kernel from 4.5 before 5.10.259, 5.11 to 5.15 before 5.15.210, 5.16 to 6.1 before 6.1.176, 6.2 to 6.6 before 6.6.143, 6.7 to 6.12 before 6.12.94, 6.13 to 6.18 before 6.18.36, and 6.19 to 7.0 before 7.0.13 (per the NVD record). Distribution kernels carry their own version numbers.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Linux kernel",
+          "version": "5.10.259",
+          "platform": null,
+          "branch": "5.10",
+          "cves": [
+            "CVE-2026-52910"
+          ],
+          "source_ids": [
+            "nvd-52910"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "5.15.210",
+          "platform": null,
+          "branch": "5.15",
+          "cves": [
+            "CVE-2026-52910"
+          ],
+          "source_ids": [
+            "nvd-52910"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.1.176",
+          "platform": null,
+          "branch": "6.1",
+          "cves": [
+            "CVE-2026-52910"
+          ],
+          "source_ids": [
+            "nvd-52910"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.6.143",
+          "platform": null,
+          "branch": "6.6",
+          "cves": [
+            "CVE-2026-52910"
+          ],
+          "source_ids": [
+            "nvd-52910"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.12.94",
+          "platform": null,
+          "branch": "6.12",
+          "cves": [
+            "CVE-2026-52910"
+          ],
+          "source_ids": [
+            "nvd-52910"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.18.36",
+          "platform": null,
+          "branch": "6.18",
+          "cves": [
+            "CVE-2026-52910"
+          ],
+          "source_ids": [
+            "nvd-52910"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "7.0.13",
+          "platform": null,
+          "branch": "7.0",
+          "cves": [
+            "CVE-2026-52910"
+          ],
+          "source_ids": [
+            "nvd-52910"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-52910 is a race condition in the Linux kernel's BPF socket-reuseport code: a program can be freed while the network stack may still be using it, leading to memory corruption. It needs local access and can give a low-privileged local user higher privileges. CISA lists it as exploited and added it to the KEV catalog on 2026-12-09. FIRST's EPSS score is 0.0016.",
+      "action": "Install your distribution's kernel update that includes this fix, or move to a stable kernel at or above the fixed version for your branch (5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36 or 7.0.13), then reboot into it. Prioritize multi-user hosts, shared build systems, and container hosts, where untrusted users or workloads can run code locally. CISA's due date for US federal agencies is 2026-12-12.",
+      "gaps": "Affected and fixed versions come from the NVD record and kernel.org stable commit references; I did not check each distribution's own advisory, so a distro kernel may carry the fix under a different version number. CISA gives no detail on who is exploiting it.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-52910"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-52910",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev-52910"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-52910",
+          "listed": true,
+          "date_added": "2026-12-09",
+          "source_ids": [
+            "cisa-kev-52910"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-52910",
+          "probability": 0.00157,
+          "score_date": "2026-12-09",
+          "source_ids": [
+            "first-epss-52910"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cisa-kev-52910",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, entry for CVE-2026-52910 (added 2026-12-09)",
+          "checked_at": "2026-12-09T20:30:30Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss-52910",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-09",
+          "checked_at": "2026-12-09T20:30:30Z",
+          "supports": [
+            "epss",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "nvd-52910",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+          "label": "NVD record for CVE-2026-52910",
+          "checked_at": "2026-12-09T20:30:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-android-ad-reply-23871",
+      "product": "WhatsApp for Android and WhatsApp Business for Android",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-23871 to the KEV catalog on 2026-12-09 (due 2026-12-23), and Meta says it may have been abused with spam messages; impact is limited to exposing a device's IP information, and FIRST's EPSS score is 0.0048.",
+      "cves": [
+        "CVE-2026-23871"
+      ],
+      "affected": "WhatsApp for Android and WhatsApp Business for Android before version 2.26.17.4.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "WhatsApp for Android",
+          "version": "2.26.17.4",
+          "platform": "Android",
+          "branch": null,
+          "cves": [
+            "CVE-2026-23871"
+          ],
+          "source_ids": [
+            "wa-adv"
+          ]
+        },
+        {
+          "component": "WhatsApp Business for Android",
+          "version": "2.26.17.4",
+          "platform": "Android",
+          "branch": null,
+          "cves": [
+            "CVE-2026-23871"
+          ],
+          "source_ids": [
+            "wa-adv"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-23871 is an input-validation flaw in how WhatsApp for Android handled the link in a Click to WhatsApp ad-reply message. It could make a phone reveal its IP information to a sender who controls the linked media. Meta says it may have been abused together with specific spam messages. CISA added it to the KEV catalog on 2026-12-09. The impact is limited: it exposes IP information, not messages or files. FIRST's EPSS score is 0.0048.",
+      "action": "Update WhatsApp and WhatsApp Business on Android to version 2.26.17.4 or later from Google Play, or your company's app store. Organizations that manage Android phones should push the update and check the installed version.",
+      "gaps": "Meta's advisory does not say how widely the flaw was abused. The fixed version is the first release not affected, as stated in Meta's advisory.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-23871"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-23871",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev-23871"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-23871",
+          "listed": true,
+          "date_added": "2026-12-09",
+          "source_ids": [
+            "cisa-kev-23871"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-23871",
+          "probability": 0.0048,
+          "score_date": "2026-12-09",
+          "source_ids": [
+            "first-epss-23871"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cisa-kev-23871",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, entry for CVE-2026-23871 (added 2026-12-09)",
+          "checked_at": "2026-12-09T20:30:30Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss-23871",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-09",
+          "checked_at": "2026-12-09T20:30:30Z",
+          "supports": [
+            "epss",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wa-adv",
+          "kind": "vendor_advisory",
+          "url": "https://www.whatsapp.com/security/advisories/2026",
+          "label": "WhatsApp security advisories 2026: CVE-2026-23871",
+          "checked_at": "2026-12-09T20:30:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "gaps"
           ]
         }
       ]
