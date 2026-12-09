@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-09T00:50:00Z",
+  "updated_at": "2026-12-09T02:24:50Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -46,6 +46,13 @@
       ]
     },
     {
+      "at": "2026-12-08T20:40:01Z",
+      "summary": "Promoted the CVE-2026-142748 early signal to verified after reading Microsoft's advisory: the flaw is in the .NET Framework ASP.NET runtime compilation pipeline, CVSS 9.8, fixed in the December 2026 .NET Framework security updates (fixed builds listed). Microsoft reports no exploitation and CISA KEV does not list it.",
+      "item_ids": [
+        "nemesiis-iis-dotnet-142748"
+      ]
+    },
+    {
       "at": "2026-12-08T22:32:00Z",
       "summary": "Added early signals (not yet verified) for Azure API Management CVE-2026-139934 (reported as exploited in Patch Tuesday posts) and the Windows http.sys 'iis2bleed' leak CVE-2026-145705.",
       "item_ids": [
@@ -58,6 +65,14 @@
       "summary": "Added an early signal (not yet verified) for Kubernetes CVE-2026-124275 (kube-apiserver RCE) and CVE-2026-126533.",
       "item_ids": [
         "kubernetes-apiserver-124275"
+      ]
+    },
+    {
+      "at": "2026-12-09T02:24:50Z",
+      "summary": "Promoted the Azure API Management early signal (CVE-2026-139934) to verified after reading Microsoft's advisory: exploited, CVSS 9.8, listed in CISA KEV on December 4; Classic tiers only; rotate credentials and secrets. Raised it to Act now. Added Microsoft Entra Connect 'Syncjacking' (CVE-2026-20961) as a verified Act soon item: publicly disclosed, not exploited.",
+      "item_ids": [
+        "azure-apim-139934",
+        "entra-connect-syncjacking-20961"
       ]
     }
   ],
@@ -1066,28 +1081,58 @@
     {
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "action_type": "investigate",
-      "fix_status": "unknown",
+      "verification": "verified",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
       "fixes": [],
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "confirmed",
+        "source_ids": [
+          "apim-msrc"
+        ]
       },
-      "kev": [],
-      "cvss": [],
-      "epss": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-139934",
+          "listed": true,
+          "date_added": "2026-12-04",
+          "source_ids": [
+            "apim-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139934",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Microsoft (CNA)",
+          "source_ids": [
+            "apim-msrc"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-139934",
+          "probability": 0.04036,
+          "score_date": "2026-12-08",
+          "source_ids": [
+            "apim-epss"
+          ]
+        }
+      ],
       "id": "azure-apim-139934",
       "product": "Microsoft Azure API Management",
-      "priority": "act_soon",
-      "priority_reason": "Several posts about Microsoft's December Patch Tuesday say this Azure API Management flaw is one of two already exploited in the wild and that it can expose credentials or secrets. I have not read Microsoft's advisory, so treat it as unconfirmed, but if you run API Management the check is quick.",
+      "priority": "act_now",
+      "priority_reason": "Microsoft's advisory says this flaw is exploited, rates it critical (CVSS 9.8), and CISA lists it in its Known Exploited Vulnerabilities catalog (added December 4, due December 7). Microsoft's customer guidance is to rotate credentials and secrets for exposed API Management Classic instances, which is only useful if done promptly.",
       "cves": [
         "CVE-2026-139934"
       ],
-      "affected": "Per posts: Azure API Management. Affected configurations and any customer steps are not confirmed.",
-      "summary": "Not yet verified. Posts on December 8 about Microsoft's December Patch Tuesday, including one from Qualys, say two flaws are exploited in the wild: the Exchange OWA issue and CVE-2026-139934 in Azure API Management, described as privilege escalation or credential theft. One post says customers must replace secrets. I did not read Microsoft's advisory, and I did not look up its score or exploitation status.",
-      "action": "If you run Azure API Management, check Microsoft's advisory for CVE-2026-139934 today to see whether any steps are needed on your side, such as replacing secrets or keys, and review access logs for unexpected use of them.",
-      "gaps": "Microsoft's advisory, affected configuration, customer steps, CVSS and whether exploitation is real were not checked. The posts are Patch Tuesday summaries.",
+      "affected": "Azure API Management Classic tiers: Developer, Basic, Standard and Premium. Microsoft says the v2 and Consumption tiers are not affected.",
+      "summary": "CVE-2026-139934 is an incorrect authorization flaw in Azure API Management that lets an unauthorized attacker elevate privileges over the network, rated critical with CVSS 9.8. Microsoft's advisory marks it exploited and not publicly disclosed, with an exploitability assessment of 'Exploitation Less Likely'. CISA added it to the KEV catalog on December 4, 2026. EPSS is 4.0% (percentile 91). Microsoft points customers to its Azure Service Health notification of November 24, 2026 (tracking ID MZK9-GH0) for exposure criteria.",
+      "action": "If you run an API Management Classic instance, read the Azure Service Health notice MZK9-GH0 to see whether it was exposed, then rotate the credentials and secrets stored in API Management and any Azure Key Vault secrets it references. Review activity on the systems those secrets grant access to.",
+      "gaps": "Credentials already rotated after the first or second Service Health notification do not need rotating again, per Microsoft. The Service Health notice itself was not read, so exposure criteria are not repeated here.",
       "discovery": {
         "type": "advisory_echo",
         "original_url": "https://x.com/qualys/status/2130418407828763060",
@@ -1096,6 +1141,44 @@
         "detected_via": "x:zero_day"
       },
       "sources": [
+        {
+          "id": "apim-msrc",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+          "label": "Microsoft MSRC: CVE-2026-139934 Azure API Management Elevation of Privilege Vulnerability",
+          "checked_at": "2026-12-09T02:24:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "apim-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-09T02:24:50Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "apim-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-139934",
+          "label": "FIRST EPSS: CVE-2026-139934",
+          "checked_at": "2026-12-09T02:24:50Z",
+          "supports": [
+            "epss"
+          ]
+        },
         {
           "id": "apim-qualys",
           "kind": "social_report",
@@ -1127,6 +1210,12 @@
             "action"
           ]
         }
+      ],
+      "steps": [
+        "Open the Azure Service Health notification 'Important security information about Azure API Management Classic tiers' (tracking ID MZK9-GH0) and check whether your instance meets the exposure criteria.",
+        "For exposed instances, rotate the credentials and secrets stored in API Management.",
+        "Rotate the Azure Key Vault secrets that API Management references.",
+        "Investigate unexpected activity on the systems and services those credentials and secrets grant access to."
       ]
     },
     {
@@ -1239,6 +1328,105 @@
           "supports": [
             "summary",
             "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entra-connect-syncjacking-20961",
+      "product": "Microsoft Entra Connect Sync",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "fixes": [],
+      "priority_reason": "Microsoft's advisory says the flaw was publicly disclosed before the fix, though it is not exploited and is rated 'Exploitation Less Likely'. An attacker who can write to a synced on-premises account could become an administrator in the Entra cloud tenant, so hybrid-identity admins should apply the update soon.",
+      "cves": [
+        "CVE-2026-20961"
+      ],
+      "affected": "Microsoft Entra Connect Sync (hybrid identity sync between on-premises Active Directory and Entra ID). Microsoft's advisory does not name a fixed build in the page that was read.",
+      "summary": "CVE-2026-20961, known as Syncjacking, is an incorrect authorization flaw in Microsoft Entra Connect Sync, rated Important with CVSS 7.2. Microsoft says an authenticated attacker who can modify an unsynchronized on-premises Active Directory account and delete a synchronized one could abuse hard matching to take over a privileged Entra ID account, with no user interaction. The advisory marks it publicly disclosed, not exploited, and 'Exploitation Less Likely'; it is not in CISA's KEV catalog. The December 8 update blocks hard matching when the target cloud account has an assigned or eligible Entra role or is already linked to an on-premises object.",
+      "action": "Install Microsoft's December 2026 security update for Entra Connect, then watch Entra Connect or Cloud Sync for InvalidHardMatch synchronization errors and fix the account mappings they flag. Limit who can write to synced on-premises accounts.",
+      "steps": [
+        "Install the December 2026 Microsoft Entra Connect security update.",
+        "Monitor Microsoft Entra Connect or Cloud Sync for InvalidHardMatch synchronization errors.",
+        "Remediate affected account mappings using Microsoft's Entra Connect synchronization troubleshooting guidance."
+      ],
+      "gaps": "The fixed build number and the update's KB article were not shown in the page that was read. EPSS had no score for this CVE at the time of the check.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "sync-msrc"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-20961",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "sync-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-20961",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "Microsoft (CNA)",
+          "source_ids": [
+            "sync-msrc"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://x.com/f1tym1/status/2130476147024535594",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-09T02:24:50Z",
+        "detected_via": "x:zero_day"
+      },
+      "sources": [
+        {
+          "id": "sync-msrc",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20961",
+          "label": "Microsoft MSRC: CVE-2026-20961 Microsoft Entra Connect Elevation of Privilege Vulnerability",
+          "checked_at": "2026-12-09T02:24:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "sync-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-09T02:24:50Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "sync-post",
+          "kind": "social_report",
+          "url": "https://x.com/f1tym1/status/2130476147024535594",
+          "label": "@f1tym1 on X: Entra Connect Syncjacking",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
