@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-09T16:22:55Z",
+  "updated_at": "2026-12-09T18:18:41Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -42,6 +42,15 @@
       "item_ids": [
         "cisco-esa-code-injection-131530",
         "gitlab-file-read-85706"
+      ]
+    },
+    {
+      "at": "2026-12-09T18:18:41Z",
+      "summary": "Added F5 BIG-IP APM CVE-2026-145717 and F5 AI Guardrails and Red Team CVE-2026-144435 (both Act now, newly KEV-listed). Cisco Secure Email Gateway CVE-2026-131530 is now KEV-listed too.",
+      "item_ids": [
+        "f5-bigip-apm-145717",
+        "f5-ai-guardrails-144435",
+        "cisco-esa-code-injection-131530"
       ]
     }
   ],
@@ -685,7 +694,7 @@
       "verification": "verified",
       "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "Cisco's advisory published December 9 says Cisco PSIRT is aware of active exploitation of this unauthenticated remote root command execution flaw, and no workaround exists.",
+      "priority_reason": "Cisco's advisory says Cisco PSIRT is aware of active exploitation, and CISA added CVE-2026-131530 to the KEV catalog on 2026-12-09 with a federal due date of 2026-12-12; no workaround exists.",
       "cves": [
         "CVE-2026-131530"
       ],
@@ -705,25 +714,27 @@
           ]
         }
       ],
-      "summary": "CVE-2026-131530 is a code injection flaw (CWE-95) in the Anti-Spam engine of Cisco AsyncOS for Cisco Secure Email Gateway. An unauthenticated attacker can send an email with crafted SMTP headers through an affected device and run commands as root. Cisco scores it CVSS 6.5 but rates its security impact Critical because chained weaknesses lead to root. Cisco says it became aware of active exploitation in December 2026. The fix is Anti-Spam engine 3.13.3-118 or later.",
+      "summary": "CVE-2026-131530 is a code injection flaw (CWE-95) in the Anti-Spam engine of Cisco AsyncOS for Cisco Secure Email Gateway. An unauthenticated attacker can send an email with crafted SMTP headers through an affected device and run commands as root. Cisco scores it CVSS 6.5 but rates its security impact Critical because chained weaknesses lead to root. Cisco says it became aware of active exploitation in December 2026. The fix is Anti-Spam engine 3.13.3-118 or later. CISA added it to the KEV catalog on 2026-12-09.",
       "action": "Check your Anti-Spam engine version with antispamstatus ironport (or antispamstatus multiscan) and update to 3.13.3-118 or later now. Then run grep \"System Security\" system_logs on each appliance, including every cluster member, and contact Cisco TAC if it reports a suspected compromise indicator. There is no workaround.",
       "steps": [
         "Run antispamstatus on every appliance and update the Anti-Spam engine to 3.13.3-118 or later.",
         "Check system_logs for System Security messages and contact Cisco TAC about any compromise indicator.",
         "Treat appliances that have not been updated as possibly compromised."
       ],
-      "gaps": "Not in CISA's KEV catalog at the 2026.12.08 feed check. FIRST had no EPSS score for this CVE yet and NVD had no record yet. The advisory does not say who is exploiting it.",
+      "gaps": "FIRST had no EPSS score for this CVE yet and NVD had no record yet. Neither Cisco's advisory nor CISA says who is exploiting it.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
-          "cisco-sa"
+          "cisco-sa",
+          "cisa-kev"
         ],
         "by_cve": [
           {
             "cve": "CVE-2026-131530",
             "status": "confirmed",
             "source_ids": [
-              "cisco-sa"
+              "cisco-sa",
+              "cisa-kev"
             ]
           }
         ]
@@ -731,8 +742,8 @@
       "kev": [
         {
           "cve": "CVE-2026-131530",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-09",
           "source_ids": [
             "cisa-kev"
           ]
@@ -773,11 +784,13 @@
           "id": "cisa-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.12.08",
-          "checked_at": "2026-12-09T16:22:55Z",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.09",
+          "checked_at": "2026-12-09T18:18:41Z",
           "supports": [
             "kev",
-            "gaps"
+            "exploitation",
+            "priority_reason",
+            "summary"
           ]
         },
         {
@@ -949,6 +962,251 @@
           "id": "gitlab-file-read-85706-post-0",
           "kind": "social_report",
           "url": "https://x.com/gorilla_hacker/status/2130688679593001344",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5-bigip-apm-145717",
+      "product": "F5 BIG-IP APM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-145717 to the KEV catalog on 2026-12-09 as exploited, with a federal due date of 2026-12-12; it allows unauthenticated remote code execution (CVSS 9.8) when a VDI profile is configured.",
+      "cves": [
+        "CVE-2026-145717"
+      ],
+      "affected": "F5 BIG-IP APM with a Virtual Desktop Infrastructure (VDI) profile configured: 21.1.0 before 21.1.0.4.0.48.3-EHF, 17.5.0 before 17.5.1.11.0.177.12-EHF (or 17.5.1.10.0.104.35-EHF), and 17.1.0 before 17.1.3.7.0.57.4-EHF (or 17.1.3.6.0.17.20-EHF). Versions past End of Technical Support were not evaluated.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "F5 BIG-IP APM",
+          "version": "21.1.0.4.0.48.3-EHF",
+          "platform": null,
+          "branch": "21.1",
+          "cves": [
+            "CVE-2026-145717"
+          ],
+          "source_ids": [
+            "f5-cve-145717"
+          ]
+        },
+        {
+          "component": "F5 BIG-IP APM",
+          "version": "17.5.1.11.0.177.12-EHF",
+          "platform": null,
+          "branch": "17.5",
+          "cves": [
+            "CVE-2026-145717"
+          ],
+          "source_ids": [
+            "f5-cve-145717"
+          ]
+        },
+        {
+          "component": "F5 BIG-IP APM",
+          "version": "17.1.3.7.0.57.4-EHF",
+          "platform": null,
+          "branch": "17.1",
+          "cves": [
+            "CVE-2026-145717"
+          ],
+          "source_ids": [
+            "f5-cve-145717"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-145717 is an eval injection flaw (CWE-95, CVSS 9.8) in F5 BIG-IP APM. When APM is provisioned and a VDI profile is configured, an unauthenticated attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code over the data plane. F5 credits Mandiant with the report. CISA added it to the KEV catalog on 2026-12-09 as exploited.",
+      "action": "If you run BIG-IP APM with a VDI profile, install the F5 engineering hotfix for your branch listed in K000163963 (build numbers above) now, and check the running build afterwards. If you cannot patch yet, take the VDI profile off internet-facing virtual servers and watch TMM for unexpected restarts or processes.",
+      "gaps": "Affected and fixed builds come from the F5 CVE record, which cites F5 article K000163963; I did not read the article itself. FIRST had no EPSS score for this CVE yet and NVD had no record yet. No report of who is exploiting it was read.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-f5"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-145717",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev-f5"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145717",
+          "listed": true,
+          "date_added": "2026-12-09",
+          "source_ids": [
+            "cisa-kev-f5"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145717",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "F5",
+          "source_ids": [
+            "f5-cve-145717"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "f5-cve-145717",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145717",
+          "label": "CVE record for CVE-2026-145717 (F5 CNA, references F5 K000163963)",
+          "checked_at": "2026-12-09T18:18:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev-f5",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.09",
+          "checked_at": "2026-12-09T18:18:41Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "summary"
+          ]
+        },
+        {
+          "id": "f5-bigip-apm-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/SecurityAr58409/status/2130724694290506040",
+          "label": "Discussed on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5-ai-guardrails-144435",
+      "product": "F5 AI Guardrails and Red Team",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-144435 to the KEV catalog on 2026-12-09, with a federal due date of 2026-12-23, and F5 says the flaw has been exploited; it applies only to a non-default setting and needs administrator access.",
+      "cves": [
+        "CVE-2026-144435"
+      ],
+      "affected": "F5 AI Guardrails and Red Team 10.102.0.7 up to before 10.160.5.1, when the setting CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL is changed to the non-default value True.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "F5 AI Guardrails and Red Team",
+          "version": "10.160.5.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-144435"
+          ],
+          "source_ids": [
+            "f5-cve-144435"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-144435 is a server-side request forgery flaw (CWE-918) in F5 AI Guardrails and Red Team. When CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL is set to True, an authenticated attacker with high-level administrative access to the web interface can send HTTP requests to services on the local network. F5 CVSS 4.0 is 8.5 (3.1: 6.5), and F5's record says the vulnerability has been exploited. CISA added it to the KEV catalog on 2026-12-09.",
+      "action": "If you run F5 AI Guardrails and Red Team, upgrade to 10.160.5.1 or later and check the version afterwards. Check whether CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL is set to True and turn it back to the default if you do not need it. Review who holds administrator access to the web interface and what internal services it can reach.",
+      "gaps": "Affected and fixed versions come from the F5 CVE record, which cites F5 article K000163962; I did not read the article. FIRST had no EPSS score for this CVE yet and NVD had no record yet. No report of who is exploiting it was read.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "f5-cve-144435",
+          "cisa-kev-f5"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-144435",
+            "status": "confirmed",
+            "source_ids": [
+              "f5-cve-144435",
+              "cisa-kev-f5"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-144435",
+          "listed": true,
+          "date_added": "2026-12-09",
+          "source_ids": [
+            "cisa-kev-f5"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144435",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "F5",
+          "source_ids": [
+            "f5-cve-144435"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "f5-cve-144435",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144435",
+          "label": "CVE record for CVE-2026-144435 (F5 CNA, references F5 K000163962)",
+          "checked_at": "2026-12-09T18:18:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev-f5",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.09",
+          "checked_at": "2026-12-09T18:18:41Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "summary"
+          ]
+        },
+        {
+          "id": "f5-ai-guardrails-post-0",
+          "kind": "social_report",
+          "url": "https://x.com/SecurityAr58409/status/2130724905222070543",
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [

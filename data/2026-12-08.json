@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-09T06:26:24Z",
+  "updated_at": "2026-12-09T18:18:41Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -94,6 +94,13 @@
       "summary": "Added an early signal for two SharePoint Server Subscription Edition remote code execution flaws (CVE-2026-130196, CVE-2026-136562) fixed in the December 8 update; advisory pages not yet read.",
       "item_ids": [
         "sharepoint-se-130196-136562"
+      ]
+    },
+    {
+      "at": "2026-12-09T18:18:41Z",
+      "summary": "CISA added .NET Framework CVE-2026-142748 to the KEV catalog on 2026-12-09. Raised from Act soon to Act now and marked exploitation confirmed.",
+      "item_ids": [
+        "nemesiis-iis-dotnet-142748"
       ]
     }
   ],
@@ -831,9 +838,9 @@
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
-      "priority": "act_soon",
+      "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "Microsoft's advisory rates it critical (CVSS 9.8): an unauthenticated attacker can run code over the network on a vulnerable ASP.NET application that uses runtime compilation, and security updates shipped today. Microsoft marks it not yet exploited but rates it 'Exploitation More Likely', and CISA has not listed it; an unauthenticated network flaw on internet-facing web apps is worth patching soon.",
+      "priority_reason": "CISA added CVE-2026-142748 to the KEV catalog on 2026-12-09 as exploited, with a federal due date of 2026-12-12; Microsoft's December 8 security updates fix it, and it is an unauthenticated network code injection flaw (CVSS 9.8).",
       "cves": [
         "CVE-2026-142748"
       ],
@@ -997,20 +1004,29 @@
           ]
         }
       ],
-      "summary": "CVE-2026-142748 is a code injection flaw in the .NET Framework ASP.NET runtime compilation pipeline. Microsoft says an unauthenticated attacker could execute code with the permissions of the affected web application over the network, with no user interaction. It was fixed in the December 2026 security updates. Microsoft's advisory lists it as not exploited and not publicly disclosed, with an exploitability assessment of 'Exploitation More Likely', and it is not in CISA's KEV catalog. Researcher posts calling it 'NemesIIS' and describing it as exploitable by default on IIS are consistent with the advisory but are not what this item relies on.",
+      "summary": "CVE-2026-142748 is a code injection flaw in the .NET Framework ASP.NET runtime compilation pipeline. Microsoft says an unauthenticated attacker could execute code with the permissions of the affected web application over the network, with no user interaction. It was fixed in the December 2026 security updates. Microsoft's December 8 advisory listed it as not exploited, with an exploitability assessment of 'Exploitation More Likely'. CISA then added it to the KEV catalog on 2026-12-09 as exploited, with a federal due date of 2026-12-12. FIRST's EPSS score is 0.09. Researcher posts calling it 'NemesIIS' and describing it as exploitable by default on IIS are consistent with the advisory but are not what this item relies on.",
       "action": "Install today's .NET Framework security update for your Windows version (see fixes: KB numbers and fixed builds), then restart. Do internet-facing IIS and ASP.NET servers first. Check the .NET Framework file version on each server against the fixed build for its release. Servers running .NET 5+ or .NET Core are not affected. If you cannot patch right away, restrict access to affected web applications.",
-      "gaps": "Exploitation status is not confirmed either way: Microsoft's advisory was read and reports no exploitation as of its December 8 release, and the FIRST EPSS score was not available yet. The researcher write-up is withheld and was not used.",
+      "gaps": "Exploitation is confirmed by CISA's KEV listing; no public report of who is exploiting it or how was read. The researcher write-up is withheld and was not used.",
       "exploitation": {
-        "status": "unknown",
+        "status": "confirmed",
         "source_ids": [
-          "nemesiis-msrc"
+          "nemesiis-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-142748",
+            "status": "confirmed",
+            "source_ids": [
+              "nemesiis-kev"
+            ]
+          }
         ]
       },
       "kev": [
         {
           "cve": "CVE-2026-142748",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-09",
           "source_ids": [
             "nemesiis-kev"
           ]
@@ -1027,7 +1043,16 @@
           ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-142748",
+          "probability": 0.09176,
+          "score_date": "2026-12-09",
+          "source_ids": [
+            "nemesiis-epss"
+          ]
+        }
+      ],
       "discovery": {
         "type": "advisory_echo",
         "original_url": "https://x.com/hash_kitten/status/2130370721524351417",
@@ -1056,12 +1081,15 @@
         {
           "id": "nemesiis-kev",
           "kind": "government_alert",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-          "label": "CISA Known Exploited Vulnerabilities catalog",
-          "checked_at": "2026-12-08T20:30:51Z",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.09",
+          "checked_at": "2026-12-09T18:18:41Z",
           "supports": [
             "kev",
-            "priority_reason"
+            "exploitation",
+            "priority_reason",
+            "summary",
+            "gaps"
           ]
         },
         {
@@ -1094,6 +1122,17 @@
           "label": "@dok2001 on X: .NET Framework RCE briefing",
           "checked_at": null,
           "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "nemesiis-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-09",
+          "checked_at": "2026-12-09T18:18:41Z",
+          "supports": [
+            "epss",
             "summary"
           ]
         }
