@@ -13,12 +13,13 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-08.md) · [Structured data](data/2026-12-08.json)
 
-Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 8:51 PM PST.
+Coverage: 7–8 December 2026. Updated: 8 Dec 2026 · 10:26 PM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Windows http.sys (IIS)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-iis2bleed-http-sys-145705):** If you run IIS with HTTP/2, check Microsoft's advisory for CVE-2026-145705, install the December cumulative update after confirming it applies, and ask whether machineKeys on exposed servers should be rotated. Source: [@andr4uz on X: iis2bleed](https://x.com/andr4uz/status/2130417492715864404) · [@iCleanAI on X: iis2bleed and NemesIIS](https://x.com/iCleanAI/status/2130413620475609185).
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Kubernetes (kube-apiserver)](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-kubernetes-apiserver-124275):** If you run Kubernetes or OpenShift, check the Kubernetes security announcement for CVE-2026-124275 and CVE-2026-126533, and your distribution's advisory, to see if your version is affected. Managed-service customers should check their provider's notice. Source: [OpenShift Kubernetes PR: Sync upstream CVEs CVE-2026-124275 and CVE-2026-126533](https://github.com/openshift/kubernetes/pull/2913) · [Bluesky post relaying the two Kubernetes CVEs](https://bsky.app/profile/yonle.waltuh.cyou.ap.brid.gy/post/3n46ypypqvy42).
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Microsoft SharePoint Server Subscription Edition](https://jluethe.github.io/patch-these/digests/2026-12-08/#item-sharepoint-se-130196-136562):** If you run SharePoint Server Subscription Edition, check Microsoft's advisories for CVE-2026-130196 and CVE-2026-136562 and see whether your farm has the December 8, 2026 update (KB5002953, build 16.0.20326.20440). Prioritize internet-facing farms for review. Source: [Microsoft Support: KB5002953 security update for SharePoint Server Subscription Edition, December 8, 2026](https://support.microsoft.com/en-us/servicing/office/hotfix/sharepoint/5002953) · [Stefan Gossner: December 2026 CU for SharePoint Server Subscription Edition](https://blog.stefan-gossner.com/2026/12/08/december-2026-cu-for-sharepoint-server-subscription-edition-is-available-for-download/).
 
 ### For everyone
 

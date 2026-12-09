@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-09T04:51:18Z",
+  "updated_at": "2026-12-09T06:26:24Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -87,6 +87,13 @@
       "summary": "Added Cisco's December 8 advisory on its products that include nginx (Act soon), after reading Cisco's advisory and checking CISA KEV and EPSS. No fixed releases are available for most products yet.",
       "item_ids": [
         "cisco-nginx-nov-2026-products"
+      ]
+    },
+    {
+      "at": "2026-12-09T06:26:24Z",
+      "summary": "Added an early signal for two SharePoint Server Subscription Edition remote code execution flaws (CVE-2026-130196, CVE-2026-136562) fixed in the December 8 update; advisory pages not yet read.",
+      "item_ids": [
+        "sharepoint-se-130196-136562"
       ]
     }
   ],
@@ -1774,6 +1781,86 @@
           "checked_at": "2026-12-09T04:51:18Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sharepoint-se-130196-136562",
+      "product": "Microsoft SharePoint Server Subscription Edition",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "fixes": [],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "priority": "act_soon",
+      "priority_reason": "Posts about Microsoft's December 8 updates describe two unauthenticated remote code execution flaws in SharePoint Server rated CVSS 9.8, with no exploitation reported yet. Microsoft's KB article for the December update lists both CVEs as fixed. I did not read Microsoft's advisory pages, so the scores and exploitability are unconfirmed, but internet-facing SharePoint farms are worth patching soon.",
+      "cves": [
+        "CVE-2026-130196",
+        "CVE-2026-136562"
+      ],
+      "affected": "Per posts and Microsoft's KB article: SharePoint Server Subscription Edition farms that have not installed the December 8, 2026 update (KB5002953).",
+      "summary": "Not yet verified. Microsoft's support article for KB5002953, the December 2026 update for SharePoint Server Subscription Edition, lists CVE-2026-130196 and CVE-2026-136562 among the vulnerabilities it resolves. Posts on December 9 describe both as unauthenticated remote code execution, CVSS 9.8, not exploited yet, with Microsoft rating exploitation more likely. A SharePoint administrator's blog gives the December CU build as 16.0.20326.20440.",
+      "action": "If you run SharePoint Server Subscription Edition, check Microsoft's advisories for CVE-2026-130196 and CVE-2026-136562 and see whether your farm has the December 8, 2026 update (KB5002953, build 16.0.20326.20440). Prioritize internet-facing farms for review.",
+      "gaps": "Microsoft's advisory pages for the two CVEs did not load, so severity, exploitability and the exact flaw types were not read. The CVSS and 'exploitation more likely' statements come from posts.",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://infosec.exchange/@errorbudget/117754574309526039",
+        "original_published_at": "2026-12-09T04:56:50Z",
+        "first_seen_at": "2026-12-09T06:26:24Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "sp-kb",
+          "kind": "vendor_advisory",
+          "url": "https://support.microsoft.com/en-us/servicing/office/hotfix/sharepoint/5002953",
+          "label": "Microsoft Support: KB5002953 security update for SharePoint Server Subscription Edition, December 8, 2026",
+          "checked_at": "2026-12-09T06:26:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "sp-gossner",
+          "kind": "researcher_report",
+          "url": "https://blog.stefan-gossner.com/2026/12/08/december-2026-cu-for-sharepoint-server-subscription-edition-is-available-for-download/",
+          "label": "Stefan Gossner: December 2026 CU for SharePoint Server Subscription Edition",
+          "checked_at": "2026-12-09T06:26:24Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "sp-errorbudget",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@errorbudget/117754574309526039",
+          "label": "errorbudget on Mastodon: two SharePoint 9.8 flaws, install KB5002953",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "sp-hatarake",
+          "kind": "social_report",
+          "url": "https://x.com/h_a_t_a_r_a_k_e/status/2130535792410046817",
+          "label": "@h_a_t_a_r_a_k_e on X: SharePoint CVE-2026-130196 and CVE-2026-136562",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
