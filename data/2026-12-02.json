@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-08T12:21:02Z",
+  "updated_at": "2026-12-10T16:28:51Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -153,6 +153,13 @@
       "summary": "Jira Software Data Center (CVE-2026-21606, CVE-2026-21607) raised to Act now: exploitation attempts are now reported, citing Shadowserver honeypot sensors.",
       "item_ids": [
         "jira-software-data-center"
+      ]
+    },
+    {
+      "at": "2026-12-10T16:28:51Z",
+      "summary": "TeamCity CVE-2026-136858 is now in CISA's Known Exploited Vulnerabilities catalog (added December 10, due December 13); exploitation is now confirmed rather than reported. Check TeamCity servers for the agent-token log entries JetBrains describes and rotate secrets used by potentially affected builds.",
+      "item_ids": [
+        "teamcity-136858"
       ]
     }
   ],
@@ -1960,7 +1967,7 @@
       "verification": "verified",
       "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "watchTowr reports attackers attempted to exploit CVE-2026-136858 against its honeypot network on December 3, a day after JetBrains disclosed it; the flaw lets an unauthenticated attacker who can reach a TeamCity On-Premises server impersonate a build agent and read build secrets.",
+      "priority_reason": "CISA added CVE-2026-136858 to its Known Exploited Vulnerabilities catalog on December 10 (federal due date December 13), and watchTowr earlier reported exploitation attempts against its honeypots; the flaw lets an unauthenticated attacker who can reach a TeamCity On-Premises server impersonate a build agent and read build secrets.",
       "cves": [
         "CVE-2026-136858"
       ],
@@ -2004,20 +2011,21 @@
           ]
         }
       ],
-      "summary": "JetBrains' blog says CVE-2026-136858 affects all TeamCity On-Premises versions: an unauthenticated attacker who can reach the server over HTTP(S) can impersonate an existing authorized build agent, intercept builds, access build secrets and tamper with build results and artifacts. It is fixed in 2026.1.7, 2026.2.3 and 2026.3, and a security patch plugin is available for 2021.2 and later. JetBrains found no evidence of exploitation on TeamCity Cloud. On December 4 watchTowr reported that its Attacker Eye honeypot network observed exploitation attempts on December 3, with attackers guessing build-agent IDs, which can start at 1.",
+      "summary": "JetBrains' blog says CVE-2026-136858 affects all TeamCity On-Premises versions: an unauthenticated attacker who can reach the server over HTTP(S) can impersonate an existing authorized build agent, intercept builds, access build secrets and tamper with build results and artifacts. It is fixed in 2026.1.7, 2026.2.3 and 2026.3, and a security patch plugin is available for 2021.2 and later. JetBrains found no evidence of exploitation on TeamCity Cloud. On December 4 watchTowr reported that its Attacker Eye honeypot network observed exploitation attempts on December 3, with attackers guessing build-agent IDs, which can start at 1. CISA added it to the Known Exploited Vulnerabilities catalog on December 10.",
       "action": "Update TeamCity On-Premises to 2026.1.7, 2026.2.3, 2026.3 or later; if you cannot update yet, install JetBrains' security patch plugin.",
-      "gaps": "watchTowr reports exploitation attempts against its own honeypots; no confirmed victim compromise is published. CISA KEV (catalog 2026.12.03) does not list CVE-2026-136858. FIRST EPSS 0.0154 (2026-12-03). JetBrains' advice to search teamcity-server.log for agent-token mismatches is in its blog.",
+      "gaps": "CISA KEV lists CVE-2026-136858 as of December 10 (catalog 2026.12.10); no victim details are published. JetBrains' blog (read December 3) said it was not aware of active exploitation at the time of publishing. FIRST EPSS 0.01662 (2026-12-10). JetBrains' advice to search teamcity-server.log for agent-token mismatches is in its blog.",
       "exploitation": {
-        "status": "reported",
+        "status": "confirmed",
         "source_ids": [
+          "teamcity-136858-cisa-kev",
           "teamcity-136858-watchtowr"
         ]
       },
       "kev": [
         {
           "cve": "CVE-2026-136858",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-10",
           "source_ids": [
             "teamcity-136858-cisa-kev"
           ]
@@ -2027,8 +2035,8 @@
       "epss": [
         {
           "cve": "CVE-2026-136858",
-          "probability": 0.0154,
-          "score_date": "2026-12-03",
+          "probability": 0.01662,
+          "score_date": "2026-12-10",
           "source_ids": [
             "teamcity-136858-epss"
           ]
@@ -2083,11 +2091,12 @@
         {
           "id": "teamcity-136858-cisa-kev",
           "kind": "government_alert",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.12.03",
-          "checked_at": "2026-12-04T14:26:00Z",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.10",
+          "checked_at": "2026-12-10T16:28:51Z",
           "supports": [
-            "kev"
+            "kev",
+            "exploitation"
           ]
         },
         {
@@ -2095,7 +2104,7 @@
           "kind": "score_service",
           "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-136858",
           "label": "FIRST EPSS API",
-          "checked_at": "2026-12-04T14:26:00Z",
+          "checked_at": "2026-12-10T16:28:51Z",
           "supports": [
             "epss"
           ]
