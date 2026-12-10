@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-09",
   "coverage_end": "2026-12-10",
   "published_at": "2026-12-10T14:24:54Z",
-  "updated_at": "2026-12-10T20:31:08Z",
+  "updated_at": "2026-12-10T22:19:08Z",
   "corrections": [
     {
       "at": "2026-12-10T14:24:54Z",
@@ -36,6 +36,13 @@
       "item_ids": [
         "microsoft-iis",
         "microsoft-exchange-server"
+      ]
+    },
+    {
+      "at": "2026-12-10T22:19:08Z",
+      "summary": "Added an early signal: a researcher says an exploit now exists for the FortiWeb authentication bypass CVE-2026-142383 (not yet verified).",
+      "item_ids": [
+        "fortiweb-142383-public-exploit-claim"
       ]
     }
   ],
@@ -1649,6 +1656,61 @@
           "checked_at": "2026-12-10T20:31:08Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fortiweb-142383-public-exploit-claim",
+      "product": "Fortinet FortiWeb",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A security researcher says an exploit now exists for the FortiWeb GUI authentication bypass CVE-2026-142383, which Fortinet patched and listed as not known to be exploited. This is one unconfirmed post, so treat it as a check, but an internet-facing FortiWeb admin interface is worth looking at today.",
+      "cves": [
+        "CVE-2026-142383"
+      ],
+      "affected": "Per Fortinet's advisory FG-IR-26-280 as read on December 10: FortiWeb 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.12 and 7.2.12. The post does not name versions.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A researcher posted on X on December 10 that they have an exploit for the FortiWeb GUI authentication bypass CVE-2026-142383 (Fortinet advisory FG-IR-26-280), and said finding the flaw by comparing the patched and unpatched versions was easy. The flaw was already published and patched; the new claim is that a working exploit now exists. We have not seen the exploit and do not link it.",
+      "action": "Check whether you run FortiWeb and whether its management interface is reachable from the internet; restrict it to trusted networks now and review Fortinet's advisory FG-IR-26-280 for the fixed release.",
+      "gaps": "Single source. The exploit was not reviewed and its claim is not independently confirmed. No report of exploitation in the wild. Not in the CISA KEV feed cache when checked on December 10. FIRST EPSS on December 10 was 0.0166 (percentile 0.78). Fortinet's advisory, read on December 10, still says Known Exploited: No and does not mention an exploit.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/PedroGabaldon/status/2131143565157728491",
+        "original_published_at": "2026-12-10T21:46:35Z",
+        "first_seen_at": "2026-12-10T22:13:40Z",
+        "detected_via": "x:auth"
+      },
+      "sources": [
+        {
+          "id": "fw142383-post",
+          "kind": "social_report",
+          "url": "https://x.com/PedroGabaldon/status/2131143565157728491",
+          "label": "PedroGabaldon on X: exploit for FortiWeb auth bypass CVE-2026-142383",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "fw142383-fg280",
+          "kind": "vendor_advisory",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+          "label": "Fortinet PSIRT FG-IR-26-280: Path confusion vulnerability in GUI",
+          "checked_at": "2026-12-10T22:19:08Z",
+          "supports": [
+            "affected"
           ]
         }
       ]

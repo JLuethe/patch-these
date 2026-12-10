@@ -13,10 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-10.md) · [Structured data](data/2026-12-10.json)
 
-Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 12:31 PM PST.
+Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 2:19 PM PST.
 
 ### Early signals: not yet verified
 
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Fortinet FortiWeb](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-fortiweb-142383-public-exploit-claim):** Check whether you run FortiWeb and whether its management interface is reachable from the internet; restrict it to trusted networks now and review Fortinet's advisory FG-IR-26-280 for the fixed release. Source: [PedroGabaldon on X: exploit for FortiWeb auth bypass CVE-2026-142383](https://x.com/PedroGabaldon/status/2131143565157728491) · [Fortinet PSIRT FG-IR-26-280: Path confusion vulnerability in GUI](https://fortiguard.fortinet.com/psirt/FG-IR-26-280).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [D-Link DIR-868L router (end of life)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-dlink-dir-868l):** Check whether any DIR-868L routers are in use at your sites or home, make sure their web administration is not reachable from the internet, and plan to replace them with a supported router. Source: [CVE.org record CVE-2026-149307 (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-149307) · [CVE.org record CVE-2026-149308 (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-149308).
 
 ### For everyone
