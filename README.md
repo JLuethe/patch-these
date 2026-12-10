@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-09.md) · [Structured data](data/2026-12-09.json)
 
-Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 4:40 PM PST.
+Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 6:45 PM PST.
 
 ### Early signals: not yet verified
 
@@ -39,6 +39,11 @@ Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 4:40 PM PST.
 - **[Microsoft Exchange Server Subscription Edition](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-exchange-se-139917) — Act soon / Update:** Install KB5133455 (build 15.02.2562.058) on Exchange Server Subscription Edition servers in your normal Exchange patch window, and check the build number afterwards. If you use federation trust, prioritize it. Follow Microsoft's update instructions for Exchange, including running the installer elevated.
 - **[django CMS (Python package django-cms)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-django-cms-ghsa-2026-12) — Act soon / Update:** If you run django CMS, upgrade django-cms to 5.0.12 or 5.1.3 (or later on your branch), which include both fixes. Versions older than 5.0 (3.x and 4.x) have no listed fix in these advisories: plan a move to 5.0.12 or later and review who holds delegated administrator rights meanwhile.
 - **[Apache HTTP Server (mod\_http2 and mod\_ssl)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-apache-httpd-2-4-72-137827) — Act soon / Update:** If you run Apache HTTP Server 2.4, update to 2.4.72 or the build your Linux distribution ships for it, then check the version. Until then, see whether your configuration enables HTTP/2 together with host name lookups, and turn the lookups off if you do not need them.
+- **[Fortinet FortiWeb](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-fortiweb-gui-auth-bypass-142383) — Act soon / Update:** Upgrade FortiWeb to 8.0.6, 7.6.10, 7.4.14 or 7.2.13 or later. Until then, make sure the admin GUI is not reachable from the internet and allow only management addresses.
+- **[NLnet Labs Unbound DNS resolver](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-unbound-doq-uaf-133569) — Act soon / Update:** If you run Unbound, check whether it was built with DoQ and has quic-port set. If so, upgrade to 1.26.3 or apply the vendor patch, or disable the quic-port until you can. Distribution packages may lag the source release.
+- **[Linux kernel TCP/IP stack (Use-After-Rebirth)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-linux-use-after-rebirth-143204) — Act soon / Check applicability:** Watch your Linux distribution's kernel security updates for CVE-2026-143204 and CVE-2026-143466 and install them when they appear, then reboot. On shared or container hosts, treat untrusted local users and workloads as the main risk until you are patched.
+- **[ChromicPDF (Elixir library, chromic\_pdf)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-chromic-pdf-cookie-rce-142369) — Act soon / Update:** If your Elixir app uses chromic\_pdf and ChromicPDF.Plug, upgrade to 1.18.0 and redeploy. Also update plug\_crypto if your lockfile pins an older version.
+- **[OmniRoute (self-hosted AI gateway)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-omniroute-acp-cmd-injection-149132) — Monitor / Update:** If you run OmniRoute, upgrade to 3.8.52 or later (confirm the exact fixed version in the vendor advisory) and keep the gateway off the open internet.
 
 <!-- END GENERATED EDITION -->
 

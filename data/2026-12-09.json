@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-10T00:40:00Z",
+  "updated_at": "2026-12-10T02:45:00Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -81,6 +81,17 @@
       "item_ids": [
         "fortimanager-analyzer-147577",
         "pan-os-saml-0342"
+      ]
+    },
+    {
+      "at": "2026-12-10T02:45:00Z",
+      "summary": "Added fortiweb-gui-auth-bypass-142383, unbound-doq-uaf-133569, linux-use-after-rebirth-143204, chromic-pdf-cookie-rce-142369, omniroute-acp-cmd-injection-149132 from the 6 PM scan (vendor or maintainer advisories read; none in CISA KEV).",
+      "item_ids": [
+        "fortiweb-gui-auth-bypass-142383",
+        "unbound-doq-uaf-133569",
+        "linux-use-after-rebirth-143204",
+        "chromic-pdf-cookie-rce-142369",
+        "omniroute-acp-cmd-injection-149132"
       ]
     }
   ],
@@ -1933,6 +1944,496 @@
           "supports": [
             "kev",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "action_type": "update",
+      "fix_status": "available",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "cvss": [
+        {
+          "cve": "CVE-2026-142383",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Fortinet (CNA)",
+          "source_ids": [
+            "fg-280"
+          ]
+        }
+      ],
+      "epss": [],
+      "id": "fortiweb-gui-auth-bypass-142383",
+      "product": "Fortinet FortiWeb",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "priority_reason": "Fortinet's December 9 advisory FG-IR-26-280 rates CVE-2026-142383, an authentication bypass in the FortiWeb admin GUI, critical (CVSS 9.8) and fixed versions are out. Fortinet lists it as not known to be exploited. It is not in CISA KEV, but Fortinet admin interfaces are common targets.",
+      "cves": [
+        "CVE-2026-142383"
+      ],
+      "affected": "FortiWeb 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.12, and 7.2.12.",
+      "fixes": [
+        {
+          "component": "FortiWeb 8.0",
+          "version": "8.0.6",
+          "platform": null,
+          "branch": "8.0",
+          "cves": [
+            "CVE-2026-142383"
+          ],
+          "source_ids": [
+            "fg-280"
+          ]
+        },
+        {
+          "component": "FortiWeb 7.6",
+          "version": "7.6.10",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-142383"
+          ],
+          "source_ids": [
+            "fg-280"
+          ]
+        },
+        {
+          "component": "FortiWeb 7.4",
+          "version": "7.4.14",
+          "platform": null,
+          "branch": "7.4",
+          "cves": [
+            "CVE-2026-142383"
+          ],
+          "source_ids": [
+            "fg-280"
+          ]
+        },
+        {
+          "component": "FortiWeb 7.2",
+          "version": "7.2.13",
+          "platform": null,
+          "branch": "7.2",
+          "cves": [
+            "CVE-2026-142383"
+          ],
+          "source_ids": [
+            "fg-280"
+          ]
+        }
+      ],
+      "summary": "Fortinet says a path-handling flaw in the FortiWeb GUI lets a remote attacker with no login bypass authentication and run requests as an administrator. Fortinet's own product security team found it. The advisory says it is not known to be exploited and offers no virtual patch.",
+      "action": "Upgrade FortiWeb to 8.0.6, 7.6.10, 7.4.14 or 7.2.13 or later. Until then, make sure the admin GUI is not reachable from the internet and allow only management addresses.",
+      "gaps": "I read Fortinet's advisory only. Not in CISA KEV on December 10 (checked the catalog file). No EPSS score existed yet. Exploitation is not reported.",
+      "kev": [
+        {
+          "cve": "CVE-2026-142383",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "fg-280",
+          "kind": "vendor_advisory",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+          "label": "Fortinet PSIRT FG-IR-26-280: Path confusion vulnerability in GUI",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "fw-social",
+          "kind": "social_report",
+          "url": "https://x.com/zoomeyebot/status/2130845365058572289",
+          "label": "zoomeyebot on X: FortiWeb CVE-2026-142383 alert",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "action_type": "update",
+      "fix_status": "available",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "cvss": [],
+      "epss": [],
+      "id": "unbound-doq-uaf-133569",
+      "product": "NLnet Labs Unbound DNS resolver",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "priority_reason": "NLnet Labs' December 9 advisory says a use-after-free in Unbound's DNS-over-QUIC handling could allow arbitrary code execution, but only on builds with DoQ support and a configured quic-port. A fix is out. No exploitation is reported.",
+      "cves": [
+        "CVE-2026-133569"
+      ],
+      "affected": "Unbound 1.22.0 up to and including 1.26.2, only when built with DoQ support (--with-libngtcp2) and a quic-port is configured.",
+      "fixes": [
+        {
+          "component": "Unbound",
+          "version": "1.26.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-133569"
+          ],
+          "source_ids": [
+            "nl-unbound"
+          ]
+        }
+      ],
+      "summary": "NLnet Labs says cleanup of one DNS-over-QUIC connection can free the wrong connection's stream when two connections use the same stream ID, and later processing writes through the freed pointer. The advisory credits Adel Karimi of Perplexity and OpenAI Security Research.",
+      "action": "If you run Unbound, check whether it was built with DoQ and has quic-port set. If so, upgrade to 1.26.3 or apply the vendor patch, or disable the quic-port until you can. Distribution packages may lag the source release.",
+      "gaps": "I read the NLnet Labs advisory only. No CVSS score was in it. Not in CISA KEV; no EPSS score existed yet. No exploitation is reported.",
+      "kev": [
+        {
+          "cve": "CVE-2026-133569",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "nl-unbound",
+          "kind": "vendor_advisory",
+          "url": "https://nlnetlabs.nl/downloads/unbound/CVE-2026-133569.txt",
+          "label": "NLnet Labs Unbound advisory CVE-2026-133569",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-143204",
+          "probability": 0.00164,
+          "score_date": "2026-12-09",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-143466",
+          "probability": 0.00164,
+          "score_date": "2026-12-09",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "id": "linux-use-after-rebirth-143204",
+      "product": "Linux kernel TCP/IP stack (Use-After-Rebirth)",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "fixes": [],
+      "priority_reason": "The researcher's December 9 oss-security post discloses two Linux kernel TCP/IP memory-safety bugs that give local privilege escalation and container escape, and a public proof of concept for Ubuntu exists. No in-the-wild exploitation is reported.",
+      "cves": [
+        "CVE-2026-143204",
+        "CVE-2026-143466"
+      ],
+      "affected": "Linux kernels with the affected TCP/IP code, on servers and container hosts. The report also says one bug gave root on a Samsung Galaxy S26 Ultra beta. Exact kernel ranges were not checked.",
+      "summary": "Hyunwoo Kim says the embargo expired and published a report on a bug class where a TCP or IPv6 socket is reused after changing role, leading to use-after-free bugs. Upstream commits fix both CVEs and change some socket behavior. A public Ubuntu proof of concept exists. I am not describing the technique.",
+      "action": "Watch your Linux distribution's kernel security updates for CVE-2026-143204 and CVE-2026-143466 and install them when they appear, then reboot. On shared or container hosts, treat untrusted local users and workloads as the main risk until you are patched.",
+      "gaps": "I did not check which distribution kernel versions carry the fix; upstream commits are named in the report. Not in CISA KEV on December 10. EPSS is about 0.2 percent. No exploitation in the wild is reported.",
+      "kev": [
+        {
+          "cve": "CVE-2026-143204",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-143466",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "oss-uar",
+          "kind": "researcher_report",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/09/12",
+          "label": "oss-security: Use-After-Rebirth, a past-life LPE bug class in TCP/IP",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-09",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "action_type": "update",
+      "fix_status": "available",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "cvss": [],
+      "epss": [],
+      "id": "chromic-pdf-cookie-rce-142369",
+      "product": "ChromicPDF (Elixir library, chromic_pdf)",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "priority_reason": "The maintainers' December 9 GitHub advisory GHSA-h7pp-632v-pgqg says an unauthenticated remote attacker can run code on a server using ChromicPDF.Plug, and version 1.18.0 fixes it. No exploitation is reported.",
+      "cves": [
+        "CVE-2026-142369"
+      ],
+      "affected": "chromic_pdf 1.15.0 up to but not including 1.18.0, for apps that use ChromicPDF.Plug.",
+      "fixes": [
+        {
+          "component": "chromic_pdf",
+          "version": "1.18.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-142369"
+          ],
+          "source_ids": [
+            "gh-chromic"
+          ]
+        }
+      ],
+      "summary": "The advisory says the plug decodes a request cookie before checking its signature, so a client can steer what gets decoded, and code execution follows. The maintainers published the fix and an advisory on December 9.",
+      "action": "If your Elixir app uses chromic_pdf and ChromicPDF.Plug, upgrade to 1.18.0 and redeploy. Also update plug_crypto if your lockfile pins an older version.",
+      "gaps": "I read the GitHub advisory only. It gave no CVSS score here. Not in CISA KEV; no EPSS score existed yet. No exploitation is reported.",
+      "kev": [
+        {
+          "cve": "CVE-2026-142369",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "gh-chromic",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/bitcrowd/chromic_pdf/security/advisories/GHSA-h7pp-632v-pgqg",
+          "label": "GitHub advisory GHSA-h7pp-632v-pgqg: chromic_pdf cookie deserialization",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cp-social",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2130848099052532199",
+          "label": "EnclaveRadar on X: chromic_pdf CVE-2026-142369",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "action_type": "update",
+      "fix_status": "available",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "cvss": [
+        {
+          "cve": "CVE-2026-149132",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck (CNA)",
+          "source_ids": [
+            "vc-omni"
+          ]
+        }
+      ],
+      "epss": [],
+      "id": "omniroute-acp-cmd-injection-149132",
+      "product": "OmniRoute (self-hosted AI gateway)",
+      "audience": "applications_and_servers",
+      "priority": "monitor",
+      "priority_reason": "VulnCheck's December 9 advisory rates CVE-2026-149132 critical (CVSS 9.3 v4): a command injection in OmniRoute that gets past an earlier fix. A fixed release is named. A niche product and no exploitation reported, so it is a monitor item for people who run it.",
+      "cves": [
+        "CVE-2026-149132"
+      ],
+      "affected": "OmniRoute before 3.8.52 (VulnCheck's page also lists 3.8.52 itself; check the vendor advisory).",
+      "fixes": [
+        {
+          "component": "OmniRoute",
+          "version": "3.8.52",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-149132"
+          ],
+          "source_ids": [
+            "vc-omni"
+          ]
+        }
+      ],
+      "summary": "VulnCheck says the version-probe argument check in OmniRoute's ACP registry can be bypassed with backslash-escaped input, which allows command execution on the server. Posts describe it as a bypass of an earlier fix. I am not describing the technique.",
+      "action": "If you run OmniRoute, upgrade to 3.8.52 or later (confirm the exact fixed version in the vendor advisory) and keep the gateway off the open internet.",
+      "gaps": "I read VulnCheck's advisory, not the vendor's. Whether authentication is needed is not clear from it. Not in CISA KEV; no EPSS score existed yet.",
+      "kev": [
+        {
+          "cve": "CVE-2026-149132",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "vc-omni",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/omniroute-before-3.8.52-command-injection-via-tokenizer-backslash-folding",
+          "label": "VulnCheck advisory: OmniRoute before 3.8.52 command injection",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T02:45:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "om-social",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n4brsxqewt2v",
+          "label": "aisecguru on Bluesky: OmniRoute CVE-2026-149132",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
