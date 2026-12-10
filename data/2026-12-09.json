@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-09T22:30:00Z",
+  "updated_at": "2026-12-10T00:40:00Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -73,6 +73,14 @@
       "summary": "Added Apache HTTP Server 2.4.72 (CVE-2026-137827, mod_http2), Act soon.",
       "item_ids": [
         "apache-httpd-2-4-72-137827"
+      ]
+    },
+    {
+      "at": "2026-12-10T00:40:00Z",
+      "summary": "Added Fortinet FortiManager/FortiAnalyzer CVE-2026-147577 and Palo Alto PAN-OS CVE-2026-0342, both Act now (vendor-reported exploitation).",
+      "item_ids": [
+        "fortimanager-analyzer-147577",
+        "pan-os-saml-0342"
       ]
     }
   ],
@@ -1697,6 +1705,234 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fortimanager-analyzer-147577",
+      "product": "Fortinet FortiManager and FortiAnalyzer (including Cloud)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "Fortinet says CVE-2026-147577, a critical authentication bypass in the FortiManager and FortiAnalyzer admin interface, was found being exploited in the wild on FortiManager, and fixed versions are out.",
+      "cves": [
+        "CVE-2026-147577"
+      ],
+      "affected": "FortiManager and FortiAnalyzer (and the Cloud versions) 8.0.1 through 8.0.2, and 7.6.8. Versions 7.4 and 7.2 are not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "FortiManager / FortiAnalyzer 8.0 (and Cloud)",
+          "version": "8.0.3",
+          "platform": null,
+          "branch": "8.0",
+          "cves": [
+            "CVE-2026-147577"
+          ],
+          "source_ids": [
+            "fg-290"
+          ]
+        },
+        {
+          "component": "FortiManager / FortiAnalyzer 7.6 (and Cloud)",
+          "version": "7.6.9",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-147577"
+          ],
+          "source_ids": [
+            "fg-290"
+          ]
+        }
+      ],
+      "summary": "Fortinet published advisory FG-IR-26-290 on December 9. An unauthenticated attacker can use crafted HTTP or HTTPS requests to run unauthorized code or commands on FortiManager and FortiAnalyzer through the admin interface. Fortinet says it found the flaw being exploited in the wild on FortiManager and lists indicators of compromise, including a file named a_auth_keys.bak in the /tmp folder. Fortinet rates it CVSS 9.6.",
+      "action": "Upgrade FortiManager and FortiAnalyzer to 8.0.3 or 7.6.9 or later. If you cannot upgrade today, limit who can reach the admin interface: add local-in policies that allow only administrator addresses, set trusted hosts for every administrator, or turn off HTTP and HTTPS administration. Check your devices for the indicators in Fortinet's advisory, and treat a match as a compromise.",
+      "gaps": "I read Fortinet's advisory only. It is not in CISA KEV yet, and I did not check for an EPSS score. Fortinet does not say who is exploiting it or how widely.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "fg-290"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-147577",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "fg-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-147577",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "Fortinet (CNA)",
+          "source_ids": [
+            "fg-290"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "fg-290",
+          "kind": "vendor_advisory",
+          "url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
+          "label": "Fortinet PSIRT FG-IR-26-290: Authentication bypass in administrative interface",
+          "checked_at": "2026-12-10T00:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "fg-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T00:40:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pan-os-saml-0342",
+      "product": "Palo Alto Networks PAN-OS (firewalls, Panorama) with SAML authentication",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "Palo Alto Networks says it has seen exploit attempts against CVE-2026-0342 on unpatched PAN-OS devices. The flaw needs no login and affects any firewall or Panorama with an active SAML authentication profile.",
+      "cves": [
+        "CVE-2026-0342"
+      ],
+      "affected": "PAN-OS on PA-Series and VM-Series firewalls and on Panorama, when a SAML authentication profile is configured and used by GlobalProtect, the management interface, Captive Portal, authentication policy or Panorama access. Cloud NGFW is not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "PAN-OS",
+          "version": "12.2.4-h5",
+          "platform": null,
+          "branch": "12.2",
+          "cves": [
+            "CVE-2026-0342"
+          ],
+          "source_ids": [
+            "pan-0342"
+          ]
+        },
+        {
+          "component": "PAN-OS",
+          "version": "12.1.11-h1",
+          "platform": null,
+          "branch": "12.1",
+          "cves": [
+            "CVE-2026-0342"
+          ],
+          "source_ids": [
+            "pan-0342"
+          ]
+        },
+        {
+          "component": "PAN-OS",
+          "version": "11.2.16-h4",
+          "platform": null,
+          "branch": "11.2",
+          "cves": [
+            "CVE-2026-0342"
+          ],
+          "source_ids": [
+            "pan-0342"
+          ]
+        },
+        {
+          "component": "PAN-OS",
+          "version": "10.2.18-h16",
+          "platform": null,
+          "branch": "10.2",
+          "cves": [
+            "CVE-2026-0342"
+          ],
+          "source_ids": [
+            "pan-0342"
+          ]
+        }
+      ],
+      "summary": "Palo Alto Networks published CVE-2026-0342 on December 9, an improper signature check in the PAN-OS SAML authentication feature. An unauthenticated attacker can send a crafted SAML response to make the firewall reboot into maintenance mode (denial of service) or to make unauthorized requests to internal services. The vendor rates it High (CVSS 8.3) with urgency Highest and says it is aware of exploit attempts on unpatched devices without mitigations.",
+      "action": "Check whether any SAML authentication profile is in use on your PAN-OS firewalls and Panorama. If so, upgrade to a fixed release listed in the advisory, such as 12.2.4-h5, 12.1.11-h1, 11.2.16-h4 or 10.2.18-h16 or later. Some other branches list fixes with an ETA of December 16. Until you can patch, limit access to the management interface and the User-ID Authentication Portal to trusted internal addresses.",
+      "gaps": "I read the vendor advisory only. It lists no workaround beyond restricting access, and some fixed builds are not yet released (ETA December 16). The advisory does not say who is exploiting it or how widely. I did not check CISA KEV or EPSS.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "pan-0342"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-0342",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "pan-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-0342",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "Palo Alto Networks (CNA)",
+          "source_ids": [
+            "pan-0342"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pan-0342",
+          "kind": "vendor_advisory",
+          "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+          "label": "Palo Alto Networks: CVE-2026-0342 PAN-OS Improper Signature Validation",
+          "checked_at": "2026-12-10T00:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "pan-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T00:40:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
           ]
         }
       ]
