@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-10T02:46:00Z",
+  "updated_at": "2026-12-10T04:40:00Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -99,6 +99,14 @@
       "summary": "FortiManager/FortiAnalyzer item: added Fortinet FG-IR-26-292 (CVE-2026-149134, denial of service). Upgrading to 8.0.3 or 7.6.9 does not fix it; fixes 8.0.4 and 7.6.10 are not yet released.",
       "item_ids": [
         "fortimanager-analyzer-147577"
+      ]
+    },
+    {
+      "at": "2026-12-10T04:40:00Z",
+      "summary": "Added FortiManager/FortiAnalyzer CVE-2026-149137 (Act soon) and Webmin/Usermin CVE-2026-149213 (Monitor) from the 8 PM scan; vendor or CVE-authority advisories read, neither in CISA KEV.",
+      "item_ids": [
+        "fortimanager-analyzer-clusterd-149137",
+        "webmin-usermin-extauth-149213"
       ]
     }
   ],
@@ -2461,6 +2469,248 @@
           "kind": "social_report",
           "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n4brsxqewt2v",
           "label": "aisecguru on Bluesky: OmniRoute CVE-2026-149132",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fortimanager-analyzer-clusterd-149137",
+      "product": "Fortinet FortiManager and FortiAnalyzer (including Cloud)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Fortinet's December 9 advisory FG-IR-26-295 rates CVE-2026-149137, a flaw in the clusterd service, critical (CVSS 9.8): an unauthenticated attacker could run code or commands with crafted packets. Fortinet lists it as not known to be exploited. These are the same products as an exploited authentication bypass covered in another item, so update both together.",
+      "cves": [
+        "CVE-2026-149137"
+      ],
+      "affected": "FortiAnalyzer and FortiManager (and Cloud) 8.0.0-8.0.1, 7.6.0-7.6.7, 7.4.0-7.4.11, 7.2.0-7.2.12; Cloud 8.0 is 8.0.1.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "FortiManager / FortiAnalyzer 8.0 (and Cloud)",
+          "version": "8.0.2",
+          "platform": null,
+          "branch": "8.0",
+          "cves": [
+            "CVE-2026-149137"
+          ],
+          "source_ids": [
+            "fg-295"
+          ]
+        },
+        {
+          "component": "FortiManager / FortiAnalyzer 7.6 (and Cloud)",
+          "version": "7.6.8",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-149137"
+          ],
+          "source_ids": [
+            "fg-295"
+          ]
+        },
+        {
+          "component": "FortiManager / FortiAnalyzer 7.4 (and Cloud)",
+          "version": "7.4.12",
+          "platform": null,
+          "branch": "7.4",
+          "cves": [
+            "CVE-2026-149137"
+          ],
+          "source_ids": [
+            "fg-295"
+          ]
+        },
+        {
+          "component": "FortiManager / FortiAnalyzer 7.2 (and Cloud)",
+          "version": "7.2.13",
+          "platform": null,
+          "branch": "7.2",
+          "cves": [
+            "CVE-2026-149137"
+          ],
+          "source_ids": [
+            "fg-295"
+          ]
+        }
+      ],
+      "summary": "Fortinet says a path-handling flaw in clusterd in FortiManager and FortiAnalyzer may let an unauthenticated attacker run arbitrary code or commands through specially crafted packets. Fortinet's product security team found it internally. There is no virtual patch.",
+      "action": "Upgrade FortiManager and FortiAnalyzer to 8.0.2, 7.6.8, 7.4.12 or 7.2.13 or later. If you are also fixing the exploited FortiManager authentication bypass, go to 8.0.3 or 7.6.9 so one upgrade covers both. Keep these management systems off the internet.",
+      "gaps": "I read Fortinet's advisory only. Not in CISA KEV on December 10; no EPSS score existed yet. Fortinet says it is not known to be exploited.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149137",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149137",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Fortinet (CNA)",
+          "source_ids": [
+            "fg-295"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "fg-295",
+          "kind": "vendor_advisory",
+          "url": "https://www.fortiguard.com/psirt/FG-IR-26-295",
+          "label": "Fortinet PSIRT FG-IR-26-295: Improper limitation of a pathname in clusterd",
+          "checked_at": "2026-12-10T04:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T04:40:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "fm-social",
+          "kind": "social_report",
+          "url": "https://x.com/zoomeyebot/status/2130850355504423186",
+          "label": "zoomeyebot on X: FortiManager and FortiAnalyzer CVE-2026-149137",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webmin-usermin-extauth-149213",
+      "product": "Webmin and Usermin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "priority_reason": "VulnCheck's December 10 advisory rates CVE-2026-149213 critical (CVSS 9.2 v4): a newline-injection bug in Webmin's external-authentication check that bypasses authentication. Fixed releases exist. No exploitation is reported, and the conditions needed (such as external authentication being enabled) were not confirmed.",
+      "cves": [
+        "CVE-2026-149213"
+      ],
+      "affected": "Webmin before 2.680 and Usermin before 2.580.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Webmin",
+          "version": "2.680",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-149213"
+          ],
+          "source_ids": [
+            "vc-webmin"
+          ]
+        },
+        {
+          "component": "Usermin",
+          "version": "2.580",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-149213"
+          ],
+          "source_ids": [
+            "vc-webmin"
+          ]
+        }
+      ],
+      "summary": "VulnCheck says Webmin and Usermin mishandle newline characters in validate_external_user in miniserv, which allows an authentication bypass. Posts say it leads to commands running as root. I am not describing the technique.",
+      "action": "If you run Webmin or Usermin, update to Webmin 2.680 or Usermin 2.580 or later, and keep their ports closed to the internet. Check whether you use external authentication.",
+      "gaps": "I read the VulnCheck advisory only, not the Webmin release notes. The exact conditions and the root-command claim in posts are not confirmed. Not in CISA KEV; no EPSS score existed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149213",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149213",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "VulnCheck (CNA)",
+          "source_ids": [
+            "vc-webmin"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vc-webmin",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/webmin-before-2.680-and-usermin-before-2.580-authentication-bypass-via-miniserv-external-authentication-newline-injection",
+          "label": "VulnCheck advisory: Webmin before 2.680 and Usermin before 2.580",
+          "checked_at": "2026-12-10T04:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T04:40:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wm-social",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117759779654050300",
+          "label": "offseq on Mastodon: Webmin CVE-2026-149213",
           "checked_at": null,
           "supports": [
             "summary"

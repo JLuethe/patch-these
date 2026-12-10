@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-09.md) · [Structured data](data/2026-12-09.json)
 
-Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 6:46 PM PST.
+Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 8:40 PM PST.
 
 ### Early signals: not yet verified
 
@@ -43,7 +43,9 @@ Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 6:46 PM PST.
 - **[NLnet Labs Unbound DNS resolver](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-unbound-doq-uaf-133569) — Act soon / Update:** If you run Unbound, check whether it was built with DoQ and has quic-port set. If so, upgrade to 1.26.3 or apply the vendor patch, or disable the quic-port until you can. Distribution packages may lag the source release.
 - **[Linux kernel TCP/IP stack (Use-After-Rebirth)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-linux-use-after-rebirth-143204) — Act soon / Check applicability:** Watch your Linux distribution's kernel security updates for CVE-2026-143204 and CVE-2026-143466 and install them when they appear, then reboot. On shared or container hosts, treat untrusted local users and workloads as the main risk until you are patched.
 - **[ChromicPDF (Elixir library, chromic\_pdf)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-chromic-pdf-cookie-rce-142369) — Act soon / Update:** If your Elixir app uses chromic\_pdf and ChromicPDF.Plug, upgrade to 1.18.0 and redeploy. Also update plug\_crypto if your lockfile pins an older version.
+- **[Fortinet FortiManager and FortiAnalyzer (including Cloud)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-fortimanager-analyzer-clusterd-149137) — Act soon / Update:** Upgrade FortiManager and FortiAnalyzer to 8.0.2, 7.6.8, 7.4.12 or 7.2.13 or later. If you are also fixing the exploited FortiManager authentication bypass, go to 8.0.3 or 7.6.9 so one upgrade covers both. Keep these management systems off the internet.
 - **[OmniRoute (self-hosted AI gateway)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-omniroute-acp-cmd-injection-149132) — Monitor / Update:** If you run OmniRoute, upgrade to 3.8.52 or later (confirm the exact fixed version in the vendor advisory) and keep the gateway off the open internet.
+- **[Webmin and Usermin](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-webmin-usermin-extauth-149213) — Monitor / Update:** If you run Webmin or Usermin, update to Webmin 2.680 or Usermin 2.580 or later, and keep their ports closed to the internet. Check whether you use external authentication.
 
 <!-- END GENERATED EDITION -->
 
