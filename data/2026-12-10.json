@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-09",
   "coverage_end": "2026-12-10",
   "published_at": "2026-12-10T14:24:54Z",
-  "updated_at": "2026-12-10T16:22:41Z",
+  "updated_at": "2026-12-10T20:20:35Z",
   "corrections": [
     {
       "at": "2026-12-10T14:24:54Z",
@@ -21,6 +21,13 @@
         "citrix-netscaler-adc-gateway-svm",
         "citrix-netscaler-console",
         "dlink-dir-868l"
+      ]
+    },
+    {
+      "at": "2026-12-10T20:20:35Z",
+      "summary": "Added SharePoint CVE-2026-56164 and NetScaler PLUME CASTLE intrusions (Act now): KEV-listed and exploited flaw, plus a Google Threat Intelligence report of a NetScaler bootkit that survives patching. Sources read: Microsoft CVRF, CISA KEV, FIRST EPSS, GTIG report.",
+      "item_ids": [
+        "sharepoint-plume-castle-netscaler"
       ]
     }
   ],
@@ -954,6 +961,172 @@
           "kind": "social_report",
           "url": "https://x.com/ndayland/status/2131057761442304358",
           "label": "ndayland on X: DIR-868L CVE-2026-149307",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sharepoint-plume-castle-netscaler",
+      "product": "Microsoft SharePoint Server (CVE-2026-56164) and Citrix NetScaler appliances: PLUME CASTLE intrusions",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-56164 is in CISA KEV and Microsoft reports it exploited, and on December 10 Google's Mandiant and GTIG described a China-nexus group that used it as a zero-day and also planted a bootkit on Citrix NetScaler appliances that survives patching and firmware upgrades.",
+      "cves": [
+        "CVE-2026-56164"
+      ],
+      "affected": "Per Microsoft: SharePoint Server Subscription Edition, 2019 and 2016 (on-premises) before the July 2026 updates; SharePoint Online is not in scope. Per GTIG, compromised customer-managed NetScaler appliances reached through a suspected, unnamed NetScaler vulnerability.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Microsoft SharePoint Server Subscription Edition",
+          "version": "16.0.19725.20434 (KB5002882)",
+          "platform": "on-premises",
+          "branch": "Subscription Edition",
+          "cves": [
+            "CVE-2026-56164"
+          ],
+          "source_ids": [
+            "msrc-cve"
+          ]
+        },
+        {
+          "component": "Microsoft SharePoint Server 2019",
+          "version": "16.0.10417.20175 (KB5002883)",
+          "platform": "on-premises",
+          "branch": "2019",
+          "cves": [
+            "CVE-2026-56164"
+          ],
+          "source_ids": [
+            "msrc-cve"
+          ]
+        },
+        {
+          "component": "Microsoft SharePoint Server 2016",
+          "version": "16.0.5561.1001 (KB5002891)",
+          "platform": "on-premises",
+          "branch": "2016",
+          "cves": [
+            "CVE-2026-56164"
+          ],
+          "source_ids": [
+            "msrc-cve"
+          ]
+        }
+      ],
+      "summary": "Google Threat Intelligence Group and Mandiant published a report on December 10 about PLUME CASTLE, a suspected PRC-nexus espionage cluster active from July 2025 to July 2026 against telecom and aerospace targets in North America and Europe. GTIG says the group used the SharePoint authentication-bypass flaw CVE-2026-56164 as a zero-day in May 2026 to regain fileless access to SharePoint servers, and compromised NetScaler gateways through a suspected NetScaler vulnerability that GTIG does not name, then installed the FLASHHILL bootkit, which GTIG says survives reboots, configuration resets, patching and firmware upgrades. Microsoft's July update fixes CVE-2026-56164 and CISA added it to KEV on 2026-07-14.",
+      "action": "Confirm every on-premises SharePoint farm node is on the fixed build for CVE-2026-56164 or a later release, and check any NetScaler appliance you run for the tampering GTIG lists, because patching alone will not remove the bootkit.",
+      "steps": [
+        "Update SharePoint Server Subscription Edition to 16.0.19725.20434 or later, 2019 to 16.0.10417.20175 or later, and 2016 to 16.0.5561.1001 or later, on all farm nodes.",
+        "Enable AMSI integration for SharePoint and IIS with Request Body Scan set to Full, as Microsoft suggests.",
+        "Per GTIG, audit IIS and SharePoint roots for unauthorized Global.asax changes and rogue compiled assemblies, and rotate ASP.NET machine keys twice.",
+        "On NetScaler, review ns.conf, archived backups and HA sync logs for unexpected Content Switching or authentication policies matching custom headers such as Sec-Fetch-VpnAuth and Sec-Fetch-Vpnmfa.",
+        "Run the NetScaler Console indicator-of-compromise scan and inspect the files GTIG lists, including /flash/boot/loader; a clean scan result does not prove an appliance is clean.",
+        "If compromise is suspected, follow NetScaler's incident response guidance CTX694799: preserve forensic evidence, isolate the node, and rebuild the appliance rather than upgrading or resetting it."
+      ],
+      "gaps": "GTIG does not name the NetScaler vulnerability used for initial access, so no NetScaler CVE or fixed build is claimed here; this is not tied to today's NetScaler bulletin CTX697390. NetScaler's own guidance (CTX694799) was read only as quoted by GTIG. The NetScaler remediation steps are GTIG's, not copied from a NetScaler page.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "msrc-cve",
+          "gtig-plume-castle"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-56164",
+          "listed": true,
+          "date_added": "2026-07-14",
+          "source_ids": [
+            "kev-cat"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-56164",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "msrc-cve"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-56164",
+          "probability": 0.77317,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "gtig-plume-castle",
+          "kind": "researcher_report",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
+          "label": "Google Cloud Blog (GTIG/Mandiant): PLUME CASTLE deploys FLASHHILL bootkit and COLDSTART memory-only framework",
+          "checked_at": "2026-12-10T20:20:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "exploitation",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "msrc-cve",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-56164",
+          "label": "Microsoft Security Update Guide: CVE-2026-56164 (July 2026 CVRF)",
+          "checked_at": "2026-12-10T20:20:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "kev-cat",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.10)",
+          "checked_at": "2026-12-10T20:20:35Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-56164",
+          "label": "FIRST EPSS, CVE-2026-56164, score date 2026-12-10",
+          "checked_at": "2026-12-10T20:20:35Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "x-l0rdmalware-plume",
+          "kind": "social_report",
+          "url": "https://x.com/l0rdmalware/status/2131119849334358304",
+          "label": "l0rdmalware on X: PLUME CASTLE report (discovery lead)",
           "checked_at": null,
           "supports": [
             "summary"
