@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-09",
   "coverage_end": "2026-12-10",
   "published_at": "2026-12-10T14:24:54Z",
-  "updated_at": "2026-12-10T14:24:54Z",
+  "updated_at": "2026-12-10T16:22:41Z",
   "corrections": [
     {
       "at": "2026-12-10T14:24:54Z",
@@ -12,6 +12,15 @@
       "item_ids": [
         "orjson",
         "n-able-n-central-legacy-api"
+      ]
+    },
+    {
+      "at": "2026-12-10T16:22:41Z",
+      "summary": "Added Citrix NetScaler ADC/Gateway/SVM and NetScaler Console security bulletins (Act soon, fixes available) and a D-Link DIR-868L end-of-life router early signal (not yet verified).",
+      "item_ids": [
+        "citrix-netscaler-adc-gateway-svm",
+        "citrix-netscaler-console",
+        "dlink-dir-868l"
       ]
     }
   ],
@@ -236,6 +245,715 @@
           "kind": "social_report",
           "url": "https://x.com/OferR42023/status/2131027327819915289",
           "label": "OferR42023 on X: N-central exploit and attacks",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "citrix-netscaler-adc-gateway-svm",
+      "product": "Citrix NetScaler ADC, NetScaler Gateway and NetScaler SVM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Citrix rates its December 10 bulletin Critical and lists fixed builds for every supported branch; the sources read do not report exploitation and none of the twelve CVEs is in CISA KEV, but these are internet-facing appliances with possible remote code execution.",
+      "cves": [
+        "CVE-2026-141110",
+        "CVE-2026-141111",
+        "CVE-2026-141112",
+        "CVE-2026-141113",
+        "CVE-2026-141114",
+        "CVE-2026-141115",
+        "CVE-2026-141116",
+        "CVE-2026-141117",
+        "CVE-2026-141118",
+        "CVE-2026-141119",
+        "CVE-2026-141120",
+        "CVE-2026-141121"
+      ],
+      "affected": "Per Citrix CTX697390: NetScaler ADC and Gateway 14.1 before 14.1-73.64 and 13.1 before 13.1-64.43; ADC FIPS before 14.1-73.64 FIPS; ADC FIPS and NDcPP before 13.1-37.296; NetScaler SVM 14.1 before 14.1-73.64 and 13.1 before 13.1-64.43 (SVM is named only in CVE-2026-141110). Secure Private Access Hybrid deployments that use NetScaler instances are also affected. Citrix-managed cloud services are upgraded by Citrix.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "NetScaler ADC and NetScaler Gateway",
+          "version": "14.1-73.64",
+          "platform": "customer-managed appliance",
+          "branch": "14.1",
+          "cves": [
+            "CVE-2026-141111",
+            "CVE-2026-141112",
+            "CVE-2026-141113",
+            "CVE-2026-141114",
+            "CVE-2026-141115",
+            "CVE-2026-141116",
+            "CVE-2026-141117",
+            "CVE-2026-141118",
+            "CVE-2026-141119",
+            "CVE-2026-141120",
+            "CVE-2026-141121"
+          ],
+          "source_ids": [
+            "ctx697390",
+            "nsa-cve"
+          ]
+        },
+        {
+          "component": "NetScaler ADC and NetScaler Gateway",
+          "version": "13.1-64.43",
+          "platform": "customer-managed appliance",
+          "branch": "13.1",
+          "cves": [
+            "CVE-2026-141111",
+            "CVE-2026-141112",
+            "CVE-2026-141113",
+            "CVE-2026-141114",
+            "CVE-2026-141115",
+            "CVE-2026-141116",
+            "CVE-2026-141117",
+            "CVE-2026-141118",
+            "CVE-2026-141119",
+            "CVE-2026-141120",
+            "CVE-2026-141121"
+          ],
+          "source_ids": [
+            "ctx697390",
+            "nsa-cve"
+          ]
+        },
+        {
+          "component": "NetScaler ADC FIPS",
+          "version": "14.1-73.64 FIPS",
+          "platform": "customer-managed appliance",
+          "branch": "14.1 FIPS",
+          "cves": [
+            "CVE-2026-141111",
+            "CVE-2026-141112",
+            "CVE-2026-141113",
+            "CVE-2026-141114",
+            "CVE-2026-141115",
+            "CVE-2026-141116",
+            "CVE-2026-141117",
+            "CVE-2026-141118",
+            "CVE-2026-141119",
+            "CVE-2026-141120",
+            "CVE-2026-141121"
+          ],
+          "source_ids": [
+            "ctx697390",
+            "nsa-cve"
+          ]
+        },
+        {
+          "component": "NetScaler ADC FIPS and NDcPP",
+          "version": "13.1-37.296 FIPS and NDcPP",
+          "platform": "customer-managed appliance",
+          "branch": "13.1 FIPS and NDcPP",
+          "cves": [
+            "CVE-2026-141111",
+            "CVE-2026-141112",
+            "CVE-2026-141113",
+            "CVE-2026-141114",
+            "CVE-2026-141115",
+            "CVE-2026-141116",
+            "CVE-2026-141117",
+            "CVE-2026-141118",
+            "CVE-2026-141119",
+            "CVE-2026-141120",
+            "CVE-2026-141121"
+          ],
+          "source_ids": [
+            "ctx697390",
+            "nsa-cve"
+          ]
+        },
+        {
+          "component": "NetScaler SVM",
+          "version": "14.1-73.64",
+          "platform": "customer-managed appliance",
+          "branch": "14.1",
+          "cves": [
+            "CVE-2026-141110"
+          ],
+          "source_ids": [
+            "ctx697390",
+            "nsa-cve"
+          ]
+        },
+        {
+          "component": "NetScaler SVM",
+          "version": "13.1-64.43",
+          "platform": "customer-managed appliance",
+          "branch": "13.1",
+          "cves": [
+            "CVE-2026-141110"
+          ],
+          "source_ids": [
+            "ctx697390",
+            "nsa-cve"
+          ]
+        }
+      ],
+      "summary": "Citrix's bulletin CTX697390 covers twelve flaws in customer-managed NetScaler ADC, Gateway and SVM: an unauthenticated authentication bypass in SVM (CVE-2026-141110), memory-overflow flaws in Gateway, AAA, load-balancing and content-switching virtual-server handling that can cause denial of service and possibly remote code execution (CVE-2026-141111, CVE-2026-141112, CVE-2026-141113), further memory-safety and routing, TLS, GSLB, HTTP, policy and firewall flaws, and a management-plane privilege escalation (CVE-2026-141121). The CNA scores range from 7.7 to 9.4 on CVSS 4.0. Citrix credits the XOR team at JPMorgan Chase and its own AI-assisted code analysis; a watchTowr post says it is tracking the flaws.",
+      "action": "If you run customer-managed NetScaler ADC, Gateway or SVM, upgrade to the fixed build for your branch (14.1-73.64, 13.1-64.43, or the FIPS and NDcPP builds) or a later release on the same branch, and upgrade any NetScaler instances used by Secure Private Access Hybrid.",
+      "steps": [
+        "Identify customer-managed NetScaler ADC, Gateway and SVM instances and their build numbers, including FIPS and NDcPP builds and instances used by Secure Private Access Hybrid.",
+        "Upgrade 14.1 ADC and Gateway to 14.1-73.64 or later, and 13.1 to 13.1-64.43 or later.",
+        "Upgrade FIPS builds to 14.1-73.64 FIPS or later, and FIPS and NDcPP builds to 13.1-37.296 FIPS and NDcPP or later.",
+        "Upgrade NetScaler SVM to 14.1-73.64 or 13.1-64.43 or later on the matching branch.",
+        "Citrix-managed cloud services and Adaptive Authentication need no customer action; Citrix upgrades them."
+      ],
+      "gaps": "Citrix reports no exploitation, and none was found in the sources read. A watchTowr post says it is tracking the flaws and that several appear exploitable under default or common configurations; that is a social claim and is unconfirmed. FIRST EPSS had no scores yet for these CVEs. The bulletin text read does not list per-CVE configuration requirements; affected ranges and scores come from each CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141110",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141111",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141112",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141113",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141114",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141115",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141116",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141117",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141118",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141119",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141120",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141121",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-141110",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141111",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141112",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141113",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141114",
+          "score": 7.7,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141115",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141116",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141117",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141118",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141119",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141120",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141121",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsa-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ctx697390",
+          "kind": "vendor_advisory",
+          "url": "https://support.citrix.com/external/article/CTX697390",
+          "label": "Citrix CTX697390: NetScaler ADC, NetScaler Gateway and NetScaler SVM security bulletin",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "nsa-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-141111",
+          "label": "CVE.org records CVE-2026-141110 to CVE-2026-141121 (NetScaler CNA)",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "cvss",
+            "affected",
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "nsa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.10)",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "nsa-watchtowr",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@watchTowr/117762629638461861",
+          "label": "watchTowr on Mastodon: tracking the new NetScaler flaws",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "citrix-netscaler-console",
+      "product": "Citrix NetScaler Console (and Console Agent)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Citrix rates the bulletin Critical and names a fixed build; neither CVE is in CISA KEV and the sources read do not report exploitation.",
+      "cves": [
+        "CVE-2026-141122",
+        "CVE-2026-141123"
+      ],
+      "affected": "Per Citrix CTX697402: NetScaler Console 14.1 before 14.1-74.36.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "NetScaler Console",
+          "version": "14.1-74.36",
+          "platform": null,
+          "branch": "14.1",
+          "cves": [
+            "CVE-2026-141122",
+            "CVE-2026-141123"
+          ],
+          "source_ids": [
+            "ctx697402",
+            "nsc-cve"
+          ]
+        }
+      ],
+      "summary": "Citrix's bulletin CTX697402 covers memory-overflow flaws in NetScaler Console and Console Agent that can cause erratic behavior, denial of service and possibly remote code execution (CVE-2026-141122), and injection flaws that let a low-privileged user escalate to root (CVE-2026-141123). Both are scored 9.4 on CVSS 4.0 by the CNA. Citrix says its own product security team found them with AI-assisted analysis.",
+      "action": "If you run NetScaler Console, upgrade to 14.1-74.36 or a later release on the same branch.",
+      "steps": [
+        "Identify NetScaler Console instances and their build numbers.",
+        "Upgrade NetScaler Console 14.1 to 14.1-74.36 or later."
+      ],
+      "gaps": "Citrix reports no exploitation, and none was found in the sources read. FIRST EPSS had no scores yet for these CVEs. The bulletin does not say whether Console Agent has a separate fixed build.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141122",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsc-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141123",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nsc-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-141122",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsc-cve"
+          ]
+        },
+        {
+          "cve": "CVE-2026-141123",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "NetScaler (Cloud Software Group) as CNA",
+          "source_ids": [
+            "nsc-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ctx697402",
+          "kind": "vendor_advisory",
+          "url": "https://support.citrix.com/external/article/CTX697402/ctx697402-netscaler-console-security-bu.html",
+          "label": "Citrix CTX697402: NetScaler Console security bulletin for CVE-2026-141122 and CVE-2026-141123",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "nsc-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-141122",
+          "label": "CVE.org records CVE-2026-141122 and CVE-2026-141123 (NetScaler CNA)",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "cvss",
+            "affected",
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "nsc-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.10)",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dir-868l",
+      "product": "D-Link DIR-868L router (end of life)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Three OS command injection CVEs, each scored 10.0 by the CNA, were published December 10 for the DIR-868L with a public exploit noted by the CNA, but D-Link has not confirmed them and has said this model is end of life with no fixes, and no attacks are reported.",
+      "cves": [
+        "CVE-2026-149307",
+        "CVE-2026-149308",
+        "CVE-2026-149309"
+      ],
+      "affected": "Per the CVE records (VulDB as CNA): DIR-868L firmware 2.01b05, 2.03b01, 2.05, 2.05b01 and 2.05WW for CVE-2026-149307 (E-Mail Settings handler); firmware 2.03b01 for CVE-2026-149308 (ssdpcgi handler) and CVE-2026-149309 (HNAP SetMACFilters2). D-Link lists the DIR-868L as end of support and end of life.",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "VulDB published three OS command injection CVEs for the D-Link DIR-868L router (CVE-2026-149307, CVE-2026-149308, CVE-2026-149309), each scored 10.0, and the records say remote exploitation without authentication is possible and a public exploit exists. D-Link's published notice says the DIR-868L is end of support and end of life, so no firmware fix is expected. A post on X flags the first CVE as newly disclosed.",
+      "action": "Check whether any DIR-868L routers are in use at your sites or home, make sure their web administration is not reachable from the internet, and plan to replace them with a supported router.",
+      "steps": [
+        "Find any D-Link DIR-868L routers on your network.",
+        "Turn off remote (WAN-side) administration and do not expose the router's web interface to the internet.",
+        "Plan to replace the router with a supported model; D-Link says this model no longer receives firmware updates."
+      ],
+      "gaps": "Single researcher-sourced report: D-Link has not published an advisory for these CVEs and the flaws are not independently confirmed. No exploitation in the wild was found in the sources read. FIRST EPSS had no scores yet for these CVEs. The exploit itself is deliberately not linked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149307",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dlink-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149308",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dlink-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149309",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dlink-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149307",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB as CNA",
+          "source_ids": [
+            "dlink-cve-149307"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149308",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB as CNA",
+          "source_ids": [
+            "dlink-cve-149308"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149309",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB as CNA",
+          "source_ids": [
+            "dlink-cve-149309"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-149307",
+        "original_published_at": "2026-12-10T15:00:25Z",
+        "first_seen_at": "2026-12-10T16:17:11Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "dlink-cve-149307",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149307",
+          "label": "CVE.org record CVE-2026-149307 (VulDB CNA)",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "dlink-cve-149308",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149308",
+          "label": "CVE.org record CVE-2026-149308 (VulDB CNA)",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "dlink-cve-149309",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149309",
+          "label": "CVE.org record CVE-2026-149309 (VulDB CNA)",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "dlink-eol",
+          "kind": "vendor_advisory",
+          "url": "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10189",
+          "label": "D-Link SAP10189: DIR-868L end of support and end of life",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "dlink-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.10)",
+          "checked_at": "2026-12-10T16:22:41Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "dlink-x-ndayland",
+          "kind": "social_report",
+          "url": "https://x.com/ndayland/status/2131057761442304358",
+          "label": "ndayland on X: DIR-868L CVE-2026-149307",
           "checked_at": null,
           "supports": [
             "summary"

@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-10.md) · [Structured data](data/2026-12-10.json)
 
-Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 6:24 AM PST.
+Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 8:22 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [D-Link DIR-868L router (end of life)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-dlink-dir-868l):** Check whether any DIR-868L routers are in use at your sites or home, make sure their web administration is not reachable from the internet, and plan to replace them with a supported router. Source: [CVE.org record CVE-2026-149307 (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-149307) · [CVE.org record CVE-2026-149308 (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-149308).
 
 ### For everyone
 
@@ -23,6 +27,8 @@ No items for this audience in this edition.
 
 - **[orjson (Python JSON library)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-orjson) — Act soon / Mitigate:** If you use orjson, find where it serializes data from untrusted sources and plan to move to the Python standard library json module or pydantic\_core, as Trail of Bits advises. Until then, limit nesting depth (CERT/CC suggests under 200 levels) and validate NumPy array input before serialization; do not downgrade.
 - **[N-able N-central (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-n-able-n-central-legacy-api) — Act soon / Update:** If you run self-hosted N-central, upgrade the server to 2026.4.1.40 (HF4) or a later release and upgrade all Agents and Probes to the same version. Check whether the Legacy API was ever enabled and use N-able's published guidance to look for signs of compromise.
+- **[Citrix NetScaler ADC, NetScaler Gateway and NetScaler SVM](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-citrix-netscaler-adc-gateway-svm) — Act soon / Update:** If you run customer-managed NetScaler ADC, Gateway or SVM, upgrade to the fixed build for your branch (14.1-73.64, 13.1-64.43, or the FIPS and NDcPP builds) or a later release on the same branch, and upgrade any NetScaler instances used by Secure Private Access Hybrid.
+- **[Citrix NetScaler Console (and Console Agent)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-citrix-netscaler-console) — Act soon / Update:** If you run NetScaler Console, upgrade to 14.1-74.36 or a later release on the same branch.
 
 <!-- END GENERATED EDITION -->
 
