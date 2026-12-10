@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-10.md) · [Structured data](data/2026-12-10.json)
 
-Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 12:20 PM PST.
+Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 12:31 PM PST.
 
 ### Early signals: not yet verified
 
@@ -26,10 +26,12 @@ No items for this audience in this edition.
 ### For app and server owners
 
 - **[Microsoft SharePoint Server (CVE-2026-56164) and Citrix NetScaler appliances: PLUME CASTLE intrusions](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-sharepoint-plume-castle-netscaler) — Act now / Update:** Confirm every on-premises SharePoint farm node is on the fixed build for CVE-2026-56164 or a later release, and check any NetScaler appliance you run for the tampering GTIG lists, because patching alone will not remove the bootkit.
+- **[Microsoft Internet Information Services (IIS) on Windows and Windows Server](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-microsoft-iis) — Act now / Update:** Install the December 10 out-of-band update for your Windows or Windows Server version and restart, starting with internet-facing IIS servers; you are not protected until the restart finishes.
 - **[orjson (Python JSON library)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-orjson) — Act soon / Mitigate:** If you use orjson, find where it serializes data from untrusted sources and plan to move to the Python standard library json module or pydantic\_core, as Trail of Bits advises. Until then, limit nesting depth (CERT/CC suggests under 200 levels) and validate NumPy array input before serialization; do not downgrade.
 - **[N-able N-central (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-n-able-n-central-legacy-api) — Act soon / Update:** If you run self-hosted N-central, upgrade the server to 2026.4.1.40 (HF4) or a later release and upgrade all Agents and Probes to the same version. Check whether the Legacy API was ever enabled and use N-able's published guidance to look for signs of compromise.
 - **[Citrix NetScaler ADC, NetScaler Gateway and NetScaler SVM](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-citrix-netscaler-adc-gateway-svm) — Act soon / Update:** If you run customer-managed NetScaler ADC, Gateway or SVM, upgrade to the fixed build for your branch (14.1-73.64, 13.1-64.43, or the FIPS and NDcPP builds) or a later release on the same branch, and upgrade any NetScaler instances used by Secure Private Access Hybrid.
 - **[Citrix NetScaler Console (and Console Agent)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-citrix-netscaler-console) — Act soon / Update:** If you run NetScaler Console, upgrade to 14.1-74.36 or a later release on the same branch.
+- **[Microsoft Exchange Server Subscription Edition](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-microsoft-exchange-server) — Act soon / Update:** Install the December 2026 Exchange security update (KB5133455 on SE RTM or KB5133456 on SE CU1) or a later release on every Exchange SE server, then confirm the build.
 
 <!-- END GENERATED EDITION -->
 

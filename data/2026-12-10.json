@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-09",
   "coverage_end": "2026-12-10",
   "published_at": "2026-12-10T14:24:54Z",
-  "updated_at": "2026-12-10T20:20:35Z",
+  "updated_at": "2026-12-10T20:31:08Z",
   "corrections": [
     {
       "at": "2026-12-10T14:24:54Z",
@@ -28,6 +28,14 @@
       "summary": "Added SharePoint CVE-2026-56164 and NetScaler PLUME CASTLE intrusions (Act now): KEV-listed and exploited flaw, plus a Google Threat Intelligence report of a NetScaler bootkit that survives patching. Sources read: Microsoft CVRF, CISA KEV, FIRST EPSS, GTIG report.",
       "item_ids": [
         "sharepoint-plume-castle-netscaler"
+      ]
+    },
+    {
+      "at": "2026-12-10T20:31:08Z",
+      "summary": "Added Microsoft IIS CVE-2026-105519 (Act now: exploited, KEV-listed, out-of-band update available) and the December 2026 Exchange Server Subscription Edition remote code execution fixes (Act soon). Sources read: Microsoft Security Update Guide and CVRF, MSRC blog, CISA KEV, FIRST EPSS.",
+      "item_ids": [
+        "microsoft-iis",
+        "microsoft-exchange-server"
       ]
     }
   ],
@@ -1130,6 +1138,517 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-iis",
+      "product": "Microsoft Internet Information Services (IIS) on Windows and Windows Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "Microsoft says CVE-2026-105519 is being exploited and released an out-of-band update, and CISA added it to the KEV catalog on December 10 with a federal due date of December 13.",
+      "cves": [
+        "CVE-2026-105519"
+      ],
+      "affected": "IIS on supported Windows and Windows Server releases that have not installed the December 10 out-of-band update. Microsoft says exploitation requires an affected application that uses ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Windows Server 2025",
+          "version": "KB5143580, OS build 10.0.26100.34034",
+          "platform": "Windows Server 2025",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        },
+        {
+          "component": "Windows Server 2025 (hotpatch)",
+          "version": "KB5143588, OS build 10.0.26100.33922",
+          "platform": "Windows Server 2025",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        },
+        {
+          "component": "Windows Server 2022",
+          "version": "KB5143584, OS build 10.0.20348.6019",
+          "platform": "Windows Server 2022",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        },
+        {
+          "component": "Windows Server 2019 and Windows 10 1809",
+          "version": "KB5143582, OS build 10.0.17763.9625",
+          "platform": "Windows Server 2019",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        },
+        {
+          "component": "Windows Server 2016 and Windows 10 1607",
+          "version": "KB5143581, OS build 10.0.14393.9784",
+          "platform": "Windows Server 2016",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        },
+        {
+          "component": "Windows 11 24H2, 25H2 and 26H2",
+          "version": "KB5143579, OS builds 10.0.26100.10251, 10.0.26200.10251 and 10.0.26300.10251",
+          "platform": "Windows 11",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        },
+        {
+          "component": "Windows 11 24H2, 25H2 and 26H2 (hotpatch)",
+          "version": "KB5143587, OS builds 10.0.26100.10187, 10.0.26200.10187 and 10.0.26300.10187",
+          "platform": "Windows 11",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        },
+        {
+          "component": "Windows 11 26H1",
+          "version": "KB5143578, OS build 10.0.28000.3782",
+          "platform": "Windows 11",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        },
+        {
+          "component": "Windows 10 21H2 and 22H2",
+          "version": "KB5143583, OS builds 10.0.19044.7943 and 10.0.19045.7943",
+          "platform": "Windows 10",
+          "branch": null,
+          "cves": [
+            "CVE-2026-105519"
+          ],
+          "source_ids": [
+            "msrc-iis-cvrf"
+          ]
+        }
+      ],
+      "summary": "Microsoft released an out-of-band security update on December 10 for CVE-2026-105519, a Critical (CVSS 8.1) improper path equivalence flaw in IIS. An unauthenticated network request to an affected IIS application can bypass application access restrictions and, depending on configuration, expose information, cause denial of service or in the worst case allow remote code execution. Microsoft lists the flaw as publicly disclosed and exploited, and CISA added it to KEV the same day.",
+      "action": "Install the December 10 out-of-band update for your Windows or Windows Server version and restart, starting with internet-facing IIS servers; you are not protected until the restart finishes.",
+      "steps": [
+        "Prioritize internet-facing IIS servers, then servers hosting sensitive or business-critical applications, then all remaining affected systems.",
+        "Install the applicable out-of-band update from the Security Update Guide (or a later cumulative update) and complete the required restart. If the December Patch Tuesday update is not yet installed, the out-of-band cumulative update includes both sets of fixes with one restart.",
+        "Confirm in your update-management tools that the update installed on every IIS server.",
+        "If an update cannot be installed immediately and the application is already behind Azure Front Door, Microsoft says a custom WAF rule can reduce exposure; this does not replace the update.",
+        "If you suspect compromise of a server running classic ASP.NET on .NET Framework, investigate whether ASP.NET machine keys were exposed and rotate them using Microsoft-supported guidance; rotating keys does not remove attacker access."
+      ],
+      "gaps": "CISA's KEV entry lists known ransomware campaign use as Unknown. FIRST EPSS has no score for this CVE yet. Windows Server 2012 and 2012 R2 and other releases not listed in the Security Update Guide were not checked; follow the guide for your version.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "msrc-iis-cve",
+          "msrc-iis-blog"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-105519",
+          "listed": true,
+          "date_added": "2026-12-10",
+          "source_ids": [
+            "kev-cat"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-105519",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "msrc-iis-cve"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "msrc-iis-cve",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+          "label": "Microsoft Security Update Guide: CVE-2026-105519",
+          "checked_at": "2026-12-10T20:31:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "msrc-iis-cvrf",
+          "kind": "vendor_advisory",
+          "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec",
+          "label": "Microsoft Security Update Guide CVRF, December 2026 (CVE-2026-105519 remediations)",
+          "checked_at": "2026-12-10T20:31:08Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        },
+        {
+          "id": "msrc-iis-blog",
+          "kind": "vendor_advisory",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+          "label": "MSRC: Customer guidance for the out-of-band IIS security update (CVE-2026-105519)",
+          "checked_at": "2026-12-10T20:31:08Z",
+          "supports": [
+            "exploitation",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "kev-cat",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.10)",
+          "checked_at": "2026-12-10T20:31:08Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-exchange-server",
+      "product": "Microsoft Exchange Server Subscription Edition",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Microsoft's December 2026 Exchange security update fixes four remote code execution flaws that need no authentication and no user action, two rated 9.8, and Microsoft rates CVE-2026-132569 as Exploitation More Likely; none is listed as exploited yet.",
+      "cves": [
+        "CVE-2026-118158",
+        "CVE-2026-132569",
+        "CVE-2026-132572",
+        "CVE-2026-132575"
+      ],
+      "affected": "Exchange Server Subscription Edition RTM and Cumulative Update 1 without the December 2026 security update. Per Microsoft, installing CU1 does not include this fix.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Exchange Server Subscription Edition RTM",
+          "version": "KB5133455, build 15.02.2562.058",
+          "platform": "on-premises",
+          "branch": "SE RTM",
+          "cves": [
+            "CVE-2026-118158"
+          ],
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "component": "Exchange Server Subscription Edition RTM",
+          "version": "KB5133455, build 15.02.2562.058",
+          "platform": "on-premises",
+          "branch": "SE RTM",
+          "cves": [
+            "CVE-2026-132569"
+          ],
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "component": "Exchange Server Subscription Edition RTM",
+          "version": "KB5133455, build 15.02.2562.058",
+          "platform": "on-premises",
+          "branch": "SE RTM",
+          "cves": [
+            "CVE-2026-132572"
+          ],
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "component": "Exchange Server Subscription Edition RTM",
+          "version": "KB5133455, build 15.02.2562.058",
+          "platform": "on-premises",
+          "branch": "SE RTM",
+          "cves": [
+            "CVE-2026-132575"
+          ],
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "component": "Exchange Server Subscription Edition CU1",
+          "version": "KB5133456, build 15.02.2956.006",
+          "platform": "on-premises",
+          "branch": "SE CU1",
+          "cves": [
+            "CVE-2026-118158"
+          ],
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "component": "Exchange Server Subscription Edition CU1",
+          "version": "KB5133456, build 15.02.2956.006",
+          "platform": "on-premises",
+          "branch": "SE CU1",
+          "cves": [
+            "CVE-2026-132569"
+          ],
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "component": "Exchange Server Subscription Edition CU1",
+          "version": "KB5133456, build 15.02.2956.006",
+          "platform": "on-premises",
+          "branch": "SE CU1",
+          "cves": [
+            "CVE-2026-132572"
+          ],
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "component": "Exchange Server Subscription Edition CU1",
+          "version": "KB5133456, build 15.02.2956.006",
+          "platform": "on-premises",
+          "branch": "SE CU1",
+          "cves": [
+            "CVE-2026-132575"
+          ],
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        }
+      ],
+      "summary": "Microsoft's December 2026 release lists four Exchange Server remote code execution vulnerabilities (CVE-2026-132575 and CVE-2026-118158 at CVSS 9.8, CVE-2026-132572 and CVE-2026-132569 at 8.1). Microsoft says an unauthenticated attacker could send an email with a specially crafted attachment and trigger code execution when the server processes it for indexing, without the recipient opening anything. Microsoft lists none of the four as publicly disclosed or exploited at release.",
+      "action": "Install the December 2026 Exchange security update (KB5133455 on SE RTM or KB5133456 on SE CU1) or a later release on every Exchange SE server, then confirm the build.",
+      "steps": [
+        "Identify Exchange Server Subscription Edition servers and their current build (RTM or CU1).",
+        "Install KB5133455 on SE RTM (build 15.02.2562.058) or KB5133456 on SE CU1 (build 15.02.2956.006), or a later release; CU1 alone does not contain the fix.",
+        "Restart as the installer requires and confirm the new build number."
+      ],
+      "gaps": "Microsoft's per-CVE rows list only Exchange Subscription Edition; older Exchange versions are not named for these CVEs. Microsoft's exploitability index is an assessment, not a statement that attacks cannot occur.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-118158",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-132569",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-132572",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2026-132575",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-118158",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kev-cat-exch"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132569",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kev-cat-exch"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132572",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kev-cat-exch"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132575",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kev-cat-exch"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-118158",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132569",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132572",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132575",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "msrc-exch-cvrf"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-118158",
+          "probability": 0.0554,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "first-epss-exch"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132569",
+          "probability": 0.02744,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "first-epss-exch"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132572",
+          "probability": 0.01639,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "first-epss-exch"
+          ]
+        },
+        {
+          "cve": "CVE-2026-132575",
+          "probability": 0.0554,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "first-epss-exch"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "msrc-exch-cvrf",
+          "kind": "vendor_advisory",
+          "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec",
+          "label": "Microsoft Security Update Guide CVRF, December 2026 (Exchange CVE-2026-132575, -132572, -132569, -118158)",
+          "checked_at": "2026-12-10T20:31:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "kev-cat-exch",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.10)",
+          "checked_at": "2026-12-10T20:31:08Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-exch",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-132575,CVE-2026-132572,CVE-2026-132569,CVE-2026-118158",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-10T20:31:08Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
