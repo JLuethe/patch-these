@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-10T06:40:00Z",
+  "updated_at": "2026-12-10T16:33:43Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -116,6 +116,14 @@
         "papercut-ngmf-xmlrpc-94182",
         "nginx-document-root-memory-141133",
         "pan-os-rce-0343"
+      ]
+    },
+    {
+      "at": "2026-12-10T16:33:43Z",
+      "summary": "CISA added CVE-2026-147577 (FortiManager/FortiAnalyzer) and CVE-2026-0342 (PAN-OS SAML) to the Known Exploited Vulnerabilities catalog on December 10; both stay Act now, KEV and EPSS records updated.",
+      "item_ids": [
+        "fortimanager-analyzer-147577",
+        "pan-os-saml-0342"
       ]
     }
   ],
@@ -1752,7 +1760,7 @@
       "verification": "verified",
       "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "Fortinet says CVE-2026-147577, a critical authentication bypass in the FortiManager and FortiAnalyzer admin interface, was found being exploited in the wild on FortiManager, and fixed versions are out.",
+      "priority_reason": "Fortinet says CVE-2026-147577, a critical authentication bypass in the FortiManager and FortiAnalyzer admin interface, was found being exploited in the wild on FortiManager, and fixed versions are out. CISA added CVE-2026-147577 to its Known Exploited Vulnerabilities catalog on December 10 with a federal due date of 2026-12-13.",
       "cves": [
         "CVE-2026-147577",
         "CVE-2026-149134"
@@ -1797,8 +1805,8 @@
       "kev": [
         {
           "cve": "CVE-2026-147577",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-10",
           "source_ids": [
             "fg-kev"
           ]
@@ -1824,7 +1832,24 @@
           ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-147577",
+          "probability": 0.00991,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "fg-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149134",
+          "probability": 0.01012,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "fg-epss"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "fg-290",
@@ -1860,11 +1885,21 @@
           "id": "fg-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-          "label": "CISA Known Exploited Vulnerabilities catalog",
-          "checked_at": "2026-12-10T00:40:00Z",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalogVersion 2026.12.10)",
+          "checked_at": "2026-12-10T16:33:43Z",
           "supports": [
             "kev",
             "priority_reason"
+          ]
+        },
+        {
+          "id": "fg-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-147577,CVE-2026-149134",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-10T16:33:43Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
@@ -1877,7 +1912,7 @@
       "verification": "verified",
       "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "Palo Alto Networks says it has seen exploit attempts against CVE-2026-0342 on unpatched PAN-OS devices. The flaw needs no login and affects any firewall or Panorama with an active SAML authentication profile.",
+      "priority_reason": "Palo Alto Networks says it has seen exploit attempts against CVE-2026-0342 on unpatched PAN-OS devices. The flaw needs no login and affects any firewall or Panorama with an active SAML authentication profile. CISA added CVE-2026-0342 to its Known Exploited Vulnerabilities catalog on December 10 with a federal due date of 2026-12-24.",
       "cves": [
         "CVE-2026-0342"
       ],
@@ -1945,8 +1980,8 @@
       "kev": [
         {
           "cve": "CVE-2026-0342",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-10",
           "source_ids": [
             "pan-kev"
           ]
@@ -1963,7 +1998,16 @@
           ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-0342",
+          "probability": 0.00426,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "pan-epss"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "pan-0342",
@@ -1986,11 +2030,21 @@
           "id": "pan-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-          "label": "CISA Known Exploited Vulnerabilities catalog",
-          "checked_at": "2026-12-10T00:40:00Z",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalogVersion 2026.12.10)",
+          "checked_at": "2026-12-10T16:33:43Z",
           "supports": [
             "kev",
             "priority_reason"
+          ]
+        },
+        {
+          "id": "pan-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-0342",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-10T16:33:43Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
