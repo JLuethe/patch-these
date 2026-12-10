@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-10T04:40:00Z",
+  "updated_at": "2026-12-10T06:40:00Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -107,6 +107,15 @@
       "item_ids": [
         "fortimanager-analyzer-clusterd-149137",
         "webmin-usermin-extauth-149213"
+      ]
+    },
+    {
+      "at": "2026-12-10T06:40:00Z",
+      "summary": "Added PaperCut NG/MF CVE-2026-94182 (Act soon), nginx CVE-2026-141133 and PAN-OS CVE-2026-0343 (Monitor) from the 10 PM scan; vendor advisories read, none in CISA KEV.",
+      "item_ids": [
+        "papercut-ngmf-xmlrpc-94182",
+        "nginx-document-root-memory-141133",
+        "pan-os-rce-0343"
       ]
     }
   ],
@@ -2714,6 +2723,323 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "papercut-ngmf-xmlrpc-94182",
+      "product": "PaperCut NG/MF",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "PaperCut's December 10 bulletin fixes CVE-2026-94182, a weak-authentication flaw in the Release Station XML-RPC interface that an unauthenticated attacker with network access to the Application Server can reach. PaperCut says it knows of no active exploitation, and it is not in CISA KEV. Fixes are available now.",
+      "cves": [
+        "CVE-2026-94182"
+      ],
+      "affected": "PaperCut NG/MF before 26.0.7 (25.x branch before 25.0.14).",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "PaperCut NG/MF",
+          "version": "26.0.7",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-94182"
+          ],
+          "source_ids": [
+            "pc-bulletin"
+          ]
+        },
+        {
+          "component": "PaperCut NG/MF",
+          "version": "25.0.14",
+          "platform": null,
+          "branch": "25.x",
+          "cves": [
+            "CVE-2026-94182"
+          ],
+          "source_ids": [
+            "pc-bulletin"
+          ]
+        }
+      ],
+      "summary": "An unauthenticated attacker with network access to the PaperCut Application Server can obtain a valid Release Station token. That token allows reading user details, creating internal users, resetting card PINs and controlling print jobs. The same bulletin fixes several other flaws, including a Site Server authentication bypass.",
+      "action": "Upgrade PaperCut NG/MF to 26.0.7 or later (25.0.14 covers this CVE on the 25.x branch). Apply the two Release Station configuration changes from the bulletin even if you do not use Release Stations. Keep the Application Server off the internet.",
+      "gaps": "I read the vendor bulletin and a social post. The CVSS score came from a social post and is not recorded here. EPSS was not looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-94182",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pc-bulletin",
+          "kind": "vendor_advisory",
+          "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
+          "label": "PaperCut NG/MF Security Bulletin (10 Dec 2026)",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "pc-social",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117760487362514074",
+          "label": "offseq on Mastodon: PaperCut CVE-2026-94182",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nginx-document-root-memory-141133",
+      "product": "nginx",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "priority_reason": "nginx's advisory list shows CVE-2026-141133, a memory disclosure through the $document_root variable, fixed in 1.31.11 and 1.30.9. It needs an uncommon configuration, no exploitation is reported, and it is not in CISA KEV.",
+      "cves": [
+        "CVE-2026-141133"
+      ],
+      "affected": "nginx 0.7.44 through 1.31.10 (open source) when the configuration uses $document_root in a root or alias directive in the affected way.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "nginx",
+          "version": "1.31.11",
+          "platform": null,
+          "branch": "mainline",
+          "cves": [
+            "CVE-2026-141133"
+          ],
+          "source_ids": [
+            "nginx-adv"
+          ]
+        },
+        {
+          "component": "nginx",
+          "version": "1.30.9",
+          "platform": null,
+          "branch": "stable",
+          "cves": [
+            "CVE-2026-141133"
+          ],
+          "source_ids": [
+            "nginx-adv"
+          ]
+        }
+      ],
+      "summary": "nginx lists a memory disclosure involving the $document_root variable as fixed in the December releases. Posts say it is configuration-dependent and needs no login. The same releases fix several other nginx bugs.",
+      "action": "Update nginx to 1.31.11 (mainline) or 1.30.9 (stable), or the vendor build that includes them. NGINX Plus customers should check F5's notice, since posts say no fix is listed for some Plus releases.",
+      "gaps": "I read nginx's advisory list only, not the per-CVE page, so the exact configuration conditions are not confirmed. NGINX Plus status comes from a post and is unverified. EPSS was not looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141133",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nginx-adv",
+          "kind": "vendor_advisory",
+          "url": "https://nginx.org/en/security_advisories.html",
+          "label": "nginx security advisories",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "nginx-social",
+          "kind": "social_report",
+          "url": "https://x.com/MADx402/status/2130909782106083396",
+          "label": "MADx402 on X: nginx CVE-2026-141133",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "gaps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pan-os-rce-0343",
+      "product": "Palo Alto Networks PAN-OS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "priority_reason": "Palo Alto's advisory for CVE-2026-0343 describes an authenticated-administrator code-execution flaw rated medium (6.1) with exploit maturity unreported. A social post claimed active attacks, but the advisory does not say so. It is not in CISA KEV.",
+      "cves": [
+        "CVE-2026-0343"
+      ],
+      "affected": "PAN-OS on PA-Series and VM-Series firewalls and Panorama: 12.2 before 12.2.4-h5, 12.1 before 12.1.11-h1, 11.2 before 11.2.16-h4, and other branch hotfix levels listed by the vendor. Cloud NGFW and Prisma Access are not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "PAN-OS",
+          "version": "12.2.4-h5",
+          "platform": null,
+          "branch": "12.2",
+          "cves": [
+            "CVE-2026-0343"
+          ],
+          "source_ids": [
+            "pan-0343"
+          ]
+        },
+        {
+          "component": "PAN-OS",
+          "version": "12.1.11-h1",
+          "platform": null,
+          "branch": "12.1",
+          "cves": [
+            "CVE-2026-0343"
+          ],
+          "source_ids": [
+            "pan-0343"
+          ]
+        },
+        {
+          "component": "PAN-OS",
+          "version": "11.2.16-h4",
+          "platform": null,
+          "branch": "11.2",
+          "cves": [
+            "CVE-2026-0343"
+          ],
+          "source_ids": [
+            "pan-0343"
+          ]
+        }
+      ],
+      "summary": "An authenticated administrator with network access to the management interface can run code as root. The vendor says the risk is minimal if management access is limited to trusted internal addresses. Some hotfixes are scheduled for December 16.",
+      "action": "Update PAN-OS to the fixed build for your branch (some are due 12/16). Until then, restrict the management interface to trusted internal addresses only.",
+      "gaps": "The advisory page was read through the first branches; check the vendor page for older branches. The active-attack claim in a post is not supported by the advisory. EPSS was not looked up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-0343",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-0343",
+          "score": 6.1,
+          "version": "4.0",
+          "authority": "Palo Alto Networks",
+          "source_ids": [
+            "pan-0343"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pan-0343",
+          "kind": "vendor_advisory",
+          "url": "https://security.paloaltonetworks.com/CVE-2026-0343",
+          "label": "Palo Alto Networks: CVE-2026-0343 PAN-OS Authenticated RCE",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "cvss",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "kev",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "pan-social",
+          "kind": "social_report",
+          "url": "https://x.com/dailytechonx/status/2130906178590814582",
+          "label": "dailytechonx on X: PAN-OS CVE-2026-0343",
+          "checked_at": "2026-12-10T06:40:00Z",
+          "supports": [
+            "gaps"
           ]
         }
       ]

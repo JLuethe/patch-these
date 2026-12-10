@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-09.md) · [Structured data](data/2026-12-09.json)
 
-Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 8:40 PM PST.
+Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 10:40 PM PST.
 
 ### Early signals: not yet verified
 
@@ -44,8 +44,11 @@ Coverage: 8–9 December 2026. Updated: 9 Dec 2026 · 8:40 PM PST.
 - **[Linux kernel TCP/IP stack (Use-After-Rebirth)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-linux-use-after-rebirth-143204) — Act soon / Check applicability:** Watch your Linux distribution's kernel security updates for CVE-2026-143204 and CVE-2026-143466 and install them when they appear, then reboot. On shared or container hosts, treat untrusted local users and workloads as the main risk until you are patched.
 - **[ChromicPDF (Elixir library, chromic\_pdf)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-chromic-pdf-cookie-rce-142369) — Act soon / Update:** If your Elixir app uses chromic\_pdf and ChromicPDF.Plug, upgrade to 1.18.0 and redeploy. Also update plug\_crypto if your lockfile pins an older version.
 - **[Fortinet FortiManager and FortiAnalyzer (including Cloud)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-fortimanager-analyzer-clusterd-149137) — Act soon / Update:** Upgrade FortiManager and FortiAnalyzer to 8.0.2, 7.6.8, 7.4.12 or 7.2.13 or later. If you are also fixing the exploited FortiManager authentication bypass, go to 8.0.3 or 7.6.9 so one upgrade covers both. Keep these management systems off the internet.
+- **[PaperCut NG/MF](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-papercut-ngmf-xmlrpc-94182) — Act soon / Update:** Upgrade PaperCut NG/MF to 26.0.7 or later (25.0.14 covers this CVE on the 25.x branch). Apply the two Release Station configuration changes from the bulletin even if you do not use Release Stations. Keep the Application Server off the internet.
 - **[OmniRoute (self-hosted AI gateway)](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-omniroute-acp-cmd-injection-149132) — Monitor / Update:** If you run OmniRoute, upgrade to 3.8.52 or later (confirm the exact fixed version in the vendor advisory) and keep the gateway off the open internet.
 - **[Webmin and Usermin](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-webmin-usermin-extauth-149213) — Monitor / Update:** If you run Webmin or Usermin, update to Webmin 2.680 or Usermin 2.580 or later, and keep their ports closed to the internet. Check whether you use external authentication.
+- **[nginx](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-nginx-document-root-memory-141133) — Monitor / Update:** Update nginx to 1.31.11 (mainline) or 1.30.9 (stable), or the vendor build that includes them. NGINX Plus customers should check F5's notice, since posts say no fix is listed for some Plus releases.
+- **[Palo Alto Networks PAN-OS](https://jluethe.github.io/patch-these/digests/2026-12-09/#item-pan-os-rce-0343) — Monitor / Update:** Update PAN-OS to the fixed build for your branch (some are due 12/16). Until then, restrict the management interface to trusted internal addresses only.
 
 <!-- END GENERATED EDITION -->
 
