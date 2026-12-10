@@ -1,0 +1,247 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-10",
+  "coverage_start": "2026-12-09",
+  "coverage_end": "2026-12-10",
+  "published_at": "2026-12-10T14:24:54Z",
+  "updated_at": "2026-12-10T14:24:54Z",
+  "corrections": [
+    {
+      "at": "2026-12-10T14:24:54Z",
+      "summary": "New edition: added orjson (two memory-corruption flaws, no upstream fix) as Act soon and N-able N-central Legacy API exploit follow-up as Act soon, from the 6 AM scan; sources read, no CVE in CISA KEV.",
+      "item_ids": [
+        "orjson",
+        "n-able-n-central-legacy-api"
+      ]
+    }
+  ],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "orjson",
+      "product": "orjson (Python JSON library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "priority_reason": "CERT/CC and Trail of Bits report two memory-corruption flaws in orjson with no patched upstream release; neither source reports attacks, and CISA KEV does not list either CVE, but a mitigation exists and the library is very widely used.",
+      "cves": [
+        "CVE-2026-120505",
+        "CVE-2026-120506"
+      ],
+      "affected": "Per Trail of Bits: orjson 3.13.0, the entire 3.12.x and 3.11.x series, and releases back to at least 3.10.6; older versions may also be affected. CERT/CC says to see the CVE records for exact ranges.",
+      "fix_status": "unavailable",
+      "fixes": [],
+      "summary": "CERT/CC (VU#691395) and Trail of Bits report two heap out-of-bounds write flaws in orjson's dumps() serialization, reachable when an application serializes untrusted data (deeply nested arrays, or NumPy float64 arrays). They can crash the application and, in some cases, lead to code execution. The maintainer has not responded or released a fix, and Trail of Bits also reports a separate parsing issue that can change what an application reads from untrusted JSON.",
+      "action": "If you use orjson, find where it serializes data from untrusted sources and plan to move to the Python standard library json module or pydantic_core, as Trail of Bits advises. Until then, limit nesting depth (CERT/CC suggests under 200 levels) and validate NumPy array input before serialization; do not downgrade.",
+      "steps": [
+        "Inventory services and packages that depend on orjson, directly or indirectly.",
+        "Limit nesting depth of data passed to orjson.dumps() to under 200 levels.",
+        "Validate size and values of NumPy arrays before serializing them with orjson's NumPy option.",
+        "Run orjson with minimal privileges, ideally sandboxed.",
+        "Plan a migration to the standard library json module or pydantic_core; Trail of Bits also offers a temporary fork, meteorjson, if you cannot switch yet."
+      ],
+      "gaps": "No patched orjson release exists. CERT/CC points to the CVE records for exact version ranges, and the CVE.org record for CVE-2026-120505 could not be read; ranges here come from Trail of Bits. No exploitation was reported in the sources read. No CVSS score was found. FIRST EPSS returned no row for CVE-2026-120505.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-120505",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "orjson-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120506",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "orjson-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-120506",
+          "probability": 0.00409,
+          "score_date": "2026-12-09",
+          "source_ids": [
+            "orjson-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "orjson-cert",
+          "kind": "government_alert",
+          "url": "https://www.kb.cert.org/vuls/id/691395",
+          "label": "CERT/CC VU#691395: heap-based buffer overflow in orjson",
+          "checked_at": "2026-12-10T14:24:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "orjson-tob",
+          "kind": "researcher_report",
+          "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+          "label": "Trail of Bits: Unpatched critical vulnerabilities in orjson",
+          "checked_at": "2026-12-10T14:24:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "orjson-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-120506",
+          "label": "CVE record for CVE-2026-120506",
+          "checked_at": "2026-12-10T14:24:54Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "orjson-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-10T14:24:54Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "orjson-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-120506",
+          "label": "FIRST EPSS for CVE-2026-120506",
+          "checked_at": "2026-12-10T14:24:54Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "orjson-x-2logics",
+          "kind": "social_report",
+          "url": "https://x.com/2logics/status/2131025926838214876",
+          "label": "2logics on X: orjson unpatched flaws",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "orjson-x-madx",
+          "kind": "social_report",
+          "url": "https://x.com/MADx402/status/2131007951494365404",
+          "label": "MADx402 on X: orjson unpatched flaws",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n-able-n-central-legacy-api",
+      "product": "N-able N-central (self-hosted)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "N-able's remediation update says self-hosted N-central should be upgraded to 2026.4.1.40 as soon as possible, and a news report says exploit attempts began within hours of a public exploit that worked on a server with the earlier HF2 hotfix and the Legacy API turned on.",
+      "cves": [],
+      "affected": "Self-hosted (on-premises) N-central 2026.4 servers below 2026.4.1.40, especially any with the non-default Legacy API turned on; N-able says hosted N-central is upgraded by N-able.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "N-central (self-hosted)",
+          "version": "2026.4 HF4 (2026.4.1.40)",
+          "platform": "N-central server",
+          "branch": "2026.4",
+          "cves": [],
+          "source_ids": [
+            "ncentral-vendor"
+          ]
+        }
+      ],
+      "summary": "A researcher published new N-central server exploits on November 12 that were reported to work on 2026.4 HF2 when the non-default Legacy API was enabled. A news report says compromises were seen about five hours later; the social posts that raised this lead repeat that claim. N-able's November 16 and 20 updates say HF3 permanently removes access to the Legacy API and HF4 (2026.4.1.40) is the latest build, and ask on-premises customers to upgrade servers, Agents and Probes. This is separate from the earlier N-central item in the December 2 edition.",
+      "action": "If you run self-hosted N-central, upgrade the server to 2026.4.1.40 (HF4) or a later release and upgrade all Agents and Probes to the same version. Check whether the Legacy API was ever enabled and use N-able's published guidance to look for signs of compromise.",
+      "steps": [
+        "Upgrade on-premises N-central servers to 2026.4.1.40 or later.",
+        "Upgrade all Agents and Probes to 2026.4.1.40 or later, even if they were upgraded for an earlier hotfix.",
+        "Confirm the Legacy API is disabled and not reachable from the internet.",
+        "Review N-able's published indicators for servers that had the Legacy API enabled."
+      ],
+      "gaps": "This is not a new development: the exploit publication and N-able's fixes date from November 12-20, 2026, and the post that raised this lead repeats older news. N-able's page read for this edition does not itself confirm attacks; the exploitation report comes from a news site relaying Lupovis and Huntress findings, and a link between the Legacy API setting and the compromised servers is inference. The CVE ids tied to the exploit chain were not confirmed by N-able and are left out.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "ncentral-news"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ncentral-vendor",
+          "kind": "vendor_advisory",
+          "url": "https://www.n-able.com/blog/n-able-vulnerability-remediation-update",
+          "label": "N-able Vulnerability Remediation Update (updated November 20, 2026)",
+          "checked_at": "2026-12-10T14:24:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ncentral-news",
+          "kind": "researcher_report",
+          "url": "https://itbusinessdigest.com/n-central-legacy-api-not-the-hotfix/",
+          "label": "IT Business Digest: N-central 4EverAble2Shell, disable Legacy API",
+          "checked_at": "2026-12-10T14:24:54Z",
+          "supports": [
+            "exploitation",
+            "summary",
+            "gaps",
+            "steps"
+          ]
+        },
+        {
+          "id": "ncentral-x",
+          "kind": "social_report",
+          "url": "https://x.com/OferR42023/status/2131027327819915289",
+          "label": "OferR42023 on X: N-central exploit and attacks",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
