@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-08",
   "coverage_end": "2026-12-09",
   "published_at": "2026-12-09T08:35:00Z",
-  "updated_at": "2026-12-10T02:45:00Z",
+  "updated_at": "2026-12-10T02:46:00Z",
   "corrections": [
     {
       "at": "2026-12-09T08:35:00Z",
@@ -92,6 +92,13 @@
         "linux-use-after-rebirth-143204",
         "chromic-pdf-cookie-rce-142369",
         "omniroute-acp-cmd-injection-149132"
+      ]
+    },
+    {
+      "at": "2026-12-10T02:46:00Z",
+      "summary": "FortiManager/FortiAnalyzer item: added Fortinet FG-IR-26-292 (CVE-2026-149134, denial of service). Upgrading to 8.0.3 or 7.6.9 does not fix it; fixes 8.0.4 and 7.6.10 are not yet released.",
+      "item_ids": [
+        "fortimanager-analyzer-147577"
       ]
     }
   ],
@@ -1730,7 +1737,8 @@
       "action_type": "update",
       "priority_reason": "Fortinet says CVE-2026-147577, a critical authentication bypass in the FortiManager and FortiAnalyzer admin interface, was found being exploited in the wild on FortiManager, and fixed versions are out.",
       "cves": [
-        "CVE-2026-147577"
+        "CVE-2026-147577",
+        "CVE-2026-149134"
       ],
       "affected": "FortiManager and FortiAnalyzer (and the Cloud versions) 8.0.1 through 8.0.2, and 7.6.8. Versions 7.4 and 7.2 are not affected.",
       "fix_status": "available",
@@ -1760,9 +1768,9 @@
           ]
         }
       ],
-      "summary": "Fortinet published advisory FG-IR-26-290 on December 9. An unauthenticated attacker can use crafted HTTP or HTTPS requests to run unauthorized code or commands on FortiManager and FortiAnalyzer through the admin interface. Fortinet says it found the flaw being exploited in the wild on FortiManager and lists indicators of compromise, including a file named a_auth_keys.bak in the /tmp folder. Fortinet rates it CVSS 9.6.",
-      "action": "Upgrade FortiManager and FortiAnalyzer to 8.0.3 or 7.6.9 or later. If you cannot upgrade today, limit who can reach the admin interface: add local-in policies that allow only administrator addresses, set trusted hosts for every administrator, or turn off HTTP and HTTPS administration. Check your devices for the indicators in Fortinet's advisory, and treat a match as a compromise.",
-      "gaps": "I read Fortinet's advisory only. It is not in CISA KEV yet, and I did not check for an EPSS score. Fortinet does not say who is exploiting it or how widely.",
+      "summary": "Fortinet published advisory FG-IR-26-290 on December 9. An unauthenticated attacker can use crafted HTTP or HTTPS requests to run unauthorized code or commands on FortiManager and FortiAnalyzer through the admin interface. Fortinet says it found the flaw being exploited in the wild on FortiManager and lists indicators of compromise, including a file named a_auth_keys.bak in the /tmp folder. Fortinet rates it CVSS 9.6. A second Fortinet advisory the same day, FG-IR-26-292 (CVE-2026-149134, CVSS 7.5, not known to be exploited), covers a race condition in the web server that lets an unauthenticated attacker crash it with concurrent crafted HTTP requests. Fortinet lists FortiManager and FortiAnalyzer 8.0.0 through 8.0.3 and 7.6.0 through 7.6.9 as affected, and the fixes (8.0.4 and 7.6.10) are marked upcoming, so 8.0.3 and 7.6.9 do not cover it. Cloud versions are fixed in 8.0.3 and 7.6.9.",
+      "action": "Upgrade FortiManager and FortiAnalyzer to 8.0.3 or 7.6.9 or later. If you cannot upgrade today, limit who can reach the admin interface: add local-in policies that allow only administrator addresses, set trusted hosts for every administrator, or turn off HTTP and HTTPS administration. Check your devices for the indicators in Fortinet's advisory, and treat a match as a compromise. For the separate denial-of-service flaw (CVE-2026-149134), the non-cloud fixes 8.0.4 and 7.6.10 are not released yet: keep administrator access restricted as above, and plan to upgrade again when Fortinet publishes them.",
+      "gaps": "I read Fortinet's advisory only. It is not in CISA KEV yet, and I did not check for an EPSS score. Fortinet does not say who is exploiting it or how widely. For FG-IR-26-292 I read Fortinet's advisory only: no release date for 8.0.4 or 7.6.10, no EPSS score checked.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
@@ -1788,6 +1796,15 @@
           "source_ids": [
             "fg-290"
           ]
+        },
+        {
+          "cve": "CVE-2026-149134",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "Fortinet (CNA)",
+          "source_ids": [
+            "fg-292"
+          ]
         }
       ],
       "epss": [],
@@ -1807,6 +1824,19 @@
             "exploitation",
             "cvss",
             "gaps"
+          ]
+        },
+        {
+          "id": "fg-292",
+          "kind": "vendor_advisory",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
+          "label": "Fortinet PSIRT FG-IR-26-292: Concurrent execution using shared resource with improper synchronization in httpd",
+          "checked_at": "2026-12-10T02:30:00Z",
+          "supports": [
+            "summary",
+            "action",
+            "gaps",
+            "cvss"
           ]
         },
         {
