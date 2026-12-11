@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-10",
   "coverage_end": "2026-12-11",
   "published_at": "2026-12-11T08:29:28Z",
-  "updated_at": "2026-12-11T18:19:12Z",
+  "updated_at": "2026-12-11T22:17:46Z",
   "corrections": [
     {
       "at": "2026-12-11T10:27:31Z",
@@ -45,6 +45,13 @@
       "item_ids": [
         "xwiki-editranslations-149710",
         "quarkus-http-security-121840"
+      ]
+    },
+    {
+      "at": "2026-12-11T22:17:46Z",
+      "summary": "Added Apache Axis 1.x (end of life) unauthenticated RCE CVE-2026-90436, listed by CISA as exploited on 2026-11-18, found through the 2 PM social scan; it had not been covered in an earlier edition.",
+      "item_ids": [
+        "apache-axis1-90436"
       ]
     }
   ],
@@ -1816,6 +1823,126 @@
           "url": "https://x.com/EnclaveRadar/status/2131441750786875395",
           "label": "X post (EnclaveRadar) on CVE-2026-121840",
           "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "unavailable",
+      "id": "apache-axis1-90436",
+      "product": "Apache Axis 1.x (end of life), SOAP engine embedded in Java applications",
+      "priority": "act_now",
+      "action_type": "replace",
+      "priority_reason": "CVE-2026-90436 is an unauthenticated remote code execution flaw in end-of-life Apache Axis 1.x. CISA lists it as exploited (added 2026-11-18) and the Axis project will not ship a fixed release.",
+      "cves": [
+        "CVE-2026-90436"
+      ],
+      "affected": "All Apache Axis 1.x releases through 1.4, including copies bundled inside other Java products and web applications. Authentication handlers on a service do not protect against it, because the faulty parsing runs before they do.",
+      "fixes": [],
+      "summary": "Apache Axis 1.x loads and creates a class named inside an incoming SOAP fault before it checks the message, so an unauthenticated remote sender can reach code execution when a suitable class is on the application's classpath. Apache published the CVE on 2026-11-06, CISA added it to its exploited-vulnerabilities list on 2026-11-18, and a social post today describes attacker activity around it. Axis 1 is end of life and Apache does not expect to release a fixed version.",
+      "action": "Find every application, appliance and bundled library that still uses Axis 1.x (look for axis-1.4.jar or org.apache.axis packages) and move it to a supported SOAP engine such as Axis2 or a vendor-supported build. Where that cannot happen yet, apply the patch Apache published (commit 41f3b4e) to your own build, restrict network access to the SOAP endpoints, and ask each product vendor whether they bundle Axis 1.",
+      "steps": [
+        "Inventory Java applications and vendor products for Axis 1.x jars (axis-1.x.jar, org.apache.axis classes).",
+        "Replace Axis 1.x with a supported SOAP engine, or rebuild with Apache's patch commit 41f3b4e if you maintain the build.",
+        "Until then, limit who can reach SOAP endpoints (firewall, VPN, or allow-list) and watch logs for unexpected SOAP fault messages.",
+        "Ask vendors of products you run whether they ship Axis 1.x and when they plan a fix."
+      ],
+      "gaps": "No upstream fixed release exists; only a patch commit is published. CVSS was not stated in the sources read. Details of the activity reported on social media were not confirmed; this item relies on the CISA catalog listing for exploitation.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-axis"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-90436",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev-axis"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-90436",
+          "listed": true,
+          "date_added": "2026-11-18",
+          "source_ids": [
+            "cisa-kev-axis"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-90436",
+          "probability": 0.6795,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "first-epss-axis"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "asf-axis-thread",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread/8slf0j9gz35z56t0glt5h0ncwlbn4bdz",
+          "label": "Apache announcement: CVE-2026-90436 Axis 1.x (EOL)",
+          "checked_at": "2026-12-11T22:17:46Z",
+          "supports": [
+            "cves",
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-axis",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-90436",
+          "label": "CVE Record: CVE-2026-90436",
+          "checked_at": "2026-12-11T22:17:46Z",
+          "supports": [
+            "cves",
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev-axis",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog entry for CVE-2026-90436",
+          "checked_at": "2026-12-11T22:17:46Z",
+          "supports": [
+            "kev",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "first-epss-axis",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-90436",
+          "label": "FIRST EPSS for CVE-2026-90436",
+          "checked_at": "2026-12-11T22:17:46Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "axis-post",
+          "kind": "social_report",
+          "url": "https://x.com/Secureit4uusa/status/2131510251916534151",
+          "label": "X post (Secureit4uusa) mentioning attacker activity on CVE-2026-90436",
+          "checked_at": null,
           "supports": [
             "summary"
           ]

@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-11.md) · [Structured data](data/2026-12-11.json)
 
-Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 10:19 AM PST.
+Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 2:17 PM PST.
 
 ### For everyone
 
@@ -24,6 +24,7 @@ Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 10:19 AM PST.
 
 - **[GP Populate Anything (Gravity Wiz) WordPress add-on](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-gp-populate-anything) — Act now / Update:** Update GP Populate Anything to 2.1.84 or later. Paid add-ons only update while the license is active, so check the installed version on each site directly.
 - **[Magnolia DX Core and Magnolia CMS Community Edition](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-magnolia-cms-141170) — Act now / Update:** Update Magnolia to 6.2.78-sp1, 6.3.28-sp1 or 6.4.11-sp1 now, and check internet-facing instances with public forms or registration for signs of compromise.
+- **[Apache Axis 1.x (end of life), SOAP engine embedded in Java applications](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-apache-axis1-90436) — Act now / Replace:** Find every application, appliance and bundled library that still uses Axis 1.x (look for axis-1.4.jar or org.apache.axis packages) and move it to a supported SOAP engine such as Axis2 or a vendor-supported build. Where that cannot happen yet, apply the patch Apache published (commit 41f3b4e) to your own build, restrict network access to the SOAP endpoints, and ask each product vendor whether they bundle Axis 1.
 - **[pgAdmin 4 (server mode with Kerberos)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-pgadmin4) — Act soon / Update:** Upgrade pgAdmin 4 server deployments that use Kerberos to 9.20 or later.
 - **[OpenNMS Horizon and Meridian (Hawtio console)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-opennms-hawtio) — Act soon / Update:** Upgrade to Meridian 2024.3.16, 2025.0.13 or 2026.0.3, or Horizon 37.0.0 or newer, and keep OpenNMS off the public internet.
 - **[Craft CMS (public GraphQL)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-craft-cms) — Act soon / Update:** Update Craft CMS to 4.18.10, 5.12.6 or 6.0.0-beta.4. If you cannot update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.
