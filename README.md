@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-11.md) · [Structured data](data/2026-12-11.json)
 
-Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 2:27 AM PST.
+Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 4:40 AM PST.
 
 ### For everyone
 
@@ -26,6 +26,11 @@ No items for this audience in this edition.
 - **[OpenNMS Horizon and Meridian (Hawtio console)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-opennms-hawtio) — Act soon / Update:** Upgrade to Meridian 2024.3.16, 2025.0.13 or 2026.0.3, or Horizon 37.0.0 or newer, and keep OpenNMS off the public internet.
 - **[Craft CMS (public GraphQL)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-craft-cms) — Act soon / Update:** Update Craft CMS to 4.18.10, 5.12.6 or 6.0.0-beta.4. If you cannot update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.
 - **[Samba (file server and Active Directory domain controller)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-samba-4-25-3) — Act soon / Update:** Update Samba to 4.25.3, 4.24.10 or 4.23.14 (or your distribution's equivalent package). Prioritize Active Directory domain controllers and file servers reachable from many users.
+- **[SolarWinds Web Help Desk](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-solarwinds-whd-2026-4) — Act soon / Update:** Update Web Help Desk to 2026.4. Until then, keep the web console off the internet and limit who can log in.
+- **[CircleCI MCP server (@circleci/mcp-server-circleci)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-circleci-mcp-server-95856) — Act soon / Update:** Update the CircleCI MCP server to 0.16.1. If you run it as a shared remote service, do not expose it to untrusted networks and rotate the CircleCI token it uses.
+- **[Dell ObjectScale](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-dell-objectscale-76112) — Act soon / Update:** Update Dell ObjectScale to 4.4.0.2 or later, and restrict network access to its management and API endpoints.
+- **[Gogs (self-hosted Git service)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-gogs-82401) — Act soon / Update:** Update Gogs to 0.14.4. If you cannot, restrict registration and pull request creation to trusted users.
+- **[Enclave (@enclave-vm/core JavaScript sandbox)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-enclave-vm-103934) — Monitor / Update:** Update @enclave-vm/core to 2.15.1. Until then, do not run untrusted code in Enclave.
 
 <!-- END GENERATED EDITION -->
 

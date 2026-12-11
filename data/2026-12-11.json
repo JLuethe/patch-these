@@ -4,13 +4,24 @@
   "coverage_start": "2026-12-10",
   "coverage_end": "2026-12-11",
   "published_at": "2026-12-11T08:29:28Z",
-  "updated_at": "2026-12-11T10:27:31Z",
+  "updated_at": "2026-12-11T12:40:05Z",
   "corrections": [
     {
       "at": "2026-12-11T10:27:31Z",
       "summary": "Added Samba security releases 4.25.3, 4.24.10 and 4.23.14 (Act soon, fixes available): four flaws including a CVSS 9.8 SMB session flaw and an Active Directory domain takeover. Sources read: Samba advisories, CISA KEV, FIRST EPSS.",
       "item_ids": [
         "samba-4-25-3"
+      ]
+    },
+    {
+      "at": "2026-12-11T12:40:05Z",
+      "summary": "Added SolarWinds Web Help Desk 2026.4 (four fixed flaws, Act soon), CircleCI MCP server 0.16.1 (Act soon), Dell ObjectScale 4.4.0.2 (Act soon), Gogs 0.14.4 (Act soon) and Enclave 2.15.1 (Monitor). All have fixes available; none is in CISA KEV. Sources read: vendor advisories and GitHub advisory database, CISA KEV.",
+      "item_ids": [
+        "solarwinds-whd-2026-4",
+        "circleci-mcp-server-95856",
+        "dell-objectscale-76112",
+        "gogs-82401",
+        "enclave-vm-103934"
       ]
     }
   ],
@@ -713,6 +724,502 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "solarwinds-whd-2026-4",
+      "product": "SolarWinds Web Help Desk",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "SolarWinds Web Help Desk 2026.4 (December 10) fixes four flaws, including a CVSS 9.9 remote code execution bug and a CVSS 9.8 privilege escalation to administrator. A fixed release is out; no exploitation is documented.",
+      "cves": [
+        "CVE-2026-28332",
+        "CVE-2026-28333",
+        "CVE-2026-28334",
+        "CVE-2026-127238"
+      ],
+      "affected": "SolarWinds Web Help Desk 2026.2.1 and all earlier versions (the advisory for CVE-2026-127238 names these; the release notes list all four CVEs as fixed in 2026.4).",
+      "fixes": [
+        {
+          "component": "SolarWinds Web Help Desk",
+          "version": "2026.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-28332",
+            "CVE-2026-28333",
+            "CVE-2026-28334",
+            "CVE-2026-127238"
+          ],
+          "source_ids": [
+            "whd-notes"
+          ]
+        }
+      ],
+      "summary": "SolarWinds released Web Help Desk 2026.4 on December 10. Its release notes list four fixed CVEs: CVE-2026-28332 (unauthenticated sensitive information disclosure, 7.5), CVE-2026-28333 and CVE-2026-28334 (remote code execution by a logged-in user, 9.9 and 9.1) and CVE-2026-127238 (a broken access control flaw that lets a logged-in user become an administrator, 9.8). The advisory for CVE-2026-127238 credits the Intigriti bug bounty program.",
+      "action": "Update Web Help Desk to 2026.4. Until then, keep the web console off the internet and limit who can log in.",
+      "steps": [
+        "Update SolarWinds Web Help Desk to 2026.4.",
+        "Until updated, restrict network access to the Web Help Desk console to trusted networks.",
+        "Review accounts and administrator role assignments after updating."
+      ],
+      "gaps": "The CVSS 9.8 vector for CVE-2026-127238 shows no privileges required, but SolarWinds' text says an authenticated user is needed; read as authenticated. No exploitation was found in the sources read.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-28332",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "whd-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-28333",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "whd-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-28334",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "whd-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-127238",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "whd-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-127238",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "SolarWinds (advisory)",
+          "source_ids": [
+            "whd-adv"
+          ]
+        },
+        {
+          "cve": "CVE-2026-28333",
+          "score": 9.9,
+          "version": null,
+          "authority": "SolarWinds (release notes)",
+          "source_ids": [
+            "whd-notes"
+          ]
+        },
+        {
+          "cve": "CVE-2026-28334",
+          "score": 9.1,
+          "version": null,
+          "authority": "SolarWinds (release notes)",
+          "source_ids": [
+            "whd-notes"
+          ]
+        },
+        {
+          "cve": "CVE-2026-28332",
+          "score": 7.5,
+          "version": null,
+          "authority": "SolarWinds (release notes)",
+          "source_ids": [
+            "whd-notes"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "whd-adv",
+          "kind": "vendor_advisory",
+          "url": "https://www.solarwinds.com/trust-center/security-advisories/CVE-2026-127238",
+          "label": "SolarWinds advisory CVE-2026-127238",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "whd-notes",
+          "kind": "vendor_advisory",
+          "url": "https://documentation.solarwinds.com/en/success_center/whd/content/release_notes/whd_2026-4_release_notes.htm",
+          "label": "WHD 2026.4 release notes",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "cvss",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "whd-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "circleci-mcp-server-95856",
+      "product": "CircleCI MCP server (@circleci/mcp-server-circleci)",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-95856 is a critical command injection in the CircleCI MCP server's test-run tool; in the documented shared-token remote setup an unauthenticated network client can reach it. Version 0.16.1 fixes it and no exploitation is documented.",
+      "cves": [
+        "CVE-2026-95856"
+      ],
+      "affected": "@circleci/mcp-server-circleci versions before 0.16.1. Reachable without credentials in the 'shared token (interim)' remote deployment mode; in other modes a caller of the tool can reach it.",
+      "fixes": [
+        {
+          "component": "@circleci/mcp-server-circleci",
+          "version": "0.16.1",
+          "platform": "npm",
+          "branch": null,
+          "cves": [
+            "CVE-2026-95856"
+          ],
+          "source_ids": [
+            "circle-ghsa"
+          ]
+        }
+      ],
+      "summary": "The run_evaluation_tests tool in the CircleCI MCP server builds a pipeline configuration from caller-supplied file names without quoting them, so crafted input runs shell commands inside the CircleCI job, with the server's CircleCI token and the secrets bound to that pipeline. GitHub rates the advisory critical. The fix limits file names to safe characters, quotes them, and makes request tokens required by default.",
+      "action": "Update the CircleCI MCP server to 0.16.1. If you run it as a shared remote service, do not expose it to untrusted networks and rotate the CircleCI token it uses.",
+      "steps": [
+        "Update @circleci/mcp-server-circleci to 0.16.1.",
+        "If you ran a shared-token remote deployment, restrict who can reach it and rotate the CircleCI token and any secrets in contexts the server's pipelines use.",
+        "Review recent pipelines started by the server for unexpected commands."
+      ],
+      "gaps": "The GitHub advisory gives no CVSS score; the 9.5 figure in a social post was not confirmed by a source read. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-95856",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "circle-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "sources": [
+        {
+          "id": "circle-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-m9x7-h9px-p447",
+          "label": "CircleCI MCP server advisory GHSA-m9x7-h9px-p447",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "circle-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "dell-objectscale-76112",
+      "product": "Dell ObjectScale",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-76112 is a CVSS 9.9 improper authentication flaw in Dell ObjectScale before 4.4.0.2, and a fixed version is named. No exploitation is documented.",
+      "cves": [
+        "CVE-2026-76112"
+      ],
+      "affected": "Dell ObjectScale versions before 4.4.0.2.",
+      "fixes": [
+        {
+          "component": "Dell ObjectScale",
+          "version": "4.4.0.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-76112"
+          ],
+          "source_ids": [
+            "dell-ghsa"
+          ]
+        }
+      ],
+      "summary": "Dell ObjectScale before 4.4.0.2 has an improper authentication flaw, CVE-2026-76112, rated CVSS 9.9 in the GitHub advisory database (changed scope, low privileges required). The Dell-sourced description says a remote attacker could gain unauthorized access.",
+      "action": "Update Dell ObjectScale to 4.4.0.2 or later, and restrict network access to its management and API endpoints.",
+      "steps": [
+        "Update Dell ObjectScale to 4.4.0.2 or later.",
+        "Limit network access to ObjectScale management and API endpoints to trusted networks."
+      ],
+      "gaps": "Read from the GitHub advisory copy of the CVE record; the Dell advisory page itself was not read. The description says unauthenticated while the CVSS vector says low privileges are required.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-76112",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dell-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-76112",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "GitHub advisory database",
+          "source_ids": [
+            "dell-ghsa"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "dell-ghsa",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-mj39-q2qw-r3c5",
+          "label": "GitHub advisory GHSA-mj39-q2qw-r3c5 (CVE-2026-76112)",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "dell-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "gogs-82401",
+      "product": "Gogs (self-hosted Git service)",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-82401 (CVSS 9.6) lets a signed-in Gogs user write files anywhere the Gogs process can on the server; 0.14.4 fixes it and no exploitation is documented.",
+      "cves": [
+        "CVE-2026-82401"
+      ],
+      "affected": "Gogs 0.14.3 and earlier. The attacker needs an account that can push a branch and open a pull request.",
+      "fixes": [
+        {
+          "component": "Gogs",
+          "version": "0.14.4",
+          "platform": "go",
+          "branch": null,
+          "cves": [
+            "CVE-2026-82401"
+          ],
+          "source_ids": [
+            "gogs-ghsa"
+          ]
+        }
+      ],
+      "summary": "Gogs passes user-controlled branch names to a git diff command without guarding against option injection, so a signed-in user can make the server write diff output to a path of their choice. GitHub rates it CVSS 9.6. The fix is in Gogs 0.14.4.",
+      "action": "Update Gogs to 0.14.4. If you cannot, restrict registration and pull request creation to trusted users.",
+      "steps": [
+        "Update Gogs to 0.14.4.",
+        "Until updated, disable open registration and limit who can push branches and open pull requests.",
+        "Run Gogs as an unprivileged user with write access only to its own data directories."
+      ],
+      "gaps": "The GitHub advisory names 0.14.4 as the first patched version; an earlier note mentioned a 0.14.4 release candidate, which was not checked. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-82401",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "gogs-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-82401",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "GitHub advisory database",
+          "source_ids": [
+            "gogs-ghsa"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "gogs-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/gogs/gogs/security/advisories/GHSA-2grc-qr7q-6m36",
+          "label": "Gogs advisory GHSA-2grc-qr7q-6m36",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "gogs-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "enclave-vm-103934",
+      "product": "Enclave (@enclave-vm/core JavaScript sandbox)",
+      "priority": "monitor",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-103934 is a sandbox escape in the @enclave-vm/core library, fixed in 2.15.1. It matters only to applications that run untrusted code in Enclave; no exploitation is documented.",
+      "cves": [
+        "CVE-2026-103934"
+      ],
+      "affected": "@enclave-vm/core 2.15.0 and earlier.",
+      "fixes": [
+        {
+          "component": "@enclave-vm/core",
+          "version": "2.15.1",
+          "platform": "npm",
+          "branch": null,
+          "cves": [
+            "CVE-2026-103934"
+          ],
+          "source_ids": [
+            "enc-ghsa"
+          ]
+        }
+      ],
+      "summary": "Two weaknesses in how Enclave restricts object property access and proxy depth let untrusted code inside the sandbox reach outside it, potentially running code with the host application's privileges. The maintainers fixed it in 2.15.1.",
+      "action": "Update @enclave-vm/core to 2.15.1. Until then, do not run untrusted code in Enclave.",
+      "steps": [
+        "Update @enclave-vm/core to 2.15.1.",
+        "If you cannot update, stop executing untrusted code through Enclave or run it in a separate low-privilege process or container."
+      ],
+      "gaps": "The advisory gives no CVSS score. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-103934",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "enc-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "sources": [
+        {
+          "id": "enc-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/agentfront/enclave/security/advisories/GHSA-r2vf-x7cg-3g52",
+          "label": "Enclave advisory GHSA-r2vf-x7cg-3g52",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "enc-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T12:40:05Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
