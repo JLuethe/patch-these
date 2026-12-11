@@ -4,8 +4,16 @@
   "coverage_start": "2026-12-10",
   "coverage_end": "2026-12-11",
   "published_at": "2026-12-11T08:29:28Z",
-  "updated_at": "2026-12-11T08:29:28Z",
-  "corrections": [],
+  "updated_at": "2026-12-11T10:27:31Z",
+  "corrections": [
+    {
+      "at": "2026-12-11T10:27:31Z",
+      "summary": "Added Samba security releases 4.25.3, 4.24.10 and 4.23.14 (Act soon, fixes available): four flaws including a CVSS 9.8 SMB session flaw and an Active Directory domain takeover. Sources read: Samba advisories, CISA KEV, FIRST EPSS.",
+      "item_ids": [
+        "samba-4-25-3"
+      ]
+    }
+  ],
   "featured_item_ids": [],
   "items": [
     {
@@ -488,6 +496,219 @@
           "id": "craft-post",
           "kind": "social_report",
           "url": "https://x.com/OutageBoard/status/2131277657354781057",
+          "label": "X post (December 11)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "samba-4-25-3",
+      "product": "Samba (file server and Active Directory domain controller)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Samba's December 10 security release fixes four flaws, including a CVSS 9.8 SMB session flaw in all versions and a CVSS 8.8 domain takeover on Active Directory domain controllers; fixed versions are out, and no source reports attacks or a CISA KEV listing.",
+      "cves": [
+        "CVE-2026-110538",
+        "CVE-2026-120972",
+        "CVE-2026-126983",
+        "CVE-2026-120378"
+      ],
+      "affected": "CVE-2026-120972 (SMB session reauthentication): all Samba versions. CVE-2026-110538 (AD domain controller takeover by a low-privilege account): Samba AD DC 4.0.0 and later. CVE-2026-126983 (SMB3 AES-128-GMAC signing nonce reuse): since 4.15.0. CVE-2026-120378 (winbindd crash): since 4.19.0.",
+      "summary": "Samba released security updates on December 10 for four flaws. The most serious is CVE-2026-120972 (CVSS 9.8): an SMB client can reauthenticate an existing session as a different user while keeping the old session's keys, and Samba says an anonymous session is enough, so combined with a captured or relayed login of another user it lets an attacker act as that user. It is Samba's version of the Windows flaw Microsoft disclosed on September 8. CVE-2026-110538 (CVSS 8.8) lets a low-privilege account on a Samba Active Directory domain controller rewrite internal directory settings and add itself to Domain Admins, with no workaround. The other two are an SMB3 signing weakness for machines that sit between client and server (CVE-2026-126983) and a crash of the winbindd service caused by a hostile domain controller (CVE-2026-120378). Social posts on December 11 summarized the release.",
+      "action": "Update Samba to 4.25.3, 4.24.10 or 4.23.14 (or your distribution's equivalent package). Prioritize Active Directory domain controllers and file servers reachable from many users.",
+      "steps": [
+        "Run smbd -V (or your package manager) on each Samba server to read the installed version.",
+        "Update to 4.25.3, 4.24.10 or 4.23.14, or install your distribution's patched Samba package, then restart the Samba services.",
+        "On Active Directory domain controllers, check Domain Admins and Enterprise Admins membership for accounts you do not recognize; Samba's advisory lists indicators to look for."
+      ],
+      "gaps": "No source read reports attacks, and CISA KEV does not list any of the four CVEs. FIRST EPSS had no row for them yet. Distribution packages may lag the upstream releases. Samba's advisory for CVE-2026-110538 says there is no workaround.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-110538",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "samba-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120972",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "samba-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126983",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "samba-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-120378",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "samba-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-120972",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Samba advisory",
+          "source_ids": [
+            "samba-120972"
+          ]
+        },
+        {
+          "cve": "CVE-2026-110538",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Samba advisory via social post",
+          "source_ids": [
+            "samba-110538"
+          ]
+        }
+      ],
+      "epss": [],
+      "fixes": [
+        {
+          "component": "Samba",
+          "version": "4.25.3",
+          "platform": "Samba",
+          "branch": "4.25",
+          "cves": [
+            "CVE-2026-110538",
+            "CVE-2026-120972",
+            "CVE-2026-126983",
+            "CVE-2026-120378"
+          ],
+          "source_ids": [
+            "samba-120972"
+          ]
+        },
+        {
+          "component": "Samba",
+          "version": "4.24.10",
+          "platform": "Samba",
+          "branch": "4.24",
+          "cves": [
+            "CVE-2026-110538",
+            "CVE-2026-120972",
+            "CVE-2026-126983",
+            "CVE-2026-120378"
+          ],
+          "source_ids": [
+            "samba-120972"
+          ]
+        },
+        {
+          "component": "Samba",
+          "version": "4.23.14",
+          "platform": "Samba",
+          "branch": "4.23",
+          "cves": [
+            "CVE-2026-110538",
+            "CVE-2026-120972",
+            "CVE-2026-126983",
+            "CVE-2026-120378"
+          ],
+          "source_ids": [
+            "samba-120972"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "samba-110538",
+          "kind": "vendor_advisory",
+          "url": "https://www.samba.org/samba/security/CVE-2026-110538.html",
+          "label": "Samba advisory CVE-2026-110538",
+          "checked_at": "2026-12-11T10:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "samba-120972",
+          "kind": "vendor_advisory",
+          "url": "https://www.samba.org/samba/security/CVE-2026-120972.html",
+          "label": "Samba advisory CVE-2026-120972",
+          "checked_at": "2026-12-11T10:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "samba-126983",
+          "kind": "vendor_advisory",
+          "url": "https://www.samba.org/samba/security/CVE-2026-126983.html",
+          "label": "Samba advisory CVE-2026-126983",
+          "checked_at": "2026-12-11T10:27:31Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "samba-120378",
+          "kind": "vendor_advisory",
+          "url": "https://www.samba.org/samba/security/CVE-2026-120378.html",
+          "label": "Samba advisory CVE-2026-120378",
+          "checked_at": "2026-12-11T10:27:31Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "samba-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T10:27:31Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "samba-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-110538,CVE-2026-120972,CVE-2026-126983,CVE-2026-120378",
+          "label": "FIRST EPSS: Samba December 2026 CVEs (no rows)",
+          "checked_at": "2026-12-11T10:27:31Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "samba-post",
+          "kind": "social_report",
+          "url": "https://x.com/fessaesone/status/2131323526552408073",
           "label": "X post (December 11)",
           "checked_at": null,
           "supports": [

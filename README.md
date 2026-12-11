@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-11.md) · [Structured data](data/2026-12-11.json)
 
-Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 12:29 AM PST.
+Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 2:27 AM PST.
 
 ### For everyone
 
@@ -25,6 +25,7 @@ No items for this audience in this edition.
 - **[pgAdmin 4 (server mode with Kerberos)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-pgadmin4) — Act soon / Update:** Upgrade pgAdmin 4 server deployments that use Kerberos to 9.20 or later.
 - **[OpenNMS Horizon and Meridian (Hawtio console)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-opennms-hawtio) — Act soon / Update:** Upgrade to Meridian 2024.3.16, 2025.0.13 or 2026.0.3, or Horizon 37.0.0 or newer, and keep OpenNMS off the public internet.
 - **[Craft CMS (public GraphQL)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-craft-cms) — Act soon / Update:** Update Craft CMS to 4.18.10, 5.12.6 or 6.0.0-beta.4. If you cannot update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.
+- **[Samba (file server and Active Directory domain controller)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-samba-4-25-3) — Act soon / Update:** Update Samba to 4.25.3, 4.24.10 or 4.23.14 (or your distribution's equivalent package). Prioritize Active Directory domain controllers and file servers reachable from many users.
 
 <!-- END GENERATED EDITION -->
 
