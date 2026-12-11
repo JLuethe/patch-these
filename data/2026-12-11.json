@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-10",
   "coverage_end": "2026-12-11",
   "published_at": "2026-12-11T08:29:28Z",
-  "updated_at": "2026-12-11T16:30:29Z",
+  "updated_at": "2026-12-11T18:19:12Z",
   "corrections": [
     {
       "at": "2026-12-11T10:27:31Z",
@@ -37,6 +37,14 @@
       "summary": "Added Ledger Bitcoin app before 2.6.0 Taproot key-exposure flaw (Act now). Fix 2.6.0 available; vendor reports transactions consistent with exploitation. Sources read: Ledger security update, Bitcoin Magazine/CoinDesk reports.",
       "item_ids": [
         "ledger-bitcoin-app-taproot-nonce"
+      ]
+    },
+    {
+      "at": "2026-12-11T18:19:12Z",
+      "summary": "Added XWiki guest RCE via EditTranslations panel (CVE-2026-149710) and Quarkus HTTP security authorization bypasses (CVE-2026-121840, CVE-2026-121844), both Act soon, from the 10 AM social scan. Fixed releases confirmed in vendor advisories; no exploitation found.",
+      "item_ids": [
+        "xwiki-editranslations-149710",
+        "quarkus-http-security-121840"
       ]
     }
   ],
@@ -1595,6 +1603,224 @@
         "first_seen_at": "2026-12-11T16:30:29Z",
         "detected_via": "x social scan (8 AM, Solana_Emperor post)"
       }
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "xwiki-editranslations-149710",
+      "product": "XWiki Platform (Panels.EditTranslations panel)",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-149710 (CVSS 4.0 9.2) lets a guest with no account run code on an XWiki server when multilanguage mode is on and the EditTranslations panel is displayed. Fixed releases exist; no exploitation is documented, but the advisory's issue tracker entry is public.",
+      "cves": [
+        "CVE-2026-149710"
+      ],
+      "affected": "XWiki Platform from 1.1-rc-2 before 16.10.18, 17.0.0-rc-1 before 17.10.10, and 18.0.0-rc-1 before 18.4.1. Exploitable only if the wiki uses multilanguage and displays the Panels.EditTranslations panel.",
+      "fixes": [
+        {
+          "component": "XWiki Platform",
+          "version": "16.10.18, 17.10.10, 18.4.1 or 18.5.0-rc-1 (or a later release on the same branch)",
+          "platform": "maven",
+          "branch": null,
+          "cves": [
+            "CVE-2026-149710"
+          ],
+          "source_ids": [
+            "xw-ghsa"
+          ]
+        }
+      ],
+      "summary": "A guest can run code on an XWiki server through the Panels.EditTranslations page when the wiki is multilingual and the panel is displayed. XWiki published the advisory on December 10 and rates it Critical (9.2 under CVSS 4.0). Fixes are in 16.10.18, 17.10.10, 18.4.1 and 18.5.0-rc-1.",
+      "action": "Update XWiki to 16.10.18, 17.10.10, 18.4.1 or a later release on your branch. If you cannot update now, apply the page change described in the advisory or remove the EditTranslations panel.",
+      "steps": [
+        "Update XWiki to a fixed release on your branch (16.10.18, 17.10.10 or 18.4.1, or later).",
+        "If you cannot update yet, check whether multilingual mode is on and whether the EditTranslations panel is displayed; remove the panel until you update, or apply the page edit the advisory describes.",
+        "Review the wiki for unexpected pages or macros and the server for unexpected processes started by the XWiki user."
+      ],
+      "gaps": "Branches other than 16.10, 17.10 and 18.x have no fixed release listed in the advisory. No exploitation reports were found; the issue tracker entry describes the flaw publicly.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149710",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "XWiki advisory (GitHub)",
+          "source_ids": [
+            "xw-ghsa"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "xw-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-hcvw-m582-qfw5",
+          "label": "XWiki advisory GHSA-hcvw-m582-qfw5: Guest RCE via EditTranslations panel",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "xw-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149710",
+          "label": "CVE Record: CVE-2026-149710",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "xw-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/vulnfox.ai/post/3n4futkwgej2k",
+          "label": "Bluesky post (vulnfox.ai) on the XWiki flaw",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "quarkus-http-security-121840",
+      "product": "Quarkus HTTP security (quarkus-vertx-http) and Red Hat build of Keycloak authorization",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Two authorization bypasses in Quarkus path-based HTTP security (CVE-2026-121840 and CVE-2026-121844, CVSS 3.1 9.1) let unauthenticated requests reach protected paths. Red Hat shipped fixed Quarkus builds on December 11; no exploitation is documented.",
+      "cves": [
+        "CVE-2026-121840",
+        "CVE-2026-121844"
+      ],
+      "affected": "Applications that enforce access with Quarkus path-based HTTP security policies (application.properties permit/role rules, or Keycloak authorization path matching). Red Hat lists all versions as affected until updated; apps that rely only on annotations such as @RolesAllowed on resource methods are not affected by the path-matching flaw, per Red Hat.",
+      "fixes": [
+        {
+          "component": "Red Hat build of Quarkus",
+          "version": "3.40.1.SP1 (3.40 stream) or 3.33.4.SP4 (3.33 stream), or a later release",
+          "platform": "maven",
+          "branch": null,
+          "cves": [
+            "CVE-2026-121840",
+            "CVE-2026-121844"
+          ],
+          "source_ids": [
+            "qk-rhsa-340",
+            "qk-rhsa-333"
+          ]
+        }
+      ],
+      "summary": "Red Hat disclosed two authorization bypasses in the Quarkus HTTP security layer. CVE-2026-121840: when a public path rule names specific HTTP methods, it can override the stricter login rule for the same path. CVE-2026-121844: the security layer and the router read encoded slashes and matrix parameters differently, so protected paths can be reached without logging in. Red Hat released fixed Quarkus builds on December 11.",
+      "action": "Update Red Hat build of Quarkus to 3.40.1.SP1 or 3.33.4.SP4 (or later on the same stream). If you use community Quarkus, watch the Quarkus project's advisories for a matching release; until then use the mitigations below.",
+      "steps": [
+        "Update to the Red Hat Quarkus build listed in RHSA-2026:112897 (3.40.1.SP1) or RHSA-2026:112792 (3.33.4.SP4).",
+        "Mitigation: enforce authorization on resource methods with @RolesAllowed, @Authenticated or @PermissionsAllowed instead of relying only on path rules.",
+        "Mitigation for CVE-2026-121840: remove explicit HTTP method lists from public (permit) path policies in application.properties.",
+        "Mitigation for CVE-2026-121844: have a reverse proxy or WAF reject requests with encoded slashes (%2F, %5C) or encoded or literal matrix parameters if the app does not need them."
+      ],
+      "gaps": "Community (upstream) Quarkus fixed versions were not confirmed; only the Red Hat builds and their errata were read. Red Hat rates these Important, with CVSS 3.1 9.1 from the CVE record. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-121844",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "Red Hat (CNA, CVE record)",
+          "source_ids": [
+            "qk-cve"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "qk-cve121840",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/cve-2026-121840",
+          "label": "Red Hat: CVE-2026-121840",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "qk-cve121844",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/cve-2026-121844",
+          "label": "Red Hat: CVE-2026-121844",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "qk-rhsa-340",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/errata/RHSA-2026:112897",
+          "label": "RHSA-2026:112897 Red Hat build of Quarkus 3.40.1.SP1",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "qk-rhsa-333",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/errata/RHSA-2026:112792",
+          "label": "RHSA-2026:112792 Red Hat build of Quarkus 3.33.4.SP4",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "qk-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-121844",
+          "label": "CVE Record: CVE-2026-121844",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "qk-post",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2131441750786875395",
+          "label": "X post (EnclaveRadar) on CVE-2026-121840",
+          "checked_at": "2026-12-11T18:19:12Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
     }
   ]
 }

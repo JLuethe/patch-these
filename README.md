@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-11.md) · [Structured data](data/2026-12-11.json)
 
-Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 8:30 AM PST.
+Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 10:19 AM PST.
 
 ### For everyone
 
@@ -33,6 +33,8 @@ Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 8:30 AM PST.
 - **[Dell ObjectScale](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-dell-objectscale-76112) — Act soon / Update:** Update Dell ObjectScale to 4.4.0.2 or later, and restrict network access to its management and API endpoints.
 - **[Gogs (self-hosted Git service)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-gogs-82401) — Act soon / Update:** Update Gogs to 0.14.4. If you cannot, restrict registration and pull request creation to trusted users.
 - **[SiYuan Desktop](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-siyuan-149438) — Act soon / Update:** Update SiYuan Desktop to 3.9.0 and do not import .sy.zip files from untrusted sources.
+- **[XWiki Platform (Panels.EditTranslations panel)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-xwiki-editranslations-149710) — Act soon / Update:** Update XWiki to 16.10.18, 17.10.10, 18.4.1 or a later release on your branch. If you cannot update now, apply the page change described in the advisory or remove the EditTranslations panel.
+- **[Quarkus HTTP security (quarkus-vertx-http) and Red Hat build of Keycloak authorization](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-quarkus-http-security-121840) — Act soon / Update:** Update Red Hat build of Quarkus to 3.40.1.SP1 or 3.33.4.SP4 (or later on the same stream). If you use community Quarkus, watch the Quarkus project's advisories for a matching release; until then use the mitigations below.
 - **[Enclave (@enclave-vm/core JavaScript sandbox)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-enclave-vm-103934) — Monitor / Update:** Update @enclave-vm/core to 2.15.1. Until then, do not run untrusted code in Enclave.
 
 <!-- END GENERATED EDITION -->
