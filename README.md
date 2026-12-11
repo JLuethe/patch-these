@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-10.md) · [Structured data](data/2026-12-10.json)
 
-Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 8:20 PM PST.
+Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 10:18 PM PST.
 
 ### Early signals: not yet verified
 
@@ -42,6 +42,8 @@ No items for this audience in this edition.
 - **[Kubeflow Model Registry (github.com/kubeflow/hub)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-kubeflow-model-registry-istio-cross-tenant) — Act soon / Update:** Update Kubeflow Model Registry to 0.3.11 or later and confirm the Istio authorization policy in your deployment matches the fixed release.
 - **[.NET and ASP.NET Core 10.0 / 11.0 (runtime and NuGet packages)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-dotnet-10-0-16-december-2026) — Act soon / Update:** Update the .NET runtime or the referenced packages to 10.0.16 (or 11.0.1 on 11.0), restart applications, and rebuild and redeploy self-contained applications, which carry their own runtime.
 - **[Microsoft Teams SDK (@microsoft/teams, microsoft-teams-apps, Microsoft.Teams.Apps)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-microsoft-teams-sdk-139933) — Act soon / Update:** Update the Teams SDK packages your bots and apps use to 2.2.2 or later and redeploy them.
+- **[GNU C Library (glibc) on Linux](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-glibc-output-charset-136270) — Act soon / Update:** Apply your distribution's glibc/libc6 update (Debian 12/13 and Ubuntu 22.04/24.04 fixes are out) and restart services that should pick up the new library. Prioritize shared and multi-user hosts. Debian testing (forky) and older Ubuntu releases were still listed as pending when we checked.
+- **[Aerospike Database Server](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-aerospike-lua-udf-sandbox-escape-55756) — Act soon / Update:** Upgrade to a patched release for your line (5.7.0.32, 7.1.0.25, 7.2.0.19, 8.0.0.17 or 8.1.2.2). Until then, make sure port 3000 is reachable only from trusted application hosts, and do not run the server as root in containers.
 
 <!-- END GENERATED EDITION -->
 
