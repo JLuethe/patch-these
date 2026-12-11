@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-10",
   "coverage_end": "2026-12-11",
   "published_at": "2026-12-11T08:29:28Z",
-  "updated_at": "2026-12-11T14:26:53Z",
+  "updated_at": "2026-12-11T16:30:29Z",
   "corrections": [
     {
       "at": "2026-12-11T10:27:31Z",
@@ -30,6 +30,13 @@
       "item_ids": [
         "magnolia-cms-141170",
         "siyuan-149438"
+      ]
+    },
+    {
+      "at": "2026-12-11T16:30:29Z",
+      "summary": "Added Ledger Bitcoin app before 2.6.0 Taproot key-exposure flaw (Act now). Fix 2.6.0 available; vendor reports transactions consistent with exploitation. Sources read: Ledger security update, Bitcoin Magazine/CoinDesk reports.",
+      "item_ids": [
+        "ledger-bitcoin-app-taproot-nonce"
       ]
     }
   ],
@@ -1497,6 +1504,95 @@
         "original_published_at": null,
         "first_seen_at": "2026-12-11T14:26:53Z",
         "detected_via": "x:catchup (EnclaveRadar)"
+      }
+    },
+    {
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "ledger-bitcoin-app-taproot-nonce",
+      "product": "Ledger Bitcoin app before 2.6.0 (Taproot accounts)",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "priority_reason": "Ledger confirmed on December 11 that Taproot (bc1p) accounts that have sent bitcoin using a Bitcoin app older than 2.6.0 may have exposed their private keys, and it has identified transactions consistent with theft. Updating the app does not undo signatures already on the blockchain, so funds must be moved.",
+      "cves": [],
+      "affected": "Ledger Bitcoin app versions older than 2.6.0, for Taproot (bc1p) accounts that have sent bitcoin. Per Ledger, Native SegWit, nested SegWit and legacy accounts, and Taproot accounts that only received bitcoin, are not at risk, and the recovery phrase is not affected.",
+      "fixes": [
+        {
+          "component": "Ledger Bitcoin app",
+          "version": "2.6.0",
+          "platform": "Ledger Nano S Plus, Nano X, Nano Gen5, Flex, Stax",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "led-vendor"
+          ]
+        }
+      ],
+      "summary": "Ledger says older versions of its Bitcoin app could leak a Taproot account's private key through the signatures of past transactions. Researchers and news reports say the cause is how the app generated signature nonces. Ledger reports about 1 BTC in transactions consistent with exploitation, and an independent analysis found 22 emptied Taproot addresses between December 1 and 10. Version 2.6.0, released November 12, closes the flaw.",
+      "action": "If you have sent bitcoin from a Ledger Taproot (bc1p) account on a Bitcoin app older than 2.6.0, update the app to 2.6.0 and move the funds today.",
+      "steps": [
+        "Update the Ledger Bitcoin app to 2.6.0 in Ledger Wallet (update Ledger OS first if required).",
+        "Then move the Taproot funds. Ledger recommends a new seed generated on a device running 2.6.0; at minimum use a different account or a bc1q address, because the next address in the same Taproot account is not enough.",
+        "Ledger Nano S users should move Taproot funds now to a Native SegWit (bc1q) account.",
+        "Verify the destination address on the device screen. Ledger will never ask for your recovery phrase."
+      ],
+      "gaps": "The exact technical cause has not been confirmed by Ledger. The scale of theft is still being established and the figure may change.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "led-vendor",
+          "led-news"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "sources": [
+        {
+          "id": "led-vendor",
+          "kind": "vendor_advisory",
+          "url": "https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot",
+          "label": "Ledger security update: Bitcoin Taproot",
+          "checked_at": "2026-12-11T16:30:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "led-news",
+          "kind": "researcher_report",
+          "url": "https://bitcoinmagazine.com/news/ledger-confirms-flaw-in-older-bitcoin",
+          "label": "Bitcoin Magazine: Ledger confirms Taproot flaw (Galaxy Research figures)",
+          "checked_at": "2026-12-11T16:30:29Z",
+          "supports": [
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "led-post",
+          "kind": "social_report",
+          "url": "https://x.com/Solana_Emperor/status/2131422046034731180",
+          "label": "X post reporting the exploit (Dec 11)",
+          "checked_at": "2026-12-11T16:30:29Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-11T16:30:29Z",
+        "detected_via": "x social scan (8 AM, Solana_Emperor post)"
       }
     }
   ]

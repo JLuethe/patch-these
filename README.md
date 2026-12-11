@@ -13,10 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-11.md) · [Structured data](data/2026-12-11.json)
 
-Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 6:26 AM PST.
+Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 8:30 AM PST.
 
 ### For everyone
 
+- **[Ledger Bitcoin app before 2.6.0 (Taproot accounts)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-ledger-bitcoin-app-taproot-nonce) — Act now / Mitigate:** If you have sent bitcoin from a Ledger Taproot (bc1p) account on a Bitcoin app older than 2.6.0, update the app to 2.6.0 and move the funds today.
 - **[SiYuan Desktop](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-siyuan-149438) — Act soon / Update:** Update SiYuan Desktop to 3.9.0 and do not import .sy.zip files from untrusted sources.
 
 ### For app and server owners
