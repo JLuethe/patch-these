@@ -1,0 +1,500 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-11",
+  "coverage_start": "2026-12-10",
+  "coverage_end": "2026-12-11",
+  "published_at": "2026-12-11T08:29:28Z",
+  "updated_at": "2026-12-11T08:29:28Z",
+  "corrections": [],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [
+        {
+          "cve": "CVE-2026-138540",
+          "probability": 0.00863,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "gppa-epss"
+          ]
+        }
+      ],
+      "id": "gp-populate-anything",
+      "product": "GP Populate Anything (Gravity Wiz) WordPress add-on",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "Patchstack marks CVE-2026-138540, a CVSS 9.8 PHP object injection in the add-on, as exploited, and a fixed version is available.",
+      "cves": [
+        "CVE-2026-138540"
+      ],
+      "affected": "GP Populate Anything 2.1.40 through 2.1.83.",
+      "fixes": [
+        {
+          "component": "GP Populate Anything",
+          "version": "2.1.84",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-138540"
+          ],
+          "source_ids": [
+            "gppa-patchstack"
+          ]
+        }
+      ],
+      "summary": "GP Populate Anything, a paid Gravity Forms add-on from Gravity Wiz, has a PHP object injection flaw (CVE-2026-138540, CVSS 9.8) in versions 2.1.40 through 2.1.83. A successful attack lets someone run code on the server. Patchstack published the entry on December 3 and its database marks the issue as exploited. Social posts on December 11 repeated it.",
+      "action": "Update GP Populate Anything to 2.1.84 or later. Paid add-ons only update while the license is active, so check the installed version on each site directly.",
+      "steps": [
+        "Open the WordPress plugin list and read the installed GP Populate Anything version.",
+        "If it is 2.1.40 through 2.1.83, update to 2.1.84 or later (renew the license if updates are blocked)."
+      ],
+      "gaps": "Patchstack lists the required privilege as Subscriber while the CVSS vector shows no privileges; the Patchstack page is the only source for the exploited flag, and no attack details or victim reports were read.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "gppa-patchstack"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138540",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "gppa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-138540",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Patchstack and GitHub advisory database",
+          "source_ids": [
+            "gppa-patchstack"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "gppa-patchstack",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/gp-populate-anything/vulnerability/wordpress-gp-populate-anything-plugin-2-1-40-2-1-83-php-object-injection-vulnerability",
+          "label": "Patchstack: GP Populate Anything 2.1.40-2.1.83 PHP object injection",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "gppa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "gppa-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-138540",
+          "label": "FIRST EPSS: CVE-2026-138540",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "gppa-ghsa",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-h89m-8mfw-hp3j",
+          "label": "GitHub advisory GHSA-h89m-8mfw-hp3j",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "gppa-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/hikosachi.com/post/3n4ewk5a4yc25",
+          "label": "Bluesky post (December 11)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "pgadmin4",
+      "product": "pgAdmin 4 (server mode with Kerberos)",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-145783 lets an unauthenticated attacker log in as a known user on pgAdmin servers that use Kerberos; a fix is out and no exploitation is documented.",
+      "cves": [
+        "CVE-2026-145783"
+      ],
+      "affected": "pgAdmin 4 from 4.30 before 9.20, only in server mode with kerberos listed in AUTHENTICATION_SOURCES. Desktop mode is not affected.",
+      "fixes": [
+        {
+          "component": "pgAdmin 4",
+          "version": "9.20",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-145783"
+          ],
+          "source_ids": [
+            "pgadmin-ghsa"
+          ]
+        }
+      ],
+      "summary": "A pgAdmin 4 server running with Kerberos login accepted a login request carrying an Authorization header of any scheme other than Negotiate as a valid Kerberos login (CVE-2026-145783, CVSS 9.1). Anyone who knows an account name could sign in as that user. Before 9.19 that included the administrator account. Social posts on December 11 said a public exploit exists; the advisory itself was published December 10.",
+      "action": "Upgrade pgAdmin 4 server deployments that use Kerberos to 9.20 or later.",
+      "gaps": "The advisory does not list a workaround. The public-exploit claim is from a social post only and was not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145783",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "pgadmin-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145783",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "GitHub advisory database",
+          "source_ids": [
+            "pgadmin-ghsa"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "pgadmin-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-xf9f-mv9x-68gf",
+          "label": "GitHub advisory GHSA-xf9f-mv9x-68gf (pgAdmin 4)",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "pgadmin-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "pgadmin-issue",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pgadmin-org/pgadmin4/issues/10950",
+          "label": "pgAdmin issue 10950 (fixed in 9.20)",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "pgadmin-post",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2131300926015078864",
+          "label": "X post (December 11)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "opennms-hawtio",
+      "product": "OpenNMS Horizon and Meridian (Hawtio console)",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-149771 (CVSS 9.8) lets an unauthenticated remote attacker run code on OpenNMS servers that include the Hawtio console, which the default Horizon container image does; fixes are out and no exploitation is documented.",
+      "cves": [
+        "CVE-2026-149771"
+      ],
+      "affected": "OpenNMS Horizon and Meridian installations that have the Hawtio console (opennms-webapp-hawtio package) installed; the default Horizon container image includes it, package-based installs only if the optional package is added.",
+      "fixes": [
+        {
+          "component": "OpenNMS Horizon",
+          "version": "37.0.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-149771"
+          ],
+          "source_ids": [
+            "opennms-ghsa"
+          ]
+        },
+        {
+          "component": "OpenNMS Meridian",
+          "version": "2026.0.3",
+          "platform": null,
+          "branch": "2026",
+          "cves": [
+            "CVE-2026-149771"
+          ],
+          "source_ids": [
+            "opennms-ghsa"
+          ]
+        },
+        {
+          "component": "OpenNMS Meridian",
+          "version": "2025.0.13",
+          "platform": null,
+          "branch": "2025",
+          "cves": [
+            "CVE-2026-149771"
+          ],
+          "source_ids": [
+            "opennms-ghsa"
+          ]
+        },
+        {
+          "component": "OpenNMS Meridian",
+          "version": "2024.3.16",
+          "platform": null,
+          "branch": "2024",
+          "cves": [
+            "CVE-2026-149771"
+          ],
+          "source_ids": [
+            "opennms-ghsa"
+          ]
+        }
+      ],
+      "summary": "The Hawtio management console bundled with OpenNMS runs outside the application login, so an unauthenticated remote attacker can reach it and run code as the OpenNMS service account (CVE-2026-149771, CVSS 9.8). OpenNMS says the product is meant for private networks and should not be exposed to the internet. The advisory was published on December 10 and social posts repeated it on December 11.",
+      "action": "Upgrade to Meridian 2024.3.16, 2025.0.13 or 2026.0.3, or Horizon 37.0.0 or newer, and keep OpenNMS off the public internet.",
+      "gaps": "The advisory text read did not list a workaround.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149771",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "opennms-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149771",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "GitHub advisory database",
+          "source_ids": [
+            "opennms-ghsa"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "opennms-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-6cxq-g82h-qjrr",
+          "label": "GitHub advisory GHSA-6cxq-g82h-qjrr (OpenNMS)",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "opennms-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "opennms-post",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2131297626309931420",
+          "label": "X post (December 11)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "craft-cms",
+      "product": "Craft CMS (public GraphQL)",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-149920 (CVSS 9.8) lets an anonymous visitor run database queries on Craft sites with a public GraphQL schema; fixes are out and no exploitation is documented.",
+      "cves": [
+        "CVE-2026-149920"
+      ],
+      "affected": "Craft CMS 4, 5 and 6 sites before 4.18.10, 5.12.6 or 6.0.0-beta.4 that have a public GraphQL schema allowing anonymous queries with read access to at least one section, and Dev Mode off.",
+      "fixes": [
+        {
+          "component": "Craft CMS 4",
+          "version": "4.18.10",
+          "platform": null,
+          "branch": "4",
+          "cves": [
+            "CVE-2026-149920"
+          ],
+          "source_ids": [
+            "craft-ghsa"
+          ]
+        },
+        {
+          "component": "Craft CMS 5",
+          "version": "5.12.6",
+          "platform": null,
+          "branch": "5",
+          "cves": [
+            "CVE-2026-149920"
+          ],
+          "source_ids": [
+            "craft-ghsa"
+          ]
+        },
+        {
+          "component": "Craft CMS 6",
+          "version": "6.0.0-beta.4",
+          "platform": null,
+          "branch": "6",
+          "cves": [
+            "CVE-2026-149920"
+          ],
+          "source_ids": [
+            "craft-ghsa"
+          ]
+        }
+      ],
+      "summary": "Craft CMS has an SQL injection in its GraphQL API (CVE-2026-149920, CVSS 9.8). Without an account, someone can run any database query Craft is allowed to run, including reading user password hashes and GraphQL access tokens, and on MySQL and MariaDB changing data. Craft has published the fix; fuller details are due by January 4, 2027.",
+      "action": "Update Craft CMS to 4.18.10, 5.12.6 or 6.0.0-beta.4. If you cannot update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.",
+      "steps": [
+        "Update Craft CMS to 4.18.10, 5.12.6 or 6.0.0-beta.4.",
+        "If you cannot update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API."
+      ],
+      "gaps": "A post said no active exploitation was confirmed; the advisory gives no exploitation statement.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149920",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "craft-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149920",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "GitHub advisory database",
+          "source_ids": [
+            "craft-ghsa"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "craft-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-wrgh-7g64-x678",
+          "label": "GitHub advisory GHSA-wrgh-7g64-x678 (Craft CMS)",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "craft-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T08:29:28Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "craft-post",
+          "kind": "social_report",
+          "url": "https://x.com/OutageBoard/status/2131277657354781057",
+          "label": "X post (December 11)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
