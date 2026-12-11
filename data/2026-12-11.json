@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-10",
   "coverage_end": "2026-12-11",
   "published_at": "2026-12-11T08:29:28Z",
-  "updated_at": "2026-12-11T12:40:05Z",
+  "updated_at": "2026-12-11T14:26:53Z",
   "corrections": [
     {
       "at": "2026-12-11T10:27:31Z",
@@ -22,6 +22,14 @@
         "dell-objectscale-76112",
         "gogs-82401",
         "enclave-vm-103934"
+      ]
+    },
+    {
+      "at": "2026-12-11T14:26:53Z",
+      "summary": "Added Magnolia CMS CVE-2026-141170 (unauthenticated RCE, listed as exploited by ENISA; Act now) and SiYuan Desktop 3.9.0 (Act soon). Fixes are available for both; neither is in CISA KEV. Sources read: CVE records, Magnolia release notes, SiYuan advisory.",
+      "item_ids": [
+        "magnolia-cms-141170",
+        "siyuan-149438"
       ]
     }
   ],
@@ -1223,6 +1231,273 @@
           ]
         }
       ]
+    },
+    {
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "magnolia-cms-141170",
+      "product": "Magnolia DX Core and Magnolia CMS Community Edition",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-141170 is an unauthenticated remote code execution flaw (CVSS 9.8) in Magnolia's e-mail rendering, reachable through public forms or user registration. ENISA's EU CSIRTs Network KEV catalog lists it as successfully exploited as of December 11, and a vendor fix has been available since October.",
+      "cves": [
+        "CVE-2026-141170"
+      ],
+      "affected": "Magnolia 6.2 before 6.2.78-sp1, 6.3 before 6.3.28-sp1 and 6.4 before 6.4.11-sp1.",
+      "fixes": [
+        {
+          "component": "Magnolia DX Core / CMS Community Edition 6.2",
+          "version": "6.2.78-sp1",
+          "platform": "java",
+          "branch": "6.2",
+          "cves": [
+            "CVE-2026-141170"
+          ],
+          "source_ids": [
+            "mag-cve"
+          ]
+        },
+        {
+          "component": "Magnolia DX Core / CMS Community Edition 6.3",
+          "version": "6.3.28-sp1",
+          "platform": "java",
+          "branch": "6.3",
+          "cves": [
+            "CVE-2026-141170"
+          ],
+          "source_ids": [
+            "mag-cve"
+          ]
+        },
+        {
+          "component": "Magnolia DX Core / CMS Community Edition 6.4",
+          "version": "6.4.11-sp1",
+          "platform": "java",
+          "branch": "6.4",
+          "cves": [
+            "CVE-2026-141170"
+          ],
+          "source_ids": [
+            "mag-cve"
+          ]
+        }
+      ],
+      "summary": "A server-side template injection in the FreeMarker-based e-mail rendering of Magnolia lets an unauthenticated attacker run code on the server by submitting crafted input through public forms or the public registration function. The CVE record was published December 11 by the ENISA CNA, and ENISA's KEV catalog lists the flaw as exploited. The ENISA entry does not describe the exploitation.",
+      "action": "Update Magnolia to 6.2.78-sp1, 6.3.28-sp1 or 6.4.11-sp1 now, and check internet-facing instances with public forms or registration for signs of compromise.",
+      "steps": [
+        "Update to the fixed service pack for your branch: 6.2.78-sp1, 6.3.28-sp1 or 6.4.11-sp1.",
+        "If you cannot update at once, disable public registration and public forms that send e-mail, or restrict access to them.",
+        "Review server logs and e-mail templates for unexpected FreeMarker expressions and look for unfamiliar processes or files on the host."
+      ],
+      "gaps": "ENISA gives no exploitation details, actor or date. CISA has not listed the flaw in KEV.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "mag-enisa"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-141170",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "mag-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-141170",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "ENISA CNA",
+          "source_ids": [
+            "mag-cve"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "mag-cve",
+          "kind": "cve_record",
+          "url": "https://vulnerability.circl.lu/vuln/CVE-2026-141170",
+          "label": "CVE-2026-141170 record (ENISA CNA)",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "mag-vendor",
+          "kind": "vendor_advisory",
+          "url": "https://docs.magnolia-cms.com/product-docs/releases/release-notes-for-magnolia-dx-core-6.4.11/",
+          "label": "Magnolia 6.4.11 release notes",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mag-enisa",
+          "kind": "government_alert",
+          "url": "https://vulnerability.circl.lu/vuln/CVE-2026-141170",
+          "label": "ENISA / EU CSIRTs Network KEV entry for CVE-2026-141170",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mag-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "mag-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/exploitpulse.bsky.social/post/3n4fiv5576e2i",
+          "label": "exploitpulse Bluesky post (13:31 UTC Dec 11)",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://docs.magnolia-cms.com/product-docs/releases/release-notes-for-magnolia-dx-core-6.4.11/",
+        "original_published_at": "2026-12-11T00:00:00Z",
+        "first_seen_at": "2026-12-11T14:26:53Z",
+        "detected_via": "exploitpulse Bluesky / ENISA KEV"
+      }
+    },
+    {
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "fix_status": "available",
+      "epss": [],
+      "id": "siyuan-149438",
+      "product": "SiYuan Desktop",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "CVE-2026-149438 (CVSS 9.6) lets a crafted .sy.zip import run code with SiYuan's privileges when the victim opens it. A social post says a public exploit exists; no exploitation is reported.",
+      "cves": [
+        "CVE-2026-149438"
+      ],
+      "affected": "SiYuan Desktop before 3.9.0.",
+      "fixes": [
+        {
+          "component": "SiYuan Desktop",
+          "version": "3.9.0",
+          "platform": "desktop",
+          "branch": null,
+          "cves": [
+            "CVE-2026-149438"
+          ],
+          "source_ids": [
+            "siy-cve"
+          ]
+        }
+      ],
+      "summary": "A stored cross-site scripting flaw in SiYuan Desktop comes from an unencoded database view identifier rendered in view tabs. A crafted .sy.zip import can run code with SiYuan's privileges once a user opens the document. The fix is in 3.9.0.",
+      "action": "Update SiYuan Desktop to 3.9.0 and do not import .sy.zip files from untrusted sources.",
+      "steps": [
+        "Update SiYuan Desktop to 3.9.0 or later.",
+        "Until then, only import .sy.zip files you trust."
+      ],
+      "gaps": "The claim of a public exploit comes from one social post and was not independently verified. No exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149438",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "siy-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149438",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "siy-cve"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "siy-cve",
+          "kind": "cve_record",
+          "url": "https://vulnerability.circl.lu/vuln/CVE-2026-149438",
+          "label": "CVE-2026-149438 record (VulnCheck CNA)",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "siy-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-wr57-qh52-42m4",
+          "label": "SiYuan advisory GHSA-wr57-qh52-42m4",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "siy-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "siy-post",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2131378869626175691",
+          "label": "EnclaveRadar X post (13:21 UTC Dec 11)",
+          "checked_at": "2026-12-11T14:26:53Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-wr57-qh52-42m4",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-11T14:26:53Z",
+        "detected_via": "x:catchup (EnclaveRadar)"
+      }
     }
   ]
 }

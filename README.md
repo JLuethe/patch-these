@@ -13,15 +13,16 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-11.md) · [Structured data](data/2026-12-11.json)
 
-Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 4:40 AM PST.
+Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 6:26 AM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[SiYuan Desktop](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-siyuan-149438) — Act soon / Update:** Update SiYuan Desktop to 3.9.0 and do not import .sy.zip files from untrusted sources.
 
 ### For app and server owners
 
 - **[GP Populate Anything (Gravity Wiz) WordPress add-on](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-gp-populate-anything) — Act now / Update:** Update GP Populate Anything to 2.1.84 or later. Paid add-ons only update while the license is active, so check the installed version on each site directly.
+- **[Magnolia DX Core and Magnolia CMS Community Edition](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-magnolia-cms-141170) — Act now / Update:** Update Magnolia to 6.2.78-sp1, 6.3.28-sp1 or 6.4.11-sp1 now, and check internet-facing instances with public forms or registration for signs of compromise.
 - **[pgAdmin 4 (server mode with Kerberos)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-pgadmin4) — Act soon / Update:** Upgrade pgAdmin 4 server deployments that use Kerberos to 9.20 or later.
 - **[OpenNMS Horizon and Meridian (Hawtio console)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-opennms-hawtio) — Act soon / Update:** Upgrade to Meridian 2024.3.16, 2025.0.13 or 2026.0.3, or Horizon 37.0.0 or newer, and keep OpenNMS off the public internet.
 - **[Craft CMS (public GraphQL)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-craft-cms) — Act soon / Update:** Update Craft CMS to 4.18.10, 5.12.6 or 6.0.0-beta.4. If you cannot update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.
@@ -30,6 +31,7 @@ No items for this audience in this edition.
 - **[CircleCI MCP server (@circleci/mcp-server-circleci)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-circleci-mcp-server-95856) — Act soon / Update:** Update the CircleCI MCP server to 0.16.1. If you run it as a shared remote service, do not expose it to untrusted networks and rotate the CircleCI token it uses.
 - **[Dell ObjectScale](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-dell-objectscale-76112) — Act soon / Update:** Update Dell ObjectScale to 4.4.0.2 or later, and restrict network access to its management and API endpoints.
 - **[Gogs (self-hosted Git service)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-gogs-82401) — Act soon / Update:** Update Gogs to 0.14.4. If you cannot, restrict registration and pull request creation to trusted users.
+- **[SiYuan Desktop](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-siyuan-149438) — Act soon / Update:** Update SiYuan Desktop to 3.9.0 and do not import .sy.zip files from untrusted sources.
 - **[Enclave (@enclave-vm/core JavaScript sandbox)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-enclave-vm-103934) — Monitor / Update:** Update @enclave-vm/core to 2.15.1. Until then, do not run untrusted code in Enclave.
 
 <!-- END GENERATED EDITION -->
