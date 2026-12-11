@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-09",
   "coverage_end": "2026-12-10",
   "published_at": "2026-12-10T14:24:54Z",
-  "updated_at": "2026-12-11T02:18:46Z",
+  "updated_at": "2026-12-11T04:20:06Z",
   "corrections": [
     {
       "at": "2026-12-10T14:24:54Z",
@@ -39,6 +39,13 @@
       ]
     },
     {
+      "at": "2026-12-10T22:18:59Z",
+      "summary": "Added an early signal: a researcher says an exploit now exists for the FortiWeb authentication bypass CVE-2026-142383 (not yet verified).",
+      "item_ids": [
+        "fortiweb-142383-public-exploit-claim"
+      ]
+    },
+    {
       "at": "2026-12-10T22:19:08Z",
       "summary": "Added an early signal: a researcher says an exploit now exists for the FortiWeb authentication bypass CVE-2026-142383 (not yet verified).",
       "item_ids": [
@@ -62,6 +69,14 @@
         "extendthemes-kubio-notification-feed-compromise",
         "power-bi-report-server-zero-day-cairn",
         "windows-audio-service-eop-97799-poc"
+      ]
+    },
+    {
+      "at": "2026-12-11T04:20:06Z",
+      "summary": "Added two early signals (not yet verified): Hikvision HikCentral Professional advisory HSRC-202612-01 (four flaws) and Lava Security's Runpod cross-tenant escape research.",
+      "item_ids": [
+        "hikcentral-professional-hsrc-202612-01",
+        "runpod-cross-tenant-escape-lava"
       ]
     }
   ],
@@ -2497,6 +2512,117 @@
           "url": "https://x.com/yousukezan/status/2131207559042535455",
           "label": "Posted on X (Japanese)",
           "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikcentral-professional-hsrc-202612-01",
+      "product": "Hikvision HikCentral Professional",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "Hikvision's December 9 advisory lists four flaws in the HikCentral Professional management platform. Per press coverage, two need no login, including an admin-permission access flaw (CVE-2026-57592, CVSS 9.1) and a backup-function command flaw (CVE-2026-57593, CVSS 9.0). No exploitation has been reported.",
+      "cves": [
+        "CVE-2026-57591",
+        "CVE-2026-57592",
+        "CVE-2026-57593",
+        "CVE-2026-57594"
+      ],
+      "affected": "HikCentral Professional V2.0 to V3.1.1 (the CVE-2026-57593 range starts at V2.3.0 and the CVE-2026-57592 range at V2.6.0), per press coverage of advisory HSRC-202612-01.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Hikvision's security response center published advisory HSRC-202612-01 on December 9, covering four HikCentral Professional flaws: an unauthenticated access-control flaw leading to admin permissions (CVE-2026-57592), an unauthenticated command-execution flaw in the backup function (CVE-2026-57593, high attack complexity), a command injection in the ISAPI interface that needs high privileges (CVE-2026-57591) and a local privilege escalation to SYSTEM (CVE-2026-57594). Social posts on December 11 amplified it. This is a newly published vendor advisory, so it counts as a new flaw report; we have not seen exploitation.",
+      "action": "If you run HikCentral Professional, check your version. Anything up to V3.1.1 is in range. Get the fixed build from Hikvision's download portal or regional support, and keep the management interface off the internet until it is updated.",
+      "gaps": "We read press coverage of the advisory, not Hikvision's own page, so fixed versions are not confirmed. CVSS values come from that coverage. CISA KEV and exploitation status were not checked beyond the feed cache.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://cybersecuritynews.com/hikvision-hikcentral-vulnerabilities/",
+        "original_published_at": "2026-12-11T00:00:00Z",
+        "first_seen_at": "2026-12-11T02:30:00Z",
+        "detected_via": "mastodon:catchup"
+      },
+      "sources": [
+        {
+          "id": "hik-press",
+          "kind": "researcher_report",
+          "url": "https://cybersecuritynews.com/hikvision-hikcentral-vulnerabilities/",
+          "label": "Cybersecurity News: Hikvision discloses four HikCentral flaws (advisory HSRC-202612-01)",
+          "checked_at": "2026-12-11T04:20:06Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "hik-post",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117765322915283538",
+          "label": "Mastodon posts on the advisory (December 11)",
+          "checked_at": "2026-12-11T04:20:06Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runpod-cross-tenant-escape-lava",
+      "product": "Runpod (GPU cloud pods)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Lava Security says a tenant-isolation flaw let a rented Runpod GPU pod reach root on the host VM and a shared 164 TB storage system. Runpod says it fixed it on September 28 and found no misuse beyond the research. Customers need no patch, but may want to review their own data exposure.",
+      "cves": [],
+      "affected": "Runpod Pods on one underlying infrastructure provider (under 1% of servers, per Runpod, as relayed by Lava).",
+      "fix_status": "not_applicable",
+      "fixes": [],
+      "summary": "Not yet verified. On December 10 Lava Security published research on a Runpod cross-tenant escape. From a rented H100 pod it reached root on the host VM, then shared storage holding 164 TB across more than 800 tenant volume directories. Lava reports it told Runpod on September 19 and Runpod confirmed remediation on September 28 after blocking metadata access, locking the host account and blocking internet SSH. This is a new report with no CVE, and the fix is on the provider's side.",
+      "action": "If you keep models or data on Runpod network volumes, read Lava's write-up and Runpod's statement, keep sensitive data encrypted at rest, and ask Runpod whether your volumes were on the affected provider.",
+      "gaps": "Only Lava's write-up was read. Runpod's own statement was not found or read. No CVE assigned. The affected-server share comes from Lava relaying Runpod.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://lava.security/blog/runpod-security-vulnerability",
+        "original_published_at": "2026-12-10T00:00:00Z",
+        "first_seen_at": "2026-12-11T04:18:41Z",
+        "detected_via": "x:privilege"
+      },
+      "sources": [
+        {
+          "id": "runpod-lava",
+          "kind": "researcher_report",
+          "url": "https://lava.security/blog/runpod-security-vulnerability",
+          "label": "Lava Security: Cross-tenant escape in Runpod (December 10)",
+          "checked_at": "2026-12-11T04:20:06Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "runpod-post",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@edwardk/117765581518909886",
+          "label": "Mastodon post relaying the research",
+          "checked_at": "2026-12-11T04:20:06Z",
           "supports": [
             "summary"
           ]
