@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-09",
   "coverage_end": "2026-12-10",
   "published_at": "2026-12-10T14:24:54Z",
-  "updated_at": "2026-12-10T22:19:08Z",
+  "updated_at": "2026-12-11T02:03:46Z",
   "corrections": [
     {
       "at": "2026-12-10T14:24:54Z",
@@ -43,6 +43,16 @@
       "summary": "Added an early signal: a researcher says an exploit now exists for the FortiWeb authentication bypass CVE-2026-142383 (not yet verified).",
       "item_ids": [
         "fortiweb-142383-public-exploit-claim"
+      ]
+    },
+    {
+      "at": "2026-12-11T02:03:46Z",
+      "summary": "Added four verified Act soon items from the feed: Braintrust LiteLLM credential exposure (fix 0.28.0), Kubeflow Model Registry cross-tenant access (fix 0.3.11), the December .NET and ASP.NET Core 10.0.16 / 11.0.1 fixes, and the Microsoft Teams SDK signature flaw (2.2.2). None is reported exploited or in CISA KEV.",
+      "item_ids": [
+        "braintrust-litellm-credential-exposure",
+        "kubeflow-model-registry-istio-cross-tenant",
+        "dotnet-10-0-16-december-2026",
+        "microsoft-teams-sdk-139933"
       ]
     }
   ],
@@ -1711,6 +1721,604 @@
           "checked_at": "2026-12-10T22:19:08Z",
           "supports": [
             "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "braintrust-litellm-credential-exposure",
+      "product": "Braintrust Python SDK (braintrust, LiteLLM instrumentation)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "A fixed release (0.28.0) is available; credentials passed to instrumented LiteLLM calls may already be stored in Braintrust traces where project members can read them. GitHub's advisory reports no attacks and CISA KEV does not list it.",
+      "cves": [
+        "CVE-2026-85276"
+      ],
+      "affected": "braintrust Python package 0.2.0 up to but not including 0.28.0, when LiteLLM is instrumented with wrap_litellm(), patch_litellm() or auto_instrument() and credentials are passed directly as keyword arguments to LiteLLM calls.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "braintrust (PyPI)",
+          "version": "0.28.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-85276"
+          ],
+          "source_ids": [
+            "bt-ghsa"
+          ]
+        }
+      ],
+      "summary": "Braintrust's LiteLLM instrumentation copied most keyword arguments of instrumented calls into trace metadata, which can include provider API keys, authorization headers, and AWS, Azure or Vertex AI credentials. Anyone with access to the affected Braintrust project's traces may have been able to see them. The advisory says this was not a supply chain compromise of the package or of Braintrust.",
+      "action": "Upgrade braintrust to 0.28.0 or later, then rotate any provider credentials that were passed directly to instrumented LiteLLM calls while an affected version was in use.",
+      "steps": [
+        "Find services that use braintrust 0.2.0 to 0.27.x with LiteLLM instrumentation.",
+        "Upgrade braintrust to 0.28.0 or later and redeploy.",
+        "Rotate provider credentials (API keys, cloud access keys, tokens) that were passed as keyword arguments to instrumented calls.",
+        "Review who has access to the affected Braintrust projects and consider deleting or redacting stored traces that contain credentials."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-85276",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "bt-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-85276",
+          "score": 7.7,
+          "version": null,
+          "authority": "GitHub",
+          "source_ids": [
+            "bt-ghsa"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "bt-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
+          "label": "GitHub advisory GHSA-xwg7-7579-vg67 (Braintrust)",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "bt-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubeflow-model-registry-istio-cross-tenant",
+      "product": "Kubeflow Model Registry (github.com/kubeflow/hub)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "GitHub rates the flaw critical (CVSS 9.9) and a fixed release (0.3.11) is available; no exploitation is reported and CISA KEV does not list it.",
+      "cves": [
+        "CVE-2026-63631"
+      ],
+      "affected": "Kubeflow Model Registry (Go module github.com/kubeflow/hub) before 0.3.11, in multi-tenant deployments that use the shipped Istio authorization policy.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "github.com/kubeflow/hub (Model Registry)",
+          "version": "0.3.11",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-63631"
+          ],
+          "source_ids": [
+            "kf-ghsa"
+          ]
+        }
+      ],
+      "summary": "The Model Registry server does no authentication of its own and relies on a shipped Istio authorization policy, which contains a rule broad enough that a workload in another namespace can reach a different tenant's registry and read, change or delete its registered models and artifacts.",
+      "action": "Update Kubeflow Model Registry to 0.3.11 or later and confirm the Istio authorization policy in your deployment matches the fixed release.",
+      "steps": [
+        "Check which namespaces run a Model Registry from github.com/kubeflow/hub older than 0.3.11.",
+        "Upgrade to 0.3.11 or later, including the updated Istio authorization policy manifests.",
+        "Review registry contents and access logs for changes you do not recognize."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-63631",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kf-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-63631",
+          "score": 9.9,
+          "version": null,
+          "authority": "GitHub",
+          "source_ids": [
+            "kf-ghsa"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "kf-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-r7g8-78wq-m666",
+          "label": "GitHub advisory GHSA-r7g8-78wq-m666 (Kubeflow Model Registry)",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss"
+          ]
+        },
+        {
+          "id": "kf-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dotnet-10-0-16-december-2026",
+      "product": ".NET and ASP.NET Core 10.0 / 11.0 (runtime and NuGet packages)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Microsoft's .NET advisories list fixed releases (10.0.16 and 11.0.1) for four High-severity flaws; none is reported exploited, CISA KEV does not list them, and FIRST EPSS is low.",
+      "cves": [
+        "CVE-2026-136570",
+        "CVE-2026-133284",
+        "CVE-2026-133290",
+        "CVE-2026-133289"
+      ],
+      "affected": ".NET and ASP.NET Core 10.0.0 through 10.0.15 and 11.0.0. CVE-2026-133284 (certificate validation) and CVE-2026-133290 (Negotiate authentication) affect Linux only; CVE-2026-136570 and CVE-2026-133289 (denial of service) affect Windows, Linux and macOS. ASP.NET Core 2.3 standalone packages up to 2.3.14 are also affected by CVE-2026-133289.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": ".NET 10.0 runtime",
+          "version": "10.0.16",
+          "platform": null,
+          "branch": "10.0",
+          "cves": [
+            "CVE-2026-136570"
+          ],
+          "source_ids": [
+            "net-mr7c"
+          ]
+        },
+        {
+          "component": ".NET 11.0 runtime",
+          "version": "11.0.1",
+          "platform": null,
+          "branch": "11.0",
+          "cves": [
+            "CVE-2026-136570"
+          ],
+          "source_ids": [
+            "net-mr7c"
+          ]
+        },
+        {
+          "component": ".NET 10.0 runtime",
+          "version": "10.0.16",
+          "platform": null,
+          "branch": "10.0",
+          "cves": [
+            "CVE-2026-133284"
+          ],
+          "source_ids": [
+            "net-qq45"
+          ]
+        },
+        {
+          "component": ".NET 11.0 runtime",
+          "version": "11.0.1",
+          "platform": null,
+          "branch": "11.0",
+          "cves": [
+            "CVE-2026-133284"
+          ],
+          "source_ids": [
+            "net-qq45"
+          ]
+        },
+        {
+          "component": ".NET 10.0 runtime",
+          "version": "10.0.16",
+          "platform": null,
+          "branch": "10.0",
+          "cves": [
+            "CVE-2026-133290"
+          ],
+          "source_ids": [
+            "net-h75v"
+          ]
+        },
+        {
+          "component": ".NET 11.0 runtime",
+          "version": "11.0.1",
+          "platform": null,
+          "branch": "11.0",
+          "cves": [
+            "CVE-2026-133290"
+          ],
+          "source_ids": [
+            "net-h75v"
+          ]
+        },
+        {
+          "component": ".NET 10.0 runtime",
+          "version": "10.0.16",
+          "platform": null,
+          "branch": "10.0",
+          "cves": [
+            "CVE-2026-133289"
+          ],
+          "source_ids": [
+            "net-fq9x"
+          ]
+        },
+        {
+          "component": ".NET 11.0 runtime",
+          "version": "11.0.1",
+          "platform": null,
+          "branch": "11.0",
+          "cves": [
+            "CVE-2026-133289"
+          ],
+          "source_ids": [
+            "net-fq9x"
+          ]
+        },
+        {
+          "component": "ASP.NET Core 2.3 standalone packages",
+          "version": "2.3.15",
+          "platform": null,
+          "branch": "2.3",
+          "cves": [
+            "CVE-2026-133289"
+          ],
+          "source_ids": [
+            "net-fq9x"
+          ]
+        }
+      ],
+      "summary": "Four .NET flaws: unbounded caching of JSON property names in System.Text.Json can exhaust memory (CVE-2026-136570); improper OCSP response validation on Linux can let TLS certificate authentication be bypassed (CVE-2026-133284); on Linux, Negotiate authentication can fail to bind LDAP security identifiers to the Kerberos principal, allowing privilege elevation by an authenticated user (CVE-2026-133290); and costly Unicode normalization in ASP.NET Core Identity can cause a CPU denial of service (CVE-2026-133289). These are the .NET runtime and NuGet packages, not the .NET Framework fixes covered separately.",
+      "action": "Update the .NET runtime or the referenced packages to 10.0.16 (or 11.0.1 on 11.0), restart applications, and rebuild and redeploy self-contained applications, which carry their own runtime.",
+      "steps": [
+        "Check which services run .NET or ASP.NET Core 10.0.15 or earlier, or 11.0.0.",
+        "Install the 10.0.16 or 11.0.1 runtime, or update each independently referenced package to the fixed version, then restart the applications.",
+        "Rebuild and redeploy self-contained apps; an SDK update alone does not update package references.",
+        "For ASP.NET Core 2.3 standalone packages, update to 2.3.15."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-136570",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "net-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133284",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "net-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133290",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "net-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133289",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "net-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-136570",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "net-mr7c"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133284",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "net-qq45"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133290",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "net-h75v"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133289",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "net-fq9x"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-136570",
+          "probability": 0.01892,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "net-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133284",
+          "probability": 0.00488,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "net-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133290",
+          "probability": 0.00444,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "net-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133289",
+          "probability": 0.01125,
+          "score_date": "2026-12-10",
+          "source_ids": [
+            "net-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "net-mr7c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89",
+          "label": "Microsoft advisory for CVE-2026-136570 (GitHub GHSA-mr7c-36pq-2g89)",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "net-qq45",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j",
+          "label": "Microsoft advisory for CVE-2026-133284 (GitHub GHSA-qq45-j3hf-6c4j)",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "net-h75v",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-h75v-rcgg-854x",
+          "label": "Microsoft advisory for CVE-2026-133290 (GitHub GHSA-h75v-rcgg-854x)",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "net-fq9x",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr",
+          "label": "Microsoft advisory for CVE-2026-133289 (GitHub GHSA-fq9x-gv3c-8fxr)",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "net-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "net-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-136570,CVE-2026-133284,CVE-2026-133290,CVE-2026-133289",
+          "label": "FIRST EPSS for the four .NET CVEs",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ],
+      "gaps": "Version ranges and fixes come from Microsoft's advisories as mirrored by GitHub; the Microsoft Update Guide pages could not be read."
+    },
+    {
+      "id": "microsoft-teams-sdk-139933",
+      "product": "Microsoft Teams SDK (@microsoft/teams, microsoft-teams-apps, Microsoft.Teams.Apps)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Microsoft rates the signature-verification flaw critical (CVSS 9.1, no login needed) and its CVE record shows versions below 2.2.2 affected; no exploitation is reported and CISA KEV does not list it.",
+      "cves": [
+        "CVE-2026-139933"
+      ],
+      "affected": "Microsoft Teams SDK packages from 1.0.0 up to but not including 2.2.2: @microsoft/teams (npm), microsoft-teams-apps (PyPI) and Microsoft.Teams.Apps (NuGet), per Microsoft's CVE record.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Microsoft Teams SDK (npm, PyPI, NuGet packages)",
+          "version": "2.2.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-139933"
+          ],
+          "source_ids": [
+            "teams-cve"
+          ]
+        }
+      ],
+      "summary": "Improper verification of a cryptographic signature in the Microsoft Teams SDK lets an unauthorized attacker perform spoofing over a network, so a Teams app built on an affected SDK version may accept messages it should reject.",
+      "action": "Update the Teams SDK packages your bots and apps use to 2.2.2 or later and redeploy them.",
+      "steps": [
+        "Find Teams bots and apps that depend on @microsoft/teams, microsoft-teams-apps or Microsoft.Teams.Apps below 2.2.2.",
+        "Upgrade to 2.2.2 or later and redeploy.",
+        "Check Microsoft's advisory for CVE-2026-139933 for any additional guidance."
+      ],
+      "gaps": "The fixed version is inferred from the affected range in Microsoft's CVE record (versions below 2.2.2); the MSRC Update Guide page could not be read, so check it for confirmation.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-139933",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "teams-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139933",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "teams-nvd"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "teams-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-139933",
+          "label": "CVE record for CVE-2026-139933 (Microsoft)",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "teams-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139933",
+          "label": "NVD entry for CVE-2026-139933",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "cvss",
+            "affected"
+          ]
+        },
+        {
+          "id": "teams-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-11T02:03:46Z",
+          "supports": [
+            "kev"
           ]
         }
       ]

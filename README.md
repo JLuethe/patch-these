@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-10.md) · [Structured data](data/2026-12-10.json)
 
-Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 2:19 PM PST.
+Coverage: 9–10 December 2026. Updated: 10 Dec 2026 · 6:03 PM PST.
 
 ### Early signals: not yet verified
 
@@ -33,6 +33,10 @@ No items for this audience in this edition.
 - **[Citrix NetScaler ADC, NetScaler Gateway and NetScaler SVM](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-citrix-netscaler-adc-gateway-svm) — Act soon / Update:** If you run customer-managed NetScaler ADC, Gateway or SVM, upgrade to the fixed build for your branch (14.1-73.64, 13.1-64.43, or the FIPS and NDcPP builds) or a later release on the same branch, and upgrade any NetScaler instances used by Secure Private Access Hybrid.
 - **[Citrix NetScaler Console (and Console Agent)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-citrix-netscaler-console) — Act soon / Update:** If you run NetScaler Console, upgrade to 14.1-74.36 or a later release on the same branch.
 - **[Microsoft Exchange Server Subscription Edition](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-microsoft-exchange-server) — Act soon / Update:** Install the December 2026 Exchange security update (KB5133455 on SE RTM or KB5133456 on SE CU1) or a later release on every Exchange SE server, then confirm the build.
+- **[Braintrust Python SDK (braintrust, LiteLLM instrumentation)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-braintrust-litellm-credential-exposure) — Act soon / Update:** Upgrade braintrust to 0.28.0 or later, then rotate any provider credentials that were passed directly to instrumented LiteLLM calls while an affected version was in use.
+- **[Kubeflow Model Registry (github.com/kubeflow/hub)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-kubeflow-model-registry-istio-cross-tenant) — Act soon / Update:** Update Kubeflow Model Registry to 0.3.11 or later and confirm the Istio authorization policy in your deployment matches the fixed release.
+- **[.NET and ASP.NET Core 10.0 / 11.0 (runtime and NuGet packages)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-dotnet-10-0-16-december-2026) — Act soon / Update:** Update the .NET runtime or the referenced packages to 10.0.16 (or 11.0.1 on 11.0), restart applications, and rebuild and redeploy self-contained applications, which carry their own runtime.
+- **[Microsoft Teams SDK (@microsoft/teams, microsoft-teams-apps, Microsoft.Teams.Apps)](https://jluethe.github.io/patch-these/digests/2026-12-10/#item-microsoft-teams-sdk-139933) — Act soon / Update:** Update the Teams SDK packages your bots and apps use to 2.2.2 or later and redeploy them.
 
 <!-- END GENERATED EDITION -->
 
