@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-29",
   "coverage_end": "2026-11-30",
   "published_at": "2026-11-30T14:01:52Z",
-  "updated_at": "2026-12-04T14:28:50Z",
+  "updated_at": "2026-12-12T06:31:01Z",
   "corrections": [
     {
       "at": "2026-11-30T17:54:28Z",
@@ -95,6 +95,13 @@
       "summary": "6 AM PT Dec 4 correction: the React2Keys early signal is now verified and Act now. CISA KEV lists CVE-2025-55182 (added Dec 5, 2025) and CloudSEK's report describes the credential-theft campaign; update React/Next.js to a patched release and rotate secrets on servers that were exposed.",
       "item_ids": [
         "react2keys-react2shell-55182"
+      ]
+    },
+    {
+      "at": "2026-12-12T06:31:01Z",
+      "summary": "Vite dev server flaw CVE-2026-140097 is now verified and Act now: CISA added it to KEV on 2026-12-11 and the Vite advisory lists fixed releases (6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7, vite-plus 1.5.1). It was previously an unverified early signal with no fix named.",
+      "item_ids": [
+        "vite-140097"
       ]
     }
   ],
@@ -3343,42 +3350,138 @@
       "product": "Vite",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "Posts on X and Bluesky say CVE-2026-140097 (CVSS 9.1 in the posts) lets an unauthenticated attacker run code through a Vite development server via the __vite-browser-external virtual module, mainly a .",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "CISA added CVE-2026-140097 to its Known Exploited Vulnerabilities catalog on 2026-12-11 (federal due date 2026-12-14), and the Vite advisory describes unauthenticated code execution on a dev server that is reachable over the network.",
       "cves": [
         "CVE-2026-140097"
       ],
-      "affected": "Per posts: Vite development servers; versions not stated.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. Posts on X and Bluesky say CVE-2026-140097 (CVSS 9.1 in the posts) lets an unauthenticated attacker run code through a Vite development server via the __vite-browser-external virtual module, mainly a risk when the dev server is exposed to a network.",
-      "action": "Check whether any Vite dev server is reachable beyond localhost, and review the Vite GitHub security advisory for the fixed versions.",
-      "gaps": "No Vite advisory was read this run; affected and fixed versions are unconfirmed. KEV was looked up (catalogVersion 2026.11.30); EPSS and CVSS not checked.",
+      "affected": "Per the Vite advisory: vite 4.0.0 through 6.4.5, 7.0.0 through 7.3.7, 8.0.0 through 8.1.6, 8.2.0 through 8.2.4 and 8.3.0 through 8.3.6, and vite-plus 1.5.0 and earlier. Only a dev server explicitly exposed to the network (--host or server.host) is affected; built production output is not mentioned as affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Vite",
+          "version": "6.4.6",
+          "platform": "npm",
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "Vite",
+          "version": "7.3.8",
+          "platform": "npm",
+          "branch": "7.x",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "Vite",
+          "version": "8.1.7",
+          "platform": "npm",
+          "branch": "8.1",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "Vite",
+          "version": "8.2.5",
+          "platform": "npm",
+          "branch": "8.2",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "Vite",
+          "version": "8.3.7",
+          "platform": "npm",
+          "branch": "8.3",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "vite-plus",
+          "version": "1.5.1",
+          "platform": "npm",
+          "branch": null,
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        }
+      ],
+      "summary": "CISA added CVE-2026-140097 to KEV on 2026-12-11, so this item is promoted from an early signal to verified. Per the Vite advisory GHSA-p4f5-76q4-ffq7 (published 2026-11-10, rated Critical), an unauthenticated HTTP request to a network-exposed Vite dev server can read files outside the serving allow list and run code in the dev server process. The CVE record scores it CVSS 4.0 9.1 (GitHub CNA).",
+      "action": "Find any Vite dev server that listens beyond localhost (--host or server.host), upgrade Vite to 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7 or a later release on the same branch (vite-plus 1.5.1 or later), and bind dev servers to localhost or put them behind a VPN or SSH tunnel.",
+      "gaps": "The advisory covers Vite 4.0.0 through 6.4.5 with a single fix, 6.4.6, and names no other workaround. This run did not read CISA's or any researcher's description of the observed attacks, so exploitation rests on the KEV listing alone.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": [],
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev"
+        ],
         "by_cve": [
           {
             "cve": "CVE-2026-140097",
-            "status": "unknown",
-            "source_ids": []
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev"
+            ]
           }
         ]
       },
       "kev": [
         {
           "cve": "CVE-2026-140097",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-11",
           "source_ids": [
             "cisa-kev"
           ]
         }
       ],
-      "cvss": [],
-      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-140097",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "GitHub, Inc. (CNA)",
+          "source_ids": [
+            "vite-cve-record"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-140097",
+          "probability": 0.0233,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "vite-140097-post-0",
@@ -3411,15 +3514,58 @@
           ]
         },
         {
+          "id": "vite-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "label": "Vite GitHub security advisory GHSA-p4f5-76q4-ffq7",
+          "checked_at": "2026-12-12T06:31:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "vite-cve-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-140097",
+          "label": "CVE Record CVE-2026-140097 (GitHub CNA)",
+          "checked_at": "2026-12-12T06:31:01Z",
+          "supports": [
+            "cvss",
+            "affected"
+          ]
+        },
+        {
           "id": "cisa-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, catalogVersion 2026.11.30",
-          "checked_at": "2026-12-01T01:54:20Z",
+          "label": "CISA KEV catalog feed, catalogVersion 2026.12.11",
+          "checked_at": "2026-12-12T06:31:01Z",
           "supports": [
-            "kev"
+            "kev",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-140097",
+          "label": "FIRST EPSS, score date 2026-12-11",
+          "checked_at": "2026-12-12T06:31:01Z",
+          "supports": [
+            "epss"
           ]
         }
+      ],
+      "steps": [
+        "Search dev, staging, preview and CI hosts for Vite processes started with --host or configured with server.host, and for ports they expose.",
+        "Upgrade each project to the fixed release for its branch (or a later release on that branch). Vite 8.2.5 and 8.3.7 rely on Rolldown 1.2.17, and Vite 8.1.7 relies on Rolldown 1.1.7, so check that the lockfile resolves those or later.",
+        "Stop exposing dev servers to untrusted networks; use localhost, a VPN or an SSH tunnel.",
+        "If a dev server was reachable from an untrusted network, treat the host as possibly compromised: review it for unexpected processes and file reads, and rotate secrets present on that machine."
       ]
     },
     {
