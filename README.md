@@ -13,11 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-12.md) · [Structured data](data/2026-12-12.json)
 
-Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 2:30 AM PST.
+Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 4:23 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Single source. New report. [MediaTek mt\_wifi Wi-Fi driver in home and small-office routers](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-mediatek-mt-wifi-saenguine):** Check whether your router uses a MediaTek Wi-Fi chip and which brand's firmware it runs, and install firmware updates from the router maker as they appear. The researcher advises moving to the open-source Wi-Fi driver, for example by running OpenWrt on a router that supports it. Treat this as a lead until MediaTek or a router maker confirms it. Source: [Researcher's post on X announcing the write-up](https://x.com/Bedrovelsen/status/2131671491523792985).
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [libdbus (D-Bus client library) on Linux systems](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-libdbus-fakereply-143951):** Check whether your Linux servers and desktops use packages built on libdbus and whether your distribution has published a D-Bus update for CVE-2026-143951. Watch your distribution's security advisories. Treat this as a lead until the D-Bus project or your distribution confirms it. Source: [Ikotas Labs write-up on the libdbus flaw](https://ikotaslabs.com/news/2026-12-12/) · [CVE-2026-143951 record (CNA: Red Hat)](https://www.cve.org/CVERecord?id=CVE-2026-143951).
 
 ### For everyone
 

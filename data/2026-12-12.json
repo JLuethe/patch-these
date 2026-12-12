@@ -1,502 +1,614 @@
 {
- "schema_version": 2,
- "digest_date": "2026-12-12",
- "coverage_start": "2026-12-11",
- "coverage_end": "2026-12-12",
- "published_at": "2026-12-12T10:26:08Z",
- "updated_at": "2026-12-12T10:30:22Z",
- "corrections": [
-  {
-   "at": "2026-12-12T10:30:22Z",
-   "summary": "Added a PostHog breach notice (Act now: replace exposed AI provider keys) and an early signal on a claimed WPA3 login bypass in MediaTek's Wi-Fi driver (not yet verified).",
-   "item_ids": [
-    "posthog-intrusion-2026-12",
-    "mediatek-mt-wifi-saenguine"
-   ]
-  }
- ],
- "featured_item_ids": [],
- "items": [
-  {
-   "id": "tedious-sql-injection",
-   "product": "tedious (Node.js SQL Server driver, npm)",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "A 9.8-rated SQL injection in the tedious bulk-load API has a fix, and no exploitation is reported.",
-   "cves": [
-    "CVE-2026-150443"
-   ],
-   "affected": "tedious from 1.3.0 before 20.4.2, in applications that build BulkLoad column names from user input.",
-   "fixes": [
+  "schema_version": 2,
+  "digest_date": "2026-12-12",
+  "coverage_start": "2026-12-11",
+  "coverage_end": "2026-12-12",
+  "published_at": "2026-12-12T10:26:08Z",
+  "updated_at": "2026-12-12T12:23:43Z",
+  "corrections": [
     {
-     "component": "tedious",
-     "version": "20.4.2",
-     "platform": null,
-     "branch": null,
-     "cves": [
-      "CVE-2026-150443"
-     ],
-     "source_ids": [
-      "tedious-release"
-     ]
-    }
-   ],
-   "summary": "CVE-2026-150443: BulkLoad.addColumn() does not escape a closing bracket in a column name, so an application that takes column names from untrusted input lets an attacker end the quoted identifier early and run their own T-SQL with the application's database privileges. The fix shipped in tedious 20.4.2 on November 22 and the CVE record was published December 11. The CVE is not in CISA KEV.",
-   "action": "If you use tedious, upgrade to 20.4.2 or later and never build bulk-load column names from user input.",
-   "gaps": "No EPSS score is available for this CVE yet. The GitHub advisory entry is not yet reviewed by GitHub.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": []
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-150443",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "tedious-kev"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-150443",
-     "score": 9.8,
-     "version": "3.1",
-     "authority": null,
-     "source_ids": [
-      "tedious-ghsa"
-     ]
-    }
-   ],
-   "epss": [],
-   "sources": [
-    {
-     "id": "tedious-ghsa",
-     "kind": "cve_record",
-     "url": "https://github.com/advisories/GHSA-w76r-grxx-q5xx",
-     "label": "GitHub advisory GHSA-w76r-grxx-q5xx (CVE-2026-150443)",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "summary",
-      "affected",
-      "cvss",
-      "action"
-     ]
+      "at": "2026-12-12T10:30:22Z",
+      "summary": "Added a PostHog breach notice (Act now: replace exposed AI provider keys) and an early signal on a claimed WPA3 login bypass in MediaTek's Wi-Fi driver (not yet verified).",
+      "item_ids": [
+        "posthog-intrusion-2026-12",
+        "mediatek-mt-wifi-saenguine"
+      ]
     },
     {
-     "id": "tedious-release",
-     "kind": "vendor_advisory",
-     "url": "https://github.com/tediousjs/tedious/releases/tag/v20.4.2",
-     "label": "tedious v20.4.2 release notes",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "fixes",
-      "summary",
-      "action"
-     ]
+      "at": "2026-12-12T12:23:43Z",
+      "summary": "Added an early signal on a reported libdbus permission-check bypass (CVE-2026-143951), not yet verified.",
+      "item_ids": [
+        "libdbus-fakereply-143951"
+      ]
+    }
+  ],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "tedious-sql-injection",
+      "product": "tedious (Node.js SQL Server driver, npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "A 9.8-rated SQL injection in the tedious bulk-load API has a fix, and no exploitation is reported.",
+      "cves": [
+        "CVE-2026-150443"
+      ],
+      "affected": "tedious from 1.3.0 before 20.4.2, in applications that build BulkLoad column names from user input.",
+      "fixes": [
+        {
+          "component": "tedious",
+          "version": "20.4.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-150443"
+          ],
+          "source_ids": [
+            "tedious-release"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-150443: BulkLoad.addColumn() does not escape a closing bracket in a column name, so an application that takes column names from untrusted input lets an attacker end the quoted identifier early and run their own T-SQL with the application's database privileges. The fix shipped in tedious 20.4.2 on November 22 and the CVE record was published December 11. The CVE is not in CISA KEV.",
+      "action": "If you use tedious, upgrade to 20.4.2 or later and never build bulk-load column names from user input.",
+      "gaps": "No EPSS score is available for this CVE yet. The GitHub advisory entry is not yet reviewed by GitHub.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-150443",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "tedious-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150443",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": null,
+          "source_ids": [
+            "tedious-ghsa"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tedious-ghsa",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-w76r-grxx-q5xx",
+          "label": "GitHub advisory GHSA-w76r-grxx-q5xx (CVE-2026-150443)",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "tedious-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tediousjs/tedious/releases/tag/v20.4.2",
+          "label": "tedious v20.4.2 release notes",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "fixes",
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "tedious-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
     },
     {
-     "id": "tedious-kev",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-     "label": "CISA KEV catalog",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "kev"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "wordpress-openid-connect-generic",
-   "product": "OpenID Connect Generic Client (WordPress plugin)",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "A 9.8-rated privilege escalation in a WordPress sign-in plugin has a fixed release, and no exploitation is reported.",
-   "cves": [
-    "CVE-2026-143989"
-   ],
-   "affected": "OpenID Connect Generic Client (daggerhart-openid-connect-generic) before 3.11.7.",
-   "fixes": [
-    {
-     "component": "OpenID Connect Generic Client",
-     "version": "3.11.7",
-     "platform": null,
-     "branch": null,
-     "cves": [
-      "CVE-2026-143989"
-     ],
-     "source_ids": [
-      "wpoidc-wporg"
-     ]
-    }
-   ],
-   "summary": "CVE-2026-143989: an incorrect privilege assignment in the OpenID Connect Generic Client plugin allows privilege escalation in versions before 3.11.7. The CVE record, published December 11 by Patchstack, gives no further detail. The plugin directory lists 3.11.7, updated December 4. The CVE is not in CISA KEV.",
-   "action": "If your WordPress site uses this plugin, update it to 3.11.7 or later.",
-   "gaps": "The CVE record does not say what an attacker needs or how the privilege is gained. No EPSS score is available for this CVE yet.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": []
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-143989",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "wpoidc-kev"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-143989",
-     "score": 9.8,
-     "version": "3.1",
-     "authority": "Patchstack (CNA)",
-     "source_ids": [
-      "wpoidc-nvd"
-     ]
-    }
-   ],
-   "epss": [],
-   "sources": [
-    {
-     "id": "wpoidc-nvd",
-     "kind": "cve_record",
-     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143989",
-     "label": "CVE-2026-143989 record",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "summary",
-      "affected",
-      "cvss"
-     ]
+      "id": "wordpress-openid-connect-generic",
+      "product": "OpenID Connect Generic Client (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "A 9.8-rated privilege escalation in a WordPress sign-in plugin has a fixed release, and no exploitation is reported.",
+      "cves": [
+        "CVE-2026-143989"
+      ],
+      "affected": "OpenID Connect Generic Client (daggerhart-openid-connect-generic) before 3.11.7.",
+      "fixes": [
+        {
+          "component": "OpenID Connect Generic Client",
+          "version": "3.11.7",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-143989"
+          ],
+          "source_ids": [
+            "wpoidc-wporg"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-143989: an incorrect privilege assignment in the OpenID Connect Generic Client plugin allows privilege escalation in versions before 3.11.7. The CVE record, published December 11 by Patchstack, gives no further detail. The plugin directory lists 3.11.7, updated December 4. The CVE is not in CISA KEV.",
+      "action": "If your WordPress site uses this plugin, update it to 3.11.7 or later.",
+      "gaps": "The CVE record does not say what an attacker needs or how the privilege is gained. No EPSS score is available for this CVE yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-143989",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "wpoidc-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-143989",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Patchstack (CNA)",
+          "source_ids": [
+            "wpoidc-nvd"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wpoidc-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143989",
+          "label": "CVE-2026-143989 record",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "wpoidc-wporg",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/daggerhart-openid-connect-generic/",
+          "label": "OpenID Connect Generic Client plugin page",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "wpoidc-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
     },
     {
-     "id": "wpoidc-wporg",
-     "kind": "vendor_advisory",
-     "url": "https://wordpress.org/plugins/daggerhart-openid-connect-generic/",
-     "label": "OpenID Connect Generic Client plugin page",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "fixes",
-      "action"
-     ]
+      "id": "wollomatic-socket-proxy",
+      "product": "wollomatic socket-proxy (Docker socket proxy)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "A 9.6-rated bypass of the bind-mount allowlist can expose the Docker host's files to a permitted client, and a fix has been out since August.",
+      "cves": [
+        "CVE-2026-150514"
+      ],
+      "affected": "socket-proxy 1.8.0 through 1.12.3 when the -allowbindmountfrom (SP_ALLOWBINDMOUNTFROM) restriction is relied on.",
+      "fixes": [
+        {
+          "component": "socket-proxy",
+          "version": "1.13.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-150514"
+          ],
+          "source_ids": [
+            "sockproxy-ghsa"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-150514: the -allowbindmountfrom control did not inspect every request form that can create a host bind mount, so a client allowed to create containers could mount host directories outside the allowlist and read or change host files, which can lead to full compromise of the Docker host. The vendor advisory is dated August 13; the CVE record was published December 12. The CVE is not in CISA KEV.",
+      "action": "If you use socket-proxy to limit Docker API access, upgrade to 1.13.0 or later. Until then, treat every client that can create containers as able to reach the host.",
+      "gaps": "No EPSS score is available for this CVE yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-150514",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "sockproxy-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150514",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": null,
+          "source_ids": [
+            "sockproxy-ghsa"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "sockproxy-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/wollomatic/socket-proxy/security/advisories/GHSA-c7vj-4cqh-8cv9",
+          "label": "socket-proxy advisory GHSA-c7vj-4cqh-8cv9",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "sockproxy-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
     },
     {
-     "id": "wpoidc-kev",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-     "label": "CISA KEV catalog",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "kev"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "wollomatic-socket-proxy",
-   "product": "wollomatic socket-proxy (Docker socket proxy)",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "A 9.6-rated bypass of the bind-mount allowlist can expose the Docker host's files to a permitted client, and a fix has been out since August.",
-   "cves": [
-    "CVE-2026-150514"
-   ],
-   "affected": "socket-proxy 1.8.0 through 1.12.3 when the -allowbindmountfrom (SP_ALLOWBINDMOUNTFROM) restriction is relied on.",
-   "fixes": [
-    {
-     "component": "socket-proxy",
-     "version": "1.13.0",
-     "platform": null,
-     "branch": null,
-     "cves": [
-      "CVE-2026-150514"
-     ],
-     "source_ids": [
-      "sockproxy-ghsa"
-     ]
-    }
-   ],
-   "summary": "CVE-2026-150514: the -allowbindmountfrom control did not inspect every request form that can create a host bind mount, so a client allowed to create containers could mount host directories outside the allowlist and read or change host files, which can lead to full compromise of the Docker host. The vendor advisory is dated August 13; the CVE record was published December 12. The CVE is not in CISA KEV.",
-   "action": "If you use socket-proxy to limit Docker API access, upgrade to 1.13.0 or later. Until then, treat every client that can create containers as able to reach the host.",
-   "gaps": "No EPSS score is available for this CVE yet.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": []
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-150514",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "sockproxy-kev"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-150514",
-     "score": 9.6,
-     "version": "3.1",
-     "authority": null,
-     "source_ids": [
-      "sockproxy-ghsa"
-     ]
-    }
-   ],
-   "epss": [],
-   "sources": [
-    {
-     "id": "sockproxy-ghsa",
-     "kind": "vendor_advisory",
-     "url": "https://github.com/wollomatic/socket-proxy/security/advisories/GHSA-c7vj-4cqh-8cv9",
-     "label": "socket-proxy advisory GHSA-c7vj-4cqh-8cv9",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "cvss",
-      "action"
-     ]
+      "id": "incus",
+      "product": "Incus (container and VM manager)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two 9.9-rated flaws let a restricted Incus user run code as root on the host; one has a fixed release and no exploitation is reported.",
+      "cves": [
+        "CVE-2026-150314",
+        "CVE-2026-150315"
+      ],
+      "affected": "CVE-2026-150314: Incus before 7.7.0. CVE-2026-150315: the 6.0 LTS branch from 6.0.0 before 6.0.8.",
+      "fixes": [
+        {
+          "component": "Incus",
+          "version": "7.7.0",
+          "platform": null,
+          "branch": "7.x",
+          "cves": [
+            "CVE-2026-150314"
+          ],
+          "source_ids": [
+            "incus-ghsa-env"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-150314: environment variables set through environment.* instance keys or an OCI image's Env reach the privileged container start helper, so a restricted client, a local incus-user user or an image author can run code as root on the host. CVE-2026-150315: on the 6.0 LTS branch, line breaks in some instance configuration values add liblxc hooks that run as unconfined root at container start. Both need low privileges and no user interaction. Neither CVE is in CISA KEV.",
+      "action": "If you run Incus, upgrade to 7.7.0 or later. On the 6.0 LTS branch, apply 6.0.8 when it is released and limit who can create or edit instances until then.",
+      "gaps": "Incus 6.0.8, the fixed release for CVE-2026-150315, is not yet in the project's release list. Other Incus advisories from the same disclosure were not reviewed. No EPSS score is available for either CVE.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-150314",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "incus-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-150315",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "incus-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150314",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": null,
+          "source_ids": [
+            "incus-ghsa-env"
+          ]
+        },
+        {
+          "cve": "CVE-2026-150315",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": null,
+          "source_ids": [
+            "incus-ghsa-lts"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "incus-ghsa-env",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/lxc/incus/security/advisories/GHSA-hw96-p258-g4jg",
+          "label": "Incus advisory GHSA-hw96-p258-g4jg",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "incus-ghsa-lts",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/lxc/incus/security/advisories/GHSA-58vc-fxv9-grp7",
+          "label": "Incus advisory GHSA-58vc-fxv9-grp7",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "incus-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog",
+          "checked_at": "2026-12-12T10:26:08Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
     },
     {
-     "id": "sockproxy-kev",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-     "label": "CISA KEV catalog",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "kev"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "incus",
-   "product": "Incus (container and VM manager)",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "Two 9.9-rated flaws let a restricted Incus user run code as root on the host; one has a fixed release and no exploitation is reported.",
-   "cves": [
-    "CVE-2026-150314",
-    "CVE-2026-150315"
-   ],
-   "affected": "CVE-2026-150314: Incus before 7.7.0. CVE-2026-150315: the 6.0 LTS branch from 6.0.0 before 6.0.8.",
-   "fixes": [
-    {
-     "component": "Incus",
-     "version": "7.7.0",
-     "platform": null,
-     "branch": "7.x",
-     "cves": [
-      "CVE-2026-150314"
-     ],
-     "source_ids": [
-      "incus-ghsa-env"
-     ]
-    }
-   ],
-   "summary": "CVE-2026-150314: environment variables set through environment.* instance keys or an OCI image's Env reach the privileged container start helper, so a restricted client, a local incus-user user or an image author can run code as root on the host. CVE-2026-150315: on the 6.0 LTS branch, line breaks in some instance configuration values add liblxc hooks that run as unconfined root at container start. Both need low privileges and no user interaction. Neither CVE is in CISA KEV.",
-   "action": "If you run Incus, upgrade to 7.7.0 or later. On the 6.0 LTS branch, apply 6.0.8 when it is released and limit who can create or edit instances until then.",
-   "gaps": "Incus 6.0.8, the fixed release for CVE-2026-150315, is not yet in the project's release list. Other Incus advisories from the same disclosure were not reviewed. No EPSS score is available for either CVE.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": []
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-150314",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "incus-kev"
-     ]
+      "id": "mediatek-mt-wifi-saenguine",
+      "product": "MediaTek mt_wifi Wi-Fi driver in home and small-office routers",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A researcher published on December 12 that MediaTek's proprietary Wi-Fi driver, used by several router brands, lets someone in range join a WPA3 network without the password, with no vendor fix named. This is the researcher's claim and is not yet confirmed.",
+      "cves": [],
+      "affected": "Per the researcher: routers whose firmware ships MediaTek's closed-source mt_wifi driver, which the researcher says includes some GL.iNet, ASUS, Xiaomi, TP-Link and Cudy models. Tested on a GL.iNet Flint 2 (GL-MT6000) running firmware 4.11.4. Wi-Fi 7 models that use hostapd for logins are said to be less exposed.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. On December 12 a researcher published a write-up, announced on X, on weaknesses in MediaTek's mt_wifi driver. The headline claim is that anyone in range can join a WPA3 network without the password. The write-up also lists other critical driver bugs and says it skipped coordinated disclosure, so vendors may not have fixes yet. It says some fixes exist in MediaTek's own source but never reached shipped firmware. No CVE for these bugs and no vendor advisory were found.",
+      "action": "Check whether your router uses a MediaTek Wi-Fi chip and which brand's firmware it runs, and install firmware updates from the router maker as they appear. The researcher advises moving to the open-source Wi-Fi driver, for example by running OpenWrt on a router that supports it. Treat this as a lead until MediaTek or a router maker confirms it.",
+      "gaps": "Not confirmed by MediaTek or any router maker. The researcher's write-up was read for scope but is not linked here because it publishes working exploit code. No CVE ids exist for the new bugs. Which router models and firmware builds are affected is not established beyond the researcher's list.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/Bedrovelsen/status/2131671491523792985",
+        "original_published_at": "2026-12-12T08:44:22Z",
+        "first_seen_at": "2026-12-12T10:22:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "saenguine-post",
+          "kind": "social_report",
+          "url": "https://x.com/Bedrovelsen/status/2131671491523792985",
+          "label": "Researcher's post on X announcing the write-up",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
     },
     {
-     "cve": "CVE-2026-150315",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "incus-kev"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-150314",
-     "score": 9.9,
-     "version": "3.1",
-     "authority": null,
-     "source_ids": [
-      "incus-ghsa-env"
-     ]
+      "id": "posthog-intrusion-2026-12",
+      "product": "PostHog (cloud analytics service, US and EU regions)",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "rotate",
+      "priority_reason": "PostHog confirmed that an attacker took 329 third-party AI provider keys that customers had sent to it, and customers whose keys or settings were exposed must replace them.",
+      "cves": [],
+      "affected": "PostHog cloud customers. Per PostHog: fewer than 0.5% of organizations were affected. PostHog emailed 760 people whose projects sent an exposed key, 2,365 owners and admins of organizations that saved AI provider keys in AI Observability settings, and 321 customers whose names and email addresses the attacker viewed.",
+      "fix_status": "not_applicable",
+      "fixes": [],
+      "summary": "PostHog says an attacker chained several bugs to get into its internal systems between December 6 and December 8, 2026 (UTC); the first successful request was December 6 and the last was December 8. The attacker took 329 third-party AI provider keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) that were sent to PostHog in plain text in LLM traces, AI chats and SQL queries, and viewed names and email addresses for 321 customers. PostHog says it has no evidence that analytics events or session recordings were downloaded. It treats US login sessions and connected app tokens from 17:30 to 23:50 UTC on December 7, and encrypted AI keys saved in AI Observability settings, as possibly exposed. It signed everyone out, revoked US app tokens, and says it fixed every bug it knows the attacker used.",
+      "action": "If PostHog emailed you, follow the steps in that email and replace any AI provider key it lists in the provider's own console. Even if it did not, replace any AI provider key saved in PostHog AI Observability settings, remove personal API keys you no longer use, and never put secrets in prompts, events or traces.",
+      "steps": [
+        "Replace each AI provider key listed in PostHog's email at the provider that issued it.",
+        "Replace AI provider keys saved in PostHog AI Observability settings, which PostHog cannot revoke for you.",
+        "Remove unused personal API keys, organization members and connected services.",
+        "Replace any secret that ever went into a prompt, event or trace.",
+        "Be careful of phishing: PostHog says its security emails come only from security@posthog.com."
+      ],
+      "gaps": "PostHog says its logs do not show every action the attacker took, so it treats data that may have been accessed as exposed. How many keys were used by the attacker is not stated.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "posthog-blog"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "posthog-blog",
+          "kind": "vendor_advisory",
+          "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+          "label": "PostHog: PostHog got attacked. Here's what we're doing about it (December 11, 2026)",
+          "checked_at": "2026-12-12T10:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
     },
     {
-     "cve": "CVE-2026-150315",
-     "score": 9.9,
-     "version": "3.1",
-     "authority": null,
-     "source_ids": [
-      "incus-ghsa-lts"
-     ]
+      "id": "libdbus-fakereply-143951",
+      "product": "libdbus (D-Bus client library) on Linux systems",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "A security firm and a researcher say a long-standing flaw in libdbus lets a local user bypass permission checks and gain root on typical Linux installs. The CVE record already exists (CVSS 8.8, local attacker needed). This has not been checked against the D-Bus project or distribution advisories, and no exploitation is reported.",
+      "cves": [
+        "CVE-2026-143951"
+      ],
+      "affected": "Per the researchers and the CVE record: Linux systems whose system services use libdbus as the D-Bus client library, with D-Bus versions older than the project's fix said to be affected. Which distributions have shipped fixes is not established.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. On December 12 a researcher announced on X, and the security firm Ikotas Labs published a write-up of, a flaw it calls FakeReply in libdbus, which system services use to talk to each other. A local attacker who can predict a service's request numbers can send a forged reply that makes a permission check (such as polkit) pass, leading to privilege escalation. The CVE record (CNA: Red Hat, updated December 11) gives CVSS 8.8 and says the flaw can bypass authorization checks. The write-up says the D-Bus team released a fix earlier in December. No exploitation in the wild has been reported, and the CVE is not in CISA KEV.",
+      "action": "Check whether your Linux servers and desktops use packages built on libdbus and whether your distribution has published a D-Bus update for CVE-2026-143951. Watch your distribution's security advisories. Treat this as a lead until the D-Bus project or your distribution confirms it.",
+      "gaps": "Not confirmed against the D-Bus project's own release notes or any distribution advisory. Fixed versions and which distributions are patched are not checked. The write-up's technical details are not repeated here. The CVE was already published when the posts appeared, so this is a newly noticed advisory rather than advance warning.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-143951",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "fr-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-143951",
+          "probability": 0.00242,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "fr-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://ikotaslabs.com/news/2026-12-12/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-12T12:21:59Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "fr-writeup",
+          "kind": "researcher_report",
+          "url": "https://ikotaslabs.com/news/2026-12-12/",
+          "label": "Ikotas Labs write-up on the libdbus flaw",
+          "checked_at": "2026-12-12T12:23:43Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "fr-cve",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-143951",
+          "label": "CVE-2026-143951 record (CNA: Red Hat)",
+          "checked_at": "2026-12-12T12:23:43Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "fr-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T12:23:43Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "fr-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-143951",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-12T12:23:43Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "fr-post",
+          "kind": "social_report",
+          "url": "https://x.com/Iwancof_ptr/status/2131721164292554828",
+          "label": "Researcher's post on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
     }
-   ],
-   "epss": [],
-   "sources": [
-    {
-     "id": "incus-ghsa-env",
-     "kind": "vendor_advisory",
-     "url": "https://github.com/lxc/incus/security/advisories/GHSA-hw96-p258-g4jg",
-     "label": "Incus advisory GHSA-hw96-p258-g4jg",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "cvss",
-      "action"
-     ]
-    },
-    {
-     "id": "incus-ghsa-lts",
-     "kind": "vendor_advisory",
-     "url": "https://github.com/lxc/incus/security/advisories/GHSA-58vc-fxv9-grp7",
-     "label": "Incus advisory GHSA-58vc-fxv9-grp7",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "summary",
-      "affected",
-      "cvss",
-      "action"
-     ]
-    },
-    {
-     "id": "incus-kev",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-     "label": "CISA KEV catalog",
-     "checked_at": "2026-12-12T10:26:08Z",
-     "supports": [
-      "kev"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mediatek-mt-wifi-saenguine",
-   "product": "MediaTek mt_wifi Wi-Fi driver in home and small-office routers",
-   "audience": "both",
-   "kind": "vulnerability",
-   "verification": "early_signal",
-   "priority": "monitor",
-   "action_type": "investigate",
-   "priority_reason": "A researcher published on December 12 that MediaTek's proprietary Wi-Fi driver, used by several router brands, lets someone in range join a WPA3 network without the password, with no vendor fix named. This is the researcher's claim and is not yet confirmed.",
-   "cves": [],
-   "affected": "Per the researcher: routers whose firmware ships MediaTek's closed-source mt_wifi driver, which the researcher says includes some GL.iNet, ASUS, Xiaomi, TP-Link and Cudy models. Tested on a GL.iNet Flint 2 (GL-MT6000) running firmware 4.11.4. Wi-Fi 7 models that use hostapd for logins are said to be less exposed.",
-   "fix_status": "unknown",
-   "fixes": [],
-   "summary": "Not yet verified. On December 12 a researcher published a write-up, announced on X, on weaknesses in MediaTek's mt_wifi driver. The headline claim is that anyone in range can join a WPA3 network without the password. The write-up also lists other critical driver bugs and says it skipped coordinated disclosure, so vendors may not have fixes yet. It says some fixes exist in MediaTek's own source but never reached shipped firmware. No CVE for these bugs and no vendor advisory were found.",
-   "action": "Check whether your router uses a MediaTek Wi-Fi chip and which brand's firmware it runs, and install firmware updates from the router maker as they appear. The researcher advises moving to the open-source Wi-Fi driver, for example by running OpenWrt on a router that supports it. Treat this as a lead until MediaTek or a router maker confirms it.",
-   "gaps": "Not confirmed by MediaTek or any router maker. The researcher's write-up was read for scope but is not linked here because it publishes working exploit code. No CVE ids exist for the new bugs. Which router models and firmware builds are affected is not established beyond the researcher's list.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": []
-   },
-   "kev": [],
-   "cvss": [],
-   "epss": [],
-   "discovery": {
-    "type": "new_flaw",
-    "original_url": "https://x.com/Bedrovelsen/status/2131671491523792985",
-    "original_published_at": "2026-12-12T08:44:22Z",
-    "first_seen_at": "2026-12-12T10:22:00Z",
-    "detected_via": "x:catchup"
-   },
-   "sources": [
-    {
-     "id": "saenguine-post",
-     "kind": "social_report",
-     "url": "https://x.com/Bedrovelsen/status/2131671491523792985",
-     "label": "Researcher's post on X announcing the write-up",
-     "checked_at": null,
-     "supports": [
-      "summary",
-      "affected"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "posthog-intrusion-2026-12",
-   "product": "PostHog (cloud analytics service, US and EU regions)",
-   "audience": "applications_and_servers",
-   "kind": "incident",
-   "verification": "verified",
-   "priority": "act_now",
-   "action_type": "rotate",
-   "priority_reason": "PostHog confirmed that an attacker took 329 third-party AI provider keys that customers had sent to it, and customers whose keys or settings were exposed must replace them.",
-   "cves": [],
-   "affected": "PostHog cloud customers. Per PostHog: fewer than 0.5% of organizations were affected. PostHog emailed 760 people whose projects sent an exposed key, 2,365 owners and admins of organizations that saved AI provider keys in AI Observability settings, and 321 customers whose names and email addresses the attacker viewed.",
-   "fix_status": "not_applicable",
-   "fixes": [],
-   "summary": "PostHog says an attacker chained several bugs to get into its internal systems between December 6 and December 8, 2026 (UTC); the first successful request was December 6 and the last was December 8. The attacker took 329 third-party AI provider keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) that were sent to PostHog in plain text in LLM traces, AI chats and SQL queries, and viewed names and email addresses for 321 customers. PostHog says it has no evidence that analytics events or session recordings were downloaded. It treats US login sessions and connected app tokens from 17:30 to 23:50 UTC on December 7, and encrypted AI keys saved in AI Observability settings, as possibly exposed. It signed everyone out, revoked US app tokens, and says it fixed every bug it knows the attacker used.",
-   "action": "If PostHog emailed you, follow the steps in that email and replace any AI provider key it lists in the provider's own console. Even if it did not, replace any AI provider key saved in PostHog AI Observability settings, remove personal API keys you no longer use, and never put secrets in prompts, events or traces.",
-   "steps": [
-    "Replace each AI provider key listed in PostHog's email at the provider that issued it.",
-    "Replace AI provider keys saved in PostHog AI Observability settings, which PostHog cannot revoke for you.",
-    "Remove unused personal API keys, organization members and connected services.",
-    "Replace any secret that ever went into a prompt, event or trace.",
-    "Be careful of phishing: PostHog says its security emails come only from security@posthog.com."
-   ],
-   "gaps": "PostHog says its logs do not show every action the attacker took, so it treats data that may have been accessed as exposed. How many keys were used by the attacker is not stated.",
-   "exploitation": {
-    "status": "confirmed",
-    "source_ids": [
-     "posthog-blog"
-    ]
-   },
-   "kev": [],
-   "cvss": [],
-   "epss": [],
-   "sources": [
-    {
-     "id": "posthog-blog",
-     "kind": "vendor_advisory",
-     "url": "https://posthog.com/blog/posthog-attack-dec-2026",
-     "label": "PostHog: PostHog got attacked. Here's what we're doing about it (December 11, 2026)",
-     "checked_at": "2026-12-12T10:30:22Z",
-     "supports": [
-      "summary",
-      "affected",
-      "action",
-      "steps",
-      "exploitation",
-      "priority_reason"
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }
