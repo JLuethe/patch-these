@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-12.md) · [Structured data](data/2026-12-12.json)
 
-Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 2:26 AM PST.
+Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 2:30 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Single source. New report. [MediaTek mt\_wifi Wi-Fi driver in home and small-office routers](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-mediatek-mt-wifi-saenguine):** Check whether your router uses a MediaTek Wi-Fi chip and which brand's firmware it runs, and install firmware updates from the router maker as they appear. The researcher advises moving to the open-source Wi-Fi driver, for example by running OpenWrt on a router that supports it. Treat this as a lead until MediaTek or a router maker confirms it. Source: [Researcher's post on X announcing the write-up](https://x.com/Bedrovelsen/status/2131671491523792985).
 
 ### For everyone
 
@@ -21,6 +25,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[PostHog (cloud analytics service, US and EU regions)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-posthog-intrusion-2026-12) — Act now / Rotate credentials:** If PostHog emailed you, follow the steps in that email and replace any AI provider key it lists in the provider's own console. Even if it did not, replace any AI provider key saved in PostHog AI Observability settings, remove personal API keys you no longer use, and never put secrets in prompts, events or traces.
 - **[tedious (Node.js SQL Server driver, npm)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-tedious-sql-injection) — Act soon / Update:** If you use tedious, upgrade to 20.4.2 or later and never build bulk-load column names from user input.
 - **[OpenID Connect Generic Client (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-wordpress-openid-connect-generic) — Act soon / Update:** If your WordPress site uses this plugin, update it to 3.11.7 or later.
 - **[wollomatic socket-proxy (Docker socket proxy)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-wollomatic-socket-proxy) — Act soon / Update:** If you use socket-proxy to limit Docker API access, upgrade to 1.13.0 or later. Until then, treat every client that can create containers as able to reach the host.

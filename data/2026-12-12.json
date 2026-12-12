@@ -4,8 +4,17 @@
  "coverage_start": "2026-12-11",
  "coverage_end": "2026-12-12",
  "published_at": "2026-12-12T10:26:08Z",
- "updated_at": "2026-12-12T10:26:08Z",
- "corrections": [],
+ "updated_at": "2026-12-12T10:30:22Z",
+ "corrections": [
+  {
+   "at": "2026-12-12T10:30:22Z",
+   "summary": "Added a PostHog breach notice (Act now: replace exposed AI provider keys) and an early signal on a claimed WPA3 login bypass in MediaTek's Wi-Fi driver (not yet verified).",
+   "item_ids": [
+    "posthog-intrusion-2026-12",
+    "mediatek-mt-wifi-saenguine"
+   ]
+  }
+ ],
  "featured_item_ids": [],
  "items": [
   {
@@ -391,6 +400,100 @@
      "checked_at": "2026-12-12T10:26:08Z",
      "supports": [
       "kev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mediatek-mt-wifi-saenguine",
+   "product": "MediaTek mt_wifi Wi-Fi driver in home and small-office routers",
+   "audience": "both",
+   "kind": "vulnerability",
+   "verification": "early_signal",
+   "priority": "monitor",
+   "action_type": "investigate",
+   "priority_reason": "A researcher published on December 12 that MediaTek's proprietary Wi-Fi driver, used by several router brands, lets someone in range join a WPA3 network without the password, with no vendor fix named. This is the researcher's claim and is not yet confirmed.",
+   "cves": [],
+   "affected": "Per the researcher: routers whose firmware ships MediaTek's closed-source mt_wifi driver, which the researcher says includes some GL.iNet, ASUS, Xiaomi, TP-Link and Cudy models. Tested on a GL.iNet Flint 2 (GL-MT6000) running firmware 4.11.4. Wi-Fi 7 models that use hostapd for logins are said to be less exposed.",
+   "fix_status": "unknown",
+   "fixes": [],
+   "summary": "Not yet verified. On December 12 a researcher published a write-up, announced on X, on weaknesses in MediaTek's mt_wifi driver. The headline claim is that anyone in range can join a WPA3 network without the password. The write-up also lists other critical driver bugs and says it skipped coordinated disclosure, so vendors may not have fixes yet. It says some fixes exist in MediaTek's own source but never reached shipped firmware. No CVE for these bugs and no vendor advisory were found.",
+   "action": "Check whether your router uses a MediaTek Wi-Fi chip and which brand's firmware it runs, and install firmware updates from the router maker as they appear. The researcher advises moving to the open-source Wi-Fi driver, for example by running OpenWrt on a router that supports it. Treat this as a lead until MediaTek or a router maker confirms it.",
+   "gaps": "Not confirmed by MediaTek or any router maker. The researcher's write-up was read for scope but is not linked here because it publishes working exploit code. No CVE ids exist for the new bugs. Which router models and firmware builds are affected is not established beyond the researcher's list.",
+   "exploitation": {
+    "status": "unknown",
+    "source_ids": []
+   },
+   "kev": [],
+   "cvss": [],
+   "epss": [],
+   "discovery": {
+    "type": "new_flaw",
+    "original_url": "https://x.com/Bedrovelsen/status/2131671491523792985",
+    "original_published_at": "2026-12-12T08:44:22Z",
+    "first_seen_at": "2026-12-12T10:22:00Z",
+    "detected_via": "x:catchup"
+   },
+   "sources": [
+    {
+     "id": "saenguine-post",
+     "kind": "social_report",
+     "url": "https://x.com/Bedrovelsen/status/2131671491523792985",
+     "label": "Researcher's post on X announcing the write-up",
+     "checked_at": null,
+     "supports": [
+      "summary",
+      "affected"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "posthog-intrusion-2026-12",
+   "product": "PostHog (cloud analytics service, US and EU regions)",
+   "audience": "applications_and_servers",
+   "kind": "incident",
+   "verification": "verified",
+   "priority": "act_now",
+   "action_type": "rotate",
+   "priority_reason": "PostHog confirmed that an attacker took 329 third-party AI provider keys that customers had sent to it, and customers whose keys or settings were exposed must replace them.",
+   "cves": [],
+   "affected": "PostHog cloud customers. Per PostHog: fewer than 0.5% of organizations were affected. PostHog emailed 760 people whose projects sent an exposed key, 2,365 owners and admins of organizations that saved AI provider keys in AI Observability settings, and 321 customers whose names and email addresses the attacker viewed.",
+   "fix_status": "not_applicable",
+   "fixes": [],
+   "summary": "PostHog says an attacker chained several bugs to get into its internal systems between December 6 and December 8, 2026 (UTC); the first successful request was December 6 and the last was December 8. The attacker took 329 third-party AI provider keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) that were sent to PostHog in plain text in LLM traces, AI chats and SQL queries, and viewed names and email addresses for 321 customers. PostHog says it has no evidence that analytics events or session recordings were downloaded. It treats US login sessions and connected app tokens from 17:30 to 23:50 UTC on December 7, and encrypted AI keys saved in AI Observability settings, as possibly exposed. It signed everyone out, revoked US app tokens, and says it fixed every bug it knows the attacker used.",
+   "action": "If PostHog emailed you, follow the steps in that email and replace any AI provider key it lists in the provider's own console. Even if it did not, replace any AI provider key saved in PostHog AI Observability settings, remove personal API keys you no longer use, and never put secrets in prompts, events or traces.",
+   "steps": [
+    "Replace each AI provider key listed in PostHog's email at the provider that issued it.",
+    "Replace AI provider keys saved in PostHog AI Observability settings, which PostHog cannot revoke for you.",
+    "Remove unused personal API keys, organization members and connected services.",
+    "Replace any secret that ever went into a prompt, event or trace.",
+    "Be careful of phishing: PostHog says its security emails come only from security@posthog.com."
+   ],
+   "gaps": "PostHog says its logs do not show every action the attacker took, so it treats data that may have been accessed as exposed. How many keys were used by the attacker is not stated.",
+   "exploitation": {
+    "status": "confirmed",
+    "source_ids": [
+     "posthog-blog"
+    ]
+   },
+   "kev": [],
+   "cvss": [],
+   "epss": [],
+   "sources": [
+    {
+     "id": "posthog-blog",
+     "kind": "vendor_advisory",
+     "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+     "label": "PostHog: PostHog got attacked. Here's what we're doing about it (December 11, 2026)",
+     "checked_at": "2026-12-12T10:30:22Z",
+     "supports": [
+      "summary",
+      "affected",
+      "action",
+      "steps",
+      "exploitation",
+      "priority_reason"
      ]
     }
    ]
