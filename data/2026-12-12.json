@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-11",
   "coverage_end": "2026-12-12",
   "published_at": "2026-12-12T10:26:08Z",
-  "updated_at": "2026-12-12T14:18:49Z",
+  "updated_at": "2026-12-12T14:19:13Z",
   "corrections": [
     {
       "at": "2026-12-12T10:30:22Z",
@@ -24,6 +24,17 @@
     {
       "at": "2026-12-12T14:18:49Z",
       "summary": "Added five early signals on already-published CVEs seen in social posts (MongoDB, Airflow FAB provider, nginx, PostgreSQL Anonymizer, GitLab), none verified yet.",
+      "item_ids": [
+        "mongodb-repl-uaf-118383",
+        "airflow-fab-nul-password-120352",
+        "nginx-subrequest-137663",
+        "pg-anonymizer-136494",
+        "gitlab-mr-pipeline-109113"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:19:13Z",
+      "summary": "Corrected the audience of the five early signals added at 06:18 PT to applications and servers.",
       "item_ids": [
         "mongodb-repl-uaf-118383",
         "airflow-fab-nul-password-120352",
@@ -624,7 +635,7 @@
     {
       "id": "mongodb-repl-uaf-118383",
       "product": "MongoDB Server",
-      "audience": "both",
+      "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "early_signal",
       "priority": "monitor",
@@ -718,7 +729,7 @@
     {
       "id": "airflow-fab-nul-password-120352",
       "product": "Apache Airflow FAB provider (apache-airflow-providers-fab)",
-      "audience": "both",
+      "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "early_signal",
       "priority": "monitor",
@@ -812,7 +823,7 @@
     {
       "id": "nginx-subrequest-137663",
       "product": "nginx (F5 NGINX Open Source and NGINX Plus)",
-      "audience": "both",
+      "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "early_signal",
       "priority": "monitor",
@@ -906,7 +917,7 @@
     {
       "id": "pg-anonymizer-136494",
       "product": "PostgreSQL Anonymizer extension (Dalibo)",
-      "audience": "both",
+      "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "early_signal",
       "priority": "monitor",
@@ -1001,7 +1012,7 @@
     {
       "id": "gitlab-mr-pipeline-109113",
       "product": "GitLab CE/EE",
-      "audience": "both",
+      "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "early_signal",
       "priority": "monitor",

@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-12.md) · [Structured data](data/2026-12-12.json)
 
-Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 6:18 AM PST.
+Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 6:19 AM PST.
 
 ### Early signals: not yet verified
 
