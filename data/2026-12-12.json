@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-11",
   "coverage_end": "2026-12-12",
   "published_at": "2026-12-12T10:26:08Z",
-  "updated_at": "2026-12-12T20:16:44Z",
+  "updated_at": "2026-12-12T22:18:09Z",
   "corrections": [
     {
       "at": "2026-12-12T10:30:22Z",
@@ -48,6 +48,14 @@
       "summary": "Added one early signal on an already-published CVE seen in social posts (Microsoft Tunnel Gateway), not yet verified.",
       "item_ids": [
         "ms-tunnel-gateway-145700"
+      ]
+    },
+    {
+      "at": "2026-12-12T22:18:09Z",
+      "summary": "Added two early signals, not yet verified: a new Emacs code-execution report and a report of exploitation of SailPoint IdentityIQ.",
+      "item_ids": [
+        "emacs-vhdl-149590",
+        "sailpoint-iiq-85253"
       ]
     }
   ],
@@ -1200,6 +1208,186 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emacs-vhdl-149590",
+      "product": "GNU Emacs",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Not yet verified. Not in CISA KEV and no vendor-confirmed exploitation, so this stays a monitor lead.",
+      "cves": [
+        "CVE-2026-149590"
+      ],
+      "affected": "Per the Emacs maintainer's oss-security post: all Emacs versions since 22.1 in their default configuration.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. On December 12 an Emacs maintainer posted to the oss-security list that Emacs, in its default configuration, runs Lisp code embedded in VHDL project files without asking. A file like that could ride inside an ordinary tarball or Git clone, and opening it in Emacs would run the code. The researcher X3r0Day found it. The post says all versions since 22.1 are affected and that a patch will ship in the upcoming Emacs 31.2. Not in CISA KEV; no exploitation reported.",
+      "action": "If you or your developers use Emacs, treat project files from untrusted tarballs or repositories with care until a fixed release is out, and watch for Emacs 31.2 or your distribution's update. Treat this as a lead until you confirm it against the Emacs project's release notes.",
+      "gaps": "The fixed release (Emacs 31.2) is not out yet, so no installable fix is confirmed here. Not checked against distribution advisories. No exploitation found. No EPSS score exists yet for this new CVE.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149590",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "emacs-vhdl-149590-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.openwall.com/lists/oss-security/2026/12/12/6",
+        "original_published_at": "2026-12-12T10:20:16Z",
+        "first_seen_at": "2026-12-12T22:16:06Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "emacs-vhdl-149590-oss",
+          "kind": "researcher_report",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/12/6",
+          "label": "oss-security post: CVE-2026-149590 in Emacs",
+          "checked_at": "2026-12-12T22:18:09Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "emacs-vhdl-149590-post",
+          "kind": "social_report",
+          "url": "https://x.com/2logics/status/2131864458037469349",
+          "label": "X post summarizing the oss-security report",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "emacs-vhdl-149590-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T22:18:09Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sailpoint-iiq-85253",
+      "product": "SailPoint IdentityIQ",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Not yet verified. Not in CISA KEV and no vendor-confirmed exploitation, so this stays a monitor lead.",
+      "cves": [
+        "CVE-2026-85253"
+      ],
+      "affected": "Per SailPoint's CVE record: IdentityIQ 8.5 through 8.5p2, 8.4 through 8.4p4, 8.3 through 8.3p5, and 8.2 through 8.2p7.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. On December 12 a security researcher posted on X that a threat actor tracked as ARTEX is exploiting SailPoint IdentityIQ CVE-2026-85253, and that it has also been seen setting up Tomcat servers to pull files out. SailPoint's CVE record (published December 2) describes an authorization bypass and path traversal that lets an unauthenticated attacker reach protected pages. Not in CISA KEV; the exploitation claim rests on one post.",
+      "action": "If you run SailPoint IdentityIQ, check your version against SailPoint's advisory, limit who can reach the application, and review web and Tomcat logs and file changes for anything unexpected. Treat the exploitation claim as a lead until a second source or SailPoint confirms it.",
+      "gaps": "Exploitation rests on a single X post with no technical evidence read here. The CVE record and vendor advisory already existed, so this is a report of exploitation of a published flaw. Fixed patch levels are not confirmed here.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-85253",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "sailpoint-iiq-85253-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-85253",
+          "probability": 0.00463,
+          "score_date": "2026-12-12",
+          "source_ids": [
+            "sailpoint-iiq-85253-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://x.com/0xPEMB/status/2131850674048503815",
+        "original_published_at": "2026-12-12T20:36:23Z",
+        "first_seen_at": "2026-12-12T22:16:14Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "sailpoint-iiq-85253-post",
+          "kind": "social_report",
+          "url": "https://x.com/0xPEMB/status/2131850674048503815",
+          "label": "X post reporting ARTEX exploitation",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "sailpoint-iiq-85253-advisory",
+          "kind": "vendor_advisory",
+          "url": "https://www.sailpoint.com/security-advisories/sailpoint-identityiq-authorization-bypass-and-path-traversal-vulnerability-cve-2026-85253",
+          "label": "SailPoint advisory (linked from the CVE record)",
+          "checked_at": "2026-12-12T22:18:09Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "sailpoint-iiq-85253-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-85253",
+          "label": "CVE-2026-85253 record",
+          "checked_at": "2026-12-12T22:18:09Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "sailpoint-iiq-85253-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T22:18:09Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "sailpoint-iiq-85253-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-85253",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-12T22:18:09Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
