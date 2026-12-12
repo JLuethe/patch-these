@@ -13,7 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-11.md) · [Structured data](data/2026-12-11.json)
 
-Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 4:21 PM PST.
+Coverage: 10–11 December 2026. Updated: 11 Dec 2026 · 6:17 PM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. New report. [Apple iOS (sandbox escape named Hotd0g)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-ios-hotd0g-sandbox-escape):** Keep iOS current and install the next Apple update as soon as it ships. Until then, install apps only from the App Store and remove apps you do not use. Treat this as a lead until Apple confirms it. Source: [Bluesky post (apple-adepts) on Hotd0g](https://bsky.app/profile/apple-adepts.bsky.social/post/3n4gq7fpsja25) · [X post (ridvanyagli) summarizing the researcher's disclosure](https://x.com/ridvanyagli/status/2131571684079452649).
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Convex local backend (npm convex, anonymous mode)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-convex-anonymous-mode-dns-rebinding):** If you use Convex in anonymous mode, update the npm convex package to 1.48.0 or later and confirm the version against the advisory. Prefer a signed-in project over anonymous mode until you have updated. Source: [GitHub advisory GHSA-qw8j-4xj7-6f28 (Convex anonymous mode)](https://github.com/convex/convex-backend/security/advisories/GHSA-qw8j-4xj7-6f28) · [X post (superdoccimo) on the Convex fix](https://x.com/superdoccimo/status/2131556763723870286).
 
 ### For everyone
 
