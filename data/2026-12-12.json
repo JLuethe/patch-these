@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-11",
   "coverage_end": "2026-12-12",
   "published_at": "2026-12-12T10:26:08Z",
-  "updated_at": "2026-12-12T14:19:13Z",
+  "updated_at": "2026-12-12T20:16:44Z",
   "corrections": [
     {
       "at": "2026-12-12T10:30:22Z",
@@ -41,6 +41,13 @@
         "nginx-subrequest-137663",
         "pg-anonymizer-136494",
         "gitlab-mr-pipeline-109113"
+      ]
+    },
+    {
+      "at": "2026-12-12T20:16:44Z",
+      "summary": "Added one early signal on an already-published CVE seen in social posts (Microsoft Tunnel Gateway), not yet verified.",
+      "item_ids": [
+        "ms-tunnel-gateway-145700"
       ]
     }
   ],
@@ -1096,6 +1103,100 @@
           "kind": "social_report",
           "url": "https://x.com/Excal1burSec/status/2131749738701877749",
           "label": "Post on X discussing the GitLab CVE",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ms-tunnel-gateway-145700",
+      "product": "Microsoft Tunnel VPN Gateway (Intune)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Microsoft's own CVE record describes unauthenticated remote code execution on an internet-facing VPN gateway. No exploitation is reported and it is not in KEV, so this stays a monitor lead until the fixed build is checked.",
+      "cves": [
+        "CVE-2026-145700"
+      ],
+      "affected": "Per the CVE record: Microsoft Tunnel VPN Gateway builds from 20261026.0 up to but not including 20261028.3.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A December 12 Mastodon post repeats Microsoft's CVE (published December 8): a heap-based buffer overflow in the Tunnel Gateway, the Linux VPN server used with Intune, that an unauthenticated attacker can reach over the network to run code. The record rates it critical (CVSS 9.8) and CISA's coordinator entry lists exploitation as none and the flaw as automatable. The post says it is not exploited yet. Not in CISA KEV.",
+      "action": "If you run Microsoft Tunnel Gateway, check the build on every gateway server and read Microsoft's advisory for the fixed build for your deployment. Treat this as a lead until you confirm it with Microsoft.",
+      "gaps": "Not checked against the vendor's own advisory or release notes; fixed versions are not confirmed here. The CVE record already existed when the posts appeared, so this is a newly noticed advisory, not advance warning. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145700",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ms-tunnel-gateway-145700-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-145700",
+          "probability": 0.0162,
+          "score_date": "2026-12-12",
+          "source_ids": [
+            "ms-tunnel-gateway-145700-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-145700",
+        "original_published_at": "2026-12-08T17:52:39Z",
+        "first_seen_at": "2026-12-12T20:16:44Z",
+        "detected_via": "mastodon:catchup"
+      },
+      "sources": [
+        {
+          "id": "ms-tunnel-gateway-145700-cve-145700",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145700",
+          "label": "CVE-2026-145700 record",
+          "checked_at": "2026-12-12T20:16:44Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "ms-tunnel-gateway-145700-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T20:16:44Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "ms-tunnel-gateway-145700-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-145700",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-12T20:16:44Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "ms-tunnel-gateway-145700-post",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@errorbudget/117774917229889791",
+          "label": "Mastodon post repeating the Microsoft Tunnel Gateway advisory",
           "checked_at": null,
           "supports": [
             "summary"

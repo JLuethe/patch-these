@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-12.md) · [Structured data](data/2026-12-12.json)
 
-Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 6:19 AM PST.
+Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 12:16 PM PST.
 
 ### Early signals: not yet verified
 
@@ -24,6 +24,7 @@ Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 6:19 AM PST.
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [nginx (F5 NGINX Open Source and NGINX Plus)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-nginx-subrequest-137663):** Check which nginx version you run and whether you use SSI, mirror, auth\_request or addition, then read F5's advisory for the fixed release. Treat this as a lead until confirmed with F5. Source: [CVE-2026-137663 record](https://www.cve.org/CVERecord?id=CVE-2026-137663) · [CISA KEV catalog (local snapshot)](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [PostgreSQL Anonymizer extension (Dalibo)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-pg-anonymizer-136494):** If you use the Anonymizer extension for masking data, check the installed version and the Dalibo release notes for the fixed version. Review which roles can connect to those databases. Treat this as a lead until confirmed with the maintainers. Source: [CVE-2026-136494 record](https://www.cve.org/CVERecord?id=CVE-2026-136494) · [CVE-2026-136498 record](https://www.cve.org/CVERecord?id=CVE-2026-136498).
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [GitLab CE/EE](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-gitlab-mr-pipeline-109113):** If you self-host GitLab, check your version and GitLab's release notes for the patched release, and review who has Developer access to projects with protected CI/CD variables. Treat this as a lead until confirmed with GitLab. Source: [CVE-2026-109113 record](https://www.cve.org/CVERecord?id=CVE-2026-109113) · [CISA KEV catalog (local snapshot)](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Microsoft Tunnel VPN Gateway (Intune)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-ms-tunnel-gateway-145700):** If you run Microsoft Tunnel Gateway, check the build on every gateway server and read Microsoft's advisory for the fixed build for your deployment. Treat this as a lead until you confirm it with Microsoft. Source: [CVE-2026-145700 record](https://www.cve.org/CVERecord?id=CVE-2026-145700) · [CISA KEV catalog (local snapshot)](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json).
 
 ### For everyone
 
