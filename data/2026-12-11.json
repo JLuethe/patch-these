@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-10",
   "coverage_end": "2026-12-11",
   "published_at": "2026-12-11T08:29:28Z",
-  "updated_at": "2026-12-12T04:16:20Z",
+  "updated_at": "2026-12-12T09:41:37Z",
   "corrections": [
     {
       "at": "2026-12-11T10:27:31Z",
@@ -75,10 +75,217 @@
       "item_ids": [
         "convex-dev-auth-code-bruteforce"
       ]
+    },
+    {
+      "at": "2026-12-12T09:41:37Z",
+      "summary": "Feed wake: added Vite dev server CVE-2026-140097 (new CISA KEV listing, Act now). Promoted the Convex anonymous-mode and @convex-dev/auth early signals to verified with fixed versions (convex 1.48.0, @convex-dev/auth 0.0.98). Added convex-helpers 0.1.127. Added CVE-2026-139922 and CVE-2026-122187 to the Microsoft QUIC item. CircleCI MCP server: the fixed release is now 0.19.2 (covers CVE-2026-95856, CVE-2026-95857 and CVE-2026-95858); the earlier advice to update to 0.16.1 is superseded.",
+      "item_ids": [
+        "vite-dev-server-140097",
+        "convex-anonymous-mode-dns-rebinding",
+        "convex-dev-auth-code-bruteforce",
+        "convex-helpers-cursor-range-bypass",
+        "msquic-135352",
+        "circleci-mcp-server-95856"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "vite-dev-server-140097",
+      "product": "Vite dev server (npm vite, vite-plus)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added CVE-2026-140097, a critical code-injection flaw in the Vite development server, to its Known Exploited Vulnerabilities catalog on December 11 with a December 14 due date, and fixed releases exist for every supported branch.",
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "affected": "npm vite 4.0.0 before 6.4.6, 7.0.0 before 7.3.8, 8.0.0 before 8.1.7, 8.2.0 before 8.2.5, and 8.3.0 before 8.3.7; vite-plus before 1.5.1. Only dev servers exposed to a network (started with --host or server.host) are affected.",
+      "fixes": [
+        {
+          "component": "vite",
+          "version": "6.4.6",
+          "platform": "npm",
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "vite",
+          "version": "7.3.8",
+          "platform": "npm",
+          "branch": "7.x",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "vite",
+          "version": "8.1.7",
+          "platform": "npm",
+          "branch": "8.1",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "vite",
+          "version": "8.2.5",
+          "platform": "npm",
+          "branch": "8.2",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "vite",
+          "version": "8.3.7",
+          "platform": "npm",
+          "branch": "8.3",
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        },
+        {
+          "component": "vite-plus",
+          "version": "1.5.1",
+          "platform": "npm",
+          "branch": null,
+          "cves": [
+            "CVE-2026-140097"
+          ],
+          "source_ids": [
+            "vite-ghsa"
+          ]
+        }
+      ],
+      "summary": "Vite's development server builds two internal virtual modules from request-derived names without escaping them, so an unauthenticated network client can inject code that discloses local files and runs code inside the dev-server process. GitHub rates it Critical (CVSS 4.0 9.1) and CISA lists it as exploited. The flaw does not touch production builds; it matters where a dev server is reachable beyond localhost, such as shared dev hosts, containers, remote workspaces and CI previews.",
+      "action": "Update Vite to 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7 (or a later release on the same branch), and vite-plus to 1.5.1 or later. Until then, stop exposing the dev server to the network.",
+      "steps": [
+        "Find projects whose vite dependency is in an affected range, including copies in lockfiles of tools that bundle Vite.",
+        "Update to the fixed release on your branch (6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7, or a later release on that branch) and vite-plus to 1.5.1 or later, then reinstall and restart the dev server.",
+        "Until updated, run the dev server on localhost only (do not use --host or server.host) and block inbound access to its port.",
+        "If a dev server was reachable from an untrusted network, treat files readable by that process and any secrets in its environment as exposed, and rotate them."
+      ],
+      "gaps": "CISA's catalog entry does not say who is exploiting this or how. GitHub's advisory lists the affected ranges; 8.3.8 and 8.2.6 are newer releases on the 8.3 and 8.2 branches.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "kev-catalog"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-140097",
+            "status": "confirmed",
+            "source_ids": [
+              "kev-catalog"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-140097",
+          "listed": true,
+          "date_added": "2026-12-11",
+          "source_ids": [
+            "kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-140097",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "GitHub (CNA, CVE record)",
+          "source_ids": [
+            "vite-cve"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-140097",
+          "probability": 0.0233,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "vite-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "vite-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "label": "Vite advisory GHSA-p4f5-76q4-ffq7",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cves"
+          ]
+        },
+        {
+          "id": "vite-cve",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+          "label": "NVD: CVE-2026-140097",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "cves",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "kev",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "vite-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-140097",
+          "label": "FIRST EPSS for CVE-2026-140097",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
     {
       "audience": "applications_and_servers",
       "kind": "vulnerability",
@@ -945,16 +1152,43 @@
       "kind": "vulnerability",
       "verification": "verified",
       "fix_status": "available",
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-95856",
+          "probability": 0.0126,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "circle-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-95857",
+          "probability": 0.00759,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "circle-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-95858",
+          "probability": 0.0034,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "circle-epss"
+          ]
+        }
+      ],
       "id": "circleci-mcp-server-95856",
       "product": "CircleCI MCP server (@circleci/mcp-server-circleci)",
       "priority": "act_soon",
       "action_type": "update",
-      "priority_reason": "CVE-2026-95856 is a critical command injection in the CircleCI MCP server's test-run tool; in the documented shared-token remote setup an unauthenticated network client can reach it. Version 0.16.1 fixes it and no exploitation is documented.",
+      "priority_reason": "Three CircleCI MCP server flaws are fixed by 0.19.2: CVE-2026-95856 is a critical command injection, CVE-2026-95857 an arbitrary file write (CVSS 3.1 8.8) and CVE-2026-95858 an unauthenticated-access bypass in the shared-token remote setup (CVSS 4.0 9.0). No exploitation is documented.",
       "cves": [
-        "CVE-2026-95856"
+        "CVE-2026-95856",
+        "CVE-2026-95857",
+        "CVE-2026-95858"
       ],
-      "affected": "@circleci/mcp-server-circleci versions before 0.16.1. Reachable without credentials in the 'shared token (interim)' remote deployment mode; in other modes a caller of the tool can reach it.",
+      "affected": "@circleci/mcp-server-circleci before 0.19.2: CVE-2026-95856 before 0.16.1 (reachable without credentials in the 'shared token' remote mode); CVE-2026-95857 before 0.19.1 (any user of the server); CVE-2026-95858 from 0.16.1 through 0.19.1 (shared-token remote mode, REQUIRE_REQUEST_TOKEN=false).",
       "fixes": [
         {
           "component": "@circleci/mcp-server-circleci",
@@ -967,16 +1201,40 @@
           "source_ids": [
             "circle-ghsa"
           ]
+        },
+        {
+          "component": "@circleci/mcp-server-circleci",
+          "version": "0.19.1",
+          "platform": "npm",
+          "branch": null,
+          "cves": [
+            "CVE-2026-95857"
+          ],
+          "source_ids": [
+            "circle-ghsa-95857"
+          ]
+        },
+        {
+          "component": "@circleci/mcp-server-circleci",
+          "version": "0.19.2",
+          "platform": "npm",
+          "branch": null,
+          "cves": [
+            "CVE-2026-95858"
+          ],
+          "source_ids": [
+            "circle-ghsa-95858"
+          ]
         }
       ],
-      "summary": "The run_evaluation_tests tool in the CircleCI MCP server builds a pipeline configuration from caller-supplied file names without quoting them, so crafted input runs shell commands inside the CircleCI job, with the server's CircleCI token and the secrets bound to that pipeline. GitHub rates the advisory critical. The fix limits file names to safe characters, quotes them, and makes request tokens required by default.",
-      "action": "Update the CircleCI MCP server to 0.16.1. If you run it as a shared remote service, do not expose it to untrusted networks and rotate the CircleCI token it uses.",
+      "summary": "The run_evaluation_tests tool builds a pipeline configuration from caller-supplied file names without quoting them, so crafted input runs shell commands inside the CircleCI job with the server's token and the pipeline's secrets (CVE-2026-95856, fixed in 0.16.1). Two newer advisories add that the get_build_failure_logs and download_usage_api_data tools write files to caller-chosen paths (CVE-2026-95857, fixed in 0.19.1), and that the Host/Origin check added in 0.17.0 does not stop non-browser clients from reaching an unauthenticated shared-token remote server (CVE-2026-95858, fixed in 0.19.2). In 0.19.2 the remote transport refuses to start with request tokens off on a non-loopback address unless an operator opts in. GitHub rates the first critical, the second high and the third critical.",
+      "action": "Update the CircleCI MCP server to 0.19.2 or later, which includes the earlier 0.16.1 and 0.19.1 fixes. If you run it as a shared remote service, do not expose it to untrusted networks and rotate the CircleCI token it uses.",
       "steps": [
-        "Update @circleci/mcp-server-circleci to 0.16.1.",
-        "If you ran a shared-token remote deployment, restrict who can reach it and rotate the CircleCI token and any secrets in contexts the server's pipelines use.",
-        "Review recent pipelines started by the server for unexpected commands."
+        "Update @circleci/mcp-server-circleci to 0.19.2 or later.",
+        "If you ran a shared-token remote deployment (REQUIRE_REQUEST_TOKEN=false), restrict who can reach it, prefer per-request tokens, and rotate the CircleCI token and any secrets in contexts the server's pipelines use.",
+        "Review recent pipelines started by the server for unexpected commands, and the server host for unexpected files written by the log and usage-data tools."
       ],
-      "gaps": "The GitHub advisory gives no CVSS score; the 9.5 figure in a social post was not confirmed by a source read. No exploitation was found.",
+      "gaps": "The GitHub advisory for CVE-2026-95856 gives no CVSS score; the 9.5 figure in a social post was not confirmed by a source read. 0.21.0 is the newest npm release; no later security advisory was found. No exploitation was found.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -989,16 +1247,51 @@
           "source_ids": [
             "circle-kev"
           ]
+        },
+        {
+          "cve": "CVE-2026-95857",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "circle-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-95858",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "circle-kev"
+          ]
         }
       ],
-      "cvss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-95857",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "GitHub (advisory)",
+          "source_ids": [
+            "circle-ghsa-95857"
+          ]
+        },
+        {
+          "cve": "CVE-2026-95858",
+          "score": 9.0,
+          "version": "4.0",
+          "authority": "GitHub (advisory)",
+          "source_ids": [
+            "circle-ghsa-95858"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "circle-ghsa",
           "kind": "vendor_advisory",
           "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-m9x7-h9px-p447",
           "label": "CircleCI MCP server advisory GHSA-m9x7-h9px-p447",
-          "checked_at": "2026-12-11T12:40:05Z",
+          "checked_at": "2026-12-12T09:41:37Z",
           "supports": [
             "summary",
             "affected",
@@ -1012,9 +1305,50 @@
           "kind": "government_alert",
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "label": "CISA Known Exploited Vulnerabilities catalog",
-          "checked_at": "2026-12-11T12:40:05Z",
+          "checked_at": "2026-12-12T09:41:37Z",
           "supports": [
             "kev"
+          ]
+        },
+        {
+          "id": "circle-ghsa-95857",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-4pxc-9x5p-39fc",
+          "label": "CircleCI MCP server advisory GHSA-4pxc-9x5p-39fc (CVE-2026-95857)",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "cves",
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "circle-ghsa-95858",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4",
+          "label": "CircleCI MCP server advisory GHSA-xv5j-cwgj-22r4 (CVE-2026-95858)",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "cves",
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "circle-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-95858",
+          "label": "FIRST EPSS for the three CircleCI MCP server CVEs",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
@@ -1980,11 +2314,13 @@
       "product": "Microsoft QUIC (MsQuic): Windows, .NET runtime and MsQuic NuGet packages",
       "priority": "act_soon",
       "action_type": "update",
-      "priority_reason": "CVE-2026-135352 (CVSS 3.1 9.8) is a pre-authentication use-after-free in Microsoft QUIC that can give code execution over the network from one crafted packet. Fixes shipped December 8-11. No exploitation or KEV listing was found, and EPSS is low (0.025).",
+      "priority_reason": "CVE-2026-135352 (CVSS 3.1 9.8) is a pre-authentication use-after-free in Microsoft QUIC that can give code execution over the network from one crafted packet, and a second use-after-free, CVE-2026-139922 (8.1), was fixed in the same releases. Fixes shipped December 8-11. No exploitation or KEV listing was found for any of the three, and EPSS is low (at most 0.025).",
       "cves": [
-        "CVE-2026-135352"
+        "CVE-2026-135352",
+        "CVE-2026-139922",
+        "CVE-2026-122187"
       ],
-      "affected": "Services that accept QUIC (HTTP/3, SMB over QUIC and similar) on Windows, .NET 10.0.0 before 10.0.16 and 11.0 preview before 11.0.1, and apps bundling Microsoft.Native.Quic.MsQuic (OpenSSL or Schannel) NuGet packages before 2.5.14 / 2.6.5. Visual Studio builds before the fixed versions in the CVE record are also listed.",
+      "affected": "Services that accept QUIC (HTTP/3, SMB over QUIC and similar) on Windows, .NET 10.0.0 before 10.0.16 and 11.0 preview before 11.0.1, and apps bundling Microsoft.Native.Quic.MsQuic (OpenSSL or Schannel) NuGet packages before 2.5.14 / 2.6.5. Visual Studio builds before the fixed versions in the CVE record are also listed. CVE-2026-139922 affects .NET 10.0.0 through 10.0.15 and 11.0.0 on Windows and MsQuic NuGet packages before 2.5.14 and 2.6.0-rc up to before 2.6.5. CVE-2026-122187 (improper certificate validation, spoofing) affects msquic.openssl on Linux before 2.6.1.",
       "fixes": [
         {
           "component": "Microsoft.Native.Quic.MsQuic.OpenSSL and .Schannel NuGet packages",
@@ -1992,10 +2328,12 @@
           "platform": "nuget",
           "branch": null,
           "cves": [
-            "CVE-2026-135352"
+            "CVE-2026-135352",
+            "CVE-2026-139922"
           ],
           "source_ids": [
-            "msquic-ghsa"
+            "msquic-ghsa",
+            "msquic-ghsa-139922"
           ]
         },
         {
@@ -2004,22 +2342,36 @@
           "platform": "dotnet",
           "branch": null,
           "cves": [
-            "CVE-2026-135352"
+            "CVE-2026-135352",
+            "CVE-2026-139922"
           ],
           "source_ids": [
-            "cve-msquic"
+            "cve-msquic",
+            "dotnet-ghsa-139922"
+          ]
+        },
+        {
+          "component": "Microsoft.Native.Quic.MsQuic.OpenSSL NuGet package (Linux)",
+          "version": "2.6.1 or later",
+          "platform": "nuget",
+          "branch": null,
+          "cves": [
+            "CVE-2026-122187"
+          ],
+          "source_ids": [
+            "cve-122187"
           ]
         }
       ],
-      "summary": "A use-after-free in the way MsQuic handles NEW_CONNECTION_ID frames lets an unauthenticated network attacker run code on a service that accepts QUIC. Microsoft's CVE record lists fixed Windows, .NET and Visual Studio builds, and the MsQuic project published patched NuGet packages on December 8.",
-      "action": "Update Windows with the December 2026 cumulative update, update .NET to 10.0.16 or 11.0.1 and redeploy self-contained apps, and update any app that bundles the MsQuic NuGet package to 2.5.14 or 2.6.5. If you cannot patch yet, block or disable inbound QUIC (UDP 443 and other QUIC ports) on exposed servers.",
+      "summary": "A use-after-free in the way MsQuic handles NEW_CONNECTION_ID frames (CVE-2026-135352) lets an unauthenticated network attacker run code on a service that accepts QUIC. A second use-after-free in receive-path handling during path updates (CVE-2026-139922, CVSS 3.1 8.1, high attack complexity) is fixed in the same MsQuic releases (2.5.14, 2.6.5) and .NET runtimes (10.0.16, 11.0.1); the MsQuic project's advisory calls it a denial of service while Microsoft rates it remote code execution. A third flaw, CVE-2026-122187, is improper certificate validation in MsQuic's OpenSSL build on Linux that allows spoofing (CVSS 3.1 7.4); Microsoft's record lists versions before 2.6.1 as affected. Microsoft's CVE record lists fixed Windows, .NET and Visual Studio builds, and the MsQuic project published patched NuGet packages on December 8.",
+      "action": "Update Windows with the December 2026 cumulative update, update .NET to 10.0.16 or 11.0.1 and redeploy self-contained apps, and update any app that bundles the MsQuic NuGet package to 2.5.14 or 2.6.5 (or later); on Linux, use MsQuic OpenSSL 2.6.5 or later. If you cannot patch yet, block or disable inbound QUIC (UDP 443 and other QUIC ports) on exposed servers.",
       "steps": [
         "List servers and apps that accept QUIC: HTTP/3 on IIS or Kestrel, SMB over QUIC, and apps that reference Microsoft.Native.Quic.MsQuic.*.",
         "Install the December 2026 Windows updates and the fixed .NET runtime.",
         "Update bundled MsQuic NuGet packages to 2.5.14 or 2.6.5 and redeploy.",
         "Until patched, restrict inbound UDP QUIC ports to trusted networks."
       ],
-      "gaps": "Microsoft's MSRC page could not be read here; Windows build numbers come from the CVE record and were not matched to individual KBs. No exploitation was found.",
+      "gaps": "Microsoft's MSRC page could not be read here; Windows build numbers come from the CVE record and were not matched to individual KBs. No exploitation was found. For CVE-2026-122187 the fixed 2.5-line release is not stated in the records read; use 2.6.5 or later. Microsoft's own CVE-2026-139922 text is brief; its Windows KB numbers were not matched.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -2027,6 +2379,22 @@
       "kev": [
         {
           "cve": "CVE-2026-135352",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kev-check"
+          ]
+        },
+        {
+          "cve": "CVE-2026-139922",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kev-check"
+          ]
+        },
+        {
+          "cve": "CVE-2026-122187",
           "listed": false,
           "date_added": null,
           "source_ids": [
@@ -2043,6 +2411,24 @@
           "source_ids": [
             "cve-msquic"
           ]
+        },
+        {
+          "cve": "CVE-2026-139922",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "GitHub (advisory, from Microsoft)",
+          "source_ids": [
+            "msquic-ghsa-139922"
+          ]
+        },
+        {
+          "cve": "CVE-2026-122187",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "Microsoft (CNA, via NVD)",
+          "source_ids": [
+            "cve-122187"
+          ]
         }
       ],
       "epss": [
@@ -2052,6 +2438,22 @@
           "score_date": "2026-12-11",
           "source_ids": [
             "first-epss-msquic"
+          ]
+        },
+        {
+          "cve": "CVE-2026-139922",
+          "probability": 0.01393,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "first-epss-139922"
+          ]
+        },
+        {
+          "cve": "CVE-2026-122187",
+          "probability": 0.00666,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "first-epss-122187"
           ]
         }
       ],
@@ -2088,8 +2490,8 @@
           "id": "kev-check",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-          "label": "CISA KEV catalog (not listed at check time)",
-          "checked_at": "2026-12-12T00:21:43Z",
+          "label": "CISA KEV catalog (none of the three CVEs listed at check time)",
+          "checked_at": "2026-12-12T09:41:37Z",
           "supports": [
             "kev"
           ]
@@ -2112,6 +2514,69 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "msquic-ghsa-139922",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/microsoft/msquic/security/advisories/GHSA-cq3q-3qc2-2cpx",
+          "label": "MsQuic advisory GHSA-cq3q-3qc2-2cpx (CVE-2026-139922)",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "cves",
+            "affected",
+            "fixes",
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "dotnet-ghsa-139922",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/dotnet/runtime/security/advisories/GHSA-g8h8-gjm6-rcx9",
+          "label": "dotnet/runtime advisory GHSA-g8h8-gjm6-rcx9 (CVE-2026-139922)",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "cves",
+            "affected",
+            "fixes",
+            "cvss",
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-122187",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122187",
+          "label": "NVD: CVE-2026-122187",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "cves",
+            "affected",
+            "fixes",
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "first-epss-139922",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-139922",
+          "label": "FIRST EPSS for CVE-2026-139922",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "first-epss-122187",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-122187",
+          "label": "FIRST EPSS for CVE-2026-122187",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
@@ -2185,17 +2650,28 @@
       "product": "Convex local backend (npm convex, anonymous mode)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "monitor",
-      "action_type": "investigate",
-      "priority_reason": "A GitHub advisory says a malicious website can run code on a developer's computer when the Convex dev server runs in anonymous mode, an incomplete fix for an earlier advisory. A post says it is fixed in convex 1.48.0. Only developer machines are exposed.",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "GitHub rates two linked convex advisories High: a malicious website can run code on a developer's computer while 'npx convex dev' runs in anonymous mode, and convex 1.48.0 fixes both. Only developer machines are exposed and no exploitation is reported.",
       "cves": [],
-      "affected": "Per a post: the npm convex package 1.41.0 through 1.47.0 when 'npx convex dev' runs without an account (anonymous mode). The advisory text was not read in full.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. GitHub advisory GHSA-qw8j-4xj7-6f28 is titled 'Malicious websites can cause remote code execution on the developer's computer when using Convex anonymous mode', and calls it an incomplete fix for GHSA-p8mc-r577-q897. A December 11 post says convex 1.48.0 closes the remaining hole. No CVE was seen.",
-      "action": "If you use Convex in anonymous mode, update the npm convex package to 1.48.0 or later and confirm the version against the advisory. Prefer a signed-in project over anonymous mode until you have updated.",
-      "gaps": "The advisory body, severity and fixed version were not read; the fixed version comes from one post. No CVE found. No exploitation reported.",
+      "affected": "npm convex 1.22.0 through 1.47.0 when 'npx convex dev' runs in anonymous mode (including agent mode). Convex cloud, self-hosted and signed-in local deployments are not affected.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "convex",
+          "version": "1.48.0",
+          "platform": "npm",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "cx-ghsa"
+          ]
+        }
+      ],
+      "summary": "In anonymous mode, the local server that 'npx convex dev' starts handed out the deployment's admin key to web pages. Versions 1.22.0 to 1.40.0 allowed any website to read it (GHSA-p8mc-r577-q897); 1.41.0 partly fixed that, and 1.41.0 to 1.47.0 stayed exposed to DNS rebinding (GHSA-qw8j-4xj7-6f28). With the key, a malicious page can deploy code to the local deployment and run it as the developer. GitHub rates both High. No CVE has been assigned.",
+      "action": "Update the npm convex package to 1.48.0 or later and restart 'npx convex dev'. Until then, avoid anonymous mode and sign in to a Convex account instead.",
+      "gaps": "No CVE has been assigned. No exploitation reported.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -2215,10 +2691,26 @@
           "id": "cx-ghsa",
           "kind": "vendor_advisory",
           "url": "https://github.com/convex/convex-backend/security/advisories/GHSA-qw8j-4xj7-6f28",
-          "label": "GitHub advisory GHSA-qw8j-4xj7-6f28 (Convex anonymous mode)",
-          "checked_at": "2026-12-12T02:17:25Z",
+          "label": "Convex advisory GHSA-qw8j-4xj7-6f28 (DNS rebinding)",
+          "checked_at": "2026-12-12T09:41:37Z",
           "supports": [
-            "summary"
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "cx-ghsa-earlier",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/convex/convex-backend/security/advisories/GHSA-p8mc-r577-q897",
+          "label": "Convex advisory GHSA-p8mc-r577-q897 (earlier cross-origin exposure)",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
           ]
         },
         {
@@ -2233,6 +2725,11 @@
             "action"
           ]
         }
+      ],
+      "steps": [
+        "Check the convex version in each project that uses 'npx convex dev' without an account (including agent mode).",
+        "Update convex to 1.48.0 or later and restart 'npx convex dev'.",
+        "Until updated, sign in to a Convex account instead of using anonymous mode."
       ]
     },
     {
@@ -2240,17 +2737,28 @@
       "product": "@convex-dev/auth (npm, Convex Auth library)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "monitor",
-      "action_type": "investigate",
-      "priority_reason": "A GitHub advisory rated Critical (CVSS 9.3, per posts) says account takeover is possible through brute-forcing email or phone verification codes in @convex-dev/auth. Posts say 0.0.98 fixes it. No exploitation is reported.",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "GitHub rates GHSA-hmvv-g278-4x95 Critical (CVSS 4.0 9.3): apps using email or phone verification codes with @convex-dev/auth can lose user accounts to a brute-force attack, and 0.0.98 fixes it. Convex says it knows of no exploitation.",
       "cves": [],
-      "affected": "Per posts: @convex-dev/auth 0.0.25 through 0.0.97, in apps that sign users in with emailed or texted verification codes.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. GitHub advisory GHSA-hmvv-g278-4x95 is titled 'Convex-dev/auth: Account takeover via verification-code brute force'. Posts on December 12 rate it 9.3 and say version 0.0.98 patches it. No CVE was seen.",
-      "action": "If your app uses @convex-dev/auth, check your installed version against the advisory and update to the fixed release (posts say 0.0.98). Until then, consider disabling code-based sign-in methods and review recent sign-ins for accounts you do not recognize.",
-      "gaps": "The advisory body was not read; the affected range, score and fixed version come from posts and the advisory title. No CVE found. No exploitation reported.",
+      "affected": "npm @convex-dev/auth 0.0.25 up to the fix, in apps that use email or phone verification codes (OTP sign-in, or the verify or reset option of the Password provider). Not affected: apps using only OAuth, OIDC, Anonymous, or Password without verify and reset, and @convex-dev/auth 2.0.0-alpha.1 and later.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "@convex-dev/auth",
+          "version": "0.0.98",
+          "platform": "npm",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "cda-ghsa"
+          ]
+        }
+      ],
+      "summary": "An authentication weakness in @convex-dev/auth's email and phone verification codes lets an unauthenticated attacker sign in as another user of the app by brute force, giving full access to that user's data. Convex has withheld the details for 30 days. The fix first shipped in 0.0.97, which was published without its build output and cannot be installed; 0.0.98 has the same fix. Convex says it knows of no exploitation. No CVE has been assigned.",
+      "action": "Update @convex-dev/auth to 0.0.98 or later and redeploy, even if you think your configuration is not exploitable. Then check function-call volume and sign-in logs for a spike in auth:signIn calls and failed attempts.",
+      "gaps": "The advisory's affected range is inconsistent (the API lists below 0.0.98; the text says 0.0.25 to 0.0.96 and below 0.0.97); the advisory tells everyone to move to 0.0.98 or later. Technical details are withheld by the vendor for 30 days. No CVE has been assigned.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -2271,9 +2779,13 @@
           "kind": "vendor_advisory",
           "url": "https://github.com/advisories/GHSA-hmvv-g278-4x95",
           "label": "GitHub advisory GHSA-hmvv-g278-4x95 (@convex-dev/auth)",
-          "checked_at": "2026-12-12T04:16:20Z",
+          "checked_at": "2026-12-12T09:41:37Z",
           "supports": [
-            "summary"
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
           ]
         },
         {
@@ -2295,6 +2807,67 @@
           "checked_at": "2026-12-12T04:16:20Z",
           "supports": [
             "affected"
+          ]
+        }
+      ],
+      "steps": [
+        "Check whether your app uses email or phone verification codes (OTP sign-in, or the verify or reset option of the Password provider).",
+        "Upgrade @convex-dev/auth to 0.0.98 or later and redeploy; Convex says the update has no breaking changes.",
+        "Review function call volume and sign-in logs for an unusual spike in auth:signIn calls and failed sign-in attempts."
+      ]
+    },
+    {
+      "id": "convex-helpers-cursor-range-bypass",
+      "product": "convex-helpers (npm): stream and paginator helpers",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "GitHub rates GHSA-g5c8-w9fp-h5vm High (CVSS 4.0 8.8): a client-supplied pagination cursor can step outside the index range a Convex query was meant to enforce, exposing other users' rows, and 0.1.127 fixes it. No exploitation is reported.",
+      "cves": [],
+      "affected": "npm convex-helpers 0.1.64 up to before 0.1.127, in apps that call paginate() on the stream helper (convex-helpers/server/stream) or the paginator helper (convex-helpers/server/pagination) with a client-supplied cursor.",
+      "fixes": [
+        {
+          "component": "convex-helpers",
+          "version": "0.1.127",
+          "platform": "npm",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "ch-ghsa"
+          ]
+        }
+      ],
+      "summary": "The stream and paginator helpers in convex-helpers may not check that a cursor from the client falls inside the index range the query declared, so a client can supply a cursor that reads rows outside that range, such as another user's documents. Convex applied a best-effort runtime mitigation on its cloud deployments; self-hosted and local deployments get no mitigation. No CVE has been assigned.",
+      "action": "Update convex-helpers to 0.1.127 or later and redeploy. Convex says the update is the only way to be sure, including on cloud deployments.",
+      "steps": [
+        "Check whether your Convex functions use paginate() from convex-helpers/server/stream or convex-helpers/server/pagination.",
+        "Update convex-helpers to 0.1.127 or later and redeploy.",
+        "On self-hosted or local deployments, note there is no server-side mitigation; the update is the only protection."
+      ],
+      "gaps": "No CVE has been assigned. The advisory says the fix shipped on npm on 2026-10-05 and the advisory was published December 11. No exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ch-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-g5c8-w9fp-h5vm",
+          "label": "GitHub advisory GHSA-g5c8-w9fp-h5vm (convex-helpers)",
+          "checked_at": "2026-12-12T09:41:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
           ]
         }
       ]
