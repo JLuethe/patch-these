@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-11",
   "coverage_end": "2026-12-12",
   "published_at": "2026-12-12T10:26:08Z",
-  "updated_at": "2026-12-12T12:23:43Z",
+  "updated_at": "2026-12-12T14:18:49Z",
   "corrections": [
     {
       "at": "2026-12-12T10:30:22Z",
@@ -19,6 +19,17 @@
       "summary": "Added an early signal on a reported libdbus permission-check bypass (CVE-2026-143951), not yet verified.",
       "item_ids": [
         "libdbus-fakereply-143951"
+      ]
+    },
+    {
+      "at": "2026-12-12T14:18:49Z",
+      "summary": "Added five early signals on already-published CVEs seen in social posts (MongoDB, Airflow FAB provider, nginx, PostgreSQL Anonymizer, GitLab), none verified yet.",
+      "item_ids": [
+        "mongodb-repl-uaf-118383",
+        "airflow-fab-nul-password-120352",
+        "nginx-subrequest-137663",
+        "pg-anonymizer-136494",
+        "gitlab-mr-pipeline-109113"
       ]
     }
   ],
@@ -603,6 +614,477 @@
           "kind": "social_report",
           "url": "https://x.com/Iwancof_ptr/status/2131721164292554828",
           "label": "Researcher's post on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-repl-uaf-118383",
+      "product": "MongoDB Server",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "MongoDB's own CVE record describes a use-after-free reachable without authentication on replica sets, with a possible code-execution outcome. No exploitation is reported and it is not in KEV, so this stays a monitor lead until the fixed release is checked.",
+      "cves": [
+        "CVE-2026-118383"
+      ],
+      "affected": "Per the CVE record: MongoDB Server in several release lines (for example 9.0 before 9.0.7, 8.3 before 8.3.16, 8.0 before 8.0.37).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on December 12 repeat a MongoDB Server use-after-free in the replication component that unauthenticated requests can trigger after a new primary completes catch-up. The CVE record (published November 10) says it can crash the server or, under certain conditions, run code. Posts say MongoDB found it internally and reported no exploitation. The CVE is not in CISA KEV.",
+      "action": "Check whether you run MongoDB replica sets and which version, then look at MongoDB's advisory for the fixed release for your line. Keep database ports off the open internet. Treat this as a lead until you confirm it with MongoDB.",
+      "gaps": "Not checked against the vendor's own advisory or release notes; fixed versions are not confirmed here. The CVE record already existed when the posts appeared, so this is a newly noticed advisory, not advance warning. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-118383",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "mongodb-repl-uaf-118383-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-118383",
+          "probability": 0.00928,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "mongodb-repl-uaf-118383-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-118383",
+        "original_published_at": "2026-11-10T20:23:51Z",
+        "first_seen_at": "2026-12-12T14:18:49Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "mongodb-repl-uaf-118383-cve-118383",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-118383",
+          "label": "CVE-2026-118383 record",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "mongodb-repl-uaf-118383-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "mongodb-repl-uaf-118383-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-118383",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "mongodb-repl-uaf-118383-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/getpokemon7.bsky.social/post/3n4i3dc4frc2i",
+          "label": "Bluesky post repeating the MongoDB advisory",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airflow-fab-nul-password-120352",
+      "product": "Apache Airflow FAB provider (apache-airflow-providers-fab)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "The CVE record from Apache describes an authentication bypass on the Airflow API token endpoint for accounts without a local password. No exploitation is reported and it is not in KEV; confirm the fixed version and exposure of your Airflow API.",
+      "cves": [
+        "CVE-2026-120352"
+      ],
+      "affected": "Per the CVE record: apache-airflow-providers-fab 2.0.0 up to but not including 3.12.0.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on December 12 repeat an Apache advisory (CVE published December 10) that the Airflow FAB provider's token endpoint checked the local password database for every login type, and a password made only of NUL characters could pass for accounts with no local password, so someone who knows a username could get a token. Posts say Apache reports no exploitation. Not in CISA KEV.",
+      "action": "Check whether you run Airflow with the FAB provider and its version, and read Apache's advisory for the fixed provider release. Consider treating tokens issued before an upgrade as live until they expire. Treat this as a lead until confirmed with Apache.",
+      "gaps": "Not checked against the vendor's own advisory or release notes; fixed versions are not confirmed here. The CVE record already existed when the posts appeared, so this is a newly noticed advisory, not advance warning. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-120352",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "airflow-fab-nul-password-120352-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-120352",
+          "probability": 0.00503,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "airflow-fab-nul-password-120352-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-120352",
+        "original_published_at": "2026-12-10T11:40:00Z",
+        "first_seen_at": "2026-12-12T14:18:49Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "airflow-fab-nul-password-120352-cve-120352",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-120352",
+          "label": "CVE-2026-120352 record",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "airflow-fab-nul-password-120352-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "airflow-fab-nul-password-120352-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-120352",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "airflow-fab-nul-password-120352-post",
+          "kind": "social_report",
+          "url": "https://x.com/HashgraphOnline/status/2131750957725937950",
+          "label": "Post on X summarizing the Apache advisory",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nginx-subrequest-137663",
+      "product": "nginx (F5 NGINX Open Source and NGINX Plus)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "F5's CVE record rates the nginx flaw medium (CVSS 5.3 and 6.9 in the record) and it needs particular configuration. No exploitation is reported and it is not in KEV.",
+      "cves": [
+        "CVE-2026-137663"
+      ],
+      "affected": "Per the CVE record: nginx 1.30.0 before 1.30.9 and 1.31.0 before 1.31.11 (older lines also listed), when configured with a feature that issues subrequests such as SSI, mirror, auth_request or addition.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on December 12 repeat F5's December 9 advisory that nginx has several memory flaws. The one in the CVE record involves subrequests made while a request body is being discarded. Posts say a remote request could restart workers or leak a little memory, that most issues need a certain feature turned on, and that no attacks are reported. Not in CISA KEV.",
+      "action": "Check which nginx version you run and whether you use SSI, mirror, auth_request or addition, then read F5's advisory for the fixed release. Treat this as a lead until confirmed with F5.",
+      "gaps": "Not checked against the vendor's own advisory or release notes; fixed versions are not confirmed here. The CVE record already existed when the posts appeared, so this is a newly noticed advisory, not advance warning. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-137663",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "nginx-subrequest-137663-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-137663",
+          "probability": 0.00906,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "nginx-subrequest-137663-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-137663",
+        "original_published_at": "2026-12-09T15:39:23Z",
+        "first_seen_at": "2026-12-12T14:18:49Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "nginx-subrequest-137663-cve-137663",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-137663",
+          "label": "CVE-2026-137663 record",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "nginx-subrequest-137663-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "nginx-subrequest-137663-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-137663",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "nginx-subrequest-137663-post",
+          "kind": "social_report",
+          "url": "https://x.com/0exp_com/status/2131751633570668844",
+          "label": "Post on X summarizing the nginx advisory",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pg-anonymizer-136494",
+      "product": "PostgreSQL Anonymizer extension (Dalibo)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "The CVE records say any database login can run code as a superuser through the extension's functions. No exploitation is reported and it is not in KEV; confirm exposure and the fixed version.",
+      "cves": [
+        "CVE-2026-136494",
+        "CVE-2026-136498"
+      ],
+      "affected": "Per the CVE records: PostgreSQL Anonymizer from 0.10.0 up to but not including 3.4.0.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. A December 12 post repeats two CVE records (published December 11) saying that functions in the PostgreSQL Anonymizer extension, executable by any login role, can be abused to run code as the PostgreSQL superuser who installed it. The post reports a fix in version 3.4.0 and a critical severity score. No exploitation was found. Not in CISA KEV.",
+      "action": "If you use the Anonymizer extension for masking data, check the installed version and the Dalibo release notes for the fixed version. Review which roles can connect to those databases. Treat this as a lead until confirmed with the maintainers.",
+      "gaps": "Not checked against the vendor's own advisory or release notes; fixed versions are not confirmed here. The CVE record already existed when the posts appeared, so this is a newly noticed advisory, not advance warning. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-136494",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "pg-anonymizer-136494-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-136498",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "pg-anonymizer-136494-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-136494",
+        "original_published_at": "2026-12-11T17:09:03Z",
+        "first_seen_at": "2026-12-12T14:18:49Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "pg-anonymizer-136494-cve-136494",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-136494",
+          "label": "CVE-2026-136494 record",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "pg-anonymizer-136494-cve-136498",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-136498",
+          "label": "CVE-2026-136498 record",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "pg-anonymizer-136494-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "pg-anonymizer-136494-post",
+          "kind": "social_report",
+          "url": "https://x.com/superdoccimo/status/2131747134823075933",
+          "label": "Post on X (Japanese) summarizing the two CVEs",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gitlab-mr-pipeline-109113",
+      "product": "GitLab CE/EE",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "GitLab's own CVE record describes protected CI/CD secrets reachable from merge request pipelines by authenticated users. A third party says it has a test of it, but no exploitation is reported and it is not in KEV.",
+      "cves": [
+        "CVE-2026-109113"
+      ],
+      "affected": "Per the CVE record: GitLab from 18.1 before 19.4.12, 19.5 before 19.5.10, and 19.6 before 19.6.3.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Posts on December 12 discuss GitLab's CVE (published December 9): under certain conditions an authenticated user could run code in merge request pipelines with access to secrets and runners reserved for protected branches or tags. One poster says they wrote their own test of it, which is not linked here. No exploitation reports were found. Not in CISA KEV.",
+      "action": "If you self-host GitLab, check your version and GitLab's release notes for the patched release, and review who has Developer access to projects with protected CI/CD variables. Treat this as a lead until confirmed with GitLab.",
+      "gaps": "Not checked against the vendor's own advisory or release notes; fixed versions are not confirmed here. The CVE record already existed when the posts appeared, so this is a newly noticed advisory, not advance warning. No exploitation was found.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-109113",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "gitlab-mr-pipeline-109113-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-109113",
+          "probability": 0.00504,
+          "score_date": "2026-12-11",
+          "source_ids": [
+            "gitlab-mr-pipeline-109113-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-109113",
+        "original_published_at": "2026-12-09T22:04:14Z",
+        "first_seen_at": "2026-12-12T14:18:49Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "gitlab-mr-pipeline-109113-cve-109113",
+          "kind": "vendor_advisory",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-109113",
+          "label": "CVE-2026-109113 record",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "gitlab-mr-pipeline-109113-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "gitlab-mr-pipeline-109113-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-109113",
+          "label": "FIRST EPSS API",
+          "checked_at": "2026-12-12T14:18:49Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "gitlab-mr-pipeline-109113-post",
+          "kind": "social_report",
+          "url": "https://x.com/Excal1burSec/status/2131749738701877749",
+          "label": "Post on X discussing the GitLab CVE",
           "checked_at": null,
           "supports": [
             "summary"
