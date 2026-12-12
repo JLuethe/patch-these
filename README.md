@@ -9,43 +9,22 @@ Verified Act now items are listed first. Read by audience, search for a product 
 **[Website](https://jluethe.github.io/patch-these/)** · **[Choose an Atom feed](https://jluethe.github.io/patch-these/subscribe/)** · **[Latest JSON](https://jluethe.github.io/patch-these/latest.json)** · **[Methodology](METHODOLOGY.md)**
 
 <!-- BEGIN GENERATED EDITION -->
-## Latest edition — 11 December 2026
+## Latest edition — 12 December 2026
 
-[Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-11.md) · [Structured data](data/2026-12-11.json)
+[Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-12.md) · [Structured data](data/2026-12-12.json)
 
-Coverage: 10–11 December 2026. Updated: 12 Dec 2026 · 1:41 AM PST.
-
-### Early signals: not yet verified
-
-- **Not yet verified. Independence unconfirmed. New report. [Apple iOS (sandbox escape named Hotd0g)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-ios-hotd0g-sandbox-escape):** Keep iOS current and install the next Apple update as soon as it ships. Until then, install apps only from the App Store and remove apps you do not use. Treat this as a lead until Apple confirms it. Source: [Bluesky post (apple-adepts) on Hotd0g](https://bsky.app/profile/apple-adepts.bsky.social/post/3n4gq7fpsja25) · [X post (ridvanyagli) summarizing the researcher's disclosure](https://x.com/ridvanyagli/status/2131571684079452649).
+Coverage: 11–12 December 2026. Updated: 12 Dec 2026 · 2:26 AM PST.
 
 ### For everyone
 
-- **[Ledger Bitcoin app before 2.6.0 (Taproot accounts)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-ledger-bitcoin-app-taproot-nonce) — Act now / Mitigate:** If you have sent bitcoin from a Ledger Taproot (bc1p) account on a Bitcoin app older than 2.6.0, update the app to 2.6.0 and move the funds today.
-- **[SiYuan Desktop](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-siyuan-149438) — Act soon / Update:** Update SiYuan Desktop to 3.9.0 and do not import .sy.zip files from untrusted sources.
+No items for this audience in this edition.
 
 ### For app and server owners
 
-- **[Vite dev server (npm vite, vite-plus)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-vite-dev-server-140097) — Act now / Update:** Update Vite to 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7 (or a later release on the same branch), and vite-plus to 1.5.1 or later. Until then, stop exposing the dev server to the network.
-- **[GP Populate Anything (Gravity Wiz) WordPress add-on](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-gp-populate-anything) — Act now / Update:** Update GP Populate Anything to 2.1.84 or later. Paid add-ons only update while the license is active, so check the installed version on each site directly.
-- **[Magnolia DX Core and Magnolia CMS Community Edition](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-magnolia-cms-141170) — Act now / Update:** Update Magnolia to 6.2.78-sp1, 6.3.28-sp1 or 6.4.11-sp1 now, and check internet-facing instances with public forms or registration for signs of compromise.
-- **[Apache Axis 1.x (end of life), SOAP engine embedded in Java applications](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-apache-axis1-90436) — Act now / Replace:** Find every application, appliance and bundled library that still uses Axis 1.x (look for axis-1.4.jar or org.apache.axis packages) and move it to a supported SOAP engine such as Axis2 or a vendor-supported build. Where that cannot happen yet, apply the patch Apache published (commit 41f3b4e) to your own build, restrict network access to the SOAP endpoints, and ask each product vendor whether they bundle Axis 1.
-- **[pgAdmin 4 (server mode with Kerberos)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-pgadmin4) — Act soon / Update:** Upgrade pgAdmin 4 server deployments that use Kerberos to 9.20 or later.
-- **[OpenNMS Horizon and Meridian (Hawtio console)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-opennms-hawtio) — Act soon / Update:** Upgrade to Meridian 2024.3.16, 2025.0.13 or 2026.0.3, or Horizon 37.0.0 or newer, and keep OpenNMS off the public internet.
-- **[Craft CMS (public GraphQL)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-craft-cms) — Act soon / Update:** Update Craft CMS to 4.18.10, 5.12.6 or 6.0.0-beta.4. If you cannot update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.
-- **[Samba (file server and Active Directory domain controller)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-samba-4-25-3) — Act soon / Update:** Update Samba to 4.25.3, 4.24.10 or 4.23.14 (or your distribution's equivalent package). Prioritize Active Directory domain controllers and file servers reachable from many users.
-- **[SolarWinds Web Help Desk](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-solarwinds-whd-2026-4) — Act soon / Update:** Update Web Help Desk to 2026.4. Until then, keep the web console off the internet and limit who can log in.
-- **[CircleCI MCP server (@circleci/mcp-server-circleci)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-circleci-mcp-server-95856) — Act soon / Update:** Update the CircleCI MCP server to 0.19.2 or later, which includes the earlier 0.16.1 and 0.19.1 fixes. If you run it as a shared remote service, do not expose it to untrusted networks and rotate the CircleCI token it uses.
-- **[Dell ObjectScale](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-dell-objectscale-76112) — Act soon / Update:** Update Dell ObjectScale to 4.4.0.2 or later, and restrict network access to its management and API endpoints.
-- **[Gogs (self-hosted Git service)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-gogs-82401) — Act soon / Update:** Update Gogs to 0.14.4. If you cannot, restrict registration and pull request creation to trusted users.
-- **[SiYuan Desktop](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-siyuan-149438) — Act soon / Update:** Update SiYuan Desktop to 3.9.0 and do not import .sy.zip files from untrusted sources.
-- **[XWiki Platform (Panels.EditTranslations panel)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-xwiki-editranslations-149710) — Act soon / Update:** Update XWiki to 16.10.18, 17.10.10, 18.4.1 or a later release on your branch. If you cannot update now, apply the page change described in the advisory or remove the EditTranslations panel.
-- **[Quarkus HTTP security (quarkus-vertx-http) and Red Hat build of Keycloak authorization](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-quarkus-http-security-121840) — Act soon / Update:** Update Red Hat build of Quarkus to 3.40.1.SP1 or 3.33.4.SP4 (or later on the same stream). If you use community Quarkus, watch the Quarkus project's advisories for a matching release; until then use the mitigations below.
-- **[Microsoft QUIC (MsQuic): Windows, .NET runtime and MsQuic NuGet packages](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-msquic-135352) — Act soon / Update:** Update Windows with the December 2026 cumulative update, update .NET to 10.0.16 or 11.0.1 and redeploy self-contained apps, and update any app that bundles the MsQuic NuGet package to 2.5.14 or 2.6.5 (or later); on Linux, use MsQuic OpenSSL 2.6.5 or later. If you cannot patch yet, block or disable inbound QUIC (UDP 443 and other QUIC ports) on exposed servers.
-- **[Convex local backend (npm convex, anonymous mode)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-convex-anonymous-mode-dns-rebinding) — Act soon / Update:** Update the npm convex package to 1.48.0 or later and restart 'npx convex dev'. Until then, avoid anonymous mode and sign in to a Convex account instead.
-- **[@convex-dev/auth (npm, Convex Auth library)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-convex-dev-auth-code-bruteforce) — Act soon / Update:** Update @convex-dev/auth to 0.0.98 or later and redeploy, even if you think your configuration is not exploitable. Then check function-call volume and sign-in logs for a spike in auth:signIn calls and failed attempts.
-- **[convex-helpers (npm): stream and paginator helpers](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-convex-helpers-cursor-range-bypass) — Act soon / Update:** Update convex-helpers to 0.1.127 or later and redeploy. Convex says the update is the only way to be sure, including on cloud deployments.
-- **[Enclave (@enclave-vm/core JavaScript sandbox)](https://jluethe.github.io/patch-these/digests/2026-12-11/#item-enclave-vm-103934) — Monitor / Update:** Update @enclave-vm/core to 2.15.1. Until then, do not run untrusted code in Enclave.
+- **[tedious (Node.js SQL Server driver, npm)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-tedious-sql-injection) — Act soon / Update:** If you use tedious, upgrade to 20.4.2 or later and never build bulk-load column names from user input.
+- **[OpenID Connect Generic Client (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-wordpress-openid-connect-generic) — Act soon / Update:** If your WordPress site uses this plugin, update it to 3.11.7 or later.
+- **[wollomatic socket-proxy (Docker socket proxy)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-wollomatic-socket-proxy) — Act soon / Update:** If you use socket-proxy to limit Docker API access, upgrade to 1.13.0 or later. Until then, treat every client that can create containers as able to reach the host.
+- **[Incus (container and VM manager)](https://jluethe.github.io/patch-these/digests/2026-12-12/#item-incus) — Act soon / Update:** If you run Incus, upgrade to 7.7.0 or later. On the 6.0 LTS branch, apply 6.0.8 when it is released and limit who can create or edit instances until then.
 
 <!-- END GENERATED EDITION -->
 

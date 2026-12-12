@@ -1,0 +1,399 @@
+{
+ "schema_version": 2,
+ "digest_date": "2026-12-12",
+ "coverage_start": "2026-12-11",
+ "coverage_end": "2026-12-12",
+ "published_at": "2026-12-12T10:26:08Z",
+ "updated_at": "2026-12-12T10:26:08Z",
+ "corrections": [],
+ "featured_item_ids": [],
+ "items": [
+  {
+   "id": "tedious-sql-injection",
+   "product": "tedious (Node.js SQL Server driver, npm)",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_soon",
+   "action_type": "update",
+   "fix_status": "available",
+   "priority_reason": "A 9.8-rated SQL injection in the tedious bulk-load API has a fix, and no exploitation is reported.",
+   "cves": [
+    "CVE-2026-150443"
+   ],
+   "affected": "tedious from 1.3.0 before 20.4.2, in applications that build BulkLoad column names from user input.",
+   "fixes": [
+    {
+     "component": "tedious",
+     "version": "20.4.2",
+     "platform": null,
+     "branch": null,
+     "cves": [
+      "CVE-2026-150443"
+     ],
+     "source_ids": [
+      "tedious-release"
+     ]
+    }
+   ],
+   "summary": "CVE-2026-150443: BulkLoad.addColumn() does not escape a closing bracket in a column name, so an application that takes column names from untrusted input lets an attacker end the quoted identifier early and run their own T-SQL with the application's database privileges. The fix shipped in tedious 20.4.2 on November 22 and the CVE record was published December 11. The CVE is not in CISA KEV.",
+   "action": "If you use tedious, upgrade to 20.4.2 or later and never build bulk-load column names from user input.",
+   "gaps": "No EPSS score is available for this CVE yet. The GitHub advisory entry is not yet reviewed by GitHub.",
+   "exploitation": {
+    "status": "unknown",
+    "source_ids": []
+   },
+   "kev": [
+    {
+     "cve": "CVE-2026-150443",
+     "listed": false,
+     "date_added": null,
+     "source_ids": [
+      "tedious-kev"
+     ]
+    }
+   ],
+   "cvss": [
+    {
+     "cve": "CVE-2026-150443",
+     "score": 9.8,
+     "version": "3.1",
+     "authority": null,
+     "source_ids": [
+      "tedious-ghsa"
+     ]
+    }
+   ],
+   "epss": [],
+   "sources": [
+    {
+     "id": "tedious-ghsa",
+     "kind": "cve_record",
+     "url": "https://github.com/advisories/GHSA-w76r-grxx-q5xx",
+     "label": "GitHub advisory GHSA-w76r-grxx-q5xx (CVE-2026-150443)",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "summary",
+      "affected",
+      "cvss",
+      "action"
+     ]
+    },
+    {
+     "id": "tedious-release",
+     "kind": "vendor_advisory",
+     "url": "https://github.com/tediousjs/tedious/releases/tag/v20.4.2",
+     "label": "tedious v20.4.2 release notes",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "fixes",
+      "summary",
+      "action"
+     ]
+    },
+    {
+     "id": "tedious-kev",
+     "kind": "government_alert",
+     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+     "label": "CISA KEV catalog",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "kev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wordpress-openid-connect-generic",
+   "product": "OpenID Connect Generic Client (WordPress plugin)",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_soon",
+   "action_type": "update",
+   "fix_status": "available",
+   "priority_reason": "A 9.8-rated privilege escalation in a WordPress sign-in plugin has a fixed release, and no exploitation is reported.",
+   "cves": [
+    "CVE-2026-143989"
+   ],
+   "affected": "OpenID Connect Generic Client (daggerhart-openid-connect-generic) before 3.11.7.",
+   "fixes": [
+    {
+     "component": "OpenID Connect Generic Client",
+     "version": "3.11.7",
+     "platform": null,
+     "branch": null,
+     "cves": [
+      "CVE-2026-143989"
+     ],
+     "source_ids": [
+      "wpoidc-wporg"
+     ]
+    }
+   ],
+   "summary": "CVE-2026-143989: an incorrect privilege assignment in the OpenID Connect Generic Client plugin allows privilege escalation in versions before 3.11.7. The CVE record, published December 11 by Patchstack, gives no further detail. The plugin directory lists 3.11.7, updated December 4. The CVE is not in CISA KEV.",
+   "action": "If your WordPress site uses this plugin, update it to 3.11.7 or later.",
+   "gaps": "The CVE record does not say what an attacker needs or how the privilege is gained. No EPSS score is available for this CVE yet.",
+   "exploitation": {
+    "status": "unknown",
+    "source_ids": []
+   },
+   "kev": [
+    {
+     "cve": "CVE-2026-143989",
+     "listed": false,
+     "date_added": null,
+     "source_ids": [
+      "wpoidc-kev"
+     ]
+    }
+   ],
+   "cvss": [
+    {
+     "cve": "CVE-2026-143989",
+     "score": 9.8,
+     "version": "3.1",
+     "authority": "Patchstack (CNA)",
+     "source_ids": [
+      "wpoidc-nvd"
+     ]
+    }
+   ],
+   "epss": [],
+   "sources": [
+    {
+     "id": "wpoidc-nvd",
+     "kind": "cve_record",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143989",
+     "label": "CVE-2026-143989 record",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "summary",
+      "affected",
+      "cvss"
+     ]
+    },
+    {
+     "id": "wpoidc-wporg",
+     "kind": "vendor_advisory",
+     "url": "https://wordpress.org/plugins/daggerhart-openid-connect-generic/",
+     "label": "OpenID Connect Generic Client plugin page",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "fixes",
+      "action"
+     ]
+    },
+    {
+     "id": "wpoidc-kev",
+     "kind": "government_alert",
+     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+     "label": "CISA KEV catalog",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "kev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wollomatic-socket-proxy",
+   "product": "wollomatic socket-proxy (Docker socket proxy)",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_soon",
+   "action_type": "update",
+   "fix_status": "available",
+   "priority_reason": "A 9.6-rated bypass of the bind-mount allowlist can expose the Docker host's files to a permitted client, and a fix has been out since August.",
+   "cves": [
+    "CVE-2026-150514"
+   ],
+   "affected": "socket-proxy 1.8.0 through 1.12.3 when the -allowbindmountfrom (SP_ALLOWBINDMOUNTFROM) restriction is relied on.",
+   "fixes": [
+    {
+     "component": "socket-proxy",
+     "version": "1.13.0",
+     "platform": null,
+     "branch": null,
+     "cves": [
+      "CVE-2026-150514"
+     ],
+     "source_ids": [
+      "sockproxy-ghsa"
+     ]
+    }
+   ],
+   "summary": "CVE-2026-150514: the -allowbindmountfrom control did not inspect every request form that can create a host bind mount, so a client allowed to create containers could mount host directories outside the allowlist and read or change host files, which can lead to full compromise of the Docker host. The vendor advisory is dated August 13; the CVE record was published December 12. The CVE is not in CISA KEV.",
+   "action": "If you use socket-proxy to limit Docker API access, upgrade to 1.13.0 or later. Until then, treat every client that can create containers as able to reach the host.",
+   "gaps": "No EPSS score is available for this CVE yet.",
+   "exploitation": {
+    "status": "unknown",
+    "source_ids": []
+   },
+   "kev": [
+    {
+     "cve": "CVE-2026-150514",
+     "listed": false,
+     "date_added": null,
+     "source_ids": [
+      "sockproxy-kev"
+     ]
+    }
+   ],
+   "cvss": [
+    {
+     "cve": "CVE-2026-150514",
+     "score": 9.6,
+     "version": "3.1",
+     "authority": null,
+     "source_ids": [
+      "sockproxy-ghsa"
+     ]
+    }
+   ],
+   "epss": [],
+   "sources": [
+    {
+     "id": "sockproxy-ghsa",
+     "kind": "vendor_advisory",
+     "url": "https://github.com/wollomatic/socket-proxy/security/advisories/GHSA-c7vj-4cqh-8cv9",
+     "label": "socket-proxy advisory GHSA-c7vj-4cqh-8cv9",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "summary",
+      "affected",
+      "fixes",
+      "cvss",
+      "action"
+     ]
+    },
+    {
+     "id": "sockproxy-kev",
+     "kind": "government_alert",
+     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+     "label": "CISA KEV catalog",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "kev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incus",
+   "product": "Incus (container and VM manager)",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_soon",
+   "action_type": "update",
+   "fix_status": "available",
+   "priority_reason": "Two 9.9-rated flaws let a restricted Incus user run code as root on the host; one has a fixed release and no exploitation is reported.",
+   "cves": [
+    "CVE-2026-150314",
+    "CVE-2026-150315"
+   ],
+   "affected": "CVE-2026-150314: Incus before 7.7.0. CVE-2026-150315: the 6.0 LTS branch from 6.0.0 before 6.0.8.",
+   "fixes": [
+    {
+     "component": "Incus",
+     "version": "7.7.0",
+     "platform": null,
+     "branch": "7.x",
+     "cves": [
+      "CVE-2026-150314"
+     ],
+     "source_ids": [
+      "incus-ghsa-env"
+     ]
+    }
+   ],
+   "summary": "CVE-2026-150314: environment variables set through environment.* instance keys or an OCI image's Env reach the privileged container start helper, so a restricted client, a local incus-user user or an image author can run code as root on the host. CVE-2026-150315: on the 6.0 LTS branch, line breaks in some instance configuration values add liblxc hooks that run as unconfined root at container start. Both need low privileges and no user interaction. Neither CVE is in CISA KEV.",
+   "action": "If you run Incus, upgrade to 7.7.0 or later. On the 6.0 LTS branch, apply 6.0.8 when it is released and limit who can create or edit instances until then.",
+   "gaps": "Incus 6.0.8, the fixed release for CVE-2026-150315, is not yet in the project's release list. Other Incus advisories from the same disclosure were not reviewed. No EPSS score is available for either CVE.",
+   "exploitation": {
+    "status": "unknown",
+    "source_ids": []
+   },
+   "kev": [
+    {
+     "cve": "CVE-2026-150314",
+     "listed": false,
+     "date_added": null,
+     "source_ids": [
+      "incus-kev"
+     ]
+    },
+    {
+     "cve": "CVE-2026-150315",
+     "listed": false,
+     "date_added": null,
+     "source_ids": [
+      "incus-kev"
+     ]
+    }
+   ],
+   "cvss": [
+    {
+     "cve": "CVE-2026-150314",
+     "score": 9.9,
+     "version": "3.1",
+     "authority": null,
+     "source_ids": [
+      "incus-ghsa-env"
+     ]
+    },
+    {
+     "cve": "CVE-2026-150315",
+     "score": 9.9,
+     "version": "3.1",
+     "authority": null,
+     "source_ids": [
+      "incus-ghsa-lts"
+     ]
+    }
+   ],
+   "epss": [],
+   "sources": [
+    {
+     "id": "incus-ghsa-env",
+     "kind": "vendor_advisory",
+     "url": "https://github.com/lxc/incus/security/advisories/GHSA-hw96-p258-g4jg",
+     "label": "Incus advisory GHSA-hw96-p258-g4jg",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "summary",
+      "affected",
+      "fixes",
+      "cvss",
+      "action"
+     ]
+    },
+    {
+     "id": "incus-ghsa-lts",
+     "kind": "vendor_advisory",
+     "url": "https://github.com/lxc/incus/security/advisories/GHSA-58vc-fxv9-grp7",
+     "label": "Incus advisory GHSA-58vc-fxv9-grp7",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "summary",
+      "affected",
+      "cvss",
+      "action"
+     ]
+    },
+    {
+     "id": "incus-kev",
+     "kind": "government_alert",
+     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+     "label": "CISA KEV catalog",
+     "checked_at": "2026-12-12T10:26:08Z",
+     "supports": [
+      "kev"
+     ]
+    }
+   ]
+  }
+ ]
+}
