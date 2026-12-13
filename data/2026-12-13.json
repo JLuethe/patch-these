@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-12",
   "coverage_end": "2026-12-13",
   "published_at": "2026-12-13T14:19:15Z",
-  "updated_at": "2026-12-13T20:23:00Z",
+  "updated_at": "2026-12-13T22:19:56Z",
   "corrections": [
     {
       "at": "2026-12-13T16:20:06Z",
@@ -28,6 +28,14 @@
         "locateandfilter-wp-116625",
         "dlink-dir820l-151066-151073",
         "wavlink-wn570-150421"
+      ]
+    },
+    {
+      "at": "2026-12-13T22:19:56Z",
+      "summary": "Added two early signals seen in social posts, not yet verified: an exploitation attempt against Ivanti ITSM and a supply-chain campaign targeting AI coding agents.",
+      "item_ids": [
+        "ivanti-itsm-126124",
+        "ai-hulud-agent-config-worm"
       ]
     }
   ],
@@ -601,6 +609,169 @@
           "url": "https://bsky.app/profile/kelvinsecteam.bsky.social/post/3n4kwsr2zik2b",
           "label": "Bluesky post (December 13) on the WAVLINK flaw",
           "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ivanti-itsm-126124",
+      "product": "Ivanti IT Service Management (ITSM), including on-premises",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A security firm saw an exploitation attempt against an Ivanti ITSM honeypot one day after Ivanti disclosed a maximum-severity unauthenticated code execution flaw. The firm has not yet said which flaw the attempt targeted, so this stays an unverified lead.",
+      "cves": [
+        "CVE-2026-126124",
+        "CVE-2026-12744",
+        "CVE-2026-12745"
+      ],
+      "affected": "Per the reports: Ivanti ITSM including on-premises deployments. Ivanti's December 2026 update covers CVE-2026-126124 (CVSS 10.0, insecure deserialization, no login needed).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Not yet verified. Previdian reported on December 9 that its honeypot network captured an exploitation attempt against Ivanti ITSM: a request carrying a .NET deserialization payload meant to run Windows commands and call out to an outside server. This came a day after Ivanti disclosed CVE-2026-126124 (CVSS 10.0, unauthenticated remote code execution) and said it knew of no exploitation. Previdian says it cannot tell whether the attempt targeted this flaw or two earlier Ivanti ITSM flaws patched in September (CVE-2026-12744 and CVE-2026-12745, both CVSS 9.8), and it has not listed any of the three as known exploited. A December 13 X post repeats the claim. Not in CISA KEV.",
+      "action": "If you run Ivanti ITSM on premises, confirm from Ivanti's advisory that the December and September security updates are installed, and review ITSM servers for unexpected command-shell activity, unusual outbound connections and deserialization errors in the application logs. Treat this as a lead until Ivanti or CISA confirms which flaw is being attacked.",
+      "gaps": "One honeypot observation; which CVE was targeted is not established. The fixed versions and Ivanti's own advisory were not checked here, and the payload is withheld by the researcher. No in-the-wild compromise of a customer has been reported.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "ivanti-itsm-126124-previdian"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-126124",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ivanti-itsm-126124-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-12744",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ivanti-itsm-126124-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-12745",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "ivanti-itsm-126124-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://blog.previdian.com/ivanti-itsm-exploitation-attempts/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-13T22:19:56Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "ivanti-itsm-126124-previdian",
+          "kind": "researcher_report",
+          "url": "https://blog.previdian.com/ivanti-itsm-exploitation-attempts/",
+          "label": "Previdian: Ivanti ITSM Exploitation Attempts: CVE-2026-126124 (December 9, 2026)",
+          "checked_at": "2026-12-13T22:19:56Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "affected"
+          ]
+        },
+        {
+          "id": "ivanti-itsm-126124-news",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/",
+          "label": "BleepingComputer: Ivanti warns of max-severity ITSM remote code execution flaw",
+          "checked_at": "2026-12-13T22:19:56Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "ivanti-itsm-126124-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV catalog (local snapshot)",
+          "checked_at": "2026-12-13T22:19:56Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "ivanti-itsm-126124-post",
+          "kind": "social_report",
+          "url": "https://x.com/threatroundup/status/2132219360588554561",
+          "label": "X post repeating the Previdian honeypot report",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-hulud-agent-config-worm",
+      "product": "GitHub repositories and developer machines using Claude Code, Gemini CLI, Cursor or VS Code (\"AI Hulud\" Shai-Hulud variant)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A researcher reports a live campaign using stolen GitHub tokens to plant files that make AI coding agents run a credential stealer when a repository is opened, and says it was still spreading on December 10.",
+      "cves": [],
+      "affected": "Per AIR Research Lab: about 385 repositories across about 50 hijacked GitHub accounts, as of December 10, 2026. Anyone who opens an affected repository with an AI coding agent or VS Code is exposed.",
+      "fix_status": "not_applicable",
+      "fixes": [],
+      "summary": "Not yet verified. AIR Research Lab reports a new variant of the Shai-Hulud worm, which it calls AI Hulud, that targets AI coding agents instead of developers. Using stolen GitHub tokens, it says the actor added agent configuration files for Claude Code, Gemini CLI, Cursor and VS Code, plus a large script, to repositories its victims already own, so the agent runs a credential stealer when the folder is opened. AIR says 345 repositories were hit in 44 minutes on December 7, about 385 carry the files, and all but three planted repositories still did on December 10. Risky Bulletin's Catalin Cimpanu shared the report on December 13. No platform or vendor confirmation was found.",
+      "action": "If you own GitHub repositories or tokens that may have been exposed, look in them for agent configuration files and setup scripts you did not add (Claude, Gemini and Cursor settings, a .github setup script, unfamiliar workflows or Actions), and do not open unreviewed repositories with an AI agent. If you find any, treat the machine and its tokens as compromised and replace GitHub tokens and other credentials from a clean device. Treat this as a lead until GitHub or another party confirms it.",
+      "gaps": "Single vendor report; GitHub's response, the exact victim list and whether other ecosystems are involved were not checked. The earliest date the campaign began is not established.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "ai-hulud-agent-config-worm-air"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.air.security/blog-posts/ai-hulud",
+        "original_published_at": "2026-12-10T00:00:00Z",
+        "first_seen_at": "2026-12-13T22:19:56Z",
+        "detected_via": "mastodon:catchup"
+      },
+      "sources": [
+        {
+          "id": "ai-hulud-agent-config-worm-air",
+          "kind": "researcher_report",
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "label": "AIR Research Lab: AI Hulud, a live campaign targeting AI agents (December 10, 2026)",
+          "checked_at": "2026-12-13T22:19:56Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ai-hulud-agent-config-worm-post",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@campuscodi/117780951850083953",
+          "label": "Mastodon post sharing the AIR report",
+          "checked_at": null,
           "supports": [
             "summary"
           ]
