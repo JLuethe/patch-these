@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-13.md) · [Structured data](data/2026-12-13.json)
 
-Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 6:19 AM PST.
+Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 8:20 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [D-Link E15 mesh extender (firmware 1.20)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-dlink-e15-150724):** If you use a D-Link E15, keep its web interface off the internet and away from untrusted devices on your network, and watch D-Link's support page for a firmware update. Treat this as a lead until D-Link confirms. Source: [VulDB entry for CVE-2026-150724](https://vuldb.com/vuln/457076) · [X post on the D-Link E15 flaw](https://x.com/EmunaEliran/status/2132146606870790176).
 
 ### For everyone
 
@@ -21,7 +25,7 @@ Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 6:19 AM PST.
 
 ### For app and server owners
 
-No items for this audience in this edition.
+- **[Letta (AI agent platform)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-letta-default-postgres-150649) — Act soon / Mitigate:** If you self-host Letta from its compose file, do not expose port 5432: bind it to localhost or a private network, change the database password, and rotate any secrets stored in Letta. Check for a newer release than 0.16.8.
 
 <!-- END GENERATED EDITION -->
 

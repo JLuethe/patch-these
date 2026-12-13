@@ -4,8 +4,17 @@
   "coverage_start": "2026-12-12",
   "coverage_end": "2026-12-13",
   "published_at": "2026-12-13T14:19:15Z",
-  "updated_at": "2026-12-13T14:19:15Z",
-  "corrections": [],
+  "updated_at": "2026-12-13T16:20:06Z",
+  "corrections": [
+    {
+      "at": "2026-12-13T16:20:06Z",
+      "summary": "Added a Letta default-credential exposure (Act soon: do not expose its PostgreSQL port) and an early signal on a D-Link E15 command injection with a reported public exploit (not yet verified).",
+      "item_ids": [
+        "letta-default-postgres-150649",
+        "dlink-e15-150724"
+      ]
+    }
+  ],
   "featured_item_ids": [],
   "items": [
     {
@@ -54,6 +63,113 @@
             "affected",
             "fixes",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "letta-default-postgres-150649",
+      "product": "Letta (AI agent platform)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "A 9.3-rated default-credential exposure lets anyone who can reach port 5432 take over the database; no fixed version is listed and no exploitation is reported.",
+      "cves": [
+        "CVE-2026-150649"
+      ],
+      "affected": "Letta 0.16.8 and earlier, when started from the shipped compose.yaml.",
+      "fixes": [],
+      "summary": "CVE-2026-150649: Letta's compose.yaml publishes the letta_db PostgreSQL superuser on port 5432 with the default login letta/letta. VulnCheck's advisory (December 12, credit to Lasso Security researchers) says a remote, unauthenticated attacker can read and change every tenant's agents, messages and secrets, and run operating system commands through PostgreSQL's COPY FROM PROGRAM. VulnCheck lists CVSS v4 9.3.",
+      "action": "If you self-host Letta from its compose file, do not expose port 5432: bind it to localhost or a private network, change the database password, and rotate any secrets stored in Letta. Check for a newer release than 0.16.8.",
+      "gaps": "No fixed Letta version is named in the advisory. Exploitation was not checked against CISA KEV or EPSS in this run, and none is reported in the advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150649",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "letta-vulncheck"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "letta-vulncheck",
+          "kind": "cve_record",
+          "url": "https://www.vulncheck.com/advisories/letta-through-0.16.8-default-postgresql-superuser-credentials-exposed-via-compose-yaml",
+          "label": "VulnCheck advisory: Letta through 0.16.8 default PostgreSQL superuser credentials (CVE-2026-150649)",
+          "checked_at": "2026-12-13T16:20:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-e15-150724",
+      "product": "D-Link E15 mesh extender (firmware 1.20)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Not yet verified. A public exploit is reported and no fixed firmware is listed, but no exploitation in the wild is reported.",
+      "cves": [
+        "CVE-2026-150724"
+      ],
+      "affected": "Per VulDB: D-Link E15 firmware 1.20.",
+      "fixes": [],
+      "summary": "Not yet verified. On December 13 a social post flagged CVE-2026-150724, a command injection in D-Link E15 1.20: the NTPServer value reaches a shell command in the web server's time-sync function (nf_handle_time). VulDB's entry (rated very critical) says it can be triggered remotely and that an exploit exists. VulDB gives a Meta Temp Score of 8.6; the post cites 9.4. No D-Link advisory or fixed firmware was found.",
+      "action": "If you use a D-Link E15, keep its web interface off the internet and away from untrusted devices on your network, and watch D-Link's support page for a firmware update. Treat this as a lead until D-Link confirms.",
+      "gaps": "No D-Link advisory was found. The CVE record and VulDB entry already existed when the post appeared; the exploit itself was not reviewed and is not described here.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://vuldb.com/vuln/457076",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-13T16:15:00Z",
+        "detected_via": "x:early_disclosure / catchup"
+      },
+      "sources": [
+        {
+          "id": "dlink-e15-vuldb",
+          "kind": "cve_record",
+          "url": "https://vuldb.com/vuln/457076",
+          "label": "VulDB entry for CVE-2026-150724",
+          "checked_at": "2026-12-13T16:20:06Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "dlink-e15-post",
+          "kind": "social_report",
+          "url": "https://x.com/EmunaEliran/status/2132146606870790176",
+          "label": "X post on the D-Link E15 flaw",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
