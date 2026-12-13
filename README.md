@@ -13,20 +13,24 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-13.md) · [Structured data](data/2026-12-13.json)
 
-Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 10:24 AM PST.
+Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 12:23 PM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [D-Link E15 mesh extender (firmware 1.20)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-dlink-e15-150724):** If you use a D-Link E15, keep its web interface off the internet and away from untrusted devices on your network, and watch D-Link's support page for a firmware update. Treat this as a lead until D-Link confirms. Source: [VulDB entry for CVE-2026-150724](https://vuldb.com/vuln/457076) · [X post on the D-Link E15 flaw](https://x.com/EmunaEliran/status/2132146606870790176).
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [WAVLINK WL-WN570HA1-B and WL-WN570HA2 (firmware M\_V260622)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-wavlink-wn570-150421):** If you use one of these WAVLINK extenders, keep its web interface off the internet and away from untrusted devices, and watch WAVLINK's support page for a firmware update. Treat this as a lead until WAVLINK confirms. Source: [VulDB entry for CVE-2026-150421](https://vuldb.com/vuln/456697) · [NVD record for CVE-2026-150421](https://nvd.nist.gov/vuln/detail/CVE-2026-150421).
 
 ### For everyone
 
 - **[Home Assistant (with Music Assistant and ESPHome)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-home-assistant-remote-access-cutoff) — Act soon / Update:** Update Home Assistant to 2026.12.2 or later, and update Music Assistant and ESPHome if you run them. If remote access is already off, Nabu Casa's account page can re-enable it temporarily so you can update remotely.
+- **[D-Link DIR-820L and DIR-820LW routers (end-of-life)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-dlink-dir820l-151066-151073) — Act soon / Replace:** If you still use a DIR-820L or DIR-820LW, replace it with a supported router. Until then, turn off remote (WAN) administration, keep the router's web interface reachable only from trusted devices, and do not expose it to the internet.
 
 ### For app and server owners
 
 - **[Letta (AI agent platform)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-letta-default-postgres-150649) — Act soon / Mitigate:** If you self-host Letta from its compose file, do not expose port 5432: bind it to localhost or a private network, change the database password, and rotate any secrets stored in Letta. Check for a newer release than 0.16.8.
 - **[MapServer (open-source web mapping server)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-mapserver-8-6-7-sqli) — Act soon / Update:** Upgrade internet-facing MapServer to 8.6.7 (7.6 and 8.0 to 8.4 no longer receive security fixes, so move those to 8.6.7 too). Until then, block or restrict access to WFS, WMS and OGC API endpoints that use MSSQL, OGR, Oracle Spatial or PostGIS layers, and use a least-privilege database account for them.
+- **[LocateAndFilter (WordPress plugin, versions up to 1.7.1)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-locateandfilter-wp-116625) — Act soon / Mitigate:** If any WordPress site you run uses LocateAndFilter, deactivate and delete the plugin now, since no fixed version exists. Check the site for unexpected PHP files and new admin users, and rotate the site's database and admin credentials if you find any.
+- **[D-Link DIR-820L and DIR-820LW routers (end-of-life)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-dlink-dir820l-151066-151073) — Act soon / Replace:** If you still use a DIR-820L or DIR-820LW, replace it with a supported router. Until then, turn off remote (WAN) administration, keep the router's web interface reachable only from trusted devices, and do not expose it to the internet.
 
 <!-- END GENERATED EDITION -->
 

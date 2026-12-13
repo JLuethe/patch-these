@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-12",
   "coverage_end": "2026-12-13",
   "published_at": "2026-12-13T14:19:15Z",
-  "updated_at": "2026-12-13T18:24:09Z",
+  "updated_at": "2026-12-13T20:23:00Z",
   "corrections": [
     {
       "at": "2026-12-13T16:20:06Z",
@@ -19,6 +19,15 @@
       "summary": "Added MapServer 8.6.7 security release: six SQL injection fixes, two critical (Act soon: upgrade internet-facing MapServer; no CVE ids yet).",
       "item_ids": [
         "mapserver-8-6-7-sqli"
+      ]
+    },
+    {
+      "at": "2026-12-13T20:23:00Z",
+      "summary": "Added three items: LocateAndFilter WordPress plugin unauthenticated code execution (Act soon: remove the plugin, no fix), end-of-life D-Link DIR-820L/LW router flaws (Act soon: replace), and an early signal on WAVLINK WL-WN570 range extenders.",
+      "item_ids": [
+        "locateandfilter-wp-116625",
+        "dlink-dir820l-151066-151073",
+        "wavlink-wn570-150421"
       ]
     }
   ],
@@ -257,6 +266,341 @@
           "url": "https://x.com/OstorlabSec/status/2132163770206089644",
           "label": "Ostorlab post (December 13) listing a public exploit claim",
           "checked_at": "2026-12-13T18:24:09Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locateandfilter-wp-116625",
+      "product": "LocateAndFilter (WordPress plugin, versions up to 1.7.1)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "An unauthenticated remote code execution flaw affects every version of a plugin that WordPress.org has closed, with no fixed release; exploitation is claimed in a social post but not confirmed by a source we read.",
+      "cves": [
+        "CVE-2026-116625"
+      ],
+      "affected": "All LocateAndFilter versions up to and including 1.7.1.",
+      "fixes": [],
+      "summary": "CVE-2026-116625, published December 10, describes unauthenticated remote code execution in the LocateAndFilter WordPress plugin through 1.7.1: two missing authentication and nonce checks let an unauthenticated visitor reach code that ends up executed on the server. WordPress.org closed the plugin on December 4 pending review, so it cannot be downloaded and no fixed version is listed. A December 13 social post says Patchstack confirmed exploitation; that was not checked against Patchstack itself.",
+      "action": "If any WordPress site you run uses LocateAndFilter, deactivate and delete the plugin now, since no fixed version exists. Check the site for unexpected PHP files and new admin users, and rotate the site's database and admin credentials if you find any.",
+      "gaps": "No fixed version or vendor statement was found. The exploitation claim comes from a social post relaying Patchstack and was not confirmed against Patchstack's own page.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-116625",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "lf-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-116625",
+          "probability": 0.01832,
+          "score_date": "2026-12-13",
+          "source_ids": [
+            "lf-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "lf-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116625",
+          "label": "NVD record for CVE-2026-116625 (LocateAndFilter unauthenticated code execution)",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "lf-wporg",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/locateandfilter/",
+          "label": "WordPress.org plugin page: LocateAndFilter closed December 4, 2026",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "lf-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (CVE-2026-116625 not listed)",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "lf-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-116625",
+          "label": "FIRST EPSS for CVE-2026-116625",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "lf-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/hikosachi.com/post/3n4l6fsk3m22a",
+          "label": "Bluesky post (December 13) relaying a Patchstack exploitation claim",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dir820l-151066-151073",
+      "product": "D-Link DIR-820L and DIR-820LW routers (end-of-life)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "replace",
+      "fix_status": "unavailable",
+      "priority_reason": "Two critical flaws, one an unauthenticated command injection, are published for end-of-life routers D-Link no longer patches; no exploitation is reported.",
+      "cves": [
+        "CVE-2026-151066",
+        "CVE-2026-151073"
+      ],
+      "affected": "DIR-820L rev B1 firmware 2.02B04 through 2.03B01 (CVE-2026-151066, path traversal, CVSS 3.1 9.1) and DIR-820LW rev A1 firmware through 1.01ALB12 (CVE-2026-151073, OS command injection, CVSS 3.1 9.8).",
+      "fixes": [],
+      "summary": "VulnCheck published two flaws in D-Link DIR-820L and DIR-820LW routers on December 13: a path traversal in the web server's upload handlers and an unauthenticated OS command injection in the mydlink dispatcher that runs as root. D-Link lists the DIR-820L/LW as end of life under announcement SAP10264 and says such devices should be retired and replaced, so no firmware fix is expected. No exploitation is reported in the sources read.",
+      "action": "If you still use a DIR-820L or DIR-820LW, replace it with a supported router. Until then, turn off remote (WAN) administration, keep the router's web interface reachable only from trusted devices, and do not expose it to the internet.",
+      "gaps": "D-Link has not published a statement on these two CVE ids; the end-of-life position comes from its older SAP10264 notice. Exploitation was not checked beyond CISA KEV; EPSS had no score yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-151066",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-151073",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "dl-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151066",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "dl-nvd-066"
+          ]
+        },
+        {
+          "cve": "CVE-2026-151073",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "dl-nvd-073"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dl-nvd-066",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151066",
+          "label": "NVD record for CVE-2026-151066 (DIR-820L path traversal, VulnCheck)",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "dl-nvd-073",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073",
+          "label": "NVD record for CVE-2026-151073 (DIR-820LW command injection, VulnCheck)",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "dl-sap",
+          "kind": "vendor_advisory",
+          "url": "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10264",
+          "label": "D-Link SAP10264: DIR-810L/820L/830L/826L/836L end of life, retire and replace",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "dl-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (neither CVE listed)",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "dl-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/vulnfox.ai/post/3n4ku3pj2yf2k",
+          "label": "Bluesky post (December 13) on the D-Link DIR-820L/LW CVEs",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wavlink-wn570-150421",
+      "product": "WAVLINK WL-WN570HA1-B and WL-WN570HA2 (firmware M_V260622)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Not yet verified. A public exploit is reported and the vendor did not respond to the researcher, but no fixed firmware and no exploitation are reported.",
+      "cves": [
+        "CVE-2026-150421"
+      ],
+      "affected": "Per VulDB: WAVLINK WL-WN570HA1-B and WL-WN570HA2, firmware M_V260622.",
+      "fixes": [],
+      "summary": "Not yet verified. CVE-2026-150421, published December 12 from VulDB, describes missing authentication in the login handler (/protocol.csp) of the WAVLINK WL-WN570HA1-B and WL-WN570HA2 range extenders, reachable remotely. VulDB rates it critical (CVSS 3.1 10.0), says a public exploit exists and says WAVLINK did not respond when contacted. No WAVLINK advisory or firmware was found.",
+      "action": "If you use one of these WAVLINK extenders, keep its web interface off the internet and away from untrusted devices, and watch WAVLINK's support page for a firmware update. Treat this as a lead until WAVLINK confirms.",
+      "gaps": "No WAVLINK advisory or fixed firmware was found. The CVE record and VulDB entry already existed when the posts appeared; the exploit was not reviewed and is not described here.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-150421",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "wl-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150421",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "wl-nvd"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-150421",
+          "probability": 0.01008,
+          "score_date": "2026-12-13",
+          "source_ids": [
+            "wl-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://vuldb.com/vuln/456697",
+        "original_published_at": "2026-12-12T17:19:19Z",
+        "first_seen_at": "2026-12-13T18:09:00Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "wl-vuldb",
+          "kind": "cve_record",
+          "url": "https://vuldb.com/vuln/456697",
+          "label": "VulDB entry for CVE-2026-150421",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "wl-nvd",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150421",
+          "label": "NVD record for CVE-2026-150421",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "wl-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (CVE-2026-150421 not listed)",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "wl-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-150421",
+          "label": "FIRST EPSS for CVE-2026-150421",
+          "checked_at": "2026-12-13T20:23:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "wl-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/kelvinsecteam.bsky.social/post/3n4kwsr2zik2b",
+          "label": "Bluesky post (December 13) on the WAVLINK flaw",
+          "checked_at": "2026-12-13T20:23:00Z",
           "supports": [
             "summary"
           ]
