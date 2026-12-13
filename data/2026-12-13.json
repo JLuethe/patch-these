@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-13",
+  "coverage_start": "2026-12-12",
+  "coverage_end": "2026-12-13",
+  "published_at": "2026-12-13T14:19:15Z",
+  "updated_at": "2026-12-13T14:19:15Z",
+  "corrections": [],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "home-assistant-remote-access-cutoff",
+      "product": "Home Assistant (with Music Assistant and ESPHome)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Nabu Casa switched off Home Assistant remote access for versions 2026.12.1 and older over a third-party library flaw; the fix is out and no exploitation is reported.",
+      "cves": [],
+      "affected": "Home Assistant 2026.12.1 and older. Nabu Casa also asks Music Assistant and ESPHome users to update those projects.",
+      "fixes": [
+        {
+          "component": "Home Assistant",
+          "version": "2026.12.2",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "nabucasa-notice"
+          ]
+        }
+      ],
+      "summary": "Nabu Casa says a vulnerability in a third-party library used by Home Assistant led it to disable Home Assistant Link (Cloud) remote access for every system on 2026.12.1 and older, completed at 02:12 UTC on December 11. Home Assistant still works on the home network. Nabu Casa says there is no evidence the flaw was exploited. The notice does not name the library or give a CVE.",
+      "action": "Update Home Assistant to 2026.12.2 or later, and update Music Assistant and ESPHome if you run them. If remote access is already off, Nabu Casa's account page can re-enable it temporarily so you can update remotely.",
+      "gaps": "The vendor notice does not name the library, give a CVE or CVSS score, or describe how the flaw works. No KEV or EPSS data applies yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nabucasa-notice",
+          "kind": "vendor_advisory",
+          "url": "https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/",
+          "label": "Nabu Casa: Update Home Assistant to keep remote access (December 10, 2026)",
+          "checked_at": "2026-12-13T14:19:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    }
+  ]
+}
