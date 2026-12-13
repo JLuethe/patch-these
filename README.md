@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-13.md) · [Structured data](data/2026-12-13.json)
 
-Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 8:20 AM PST.
+Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 10:24 AM PST.
 
 ### Early signals: not yet verified
 
@@ -26,6 +26,7 @@ Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 8:20 AM PST.
 ### For app and server owners
 
 - **[Letta (AI agent platform)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-letta-default-postgres-150649) — Act soon / Mitigate:** If you self-host Letta from its compose file, do not expose port 5432: bind it to localhost or a private network, change the database password, and rotate any secrets stored in Letta. Check for a newer release than 0.16.8.
+- **[MapServer (open-source web mapping server)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-mapserver-8-6-7-sqli) — Act soon / Update:** Upgrade internet-facing MapServer to 8.6.7 (7.6 and 8.0 to 8.4 no longer receive security fixes, so move those to 8.6.7 too). Until then, block or restrict access to WFS, WMS and OGC API endpoints that use MSSQL, OGR, Oracle Spatial or PostGIS layers, and use a least-privilege database account for them.
 
 <!-- END GENERATED EDITION -->
 

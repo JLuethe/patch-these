@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-12",
   "coverage_end": "2026-12-13",
   "published_at": "2026-12-13T14:19:15Z",
-  "updated_at": "2026-12-13T16:20:06Z",
+  "updated_at": "2026-12-13T18:24:09Z",
   "corrections": [
     {
       "at": "2026-12-13T16:20:06Z",
@@ -12,6 +12,13 @@
       "item_ids": [
         "letta-default-postgres-150649",
         "dlink-e15-150724"
+      ]
+    },
+    {
+      "at": "2026-12-13T18:24:09Z",
+      "summary": "Added MapServer 8.6.7 security release: six SQL injection fixes, two critical (Act soon: upgrade internet-facing MapServer; no CVE ids yet).",
+      "item_ids": [
+        "mapserver-8-6-7-sqli"
       ]
     }
   ],
@@ -168,6 +175,88 @@
           "url": "https://x.com/EmunaEliran/status/2132146606870790176",
           "label": "X post on the D-Link E15 flaw",
           "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mapserver-8-6-7-sqli",
+      "product": "MapServer (open-source web mapping server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two critical and several high SQL injection flaws let unauthenticated web requests reach the database on exposed MapServer 8.6.6 and earlier; 8.6.7 fixes them and no exploitation is confirmed.",
+      "cves": [],
+      "affected": "MapServer 8.6.6 and earlier. The critical advisory covers WFS or WMS layers backed by the MSSQL driver (GHSA-5w5w-2385-fggq, rated 9.8); a second critical one covers OGR, MSSQL 2008 and Oracle Spatial filters via OGC API Features (GHSA-4jrx-3wx7-6pm4).",
+      "fixes": [
+        {
+          "component": "MapServer",
+          "version": "8.6.7",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "mapserver-release"
+          ]
+        }
+      ],
+      "summary": "MapServer 8.6.7, released December 11, fixes six SQL injection advisories: two critical (MSSQL filter handling, and OGR, MSSQL 2008 and Oracle Spatial filter translation), three high (WCS TIME filter, MSSQL property names, PostGIS itemquery) and one moderate (OGR). The maintainers say the MSSQL one needs no authentication. No CVE ids are listed yet. A social post from Ostorlab on December 13 says a public exploit exists for the unauthenticated SQL injection; the vendor advisory itself does not say it is exploited.",
+      "action": "Upgrade internet-facing MapServer to 8.6.7 (7.6 and 8.0 to 8.4 no longer receive security fixes, so move those to 8.6.7 too). Until then, block or restrict access to WFS, WMS and OGC API endpoints that use MSSQL, OGR, Oracle Spatial or PostGIS layers, and use a least-privilege database account for them.",
+      "gaps": "No CVE ids assigned yet. The public-exploit claim comes from a social post and was not independently checked. Exploitation was not checked against CISA KEV or EPSS because no CVE exists yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": null,
+          "score": 9.8,
+          "version": "3.1",
+          "authority": null,
+          "source_ids": [
+            "mapserver-ghsa"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mapserver-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/MapServer/MapServer/security/advisories/GHSA-5w5w-2385-fggq",
+          "label": "MapServer advisory GHSA-5w5w-2385-fggq: MSSQL PropertyIsLike SQL injection",
+          "checked_at": "2026-12-13T18:24:09Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "mapserver-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/MapServer/MapServer/releases/tag/rel-8-6-7",
+          "label": "MapServer 8.6.7 security release notes",
+          "checked_at": "2026-12-13T18:24:09Z",
+          "supports": [
+            "fixes",
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "mapserver-ostorlab",
+          "kind": "social_report",
+          "url": "https://x.com/OstorlabSec/status/2132163770206089644",
+          "label": "Ostorlab post (December 13) listing a public exploit claim",
+          "checked_at": "2026-12-13T18:24:09Z",
           "supports": [
             "summary"
           ]
