@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-12",
   "coverage_end": "2026-12-13",
   "published_at": "2026-12-13T14:19:15Z",
-  "updated_at": "2026-12-14T02:26:18Z",
+  "updated_at": "2026-12-14T04:24:53Z",
   "corrections": [
     {
       "at": "2026-12-13T16:20:06Z",
@@ -44,6 +44,13 @@
       "item_ids": [
         "dropbear-ecdsa-timing-146431",
         "cloud123-windows-3-3-3-poisoned"
+      ]
+    },
+    {
+      "at": "2026-12-14T04:24:53Z",
+      "summary": "Added one early signal, not yet verified: a critical FusionPBX command injection reported by VulnCheck.",
+      "item_ids": [
+        "fusionpbx-hangup-rx-151154"
       ]
     }
   ],
@@ -929,6 +936,82 @@
             "summary",
             "affected",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fusionpbx-hangup-rx-151154",
+      "product": "FusionPBX (open-source PBX management)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "A VulnCheck advisory published December 14 describes an unauthenticated remote command injection in FusionPBX through 5.6.5 that is triggered by an inbound fax call, and a fixed release has not been confirmed.",
+      "cves": [
+        "CVE-2026-151154"
+      ],
+      "affected": "FusionPBX through 5.6.5 with an inbound fax destination configured, per VulnCheck.",
+      "fixes": [],
+      "summary": "Not yet verified. VulnCheck says FusionPBX through 5.6.5 has a critical OS command injection (CVE-2026-151154, CVSS 4.0 score 9.3). The inbound fax hangup script builds a shell command from the caller ID name, so an unauthenticated caller to an inbound fax destination can run commands as the FreeSWITCH service account. The advisory lists three FusionPBX code commits as references. Social posts repeated the advisory within hours. The CVE is not in CISA KEV, and FIRST has no EPSS score for it yet. No exploitation has been reported.",
+      "action": "If you run FusionPBX, check whether you have an inbound fax destination, watch the FusionPBX project for a release that includes the fix, and consider limiting who can reach the PBX's SIP and fax ports until you have updated.",
+      "gaps": "The fixed release version was not confirmed; VulnCheck lists code commits only. The FusionPBX project's own notice and the CVE record were not read.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-151154",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "fusionpbx-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.vulncheck.com/advisories/fusionpbx-through-5.6.5-os-command-injection-via-caller-id-name-in-hangup-rx-lua",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-14T04:23:30.202Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "fusionpbx-vulncheck",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/fusionpbx-through-5.6.5-os-command-injection-via-caller-id-name-in-hangup-rx-lua",
+          "label": "VulnCheck advisory: FusionPBX through 5.6.5 OS command injection via caller ID name (December 14, 2026)",
+          "checked_at": "2026-12-14T04:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "fusionpbx-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked for CVE-2026-151154)",
+          "checked_at": "2026-12-14T04:24:53Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "fusionpbx-post",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2132322789289804136",
+          "label": "X post describing the FusionPBX flaw",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
