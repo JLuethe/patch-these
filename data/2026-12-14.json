@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-13",
   "coverage_end": "2026-12-14",
   "published_at": "2026-12-14T10:17:32Z",
-  "updated_at": "2026-12-14T20:18:05Z",
+  "updated_at": "2026-12-14T22:24:15Z",
   "corrections": [
     {
       "at": "2026-12-14T10:17:32Z",
@@ -43,6 +43,17 @@
       "item_ids": [
         "fastcore-untar-dir-65320",
         "zeroday-cloud-2026-12-zero-days"
+      ]
+    },
+    {
+      "at": "2026-12-14T22:24:15Z",
+      "summary": "Added four verified items (Mailbird Next 4.38.2 malware-laced installer, Popup Maker notice-feed compromise, Trellix HX Console CVE-2026-13403, Apple's December 14 updates) and one early signal (MacroView CCTV pre-auth command execution).",
+      "item_ids": [
+        "mailbird-next-4-38-2-compromise",
+        "popup-maker-notice-feed-compromise",
+        "trellix-hx-console-13403",
+        "apple-27-3-december-2026",
+        "macroview-cctv-preauth-rce"
       ]
     }
   ],
@@ -978,6 +989,405 @@
           "kind": "social_report",
           "url": "https://x.com/threadlinqs/status/2132556772606947330",
           "label": "X post on the ZeroDay.Cloud results",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mailbird-next-4-38-2-compromise",
+      "product": "Mailbird Next for Windows 4.38.2 (installer and in-app update)",
+      "audience": "end_users",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Mailbird confirmed on December 14 that some Windows x64 installation and update packages distributed as version 4.38.2 were modified to include malware that gave attackers a way into the computer. It says only a limited number of users got a tampered copy, but the clean and tampered packages share a version number, so every 4.38.2 Windows install should be checked.",
+      "cves": [],
+      "affected": "Mailbird Next for Windows 4.38.2, from both direct downloads and in-app updates. Mailbird says Mac and mobile users were not affected and that running 4.38.2 does not by itself mean a computer was infected.",
+      "fixes": [
+        {
+          "component": "Mailbird Next for Windows",
+          "version": "4.39.1",
+          "platform": "Windows",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "mailbird-notice"
+          ]
+        }
+      ],
+      "summary": "Mailbird says Windows x64 installation and update packages distributed as Mailbird Next 4.38.2 were modified to include malware. The malware gave a potential attacker a way to access the computer; Mailbird says it was broad access malware, not aimed at Mailbird email data, and it cannot confirm whether that access was used. Version 4.39.1 detects and removes the malware components Mailbird identified and shows an in-app security alert if it finds them. Mailbird says it informed all potentially affected customers.",
+      "action": "If you use Mailbird on Windows, update to 4.39.1 or later now and watch for its in-app security alert. Then update your antivirus and run a full scan. If the alert or the scan finds malware, change your email and other important passwords from a different, trusted device, sign out other sessions, turn on multi-factor authentication, and consider reinstalling Windows.",
+      "steps": [
+        "Update Mailbird for Windows to 4.39.1 or later; if the update detects the malware it tells you with an in-app security alert.",
+        "Update your antivirus and run a full system scan. A clean scan does not guarantee the computer is clean.",
+        "If malware was found, change passwords for email and other sensitive accounts from a trusted device, revoke active sessions and app passwords, review connected apps, and enable multi-factor authentication.",
+        "If the computer was affected and holds critical data, reinstall Windows as Mailbird suggests."
+      ],
+      "gaps": "Mailbird has not said how the packages were modified, for how long they were served, or what the malware does in detail. The notice gives no list of indicators.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "mailbird-notice"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mailbird-notice",
+          "kind": "vendor_advisory",
+          "url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2",
+          "label": "Mailbird security notice: Mailbird Next for Windows 4.38.2 (December 14, 2026)",
+          "checked_at": "2026-12-14T22:24:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mailbird-bc",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+          "label": "BleepingComputer: Official Windows Mailbird installer compromised to push malware",
+          "checked_at": "2026-12-14T22:24:15Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "popup-maker-notice-feed-compromise",
+      "product": "Popup Maker WordPress plugin (Core 1.17.1 through 1.24.0)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Wordfence reported on December 13 that Popup Maker's vendor-controlled admin-notice feed was compromised and served malicious JavaScript to logged-in WordPress administrators. A site owner observed it installing a backdoor plugin with hidden administrators. The plugin has more than 600,000 active installations, and opening wp-admin on an affected site is what triggers the script.",
+      "cves": [],
+      "affected": "Popup Maker Core 1.17.1 through 1.24.0, when an administrator opens a wp-admin page showing the notice. Core 1.25.0 removed the remote notice request. Popup Maker Pro does not contain the feed code but does not protect an affected Core install.",
+      "fixes": [
+        {
+          "component": "Popup Maker Core",
+          "version": "1.25.0",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "popupmaker-wordfence"
+          ]
+        }
+      ],
+      "summary": "According to Wordfence, a global notice in Popup Maker's official notice feed loaded a script from a look-alike domain. Its analysis of the recovered script found code that uses an administrator's session to upload and activate an attacker-chosen plugin and send back credentials and a passwordless login link. The site owner who reported it, Blue Fox Marketing, found a fake 'WP Uploads Manager' plugin that created hidden administrators. Wordfence said the feed was still serving the notice at its latest check on December 14.",
+      "action": "If you run Popup Maker, update Core to 1.25.0 without opening wp-admin: use your hosting control panel or WP-CLI, or deactivate the plugin outside wp-admin. Then clear the cached plugin notice and check for hidden administrators and unknown plugins from outside wp-admin. If you find any, treat the site as compromised: remove them, rotate WordPress and hosting credentials, and regenerate the authentication keys and salts.",
+      "steps": [
+        "Close open wp-admin tabs. Update Popup Maker Core to 1.25.0 from the hosting panel or with WP-CLI using --skip-plugins --skip-themes, or deactivate it outside wp-admin if you cannot update.",
+        "Delete the cached notice transient pum_plugin_notices and flush any persistent object cache.",
+        "List administrators and plugins outside wp-admin and look for a wp-content/plugins/wp-uploads-manager folder or other plugins you did not install.",
+        "If anything is found, remove malicious users and plugins, rotate WordPress and hosting credentials, revoke sessions and regenerate keys and salts. Updating alone does not clean a compromised site."
+      ],
+      "gaps": "Popup Maker's own statement was not read; this item relies on Wordfence's analysis and the reporting site owner's evidence. How many sites ran the script is not known.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "popupmaker-wordfence"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "popupmaker-wordfence",
+          "kind": "researcher_report",
+          "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+          "label": "Wordfence PSA: Supply chain compromise in Popup Maker via poisoned notification feeds (December 13, 2026)",
+          "checked_at": "2026-12-14T22:24:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "popupmaker-bc-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/bleepingcomputer.com/post/3n4nwjw4bzr2y",
+          "label": "BleepingComputer post on the Popup Maker feed attack",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trellix-hx-console-13403",
+      "product": "Trellix HX Console (Endpoint Security) 10.0.5 and earlier",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Trellix published CVE-2026-13403 on December 14 with a CVSS 4.0 score of 10: an unauthenticated attacker can run arbitrary commands on HX Console 10.0.5 and earlier through a PDF generation endpoint. It is not in CISA KEV, EPSS has no score yet, and no source I read reports exploitation. The fixed version could not be confirmed.",
+      "cves": [
+        "CVE-2026-13403"
+      ],
+      "affected": "Trellix HX Console 10.0.5 and all prior versions, per the Trellix CVE record.",
+      "fixes": [],
+      "summary": "Trellix's CVE record says HX Console exposes a PDF generation endpoint that can be reached without authentication, and that an attacker can use it to make the server send requests on its behalf (server-side request forgery) and execute arbitrary commands. The record points to Trellix knowledge base article 000015975 for details.",
+      "action": "Find your Trellix HX Console servers and check their version. Make sure the console is not reachable from the internet or untrusted networks, and read Trellix knowledge base article 000015975 for the fix or workaround that applies to you.",
+      "gaps": "Trellix knowledge base article 000015975 requires a JavaScript-capable browser and was not read, so the fixed version and any workaround are not confirmed. EPSS has no score for this new CVE.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-13403",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1414"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-13403",
+          "score": 10.0,
+          "version": "4.0",
+          "authority": "Trellix (CNA)",
+          "source_ids": [
+            "trellix-cve-13403"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "trellix-cve-13403",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-13403",
+          "label": "CVE record CVE-2026-13403 (Trellix CNA, published December 14, 2026)",
+          "checked_at": "2026-12-14T22:24:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-1414",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.11)",
+          "checked_at": "2026-12-14T22:24:15Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "trellix-cr0w-post",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@cR0w/117786971788900007",
+          "label": "Mastodon post flagging the Trellix HX Console record",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-27-3-december-2026",
+      "product": "Apple iOS, iPadOS, macOS, Safari, tvOS, watchOS and visionOS (December 14, 2026 updates)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Apple released security updates across its platforms on December 14, including iOS and iPadOS 27.3, which fixes well over a hundred listed issues, some of which let an app read sensitive data or escape restrictions. Apple's iOS 27.3 notes do not say any issue was exploited.",
+      "cves": [],
+      "affected": "iPhone, iPad, Mac, Apple TV, Apple Watch and Apple Vision Pro on versions before the December 14 releases.",
+      "fixes": [
+        {
+          "component": "iOS and iPadOS",
+          "version": "27.3",
+          "platform": "iPhone 11 and later, recent iPads",
+          "branch": "27",
+          "cves": [],
+          "source_ids": [
+            "apple-ios-27-3"
+          ]
+        },
+        {
+          "component": "iOS and iPadOS",
+          "version": "26.7.4",
+          "platform": "Older supported iPhones and iPads",
+          "branch": "26",
+          "cves": [],
+          "source_ids": [
+            "apple-releases"
+          ]
+        },
+        {
+          "component": "macOS Golden Gate",
+          "version": "27.3",
+          "platform": "Mac",
+          "branch": "27",
+          "cves": [],
+          "source_ids": [
+            "apple-releases"
+          ]
+        },
+        {
+          "component": "macOS Tahoe",
+          "version": "26.7.4",
+          "platform": "Mac",
+          "branch": "26",
+          "cves": [],
+          "source_ids": [
+            "apple-releases"
+          ]
+        },
+        {
+          "component": "macOS Sequoia",
+          "version": "15.8.4",
+          "platform": "Mac",
+          "branch": "15",
+          "cves": [],
+          "source_ids": [
+            "apple-releases"
+          ]
+        },
+        {
+          "component": "Safari",
+          "version": "27.3",
+          "platform": "macOS Sequoia and Tahoe",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "apple-releases"
+          ]
+        },
+        {
+          "component": "tvOS, watchOS and visionOS",
+          "version": "27.3",
+          "platform": "Apple TV, Apple Watch, Apple Vision Pro",
+          "branch": "27",
+          "cves": [],
+          "source_ids": [
+            "apple-releases"
+          ]
+        }
+      ],
+      "summary": "Apple's security releases page lists updates published on December 14: iOS and iPadOS 27.3 and 26.7.4, macOS Golden Gate 27.3, macOS Tahoe 26.7.4, macOS Sequoia 15.8.4, Safari 27.3, tvOS 27.3, watchOS 27.3, visionOS 27.3 and Xcode 27.3. The iOS 27.3 notes describe fixes for issues that could let an app access sensitive user data, gain elevated privileges or break out of its restrictions, and let an attacker on the network intercept traffic.",
+      "action": "Update your iPhone and iPad to iOS/iPadOS 27.3 (or 26.7.4 on older devices), your Mac to macOS 27.3, 26.7.4 or 15.8.4, and your Apple TV, Apple Watch and Vision Pro to 27.3. Turn on automatic updates if they are off.",
+      "gaps": "Only the iOS 27.3 notes and the releases list were read; the macOS, Safari, tvOS, watchOS and visionOS notes were not checked for exploitation statements. KEV and EPSS were not looked up because no CVE ids are listed in this item. The separately reported Hotd0g iOS sandbox escape (early signal from December 11) is not confirmed as fixed by these notes.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apple-ios-27-3",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/150141",
+          "label": "Apple: About the security content of iOS 27.3 and iPadOS 27.3 (December 14, 2026)",
+          "checked_at": "2026-12-14T22:24:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "apple-releases",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/100100",
+          "label": "Apple security releases",
+          "checked_at": "2026-12-14T22:24:15Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macroview-cctv-preauth-rce",
+      "product": "MacroView CCTV recorders and white-label versions (firmware 2017 to 2021)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Not yet verified. A December 14 SSD Secure Disclosure advisory says MacroView CCTV devices have an authentication bypass and a post-authentication command execution flaw that together allow unauthenticated command execution, and that the vendor never responded. No fix is listed and no exploitation is reported.",
+      "cves": [],
+      "affected": "Per SSD: MacroView CCTV firmware releases dated 2017-04-05, 2018-09, 2019-02-14, 2020-05-18 and 2021-03-09, and likely devices sold under other brands that SSD lists as MacroView-based (including Vitek, Sanyo, Elbex, ELMO and others).",
+      "fixes": [],
+      "summary": "Not yet verified. SSD Secure Disclosure published an advisory, credited to an independent researcher, saying the web interface of MacroView CCTV devices can be accessed without logging in and combined with a command execution flaw to run commands on the device. MacroView is a Korean CCTV maker whose products are resold under many brand names. SSD says it never received a response from the vendor.",
+      "action": "Check whether you have CCTV recorders from MacroView or one of the brands SSD lists. Keep their web interfaces off the internet and untrusted networks, and watch for a vendor statement. Treat this as a lead until the vendor or a CERT confirms.",
+      "gaps": "No vendor advisory, CVE or fixed firmware exists. The device list and affected firmware come only from the SSD advisory. Exploitation is not reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://ssd-disclosure.com/macroview-pre-auth-rce/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-14T22:15:40Z",
+        "detected_via": "bluesky:teaser:pre-auth"
+      },
+      "sources": [
+        {
+          "id": "macroview-ssd",
+          "kind": "researcher_report",
+          "url": "https://ssd-disclosure.com/macroview-pre-auth-rce/",
+          "label": "SSD Secure Disclosure: MacroView Pre-auth RCE (December 14, 2026)",
+          "checked_at": "2026-12-14T22:24:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "macroview-netsec-post",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/r-netsec.bsky.social/post/3n4ntun5jux24",
+          "label": "Bluesky r/netsec post: New MacroView Pre-auth RCE",
           "checked_at": null,
           "supports": [
             "summary"
