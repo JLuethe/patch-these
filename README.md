@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-14.md) · [Structured data](data/2026-12-14.json)
 
-Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 2:17 AM PST.
+Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 4:19 AM PST.
 
 ### For everyone
 
@@ -23,6 +23,9 @@ No items for this audience in this edition.
 
 - **[F5 AI Guardrails and AI Red Team](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-f5-ai-guardrails-ssrf-144435) — Act soon / Update:** Upgrade F5 AI Guardrails and AI Red Team to 10.160.5.1 or later. Until then, keep the web interface off untrusted networks, limit and review administrator accounts, and confirm the private-URL workflow setting is disabled. Check for unexpected internal requests from the appliance and follow CISA's forensic triage guidance if you ran an affected version.
 - **[Grafana (OSS and Enterprise)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-grafana-signup-88965) — Act soon / Update:** Update Grafana to a fixed version for your branch (12.4.17, 13.0.15, 13.1.12, 13.2.8, 13.3.3 or 13.4.0). If you cannot update yet, turn user signup off and review pending organization invitations and recently created accounts.
+- **[OpenVPN 2 (community edition)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-openvpn-udp-preauth-dos-142094) — Act soon / Update:** Update OpenVPN to 2.7.10. Distribution packages may lag: check your distribution's fix status. Until you can update, use TCP or a point-to-point setup with --remote where possible, and make sure your service restarts automatically.
+- **[Question2Answer (Q2A)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-question2answer-reset-151064) — Act soon / Mitigate:** If you run Question2Answer, check the project's issue #1019 and releases for a fix, and update when one appears. Meanwhile consider disabling notification and unsubscribe emails, make administrators change passwords and review recent logins and email changes.
+- **[Hestia Control Panel (HestiaCP)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-hestiacp-restic-root-137009) — Act soon / Update:** Update HestiaCP to 1.9.8 or later. Until then, limit panel accounts to people you trust and review recent restore-schedule activity and unexpected root-owned processes or files.
 
 <!-- END GENERATED EDITION -->
 
