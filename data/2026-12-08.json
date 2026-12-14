@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-09T20:30:00Z",
+  "updated_at": "2026-12-14T14:32:56Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -108,6 +108,14 @@
       "summary": "Raised Ivanti ITSM CVE-2026-126124 from Act soon to Act now after Previdian reported an attack attempt against an Ivanti ITSM honeypot; the targeted CVE is not established, so exploitation stays unconfirmed.",
       "item_ids": [
         "ivanti-itsm-126124"
+      ]
+    },
+    {
+      "at": "2026-12-14T14:32:56Z",
+      "summary": "Etherscan said on December 14 that attackers exploited NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) on some of its servers; the IIS2Bleed early signal now cites Microsoft (HTTP.sys information disclosure, CVSS 7.5) and reports exploitation, and both items add check-for-compromise advice.",
+      "item_ids": [
+        "nemesiis-iis-dotnet-142748",
+        "iis2bleed-http-sys-145705"
       ]
     }
   ],
@@ -1056,8 +1064,8 @@
         }
       ],
       "summary": "CVE-2026-142748 is a code injection flaw in the .NET Framework ASP.NET runtime compilation pipeline. Microsoft says an unauthenticated attacker could execute code with the permissions of the affected web application over the network, with no user interaction. It was fixed in the December 2026 security updates. Microsoft's December 8 advisory listed it as not exploited, with an exploitability assessment of 'Exploitation More Likely'. CISA then added it to the KEV catalog on 2026-12-09 as exploited, with a federal due date of 2026-12-12. FIRST's EPSS score is 0.09. Researcher posts calling it 'NemesIIS' and describing it as exploitable by default on IIS are consistent with the advisory but are not what this item relies on.",
-      "action": "Install today's .NET Framework security update for your Windows version (see fixes: KB numbers and fixed builds), then restart. Do internet-facing IIS and ASP.NET servers first. Check the .NET Framework file version on each server against the fixed build for its release. Servers running .NET 5+ or .NET Core are not affected. If you cannot patch right away, restrict access to affected web applications.",
-      "gaps": "Exploitation is confirmed by CISA's KEV listing; no public report of who is exploiting it or how was read. The researcher write-up is withheld and was not used.",
+      "action": "Install today's .NET Framework security update for your Windows version (see fixes: KB numbers and fixed builds), then restart. Do internet-facing IIS and ASP.NET servers first. Check the .NET Framework file version on each server against the fixed build for its release. Servers running .NET 5+ or .NET Core are not affected. If you cannot patch right away, restrict access to affected web applications. If an internet-facing server stayed unpatched after December 8, treat it as possibly compromised: look for unexpected files and processes, and rotate keys and credentials, as Etherscan did.",
+      "gaps": "Exploitation is confirmed by CISA's KEV listing. On December 14 Etherscan said attackers exploited this flaw and CVE-2026-145705 on some of its servers; its investigation of the scope is ongoing. Reuters reported the same day an AI-assisted intrusion wave against about 80 US federal, state and local agencies after a recently disclosed IIS flaw; the text read does not tie it to a specific CVE. The researcher write-up is withheld and was not used.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
@@ -1185,6 +1193,27 @@
           "supports": [
             "epss",
             "summary"
+          ]
+        },
+        {
+          "id": "nemesiis-etherscan",
+          "kind": "researcher_report",
+          "url": "https://status.etherscan.io/",
+          "label": "Etherscan status: Security Incident Disclosure - NemesIIS & IIS2Bleed",
+          "checked_at": "2026-12-14T14:32:56Z",
+          "supports": [
+            "gaps",
+            "action"
+          ]
+        },
+        {
+          "id": "nemesiis-thn",
+          "kind": "researcher_report",
+          "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+          "label": "The Hacker News: Etherscan says attackers exploited ASP.NET and IIS flaws",
+          "checked_at": "2026-12-14T14:32:56Z",
+          "supports": [
+            "gaps"
           ]
         }
       ]
@@ -1337,23 +1366,64 @@
       "fix_status": "unknown",
       "fixes": [],
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "reported",
+        "source_ids": [
+          "iis2b-etherscan",
+          "iis2b-thn"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-145705",
+            "status": "reported",
+            "source_ids": [
+              "iis2b-etherscan",
+              "iis2b-thn"
+            ]
+          }
+        ]
       },
-      "kev": [],
-      "cvss": [],
-      "epss": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-145705",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145705",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "Microsoft (CNA)",
+          "source_ids": [
+            "iis2b-msrc"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-145705",
+          "probability": 0.73983,
+          "score_date": "2026-12-13",
+          "source_ids": [
+            "iis2b-epss"
+          ]
+        }
+      ],
       "id": "iis2bleed-http-sys-145705",
       "product": "Windows http.sys (IIS)",
       "priority": "act_soon",
-      "priority_reason": "Posts say this December Windows fix lets an unauthenticated attacker over HTTP/2 read server memory that includes an IIS machineKey, which can open the way to code execution on ASP.NET sites. It is unconfirmed here, and IIS servers are already a priority today.",
+      "priority_reason": "Microsoft rates this December Windows fix as an HTTP.sys information disclosure, and Etherscan says attackers exploited it, so check IIS servers now.",
       "cves": [
         "CVE-2026-145705"
       ],
-      "affected": "Per posts: IIS servers using Windows http.sys with HTTP/2. Exact Windows versions are not confirmed.",
-      "summary": "Not yet verified. On December 8 several posts described 'iis2bleed' (CVE-2026-145705, CVSS 7.5 per one post), an HTTP/2 over-read in http.sys that leaks the IIS config and machineKey without login, fixed in today's cumulative update. One post says a leaked machineKey can lead to code execution. I did not read Microsoft's advisory.",
-      "action": "If you run IIS with HTTP/2, check Microsoft's advisory for CVE-2026-145705, install the December cumulative update after confirming it applies, and ask whether machineKeys on exposed servers should be rotated.",
-      "gaps": "Microsoft's advisory, affected builds, score and exploitation status were not checked. Posts are from individual accounts, not Microsoft.",
+      "affected": "Windows HTTP.sys on IIS servers. Microsoft lists the December 2026 cumulative updates; check the advisory for your Windows version.",
+      "summary": "Not yet verified as fixed here. Microsoft's December update guide lists CVE-2026-145705 as an HTTP.sys information disclosure (out-of-bounds read, CVSS 3.1 7.5) and marked it not exploited when released. On December 14 Etherscan said attackers exploited it, together with the NemesIIS .NET flaw, on some of its servers, and The Hacker News reports Previdian counted 74 exploitation attempts from 8 addresses. Posts say the leaked data can include IIS configuration and machineKey values.",
+      "action": "Install the December cumulative update for your Windows version on IIS servers, newest internet-facing hosts first. After patching, check servers for signs of compromise and rotate machineKeys and credentials stored in web.config.",
+      "gaps": "Affected builds and fixed update numbers per Windows version were not extracted. The Microsoft record was read from the December catalog snapshot; later changes were not checked. Exploitation is reported by Etherscan and a security firm via news, not confirmed by CISA or Microsoft.",
       "discovery": {
         "type": "advisory_echo",
         "original_url": "https://x.com/andr4uz/status/2130417492715864404",
@@ -1381,6 +1451,59 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "iis2b-msrc",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+          "label": "Microsoft MSRC: CVE-2026-145705 Windows HTTP.sys Information Disclosure",
+          "checked_at": "2026-12-14T14:32:56Z",
+          "supports": [
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "iis2b-etherscan",
+          "kind": "researcher_report",
+          "url": "https://status.etherscan.io/",
+          "label": "Etherscan status: Security Incident Disclosure - NemesIIS & IIS2Bleed",
+          "checked_at": "2026-12-14T14:32:56Z",
+          "supports": [
+            "exploitation",
+            "summary"
+          ]
+        },
+        {
+          "id": "iis2b-thn",
+          "kind": "researcher_report",
+          "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+          "label": "The Hacker News: Etherscan says attackers exploited ASP.NET and IIS flaws",
+          "checked_at": "2026-12-14T14:32:56Z",
+          "supports": [
+            "exploitation",
+            "summary"
+          ]
+        },
+        {
+          "id": "kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-14T14:32:56Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "iis2b-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss",
+          "label": "FIRST EPSS, score date 2026-12-13",
+          "checked_at": "2026-12-14T14:32:56Z",
+          "supports": [
+            "epss"
           ]
         }
       ]

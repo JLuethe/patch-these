@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-02",
   "coverage_end": "2026-12-03",
   "published_at": "2026-12-03T10:05:30Z",
-  "updated_at": "2026-12-05T18:27:14Z",
+  "updated_at": "2026-12-14T14:32:56Z",
   "corrections": [
     {
       "at": "2026-12-03T10:05:30Z",
@@ -106,6 +106,13 @@
       "summary": "Added tesec 2.7.0, which GitHub advisory GHSA-6f8m-mxh2-hq2c (December 5) lists as part of the same PyPI malware campaign.",
       "item_ids": [
         "pypi-devgating-backdoor"
+      ]
+    },
+    {
+      "at": "2026-12-14T14:32:56Z",
+      "summary": "Mitel revised advisory MISA-2026-0015 on December 10 (revision 2.0): the MiCollab hardening script is now also supported on 10.2 SP1 FP2 and 9.8 SP3 FP2. Still no security update.",
+      "item_ids": [
+        "mitel-micollab-mivb-svi-misa-2026-0015"
       ]
     }
   ],
@@ -820,13 +827,13 @@
       "action_type": "mitigate",
       "priority_reason": "Mitel says vulnerabilities in MiCollab and MiVB SVI are being actively exploited, and no security update is available yet.",
       "cves": [],
-      "affected": "MiCollab 10.3 (10.3.0.18) and earlier; MiVB SVI R2.1.0.9-2 and earlier (supported versions only, per Mitel).",
+      "affected": "MiCollab 10.3 (10.3.0.18) and earlier; MiVB SVI R2.1.0.9-2 and earlier (supported versions only, per Mitel). Mitel says the MiCollab hardening script is also supported on MiCollab 10.2 SP1 FP2 and 9.8 SP3 FP2.",
       "fix_status": "unavailable",
       "fixes": [],
-      "summary": "Mitel advisory MISA-2026-0015 (first issued 2026-12-02, rated critical) says Mitel has become aware that vulnerabilities affecting MiCollab and MiVoice Business Solution Virtual Instance are being actively exploited. Security updates are in development. Until then Mitel provides configuration hardening guidance and scripts, described in Knowledge Base article KB000129466, that restrict access to the affected services; Mitel warns these mitigations affect MiCollab and MiVB SVI functionality.",
+      "summary": "Mitel advisory MISA-2026-0015 (first issued 2026-12-02, rated critical) says Mitel has become aware that vulnerabilities affecting MiCollab and MiVoice Business Solution Virtual Instance are being actively exploited. Security updates are in development. Until then Mitel provides configuration hardening guidance and scripts, described in Knowledge Base article KB000129466, that restrict access to the affected services; Mitel warns these mitigations affect MiCollab and MiVB SVI functionality. Revision 2.0 (2026-12-10) widened script compatibility; Mitel still lists no security update.",
       "action": "Apply Mitel's KB000129466 hardening guidance and scripts to MiCollab and MiVB SVI now, starting with systems reachable from untrusted networks; no security update exists yet.",
       "steps": [
-        "MiCollab: update to version 10.3 and apply the hardening scripts Mitel provides for it (KB000129466).",
+        "MiCollab: apply the hardening script described in KB000129466 (supported on 10.3, and since December 10 also on 10.2 SP1 FP2 and 9.8 SP3 FP2).",
         "MiVB SVI: update to the current version (R2.1.0.9-2) and apply the hardening measures in KB000129466.",
         "Weigh the service impact Mitel warns about against your exposure, prioritizing systems connected to untrusted networks.",
         "Contact your Mitel representative or authorized partner if you cannot access KB000129466, and watch Mitel security advisories for the security update."
@@ -847,7 +854,7 @@
           "kind": "vendor_advisory",
           "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
           "label": "Mitel Product Security Advisory MISA-2026-0015",
-          "checked_at": "2026-12-03T18:08:24Z",
+          "checked_at": "2026-12-14T14:32:56Z",
           "supports": [
             "summary",
             "affected",
