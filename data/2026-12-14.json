@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-13",
   "coverage_end": "2026-12-14",
   "published_at": "2026-12-14T10:17:32Z",
-  "updated_at": "2026-12-14T14:32:56Z",
+  "updated_at": "2026-12-14T18:25:14Z",
   "corrections": [
     {
       "at": "2026-12-14T10:17:32Z",
@@ -28,6 +28,13 @@
       "summary": "Added the Node.js December 9 security releases (four high-severity fixes in 22.x, 24.x and 26.x; Act soon).",
       "item_ids": [
         "nodejs-dec-2026-security-releases"
+      ]
+    },
+    {
+      "at": "2026-12-14T18:25:14Z",
+      "summary": "Added six Progress ShareFile Storage Zones Controller flaws, including a critical WOPI token forgery (Act soon).",
+      "item_ids": [
+        "sharefile-szc-wopi-133833"
       ]
     }
   ],
@@ -642,6 +649,210 @@
           "checked_at": "2026-12-14T14:32:56Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sharefile-szc-wopi-133833",
+      "product": "Progress ShareFile Storage Zones Controller",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "Progress published CVE records on December 14 for six flaws in the customer-managed Storage Zones Controller. The critical one, CVE-2026-133833 (CVSS 9.1), lets an unauthenticated remote attacker forge WOPI access tokens on 6.0.0 through 6.0.3 and read or change files. None of the six is in CISA KEV, and no source I read reports exploitation. Fixes are available.",
+      "cves": [
+        "CVE-2026-133833",
+        "CVE-2026-133834",
+        "CVE-2026-130604",
+        "CVE-2026-130605",
+        "CVE-2026-130606",
+        "CVE-2026-130607"
+      ],
+      "affected": "Customer-managed ShareFile Storage Zones Controller 6.0.0 through 6.0.3 (CVE-2026-133833, CVE-2026-133834, CVE-2026-130604, CVE-2026-130605) and 5.12.7 and earlier (CVE-2026-130604, CVE-2026-130605, CVE-2026-130606, CVE-2026-130607). ShareFile cloud-hosted zones are not described as affected in the records I read.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "ShareFile Storage Zones Controller",
+          "version": "6.1.0",
+          "platform": null,
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-133833",
+            "CVE-2026-133834",
+            "CVE-2026-130604",
+            "CVE-2026-130605"
+          ],
+          "source_ids": [
+            "sharefile-cve-133833"
+          ]
+        },
+        {
+          "component": "ShareFile Storage Zones Controller",
+          "version": "5.12.8",
+          "platform": null,
+          "branch": "5.x",
+          "cves": [
+            "CVE-2026-130604",
+            "CVE-2026-130605",
+            "CVE-2026-130606",
+            "CVE-2026-130607"
+          ],
+          "source_ids": [
+            "sharefile-cve-133833"
+          ]
+        }
+      ],
+      "summary": "Progress's CVE record for CVE-2026-133833 says the WOPI service in Storage Zones Controller 6.0.0 through 6.0.3 does not properly verify access tokens, so a remote unauthenticated attacker can forge tokens and read and modify resources. Five related flaws were published the same day: server-side request forgery in the network connector and in WOPI token data, queue spoofing, an unauthenticated arbitrary file read and request forgery in the file copy service, and an authenticated code execution through storage path validation. Press coverage describes the connector, queue and copy-service flaws as chainable.",
+      "action": "Find every customer-managed Storage Zones Controller and upgrade 6.x installs to 6.1.0 or later and 5.x installs to 5.12.8 or later. Until then, restrict internet access to the controller and to unused connector endpoints. After patching, review the web root and copy-job logs for files you did not put there.",
+      "gaps": "The Progress support article the CVE records cite (support.sharefile.com, 'Security vulnerability fix for ShareFile Storage Zones Controller 5.x and 6.x') is a JavaScript page I could not read, so fixed versions and affected ranges come from the CVE records published by Progress. Exploitation is reported as none by press coverage only; EPSS has no score yet for these new CVEs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-133833",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1214"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133834",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1214"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130604",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1214"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130605",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1214"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130606",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1214"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130607",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1214"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-133833",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "Progress Software (CNA)",
+          "source_ids": [
+            "sharefile-cve-133833"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133834",
+          "score": 5.0,
+          "version": "3.1",
+          "authority": "Progress Software (CNA)",
+          "source_ids": [
+            "sharefile-cve-133833"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130604",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "Progress Software (CNA)",
+          "source_ids": [
+            "sharefile-cve-133833"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130605",
+          "score": 7.3,
+          "version": "3.1",
+          "authority": "Progress Software (CNA)",
+          "source_ids": [
+            "sharefile-cve-133833"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130606",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "Progress Software (CNA)",
+          "source_ids": [
+            "sharefile-cve-133833"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130607",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "Progress Software (CNA)",
+          "source_ids": [
+            "sharefile-cve-133833"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "sharefile-cve-133833",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-133833",
+          "label": "CVE record CVE-2026-133833 (Progress Software CNA); the other five records read via the CVE API",
+          "checked_at": "2026-12-14T18:25:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-1214",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-14T18:25:14Z",
+          "supports": [
+            "kev",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "sharefile-dcs",
+          "kind": "researcher_report",
+          "url": "https://securityonline.info/sharefile-storage-zones-controller-cve-2026-133833/",
+          "label": "Daily CyberSecurity: ShareFile 6.1.0 fixes six flaws",
+          "checked_at": "2026-12-14T18:25:14Z",
+          "supports": [
+            "summary"
           ]
         }
       ]

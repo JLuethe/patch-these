@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-14.md) · [Structured data](data/2026-12-14.json)
 
-Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 6:32 AM PST.
+Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 10:25 AM PST.
 
 ### For everyone
 
@@ -27,6 +27,7 @@ No items for this audience in this edition.
 - **[Question2Answer (Q2A)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-question2answer-reset-151064) — Act soon / Mitigate:** If you run Question2Answer, check the project's issue #1019 and releases for a fix, and update when one appears. Meanwhile consider disabling notification and unsubscribe emails, make administrators change passwords and review recent logins and email changes.
 - **[Hestia Control Panel (HestiaCP)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-hestiacp-restic-root-137009) — Act soon / Update:** Update HestiaCP to 1.9.8 or later. Until then, limit panel accounts to people you trust and review recent restore-schedule activity and unexpected root-owned processes or files.
 - **[Node.js 22.x, 24.x and 26.x](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-nodejs-dec-2026-security-releases) — Act soon / Update:** Update Node.js to 22.24.0, 24.24.0 or 26.15.0 (or later in your line) and restart every service and container image that bundles Node.js. Move off end-of-life lines. Check the exposure of your own code: HTTP/2 servers that use file responses, servers that authenticate TLS clients by certificate, and code that parses untrusted PEM keys.
+- **[Progress ShareFile Storage Zones Controller](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-sharefile-szc-wopi-133833) — Act soon / Update:** Find every customer-managed Storage Zones Controller and upgrade 6.x installs to 6.1.0 or later and 5.x installs to 5.12.8 or later. Until then, restrict internet access to the controller and to unused connector endpoints. After patching, review the web root and copy-job logs for files you did not put there.
 
 <!-- END GENERATED EDITION -->
 
