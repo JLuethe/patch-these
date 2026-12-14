@@ -13,7 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-14.md) · [Structured data](data/2026-12-14.json)
 
-Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 10:25 AM PST.
+Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 12:18 PM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Python fastcore (untar\_dir, through 2.2.44)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-fastcore-untar-dir-65320):** If your code or CI calls fastcore's untar\_dir on archives you do not fully trust, stop doing that or extract with your own path-checked code until a fixed release ships. Check which of your projects pull in fastcore (including through nbdev), pin the version, and watch the fastcore repository for a release. Treat this as a lead until the maintainer confirms. Source: [GitHub issue #974 on fastcore: tar slip in untar\_dir()](https://github.com/AnswerDotAI/fastcore/issues/974) · [BleepingComputer report](https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/).
+- **Not yet verified. Independence unconfirmed. New report. [gVisor, PostgreSQL and other cloud components (ZeroDay.Cloud 2026 zero-days)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-zeroday-cloud-2026-12-zero-days):** No patch to apply yet. If you run gVisor or PostgreSQL, keep PostgreSQL (port 5432) off untrusted networks, restrict who can reach it, and watch the vendors' security announcements for fixed releases and CVE ids over the coming weeks. Treat this as a lead until the vendors publish advisories. Source: [Wiz blog: ZeroDay.Cloud 2026 results](https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results) · [X post on the ZeroDay.Cloud results](https://x.com/threadlinqs/status/2132556772606947330).
 
 ### For everyone
 
