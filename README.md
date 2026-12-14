@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-14.md) · [Structured data](data/2026-12-14.json)
 
-Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 2:24 PM PST.
+Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 3:34 PM PST.
 
 ### Early signals: not yet verified
 
@@ -37,6 +37,7 @@ Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 2:24 PM PST.
 - **[Node.js 22.x, 24.x and 26.x](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-nodejs-dec-2026-security-releases) — Act soon / Update:** Update Node.js to 22.24.0, 24.24.0 or 26.15.0 (or later in your line) and restart every service and container image that bundles Node.js. Move off end-of-life lines. Check the exposure of your own code: HTTP/2 servers that use file responses, servers that authenticate TLS clients by certificate, and code that parses untrusted PEM keys.
 - **[Progress ShareFile Storage Zones Controller](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-sharefile-szc-wopi-133833) — Act soon / Update:** Find every customer-managed Storage Zones Controller and upgrade 6.x installs to 6.1.0 or later and 5.x installs to 5.12.8 or later. Until then, restrict internet access to the controller and to unused connector endpoints. After patching, review the web root and copy-job logs for files you did not put there.
 - **[Trellix HX Console (Endpoint Security) 10.0.5 and earlier](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-trellix-hx-console-13403) — Act soon / Mitigate:** Find your Trellix HX Console servers and check their version. Make sure the console is not reachable from the internet or untrusted networks, and read Trellix knowledge base article 000015975 for the fix or workaround that applies to you.
+- **[@convex-dev/auth v1 (npm, Convex Auth library)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-convex-auth-v1-0-0-99) — Act soon / Update:** Update @convex-dev/auth to 0.0.99 or later and redeploy, including if you already moved to 0.0.98 for the December 11 advisory. Then check function-call volume for an unusual spike in auth:signIn calls.
 
 <!-- END GENERATED EDITION -->
 

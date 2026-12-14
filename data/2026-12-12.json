@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-11",
   "coverage_end": "2026-12-12",
   "published_at": "2026-12-12T10:26:08Z",
-  "updated_at": "2026-12-12T22:18:09Z",
+  "updated_at": "2026-12-14T23:34:19Z",
   "corrections": [
     {
       "at": "2026-12-12T10:30:22Z",
@@ -56,6 +56,13 @@
       "item_ids": [
         "emacs-vhdl-149590",
         "sailpoint-iiq-85253"
+      ]
+    },
+    {
+      "at": "2026-12-14T23:34:19Z",
+      "summary": "Promoted the nginx CVE-2026-137663 early signal to verified: the nginx security advisory lists 1.31.11 and 1.30.9 as fixed, and Ubuntu shipped fixed packages in USN-9796-1 on December 14.",
+      "item_ids": [
+        "nginx-subrequest-137663"
       ]
     }
   ],
@@ -840,19 +847,44 @@
       "product": "nginx (F5 NGINX Open Source and NGINX Plus)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "priority": "monitor",
-      "action_type": "investigate",
-      "priority_reason": "F5's CVE record rates the nginx flaw medium (CVSS 5.3 and 6.9 in the record) and it needs particular configuration. No exploitation is reported and it is not in KEV.",
+      "action_type": "update",
+      "priority_reason": "nginx rates this use-after-free medium and it needs a feature that issues subrequests; fixed releases are out. No exploitation is reported and it is not in KEV.",
       "cves": [
         "CVE-2026-137663"
       ],
-      "affected": "Per the CVE record: nginx 1.30.0 before 1.30.9 and 1.31.0 before 1.31.11 (older lines also listed), when configured with a feature that issues subrequests such as SSI, mirror, auth_request or addition.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. Posts on December 12 repeat F5's December 9 advisory that nginx has several memory flaws. The one in the CVE record involves subrequests made while a request body is being discarded. Posts say a remote request could restart workers or leak a little memory, that most issues need a certain feature turned on, and that no attacks are reported. Not in CISA KEV.",
-      "action": "Check which nginx version you run and whether you use SSI, mirror, auth_request or addition, then read F5's advisory for the fixed release. Treat this as a lead until confirmed with F5.",
-      "gaps": "Not checked against the vendor's own advisory or release notes; fixed versions are not confirmed here. The CVE record already existed when the posts appeared, so this is a newly noticed advisory, not advance warning. No exploitation was found.",
+      "affected": "nginx 0.8.21 through 1.31.10, per the nginx security advisory, when configured with a feature that issues subrequests such as SSI, mirror, auth_request or addition. Not vulnerable: 1.31.11 and later, 1.30.9 and later.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "nginx",
+          "version": "1.31.11",
+          "platform": null,
+          "branch": "mainline",
+          "cves": [
+            "CVE-2026-137663"
+          ],
+          "source_ids": [
+            "nginx-subrequest-137663-nginx-adv"
+          ]
+        },
+        {
+          "component": "nginx",
+          "version": "1.30.9",
+          "platform": null,
+          "branch": "stable",
+          "cves": [
+            "CVE-2026-137663"
+          ],
+          "source_ids": [
+            "nginx-subrequest-137663-nginx-adv"
+          ]
+        }
+      ],
+      "summary": "nginx has a use-after-free when a subrequest is made while a request body is being discarded. It needs a feature that issues subrequests, such as SSI, mirror, auth_request or addition. nginx fixed it in 1.31.11 and 1.30.9 alongside other memory flaws, and Ubuntu shipped fixed packages on December 14 (USN-9796-1). No attacks are reported, and it is not in CISA KEV.",
+      "action": "Update nginx to 1.31.11 (mainline) or 1.30.9 (stable) or later, or install your distribution's fixed package, such as Ubuntu's USN-9796-1 update. Prioritize servers that use SSI, mirror, auth_request or addition.",
+      "gaps": "No exploitation was found. NGINX Plus customers should check F5's advisory for their release.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -872,7 +904,7 @@
         {
           "cve": "CVE-2026-137663",
           "probability": 0.00906,
-          "score_date": "2026-12-11",
+          "score_date": "2026-12-14",
           "source_ids": [
             "nginx-subrequest-137663-epss"
           ]
@@ -886,6 +918,31 @@
         "detected_via": "x:catchup"
       },
       "sources": [
+        {
+          "id": "nginx-subrequest-137663-nginx-adv",
+          "kind": "vendor_advisory",
+          "url": "https://nginx.org/en/security_advisories.html",
+          "label": "nginx security advisories (CVE-2026-137663)",
+          "checked_at": "2026-12-14T23:34:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "nginx-subrequest-137663-usn",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/notices/USN-9796-1",
+          "label": "Ubuntu USN-9796-1: nginx vulnerabilities",
+          "checked_at": "2026-12-14T23:34:19Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        },
         {
           "id": "nginx-subrequest-137663-cve-137663",
           "kind": "vendor_advisory",
@@ -902,7 +959,7 @@
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "label": "CISA KEV catalog (local snapshot)",
-          "checked_at": "2026-12-12T14:18:49Z",
+          "checked_at": "2026-12-14T23:34:19Z",
           "supports": [
             "kev"
           ]
@@ -912,7 +969,7 @@
           "kind": "score_service",
           "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-137663",
           "label": "FIRST EPSS API",
-          "checked_at": "2026-12-12T14:18:49Z",
+          "checked_at": "2026-12-14T23:34:19Z",
           "supports": [
             "epss"
           ]

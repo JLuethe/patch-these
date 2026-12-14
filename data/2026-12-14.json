@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-13",
   "coverage_end": "2026-12-14",
   "published_at": "2026-12-14T10:17:32Z",
-  "updated_at": "2026-12-14T22:24:15Z",
+  "updated_at": "2026-12-14T23:34:19Z",
   "corrections": [
     {
       "at": "2026-12-14T10:17:32Z",
@@ -54,6 +54,13 @@
         "trellix-hx-console-13403",
         "apple-27-3-december-2026",
         "macroview-cctv-preauth-rce"
+      ]
+    },
+    {
+      "at": "2026-12-14T23:34:19Z",
+      "summary": "Feed wake: added a verified Act soon item for three new Convex Auth v1 advisories (phone sign-in account takeover, password brute force, cross-table document modification); update @convex-dev/auth to 0.0.99 or later, as the December 11 advice of 0.0.98 does not fix them.",
+      "item_ids": [
+        "convex-auth-v1-0-0-99"
       ]
     }
   ],
@@ -1393,6 +1400,89 @@
             "summary"
           ]
         }
+      ]
+    },
+    {
+      "id": "convex-auth-v1-0-0-99",
+      "product": "@convex-dev/auth v1 (npm, Convex Auth library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "GitHub rates two of the three new Convex Auth advisories Critical (CVSS 4.0 9.3): an unauthenticated attacker can take over user accounts in apps that use phone sign-in or passwords. Version 0.0.99 fixes them, so the 0.0.98 update from December 11 is not enough. Convex says it knows of no exploitation of the password issue.",
+      "cves": [],
+      "affected": "npm @convex-dev/auth below 0.0.99 (Convex Auth v1): apps with a phone (SMS) sign-in provider (GHSA-v5f6-vr9p-5pr6), apps with the Password provider or another password-checking provider (GHSA-8294-qrgq-r2pw), and any app below 0.0.96 (GHSA-579h-4cfp-fh53). Not affected: @convex-dev/auth 2.x.",
+      "fixes": [
+        {
+          "component": "@convex-dev/auth",
+          "version": "0.0.99",
+          "platform": "npm",
+          "branch": "v1",
+          "cves": [],
+          "source_ids": [
+            "cav1-ghsa-v5f6",
+            "cav1-ghsa-8294"
+          ]
+        }
+      ],
+      "summary": "Convex published three more advisories for Convex Auth v1 on December 14. In apps with phone sign-in, an attacker without an account can sign in as another user; a variant lets an attacker add any phone number to their own account as verified. In apps with password sign-in, the failed-sign-in rate limit does not cover every password check, so an attacker who knows an account's email can guess its password without limit, even when the account is locked. A third flaw, fixed in 0.0.96, let an unauthenticated caller modify or delete a document in any table if they knew its ID. Convex added a best-effort server-side fix for the phone sign-in flaw on Convex cloud deployments; self-hosted and local deployments get no such protection, and the password flaw affects every deployment type. No CVEs have been assigned.",
+      "action": "Update @convex-dev/auth to 0.0.99 or later and redeploy, including if you already moved to 0.0.98 for the December 11 advisory. Then check function-call volume for an unusual spike in auth:signIn calls.",
+      "gaps": "No CVEs have been assigned. Convex's cloud mitigation for the phone sign-in flaw is best-effort and does not cover modified copies of the library. Convex states it knows of no exploitation of the password flaw; the phone sign-in advisory does not say either way.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cav1-ghsa-v5f6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6",
+          "label": "GitHub advisory GHSA-v5f6-vr9p-5pr6 (phone sign-in account takeover)",
+          "checked_at": "2026-12-14T23:34:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "cav1-ghsa-8294",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-8294-qrgq-r2pw",
+          "label": "GitHub advisory GHSA-8294-qrgq-r2pw (password brute force)",
+          "checked_at": "2026-12-14T23:34:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps"
+          ]
+        },
+        {
+          "id": "cav1-ghsa-579h",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-579h-4cfp-fh53",
+          "label": "GitHub advisory GHSA-579h-4cfp-fh53 (cross-table document modification)",
+          "checked_at": "2026-12-14T23:34:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ],
+      "steps": [
+        "Check which @convex-dev/auth version each Convex project uses; 2.x is not affected.",
+        "Upgrade to 0.0.99 or later (Convex says it has no breaking changes) and redeploy every deployment, including self-hosted and local ones.",
+        "Review function-call volume and sign-in logs for an unusual spike in auth:signIn calls and failed sign-in attempts."
       ]
     }
   ]
