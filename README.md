@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-13.md) · [Structured data](data/2026-12-13.json)
 
-Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 8:24 PM PST.
+Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 10:23 PM PST.
 
 ### Early signals: not yet verified
 
@@ -36,6 +36,7 @@ Coverage: 12–13 December 2026. Updated: 13 Dec 2026 · 8:24 PM PST.
 - **[LocateAndFilter (WordPress plugin, versions up to 1.7.1)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-locateandfilter-wp-116625) — Act soon / Mitigate:** If any WordPress site you run uses LocateAndFilter, deactivate and delete the plugin now, since no fixed version exists. Check the site for unexpected PHP files and new admin users, and rotate the site's database and admin credentials if you find any.
 - **[D-Link DIR-820L and DIR-820LW routers (end-of-life)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-dlink-dir820l-151066-151073) — Act soon / Replace:** If you still use a DIR-820L or DIR-820LW, replace it with a supported router. Until then, turn off remote (WAN) administration, keep the router's web interface reachable only from trusted devices, and do not expose it to the internet.
 - **[Dropbear SSH (server and client), including builds bundled in routers and embedded devices](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-dropbear-ecdsa-timing-146431) — Act soon / Update:** If you run Dropbear, or devices that embed it, update to 2026.95 or the vendor's build that includes the fix, then replace ECDSA host and user keys that were exposed to untrusted networks. If your Dropbear uses a system libtomcrypt, update that library too.
+- **[zotero-mcp-server (PyPI package, container images and MCP Registry entry)](https://jluethe.github.io/patch-these/digests/2026-12-13/#item-zotero-mcp-server-0-18-1-compromise) — Act soon / Mitigate:** If you installed or ran 0.18.1, or built or pulled the affected container images, look for the files the maintainer lists and, if any are present, treat the machine as compromised and change credentials from a clean device. Either way, uninstall zotero-mcp-server and use 0.18.0.
 
 <!-- END GENERATED EDITION -->
 

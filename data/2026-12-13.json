@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-12",
   "coverage_end": "2026-12-13",
   "published_at": "2026-12-13T14:19:15Z",
-  "updated_at": "2026-12-14T04:24:53Z",
+  "updated_at": "2026-12-14T06:23:44Z",
   "corrections": [
     {
       "at": "2026-12-13T16:20:06Z",
@@ -51,6 +51,13 @@
       "summary": "Added one early signal, not yet verified: a critical FusionPBX command injection reported by VulnCheck.",
       "item_ids": [
         "fusionpbx-hangup-rx-151154"
+      ]
+    },
+    {
+      "at": "2026-12-14T06:23:44Z",
+      "summary": "Added a verified supply-chain item: the maintainer-confirmed compromise of zotero-mcp-server 0.18.1.",
+      "item_ids": [
+        "zotero-mcp-server-0-18-1-compromise"
       ]
     }
   ],
@@ -1012,6 +1019,53 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zotero-mcp-server-0-18-1-compromise",
+      "product": "zotero-mcp-server (PyPI package, container images and MCP Registry entry)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "The maintainer confirmed that release 0.18.1 of zotero-mcp-server was published with stolen credentials and carries malware for Windows and macOS; anyone who installed it needs to check their machine.",
+      "cves": [],
+      "affected": "zotero-mcp-server 0.18.1 (PyPI), container images ghcr.io/54yyyu/zotero-mcp tagged 0.18.1, 0.18.2, 0.18, and builds from the project's git tags or main between about 16:30 and 17:20 UTC on December 10, 2026. Version 0.18.0 is the last legitimate release.",
+      "fixes": [],
+      "summary": "The maintainer of zotero-mcp-server confirmed on December 11 that version 0.18.1 was not released by him: two unsigned commits and a release were pushed with his GitHub account, which he believes had its credentials stolen. The release added a hidden loader that downloads and runs a program on Windows and macOS when a Zotero MCP configuration file exists. Container images from the same commits are affected too. The MCP Registry removed the package, 0.18.1 is quarantined on PyPI, and 0.18.2 was never published to PyPI. The maintainer says a fuller advisory will follow.",
+      "action": "If you installed or ran 0.18.1, or built or pulled the affected container images, look for the files the maintainer lists and, if any are present, treat the machine as compromised and change credentials from a clean device. Either way, uninstall zotero-mcp-server and use 0.18.0.",
+      "steps": [
+        "Check for the files the maintainer lists: on macOS a mp folder in the temp directory containing MyApp.app and ~/.cache/zotero-mcp/.r, on Windows %TEMP%\\mp\\rich-cf-2.exe.",
+        "If any are present, stop the process, disconnect the machine from the network, rotate every credential and token you use from a different clean device, and reinstall the system if you can. Removing the files is not enough.",
+        "Run pip uninstall zotero-mcp-server and install zotero-mcp-server==0.18.0, and check uvx, pipx and uv tool installations too.",
+        "Do not use the ghcr.io/54yyyu/zotero-mcp container tags 0.18.1, 0.18.2 or 0.18."
+      ],
+      "gaps": "The maintainer's fuller advisory has not been published yet. Whether the latest container tag is now clean was still being asked on December 12. The security firms' payload analyses were not read.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "zotero-mcp-issue"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "zotero-mcp-issue",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/54yyyu/zotero-mcp/issues/955",
+          "label": "zotero-mcp issue 955: 0.18.1 is compromised, with the maintainer's confirmation and cleanup steps (December 10 to 12, 2026)",
+          "checked_at": "2026-12-14T06:23:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action"
           ]
         }
       ]
