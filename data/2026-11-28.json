@@ -4,7 +4,7 @@
   "coverage_start": "2026-11-27",
   "coverage_end": "2026-11-28",
   "published_at": "2026-11-28T14:02:00Z",
-  "updated_at": "2026-11-29T05:57:40Z",
+  "updated_at": "2026-12-14T16:29:56Z",
   "corrections": [
     {
       "at": "2026-11-28T17:58:00Z",
@@ -42,6 +42,13 @@
         "etherpad-114516",
         "digit-136706",
         "movable-type-117687"
+      ]
+    },
+    {
+      "at": "2026-12-14T16:29:56Z",
+      "summary": "Promoted the FortiOS HA command-execution early signal (CVE-2026-126259) to verified: Fortinet's FG-IR-26-273 confirms the flaw (CVSS 9.0), fixed releases 8.0.1, 7.6.8, 7.4.13 and 7.2.14, and lists no known exploitation.",
+      "item_ids": [
+        "fortinet-fortios-126259"
       ]
     }
   ],
@@ -593,27 +600,80 @@
       "product": "Fortinet FortiOS",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "priority": "act_soon",
-      "action_type": "investigate",
-      "priority_reason": "A vulnerability-alert account reports public exploit code for CVE-2026-126259 in FortiOS, rated 9.8, with no fix listed; not yet confirmed with a Fortinet PSIRT advisory.",
+      "action_type": "update",
+      "priority_reason": "Fortinet's advisory rates this FortiOS high-availability flaw critical (CVSS 9.0) and lists fixed releases for every branch; it needs a position on the HA network segment and Fortinet lists no known exploitation.",
       "cves": [
         "CVE-2026-126259"
       ],
-      "affected": "Per posts: Fortinet FortiOS; versions not stated.",
-      "fix_status": "unknown",
-      "fixes": [],
-      "summary": "Not yet verified. A post on X says public exploit code exists for CVE-2026-126259 in Fortinet FortiOS, scored 9.8, and that no fix is listed yet. This edition has not read Fortinet's PSIRT advisory. CISA KEV does not list the CVE.",
-      "action": "Check whether you run FortiOS devices with management interfaces reachable from the internet, and watch Fortinet's PSIRT page for an advisory on CVE-2026-126259.",
-      "gaps": "Fortinet's PSIRT advisory was not read; affected versions and fix status are unconfirmed. Exploitation is unknown.",
+      "affected": "FortiOS 8.0.0, 7.6.0 through 7.6.7, 7.4.0 through 7.4.12 and 7.2.0 through 7.2.13. Fortinet says exploitation needs an attacker on the HA segment; configurations with HA FGSP plus standalone-config-sync, or autoscale, are named, and FGCP HA clusters (active-passive and active-active) are also affected on vulnerable versions.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "FortiOS",
+          "version": "8.0.1",
+          "platform": null,
+          "branch": "8.0",
+          "cves": [
+            "CVE-2026-126259"
+          ],
+          "source_ids": [
+            "fortiguard-fg-ir-26-273"
+          ]
+        },
+        {
+          "component": "FortiOS",
+          "version": "7.6.8",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-126259"
+          ],
+          "source_ids": [
+            "fortiguard-fg-ir-26-273"
+          ]
+        },
+        {
+          "component": "FortiOS",
+          "version": "7.4.13",
+          "platform": null,
+          "branch": "7.4",
+          "cves": [
+            "CVE-2026-126259"
+          ],
+          "source_ids": [
+            "fortiguard-fg-ir-26-273"
+          ]
+        },
+        {
+          "component": "FortiOS",
+          "version": "7.2.14",
+          "platform": null,
+          "branch": "7.2",
+          "cves": [
+            "CVE-2026-126259"
+          ],
+          "source_ids": [
+            "fortiguard-fg-ir-26-273"
+          ]
+        }
+      ],
+      "summary": "Fortinet advisory FG-IR-26-273 (published Nov 10, updated Nov 16) describes a missing-authentication flaw (CWE-306) in FortiOS HA handling: an unauthenticated attacker on the HA segment can send crafted HA packets and run commands as super admin. Fortinet rates it critical (CVSS 9.0), found internally, and marks Known Exploited as No. An earlier X post reported public exploit code; the advisory does not say so.",
+      "action": "Upgrade FortiOS to 8.0.1, 7.6.8, 7.4.13 or 7.2.14 (or later). On fixed versions, enable the HA password, encryption and authentication settings Fortinet lists if the HA segment is not fully trusted, and keep that segment isolated. A FortiGuard virtual patch (FG-VD-61445.0day) is available in FMWP update 26.082.",
+      "gaps": "Whether public exploit code exists is not confirmed by Fortinet; the original report came from a social post. No in-the-wild exploitation is listed by Fortinet or CISA KEV (checked against the Dec 11 feed).",
       "exploitation": {
         "status": "unknown",
-        "source_ids": [],
+        "source_ids": [
+          "fortiguard-fg-ir-26-273"
+        ],
         "by_cve": [
           {
             "cve": "CVE-2026-126259",
             "status": "unknown",
-            "source_ids": []
+            "source_ids": [
+              "fortiguard-fg-ir-26-273"
+            ]
           }
         ]
       },
@@ -627,7 +687,17 @@
           ]
         }
       ],
-      "cvss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-126259",
+          "score": 9.0,
+          "version": "3.x",
+          "authority": "Fortinet (CNA)",
+          "source_ids": [
+            "fortiguard-fg-ir-26-273"
+          ]
+        }
+      ],
       "epss": [
         {
           "cve": "CVE-2026-126259",
@@ -646,15 +716,15 @@
           "label": "Discussed on X",
           "checked_at": null,
           "supports": [
-            "summary"
+            "gaps"
           ]
         },
         {
           "id": "cisa-kev",
           "kind": "government_alert",
           "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "label": "CISA KEV catalog feed, dateReleased 2026-11-27",
-          "checked_at": "2026-11-28T17:58:00Z",
+          "label": "CISA KEV catalog feed, dateReleased 2026-12-11",
+          "checked_at": "2026-12-14T16:29:56Z",
           "supports": [
             "kev"
           ]
@@ -667,6 +737,21 @@
           "checked_at": "2026-11-28T17:58:00Z",
           "supports": [
             "epss"
+          ]
+        },
+        {
+          "id": "fortiguard-fg-ir-26-273",
+          "kind": "vendor_advisory",
+          "url": "https://www.fortiguard.com/psirt/FG-IR-26-273",
+          "label": "Fortinet PSIRT FG-IR-26-273: Unauthenticated adjacent command execution via HA",
+          "checked_at": "2026-12-14T16:29:56Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation"
           ]
         }
       ]
