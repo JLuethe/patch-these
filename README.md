@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-15.md) · [Structured data](data/2026-12-15.json)
 
-Coverage: 14–15 December 2026. Updated: 15 Dec 2026 · 12:28 PM PST.
+Coverage: 14–15 December 2026. Updated: 15 Dec 2026 · 2:25 PM PST.
 
 ### Early signals: not yet verified
 
@@ -33,6 +33,7 @@ No items for this audience in this edition.
 - **[GitLab Community and Enterprise Edition (self-managed)](https://jluethe.github.io/patch-these/digests/2026-12-15/#item-gitlab-exiftool-151084) — Act soon / Update:** Upgrade self-managed GitLab to 19.6.4, 19.5.11, 19.4.13 or later now. Official Linux packages and container images include the patched ExifTool; for self-compiled installs, also make sure the system ExifTool is 13.68 or later. Other software that runs ExifTool 13.20 to 13.67 on untrusted files should update ExifTool too.
 - **[Cisco Secure Firewall Management Center (FMC) Software](https://jluethe.github.io/patch-these/digests/2026-12-15/#item-cisco-fmc-20079-20316) — Act soon / Update:** If you run on-premises Cisco Secure FMC, confirm it is on a fixed release from Cisco's advisory (for example 7.4.8, 7.6.6 or 7.7.13 on those branches) and that the fix for CVE-2026-20316 is applied too. If the management interface was ever reachable from the internet before you patched, check the device against Cisco's and Sophos's indicators of compromise and contact Cisco TAC if anything matches; upgrading alone does not remove an implant.
 - **[Apache Grails Spring Security REST plugin](https://jluethe.github.io/patch-these/digests/2026-12-15/#item-grails-spring-security-rest-129701) — Act soon / Update:** If your Grails application uses Spring Security REST with useEncryptedJwt enabled, update to 7.0.18, 7.1.8, 7.2.5, 8.0.1 or later. Users of the older org.grails.plugins:spring-security-rest plugin (1.5.0.M3 through 7.0.0-M3) should move to a fixed Apache Grails Spring Security REST release.
+- **[mcp-atlassian (MCP server for Jira and Confluence)](https://jluethe.github.io/patch-these/digests/2026-12-15/#item-mcp-atlassian-152979) — Act soon / Update:** If you run mcp-atlassian with the SSE or streamable-http transport, update to 0.24.8 or later, which fixes both issues. If you cannot update right away, stop exposing the SSE transport to untrusted networks and turn off ALLOW\_GLOBAL\_CRED\_FALLBACK.
 
 <!-- END GENERATED EDITION -->
 
