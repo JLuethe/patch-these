@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-14.md) · [Structured data](data/2026-12-14.json)
 
-Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 4:19 PM PST.
+Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 6:19 PM PST.
 
 ### Early signals: not yet verified
 
@@ -39,6 +39,7 @@ Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 4:19 PM PST.
 - **[Trellix HX Console (Endpoint Security) 10.0.5 and earlier](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-trellix-hx-console-13403) — Act soon / Mitigate:** Find your Trellix HX Console servers and check their version. Make sure the console is not reachable from the internet or untrusted networks, and read Trellix knowledge base article 000015975 for the fix or workaround that applies to you.
 - **[@convex-dev/auth v1 (npm, Convex Auth library)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-convex-auth-v1-0-0-99) — Act soon / Update:** Update @convex-dev/auth to 0.0.99 or later and redeploy, including if you already moved to 0.0.98 for the December 11 advisory. Then check function-call volume for an unusual spike in auth:signIn calls.
 - **[Payara Server (Enterprise and Community)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-payara-server-144879) — Act soon / Update:** Update Payara Server to 7.5.0, 6.43.0, 5.92.0 or 4.1.2.191.60 (Community: 7.2026.12 or later). Until then, keep the Administration Console off untrusted networks and limit who can sign in to it.
+- **[Anti-Malware Security and Brute-Force Firewall WordPress plugin](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-wp-anti-malware-103698) — Act soon / Update:** Update the Anti-Malware Security and Brute-Force Firewall plugin to 4.23.91 or later. If the site ever quarantined malicious files, check that they are still quarantined or deleted after updating.
 - **[ecdsa Rust crate 0.17.0 (P-521 prehash signing)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-rust-ecdsa-p521-rustsec-2026-0675) — Monitor / Update:** If your Rust project uses the ecdsa crate 0.17.0 with P-521, update to 0.17.1 or later (cargo update -p ecdsa). Treat P-521 keys that signed prehashed messages with an affected version as possibly exposed and plan to rotate them.
 
 <!-- END GENERATED EDITION -->

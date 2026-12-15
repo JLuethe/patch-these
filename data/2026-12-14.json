@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-13",
   "coverage_end": "2026-12-14",
   "published_at": "2026-12-14T10:17:32Z",
-  "updated_at": "2026-12-15T00:19:01Z",
+  "updated_at": "2026-12-15T02:19:47Z",
   "corrections": [
     {
       "at": "2026-12-14T10:17:32Z",
@@ -69,6 +69,14 @@
       "item_ids": [
         "payara-server-144879",
         "rust-ecdsa-p521-rustsec-2026-0675"
+      ]
+    },
+    {
+      "at": "2026-12-15T02:19:47Z",
+      "summary": "Added a verified item on the Anti-Malware Security and Brute-Force Firewall WordPress plugin (CVE-2026-103698, fixed in 4.23.91), and added Trellix's second HX Console record, CVE-2026-107101 (authentication bypass, CVSS 4.0 9.2), to the Trellix item.",
+      "item_ids": [
+        "wp-anti-malware-103698",
+        "trellix-hx-console-13403"
       ]
     }
   ],
@@ -1160,15 +1168,16 @@
       "priority": "act_soon",
       "action_type": "mitigate",
       "fix_status": "unknown",
-      "priority_reason": "Trellix published CVE-2026-13403 on December 14 with a CVSS 4.0 score of 10: an unauthenticated attacker can run arbitrary commands on HX Console 10.0.5 and earlier through a PDF generation endpoint. It is not in CISA KEV, EPSS has no score yet, and no source I read reports exploitation. The fixed version could not be confirmed.",
+      "priority_reason": "Trellix published CVE-2026-13403 on December 14 with a CVSS 4.0 score of 10: an unauthenticated attacker can run arbitrary commands on HX Console 10.0.5 and earlier through a PDF generation endpoint. It is not in CISA KEV, EPSS has no score yet, and no source I read reports exploitation. The fixed version could not be confirmed. Trellix also published CVE-2026-107101 (CVSS 4.0 9.2), an authentication bypass in HX 10.0.5 through host header injection that exposes protected information; it is not in KEV either.",
       "cves": [
-        "CVE-2026-13403"
+        "CVE-2026-13403",
+        "CVE-2026-107101"
       ],
       "affected": "Trellix HX Console 10.0.5 and all prior versions, per the Trellix CVE record.",
       "fixes": [],
-      "summary": "Trellix's CVE record says HX Console exposes a PDF generation endpoint that can be reached without authentication, and that an attacker can use it to make the server send requests on its behalf (server-side request forgery) and execute arbitrary commands. The record points to Trellix knowledge base article 000015975 for details.",
+      "summary": "Trellix's CVE record says HX Console exposes a PDF generation endpoint that can be reached without authentication, and that an attacker can use it to make the server send requests on its behalf (server-side request forgery) and execute arbitrary commands. The record points to Trellix knowledge base article 000015975 for details. A second Trellix record published the same day, CVE-2026-107101, describes an authentication bypass in HX 10.0.5 through host header injection that lets an attacker obtain protected information; it points to the same knowledge base article.",
       "action": "Find your Trellix HX Console servers and check their version. Make sure the console is not reachable from the internet or untrusted networks, and read Trellix knowledge base article 000015975 for the fix or workaround that applies to you.",
-      "gaps": "Trellix knowledge base article 000015975 requires a JavaScript-capable browser and was not read, so the fixed version and any workaround are not confirmed. EPSS has no score for this new CVE.",
+      "gaps": "Trellix knowledge base article 000015975 requires a JavaScript-capable browser and was not read, so the fixed version and any workaround are not confirmed. EPSS has no score for either new CVE. Posts say Trellix published three HX issues; only two CVE records were checked.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -1181,6 +1190,14 @@
           "source_ids": [
             "cisa-kev-1414"
           ]
+        },
+        {
+          "cve": "CVE-2026-107101",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1800"
+          ]
         }
       ],
       "cvss": [
@@ -1191,6 +1208,15 @@
           "authority": "Trellix (CNA)",
           "source_ids": [
             "trellix-cve-13403"
+          ]
+        },
+        {
+          "cve": "CVE-2026-107101",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "Trellix (CNA)",
+          "source_ids": [
+            "trellix-cve-107101"
           ]
         }
       ],
@@ -1228,6 +1254,28 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "trellix-cve-107101",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-107101",
+          "label": "CVE record CVE-2026-107101 (Trellix CNA, published December 14, 2026)",
+          "checked_at": "2026-12-15T02:19:47Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-1800",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.11)",
+          "checked_at": "2026-12-15T02:19:47Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
@@ -1756,6 +1804,99 @@
             "fixes",
             "action",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-anti-malware-103698",
+      "product": "Anti-Malware Security and Brute-Force Firewall WordPress plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "The WPScan CVE record (published December 9) says the plugin's quarantine-restore feature needs no authentication and can leak an administrator's internal access token, so an unauthenticated attacker can put previously quarantined malicious code back where it runs. Posts put the plugin at more than 100,000 installations. It is not in CISA KEV and EPSS is about 1%.",
+      "cves": [
+        "CVE-2026-103698"
+      ],
+      "affected": "Anti-Malware Security and Brute-Force Firewall plugin versions before 4.23.91.",
+      "fixes": [
+        {
+          "component": "Anti-Malware Security and Brute-Force Firewall",
+          "version": "4.23.91",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-103698"
+          ],
+          "source_ids": [
+            "cve-103698"
+          ]
+        }
+      ],
+      "summary": "According to the CVE record from WPScan, the plugin's quarantine-restore function can be reached without logging in and can be made to disclose an administrator's internal access token. An unauthenticated attacker can use it to restore quarantined malicious code to an executable location, which on sites that had quarantined malware can lead to code running on the server.",
+      "action": "Update the Anti-Malware Security and Brute-Force Firewall plugin to 4.23.91 or later. If the site ever quarantined malicious files, check that they are still quarantined or deleted after updating.",
+      "gaps": "The WPScan advisory page could not be loaded (HTTP 403); this item relies on the CVE record. No CVSS score was found in the record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-103698",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1800"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-103698",
+          "probability": 0.01339,
+          "score_date": "2026-12-14",
+          "source_ids": [
+            "epss-103698"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-103698",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-103698",
+          "label": "CVE record CVE-2026-103698 (WPScan CNA, published December 9, 2026)",
+          "checked_at": "2026-12-15T02:19:47Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-1800",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.11)",
+          "checked_at": "2026-12-15T02:19:47Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "epss-103698",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-103698",
+          "label": "FIRST EPSS score (score date 2026-12-14)",
+          "checked_at": "2026-12-15T02:19:47Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
