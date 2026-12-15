@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-14",
   "coverage_end": "2026-12-15",
   "published_at": "2026-12-15T08:24:01Z",
-  "updated_at": "2026-12-15T14:28:38Z",
+  "updated_at": "2026-12-15T16:22:34Z",
   "corrections": [
     {
       "at": "2026-12-15T08:24:01Z",
@@ -32,6 +32,14 @@
       "summary": "Added Cisco Secure FMC CVE-2026-20079 and CVE-2026-20316 (both in CISA KEV); Sophos published new details on implants found on compromised devices.",
       "item_ids": [
         "cisco-fmc-20079-20316"
+      ]
+    },
+    {
+      "at": "2026-12-15T16:22:34Z",
+      "summary": "Added an early signal on the iOS 27.3 iCloud Private Relay WebTransport IP leak (Mysk) and the @exchangedevlab/check npm malware (GHSA-3grx-rcfh-hq85).",
+      "item_ids": [
+        "ios-27-3-private-relay-webtransport-leak",
+        "npm-exchangedevlab-check-malware"
       ]
     }
   ],
@@ -559,6 +567,117 @@
           "kind": "social_report",
           "url": "https://bsky.app/profile/e-kiledjian.bsky.social/post/3n4pkvjuoj2eq",
           "label": "Bluesky post pointing to the Sophos report",
+          "checked_at": null,
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ios-27-3-private-relay-webtransport-leak",
+      "product": "iCloud Private Relay on iOS 27.3 (Safari/WebKit WebTransport)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Researchers at Mysk report that iOS 27.3 brings back a WebTransport leak that exposes the device's real IP address even with iCloud Private Relay on. Apple has not confirmed it, and it leaks identity, not device control.",
+      "cves": [],
+      "affected": "iOS 27.3 with iCloud Private Relay enabled, per Mysk; Mysk says the original leak was fixed in iOS 26.6.1 and stayed fixed through iOS 27.2.1.",
+      "fixes": [],
+      "summary": "Mysk reports a regression in iOS 27.3: websites using WebTransport can again see the device's real IP address while iCloud Private Relay is on. AppleInsider and other outlets repeated the finding on December 15. Apple has not commented in any source read for this run.",
+      "action": "If you rely on iCloud Private Relay to hide your IP address on iOS 27.3, assume websites may still see it until Apple ships a fix; use a trusted VPN for browsing where your IP matters. Watch for an Apple security update that mentions Private Relay or WebTransport.",
+      "gaps": "Not confirmed by Apple. No CVE or Apple advisory yet. Whether macOS 27.3 is affected was not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/mysk_co/status/2132572645149270119",
+        "original_published_at": "2026-12-14T20:25:14Z",
+        "first_seen_at": "2026-12-15T16:13:28Z",
+        "detected_via": "mastodon:infosec.exchange:local:catchup"
+      },
+      "sources": [
+        {
+          "id": "mysk-x",
+          "kind": "social_report",
+          "url": "https://x.com/mysk_co/status/2132572645149270119",
+          "label": "Mysk on X: iOS 27.3 Private Relay regression",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "affected",
+            "discovery"
+          ]
+        },
+        {
+          "id": "appleinsider-relay",
+          "kind": "researcher_report",
+          "url": "https://appleinsider.com/articles/26/12/15/icloud-private-relay-is-leaky-again-in-ios-273",
+          "label": "AppleInsider: iCloud Private Relay is leaky again in iOS 27.3",
+          "checked_at": "2026-12-15T16:22:34Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npm-exchangedevlab-check-malware",
+      "product": "@exchangedevlab/check npm package",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "GitHub's advisory database lists every version of @exchangedevlab/check as malware and says any computer that installed or ran it should be considered fully compromised.",
+      "cves": [],
+      "affected": "All versions of the npm package @exchangedevlab/check (>= 0), per GitHub advisory GHSA-3grx-rcfh-hq85.",
+      "fixes": [],
+      "summary": "GitHub published GHSA-3grx-rcfh-hq85 on December 14, 2026, marking @exchangedevlab/check as malware. Posts describe it as part of fake 'assessment' packages that steal saved browser logins and crypto-wallet data when run; GitHub's advisory itself says only that the machine should be treated as compromised.",
+      "action": "Search your projects, lockfiles and developer machines for @exchangedevlab/check. If it was installed or run, treat that computer as compromised: from a different, clean computer, rotate every password, token and key stored on it, then remove the package and rebuild or reimage the machine.",
+      "gaps": "Other package names from the same campaign were not checked against GitHub advisories in this run. Download counts unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-3grx-rcfh-hq85",
+        "original_published_at": "2026-12-14T22:38:17Z",
+        "first_seen_at": "2026-12-15T16:17:40Z",
+        "detected_via": "x:exploitation"
+      },
+      "sources": [
+        {
+          "id": "ghsa-3grx-rcfh-hq85",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-3grx-rcfh-hq85",
+          "label": "GitHub Advisory GHSA-3grx-rcfh-hq85: Malware in @exchangedevlab/check",
+          "checked_at": "2026-12-15T16:22:34Z",
+          "supports": [
+            "affected",
+            "summary",
+            "action",
+            "priority"
+          ]
+        },
+        {
+          "id": "infrastack-x",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2132846827661819917",
+          "label": "Post on X about the fake assessment npm packages",
           "checked_at": null,
           "supports": [
             "discovery"
