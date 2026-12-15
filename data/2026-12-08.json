@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-07",
   "coverage_end": "2026-12-08",
   "published_at": "2026-12-08T10:26:24Z",
-  "updated_at": "2026-12-15T20:33:51Z",
+  "updated_at": "2026-12-15T22:30:20Z",
   "corrections": [
     {
       "at": "2026-12-08T14:44:30Z",
@@ -129,6 +129,13 @@
     {
       "at": "2026-12-15T20:33:51Z",
       "summary": "Chrome 159 item: Microsoft's Security Update Guide now lists Edge 159.0.4402.55 (released December 10) as fixing Chrome 159 CVEs, including Critical CVE-2026-147937; the action adds updating Edge to 159.0.4402.55 or later. Microsoft does not yet list the other five Critical CVEs for Edge. CISA KEV (catalog 2026.12.15) still lists none of the six.",
+      "item_ids": [
+        "chrome-159-273-fixes"
+      ]
+    },
+    {
+      "at": "2026-12-15T22:30:20Z",
+      "summary": "Chrome 159 item: adds Google's December 15 Extended Stable update, 156.0.8078.157 for Windows and macOS (nine security fixes, one Critical), as the update for fleets on the Extended Stable channel; those notes do not list the six Critical Chrome 159 CVEs. CISA KEV (catalog 2026.12.15) lists none of the item's CVEs.",
       "item_ids": [
         "chrome-159-273-fixes"
       ]
@@ -1813,6 +1820,16 @@
             "chrome159-msrc-147937",
             "chrome159-edge-rel"
           ]
+        },
+        {
+          "component": "Google Chrome (Extended Stable channel)",
+          "version": "156.0.8078.157",
+          "platform": "Windows and macOS",
+          "branch": "extended stable 156",
+          "cves": [],
+          "source_ids": [
+            "chrome156-ext-rel"
+          ]
         }
       ],
       "priority_reason": "Chrome 159 fixes 273 security issues, including six rated Critical (memory-corruption bugs in ANGLE, Dawn, WebAudio and ShapeDetection). Google's release notes do not say any of them is exploited, and none of the six is in CISA's KEV catalog, so this is a prompt-update item rather than an emergency.",
@@ -1826,8 +1843,8 @@
       ],
       "affected": "Google Chrome on Windows, macOS and Linux before 159.0.8154.58 (Windows and macOS 159.0.8154.58/.59). Chrome for Android 159.0.8154.58 is rolling out on Google Play over the next few days.",
       "summary": "Google released Chrome 159 to the stable channel on December 8, 2026 with 273 security fixes. Six are rated Critical: CVE-2026-147933 (buffer overflow in ANGLE), CVE-2026-148045 (buffer overflow in Dawn), CVE-2026-147989 (uninitialized variable in Dawn), CVE-2026-147913 (use after free in ANGLE), CVE-2026-147937 (use after free in WebAudio) and CVE-2026-147970 (buffer overflow in ShapeDetection). Google's notes do not report exploitation, and none of the six is in CISA's KEV catalog. The release rolls out over the coming days and weeks. Microsoft released Edge Stable 159.0.4402.55 on December 10 with the Chromium security updates, and on December 15 its Security Update Guide began listing the Chrome 159 CVEs fixed in that build, including Critical CVE-2026-147937.",
-      "action": "Open Chrome's menu, go to Help > About Google Chrome, let it update to 159.0.8154.58 or later, and click Relaunch. Managed fleets should push the new build. Microsoft Edge users should update to Edge 159.0.4402.55 or later (Settings > About Microsoft Edge), and other Chromium-based browsers should be updated when their vendors ship the matching fix.",
-      "gaps": "Only the six Critical CVEs are listed; the other 267 fixes were not individually reviewed. Bug details are restricted by Google until most users are updated. Microsoft's Security Update Guide (December 15) lists Edge 159.0.4402.55 as fixing CVE-2026-147937 and many other Chrome 159 CVEs, but does not yet list the other five Critical CVEs for Edge; Microsoft says CVEs are added as they become available.",
+      "action": "Open Chrome's menu, go to Help > About Google Chrome, let it update to 159.0.8154.58 or later, and click Relaunch. Managed fleets should push the new build; fleets kept on the Extended Stable channel should update to 156.0.8078.157 or later, released December 15 with nine security fixes (one rated Critical). Microsoft Edge users should update to Edge 159.0.4402.55 or later (Settings > About Microsoft Edge), and other Chromium-based browsers should be updated when their vendors ship the matching fix.",
+      "gaps": "Only the six Critical CVEs are listed; the other 267 fixes were not individually reviewed. Bug details are restricted by Google until most users are updated. Microsoft's Security Update Guide (December 15) lists Edge 159.0.4402.55 as fixing CVE-2026-147937 and many other Chrome 159 CVEs, but does not yet list the other five Critical CVEs for Edge; Microsoft says CVEs are added as they become available. Google's December 15 Extended Stable notes for 156.0.8078.157 list nine security fixes, including some Chrome 159 CVEs, but none of the six Critical Chrome 159 CVEs above; moving to Chrome 159 remains the complete fix. A December 15 Stable build, 159.0.8154.107/.108, was released with its security changes not yet published.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -1915,7 +1932,7 @@
           "kind": "government_alert",
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "label": "CISA Known Exploited Vulnerabilities catalog",
-          "checked_at": "2026-12-15T20:33:51Z",
+          "checked_at": "2026-12-15T22:30:20Z",
           "supports": [
             "kev",
             "priority_reason"
@@ -1953,6 +1970,18 @@
           "supports": [
             "summary",
             "fixes",
+            "gaps"
+          ]
+        },
+        {
+          "id": "chrome156-ext-rel",
+          "kind": "vendor_advisory",
+          "url": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01746129279.html",
+          "label": "Chrome Releases: Extended Stable Update for Desktop, December 15, 2026",
+          "checked_at": "2026-12-15T22:30:20Z",
+          "supports": [
+            "fixes",
+            "action",
             "gaps"
           ]
         }
