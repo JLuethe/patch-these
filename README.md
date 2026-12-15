@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-15.md) · [Structured data](data/2026-12-15.json)
 
-Coverage: 14–15 December 2026. Updated: 15 Dec 2026 · 2:14 AM PST.
+Coverage: 14–15 December 2026. Updated: 15 Dec 2026 · 4:14 AM PST.
 
 ### For everyone
 
@@ -23,6 +23,7 @@ No items for this audience in this edition.
 
 - **[WHMCS billing and automation platform](https://jluethe.github.io/patch-these/digests/2026-12-15/#item-whmcs-138269) — Act now / Update:** Update WHMCS to 8.13.9, 9.0.11, 9.1.3 or later now. Then review recent orders and invoices for the signs WHMCS lists: orders with a $0.00 or negative total, invoices marked Paid with no matching payment transaction, and an Unpaid invoice with a negative total next to invoices paid after it.
 - **[DEUTZ SerDia diagnostic software updater (DeutzUpdateTool) for Windows](https://jluethe.github.io/patch-these/digests/2026-12-15/#item-deutz-serdia-updater-compromise) — Act now / Check applicability:** Find every Windows device with the DEUTZ SerDia updater (DeutzUpdateTool.exe) and block or disable the updater until DEUTZ publishes verified recovery guidance. On devices that received the payload, remove persistence and rotate credentials from a clean device, following the Microsoft and Field Effect guidance.
+- **[GitLab Community and Enterprise Edition (self-managed)](https://jluethe.github.io/patch-these/digests/2026-12-15/#item-gitlab-exiftool-151084) — Act soon / Update:** Upgrade self-managed GitLab to 19.6.4, 19.5.11, 19.4.13 or later now. Official Linux packages and container images include the patched ExifTool; for self-compiled installs, also make sure the system ExifTool is 13.68 or later. Other software that runs ExifTool 13.20 to 13.67 on untrusted files should update ExifTool too.
 
 <!-- END GENERATED EDITION -->
 
