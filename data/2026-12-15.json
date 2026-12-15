@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-14",
   "coverage_end": "2026-12-15",
   "published_at": "2026-12-15T08:24:01Z",
-  "updated_at": "2026-12-15T18:26:55Z",
+  "updated_at": "2026-12-15T20:28:44Z",
   "corrections": [
     {
       "at": "2026-12-15T08:24:01Z",
@@ -48,6 +48,13 @@
       "item_ids": [
         "vmware-vcenter-123903-kev",
         "onlyoffice-workspace-142119-kev"
+      ]
+    },
+    {
+      "at": "2026-12-15T20:28:44Z",
+      "summary": "Added an Act soon item for Apache Grails Spring Security REST CVE-2026-129701 (encrypted JWTs accepted without a signature).",
+      "item_ids": [
+        "grails-spring-security-rest-129701"
       ]
     }
   ],
@@ -979,6 +986,145 @@
           "checked_at": null,
           "supports": [
             "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grails-spring-security-rest-129701",
+      "product": "Apache Grails Spring Security REST plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Apache rates CVE-2026-129701 important: with encrypted JWTs enabled, an unauthenticated attacker who has the application's RSA public key can log in as any user, and fixed releases are out. No exploitation was reported in the sources read, it was not in the CISA KEV catalog (version 2026.12.15), and EPSS had no score yet.",
+      "cves": [
+        "CVE-2026-129701"
+      ],
+      "affected": "Apache Grails Spring Security REST 7.0.0-M4 before 7.0.18, 7.1.0 before 7.1.8, 7.2.0 before 7.2.5 and 8.0.0-M1 before 8.0.1, and the older Grails Spring Security REST Plugin 1.5.0.M3 through 7.0.0-M3, when grails.plugin.springsecurity.rest.token.storage.jwt.useEncryptedJwt is enabled.",
+      "fixes": [
+        {
+          "component": "Apache Grails Spring Security REST",
+          "version": "7.0.18",
+          "platform": null,
+          "branch": "7.0.x",
+          "cves": [
+            "CVE-2026-129701"
+          ],
+          "source_ids": [
+            "grails-asf-129701"
+          ]
+        },
+        {
+          "component": "Apache Grails Spring Security REST",
+          "version": "7.1.8",
+          "platform": null,
+          "branch": "7.1.x",
+          "cves": [
+            "CVE-2026-129701"
+          ],
+          "source_ids": [
+            "grails-asf-129701"
+          ]
+        },
+        {
+          "component": "Apache Grails Spring Security REST",
+          "version": "7.2.5",
+          "platform": null,
+          "branch": "7.2.x",
+          "cves": [
+            "CVE-2026-129701"
+          ],
+          "source_ids": [
+            "grails-asf-129701"
+          ]
+        },
+        {
+          "component": "Apache Grails Spring Security REST",
+          "version": "8.0.1",
+          "platform": null,
+          "branch": "8.0.x",
+          "cves": [
+            "CVE-2026-129701"
+          ],
+          "source_ids": [
+            "grails-asf-129701"
+          ]
+        }
+      ],
+      "summary": "Apache disclosed CVE-2026-129701 on December 15, 2026 in the encrypted JWT support of the Grails Spring Security REST plugin. When encrypted JWTs are turned on, the plugin accepted a token encrypted to the application's RSA public key without checking a signature, so anyone with that public key could authenticate as any user. Apache says the plugin also deserialized the token's principal claim, which can let an attacker run code.",
+      "action": "If your Grails application uses Spring Security REST with useEncryptedJwt enabled, update to 7.0.18, 7.1.8, 7.2.5, 8.0.1 or later. Users of the older org.grails.plugins:spring-security-rest plugin (1.5.0.M3 through 7.0.0-M3) should move to a fixed Apache Grails Spring Security REST release.",
+      "gaps": "Apache has not published a CVSS score, EPSS had no score yet, and the advisory does not say whether turning off useEncryptedJwt is a supported workaround.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-129701",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-grails"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://lists.apache.org/thread.html/zp06lyrqodptzl94x7gpo95x13yhhv40",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-15T20:18:00Z",
+        "detected_via": "bluesky catchup"
+      },
+      "sources": [
+        {
+          "id": "grails-asf-129701",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread.html/zp06lyrqodptzl94x7gpo95x13yhhv40",
+          "label": "Apache Grails security announcement for CVE-2026-129701",
+          "checked_at": "2026-12-15T20:28:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "grails-cve-129701",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-129701",
+          "label": "CVE-2026-129701 record (Apache CNA)",
+          "checked_at": "2026-12-15T20:28:44Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev-grails",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.15)",
+          "checked_at": "2026-12-15T20:28:44Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "grails-social",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/infosec.skyfleet.blue/post/ihgczbvpkfyhs",
+          "label": "Bluesky post flagging the advisory",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
