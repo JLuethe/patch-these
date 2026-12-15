@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-13",
   "coverage_end": "2026-12-14",
   "published_at": "2026-12-14T10:17:32Z",
-  "updated_at": "2026-12-15T04:18:20Z",
+  "updated_at": "2026-12-15T06:18:30Z",
   "corrections": [
     {
       "at": "2026-12-14T10:17:32Z",
@@ -84,6 +84,13 @@
       "summary": "Added an early signal: MBSD reports rising attacks on the Pods WordPress plugin flaw CVE-2026-19598 (not yet verified).",
       "item_ids": [
         "wp-pods-19598"
+      ]
+    },
+    {
+      "at": "2026-12-15T06:18:30Z",
+      "summary": "Added an early signal: researchers report a public kernel read/write exploit (Terminus) for iOS 27.0.1 to 27.2.1 (not yet verified).",
+      "item_ids": [
+        "ios-27-terminus-kernel-rw"
       ]
     }
   ],
@@ -2001,6 +2008,59 @@
           "checked_at": "2026-12-15T04:18:20Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ios-27-terminus-kernel-rw",
+      "product": "Apple iOS 27.0.1 to 27.2.1 (Terminus kernel exploit)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Not yet verified. Researchers say they demonstrated a kernel memory read and write exploit for recent iOS 27 releases. It is not a full jailbreak and no attacks are reported, but it is a building block for spyware-grade exploit chains.",
+      "cves": [],
+      "affected": "Per the report: iOS 27.1 through 27.2.1 confirmed, 27.0.1 confirmed later; iOS 26.x may be affected but was untested; iOS 18.x is not affected. Whether iOS 27.3 blocks it is not stated.",
+      "fixes": [],
+      "summary": "Not yet verified. On December 15 The CyberSec Guru reported that the Revealer Project, a group of iOS researchers, publicly demonstrated Terminus, an exploit that gives kernel memory read and write access on iPhones running iOS 27.0.1 through 27.2.1, from the iPhone 11 to current models. The report says it defeats kernel address randomization but is not a complete jailbreak: Apple's page-table monitor (SPTM) and code-signing protections still stand in the way. The report is based on the team's announcement and demo video, with no analysis of the underlying bug, and no CVE or Apple statement links it to a fix.",
+      "action": "Check that your iPhones and iPads are on the latest iOS release Apple offers for them. Watch for an Apple security note that names this bug or confirms which release fixes it.",
+      "gaps": "The Revealer Project's own announcement was not located; the account here comes from a secondary write-up. No CVE, Apple advisory or fixed release is known, and no exploitation in attacks is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-15T06:12:11Z",
+        "detected_via": "mastodon.social:tag:exploit"
+      },
+      "sources": [
+        {
+          "id": "tcsg-terminus",
+          "kind": "researcher_report",
+          "url": "https://thecybersecguru.com/exploits/terminus-ios-27-kernel-exploit/",
+          "label": "The CyberSec Guru: Terminus and the state of iOS kernel exploitation",
+          "checked_at": "2026-12-15T06:18:30Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "tcsg-terminus-post",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@thecybersecguru/117788839010064506",
+          "label": "Mastodon post announcing the Terminus report",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]

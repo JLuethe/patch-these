@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-14.md) · [Structured data](data/2026-12-14.json)
 
-Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 8:18 PM PST.
+Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 10:18 PM PST.
 
 ### Early signals: not yet verified
 
@@ -21,6 +21,7 @@ Coverage: 13–14 December 2026. Updated: 14 Dec 2026 · 8:18 PM PST.
 - **Not yet verified. Independence unconfirmed. New report. [MacroView CCTV recorders and white-label versions (firmware 2017 to 2021)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-macroview-cctv-preauth-rce):** Check whether you have CCTV recorders from MacroView or one of the brands SSD lists. Keep their web interfaces off the internet and untrusted networks, and watch for a vendor statement. Treat this as a lead until the vendor or a CERT confirms. Source: [SSD Secure Disclosure: MacroView Pre-auth RCE (December 14, 2026)](https://ssd-disclosure.com/macroview-pre-auth-rce/) · [Bluesky r/netsec post: New MacroView Pre-auth RCE](https://bsky.app/profile/r-netsec.bsky.social/post/3n4ntun5jux24).
 - **Not yet verified. Independence unconfirmed. Exploitation report. [Pods plugin for WordPress (3.3.9 and earlier, per MBSD)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-wp-pods-19598):** If any of your WordPress sites use the Pods plugin, check the installed version and confirm it is current against the plugin's official release notes. Review the site's administrator accounts and recent password or email changes for accounts you did not expect. Source: [MBSD-SOC detection trends for November 2026 (Japanese)](https://www.mbsd.jp/research/20261215/202611-mbsd-soc/) · [MBSD post on X announcing the report](https://x.com/mbsdnews/status/2132672669242048803).
 - **Not yet verified. Independence unconfirmed. New report. [gVisor, PostgreSQL and other cloud components (ZeroDay.Cloud 2026 zero-days)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-zeroday-cloud-2026-12-zero-days):** No patch to apply yet. If you run gVisor or PostgreSQL, keep PostgreSQL (port 5432) off untrusted networks, restrict who can reach it, and watch the vendors' security announcements for fixed releases and CVE ids over the coming weeks. Treat this as a lead until the vendors publish advisories. Source: [Wiz blog: ZeroDay.Cloud 2026 results](https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results) · [X post on the ZeroDay.Cloud results](https://x.com/threadlinqs/status/2132556772606947330).
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Apple iOS 27.0.1 to 27.2.1 (Terminus kernel exploit)](https://jluethe.github.io/patch-these/digests/2026-12-14/#item-ios-27-terminus-kernel-rw):** Check that your iPhones and iPads are on the latest iOS release Apple offers for them. Watch for an Apple security note that names this bug or confirms which release fixes it. Source: [The CyberSec Guru: Terminus and the state of iOS kernel exploitation](https://thecybersecguru.com/exploits/terminus-ios-27-kernel-exploit/) · [Mastodon post announcing the Terminus report](https://infosec.exchange/@thecybersecguru/117788839010064506).
 
 ### For everyone
 
