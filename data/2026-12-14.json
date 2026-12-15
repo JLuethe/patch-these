@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-13",
   "coverage_end": "2026-12-14",
   "published_at": "2026-12-14T10:17:32Z",
-  "updated_at": "2026-12-14T23:34:19Z",
+  "updated_at": "2026-12-15T00:19:01Z",
   "corrections": [
     {
       "at": "2026-12-14T10:17:32Z",
@@ -61,6 +61,14 @@
       "summary": "Feed wake: added a verified Act soon item for three new Convex Auth v1 advisories (phone sign-in account takeover, password brute force, cross-table document modification); update @convex-dev/auth to 0.0.99 or later, as the December 11 advice of 0.0.98 does not fix them.",
       "item_ids": [
         "convex-auth-v1-0-0-99"
+      ]
+    },
+    {
+      "at": "2026-12-15T00:19:01Z",
+      "summary": "Added two verified items: Payara Server critical CVE-2026-144879 and CVE-2026-144878, fixed in the December releases, and the Rust ecdsa P-521 nonce-reuse advisory RUSTSEC-2026-0675.",
+      "item_ids": [
+        "payara-server-144879",
+        "rust-ecdsa-p521-rustsec-2026-0675"
       ]
     }
   ],
@@ -1483,6 +1491,273 @@
         "Check which @convex-dev/auth version each Convex project uses; 2.x is not affected.",
         "Upgrade to 0.0.99 or later (Convex says it has no breaking changes) and redeploy every deployment, including self-hosted and local ones.",
         "Review function-call volume and sign-in logs for an unusual spike in auth:signIn calls and failed sign-in attempts."
+      ]
+    },
+    {
+      "id": "payara-server-144879",
+      "product": "Payara Server (Enterprise and Community)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Payara published two critical CVEs on December 10. CVE-2026-144879 (CVSS 3.1 9.6) lets a remote attacker without an account run code on the server through expression-language injection in the gadget handler, though the score assumes a user takes an action. CVE-2026-144878 (9.1) lets an Administration Console user run operating system commands. Neither is in CISA KEV, CISA's assessment lists no exploitation, and EPSS is about 1%.",
+      "cves": [
+        "CVE-2026-144879",
+        "CVE-2026-144878"
+      ],
+      "affected": "Payara Server 7.x before 7.5.0, 6.x before 6.43.0, 5.x before 5.92.0 and 4.1.2.191 before 4.1.2.191.60, plus Community releases 7.2024.1.Alpha1 to before 7.2026.12, 6.2022.1 to 6.2025.11 and older 5.x Community releases, per the CVE records.",
+      "fixes": [
+        {
+          "component": "Payara Server",
+          "version": "7.5.0",
+          "platform": null,
+          "branch": "7",
+          "cves": [
+            "CVE-2026-144879",
+            "CVE-2026-144878"
+          ],
+          "source_ids": [
+            "cve-144879",
+            "cve-144878",
+            "payara-fix-list"
+          ]
+        },
+        {
+          "component": "Payara Server",
+          "version": "6.43.0",
+          "platform": null,
+          "branch": "6",
+          "cves": [
+            "CVE-2026-144879",
+            "CVE-2026-144878"
+          ],
+          "source_ids": [
+            "cve-144879",
+            "cve-144878",
+            "payara-fix-list"
+          ]
+        },
+        {
+          "component": "Payara Server",
+          "version": "5.92.0",
+          "platform": null,
+          "branch": "5",
+          "cves": [
+            "CVE-2026-144879",
+            "CVE-2026-144878"
+          ],
+          "source_ids": [
+            "cve-144879",
+            "cve-144878",
+            "payara-fix-list"
+          ]
+        },
+        {
+          "component": "Payara Server",
+          "version": "4.1.2.191.60",
+          "platform": null,
+          "branch": "4",
+          "cves": [
+            "CVE-2026-144879",
+            "CVE-2026-144878"
+          ],
+          "source_ids": [
+            "cve-144879",
+            "cve-144878",
+            "payara-fix-list"
+          ]
+        },
+        {
+          "component": "Payara Server Community",
+          "version": "7.2026.12",
+          "platform": null,
+          "branch": "Community",
+          "cves": [
+            "CVE-2026-144879",
+            "CVE-2026-144878"
+          ],
+          "source_ids": [
+            "cve-144879",
+            "cve-144878",
+            "payara-fix-list"
+          ]
+        }
+      ],
+      "summary": "According to Payara's CVE records, the server evaluates user-supplied values in .xml gadget files as Expression Language without escaping, which allows remote code execution and full host compromise (CVE-2026-144879). A second flaw lets a user with Administration Console access send crafted requests that run operating system commands as the service user (CVE-2026-144878).",
+      "action": "Update Payara Server to 7.5.0, 6.43.0, 5.92.0 or 4.1.2.191.60 (Community: 7.2026.12 or later). Until then, keep the Administration Console off untrusted networks and limit who can sign in to it.",
+      "gaps": "The release notes were not read for workaround details or for which deployments expose the gadget handler. The user action CVE-2026-144879's score assumes is not described.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-144879",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1600"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144878",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1600"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144879",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "Payara (CNA)",
+          "source_ids": [
+            "cve-144879"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144878",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "Payara (CNA)",
+          "source_ids": [
+            "cve-144878"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-144879",
+          "probability": 0.01249,
+          "score_date": "2026-12-14",
+          "source_ids": [
+            "first-epss-payara"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144878",
+          "probability": 0.01301,
+          "score_date": "2026-12-14",
+          "source_ids": [
+            "first-epss-payara"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-144879",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144879",
+          "label": "CVE record CVE-2026-144879 (Payara CNA, published December 10, 2026)",
+          "checked_at": "2026-12-15T00:19:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-144878",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144878",
+          "label": "CVE record CVE-2026-144878 (Payara CNA, published December 10, 2026)",
+          "checked_at": "2026-12-15T00:19:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "payara-fix-list",
+          "kind": "vendor_advisory",
+          "url": "https://docs.azul.com/payara-community/security/security-fix-list.html",
+          "label": "Azul Payara security fix list",
+          "checked_at": "2026-12-15T00:19:01Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev-1600",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.12.11)",
+          "checked_at": "2026-12-15T00:19:01Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-payara",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-144879,CVE-2026-144878",
+          "label": "FIRST EPSS scores (score date 2026-12-14)",
+          "checked_at": "2026-12-15T00:19:01Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rust-ecdsa-p521-rustsec-2026-0675",
+      "product": "ecdsa Rust crate 0.17.0 (P-521 prehash signing)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "RustSec issued RUSTSEC-2026-0675 on December 14: the ecdsa crate 0.17.0 can reuse the signing nonce for NIST P-521 prehash signatures, which can disclose the private key. Only the 0.17.0 release line and P-521 prehash signing are affected, and no exploitation is reported.",
+      "cves": [],
+      "affected": "ecdsa crate versions from 0.17.0-rc.23 up to but not including 0.17.1, when signing prehashed messages with NIST P-521.",
+      "fixes": [
+        {
+          "component": "ecdsa (crates.io)",
+          "version": "0.17.1",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "rustsec-0675"
+          ]
+        }
+      ],
+      "summary": "RustSec says ecdsa 0.17.0 converts a prehash to the signing scalar incorrectly for curves whose order is not a whole number of bytes, in practice only P-521. As a result, the RFC 6979 nonce can repeat across different messages, and two such signatures can reveal the private key. RustSec rates it CVSS 3.1 7.4.",
+      "action": "If your Rust project uses the ecdsa crate 0.17.0 with P-521, update to 0.17.1 or later (cargo update -p ecdsa). Treat P-521 keys that signed prehashed messages with an affected version as possibly exposed and plan to rotate them.",
+      "gaps": "No CVE is assigned. RustSec does not say how many downstream crates use the affected path.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rustsec-0675",
+          "kind": "vendor_advisory",
+          "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675",
+          "label": "RustSec RUSTSEC-2026-0675: ecdsa P-521 prehash signing reuses the RFC 6979 nonce (issued December 14, 2026)",
+          "checked_at": "2026-12-15T00:19:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        }
       ]
     }
   ]
