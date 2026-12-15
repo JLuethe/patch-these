@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-14",
   "coverage_end": "2026-12-15",
   "published_at": "2026-12-15T08:24:01Z",
-  "updated_at": "2026-12-15T08:24:01Z",
+  "updated_at": "2026-12-15T10:14:52Z",
   "corrections": [
     {
       "at": "2026-12-15T08:24:01Z",
@@ -12,10 +12,18 @@
       "item_ids": [
         "whmcs-138269"
       ]
+    },
+    {
+      "at": "2026-12-15T10:14:52Z",
+      "summary": "Added the DEUTZ SerDia updater supply-chain compromise (credential-stealing scripts pushed through a breached update server).",
+      "item_ids": [
+        "deutz-serdia-updater-compromise"
+      ]
     }
   ],
   "featured_item_ids": [
-    "whmcs-138269"
+    "whmcs-138269",
+    "deutz-serdia-updater-compromise"
   ],
   "items": [
     {
@@ -129,6 +137,87 @@
           "kind": "social_report",
           "url": "https://x.com/ridvanyagli/status/2132747991790301453",
           "label": "X post flagging the WHMCS update",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deutz-serdia-updater-compromise",
+      "product": "DEUTZ SerDia diagnostic software updater (DeutzUpdateTool) for Windows",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Microsoft Threat Intelligence reports that attackers breached the update server used by the DEUTZ SerDia updater and, starting December 2, 2026, pushed credential-stealing scripts to more than a thousand devices across hundreds of organizations. Field Effect first reported the malware on December 4. Removing the malware does not invalidate credentials that were already stolen.",
+      "cves": [],
+      "affected": "Windows devices running the DEUTZ SerDia updater (C:\\Program Files (x86)\\Sontheim\\DeutzUpdateTool\\DeutzUpdateTool.exe), which pulled updates from deutz-diagnose[.]de. Microsoft observed the first malicious installs on December 2, 2026 at 19:00 UTC and widespread distribution from December 3. Microsoft says the official deutz.com site shows no sign of being affected.",
+      "fixes": [],
+      "summary": "Microsoft Threat Intelligence says attackers took over the hosting service behind the update channel for SerDia, DEUTZ AG's engine-diagnostic software, and used it to deliver scripts that collect and upload credentials from affected Windows devices. Field Effect, which first reported the malware, says the scripts collect saved browser passwords, Windows DPAPI keys, Credential Manager entries, SSH keys, AWS and git credentials and stored Wi-Fi keys, write files to C:\\ProgramData\\zz9911probe\\, and upload the data to deutz-diagnose[.]de. Microsoft says the scripts run at the next sign-in and that reinstalling or updating the diagnostic software does not remove them.",
+      "action": "Find every Windows device with the DEUTZ SerDia updater (DeutzUpdateTool.exe) and block or disable the updater until DEUTZ publishes verified recovery guidance. On devices that received the payload, remove persistence and rotate credentials from a clean device, following the Microsoft and Field Effect guidance.",
+      "steps": [
+        "Block or disable DeutzUpdateTool.exe, including in deployment shares and internal mirrors, and block deutz-diagnose[.]de at your proxy or firewall.",
+        "Check the all-users Startup folder, C:\\ProgramData\\zz9911probe\\ and C:\\Windows\\SysWOW64\\GroupPolicy\\Machine\\Scripts\\Startup\\ on devices with the updater, even where no execution was recorded.",
+        "Review proxy logs for uploads to deutz-diagnose[.]de and isolate devices with confirmed malicious execution.",
+        "From a clean admin device, rotate privileged credentials, browser-saved passwords, cloud access keys, git credentials, SSH keys and remote-access secrets used on affected devices, and revoke their sessions and refresh tokens.",
+        "Rebuild confirmed compromised devices, and restore the updater only from a validated release."
+      ],
+      "gaps": "No DEUTZ or Sontheim statement was found, so there is no vendor-confirmed clean updater release or recovery guidance yet. Microsoft notes that the extent of AI involvement in the attack is not established.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "ms-deutz-blog",
+          "fieldeffect-deutz"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-15T10:12:48Z",
+        "detected_via": "x:watchlist2"
+      },
+      "sources": [
+        {
+          "id": "ms-deutz-blog",
+          "kind": "researcher_report",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+          "label": "Microsoft Security Blog: Agentic offensive framework used in software supply chain attack affecting hundreds (December 14, 2026)",
+          "checked_at": "2026-12-15T10:14:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "priority_reason",
+            "steps"
+          ]
+        },
+        {
+          "id": "fieldeffect-deutz",
+          "kind": "researcher_report",
+          "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+          "label": "Field Effect: Credential-stealing VBS malware references DEUTZ (December 4, 2026)",
+          "checked_at": "2026-12-15T10:14:52Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason",
+            "steps"
+          ]
+        },
+        {
+          "id": "deutz-x-post",
+          "kind": "social_report",
+          "url": "https://x.com/Dinosn/status/2132776613242925237",
+          "label": "X post linking coverage of the DEUTZ supply-chain attack",
           "checked_at": null,
           "supports": [
             "summary"
