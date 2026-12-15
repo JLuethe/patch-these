@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-13",
   "coverage_end": "2026-12-14",
   "published_at": "2026-12-14T10:17:32Z",
-  "updated_at": "2026-12-15T02:19:47Z",
+  "updated_at": "2026-12-15T04:18:20Z",
   "corrections": [
     {
       "at": "2026-12-14T10:17:32Z",
@@ -77,6 +77,13 @@
       "item_ids": [
         "wp-anti-malware-103698",
         "trellix-hx-console-13403"
+      ]
+    },
+    {
+      "at": "2026-12-15T04:18:20Z",
+      "summary": "Added an early signal: MBSD reports rising attacks on the Pods WordPress plugin flaw CVE-2026-19598 (not yet verified).",
+      "item_ids": [
+        "wp-pods-19598"
       ]
     }
   ],
@@ -1895,6 +1902,103 @@
           "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-103698",
           "label": "FIRST EPSS score (score date 2026-12-14)",
           "checked_at": "2026-12-15T02:19:47Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-pods-19598",
+      "product": "Pods plugin for WordPress (3.3.9 and earlier, per MBSD)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Not yet verified. A security monitoring firm reports a rise in attacks on this unauthenticated privilege-escalation flaw since mid-October. It is not in CISA KEV and has not been checked against the plugin's own release notes.",
+      "cves": [
+        "CVE-2026-19598"
+      ],
+      "affected": "Per MBSD: Pods 3.3.9 and earlier.",
+      "fixes": [],
+      "summary": "Not yet verified. On December 15 (Japan time) MBSD's security operations center (MBSD-SOC) reported that attacks against CVE-2026-19598 in the Pods WordPress plugin have been rising since mid-October 2026. MBSD says the flaw, published August 15, lets a remote attacker with no login raise privileges and change any user's password, and that a proof of concept is public. The attacks it logged try to reset a user's password and email and make the account an administrator. Most attack traffic in November came from the United States.",
+      "action": "If any of your WordPress sites use the Pods plugin, check the installed version and confirm it is current against the plugin's official release notes. Review the site's administrator accounts and recent password or email changes for accounts you did not expect.",
+      "gaps": "The plugin developer's advisory and the first fixed version were not checked. The exploitation report comes from one firm's monitoring; CISA KEV does not list the CVE. The CVE has existed since August, so the attack reports are new, not the flaw.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "mbsd-soc-2026-11"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-19598",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-19598",
+          "probability": 0.03165,
+          "score_date": "2026-12-14",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.mbsd.jp/research/20261215/202611-mbsd-soc/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-15T04:14:31Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "mbsd-soc-2026-11",
+          "kind": "researcher_report",
+          "url": "https://www.mbsd.jp/research/20261215/202611-mbsd-soc/",
+          "label": "MBSD-SOC detection trends for November 2026 (Japanese)",
+          "checked_at": "2026-12-15T04:18:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mbsd-post",
+          "kind": "social_report",
+          "url": "https://x.com/mbsdnews/status/2132672669242048803",
+          "label": "MBSD post on X announcing the report",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (CVE-2026-19598 not listed)",
+          "checked_at": "2026-12-15T04:18:20Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-19598",
+          "label": "FIRST EPSS for CVE-2026-19598",
+          "checked_at": "2026-12-15T04:18:20Z",
           "supports": [
             "epss"
           ]
