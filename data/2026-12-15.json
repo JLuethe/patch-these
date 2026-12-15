@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-14",
   "coverage_end": "2026-12-15",
   "published_at": "2026-12-15T08:24:01Z",
-  "updated_at": "2026-12-15T12:14:22Z",
+  "updated_at": "2026-12-15T14:28:38Z",
   "corrections": [
     {
       "at": "2026-12-15T08:24:01Z",
@@ -25,6 +25,13 @@
       "summary": "Added the GitLab critical patch for CVE-2026-151084 (ExifTool code execution); upgrade to 19.6.4, 19.5.11 or 19.4.13.",
       "item_ids": [
         "gitlab-exiftool-151084"
+      ]
+    },
+    {
+      "at": "2026-12-15T14:28:38Z",
+      "summary": "Added Cisco Secure FMC CVE-2026-20079 and CVE-2026-20316 (both in CISA KEV); Sophos published new details on implants found on compromised devices.",
+      "item_ids": [
+        "cisco-fmc-20079-20316"
       ]
     }
   ],
@@ -325,6 +332,236 @@
             "fixes",
             "summary",
             "priority"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cisco-fmc-20079-20316",
+      "product": "Cisco Secure Firewall Management Center (FMC) Software",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Both CVEs are in CISA KEV (CVE-2026-20316 since July 29, CVE-2026-20079 since September 9, 2026), and Cisco's advisory for CVE-2026-20079 (CVSS 10.0) says active exploitation has been observed. Sophos published new details on December 15 of implants left on compromised FMC devices, which matters for anyone who patched late.",
+      "cves": [
+        "CVE-2026-20079",
+        "CVE-2026-20316"
+      ],
+      "affected": "On-premises Cisco Secure FMC Software for CVE-2026-20079, per Cisco; Cisco Security Cloud Control Firewall Management was fixed by Cisco with no user action. CVE-2026-20316 is a hard-coded password flaw in Secure FMC, per CISA KEV.",
+      "fixes": [
+        {
+          "component": "Cisco Secure FMC Software",
+          "version": "7.0.10",
+          "platform": null,
+          "branch": "7.0 and earlier",
+          "cves": [
+            "CVE-2026-20079"
+          ],
+          "source_ids": [
+            "cisco-sa-fmc-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure FMC Software",
+          "version": "7.2.12",
+          "platform": null,
+          "branch": "7.2",
+          "cves": [
+            "CVE-2026-20079"
+          ],
+          "source_ids": [
+            "cisco-sa-fmc-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure FMC Software",
+          "version": "7.4.8",
+          "platform": null,
+          "branch": "7.4",
+          "cves": [
+            "CVE-2026-20079"
+          ],
+          "source_ids": [
+            "cisco-sa-fmc-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure FMC Software",
+          "version": "7.6.6",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-20079"
+          ],
+          "source_ids": [
+            "cisco-sa-fmc-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure FMC Software",
+          "version": "7.7.13",
+          "platform": null,
+          "branch": "7.7",
+          "cves": [
+            "CVE-2026-20079"
+          ],
+          "source_ids": [
+            "cisco-sa-fmc-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure FMC Software",
+          "version": "10.0.2",
+          "platform": null,
+          "branch": "10.0",
+          "cves": [
+            "CVE-2026-20079"
+          ],
+          "source_ids": [
+            "cisco-sa-fmc-authbypass"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-20079 lets an unauthenticated remote attacker bypass authentication in the FMC web interface and get root on the device, per Cisco. Sophos's Counter Threat Unit reported on December 15 that attackers who compromised internet-facing FMC devices in 2026 installed tunneling software and a Cyclops Blink implant variant, activity Cisco Talos had tied to CVE-2026-20079 and CVE-2026-20316 in September. Cisco says its hot fixes only prevent future exploitation and may not remove an existing compromise.",
+      "action": "If you run on-premises Cisco Secure FMC, confirm it is on a fixed release from Cisco's advisory (for example 7.4.8, 7.6.6 or 7.7.13 on those branches) and that the fix for CVE-2026-20316 is applied too. If the management interface was ever reachable from the internet before you patched, check the device against Cisco's and Sophos's indicators of compromise and contact Cisco TAC if anything matches; upgrading alone does not remove an implant.",
+      "gaps": "The fixed-release table cited is from Cisco's CVE-2026-20079 advisory; Cisco's separate CVE-2026-20316 advisory was not read in this run. The Sophos report adds detail on activity from April and May 2026, not a new vulnerability.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisco-sa-fmc-authbypass",
+          "cisa-kev"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-20079",
+            "status": "confirmed",
+            "source_ids": [
+              "cisco-sa-fmc-authbypass",
+              "cisa-kev"
+            ]
+          },
+          {
+            "cve": "CVE-2026-20316",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-20079",
+          "listed": true,
+          "date_added": "2026-09-09",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-20316",
+          "listed": true,
+          "date_added": "2026-07-29",
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-20079",
+          "score": 10,
+          "version": "3.1",
+          "authority": "Cisco",
+          "source_ids": [
+            "cisco-sa-fmc-authbypass"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-20079",
+          "probability": 0.88658,
+          "score_date": "2026-12-14",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-20316",
+          "probability": 0.35096,
+          "score_date": "2026-12-14",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-15T14:17:55Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "sources": [
+        {
+          "id": "cisco-sa-fmc-authbypass",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-onprem-fmc-authbypass-5JPp45V2",
+          "label": "Cisco Security Advisory: Secure FMC Software Authentication Bypass (CVE-2026-20079)",
+          "checked_at": "2026-12-15T14:28:38Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "exploitation",
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "sophos-fmc-cyclops-blink",
+          "kind": "researcher_report",
+          "url": "https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink",
+          "label": "Sophos CTU: Additional details on Cisco FMC attacks delivering Cyclops Blink",
+          "checked_at": "2026-12-15T14:28:38Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-15T14:28:38Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "affected"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-20079,CVE-2026-20316",
+          "label": "FIRST EPSS",
+          "checked_at": "2026-12-15T14:28:38Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "kiledjian-bsky",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/e-kiledjian.bsky.social/post/3n4pkvjuoj2eq",
+          "label": "Bluesky post pointing to the Sophos report",
+          "checked_at": null,
+          "supports": [
+            "discovery"
           ]
         }
       ]
