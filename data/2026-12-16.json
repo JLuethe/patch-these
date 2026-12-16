@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-16T18:18:39Z",
+  "updated_at": "2026-12-16T19:03:11Z",
   "corrections": [
     {
       "at": "2026-12-16T10:26:00Z",
@@ -42,6 +42,29 @@
       "summary": "Added Act now for cPanel & WHM CVE-2026-41940 after GitGuardian reported a new December wave of mass exploitation (Shellpanel campaign).",
       "item_ids": [
         "cpanel-whm-41940-shellpanel"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:03:11Z",
+      "summary": "CISA added 21 CVEs to KEV on December 16. Cisco ASA/FTD CVE-2026-131524 and SAP NetWeaver CVE-2026-120017 are now KEV-listed. FortiWeb CVE-2026-142383 moves to Act now (KEV), and Fortinet's December 14 update makes 7.4.14 the 7.4 fix. Veeam Service Provider Console CVE-2026-58072/58073 are KEV-listed. Added Act now items for 12 more newly listed products.",
+      "item_ids": [
+        "cisco-asa-ftd-vpn-rce-131524",
+        "sap-netweaver-saml",
+        "fortiweb-gui-auth-bypass-142383",
+        "veeam-vspc-58072",
+        "claris-filemaker-server",
+        "f5-big-ip-icontrol-rest",
+        "adobe-experience-manager",
+        "grafana",
+        "nextjs",
+        "apache-httpd-mod-rewrite",
+        "apache-tomcat",
+        "argo-cd",
+        "liferay-portal-dxp",
+        "adodb",
+        "zyxel-firewalls",
+        "apple-ios-macos",
+        "chrome-desktop"
       ]
     }
   ],
@@ -137,7 +160,7 @@
       ],
       "summary": "Cisco published a critical advisory on December 16 for CVE-2026-131524, a heap overflow in the VPN web server of Secure Firewall ASA and FTD Software. An unauthenticated remote attacker could crash the device or run code as root. Cisco PSIRT says it learned of active exploitation in November 2026. The same day Cisco also fixed a group of High-severity SSL VPN flaws, and recommends the releases in that companion advisory for the most complete fix coverage.",
       "action": "If your ASA or FTD devices have SSL VPN or IKEv2 remote access VPN enabled, upgrade now to a fixed release from Cisco's companion SSL VPN advisory or the Cisco Software Checker (for example ASA 9.20.4.54, 9.22.3.50 or 9.24.10.3, or the listed FTD hot fixes). Releases 9.18 and earlier, 9.23, FTD 7.2 and earlier, 7.7 and 10.0 must migrate to a fixed train. There is no workaround; review VPN devices for signs of compromise.",
-      "gaps": "The RCE advisory lists no fixed versions itself; the versions shown come from Cisco's companion SSL VPN advisory, which Cisco names as the most complete fix. Not yet in CISA KEV as of its December 15 catalog.",
+      "gaps": "The RCE advisory lists no fixed versions itself; the versions shown come from Cisco's companion SSL VPN advisory, which Cisco names as the most complete fix.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
@@ -147,10 +170,10 @@
       "kev": [
         {
           "cve": "CVE-2026-131524",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-16",
           "source_ids": [
-            "cisa-kev-1216"
+            "cisa-kev-1216b"
           ]
         }
       ],
@@ -203,6 +226,16 @@
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "label": "CISA KEV catalog (version 2026.12.15)",
           "checked_at": "2026-12-16T14:26:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "cisa-kev-1216b",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
           "supports": [
             "kev"
           ]
@@ -479,9 +512,9 @@
           ]
         }
       ],
-      "summary": "CVE-2026-120017 lets an unauthenticated attacker forge a SAML login response and sign in to an SAP ABAP system as any user, including privileged accounts. SAP fixed it on November 10 with Security Note 3849308 and says there is no workaround. Onapsis detected exploitation in December, aimed at the SAP* and DDIC accounts. It was not in CISA's KEV catalog when checked. FIRST EPSS put it at 0.44% on December 15.",
+      "summary": "CVE-2026-120017 lets an unauthenticated attacker forge a SAML login response and sign in to an SAP ABAP system as any user, including privileged accounts. SAP fixed it on November 10 with Security Note 3849308 and says there is no workaround. Onapsis detected exploitation in December, aimed at the SAP* and DDIC accounts. CISA added it to its KEV catalog on December 16. FIRST EPSS put it at 0.44% on December 15.",
       "action": "Apply SAP Security Note 3849308 now. Block /sap/saml2/ endpoints from the internet on systems that don't use SAML single sign-on, lock or harden SAP* and DDIC, and check systems that were reachable and unpatched since November 10 for signs of compromise.",
-      "gaps": "The SAP note itself is behind SAP's customer login and was not read; fix details come from Onapsis. No CISA or SAP statement on exploitation was found.",
+      "gaps": "The SAP note itself is behind SAP's customer login and was not read; fix details come from Onapsis.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
@@ -491,10 +524,10 @@
       "kev": [
         {
           "cve": "CVE-2026-120017",
-          "listed": false,
-          "date_added": null,
+          "listed": true,
+          "date_added": "2026-12-16",
           "source_ids": [
-            "cisa-kev-sap-120017"
+            "cisa-kev-sap-120017b"
           ]
         }
       ],
@@ -554,6 +587,16 @@
           "checked_at": "2026-12-16T12:40:00Z",
           "supports": [
             "epss"
+          ]
+        },
+        {
+          "id": "cisa-kev-sap-120017b",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
@@ -791,6 +834,1740 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fortiweb-gui-auth-bypass-142383",
+      "product": "Fortinet FortiWeb",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2026-142383"
+      ],
+      "affected": "FortiWeb 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.13, and 7.2.12 (FG-IR-26-280, updated December 14).",
+      "fixes": [
+        {
+          "component": "FortiWeb",
+          "version": "8.0.6",
+          "platform": null,
+          "branch": "8.0",
+          "cves": [
+            "CVE-2026-142383"
+          ],
+          "source_ids": [
+            "fg-280"
+          ]
+        },
+        {
+          "component": "FortiWeb",
+          "version": "7.6.10",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-142383"
+          ],
+          "source_ids": [
+            "fg-280"
+          ]
+        },
+        {
+          "component": "FortiWeb",
+          "version": "7.4.14",
+          "platform": null,
+          "branch": "7.4",
+          "cves": [
+            "CVE-2026-142383"
+          ],
+          "source_ids": [
+            "fg-280"
+          ]
+        },
+        {
+          "component": "FortiWeb",
+          "version": "7.2.13",
+          "platform": null,
+          "branch": "7.2",
+          "cves": [
+            "CVE-2026-142383"
+          ],
+          "source_ids": [
+            "fg-280"
+          ]
+        }
+      ],
+      "summary": "A path traversal flaw in the FortiWeb GUI lets a remote attacker with no login bypass authentication and run requests as an administrator. CISA added it to its exploited list on December 16. Fortinet updated its advisory on December 14 to add 7.4.13 to the affected versions; the 7.4 fix is now 7.4.14.",
+      "action": "Update FortiWeb to 8.0.6, 7.6.10, 7.4.14 or 7.2.13 (or a later release on the same branch) now. Until then, keep the management GUI off the internet.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "fortiweb-gui-auth-bypass-142383-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142383",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "fortiweb-gui-auth-bypass-142383-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142383",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Fortinet",
+          "source_ids": [
+            "fortiweb-gui-auth-bypass-142383-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-142383",
+          "probability": 0.0247,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "fortiweb-gui-auth-bypass-142383-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "fortiweb-gui-auth-bypass-142383-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "fortiweb-gui-auth-bypass-142383-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
+          "label": "NVD record for CVE-2026-142383",
+          "checked_at": "2026-12-16T19:00:42Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "fortiweb-gui-auth-bypass-142383-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-142383",
+          "label": "FIRST EPSS for CVE-2026-142383",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "fg-280",
+          "kind": "vendor_advisory",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+          "label": "Fortinet PSIRT FG-IR-26-280 (updated December 14, 2026)",
+          "checked_at": "2026-12-16T18:59:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veeam-vspc-58072",
+      "product": "Veeam Service Provider Console",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2026-58072",
+        "CVE-2026-58073"
+      ],
+      "affected": "Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds (Veeam KB4893).",
+      "fixes": [
+        {
+          "component": "Veeam Service Provider Console",
+          "version": "9.3.0.35057",
+          "platform": null,
+          "branch": "9.3",
+          "cves": [
+            "CVE-2026-58072",
+            "CVE-2026-58073"
+          ],
+          "source_ids": [
+            "veeam-kb4893"
+          ]
+        }
+      ],
+      "summary": "Veeam's KB4893 says CVE-2026-58072 lets an attacker with a low-privileged account write arbitrary files on the management server, which can lead to remote code execution, and CVE-2026-58073 lets an unauthenticated attacker impersonate a managed agent and obtain its credentials. Both are fixed starting with build 9.3.0.35057. CISA added both to its exploited list on December 16.",
+      "action": "Update every Veeam Service Provider Console server to 9.3.0.35057 or a later build now, and limit which networks can reach it.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "veeam-vspc-58072-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-58072",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "veeam-vspc-58072-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-58073",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "veeam-vspc-58072-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-58072",
+          "score": 9.0,
+          "version": "4.0",
+          "authority": "HackerOne",
+          "source_ids": [
+            "veeam-vspc-58072-nvd-1"
+          ]
+        },
+        {
+          "cve": "CVE-2026-58073",
+          "score": 9.5,
+          "version": "4.0",
+          "authority": "HackerOne",
+          "source_ids": [
+            "veeam-vspc-58072-nvd-2"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-58072",
+          "probability": 0.0047,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "veeam-vspc-58072-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-58073",
+          "probability": 0.0032,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "veeam-vspc-58072-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "veeam-vspc-58072-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "veeam-vspc-58072-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+          "label": "NVD record for CVE-2026-58072",
+          "checked_at": "2026-12-16T19:00:48Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "veeam-vspc-58072-nvd-2",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073",
+          "label": "NVD record for CVE-2026-58073",
+          "checked_at": "2026-12-16T19:00:55Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "veeam-vspc-58072-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-58072,CVE-2026-58073",
+          "label": "FIRST EPSS for CVE-2026-58072, CVE-2026-58073",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "veeam-kb4893",
+          "kind": "vendor_advisory",
+          "url": "https://www.veeam.com/kb4893",
+          "label": "Veeam KB4893: Service Provider Console vulnerabilities",
+          "checked_at": "2026-12-16T18:59:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claris-filemaker-server",
+      "product": "Claris FileMaker Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2026-86934"
+      ],
+      "affected": "FileMaker Server before 26.0.3, per the CVE record.",
+      "fixes": [],
+      "summary": "An authorization flaw in the FileMaker Server Web Publishing Engine lets crafted requests reach the XML Web Publishing interface even when Custom Web Publishing with XML is turned off. The CVE record says FileMaker Server 26.0.3 addresses it. CISA now lists it as exploited.",
+      "action": "Check whether you run FileMaker Server with Web Publishing reachable from untrusted networks, and update to the fixed release in Claris's advisory (the CVE record names 26.0.3). Until then, restrict access to the Web Publishing Engine.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "claris-filemaker-server-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-86934",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "claris-filemaker-server-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-86934",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": null,
+          "source_ids": [
+            "claris-filemaker-server-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-86934",
+          "probability": 0.0032,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "claris-filemaker-server-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "claris-filemaker-server-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "claris-filemaker-server-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934",
+          "label": "NVD record for CVE-2026-86934",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "claris-filemaker-server-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-86934",
+          "label": "FIRST EPSS for CVE-2026-86934",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5-big-ip-icontrol-rest",
+      "product": "F5 BIG-IP (iControl REST)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2026-41225"
+      ],
+      "affected": "BIG-IP 17.1.0 through 17.1.3 and 17.5.0 through 17.5.1 across modules, per the CVE record (F5 article K000160916). End-of-support versions were not evaluated.",
+      "fixes": [],
+      "summary": "A flaw in BIG-IP's iControl REST API lets an authenticated user with at least the Manager role create configuration objects that run arbitrary commands. CISA now lists it as exploited, so a stolen or misused Manager account can lead to full device control.",
+      "action": "Check F5 article K000160916 for the fixed BIG-IP release on your branch and apply it. Until then, limit iControl REST and the management interface to trusted networks and review which accounts hold Manager or higher roles.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "f5-big-ip-icontrol-rest-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-41225",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "f5-big-ip-icontrol-rest-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-41225",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "F5",
+          "source_ids": [
+            "f5-big-ip-icontrol-rest-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-41225",
+          "probability": 0.0037,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "f5-big-ip-icontrol-rest-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "f5-big-ip-icontrol-rest-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "f5-big-ip-icontrol-rest-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225",
+          "label": "NVD record for CVE-2026-41225",
+          "checked_at": "2026-12-16T18:59:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "f5-big-ip-icontrol-rest-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-41225",
+          "label": "FIRST EPSS for CVE-2026-41225",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adobe-experience-manager",
+      "product": "Adobe Experience Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-30.",
+      "cves": [
+        "CVE-2025-54249"
+      ],
+      "affected": "AEM 6.5.23.0 and earlier, and AEM as a Cloud Service before 2025.8.0, per the CVE record (Adobe bulletin APSB25-90).",
+      "fixes": [],
+      "summary": "A server-side request forgery flaw in Adobe Experience Manager lets a low-privileged user make the server send requests that bypass security controls and read data. Adobe fixed it in bulletin APSB25-90; CISA now lists it as exploited.",
+      "action": "Confirm your AEM instances run a release newer than the affected range in Adobe bulletin APSB25-90, and apply Adobe's current service pack if not.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "adobe-experience-manager-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2025-54249",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "adobe-experience-manager-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2025-54249",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "Adobe",
+          "source_ids": [
+            "adobe-experience-manager-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2025-54249",
+          "probability": 0.0225,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "adobe-experience-manager-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "adobe-experience-manager-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "adobe-experience-manager-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
+          "label": "NVD record for CVE-2025-54249",
+          "checked_at": "2026-12-16T18:59:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "adobe-experience-manager-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-54249",
+          "label": "FIRST EPSS for CVE-2025-54249",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grafana",
+      "product": "Grafana",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-30.",
+      "cves": [
+        "CVE-2025-4123"
+      ],
+      "affected": "Grafana before 10.4.18, 11.2.0 to before 11.2.9, 11.3.0 to before 11.3.6, 11.4.0 to before 11.4.4, 11.5.0 to before 11.5.4, and 11.6.0 to before 11.6.1, per the CVE record (security-patch builds of those versions are also listed).",
+      "fixes": [],
+      "summary": "A cross-site scripting flaw in Grafana, caused by a path traversal combined with an open redirect, can run attacker JavaScript in a user's browser without editor rights; it works without login if anonymous access is on. Grafana Labs fixed it in May 2025, and CISA now lists it as exploited.",
+      "action": "Check that every Grafana instance runs a release newer than the affected range in Grafana's CVE-2025-4123 advisory, and update if not. Until then, turn off anonymous access.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "grafana-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2025-4123",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "grafana-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2025-4123",
+          "score": 7.6,
+          "version": "3.1",
+          "authority": "Grafana Labs",
+          "source_ids": [
+            "grafana-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2025-4123",
+          "probability": 0.974,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "grafana-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "grafana-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "grafana-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
+          "label": "NVD record for CVE-2025-4123",
+          "checked_at": "2026-12-16T18:59:13Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "grafana-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-4123",
+          "label": "FIRST EPSS for CVE-2025-4123",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "product": "Vercel Next.js",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2025-29927"
+      ],
+      "affected": "Next.js 11.1.4 through releases before 12.3.5, 13.5.9, 14.2.25 and 15.2.3, per the CVE record.",
+      "fixes": [],
+      "summary": "Next.js apps that enforce authorization in middleware can have that check skipped by a crafted request. The CVE record says 12.3.5, 13.5.9, 14.2.25 and 15.2.3 fixed it. CISA now lists it as exploited.",
+      "action": "Check that self-hosted Next.js apps run a release newer than the affected range on their branch, and update if not. If you can't update right away, the CVE record advises blocking external requests that carry the x-middleware-subreq header.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "nextjs-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2025-29927",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "nextjs-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2025-29927",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "nextjs-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2025-29927",
+          "probability": 0.9922,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "nextjs-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "nextjs-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "nextjs-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+          "label": "NVD record for CVE-2025-29927",
+          "checked_at": "2026-12-16T18:59:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nextjs-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-29927",
+          "label": "FIRST EPSS for CVE-2025-29927",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-httpd-mod-rewrite",
+      "product": "Apache HTTP Server (mod_rewrite)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2024-38474"
+      ],
+      "affected": "Apache HTTP Server 2.4.59 and earlier, per the CVE record.",
+      "fixes": [],
+      "summary": "A substitution encoding flaw in mod_rewrite can let an attacker run scripts or read script source in directories the configuration permits but no URL should reach. Apache fixed it in 2024, and CISA now lists it as exploited.",
+      "action": "Confirm every Apache httpd server, including distribution packages, has a release newer than 2.4.59 or the distribution's patched build, and update if not.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "apache-httpd-mod-rewrite-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2024-38474",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "apache-httpd-mod-rewrite-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2024-38474",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "apache-httpd-mod-rewrite-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2024-38474",
+          "probability": 0.0246,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "apache-httpd-mod-rewrite-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "apache-httpd-mod-rewrite-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "apache-httpd-mod-rewrite-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
+          "label": "NVD record for CVE-2024-38474",
+          "checked_at": "2026-12-16T18:59:27Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "apache-httpd-mod-rewrite-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-38474",
+          "label": "FIRST EPSS for CVE-2024-38474",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-tomcat",
+      "product": "Apache Tomcat",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2023-45648"
+      ],
+      "affected": "Tomcat 11.0.0-M1 through 11.0.0-M11, 10.1.0-M1 through 10.1.13, 9.0.0-M1 through 9.0.81, and 8.5.0 through 8.5.93, per the CVE record.",
+      "fixes": [],
+      "summary": "Tomcat did not correctly parse HTTP trailer headers, so a crafted request behind a reverse proxy could be treated as several requests (request smuggling). It was fixed in 2023, and CISA now lists it as exploited.",
+      "action": "Confirm every Tomcat instance, including ones bundled inside other products, runs a release newer than the affected range on its branch, and update if not.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "apache-tomcat-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2023-45648",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "apache-tomcat-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2023-45648",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "apache-tomcat-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2023-45648",
+          "probability": 0.0588,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "apache-tomcat-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "apache-tomcat-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "apache-tomcat-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-45648",
+          "label": "NVD record for CVE-2023-45648",
+          "checked_at": "2026-12-16T18:59:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "apache-tomcat-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2023-45648",
+          "label": "FIRST EPSS for CVE-2023-45648",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "argo-cd",
+      "product": "Argo CD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2024-37152"
+      ],
+      "affected": "Argo CD 2.9.3 to before 2.9.17, 2.10.0 to before 2.10.12, and 2.11.0 to before 2.11.3, per the CVE record.",
+      "fixes": [],
+      "summary": "Argo CD's settings API exposed settings to unauthenticated users (sensitive values were hidden except the password pattern). It was fixed in 2024, and CISA now lists it as exploited.",
+      "action": "Confirm Argo CD runs a release newer than the affected range on its branch, and update if not. Keep the Argo CD API off the public internet where possible.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "argo-cd-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2024-37152",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "argo-cd-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2024-37152",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "argo-cd-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2024-37152",
+          "probability": 0.0235,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "argo-cd-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "argo-cd-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "argo-cd-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37152",
+          "label": "NVD record for CVE-2024-37152",
+          "checked_at": "2026-12-16T18:59:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "argo-cd-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-37152",
+          "label": "FIRST EPSS for CVE-2024-37152",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liferay-portal-dxp",
+      "product": "Liferay Portal and Liferay DXP",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19 / 2026-12-30.",
+      "cves": [
+        "CVE-2024-25608",
+        "CVE-2025-4388",
+        "CVE-2025-4576"
+      ],
+      "affected": "CVE-2024-25608: Liferay Portal 7.2.0 through 7.4.3.18 and DXP 7.4 before update 19, 7.3 before update 4, 7.2 before fix pack 19. CVE-2025-4388: Portal 7.4.0 through 7.4.3.131 and DXP 2024.Q1.1 to 2024.Q4.5 quarterly releases and 7.4 through update 92. CVE-2025-4576: Portal 7.4.0 through 7.4.3.133 and DXP 2025.Q1.0 through 2025.Q1.4, 2024.Q1.1 through 2024.Q4.7, and 7.4 through update 92. Ranges from each CVE record.",
+      "fixes": [],
+      "summary": "CISA added three Liferay flaws to its exploited list: an open-redirect filter bypass (CVE-2024-25608) and two reflected cross-site scripting flaws that need no login (CVE-2025-4388, CVE-2025-4576). Liferay published fixes for all three.",
+      "action": "Check your Liferay Portal or DXP version against each CVE's affected range in Liferay's known-vulnerabilities pages and update to a release past all three.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "liferay-portal-dxp-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2024-25608",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "liferay-portal-dxp-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2025-4388",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "liferay-portal-dxp-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2025-4576",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "liferay-portal-dxp-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2024-25608",
+          "score": 6.1,
+          "version": "3.1",
+          "authority": "Liferay",
+          "source_ids": [
+            "liferay-portal-dxp-nvd-1"
+          ]
+        },
+        {
+          "cve": "CVE-2025-4388",
+          "score": 6.9,
+          "version": "4.0",
+          "authority": "Liferay",
+          "source_ids": [
+            "liferay-portal-dxp-nvd-2"
+          ]
+        },
+        {
+          "cve": "CVE-2025-4576",
+          "score": 6.9,
+          "version": "4.0",
+          "authority": "Liferay",
+          "source_ids": [
+            "liferay-portal-dxp-nvd-3"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2024-25608",
+          "probability": 0.0097,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "liferay-portal-dxp-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2025-4388",
+          "probability": 0.0389,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "liferay-portal-dxp-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2025-4576",
+          "probability": 0.0065,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "liferay-portal-dxp-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "liferay-portal-dxp-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "liferay-portal-dxp-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
+          "label": "NVD record for CVE-2024-25608",
+          "checked_at": "2026-12-16T18:59:47Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "liferay-portal-dxp-nvd-2",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388",
+          "label": "NVD record for CVE-2025-4388",
+          "checked_at": "2026-12-16T18:59:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "liferay-portal-dxp-nvd-3",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576",
+          "label": "NVD record for CVE-2025-4576",
+          "checked_at": "2026-12-16T19:00:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "liferay-portal-dxp-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-25608,CVE-2025-4388,CVE-2025-4576",
+          "label": "FIRST EPSS for CVE-2024-25608, CVE-2025-4388, CVE-2025-4576",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adodb",
+      "product": "ADOdb (PHP library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2025-46337"
+      ],
+      "affected": "ADOdb before 5.22.9, when used with PostgreSQL, per the CVE record.",
+      "fixes": [],
+      "summary": "Improper escaping in the PHP database library ADOdb can let an attacker run arbitrary SQL when an application connects to PostgreSQL and passes user input to the affected function. The CVE record says 5.22.9 fixed it. CISA now lists it as exploited.",
+      "action": "Find PHP applications that bundle ADOdb (check composer.lock and vendored copies) and make sure they use a release newer than the affected range.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "adodb-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2025-46337",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "adodb-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2025-46337",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "adodb-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2025-46337",
+          "probability": 0.0077,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "adodb-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "adodb-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "adodb-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337",
+          "label": "NVD record for CVE-2025-46337",
+          "checked_at": "2026-12-16T19:00:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "adodb-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2025-46337",
+          "label": "FIRST EPSS for CVE-2025-46337",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zyxel-firewalls",
+      "product": "Zyxel firewalls (USG/ZyWALL, USG FLEX, ATP, VPN, NSG)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2022-0342"
+      ],
+      "affected": "USG/ZyWALL firmware 4.20 through 4.70, USG FLEX 4.50 through 5.20, ATP 4.32 through 5.20, VPN 4.30 through 5.20, and NSG firmware listed in the CVE record.",
+      "fixes": [],
+      "summary": "An authentication bypass in the CGI program of several Zyxel firewall lines lets a remote attacker get administrative access. Zyxel patched it in 2022; CISA now lists it as exploited.",
+      "action": "Confirm Zyxel firewalls run firmware newer than the affected range in Zyxel's advisory, update if not, and restrict the web management interface to trusted networks. Replace devices that no longer get firmware updates.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "zyxel-firewalls-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2022-0342",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "zyxel-firewalls-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2022-0342",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Zyxel",
+          "source_ids": [
+            "zyxel-firewalls-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2022-0342",
+          "probability": 0.9487,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "zyxel-firewalls-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "zyxel-firewalls-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "zyxel-firewalls-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0342",
+          "label": "NVD record for CVE-2022-0342",
+          "checked_at": "2026-12-16T19:00:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "zyxel-firewalls-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2022-0342",
+          "label": "FIRST EPSS for CVE-2022-0342",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-ios-macos",
+      "product": "Apple iOS, iPadOS, macOS, tvOS and watchOS",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-19.",
+      "cves": [
+        "CVE-2022-26771",
+        "CVE-2022-32793"
+      ],
+      "affected": "CVE-2022-26771: fixed in iOS and iPadOS 15.5, tvOS 15.5 and watchOS 8.6. CVE-2022-32793: fixed in macOS Monterey 12.5, iOS and iPadOS 15.6, tvOS 15.6 and watchOS 8.7. Per each CVE record.",
+      "fixes": [],
+      "summary": "CISA added two 2022 Apple kernel memory flaws to its exploited list: one lets a malicious app run code with kernel privileges (CVE-2022-26771) and one lets an app read kernel memory (CVE-2022-32793). Current Apple releases are far past the fixes.",
+      "action": "Make sure Apple devices run a currently supported OS with all updates installed. Devices stuck on releases older than the fixed versions should be retired or isolated.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "apple-ios-macos-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2022-26771",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "apple-ios-macos-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2022-32793",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "apple-ios-macos-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2022-26771",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "apple-ios-macos-nvd-1"
+          ]
+        },
+        {
+          "cve": "CVE-2022-32793",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "apple-ios-macos-nvd-2"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2022-26771",
+          "probability": 0.011,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "apple-ios-macos-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2022-32793",
+          "probability": 0.0119,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "apple-ios-macos-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "apple-ios-macos-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "apple-ios-macos-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771",
+          "label": "NVD record for CVE-2022-26771",
+          "checked_at": "2026-12-16T19:00:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "apple-ios-macos-nvd-2",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
+          "label": "NVD record for CVE-2022-32793",
+          "checked_at": "2026-12-16T19:00:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "apple-ios-macos-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2022-26771,CVE-2022-32793",
+          "label": "FIRST EPSS for CVE-2022-26771, CVE-2022-32793",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chrome-desktop",
+      "product": "Google Chrome (desktop)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added this to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a federal remediation deadline of 2026-12-30.",
+      "cves": [
+        "CVE-2024-3157"
+      ],
+      "affected": "Chrome before 123.0.6312.122, per the CVE record.",
+      "fixes": [],
+      "summary": "An out-of-bounds memory flaw in Chrome's compositing could let an attacker who already controls the GPU process escape the sandbox. Google fixed it in April 2024, and CISA now lists it as exploited.",
+      "action": "Make sure Chrome and other Chromium-based browsers are on the current release and restart them to apply updates.",
+      "gaps": "Fixed releases quoted from the CVE record were not re-checked against the vendor's current release list in this update; follow the vendor advisory for the newest fix.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "chrome-desktop-kev"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2024-3157",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "chrome-desktop-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2024-3157",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "chrome-desktop-nvd-1"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2024-3157",
+          "probability": 0.0086,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "chrome-desktop-epss"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T18:56:35Z",
+        "detected_via": "feed:cisa-kev"
+      },
+      "sources": [
+        {
+          "id": "chrome-desktop-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T18:57:54Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "chrome-desktop-nvd-1",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
+          "label": "NVD record for CVE-2024-3157",
+          "checked_at": "2026-12-16T19:00:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "chrome-desktop-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2024-3157",
+          "label": "FIRST EPSS for CVE-2024-3157",
+          "checked_at": "2026-12-16T18:58:53Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
