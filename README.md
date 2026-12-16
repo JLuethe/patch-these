@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-16.md) · [Structured data](data/2026-12-16.json)
 
-Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 12:24 AM PST.
+Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 2:26 AM PST.
 
 ### For everyone
 
@@ -21,6 +21,7 @@ Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 12:24 AM PST.
 
 ### For app and server owners
 
+- **[VMware Tools (guest VMs on ESXi)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-vmware-tools) — Act now / Update:** Update VMware Tools in every guest VM to 12.2.5 or later (VMware recommends 12.2.6 on Windows VMs upgrading from 12.2.0), or 10.3.26 or later for older Linux guests on the 10.3.x branch, and treat any unexplained ESXi root access as an incident.
 - **[User Frontend (WordPress plugin by weDevs)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-wp-user-frontend) — Act soon / Update:** If a site uses the User Frontend plugin, update it to 4.3.16 or later, then review recently created Editor accounts and frontend-submitted posts for anything you did not expect.
 
 <!-- END GENERATED EDITION -->

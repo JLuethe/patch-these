@@ -4,10 +4,159 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-16T08:24:00Z",
-  "corrections": [],
+  "updated_at": "2026-12-16T10:26:00Z",
+  "corrections": [
+    {
+      "at": "2026-12-16T10:26:00Z",
+      "summary": "Added Act now for VMware Tools CVE-2023-20867: CISA now lists it as used in ransomware campaigns.",
+      "item_ids": [
+        "vmware-tools"
+      ]
+    }
+  ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "vmware-tools",
+      "product": "VMware Tools (guest VMs on ESXi)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA updated its KEV entry for CVE-2023-20867 on December 15 to say the flaw is now known to be used in ransomware campaigns.",
+      "cves": [
+        "CVE-2023-20867"
+      ],
+      "affected": "VMware Tools 12.x.x, 11.x.x and 10.3.x on any OS before 12.2.5, and 10.3.x on older Linux releases before 10.3.26. An attacker must already have root on the ESXi host.",
+      "fixes": [
+        {
+          "component": "VMware Tools",
+          "version": "12.2.5",
+          "platform": "Any",
+          "branch": "12.x.x, 11.x.x, 10.3.x",
+          "cves": [
+            "CVE-2023-20867"
+          ],
+          "source_ids": [
+            "vmsa-2023-0013"
+          ]
+        },
+        {
+          "component": "VMware Tools",
+          "version": "10.3.26",
+          "platform": "Linux (older releases)",
+          "branch": "10.3.x",
+          "cves": [
+            "CVE-2023-20867"
+          ],
+          "source_ids": [
+            "vmsa-2023-0013"
+          ]
+        }
+      ],
+      "summary": "CVE-2023-20867 (patched June 2023) lets an attacker who already controls an ESXi host make VMware Tools skip authentication for host-to-guest operations, exposing data inside guest VMs. It has been in CISA's KEV catalog since June 2023, after a China-linked espionage group used it. On December 15 CISA marked it as known to be used in ransomware campaigns, without details. VMware rates it low (CVSS 3.9) because it needs ESXi root first. FIRST EPSS put it at 13.6% on December 15.",
+      "action": "Update VMware Tools in every guest VM to 12.2.5 or later (VMware recommends 12.2.6 on Windows VMs upgrading from 12.2.0), or 10.3.26 or later for older Linux guests on the 10.3.x branch, and treat any unexplained ESXi root access as an incident.",
+      "gaps": "CISA gave no details on the ransomware campaigns. The newest current VMware Tools release was not checked; use the latest available.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-vmware-tools"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2023-20867",
+          "listed": true,
+          "date_added": "2023-06-23",
+          "source_ids": [
+            "cisa-kev-vmware-tools"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2023-20867",
+          "score": 3.9,
+          "version": "3",
+          "authority": "VMware",
+          "source_ids": [
+            "vmsa-2023-0013"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2023-20867",
+          "probability": 0.13638,
+          "score_date": "2026-12-15",
+          "source_ids": [
+            "first-epss-vmware-tools"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cisa-kev-vmware-tools",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867",
+          "label": "CISA KEV: CVE-2023-20867 (known ransomware use: Known)",
+          "checked_at": "2026-12-16T10:26:00Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "affected",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "vmsa-2023-0013",
+          "kind": "vendor_advisory",
+          "url": "https://www.vmware.com/security/advisories/VMSA-2023-0013.html",
+          "label": "VMSA-2023-0013: VMware Tools update addresses Authentication Bypass vulnerability",
+          "checked_at": "2026-12-16T10:26:00Z",
+          "supports": [
+            "fixes",
+            "affected",
+            "cvss",
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "bleepingcomputer-vmware-tools",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+          "label": "BleepingComputer: CISA says ransomware gangs now exploit VMware Tools auth bypass",
+          "checked_at": "2026-12-16T10:26:00Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "first-epss-vmware-tools",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2023-20867",
+          "label": "FIRST EPSS for CVE-2023-20867",
+          "checked_at": "2026-12-16T10:26:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "bleepingcomputer-masto",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@BleepingComputer/117795049587350956",
+          "label": "BleepingComputer post on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "wp-user-frontend",
       "product": "User Frontend (WordPress plugin by weDevs)",
