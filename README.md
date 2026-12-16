@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-16.md) · [Structured data](data/2026-12-16.json)
 
-Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 11:03 AM PST.
+Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 12:21 PM PST.
 
 ### Early signals: not yet verified
 
@@ -24,6 +24,7 @@ Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 11:03 AM PST.
 - **[Apple iOS, iPadOS, macOS, tvOS and watchOS](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-apple-ios-macos) — Act now / Check applicability:** Make sure Apple devices run a currently supported OS with all updates installed. Devices stuck on releases older than the fixed versions should be retired or isolated.
 - **[Google Chrome (desktop)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-chrome-desktop) — Act now / Check applicability:** Make sure Chrome and other Chromium-based browsers are on the current release and restart them to apply updates.
 - **[Bosch Smart Home Controller II (SHC2) Matter Bridge](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-bosch-smart-home-controller) — Act soon / Update:** If you have a Bosch Smart Home Controller II, install the latest controller update from the Bosch Smart Home app (10.37.6271-6215 or later); if you cannot update yet, keep untrusted devices off the network the controller is on.
+- **[HP business notebooks: Fortemedia APO Control Service (Realtek audio driver)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-hp-fortemedia-apo-service) — Act soon / Update:** If you use an HP business notebook, install the audio driver SoftPaq HP lists for your model in HPSBHF04174, or a newer audio driver from HP's Software and Driver Downloads site.
 
 ### For app and server owners
 
@@ -48,6 +49,7 @@ Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 11:03 AM PST.
 - **[Gravity Forms (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-gravity-forms) — Act soon / Update:** Update Gravity Forms to 3.2.3 or later. If you can't update right away, turn off the legacy v1 REST API or replace its default keys.
 - **[User Frontend (WordPress plugin by weDevs)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-wp-user-frontend) — Act soon / Update:** If a site uses the User Frontend plugin, update it to 4.3.16 or later, then review recently created Editor accounts and frontend-submitted posts for anything you did not expect.
 - **[PgBouncer (PostgreSQL connection pooler)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-pgbouncer) — Act soon / Update:** Update PgBouncer to 1.26.2. If you can't right away, review auth\_query setups for roles with expired or empty passwords and make sure PgBouncer isn't reachable from untrusted networks.
+- **[Linux kernel (kernel TLS module, "Dirty Wrap")](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-linux-kernel-ktls) — Act soon / Update:** Install your distribution's kernel update that includes the fix for CVE-2026-145930 and reboot, starting with shared multi-user and container hosts. Until then, block the tls module from loading as the researcher describes.
 
 <!-- END GENERATED EDITION -->
 
