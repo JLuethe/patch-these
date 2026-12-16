@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-09",
   "coverage_end": "2026-12-10",
   "published_at": "2026-12-10T14:24:54Z",
-  "updated_at": "2026-12-11T06:18:50Z",
+  "updated_at": "2026-12-16T00:23:38Z",
   "corrections": [
     {
       "at": "2026-12-10T14:24:54Z",
@@ -85,6 +85,13 @@
       "item_ids": [
         "glibc-output-charset-136270",
         "aerospike-lua-udf-sandbox-escape-55756"
+      ]
+    },
+    {
+      "at": "2026-12-16T00:23:38Z",
+      "summary": "Promoted the Citrix NetScaler ADC/Gateway/SVM bulletin to Act now: Defused Cyber reports exploitation of the SVM authentication bypass CVE-2026-141110 on a decoy using the public proof of concept. Not in CISA KEV; Citrix has not confirmed exploitation.",
+      "item_ids": [
+        "citrix-netscaler-adc-gateway-svm"
       ]
     }
   ],
@@ -322,9 +329,9 @@
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
-      "priority": "act_soon",
+      "priority": "act_now",
       "action_type": "update",
-      "priority_reason": "Citrix rates its December 10 bulletin Critical and lists fixed builds for every supported branch; the sources read do not report exploitation and none of the twelve CVEs is in CISA KEV, but these are internet-facing appliances with possible remote code execution.",
+      "priority_reason": "Defused Cyber reported on December 15 that an actor ran the public proof of concept for the NetScaler SVM authentication bypass (CVE-2026-141110) against its decoy and stayed about six hours, stealing configuration. Fixes are available for every supported branch. CVE-2026-141110 is not in CISA KEV as of this update, and Citrix has not confirmed exploitation.",
       "cves": [
         "CVE-2026-141110",
         "CVE-2026-141111",
@@ -461,8 +468,8 @@
           ]
         }
       ],
-      "summary": "Citrix's bulletin CTX697390 covers twelve flaws in customer-managed NetScaler ADC, Gateway and SVM: an unauthenticated authentication bypass in SVM (CVE-2026-141110), memory-overflow flaws in Gateway, AAA, load-balancing and content-switching virtual-server handling that can cause denial of service and possibly remote code execution (CVE-2026-141111, CVE-2026-141112, CVE-2026-141113), further memory-safety and routing, TLS, GSLB, HTTP, policy and firewall flaws, and a management-plane privilege escalation (CVE-2026-141121). The CNA scores range from 7.7 to 9.4 on CVSS 4.0. Citrix credits the XOR team at JPMorgan Chase and its own AI-assisted code analysis; a watchTowr post says it is tracking the flaws.",
-      "action": "If you run customer-managed NetScaler ADC, Gateway or SVM, upgrade to the fixed build for your branch (14.1-73.64, 13.1-64.43, or the FIPS and NDcPP builds) or a later release on the same branch, and upgrade any NetScaler instances used by Secure Private Access Hybrid.",
+      "summary": "Citrix's bulletin CTX697390 covers twelve flaws in customer-managed NetScaler ADC, Gateway and SVM: an unauthenticated authentication bypass in SVM (CVE-2026-141110), memory-overflow flaws in Gateway, AAA, load-balancing and content-switching virtual-server handling that can cause denial of service and possibly remote code execution (CVE-2026-141111, CVE-2026-141112, CVE-2026-141113), further memory-safety and routing, TLS, GSLB, HTTP, policy and firewall flaws, and a management-plane privilege escalation (CVE-2026-141121). The CNA scores range from 7.7 to 9.4 on CVSS 4.0. Citrix credits the XOR team at JPMorgan Chase and its own AI-assisted code analysis; a watchTowr post says it is tracking the flaws. Update December 15: Defused Cyber reports exploitation of CVE-2026-141110 on a decoy appliance using the public proof of concept.",
+      "action": "If you run customer-managed NetScaler ADC, Gateway or SVM, upgrade to the fixed build for your branch (14.1-73.64, 13.1-64.43, or the FIPS and NDcPP builds) or a later release on the same branch, and upgrade any NetScaler instances used by Secure Private Access Hybrid. Make sure the SVM management interface is not reachable from untrusted networks, and review SVM and NetScaler configuration changes and credentials stored in configurations if the management IP was exposed.",
       "steps": [
         "Identify customer-managed NetScaler ADC, Gateway and SVM instances and their build numbers, including FIPS and NDcPP builds and instances used by Secure Private Access Hybrid.",
         "Upgrade 14.1 ADC and Gateway to 14.1-73.64 or later, and 13.1 to 13.1-64.43 or later.",
@@ -470,10 +477,13 @@
         "Upgrade NetScaler SVM to 14.1-73.64 or 13.1-64.43 or later on the matching branch.",
         "Citrix-managed cloud services and Adaptive Authentication need no customer action; Citrix upgrades them."
       ],
-      "gaps": "Citrix reports no exploitation, and none was found in the sources read. A watchTowr post says it is tracking the flaws and that several appear exploitable under default or common configurations; that is a social claim and is unconfirmed. FIRST EPSS had no scores yet for these CVEs. The bulletin text read does not list per-CVE configuration requirements; affected ranges and scores come from each CVE record.",
+      "gaps": "Exploitation of CVE-2026-141110 comes from Defused Cyber's decoy report, reported by The Hacker News; Citrix has not confirmed it and CISA has not listed the CVE in KEV. The report's description of the actor as an AI agent is the firm's assessment. No exploitation is reported for the other eleven CVEs. The bulletin text read does not list per-CVE configuration requirements; affected ranges and scores come from each CVE record.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "reported",
+        "source_ids": [
+          "nsa-defused",
+          "nsa-thn-exploit"
+        ]
       },
       "kev": [
         {
@@ -732,6 +742,30 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "nsa-defused",
+          "kind": "researcher_report",
+          "url": "https://x.com/DefusedCyber/status/2132782908788060634",
+          "label": "Defused Cyber on X: actor exploiting NetScaler SVM CVE-2026-141110 on a decoy (Dec 15)",
+          "checked_at": "2026-12-16T00:23:38Z",
+          "supports": [
+            "exploitation",
+            "priority_reason",
+            "summary"
+          ]
+        },
+        {
+          "id": "nsa-thn-exploit",
+          "kind": "researcher_report",
+          "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+          "label": "The Hacker News: Suspected AI agent exploits critical Citrix NetScaler flaw (Dec 15)",
+          "checked_at": "2026-12-16T00:23:38Z",
+          "supports": [
+            "exploitation",
+            "priority_reason",
+            "action"
           ]
         }
       ]
