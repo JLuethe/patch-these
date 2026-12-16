@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-16T10:26:00Z",
+  "updated_at": "2026-12-16T12:40:00Z",
   "corrections": [
     {
       "at": "2026-12-16T10:26:00Z",
@@ -12,10 +12,222 @@
       "item_ids": [
         "vmware-tools"
       ]
+    },
+    {
+      "at": "2026-12-16T12:40:00Z",
+      "summary": "Added Act now for SAP NetWeaver CVE-2026-120017 and Trellix HX Console CVE-2026-107105 (both reported exploited) and Act soon for Gravity Forms CVE-2026-121566.",
+      "item_ids": [
+        "sap-netweaver-saml",
+        "trellix-hx-console",
+        "gravity-forms"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "sap-netweaver-saml",
+      "product": "SAP NetWeaver AS ABAP and ABAP Platform (SAML 2.0 single sign-on)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Onapsis reported on December 15 that attackers are exploiting CVE-2026-120017, a CVSS 10.0 SAML login bypass, about a month after SAP's November patch.",
+      "cves": [
+        "CVE-2026-120017"
+      ],
+      "affected": "SAP NetWeaver AS ABAP and ABAP Platform with the SAML 2.0 Service Provider, software component SAP_BASIS 702, 731, 740, 750–816, 804, 918 and 920–922 (see SAP Note 3849308 for support packages), without SAP Security Note 3849308.",
+      "fixes": [
+        {
+          "component": "SAP_BASIS (SAML 2.0 for ABAP)",
+          "version": "SAP Security Note 3849308",
+          "platform": "Any",
+          "branch": "702, 731, 740, 750–816, 804, 918, 920–922",
+          "cves": [
+            "CVE-2026-120017"
+          ],
+          "source_ids": [
+            "onapsis-sap-120017"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-120017 lets an unauthenticated attacker forge a SAML login response and sign in to an SAP ABAP system as any user, including privileged accounts. SAP fixed it on November 10 with Security Note 3849308 and says there is no workaround. Onapsis detected exploitation in December, aimed at the SAP* and DDIC accounts. It was not in CISA's KEV catalog when checked. FIRST EPSS put it at 0.44% on December 15.",
+      "action": "Apply SAP Security Note 3849308 now. Block /sap/saml2/ endpoints from the internet on systems that don't use SAML single sign-on, lock or harden SAP* and DDIC, and check systems that were reachable and unpatched since November 10 for signs of compromise.",
+      "gaps": "The SAP note itself is behind SAP's customer login and was not read; fix details come from Onapsis. No CISA or SAP statement on exploitation was found.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "onapsis-sap-120017"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-120017",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-sap-120017"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-120017",
+          "score": 10,
+          "version": "3",
+          "authority": "SAP",
+          "source_ids": [
+            "onapsis-sap-120017"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-120017",
+          "probability": 0.0044,
+          "score_date": "2026-12-15",
+          "source_ids": [
+            "first-epss-sap-120017"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "onapsis-sap-120017",
+          "kind": "researcher_report",
+          "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/",
+          "label": "Onapsis: CVE-2026-120017 SAML 2.0 auth bypass in SAP NetWeaver AS ABAP, now exploited in the wild",
+          "checked_at": "2026-12-16T12:40:00Z",
+          "supports": [
+            "exploitation",
+            "fixes",
+            "affected",
+            "cvss",
+            "summary",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-sap-120017",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120017",
+          "label": "CISA KEV search: CVE-2026-120017 (not listed)",
+          "checked_at": "2026-12-16T12:40:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-sap-120017",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-120017",
+          "label": "FIRST EPSS for CVE-2026-120017",
+          "checked_at": "2026-12-16T12:40:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trellix-hx-console",
+      "product": "Trellix HX Console (endpoint security management)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "The Dutch NCSC said on December 15 that the HX Console flaws fixed in Trellix's hotfix had been exploited, and ENISA added CVE-2026-107105 to the EU exploited-vulnerabilities list.",
+      "cves": [
+        "CVE-2026-107105"
+      ],
+      "affected": "Trellix HX Console 10.0.5 and earlier without Trellix's hotfix.",
+      "fixes": [
+        {
+          "component": "Trellix HX Console",
+          "version": "10.0.5 hotfix (Trellix article 000015975)",
+          "platform": "Any",
+          "branch": "10.0.x",
+          "cves": [
+            "CVE-2026-107105"
+          ],
+          "source_ids": [
+            "ncsc-nl-2026-0568"
+          ]
+        }
+      ],
+      "summary": "Trellix fixed several unauthenticated flaws in HX Console 10.0.5, including CVE-2026-107105, which lets an attacker get past authorization checks and upload files to the security content update directory. The Dutch NCSC says reliable sources report the flaws were exploited. It was not in CISA's KEV catalog when checked. FIRST EPSS put it at 0.54% on December 15.",
+      "action": "Install Trellix's HX Console hotfix (Trellix article 000015975), keep the console's management interface off the internet on a separate management network, and review it for unexpected uploaded files.",
+      "gaps": "Trellix's own article was not read, so the fixed build number is unconfirmed. Two related CVEs in the same advisory were not scored here.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "ncsc-nl-2026-0568"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-107105",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-trellix-107105"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-107105",
+          "probability": 0.00541,
+          "score_date": "2026-12-15",
+          "source_ids": [
+            "first-epss-trellix-107105"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ncsc-nl-2026-0568",
+          "kind": "government_alert",
+          "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0568.html",
+          "label": "NCSC-NL NCSC-2026-0568: vulnerabilities fixed in Trellix HX Console",
+          "checked_at": "2026-12-16T12:40:00Z",
+          "supports": [
+            "exploitation",
+            "fixes",
+            "affected",
+            "summary",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-trellix-107105",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105",
+          "label": "CISA KEV search: CVE-2026-107105 (not listed)",
+          "checked_at": "2026-12-16T12:40:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-trellix-107105",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-107105",
+          "label": "FIRST EPSS for CVE-2026-107105",
+          "checked_at": "2026-12-16T12:40:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
     {
       "id": "vmware-tools",
       "product": "VMware Tools (guest VMs on ESXi)",
@@ -153,6 +365,94 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravity-forms",
+      "product": "Gravity Forms (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Wordfence rates CVE-2026-121566 9.8: unauthenticated code execution on sites that enabled the legacy v1 REST API with its default keys.",
+      "cves": [
+        "CVE-2026-121566"
+      ],
+      "affected": "Gravity Forms 3.2.2 and earlier, when the legacy v1 REST API is enabled with its auto-generated default keys unchanged and a form is publicly embedded.",
+      "fixes": [
+        {
+          "component": "Gravity Forms",
+          "version": "3.2.3",
+          "platform": "WordPress",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-121566"
+          ],
+          "source_ids": [
+            "wordfence-gf-121566"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-121566 lets an unauthenticated attacker run code on a WordPress server running Gravity Forms 3.2.2 or earlier, but only if an admin turned on the legacy v1 REST API and kept its default keys, and a form is embedded on a public page. Wordfence published it on December 15. No exploitation reports were found when checked.",
+      "action": "Update Gravity Forms to 3.2.3 or later. If you can't update right away, turn off the legacy v1 REST API or replace its default keys.",
+      "gaps": "Gravity Forms' own changelog was not read. FIRST EPSS had no score yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "wordfence-gf-121566"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-121566",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-gf-121566"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-121566",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Wordfence",
+          "source_ids": [
+            "wordfence-gf-121566"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wordfence-gf-121566",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/gravityforms/gravity-forms-322-unauthenticated-arbitrary-file-upload-to-remote-code-execution-via-default-api-key-and-extension-bypass",
+          "label": "Wordfence: Gravity Forms <= 3.2.2 unauthenticated file upload to RCE",
+          "checked_at": "2026-12-16T12:40:00Z",
+          "supports": [
+            "fixes",
+            "affected",
+            "cvss",
+            "summary",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev-gf-121566",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-121566",
+          "label": "CISA KEV search: CVE-2026-121566 (not listed)",
+          "checked_at": "2026-12-16T12:40:00Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
