@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-14",
   "coverage_end": "2026-12-15",
   "published_at": "2026-12-15T08:24:01Z",
-  "updated_at": "2026-12-16T04:20:18Z",
+  "updated_at": "2026-12-16T06:23:49Z",
   "corrections": [
     {
       "at": "2026-12-15T08:24:01Z",
@@ -83,6 +83,15 @@
       "summary": "Added an Act now item for Keycloak CVE-2026-127227 (account takeover through identity brokering; fixed in Keycloak 26.8.3 and Red Hat build of Keycloak 26.4.19).",
       "item_ids": [
         "keycloak"
+      ]
+    },
+    {
+      "at": "2026-12-16T06:23:49Z",
+      "summary": "Added Oracle's December 2026 patch update: Act now for JD Edwards EnterpriseOne Tools (KEV-listed Brotli CVE-2026-111497) and Act soon for Oracle Database XML DB CVE-2026-127507 (CVSS 9.8, pre-auth). Added Act soon for Chrome 159.0.8154.107 (236 security fixes).",
+      "item_ids": [
+        "jd-edwards-enterpriseone",
+        "oracle-database",
+        "chrome-desktop"
       ]
     }
   ],
@@ -1616,6 +1625,290 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oracle-database",
+      "product": "Oracle Database Server (XML DB)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Oracle rates CVE-2026-127507 9.8: an unauthenticated attacker who can reach the database's XML DB over HTTPS can take over the database. A technical write-up is now public, but no exploitation was reported in the sources read, so schedule this ahead of normal patching.",
+      "cves": [
+        "CVE-2026-127507",
+        "CVE-2026-127508"
+      ],
+      "affected": "Oracle Database Server 19.3 through 19.32, 21.3 through 21.24, and 23.4.0 through 23.26.3 (CVE-2026-127507); CVE-2026-127508 also affects 23.4.0 through 23.26.4. Client-only installs are not affected.",
+      "fixes": [
+        {
+          "component": "Oracle Database Server",
+          "version": "19.33",
+          "platform": null,
+          "branch": "19c",
+          "cves": [
+            "CVE-2026-127507"
+          ],
+          "source_ids": [
+            "oracle-cspu-dec2026"
+          ]
+        },
+        {
+          "component": "Oracle Database Server",
+          "version": "23.26.4",
+          "platform": null,
+          "branch": "23ai",
+          "cves": [
+            "CVE-2026-127507"
+          ],
+          "source_ids": [
+            "oracle-cspu-dec2026"
+          ]
+        }
+      ],
+      "summary": "Oracle's December 2026 Critical Security Patch Update (December 15) fixes CVE-2026-127507 in the Oracle XML DB component: it needs no credentials, is reachable over HTTPS, and scores CVSS 3.1 9.8. Oracle credits Taisic Yun of Xint working with Trend Micro ZDI. Security news posts call it \"Oracle24Shell\" and say Xint has published an explanation of the flaw. The same update fixes a lower-rated authenticated XML DB flaw, CVE-2026-127508 (7.1).",
+      "action": "Apply the December 2026 database patch: release update 19.33 for 19c or 23.26.4 for 23ai, or the December patch from Oracle's Patch Availability Document for 21c. Until then, make sure the XML DB HTTP/HTTPS listener is not reachable from untrusted networks, and turn it off if you don't use it.",
+      "gaps": "Exploitation status was not checked beyond Oracle's advisory. CISA KEV and EPSS were not checked in this run. The 21c fix version is not named on the advisory page that was read. Xint's write-up was not read.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-127507",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Oracle",
+          "source_ids": [
+            "oracle-cspu-dec2026"
+          ]
+        },
+        {
+          "cve": "CVE-2026-127508",
+          "score": 7.1,
+          "version": "3.1",
+          "authority": "Oracle",
+          "source_ids": [
+            "oracle-cspu-dec2026"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.oracle.com/security-alerts/cspudec2026.html",
+        "original_published_at": "2026-12-15T00:00:00Z",
+        "first_seen_at": "2026-12-16T06:14:24Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "oracle-cspu-dec2026",
+          "kind": "vendor_advisory",
+          "url": "https://www.oracle.com/security-alerts/cspudec2026.html",
+          "label": "Oracle Critical Security Patch Update Advisory, December 2026",
+          "checked_at": "2026-12-16T06:23:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action",
+            "discovery"
+          ]
+        },
+        {
+          "id": "dcs-mastodon-127507",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117794392624878234",
+          "label": "DailyCyberSecurity on Mastodon: Oracle24Shell CVE-2026-127507",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jd-edwards-enterpriseone",
+      "product": "Oracle JD Edwards EnterpriseOne Tools (bundled Brotli)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-111497, a Brotli flaw that CISA lists as exploited in the wild (added October 27, 2026), is in JD Edwards EnterpriseOne Tools' One-Click Provisioning, reachable over HTTP without credentials (Oracle CVSS 9.8).",
+      "cves": [
+        "CVE-2026-111497"
+      ],
+      "affected": "JD Edwards EnterpriseOne Tools 9.2.0.0 through 9.2.26.6 (One-Click Provisioning, Node.js). Oracle also lists Oracle Communications Performance Intelligence Center 10.4.0.4.1 to 10.4.0.4.4 and 10.5.0.3.0 as affected.",
+      "fixes": [
+        {
+          "component": "JD Edwards EnterpriseOne Tools",
+          "version": "December 2026 Critical Security Patch Update",
+          "platform": null,
+          "branch": "9.2",
+          "cves": [
+            "CVE-2026-111497"
+          ],
+          "source_ids": [
+            "oracle-cspu-dec2026"
+          ]
+        }
+      ],
+      "summary": "Oracle's December 2026 Critical Security Patch Update fixes the KEV-listed Brotli vulnerability CVE-2026-111497 in JD Edwards EnterpriseOne Tools, where it is remotely reachable without authentication and rated 9.8.",
+      "action": "Apply the December 2026 JD Edwards EnterpriseOne Tools patch from Oracle's Patch Availability Document. If you can't do that right away, keep One-Click Provisioning off untrusted networks. If you run Oracle Communications Performance Intelligence Center, apply its December patch too.",
+      "gaps": "The fixed Tools release number is not named on the advisory page that was read. Whether the JD Edwards component itself has been attacked is not stated; the KEV listing covers the Brotli flaw in general. EPSS was not checked.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-local"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-111497",
+          "listed": true,
+          "date_added": "2026-10-27",
+          "source_ids": [
+            "cisa-kev-local"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-111497",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Oracle",
+          "source_ids": [
+            "oracle-cspu-dec2026"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "oracle-cspu-dec2026",
+          "kind": "vendor_advisory",
+          "url": "https://www.oracle.com/security-alerts/cspudec2026.html",
+          "label": "Oracle Critical Security Patch Update Advisory, December 2026",
+          "checked_at": "2026-12-16T06:23:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev-local",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (catalog version 2026.11.27)",
+          "checked_at": "2026-12-16T06:23:49Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority"
+          ]
+        },
+        {
+          "id": "dcs-mastodon-111497",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117794148201947444",
+          "label": "DailyCyberSecurity on Mastodon: Oracle patches KEV-listed Brotli flaw in JD Edwards",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chrome-desktop",
+      "product": "Google Chrome (desktop)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Google's December 15 Chrome stable update fixes 236 security bugs, many rated Critical (mostly memory-safety bugs in the graphics and rendering code). Google does not report any of them as exploited.",
+      "cves": [
+        "CVE-2026-153134",
+        "CVE-2026-153207",
+        "CVE-2026-153241",
+        "CVE-2026-153227",
+        "CVE-2026-153324",
+        "CVE-2026-153226",
+        "CVE-2026-153268",
+        "CVE-2026-153270"
+      ],
+      "affected": "Google Chrome desktop before 159.0.8154.107 (Linux) and 159.0.8154.107/.108 (Windows and Mac).",
+      "fixes": [
+        {
+          "component": "Google Chrome",
+          "version": "159.0.8154.107/.108",
+          "platform": "Windows, Mac",
+          "branch": "stable 159",
+          "cves": [
+            "CVE-2026-153134",
+            "CVE-2026-153207",
+            "CVE-2026-153241"
+          ],
+          "source_ids": [
+            "chrome-159-0-8154-107"
+          ]
+        },
+        {
+          "component": "Google Chrome",
+          "version": "159.0.8154.107",
+          "platform": "Linux",
+          "branch": "stable 159",
+          "cves": [
+            "CVE-2026-153134",
+            "CVE-2026-153207",
+            "CVE-2026-153241"
+          ],
+          "source_ids": [
+            "chrome-159-0-8154-107"
+          ]
+        }
+      ],
+      "summary": "Chrome 159.0.8154.107/.108 reached the stable channel on December 15 with 236 security fixes. The Critical ones listed first include use-after-free, buffer overflow and type confusion bugs in Tint and Dawn (WebGPU), and use-after-free bugs in Network, SVG, Layout, Paint and other components. The release notes do not say that any are exploited.",
+      "action": "Update Chrome to 159.0.8154.107 or later (Menu > Help > About Google Chrome), then relaunch. Chromium-based browsers such as Edge, Brave and Opera need their own matching updates.",
+      "gaps": "Only the first Critical CVEs are listed here; see Google's release notes for the full list. CVSS and EPSS were not checked.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "chrome-159-0-8154-107",
+          "kind": "vendor_advisory",
+          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+          "label": "Chrome Releases: Stable Channel Update for Desktop (December 15, 2026)",
+          "checked_at": "2026-12-16T06:23:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action",
+            "cves"
           ]
         }
       ]
