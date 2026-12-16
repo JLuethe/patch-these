@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-16.md) · [Structured data](data/2026-12-16.json)
 
-Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 12:21 PM PST.
+Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 2:18 PM PST.
 
 ### Early signals: not yet verified
 
@@ -46,10 +46,12 @@ Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 12:21 PM PST.
 - **[Liferay Portal and Liferay DXP](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-liferay-portal-dxp) — Act now / Check applicability:** Check your Liferay Portal or DXP version against each CVE's affected range in Liferay's known-vulnerabilities pages and update to a release past all three.
 - **[ADOdb (PHP library)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-adodb) — Act now / Check applicability:** Find PHP applications that bundle ADOdb (check composer.lock and vendored copies) and make sure they use a release newer than the affected range.
 - **[Zyxel firewalls (USG/ZyWALL, USG FLEX, ATP, VPN, NSG)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-zyxel-firewalls) — Act now / Check applicability:** Confirm Zyxel firewalls run firmware newer than the affected range in Zyxel's advisory, update if not, and restrict the web management interface to trusted networks. Replace devices that no longer get firmware updates.
+- **[Windows http.sys (IIS)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-iis2bleed-http-sys-145705) — Act now / Update:** Install the December 2026 cumulative update on Windows servers running IIS, internet-facing hosts first. After patching, check servers for signs of compromise and rotate machineKeys and credentials stored in web.config, since leaked memory can include them.
 - **[Gravity Forms (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-gravity-forms) — Act soon / Update:** Update Gravity Forms to 3.2.3 or later. If you can't update right away, turn off the legacy v1 REST API or replace its default keys.
 - **[User Frontend (WordPress plugin by weDevs)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-wp-user-frontend) — Act soon / Update:** If a site uses the User Frontend plugin, update it to 4.3.16 or later, then review recently created Editor accounts and frontend-submitted posts for anything you did not expect.
 - **[PgBouncer (PostgreSQL connection pooler)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-pgbouncer) — Act soon / Update:** Update PgBouncer to 1.26.2. If you can't right away, review auth\_query setups for roles with expired or empty passwords and make sure PgBouncer isn't reachable from untrusted networks.
 - **[Linux kernel (kernel TLS module, "Dirty Wrap")](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-linux-kernel-ktls) — Act soon / Update:** Install your distribution's kernel update that includes the fix for CVE-2026-145930 and reboot, starting with shared multi-user and container hosts. Until then, block the tls module from loading as the researcher describes.
+- **[Kiro Crew (AWS open-source AI agent framework)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-kiro-crew) — Act soon / Update:** Upgrade Kiro Crew to 0.8.0 or later, then follow AWS's post-upgrade steps if your gateway ran an older version. If you can't upgrade yet, turn off agents that process external content automatically and keep the dashboard local.
 
 <!-- END GENERATED EDITION -->
 

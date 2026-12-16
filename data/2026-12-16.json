@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-16T20:21:35Z",
+  "updated_at": "2026-12-16T22:18:05Z",
   "corrections": [
     {
       "at": "2026-12-16T10:26:00Z",
@@ -73,6 +73,14 @@
       "item_ids": [
         "linux-kernel-ktls",
         "hp-fortemedia-apo-service"
+      ]
+    },
+    {
+      "at": "2026-12-16T22:18:05Z",
+      "summary": "Windows HTTP.sys CVE-2026-145705 (first published December 8 as an early signal) is now verified and Act now: CISA added it to KEV on December 16, and fixed builds are listed. Added Kiro Crew CVE-2026-149931 (AWS bulletin 2026-223-AWS, fixed in 0.8.0).",
+      "item_ids": [
+        "iis2bleed-http-sys-145705",
+        "kiro-crew"
       ]
     }
   ],
@@ -3707,6 +3715,356 @@
           "kind": "social_report",
           "url": "https://x.com/caleb_fenton/status/2133288840878076057",
           "label": "Delphos Labs researcher post on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iis2bleed-http-sys-145705",
+      "product": "Windows http.sys (IIS)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added this HTTP.sys memory disclosure flaw to its Known Exploited Vulnerabilities catalog on December 16, with a December 19 due date for federal agencies.",
+      "cves": [
+        "CVE-2026-145705"
+      ],
+      "affected": "Windows HTTP.sys on Windows 10 (1809, 21H2, 22H2), Windows 11 (24H2, 25H2, 26H1, 26H2) and Windows Server 2019, 2022 and 2025 before the December 2026 cumulative update builds listed in Microsoft's CVE record. Internet-facing IIS servers are the main exposure.",
+      "fixes": [
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.17763.9623",
+          "platform": "Windows 10 Version 1809 and Windows Server 2019",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        },
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.19044.7940",
+          "platform": "Windows 10 Version 21H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        },
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.19045.7940",
+          "platform": "Windows 10 Version 22H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        },
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.20348.6016",
+          "platform": "Windows Server 2022",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        },
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.26100.10248",
+          "platform": "Windows 11 Version 24H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        },
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.26200.10248",
+          "platform": "Windows 11 Version 25H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        },
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.26300.10248",
+          "platform": "Windows 11 Version 26H2",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        },
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.28000.3779",
+          "platform": "Windows 11 Version 26H1",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        },
+        {
+          "component": "Windows December 2026 cumulative update",
+          "version": "build 10.0.26100.34029",
+          "platform": "Windows Server 2025",
+          "branch": null,
+          "cves": [
+            "CVE-2026-145705"
+          ],
+          "source_ids": [
+            "iis2b-cverecord"
+          ]
+        }
+      ],
+      "summary": "CISA added CVE-2026-145705, an out-of-bounds read in Windows HTTP.sys that lets an unauthenticated remote attacker read heap memory from a privileged process with crafted HTTP requests, to its Known Exploited Vulnerabilities catalog on December 16. Microsoft fixed it in the December 8 updates (CVSS 3.1 7.5). It was first published here on December 8 as an early signal after Etherscan reported it was exploited together with the NemesIIS .NET flaw.",
+      "action": "Install the December 2026 cumulative update on Windows servers running IIS, internet-facing hosts first. After patching, check servers for signs of compromise and rotate machineKeys and credentials stored in web.config, since leaked memory can include them.",
+      "gaps": "Microsoft's update guide still showed the flaw as not exploited when read; CISA's listing is the confirmation. Fixed builds come from Microsoft's CVE record; KB numbers were not listed here.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-1216c"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145705",
+          "listed": true,
+          "date_added": "2026-12-16",
+          "source_ids": [
+            "cisa-kev-1216c"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145705",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "Microsoft (CNA)",
+          "source_ids": [
+            "iis2b-msrc"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-145705",
+          "probability": 0.76908,
+          "score_date": "2026-12-16",
+          "source_ids": [
+            "epss-1216c"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://x.com/andr4uz/status/2130417492715864404",
+        "original_published_at": "2026-12-08T21:41:26Z",
+        "first_seen_at": "2026-12-08T22:20:00Z",
+        "detected_via": "x:zero_day"
+      },
+      "sources": [
+        {
+          "id": "cisa-kev-1216c",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T22:17:00Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "iis2b-msrc",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+          "label": "Microsoft MSRC: CVE-2026-145705 HTTP.sys Information Disclosure",
+          "checked_at": "2026-12-16T22:17:00Z",
+          "supports": [
+            "cvss",
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "iis2b-cverecord",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145705",
+          "label": "CVE record (Microsoft CNA) with fixed builds",
+          "checked_at": "2026-12-16T22:18:00Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        },
+        {
+          "id": "epss-1216c",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-145705",
+          "label": "FIRST EPSS",
+          "checked_at": "2026-12-16T22:17:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "iis2b-etherscan",
+          "kind": "researcher_report",
+          "url": "https://status.etherscan.io/",
+          "label": "Etherscan status: Security Incident Disclosure - NemesIIS & IIS2Bleed",
+          "checked_at": "2026-12-14T14:32:56Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "iis2b-gene",
+          "kind": "social_report",
+          "url": "https://x.com/Gene_SD/status/2133316953376960831",
+          "label": "Post on X about the KEV addition",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "iis2b-andr",
+          "kind": "social_report",
+          "url": "https://x.com/andr4uz/status/2130417492715864404",
+          "label": "@andr4uz on X: iis2bleed",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kiro-crew",
+      "product": "Kiro Crew (AWS open-source AI agent framework)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "AWS fixed an unauthenticated command execution flaw in the self-hosted Kiro Crew gateway in 0.8.0; no exploitation or KEV listing was reported in the sources read.",
+      "cves": [
+        "CVE-2026-149931"
+      ],
+      "affected": "Self-hosted Kiro Crew before 0.8.0, and forked or derivative code that has not taken the fix.",
+      "fixes": [
+        {
+          "component": "Kiro Crew",
+          "version": "0.8.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-149931"
+          ],
+          "source_ids": [
+            "aws-2026-223"
+          ]
+        }
+      ],
+      "summary": "AWS bulletin 2026-223-AWS (December 16) fixes CVE-2026-149931 in Kiro Crew, an open-source AI agent framework that operators host themselves. The workflow script sandbox missed some blocked functionality, so crafted content processed by an agent could let a remote unauthenticated attacker run commands as the account running the Kiro Crew gateway, outside the agent sandbox.",
+      "action": "Upgrade Kiro Crew to 0.8.0 or later, then follow AWS's post-upgrade steps if your gateway ran an older version. If you can't upgrade yet, turn off agents that process external content automatically and keep the dashboard local.",
+      "steps": [
+        "Rotate Kiro Crew credentials: stop the gateway (kirocrew stop), delete token_signing.key from the Kiro Crew data directory (default ~/.kiro/crew/), then start the gateway again. Run kirocrew token to sign in again and re-pair other devices; kirocrew logout alone is not enough.",
+        "Rotate other credentials the gateway account can reach, including secrets stored in Kiro Crew, messaging channel tokens, model provider API keys, cloud credentials, source control tokens, SSH keys and MCP server credentials, by revoking them at the issuing provider.",
+        "Check the host for unexpected processes, files, scheduled jobs or outbound connections from the account running the gateway.",
+        "Run the gateway under an account with only the permissions Kiro Crew needs."
+      ],
+      "gaps": "The GitHub advisory (GHSA-gf66-cjq8-86rv) was not read separately.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149931",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216c"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://aws.amazon.com/security/security-bulletins/2026-223-aws/",
+        "original_published_at": "2026-12-16T20:00:00Z",
+        "first_seen_at": "2026-12-16T22:14:20.894Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "aws-2026-223",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-223-aws/",
+          "label": "AWS security bulletin 2026-223-AWS",
+          "checked_at": "2026-12-16T22:17:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cisa-kev-1216c",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.16)",
+          "checked_at": "2026-12-16T22:17:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "kiro-social-1",
+          "kind": "social_report",
+          "url": "https://x.com/iamnrdas/status/2133323015219769478",
+          "label": "Post on X",
           "checked_at": null,
           "supports": [
             "summary"
