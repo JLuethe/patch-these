@@ -13,11 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-16.md) · [Structured data](data/2026-12-16.json)
 
-Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 2:18 PM PST.
+Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 2:22 PM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Exploitation report. [Acronis Backup plugin for cPanel &amp; WHM](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-acronis-backup-cpanel-plugin):** If you run this plugin, open Acronis's advisory database and confirm the fixed build. Per the report, update 1.9.3 to build 1.9.3.1036 now and downgrade 1.9.4 to 1.9.3 as Acronis instructs. Then look for unexpected changes to protection plans and unknown pre- or post-commands in Backup Options, and if you suspect compromise, replace the plugin's API client credentials. Source: [Help Net Security: Two more Acronis Backup plugin vulnerabilities exploited in targeted attacks](https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/) · [ScyScan on X: Acronis says two more cPanel &amp; WHM plugin flaws are exploited](https://x.com/ScyScan/status/2133184671517466900).
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [PHP (all supported versions)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-php-security-release-dec17):** Inventory where you run PHP and which versions, including WordPress, Drupal and other PHP apps, and plan to upgrade promptly once the December 17 releases are out. Source: [php.net: Upcoming Critical PHP Security Release (16 Dec 2026)](https://www.php.net/) · [Post on X: Upcoming Critical PHP Security Release](https://x.com/Dinosn/status/2133302454338965590).
 
 ### For everyone
 

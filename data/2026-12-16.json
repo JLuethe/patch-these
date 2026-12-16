@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-16T22:18:05Z",
+  "updated_at": "2026-12-16T22:22:01Z",
   "corrections": [
     {
       "at": "2026-12-16T10:26:00Z",
@@ -81,6 +81,13 @@
       "item_ids": [
         "iis2bleed-http-sys-145705",
         "kiro-crew"
+      ]
+    },
+    {
+      "at": "2026-12-16T22:22:01Z",
+      "summary": "Added early signal: PHP security releases rated up to CRITICAL scheduled for December 17, 14:00-14:30 UTC.",
+      "item_ids": [
+        "php-security-release-dec17"
       ]
     }
   ],
@@ -4065,6 +4072,64 @@
           "kind": "social_report",
           "url": "https://x.com/iamnrdas/status/2133323015219769478",
           "label": "Post on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "php-security-release-dec17",
+      "product": "PHP (all supported versions)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "fixes": [],
+      "cves": [],
+      "priority_reason": "The PHP security team pre-announced security releases rated up to CRITICAL for December 17; details and fixed versions are not public yet.",
+      "affected": "All supported PHP versions, per the PHP security team. The CRITICAL issues require non-default configuration or uncommon setups.",
+      "summary": "Not yet verified as fixed here. The PHP security team announced on December 16 that security releases for all supported PHP versions are scheduled for Thursday, December 17, 2026, between 14:00 and 14:30 UTC (8:00 to 8:30 AM Central). The highest severity is CRITICAL, and those issues require non-default configuration or uncommon setups. CVE numbers, technical details and fixed versions will be published with the releases.",
+      "action": "Inventory where you run PHP and which versions, including WordPress, Drupal and other PHP apps, and plan to upgrade promptly once the December 17 releases are out.",
+      "gaps": "No CVE numbers, affected configurations or fixed version numbers yet; this item will be updated when the releases appear.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.php.net/",
+        "original_published_at": "2026-12-16T00:00:00Z",
+        "first_seen_at": "2026-12-16T22:15:32Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "php-net-1216",
+          "kind": "vendor_advisory",
+          "url": "https://www.php.net/",
+          "label": "php.net: Upcoming Critical PHP Security Release (16 Dec 2026)",
+          "checked_at": "2026-12-16T22:22:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "action",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "php-dinosn",
+          "kind": "social_report",
+          "url": "https://x.com/Dinosn/status/2133302454338965590",
+          "label": "Post on X: Upcoming Critical PHP Security Release",
           "checked_at": null,
           "supports": [
             "summary"
