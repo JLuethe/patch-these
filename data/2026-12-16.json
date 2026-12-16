@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-16T16:28:16Z",
+  "updated_at": "2026-12-16T18:18:39Z",
   "corrections": [
     {
       "at": "2026-12-16T10:26:00Z",
@@ -35,6 +35,13 @@
       "summary": "Added Act now for Cisco Secure Firewall ASA and FTD (CVE-2026-131524, CVSS 10.0 VPN web server flaw that Cisco says has been exploited since November; no workaround).",
       "item_ids": [
         "cisco-asa-ftd-vpn-rce-131524"
+      ]
+    },
+    {
+      "at": "2026-12-16T18:18:39Z",
+      "summary": "Added Act now for cPanel & WHM CVE-2026-41940 after GitGuardian reported a new December wave of mass exploitation (Shellpanel campaign).",
+      "item_ids": [
+        "cpanel-whm-41940-shellpanel"
       ]
     }
   ],
@@ -198,6 +205,248 @@
           "checked_at": "2026-12-16T14:26:00Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cpanel-whm-41940-shellpanel",
+      "product": "cPanel & WHM and WP Squared",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "GitGuardian reports a new December wave of automated exploitation of this KEV-listed cPanel login bypass, with more than a thousand servers compromised and their stored credentials harvested; any server still unpatched is at immediate risk.",
+      "cves": [
+        "CVE-2026-41940"
+      ],
+      "affected": "cPanel & WHM (including DNSOnly) versions after 11.40 without the April 28, 2026 patch, and WP Squared before 136.1.7.",
+      "fixes": [
+        {
+          "component": "cPanel & WHM",
+          "version": "11.86.0.41",
+          "platform": null,
+          "branch": "11.86",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.94.0.28",
+          "platform": null,
+          "branch": "11.94",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.102.0.39",
+          "platform": null,
+          "branch": "11.102",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.110.0.97",
+          "platform": null,
+          "branch": "11.110",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.118.0.63",
+          "platform": null,
+          "branch": "11.118",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.124.0.35",
+          "platform": null,
+          "branch": "11.124",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.126.0.54",
+          "platform": null,
+          "branch": "11.126",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.130.0.19",
+          "platform": null,
+          "branch": "11.130",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.132.0.29",
+          "platform": null,
+          "branch": "11.132",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.134.0.20",
+          "platform": null,
+          "branch": "11.134",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "cPanel & WHM",
+          "version": "11.136.0.5",
+          "platform": null,
+          "branch": "11.136",
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        },
+        {
+          "component": "WP Squared",
+          "version": "136.1.7",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-41940"
+          ],
+          "source_ids": [
+            "cpanel-41940"
+          ]
+        }
+      ],
+      "summary": "GitGuardian published research on December 16 on Shellpanel, a campaign that runs malicious workflows in hijacked GitHub accounts to scan the internet for cPanel & WHM servers still exposed to CVE-2026-41940, an authentication bypass cPanel patched in April 2026. A new wave from December 8 to 14 added 144 infected repositories. In sampled scanner logs, the campaign exploited the flaw 1,167 times and collected about 195,000 credentials from compromised servers. CISA added the flaw to KEV on April 30, 2026.",
+      "action": "Make sure every cPanel & WHM server is on a patched build (for example 11.136.0.5, 11.134.0.20, 11.132.0.29 or later on your branch) or WP Squared 136.1.7 or later. If a server was unpatched at any point, rotate the credentials, API keys and database passwords stored on it. GitHub account owners should check their repositories for workflows they did not add.",
+      "gaps": "Server counts come from GitGuardian's sample of scanner logs, not a full census.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "gitguardian-shellpanel"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-41940",
+          "listed": true,
+          "date_added": "2026-04-30",
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-41940",
+          "probability": 0.9873,
+          "score_date": "2026-12-15",
+          "source_ids": [
+            "first-epss-41940"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://blog.gitguardian.com/shellpanel-github-ci-internet-scanner/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T16:20:05Z",
+        "detected_via": "lead_signals:kev"
+      },
+      "sources": [
+        {
+          "id": "gitguardian-shellpanel",
+          "kind": "researcher_report",
+          "url": "https://blog.gitguardian.com/shellpanel-github-ci-internet-scanner/",
+          "label": "GitGuardian: Shellpanel, GitHub CI hijacked to exploit CVE-2026-41940",
+          "checked_at": "2026-12-16T18:18:39Z",
+          "supports": [
+            "exploitation",
+            "summary"
+          ]
+        },
+        {
+          "id": "cpanel-41940",
+          "kind": "vendor_advisory",
+          "url": "https://support.cpanel.net/hc/en-us/articles/40073787579671-Security-CVE-2026-41940-cPanel-WHM-WP2-Security-Update-04-28-2026",
+          "label": "cPanel: CVE-2026-41940 cPanel & WHM / WP2 Security Update",
+          "checked_at": "2026-12-16T18:18:39Z",
+          "supports": [
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-1216",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.15)",
+          "checked_at": "2026-12-16T14:26:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-41940",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-41940",
+          "label": "FIRST EPSS for CVE-2026-41940",
+          "checked_at": "2026-12-16T18:18:39Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
