@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-16.md) · [Structured data](data/2026-12-16.json)
 
-Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 6:26 AM PST.
+Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 8:28 AM PST.
 
 ### Early signals: not yet verified
 
@@ -25,6 +25,7 @@ Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 6:26 AM PST.
 
 ### For app and server owners
 
+- **[Cisco Secure Firewall ASA and Secure Firewall Threat Defense (FTD) Software](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-cisco-asa-ftd-vpn-rce-131524) — Act now / Update:** If your ASA or FTD devices have SSL VPN or IKEv2 remote access VPN enabled, upgrade now to a fixed release from Cisco's companion SSL VPN advisory or the Cisco Software Checker (for example ASA 9.20.4.54, 9.22.3.50 or 9.24.10.3, or the listed FTD hot fixes). Releases 9.18 and earlier, 9.23, FTD 7.2 and earlier, 7.7 and 10.0 must migrate to a fixed train. There is no workaround; review VPN devices for signs of compromise.
 - **[SAP NetWeaver AS ABAP and ABAP Platform (SAML 2.0 single sign-on)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-sap-netweaver-saml) — Act now / Update:** Apply SAP Security Note 3849308 now. Block /sap/saml2/ endpoints from the internet on systems that don't use SAML single sign-on, lock or harden SAP\* and DDIC, and check systems that were reachable and unpatched since November 10 for signs of compromise.
 - **[Trellix HX Console (endpoint security management)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-trellix-hx-console) — Act now / Update:** Install Trellix's HX Console hotfix (Trellix article 000015975), keep the console's management interface off the internet on a separate management network, and review it for unexpected uploaded files.
 - **[VMware Tools (guest VMs on ESXi)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-vmware-tools) — Act now / Update:** Update VMware Tools in every guest VM to 12.2.5 or later (VMware recommends 12.2.6 on Windows VMs upgrading from 12.2.0), or 10.3.26 or later for older Linux guests on the 10.3.x branch, and treat any unexplained ESXi root access as an incident.

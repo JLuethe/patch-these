@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-16T14:26:40Z",
+  "updated_at": "2026-12-16T16:28:16Z",
   "corrections": [
     {
       "at": "2026-12-16T10:26:00Z",
@@ -29,10 +29,179 @@
         "acronis-backup-cpanel-plugin",
         "pgbouncer"
       ]
+    },
+    {
+      "at": "2026-12-16T16:28:16Z",
+      "summary": "Added Act now for Cisco Secure Firewall ASA and FTD (CVE-2026-131524, CVSS 10.0 VPN web server flaw that Cisco says has been exploited since November; no workaround).",
+      "item_ids": [
+        "cisco-asa-ftd-vpn-rce-131524"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "cisco-asa-ftd-vpn-rce-131524",
+      "product": "Cisco Secure Firewall ASA and Secure Firewall Threat Defense (FTD) Software",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Cisco says this CVSS 10.0 flaw in the VPN web server has been actively exploited since November 2026, needs no login, and has no workaround.",
+      "cves": [
+        "CVE-2026-131524"
+      ],
+      "affected": "Cisco Secure Firewall ASA and FTD Software on devices with SSL VPN or IKEv2 remote access VPN with client services enabled. Cisco Secure FMC Software is not affected.",
+      "fixes": [
+        {
+          "component": "Cisco Secure Firewall ASA Software",
+          "version": "9.20.4.54",
+          "platform": null,
+          "branch": "9.20",
+          "cves": [
+            "CVE-2026-131524"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure Firewall ASA Software",
+          "version": "9.22.3.50",
+          "platform": null,
+          "branch": "9.22",
+          "cves": [
+            "CVE-2026-131524"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure Firewall ASA Software",
+          "version": "9.24.10.3",
+          "platform": null,
+          "branch": "9.24",
+          "cves": [
+            "CVE-2026-131524"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure FTD Software",
+          "version": "7.4.12-HZ-3 (hot fix)",
+          "platform": null,
+          "branch": "7.4",
+          "cves": [
+            "CVE-2026-131524"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure FTD Software",
+          "version": "7.6.10-ES-1 (hot fix)",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-131524"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure FTD Software",
+          "version": "10.1.1-E-1 (hot fix; 10.1.1-F-2 on Secure Firewall 200 Series)",
+          "platform": null,
+          "branch": "10.1",
+          "cves": [
+            "CVE-2026-131524"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        }
+      ],
+      "summary": "Cisco published a critical advisory on December 16 for CVE-2026-131524, a heap overflow in the VPN web server of Secure Firewall ASA and FTD Software. An unauthenticated remote attacker could crash the device or run code as root. Cisco PSIRT says it learned of active exploitation in November 2026. The same day Cisco also fixed a group of High-severity SSL VPN flaws, and recommends the releases in that companion advisory for the most complete fix coverage.",
+      "action": "If your ASA or FTD devices have SSL VPN or IKEv2 remote access VPN enabled, upgrade now to a fixed release from Cisco's companion SSL VPN advisory or the Cisco Software Checker (for example ASA 9.20.4.54, 9.22.3.50 or 9.24.10.3, or the listed FTD hot fixes). Releases 9.18 and earlier, 9.23, FTD 7.2 and earlier, 7.7 and 10.0 must migrate to a fixed train. There is no workaround; review VPN devices for signs of compromise.",
+      "gaps": "The RCE advisory lists no fixed versions itself; the versions shown come from Cisco's companion SSL VPN advisory, which Cisco names as the most complete fix. Not yet in CISA KEV as of its December 15 catalog.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisco-sa-asaftd-vpn-rce"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-131524",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-131524",
+          "score": 10,
+          "version": "3.1",
+          "authority": "Cisco",
+          "source_ids": [
+            "cisco-sa-asaftd-vpn-rce"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+        "original_published_at": "2026-12-16T16:00:00Z",
+        "first_seen_at": "2026-12-16T16:20:05Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cisco-sa-asaftd-vpn-rce",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+          "label": "Cisco Security Advisory: Secure Firewall ASA and FTD VPN Web Server Remote Code Execution (CVE-2026-131524)",
+          "checked_at": "2026-12-16T16:28:16Z",
+          "supports": [
+            "affected",
+            "exploitation",
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "cisco-sa-asaftd-authbypass",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+          "label": "Cisco Security Advisory: Secure Firewall ASA and FTD Software SSL VPN Vulnerabilities (fixed releases)",
+          "checked_at": "2026-12-16T16:28:16Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-1216",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.15)",
+          "checked_at": "2026-12-16T14:26:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
     {
       "id": "sap-netweaver-saml",
       "product": "SAP NetWeaver AS ABAP and ABAP Platform (SAML 2.0 single sign-on)",
