@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-16.md) · [Structured data](data/2026-12-16.json)
 
-Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 4:40 AM PST.
+Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 6:26 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Exploitation report. [Acronis Backup plugin for cPanel &amp; WHM](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-acronis-backup-cpanel-plugin):** If you run this plugin, open Acronis's advisory database and confirm the fixed build. Per the report, update 1.9.3 to build 1.9.3.1036 now and downgrade 1.9.4 to 1.9.3 as Acronis instructs. Then look for unexpected changes to protection plans and unknown pre- or post-commands in Backup Options, and if you suspect compromise, replace the plugin's API client credentials. Source: [Help Net Security: Two more Acronis Backup plugin vulnerabilities exploited in targeted attacks](https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/) · [ScyScan on X: Acronis says two more cPanel &amp; WHM plugin flaws are exploited](https://x.com/ScyScan/status/2133184671517466900).
 
 ### For everyone
 
@@ -26,6 +30,7 @@ Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 4:40 AM PST.
 - **[VMware Tools (guest VMs on ESXi)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-vmware-tools) — Act now / Update:** Update VMware Tools in every guest VM to 12.2.5 or later (VMware recommends 12.2.6 on Windows VMs upgrading from 12.2.0), or 10.3.26 or later for older Linux guests on the 10.3.x branch, and treat any unexplained ESXi root access as an incident.
 - **[Gravity Forms (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-gravity-forms) — Act soon / Update:** Update Gravity Forms to 3.2.3 or later. If you can't update right away, turn off the legacy v1 REST API or replace its default keys.
 - **[User Frontend (WordPress plugin by weDevs)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-wp-user-frontend) — Act soon / Update:** If a site uses the User Frontend plugin, update it to 4.3.16 or later, then review recently created Editor accounts and frontend-submitted posts for anything you did not expect.
+- **[PgBouncer (PostgreSQL connection pooler)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-pgbouncer) — Act soon / Update:** Update PgBouncer to 1.26.2. If you can't right away, review auth\_query setups for roles with expired or empty passwords and make sure PgBouncer isn't reachable from untrusted networks.
 
 <!-- END GENERATED EDITION -->
 

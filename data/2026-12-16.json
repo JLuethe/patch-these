@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-16T12:40:00Z",
+  "updated_at": "2026-12-16T14:26:40Z",
   "corrections": [
     {
       "at": "2026-12-16T10:26:00Z",
@@ -20,6 +20,14 @@
         "sap-netweaver-saml",
         "trellix-hx-console",
         "gravity-forms"
+      ]
+    },
+    {
+      "at": "2026-12-16T14:26:40Z",
+      "summary": "Added an early signal for the Acronis Backup plugin for cPanel & WHM (two more flaws reported exploited; not yet verified) and Act soon for PgBouncer 1.26.2 (ten CVEs, including unauthenticated login bypasses).",
+      "item_ids": [
+        "acronis-backup-cpanel-plugin",
+        "pgbouncer"
       ]
     }
   ],
@@ -679,6 +687,238 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acronis-backup-cpanel-plugin",
+      "product": "Acronis Backup plugin for cPanel & WHM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Help Net Security reports that Acronis says two more flaws in this plugin (SEC-12765 and SEC-12778) are being exploited in limited, targeted attacks, less than two weeks after CISA listed an earlier flaw in the same plugin as exploited.",
+      "cves": [],
+      "affected": "Per the report: Acronis Backup plugin for cPanel & WHM, version 1.9.3 builds before 1.9.3.1036 and version 1.9.4 (no fixed 1.9.4 build yet).",
+      "fixes": [],
+      "summary": "Not yet verified. Help Net Security reported on December 16 that Acronis's advisory says SEC-12765 and SEC-12778 in the Acronis Backup plugin for cPanel & WHM have been exploited in the wild in limited, targeted attacks. The advisory names them only by Acronis IDs, with no CVE numbers or technical details. Per the report, hotfix build 1.9.3.1036 (HF5), released December 15, fixes six flaws, and Acronis tells 1.9.4 users to downgrade to 1.9.3 until a fixed 1.9.4 build ships.",
+      "action": "If you run this plugin, open Acronis's advisory database and confirm the fixed build. Per the report, update 1.9.3 to build 1.9.3.1036 now and downgrade 1.9.4 to 1.9.3 as Acronis instructs. Then look for unexpected changes to protection plans and unknown pre- or post-commands in Backup Options, and if you suspect compromise, replace the plugin's API client credentials.",
+      "gaps": "Acronis's own advisory page for SEC-12765 and SEC-12778 was not found in its advisory database listing when checked, so the fixed build and the downgrade advice come from Help Net Security's quotes. No CVE IDs or severity scores are published for the two exploited flaws.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "hns-acronis-1216"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-16T14:12:59Z",
+        "detected_via": "bluesky:silent_fix:hotfix"
+      },
+      "sources": [
+        {
+          "id": "hns-acronis-1216",
+          "kind": "researcher_report",
+          "url": "https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/",
+          "label": "Help Net Security: Two more Acronis Backup plugin vulnerabilities exploited in targeted attacks",
+          "checked_at": "2026-12-16T14:20:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "scyscan-x-acronis",
+          "kind": "social_report",
+          "url": "https://x.com/ScyScan/status/2133184671517466900",
+          "label": "ScyScan on X: Acronis says two more cPanel & WHM plugin flaws are exploited",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pgbouncer",
+      "product": "PgBouncer (PostgreSQL connection pooler)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "PgBouncer 1.26.2 fixes ten CVEs, several of which let an unauthenticated client log in as another role under common configurations; no exploitation was reported in the sources read.",
+      "cves": [
+        "CVE-2026-145678",
+        "CVE-2026-145679",
+        "CVE-2026-145680",
+        "CVE-2026-145681",
+        "CVE-2026-145682",
+        "CVE-2026-145683",
+        "CVE-2026-145684",
+        "CVE-2026-145685",
+        "CVE-2026-145686",
+        "CVE-2026-145687"
+      ],
+      "affected": "PgBouncer before 1.26.2. Some flaws need specific settings: auth_query (CVE-2026-145678, CVE-2026-145682), auth_type = hba with ldap rules (CVE-2026-145679, 1.25.0 and later), scram-sha-256 with empty stored passwords (CVE-2026-145680), or transaction or statement pooling (CVE-2026-145683).",
+      "fixes": [
+        {
+          "component": "PgBouncer",
+          "version": "1.26.2",
+          "platform": null,
+          "branch": "1.26",
+          "cves": [
+            "CVE-2026-145678",
+            "CVE-2026-145679",
+            "CVE-2026-145680",
+            "CVE-2026-145681",
+            "CVE-2026-145682",
+            "CVE-2026-145683",
+            "CVE-2026-145684",
+            "CVE-2026-145685",
+            "CVE-2026-145686",
+            "CVE-2026-145687"
+          ],
+          "source_ids": [
+            "pgbouncer-1262"
+          ]
+        }
+      ],
+      "summary": "PgBouncer 1.26.2, released December 15, fixes ten security flaws. The most serious: with auth_query, roles with an expired or missing password could be logged into with the literal password md5 (CVE-2026-145678, versions 1.6.0 to 1.26.1); an LDAP HBA rule mix-up let replication connections log in as users missing from auth_file (CVE-2026-145679); empty-password SCRAM logins were accepted (CVE-2026-145680); and in transaction pooling one valid user could run SQL as another (CVE-2026-145683). The rest are crashes and memory-safety bugs, including an incomplete fix for an earlier SCRAM flaw.",
+      "action": "Update PgBouncer to 1.26.2. If you can't right away, review auth_query setups for roles with expired or empty passwords and make sure PgBouncer isn't reachable from untrusted networks.",
+      "gaps": "No vendor severity scores were published with the release.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145678",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145679",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145680",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145681",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145682",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145683",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145684",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145685",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145686",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145687",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1216"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_26_2",
+        "original_published_at": "2026-12-15T12:31:00Z",
+        "first_seen_at": "2026-12-16T14:12:59Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "sources": [
+        {
+          "id": "pgbouncer-1262",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_26_2",
+          "label": "PgBouncer 1.26.2 release notes",
+          "checked_at": "2026-12-16T14:24:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cisa-kev-1216",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.15)",
+          "checked_at": "2026-12-16T14:26:00Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
