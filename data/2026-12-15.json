@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-14",
   "coverage_end": "2026-12-15",
   "published_at": "2026-12-15T08:24:01Z",
-  "updated_at": "2026-12-16T02:26:33Z",
+  "updated_at": "2026-12-16T02:29:21Z",
   "corrections": [
     {
       "at": "2026-12-15T08:24:01Z",
@@ -69,6 +69,13 @@
       "summary": "Added an Act now item for XTENTO PDF Customizer for Magento 2 (XT-SA-2026-01, unauthenticated remote code execution, attack campaign reported by the vendor; fixed in 2.18.7).",
       "item_ids": [
         "xtento-pdf-customizer"
+      ]
+    },
+    {
+      "at": "2026-12-16T02:29:21Z",
+      "summary": "Added an Act soon item for rsyslog omusrmsg (GHSA-2vfx-pj53-8x2c, local privilege escalation to root; fixed in 8.2612.16).",
+      "item_ids": [
+        "rsyslog"
       ]
     }
   ],
@@ -1378,6 +1385,96 @@
           "kind": "social_report",
           "url": "https://infosec.exchange/@DailyCyberSecurity/117793509201499262",
           "label": "Daily CyberSecurity on Mastodon: XTENTO PDF Customizer attacks",
+          "checked_at": null,
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rsyslog",
+      "product": "rsyslog (omusrmsg output module)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Any local user with a login session can get root code execution where rsyslogd runs as root with an omusrmsg rule, which is the default on Fedora and RHEL 9/10 and their rebuilds. rsyslog confirmed the full chain on Fedora Server 44. It needs a local login, and no exploitation was reported in the sources read. A fix is out.",
+      "cves": [],
+      "affected": "rsyslog 8.2612.15 and earlier, where an omusrmsg action is configured (for example *.emerg :omusrmsg:*) and rsyslogd runs as root. Per rsyslog, Fedora, RHEL 9/10, AlmaLinux and Rocky defaults are affected; Ubuntu's default limits the impact to log tampering; Alpine and the rsyslog container images are not affected in practice.",
+      "fixes": [
+        {
+          "component": "rsyslog",
+          "version": "8.2612.16",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "rsyslog-ghsa-2vfx"
+          ]
+        }
+      ],
+      "summary": "rsyslog advisory GHSA-2vfx-pj53-8x2c (December 15, 2026, High, CVSS 3.1 7.8, CVE pending): omusrmsg, the output that writes messages to logged-in users' terminals, did not check that the device it opened is really a terminal. A local user can point their own session's terminal name at an ordinary file, and rsyslogd running as root will then overwrite the start of that file with text the user controls. rsyslog says this gives full root code execution; on Fedora with SELinux enforcing the code runs as root in the confined certmonger_t domain. Debian, openSUSE/SUSE and Gentoo defaults also include an omusrmsg rule and run rsyslogd as root, but rsyslog did not test them.",
+      "action": "On Linux servers that let other people log in (shared hosts, SSH users), update rsyslog to 8.2612.16 or your distribution's fixed package once it ships. Until then, remove or comment out omusrmsg rules such as *.emerg :omusrmsg:*, or send them to named users only (for example :omusrmsg:root), then restart rsyslog.",
+      "gaps": "No CVE yet. Distribution packages had not been checked for fixes in this run. Fedora 45 and distributions other than Fedora and Ubuntu were not tested end to end by rsyslog.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": null,
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "rsyslog",
+          "source_ids": [
+            "rsyslog-oss-security"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2vfx-pj53-8x2c",
+        "original_published_at": "2026-12-15T16:30:04Z",
+        "first_seen_at": "2026-12-16T02:17:04Z",
+        "detected_via": "x:early_disclosure"
+      },
+      "sources": [
+        {
+          "id": "rsyslog-ghsa-2vfx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2vfx-pj53-8x2c",
+          "label": "rsyslog advisory GHSA-2vfx-pj53-8x2c: omusrmsg lets local users make rsyslogd overwrite files as root",
+          "checked_at": "2026-12-16T02:29:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "rsyslog-oss-security",
+          "kind": "vendor_advisory",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/15/2",
+          "label": "oss-security: rsyslog omusrmsg advisory (December 15, 2026)",
+          "checked_at": "2026-12-16T02:29:21Z",
+          "supports": [
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "vikivirgon-x-rsyslog",
+          "kind": "social_report",
+          "url": "https://x.com/VikiVirgon/status/2133002572617363891",
+          "label": "Post on X about the rsyslog omusrmsg fix",
           "checked_at": null,
           "supports": [
             "discovery"
