@@ -1,0 +1,238 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-16",
+  "coverage_start": "2026-12-15",
+  "coverage_end": "2026-12-16",
+  "published_at": "2026-12-16T08:24:00Z",
+  "updated_at": "2026-12-16T08:24:00Z",
+  "corrections": [],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "wp-user-frontend",
+      "product": "User Frontend (WordPress plugin by weDevs)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Wordfence rates CVE-2026-135648 9.8 because an unauthenticated visitor can end up with an Editor account, and a fixed release is out; no exploitation is reported yet.",
+      "cves": [
+        "CVE-2026-135648"
+      ],
+      "affected": "User Frontend – Membership, User Registration, User Profile, User Directory & Content Restriction with Frontend Post Submission plugin, all versions up to and including 4.3.15 (about 20,000 active installs).",
+      "fixes": [
+        {
+          "component": "User Frontend (wp-user-frontend)",
+          "version": "4.3.16",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-135648"
+          ],
+          "source_ids": [
+            "wordfence-wpuf-135648"
+          ]
+        }
+      ],
+      "summary": "Wordfence published CVE-2026-135648 on December 15: a flaw in the plugin's frontend post submission lets an unauthenticated attacker publish a registration form that grants anyone who signs up a full Editor account, which can then edit or delete other users' content and add unfiltered HTML. Version 4.3.16 fixes it.",
+      "action": "If a site uses the User Frontend plugin, update it to 4.3.16 or later, then review recently created Editor accounts and frontend-submitted posts for anything you did not expect.",
+      "gaps": "FIRST EPSS had no score for CVE-2026-135648 yet. The Patchstack advisory was not read directly; the fix comes from Wordfence's record and the wordpress.org plugin page.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-135648",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-135648",
+          "score": 9.8,
+          "version": null,
+          "authority": "Wordfence",
+          "source_ids": [
+            "wordfence-wpuf-135648"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wordfence-wpuf-135648",
+          "kind": "researcher_report",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/wp-user-frontend/user-frontend-4315-unauthenticated-privilege-escalation-via-account-takeover-to-nested-shortcode-in-post-content-parameter",
+          "label": "Wordfence: User Frontend <= 4.3.15 Unauthenticated Privilege Escalation (CVE-2026-135648)",
+          "checked_at": "2026-12-16T08:24:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "cves"
+          ]
+        },
+        {
+          "id": "wporg-wp-user-frontend",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/wp-user-frontend/",
+          "label": "wordpress.org: User Frontend plugin (4.3.16, updated December 15, 2026)",
+          "checked_at": "2026-12-16T08:24:00Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (not listed)",
+          "checked_at": "2026-12-16T08:24:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "gflourenco-x",
+          "kind": "social_report",
+          "url": "https://x.com/GFLourenco/status/2133113420438515907",
+          "label": "X post flagging the User Frontend 9.8 flaw",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bosch-smart-home-controller",
+      "product": "Bosch Smart Home Controller II (SHC2) Matter Bridge",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Bosch rates CVE-2026-102440 9.9 (code execution on the controller from the local network when the optional Matter Bridge is on) and has shipped a fix; Bosch says no exploit is public.",
+      "cves": [
+        "CVE-2026-102440"
+      ],
+      "affected": "Bosch Smart Home Controller II (BSHC2) firmware 10.21 up to before 10.37.6259-6144, when the optional Matter Bridge is enabled.",
+      "fixes": [
+        {
+          "component": "Bosch Smart Home Controller II firmware",
+          "version": "10.37.6271-6215",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-102440"
+          ],
+          "source_ids": [
+            "bosch-sa-829312"
+          ]
+        }
+      ],
+      "summary": "Bosch's advisory BOSCH-SA-829312 (December 15) fixes an out-of-bounds write in the Smart Home Controller II's optional Matter Bridge service. Someone on the same local network could run code on the controller through TCP port 2324. Bosch says no exploit is publicly available. FIRST EPSS put it at 0.59% on December 15.",
+      "action": "If you have a Bosch Smart Home Controller II, install the latest controller update from the Bosch Smart Home app (10.37.6271-6215 or later); if you cannot update yet, keep untrusted devices off the network the controller is on.",
+      "steps": [
+        "Install the bugfix release through the Bosch Smart Home app.",
+        "Expect the controller to reboot and be briefly unavailable.",
+        "Check the controller's version afterwards to confirm the update is installed."
+      ],
+      "gaps": "Bosch's advisory prints the fixed build as 10.37.6271-6215 in its solution section and 10.37.6721-6215 in the CVE description; the solution section's number is used here.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-102440",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-102440",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Bosch PSIRT",
+          "source_ids": [
+            "bosch-sa-829312"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-102440",
+          "probability": 0.0059,
+          "score_date": "2026-12-15",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "bosch-sa-829312",
+          "kind": "vendor_advisory",
+          "url": "https://psirt.bosch.com/security-advisories/bosch-sa-829312.html",
+          "label": "Bosch PSIRT BOSCH-SA-829312: Vulnerabilities in Bosch Smart Home Controller (SHC2 Matter Bridge)",
+          "checked_at": "2026-12-16T08:24:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "exploitation",
+            "cves"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (not listed)",
+          "checked_at": "2026-12-16T08:24:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-102440",
+          "label": "FIRST EPSS for CVE-2026-102440",
+          "checked_at": "2026-12-16T08:24:00Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "windowsfaqs-x",
+          "kind": "social_report",
+          "url": "https://x.com/WindowsFAQs/status/2133114251610870204",
+          "label": "X post flagging the Bosch Smart Home Controller II flaw",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
