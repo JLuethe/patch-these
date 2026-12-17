@@ -4,7 +4,7 @@
  "coverage_start": "2026-12-17",
  "coverage_end": "2026-12-17",
  "published_at": "2026-12-17T10:24:20Z",
- "updated_at": "2026-12-17T20:18:51Z",
+ "updated_at": "2026-12-17T22:26:49Z",
  "corrections": [
   {
    "at": "2026-12-17T10:24:20Z",
@@ -49,6 +49,14 @@
    "item_ids": [
     "nodejs-26-json-parse-143945",
     "pingam-self-registration-133146"
+   ]
+  },
+  {
+   "at": "2026-12-17T22:26:49Z",
+   "summary": "Added Act now for ServiceNow AI Platform (CVE-2026-138442, CVSS 9.3 unauthenticated sandbox escape with limited exploitation confirmed prior to remediation) and Act soon for Nagios XI (2026R2.1.1 SQL injection security release).",
+   "item_ids": [
+    "servicenow-ai-platform",
+    "nagios-xi"
    ]
   }
  ],
@@ -1092,6 +1100,220 @@
       "priority_reason",
       "affected",
       "action"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servicenow-ai-platform",
+   "product": "ServiceNow AI Platform",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_now",
+   "action_type": "update",
+   "fix_status": "available",
+   "priority_reason": "ServiceNow disclosed a CVSS 9.3 unauthenticated sandbox escape (CVE-2026-138442) that allows arbitrary code execution and says it detected limited exploitation prior to remediation.",
+   "cves": [
+    "CVE-2026-138442"
+   ],
+   "affected": "ServiceNow AI Platform versions before Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13; Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8; and Brazil Patch 1 or Patch 2.",
+   "fixes": [
+    {
+     "component": "ServiceNow AI Platform (Yokohama)",
+     "version": "Yokohama Patch 13 Hot Fix 5a",
+     "platform": null,
+     "branch": "Yokohama",
+     "cves": [
+      "CVE-2026-138442"
+     ],
+     "source_ids": [
+      "cve-2026-138442-sn"
+     ]
+    },
+    {
+     "component": "ServiceNow AI Platform (Zurich)",
+     "version": "Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13",
+     "platform": null,
+     "branch": "Zurich",
+     "cves": [
+      "CVE-2026-138442"
+     ],
+     "source_ids": [
+      "cve-2026-138442-sn"
+     ]
+    },
+    {
+     "component": "ServiceNow AI Platform (Australia)",
+     "version": "Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8",
+     "platform": null,
+     "branch": "Australia",
+     "cves": [
+      "CVE-2026-138442"
+     ],
+     "source_ids": [
+      "cve-2026-138442-sn"
+     ]
+    },
+    {
+     "component": "ServiceNow AI Platform (Brazil)",
+     "version": "Brazil Patch 1 or Patch 2",
+     "platform": null,
+     "branch": "Brazil",
+     "cves": [
+      "CVE-2026-138442"
+     ],
+     "source_ids": [
+      "cve-2026-138442-sn"
+     ]
+    }
+   ],
+   "summary": "ServiceNow disclosed an unauthenticated sandbox escape in the ServiceNow AI Platform (CVE-2026-138442, CVSS 4.0 9.3, CWE-470 unsafe reflection) on December 17. An unauthenticated attacker can bypass script sandbox restrictions and execute arbitrary code on an affected instance. ServiceNow says it deployed an update to hosted instances, provided the update to partners and self-hosted customers, detected limited exploitation prior to remediation, and notified customers identified as affected directly.",
+   "action": "For self-hosted or partner-hosted ServiceNow AI Platform instances, apply the appropriate security patch now: Yokohama Patch 13 Hot Fix 5a or later, Zurich Patch 10 Hot Fix 4b / Patch 12 / Patch 12a / Patch 13 or later, Australia Patch 5 / 5a / 6 / 7 / 8 or later, or Brazil Patch 1 / 2 or later (see KB3241765). Confirm hosted instances received ServiceNow's update and check for any direct vendor notification.",
+   "gaps": "ServiceNow KB3241765 requires customer authentication; affected ranges, fixes, CVSS 4.0 score, and limited-exploitation confirmation come from ServiceNow's published CNA CVE record. FIRST EPSS has not published a score for CVE-2026-138442 yet.",
+   "exploitation": {
+    "status": "confirmed",
+    "source_ids": [
+     "cve-2026-138442-sn"
+    ]
+   },
+   "kev": [
+    {
+     "cve": "CVE-2026-138442",
+     "listed": false,
+     "date_added": null,
+     "source_ids": [
+      "cisa-kev-1217-1400"
+     ]
+    }
+   ],
+   "cvss": [
+    {
+     "cve": "CVE-2026-138442",
+     "score": 9.3,
+     "version": "4.0",
+     "authority": "ServiceNow",
+     "source_ids": [
+      "cve-2026-138442-sn"
+     ]
+    }
+   ],
+   "epss": [],
+   "discovery": {
+    "type": "exploitation",
+    "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+    "original_published_at": "2026-12-17T19:46:43Z",
+    "first_seen_at": "2026-12-17T22:13:18Z",
+    "detected_via": "bluesky:privilege:sandbox-escape"
+   },
+   "sources": [
+    {
+     "id": "cve-2026-138442-sn",
+     "kind": "cve_record",
+     "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+     "label": "CVE-2026-138442 (ServiceNow CNA): Unauthenticated Sandbox Escape in ServiceNow AI Platform (KB3241765)",
+     "checked_at": "2026-12-17T22:26:49Z",
+     "supports": [
+      "summary",
+      "affected",
+      "fixes",
+      "action",
+      "priority_reason",
+      "exploitation",
+      "cvss",
+      "gaps",
+      "discovery"
+     ]
+    },
+    {
+     "id": "cisa-kev-1217-1400",
+     "kind": "government_alert",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "label": "CISA Known Exploited Vulnerabilities catalog",
+     "checked_at": "2026-12-17T22:26:49Z",
+     "supports": [
+      "kev"
+     ]
+    },
+    {
+     "id": "aisecguru-bsky-138442",
+     "kind": "social_report",
+     "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n4vd3zrfke2p",
+     "label": "aisecguru on Bluesky: ServiceNow AI Platform CVE-2026-138442 sandbox escape",
+     "checked_at": null,
+     "supports": [
+      "summary"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nagios-xi",
+   "product": "Nagios XI",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_soon",
+   "action_type": "update",
+   "fix_status": "available",
+   "priority_reason": "Nagios released Nagios XI 2026R2.1.1 on December 17 to fix a SQL injection vulnerability and strongly recommends upgrading as soon as possible.",
+   "cves": [],
+   "affected": "Nagios XI releases prior to 2026R2.1.1.",
+   "fixes": [
+    {
+     "component": "Nagios XI",
+     "version": "2026R2.1.1",
+     "platform": null,
+     "branch": "2026R2",
+     "cves": [],
+     "source_ids": [
+      "nagios-xi-2026r2-1-1"
+     ]
+    }
+   ],
+   "summary": "Nagios Enterprises released Nagios XI 2026R2.1.1 on December 17, 2026 as a security release fixing a potential SQL injection vulnerability (GL:XI!3011). Nagios strongly recommends upgrading as soon as possible. No CVE identifier or CVSS score has been published in the changelog.",
+   "action": "Upgrade Nagios XI to 2026R2.1.1 or later.",
+   "gaps": "No CVE ID, CVSS score, authentication requirement, or exploitation status is listed in the Nagios XI 2026R2.1.1 changelog.",
+   "exploitation": {
+    "status": "unknown",
+    "source_ids": []
+   },
+   "kev": [],
+   "cvss": [],
+   "epss": [],
+   "discovery": {
+    "type": "new_flaw",
+    "original_url": "https://www.nagios.com/changelog/nagios-xi/2026r2-1-1/",
+    "original_published_at": null,
+    "first_seen_at": "2026-12-17T22:13:18Z",
+    "detected_via": "bluesky:execution:sql-injection"
+   },
+   "sources": [
+    {
+     "id": "nagios-xi-2026r2-1-1",
+     "kind": "vendor_advisory",
+     "url": "https://www.nagios.com/changelog/nagios-xi/2026r2-1-1/",
+     "label": "Nagios XI 2026R2.1.1 changelog (December 17, 2026)",
+     "checked_at": "2026-12-17T22:26:49Z",
+     "supports": [
+      "summary",
+      "affected",
+      "fixes",
+      "action",
+      "priority_reason",
+      "gaps",
+      "discovery"
+     ]
+    },
+    {
+     "id": "nagiosinc-bsky-2026r211",
+     "kind": "social_report",
+     "url": "https://bsky.app/profile/nagiosinc.bsky.social/post/3n4vh5vxdjp2i",
+     "label": "Nagios on Bluesky: Nagios XI 2026R2.1.1 security release",
+     "checked_at": null,
+     "supports": [
+      "summary",
+      "priority_reason"
      ]
     }
    ]
