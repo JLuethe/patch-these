@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-17.md) · [Structured data](data/2026-12-17.json)
 
-Coverage: 17 December 2026. Updated: 17 Dec 2026 · 4:19 AM PST.
+Coverage: 17 December 2026. Updated: 17 Dec 2026 · 6:25 AM PST.
 
 ### Early signals: not yet verified
 
@@ -22,11 +22,11 @@ Coverage: 17 December 2026. Updated: 17 Dec 2026 · 4:19 AM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[WeChat for Android](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-wechat-android-badfriend-candiru) — Act soon / Update:** Update WeChat for Android to 8.0.80 or later from your app store, and keep automatic app updates on.
 
 ### For app and server owners
 
-No items for this audience in this edition.
+- **[Regular Labs Library plugin for Joomla 3](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-regular-labs-library-j3-149344) — Act now / Mitigate:** Plan to move Joomla 3 sites to Joomla 5 or 6 with a current Regular Labs Library (26.x). Until then, apply one of the stopgaps in mySites.guru's write-up (a one-line patch, a guard plugin or server rules), and check sites for webshells and unexpected PHP files.
 
 <!-- END GENERATED EDITION -->
 

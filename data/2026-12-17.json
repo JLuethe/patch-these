@@ -4,7 +4,7 @@
  "coverage_start": "2026-12-17",
  "coverage_end": "2026-12-17",
  "published_at": "2026-12-17T10:24:20Z",
- "updated_at": "2026-12-17T12:19:51Z",
+ "updated_at": "2026-12-17T14:25:12Z",
  "corrections": [
   {
    "at": "2026-12-17T10:24:20Z",
@@ -18,6 +18,14 @@
    "summary": "Added an Act now early signal: Synacktiv published an advisory and exploit code for an unauthenticated RCE in WALLIX Bastion (fixed in 12.0.27 and 12.5.0).",
    "item_ids": [
     "wallix-bastion-libsashimi-rce"
+   ]
+  },
+  {
+   "at": "2026-12-17T14:25:12Z",
+   "summary": "Added Act soon for WeChat for Android (Citizen Lab's BADFRIEND zero-click exploit by Candiru, fixed in 8.0.80) and Act now for the unpatched, exploited Regular Labs Library for Joomla 3 (CVE-2026-149344).",
+   "item_ids": [
+    "wechat-android-badfriend-candiru",
+    "regular-labs-library-j3-149344"
    ]
   }
  ],
@@ -163,6 +171,141 @@
      "url": "https://bsky.app/profile/synacktiv.com/post/3n4uh6xukxs2r",
      "label": "Synacktiv on Bluesky: unauthenticated RCE in WALLIX Bastion",
      "checked_at": "2026-12-17T12:19:46Z",
+     "supports": [
+      "discovery"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wechat-android-badfriend-candiru",
+   "product": "WeChat for Android",
+   "audience": "end_users",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_soon",
+   "action_type": "update",
+   "fix_status": "available",
+   "priority_reason": "Citizen Lab found a zero-click exploit chain by spyware vendor Candiru that ran code inside WeChat for Android when the victim only opened the app; it was fired at numbers in several countries.",
+   "cves": [],
+   "affected": "WeChat for Android 8.0.79 and earlier, per Citizen Lab.",
+   "fixes": [
+    {
+     "component": "WeChat for Android",
+     "version": "8.0.80",
+     "platform": "Android",
+     "branch": null,
+     "cves": [],
+     "source_ids": [
+      "citizenlab-badfriend"
+     ]
+    }
+   ],
+   "summary": "Citizen Lab reported on December 17 that spyware company Candiru appears to have built BADFRIEND, a zero-click remote code execution chain against WeChat for Android. It abused WeChat's friend-request flow through two server-side bugs and four app bugs (including one in the SQLCipher library) to run the attacker's code with the app's full privileges; the only action needed was opening WeChat. Logs on a server that appeared to be Candiru's showed the exploit fired at numbers in Israel, Finland, China and Yemen. Tencent mitigated the server-side issues by October 10, 2026, and the client fixes shipped in the 8.0.80 releases.",
+   "action": "Update WeChat for Android to 8.0.80 or later from your app store, and keep automatic app updates on.",
+   "gaps": "No CVE IDs are listed in the report. Citizen Lab assesses the server it found was likely used for development or demos, so the number of real victims is unknown.",
+   "exploitation": {
+    "status": "reported",
+    "source_ids": [
+     "citizenlab-badfriend"
+    ]
+   },
+   "kev": [],
+   "cvss": [],
+   "epss": [],
+   "discovery": {
+    "type": "exploitation",
+    "original_url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat/",
+    "original_published_at": null,
+    "first_seen_at": "2026-12-17T14:15:54Z",
+    "detected_via": "bluesky:watch:campuscodi.risky.biz, bluesky:zero_day:zero-day"
+   },
+   "sources": [
+    {
+     "id": "citizenlab-badfriend",
+     "kind": "researcher_report",
+     "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat/",
+     "label": "Citizen Lab Report 197: BADFRIEND, Candiru's in-the-wild zero-click exploit against Android WeChat users",
+     "checked_at": "2026-12-17T14:24:12Z",
+     "supports": [
+      "summary",
+      "affected",
+      "fixes",
+      "action",
+      "exploitation",
+      "priority_reason",
+      "discovery"
+     ]
+    },
+    {
+     "id": "wechat-social",
+     "kind": "social_report",
+     "url": "https://bsky.app/profile/campuscodi.risky.biz/post/3n4un2463l22l",
+     "label": "campuscodi.risky.biz: Candiru WeChat zero-day",
+     "checked_at": "2026-12-17T14:24:12Z",
+     "supports": [
+      "discovery"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regular-labs-library-j3-149344",
+   "product": "Regular Labs Library plugin for Joomla 3",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_now",
+   "action_type": "mitigate",
+   "fix_status": "unavailable",
+   "priority_reason": "An unauthenticated file include in this Joomla 3 plugin has been exploited to drop webshells in campaigns on December 5 to 8 and December 16, 2026, and no fix is coming because Joomla 3 is end of life.",
+   "cves": [
+    "CVE-2026-149344"
+   ],
+   "affected": "System - Regular Labs Library plugin for Joomla 3, up to and including 23.9.3039 (the last Joomla 3 release). The Joomla 4, 5 and 6 builds are not affected.",
+   "fixes": [],
+   "summary": "mySites.guru reported on December 17 that the Regular Labs Library plugin for Joomla 3 has an unauthenticated local file include reachable through com_ajax, which attackers have used since December 5 to write webshells onto Joomla 3 sites. The Joomla CNA assigned CVE-2026-149344 (CVSS 4.0 score 9.2) the same day. Regular Labs ended Joomla 3 support in 2023, so no fixed release will ship.",
+   "action": "Plan to move Joomla 3 sites to Joomla 5 or 6 with a current Regular Labs Library (26.x). Until then, apply one of the stopgaps in mySites.guru's write-up (a one-line patch, a guard plugin or server rules), and check sites for webshells and unexpected PHP files.",
+   "gaps": "Details come from mySites.guru's write-up of a user's report; Regular Labs had not published its own notice when checked.",
+   "exploitation": {
+    "status": "reported",
+    "source_ids": [
+     "mysites-guru-149344"
+    ]
+   },
+   "kev": [],
+   "cvss": [],
+   "epss": [],
+   "discovery": {
+    "type": "exploitation",
+    "original_url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344/",
+    "original_published_at": null,
+    "first_seen_at": "2026-12-17T14:15:54Z",
+    "detected_via": "infosec.exchange:local"
+   },
+   "sources": [
+    {
+     "id": "mysites-guru-149344",
+     "kind": "researcher_report",
+     "url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344/",
+     "label": "mySites.guru: Regular Labs Library for Joomla 3 has an unpatched file include used to drop webshells",
+     "checked_at": "2026-12-17T14:24:12Z",
+     "supports": [
+      "summary",
+      "affected",
+      "action",
+      "exploitation",
+      "priority_reason",
+      "gaps",
+      "discovery"
+     ]
+    },
+    {
+     "id": "rl-social",
+     "kind": "social_report",
+     "url": "https://infosec.exchange/@DailyCyberSecurity/117801698414912178",
+     "label": "DailyCyberSecurity: Regular Labs Library CVE-2026-149344 exploited",
+     "checked_at": "2026-12-17T14:24:12Z",
      "supports": [
       "discovery"
      ]
