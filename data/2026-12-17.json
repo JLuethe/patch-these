@@ -4,7 +4,7 @@
  "coverage_start": "2026-12-17",
  "coverage_end": "2026-12-17",
  "published_at": "2026-12-17T10:24:20Z",
- "updated_at": "2026-12-17T18:19:37Z",
+ "updated_at": "2026-12-17T20:18:51Z",
  "corrections": [
   {
    "at": "2026-12-17T10:24:20Z",
@@ -41,6 +41,14 @@
    "item_ids": [
     "sonicwall-sma1000-152654",
     "vmware-vmsa-2026-0012"
+   ]
+  },
+  {
+   "at": "2026-12-17T20:18:51Z",
+   "summary": "Added Act now for Ping Identity PingAM (CVE-2026-133146, added to CISA KEV on December 17) and Act soon for Node.js 26 (CVE-2026-143945, critical JSON.parse memory corruption fixed in 26.15.1).",
+   "item_ids": [
+    "nodejs-26-json-parse-143945",
+    "pingam-self-registration-133146"
    ]
   }
  ],
@@ -889,6 +897,201 @@
      "checked_at": null,
      "supports": [
       "discovery"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nodejs-26-json-parse-143945",
+   "product": "Node.js 26 (and 27 alpha)",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_soon",
+   "action_type": "update",
+   "fix_status": "available",
+   "priority_reason": "The Node.js project rates CVE-2026-143945 critical. An unauthenticated attacker who can send JSON to a Node.js 26 app can crash it, and the project reproduced a code-execution exploit under specific conditions. No exploitation in the wild is reported.",
+   "cves": [
+    "CVE-2026-143945"
+   ],
+   "affected": "Node.js 26 up to 26.15.0 and Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0. Node.js 24 and 22 are not affected.",
+   "fixes": [
+    {
+     "component": "Node.js",
+     "version": "26.15.1",
+     "platform": null,
+     "branch": "26",
+     "cves": [
+      "CVE-2026-143945"
+     ],
+     "source_ids": [
+      "nodejs-blog-143945"
+     ]
+    },
+    {
+     "component": "Node.js",
+     "version": "27.0.0-alpha.0.4.0",
+     "platform": null,
+     "branch": "27 alpha",
+     "cves": [
+      "CVE-2026-143945"
+     ],
+     "source_ids": [
+      "nodejs-blog-143945"
+     ]
+    }
+   ],
+   "summary": "The Node.js project says JSON.parse() in the V8 14.6 engine bundled with Node.js 26 can leave memory corrupted after it rejects certain deeply nested, malformed JSON (CVE-2026-143945). Catching the SyntaxError does not help, and framework JSON body parsers are affected too. The impact is a crash and, in the project's tests, remote code execution against an official 26.15.0 binary when the app echoes parsed JSON back and no reverse proxy sits in front. The fix shipped in 26.15.1 on December 12, and the project announced it as a security fix on December 17.",
+   "action": "Upgrade every Node.js 26 install to 26.15.1 or later (27 alpha users to 27.0.0-alpha.0.4.0), then restart all Node.js processes. Rebuild containers whose base images bundle an older Node.js 26. Node.js 22 and 24 need no action.",
+   "gaps": "No CVSS score or EPSS data was available at publication.",
+   "exploitation": {
+    "status": "unknown",
+    "source_ids": [
+     "nodejs-blog-143945"
+    ]
+   },
+   "kev": [
+    {
+     "cve": "CVE-2026-143945",
+     "listed": false,
+     "date_added": null,
+     "source_ids": [
+      "cisa-kev-1217c"
+     ]
+    }
+   ],
+   "cvss": [],
+   "epss": [],
+   "discovery": {
+    "type": "advisory_echo",
+    "original_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+    "original_published_at": null,
+    "first_seen_at": "2026-12-17T20:11:50Z",
+    "detected_via": "social_collect (bluesky/mastodon/x CVE searches)"
+   },
+   "sources": [
+    {
+     "id": "nodejs-blog-143945",
+     "kind": "vendor_advisory",
+     "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+     "label": "Node.js: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+     "checked_at": "2026-12-17T20:17:51Z",
+     "supports": [
+      "summary",
+      "affected",
+      "fixes",
+      "action",
+      "priority_reason",
+      "exploitation",
+      "gaps",
+      "discovery"
+     ]
+    },
+    {
+     "id": "cisa-kev-1217c",
+     "kind": "government_alert",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "label": "CISA Known Exploited Vulnerabilities catalog",
+     "checked_at": "2026-12-17T20:17:51Z",
+     "supports": [
+      "kev",
+      "exploitation",
+      "priority_reason",
+      "affected",
+      "action"
+     ]
+    },
+    {
+     "id": "nodejs-bsky-143945",
+     "kind": "social_report",
+     "url": "https://bsky.app/profile/nodejs.org/post/3n4v5kiohnr2n",
+     "label": "Node.js on Bluesky: security notice for 26.15.1",
+     "checked_at": null,
+     "supports": [
+      "discovery"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pingam-self-registration-133146",
+   "product": "Ping Identity PingAM (self-hosted, including ForgeOps)",
+   "audience": "applications_and_servers",
+   "kind": "vulnerability",
+   "verification": "verified",
+   "priority": "act_now",
+   "action_type": "mitigate",
+   "fix_status": "unknown",
+   "priority_reason": "CISA added CVE-2026-133146 to its Known Exploited Vulnerabilities catalog on December 17 with a December 20 due date. The CVE record rates it CVSS 4.0 9.5.",
+   "cves": [
+    "CVE-2026-133146"
+   ],
+   "affected": "Self-hosted PingAM 7.0.0 through 8.1.1 (7.0.0-7.0.2, 7.1.0-7.1.4, 7.2.0-7.2.2, 7.3.0-7.3.3, 7.4.0-7.4.2, 7.5.0-7.5.3, 8.0.0-8.0.2, 8.1.0-8.1.1), including standalone PingAM with PingIDM and ForgeOps deployments. Only default, unhardened deployments with a self-service registration journey exposed in the top-level realm are affected.",
+   "fixes": [],
+   "summary": "PingAM doesn't block every reserved identity name at self-service registration (CVE-2026-133146). On default, unhardened self-hosted deployments that expose self-service registration in the top-level realm, an attacker can register a username that collides with a reserved identity and get temporary elevated access. CISA says the flaw is exploited, has added it to KEV, and calls for forensic triage.",
+   "action": "Apply the fix or mitigation in Ping Identity advisory SECADV202609. Until then, turn off self-service registration in the top-level realm or move it to a subrealm, and harden the deployment. Look for accounts registered with names that match reserved or administrative identities and for unexpected admin activity.",
+   "gaps": "Ping Identity's advisory SECADV202609 (named in the CISA KEV entry) did not load for us, so fixed versions are not listed here. Check that advisory and Ping's PingAM downloads for the fixed builds.",
+   "exploitation": {
+    "status": "confirmed",
+    "source_ids": [
+     "cisa-kev-1217c"
+    ]
+   },
+   "kev": [
+    {
+     "cve": "CVE-2026-133146",
+     "listed": true,
+     "date_added": "2026-12-17",
+     "source_ids": [
+      "cisa-kev-1217c"
+     ]
+    }
+   ],
+   "cvss": [
+    {
+     "cve": "CVE-2026-133146",
+     "score": 9.5,
+     "version": "4.0",
+     "authority": "Ping Identity",
+     "source_ids": [
+      "cve-133146"
+     ]
+    }
+   ],
+   "epss": [],
+   "discovery": {
+    "type": "advisory_echo",
+    "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+    "original_published_at": null,
+    "first_seen_at": "2026-12-17T20:18:51Z",
+    "detected_via": "cisa-kev feed check"
+   },
+   "sources": [
+    {
+     "id": "cve-133146",
+     "kind": "cve_record",
+     "url": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+     "label": "CVE Record: CVE-2026-133146",
+     "checked_at": "2026-12-17T20:17:51Z",
+     "supports": [
+      "summary",
+      "affected",
+      "cvss",
+      "discovery"
+     ]
+    },
+    {
+     "id": "cisa-kev-1217c",
+     "kind": "government_alert",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "label": "CISA Known Exploited Vulnerabilities catalog",
+     "checked_at": "2026-12-17T20:17:51Z",
+     "supports": [
+      "kev",
+      "exploitation",
+      "priority_reason",
+      "affected",
+      "action"
      ]
     }
    ]

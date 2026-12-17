@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-17.md) · [Structured data](data/2026-12-17.json)
 
-Coverage: 17 December 2026. Updated: 17 Dec 2026 · 10:19 AM PST.
+Coverage: 17 December 2026. Updated: 17 Dec 2026 · 12:18 PM PST.
 
 ### Early signals: not yet verified
 
@@ -28,8 +28,10 @@ Coverage: 17 December 2026. Updated: 17 Dec 2026 · 10:19 AM PST.
 
 - **[Regular Labs Library plugin for Joomla 3](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-regular-labs-library-j3-149344) — Act now / Mitigate:** Plan to move Joomla 3 sites to Joomla 5 or 6 with a current Regular Labs Library (26.x). Until then, apply one of the stopgaps in mySites.guru's write-up (a one-line patch, a guard plugin or server rules), and check sites for webshells and unexpected PHP files.
 - **[SonicWall SMA 1000 Series (12.4.x firmware)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-sonicwall-sma1000-152654) — Act now / Update:** Upgrade SMA 1000 appliances on 12.4.x to 12.4.3-04052 (platform-hotfix) or later. Until then, allow the management interface (TCP 8443) and SSH (TCP 22) only from trusted admin networks at an upstream firewall. Check the indicators SonicWall lists, such as management API requests with no admin login, unexpected config exports, SSH setting or key changes, and new accounts.
+- **[Ping Identity PingAM (self-hosted, including ForgeOps)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-pingam-self-registration-133146) — Act now / Mitigate:** Apply the fix or mitigation in Ping Identity advisory SECADV202609. Until then, turn off self-service registration in the top-level realm or move it to a subrealm, and harden the deployment. Look for accounts registered with names that match reserved or administrative identities and for unexpected admin activity.
 - **[PHP (all supported versions)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-php-security-release-dec17) — Act soon / Update:** Update PHP to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 or later, or install your distribution's or host's patched package when it ships. Start with servers that run PHP as an Apache module, use OPcache JIT, or connect to MySQL with the gb18030 charset.
 - **[VMware ESX, vCenter, Workstation, Fusion and Remote Console](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-vmware-vmsa-2026-0012) — Act soon / Update:** Update ESX to 9.1.2.0, 9.0.2.0200 or 8.0 U3m, and Workstation and Fusion to 26H2. Update vCenter 9.1 to 9.1.2.0100 and vCenter 8.0 to 8.0 U3n. Start with hosts that run VMs you don't fully trust or that have 3D graphics acceleration enabled.
+- **[Node.js 26 (and 27 alpha)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-nodejs-26-json-parse-143945) — Act soon / Update:** Upgrade every Node.js 26 install to 26.15.1 or later (27 alpha users to 27.0.0-alpha.0.4.0), then restart all Node.js processes. Rebuild containers whose base images bundle an older Node.js 26. Node.js 22 and 24 need no action.
 
 <!-- END GENERATED EDITION -->
 
