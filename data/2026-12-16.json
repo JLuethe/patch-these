@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-15",
   "coverage_end": "2026-12-16",
   "published_at": "2026-12-16T08:24:00Z",
-  "updated_at": "2026-12-17T02:18:38Z",
+  "updated_at": "2026-12-17T04:25:07Z",
   "corrections": [
     {
       "at": "2026-12-16T10:26:00Z",
@@ -103,6 +103,13 @@
       "summary": "Added an Act soon item: Immich v3.4.3 fixes a critical remote code execution flaw in file uploads (no advisory or CVE yet).",
       "item_ids": [
         "immich-exiftool-rce-2026-12"
+      ]
+    },
+    {
+      "at": "2026-12-17T04:25:07Z",
+      "summary": "Added an Act soon supply-chain item: Redis confirmed a compromise of its development and build systems and replaced its APT and RPM package signing keys.",
+      "item_ids": [
+        "redis-ci-compromise-2026-12"
       ]
     }
   ],
@@ -4475,6 +4482,67 @@
           "kind": "social_report",
           "url": "https://x.com/Jyabs7/status/2133384999101444585",
           "label": "Post on X about the Immich v3.4.3 security update",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redis-ci-compromise-2026-12",
+      "product": "Redis (packages.redis.io APT and RPM repositories, Redis Cloud entry-level backups)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "Redis confirmed that an attacker ran malicious GitHub Actions workflows on its build and test systems on December 14, exposed credentials, and took backup data from 26 customer databases. Redis has replaced its package signing key, so systems that install Redis from packages.redis.io need the new key before their next install or update.",
+      "cves": [],
+      "affected": "Per Redis: systems that install or update Redis from packages.redis.io (APT for Debian and Ubuntu, RPM for Rocky Linux and AlmaLinux), and 26 entry-level Redis databases purchased through third-party services whose backups were taken. Nine public repositories had malicious workflow files, including the projects behind Redis Search, RedisJSON and Redis Time Series. Redis says none of its official client libraries were affected.",
+      "fixes": [],
+      "summary": "Redis says that on December 13 an attacker got into a service it uses to manage software test results and read stored credentials, and on December 14 used compromised GitHub tokens to add malicious workflows to public and internal Redis repositories. The workflows exposed a limited number of credentials, and the attacker retrieved 8.4 MB of backup data from 26 entry-level databases. Redis says it has found no confirmed tampering with Redis packages or container images so far and its release review continues. On December 16 it replaced the Open Source Redis signing key with separate APT and RPM keys and re-signed the packages now on packages.redis.io.",
+      "action": "If you install or update Redis from packages.redis.io, remove the old signing key and configure the replacement key before your next install or update, following Redis's APT or RPM instructions. If you installed or updated Redis on or after December 14, follow the guidance in Redis's incident post.",
+      "steps": [
+        "Remove the old Redis signing key and configure the replacement key before your next install or update (APT instructions for Debian and Ubuntu, RPM instructions for Rocky Linux and AlmaLinux).",
+        "Keep APT signature verification enabled.",
+        "If you installed or updated Redis Software on or after December 14, follow the guidance in Redis's incident post.",
+        "For questions about automatic updates, version pinning or a planned upgrade, contact Redis Support with your current and target versions and the package, container image, Helm chart or Terraform provider you use.",
+        "Redis Cloud customers who want help checking their account can include their subscription and database IDs in a support request."
+      ],
+      "gaps": "Redis's release review is still in progress, and verification of Redis Cloud Terraform provider 2.21.0 against its source and build records is pending, per Redis.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "redis-incident-blog"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "redis-incident-blog",
+          "kind": "vendor_advisory",
+          "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+          "label": "Redis: Security Incident: Update on Redis development systems and software releases (last updated December 16, 2026, 18:00 UTC)",
+          "checked_at": "2026-12-17T04:24:47Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action",
+            "steps",
+            "gaps"
+          ]
+        },
+        {
+          "id": "redis-social-1",
+          "kind": "social_report",
+          "url": "https://x.com/Skysht3Life/status/2133402505556177337",
+          "label": "Post on X summarizing the Redis incident announcement",
           "checked_at": null,
           "supports": [
             "summary"
