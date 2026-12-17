@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-16.md) · [Structured data](data/2026-12-16.json)
 
-Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 2:22 PM PST.
+Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 4:21 PM PST.
 
 ### Early signals: not yet verified
 
@@ -48,6 +48,8 @@ Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 2:22 PM PST.
 - **[ADOdb (PHP library)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-adodb) — Act now / Check applicability:** Find PHP applications that bundle ADOdb (check composer.lock and vendored copies) and make sure they use a release newer than the affected range.
 - **[Zyxel firewalls (USG/ZyWALL, USG FLEX, ATP, VPN, NSG)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-zyxel-firewalls) — Act now / Check applicability:** Confirm Zyxel firewalls run firmware newer than the affected range in Zyxel's advisory, update if not, and restrict the web management interface to trusted networks. Replace devices that no longer get firmware updates.
 - **[Windows http.sys (IIS)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-iis2bleed-http-sys-145705) — Act now / Update:** Install the December 2026 cumulative update on Windows servers running IIS, internet-facing hosts first. After patching, check servers for signs of compromise and rotate machineKeys and credentials stored in web.config, since leaked memory can include them.
+- **[Drupal core (JSON:API module)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-drupal-core-sa-core-2026-020) — Act now / Update:** Update Drupal core to 12.0.1, 11.5.1, 11.4.15 or 10.6.24 now. If you can't update right away, uninstall the JSON:API module until you can. Sites using GraphQL or another web services module should also install that module's latest security updates.
+- **[Barracuda Email Security Gateway (ESG)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-barracuda-esg-151754) — Act now / Update:** Confirm patch BNSF-40690 is applied; it installs automatically when automatic patching is on. Appliances on 9.1.x or earlier must upgrade to firmware 9.4.0.033. Restrict the web interface to trusted networks.
 - **[Gravity Forms (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-gravity-forms) — Act soon / Update:** Update Gravity Forms to 3.2.3 or later. If you can't update right away, turn off the legacy v1 REST API or replace its default keys.
 - **[User Frontend (WordPress plugin by weDevs)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-wp-user-frontend) — Act soon / Update:** If a site uses the User Frontend plugin, update it to 4.3.16 or later, then review recently created Editor accounts and frontend-submitted posts for anything you did not expect.
 - **[PgBouncer (PostgreSQL connection pooler)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-pgbouncer) — Act soon / Update:** Update PgBouncer to 1.26.2. If you can't right away, review auth\_query setups for roles with expired or empty passwords and make sure PgBouncer isn't reachable from untrusted networks.
