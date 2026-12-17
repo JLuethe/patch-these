@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-16.md) · [Structured data](data/2026-12-16.json)
 
-Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 8:25 PM PST.
+Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 10:17 PM PST.
 
 ### Early signals: not yet verified
 
@@ -57,6 +57,7 @@ Coverage: 15–16 December 2026. Updated: 16 Dec 2026 · 8:25 PM PST.
 - **[Kiro Crew (AWS open-source AI agent framework)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-kiro-crew) — Act soon / Update:** Upgrade Kiro Crew to 0.8.0 or later, then follow AWS's post-upgrade steps if your gateway ran an older version. If you can't upgrade yet, turn off agents that process external content automatically and keep the dashboard local.
 - **[Immich (self-hosted photo and video server)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-immich-exiftool-rce-2026-12) — Act soon / Update:** Update Immich to v3.4.3 or later now, or to v4.0.0-rc.3 if you run the v4 release candidates. Until you can, limit who can upload to the server and keep it off the public internet.
 - **[Redis (packages.redis.io APT and RPM repositories, Redis Cloud entry-level backups)](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-redis-ci-compromise-2026-12) — Act soon / Rotate credentials:** If you install or update Redis from packages.redis.io, remove the old signing key and configure the replacement key before your next install or update, following Redis's APT or RPM instructions. If you installed or updated Redis on or after December 14, follow the guidance in Redis's incident post.
+- **[Veeam Backup &amp; Replication, Veeam Software Appliance and other Veeam Linux-based components](https://jluethe.github.io/patch-these/digests/2026-12-16/#item-veeam-linux-kernel-98432) — Act soon / Update:** Install Veeam Backup &amp; Replication 12.3.2 P5 or move to Veeam Data Platform 13.2, then redeploy persistent Linux helper appliances. Update 13.1 appliances through Veeam Updater and follow the per-component table in Veeam KB4966.
 
 <!-- END GENERATED EDITION -->
 
