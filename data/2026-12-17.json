@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-17",
   "coverage_end": "2026-12-17",
   "published_at": "2026-12-17T10:24:20Z",
-  "updated_at": "2026-12-18T02:23:44Z",
+  "updated_at": "2026-12-18T02:28:34Z",
   "corrections": [
     {
       "at": "2026-12-17T10:24:20Z",
@@ -75,6 +75,13 @@
         "apache-spamassassin-4-0-3",
         "apache-pinot-138352",
         "nextjs"
+      ]
+    },
+    {
+      "at": "2026-12-18T02:28:34Z",
+      "summary": "Added the Google Chrome Extended Stable desktop fix (156.0.8078.159 for Windows and macOS), which addresses 10 of these December 17 CVEs including Critical CVE-2026-155242.",
+      "item_ids": [
+        "chrome-desktop"
       ]
     }
   ],
@@ -1576,7 +1583,7 @@
         "CVE-2026-155256",
         "CVE-2026-155257"
       ],
-      "affected": "Google Chrome for Windows and macOS prior to 159.0.8154.112/.113, and Google Chrome for Linux prior to 159.0.8154.112.",
+      "affected": "Google Chrome Stable for Windows and macOS prior to 159.0.8154.112/.113, Stable for Linux prior to 159.0.8154.112, and Extended Stable for Windows and macOS prior to 156.0.8078.159.",
       "fixes": [
         {
           "component": "Google Chrome (Windows, macOS)",
@@ -1631,10 +1638,31 @@
           "source_ids": [
             "chrome-releases-2026-12-17"
           ]
+        },
+        {
+          "component": "Google Chrome (Windows, macOS, Extended Stable)",
+          "version": "156.0.8078.159",
+          "platform": "Windows, macOS",
+          "branch": "Extended Stable",
+          "cves": [
+            "CVE-2026-155242",
+            "CVE-2026-155244",
+            "CVE-2026-155247",
+            "CVE-2026-155248",
+            "CVE-2026-155250",
+            "CVE-2026-155251",
+            "CVE-2026-155252",
+            "CVE-2026-155255",
+            "CVE-2026-155256",
+            "CVE-2026-155257"
+          ],
+          "source_ids": [
+            "chrome-releases-ext-2026-12-17"
+          ]
         }
       ],
       "summary": "Google's December 17 Stable Channel Update for Desktop patches 16 security vulnerabilities in Chrome: one Critical use-after-free in FileAPI (CVE-2026-155242), 13 High-severity flaws (including use-after-free bugs in XML, Paint, Prerender, FileSystem, Browser, and Layout, a buffer overflow in Media, an integer overflow in Scroll, and authorization bypasses in Downloads and WebUI), one Medium flaw, and one Low flaw. No in-the-wild exploitation is noted in the release announcement.",
-      "action": "Update Google Chrome to 159.0.8154.112/.113 on Windows and macOS or 159.0.8154.112 on Linux (Settings > About Chrome) and restart the browser to apply the fixes.",
+      "action": "Update Google Chrome to 159.0.8154.112/.113 on Windows and macOS or 159.0.8154.112 on Linux (Stable channel), or to 156.0.8078.159 on Windows and macOS if managed on the Extended Stable channel (Settings > About Chrome), and restart the browser to apply the fixes.",
       "gaps": "Bug details remain restricted while the update rolls out. Chromium-based browsers (Edge, Brave, Vivaldi, Opera) will ship separate updates.",
       "exploitation": {
         "status": "unknown",
@@ -1675,6 +1703,18 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "chrome-releases-ext-2026-12-17",
+          "kind": "vendor_advisory",
+          "url": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01884818848.html",
+          "label": "Chrome Releases: Extended Stable Update for Desktop (December 17, 2026)",
+          "checked_at": "2026-12-18T02:28:34Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "action"
           ]
         }
       ]
