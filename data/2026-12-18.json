@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T16:29:20Z",
+  "updated_at": "2026-12-18T18:28:32Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -48,6 +48,18 @@
         "xwiki-blog-155698",
         "redhat-bpfman-154903",
         "ibm-websphere-137661"
+      ]
+    },
+    {
+      "at": "2026-12-18T18:28:32Z",
+      "summary": "Added 6 verified Act soon items from 10 AM social scan: Myddleware CVSS 9.8 unauthenticated super-admin creation (CVE-2026-129697), Netis Systems MW5360 router unpatched CVSS 10.0 hidden web-management function (CVE-2026-144285, CISA ICSA-26-351-06), IBM Langflow OSS 1.13.2 26-flaw security update up to CVSS 8.8 (CVE-2026-132171/132167/132162), Kamailio lcr module unauthenticated stack buffer overflow (CVE-2026-155679), Starlette/FastAPI multipart charset DoS (CVE-2026-155725), and JetBrains PyCharm & IntelliJ Platform file read/write fixes (CVE-2026-152703, CVE-2026-152693).",
+      "item_ids": [
+        "myddleware-129697",
+        "netis-mw5360-144285",
+        "langflow-oss-dec18",
+        "kamailio-lcr-155679",
+        "starlette-multipart-155725",
+        "jetbrains-pycharm-intellij-dec18"
       ]
     }
   ],
@@ -549,7 +561,7 @@
           ]
         },
         {
-          "component": "LiteLLM Proxy (1.109–1.112.x)",
+          "component": "LiteLLM Proxy (1.109\u20131.112.x)",
           "version": "1.112.9",
           "platform": null,
           "branch": "1.112.x",
@@ -726,7 +738,7 @@
           ]
         }
       ],
-      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0–10.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
+      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0\u201310.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
       "action": "Upgrade Apache Traffic Server 9.x deployments to 9.2.17 or later, and 10.1.x/10.2.x deployments to 10.2.2 or later.",
       "exploitation": {
         "status": "unknown",
@@ -928,7 +940,7 @@
       ],
       "affected": "Ultra Addons for Contact Form 7 Pro (ultimate-addons-for-contact-form-7-pro) versions 1.8.25 and earlier.",
       "fixes": [],
-      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types—including a web shell—to take over the web server. No official vendor patch is available as of December 18, 2026.",
+      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types\u2014including a web shell\u2014to take over the web server. No official vendor patch is available as of December 18, 2026.",
       "action": "Disable or remove Ultra Addons for Contact Form 7 Pro until an official patch is released, or enforce strict WAF/virtual-patching rules blocking unauthorized file uploads and monitor web roots for unexpected PHP files.",
       "gaps": "No official vendor patch is available yet; no confirmed in-the-wild exploitation is reported in the Patchstack advisory.",
       "exploitation": {
@@ -998,7 +1010,7 @@
       "fix_status": "available",
       "priority_reason": "Two unauthenticated remote DoS flaws (CVSS 7.5) in HTTP/2 and HTTP/3 (QUIC) crash the entire HAProxy process from a single connection; official fixes are available.",
       "cves": [],
-      "affected": "HAProxy Community Edition 3.2–3.5 (HTTP/3 QUIC) and 3.4–3.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
+      "affected": "HAProxy Community Edition 3.2\u20133.5 (HTTP/3 QUIC) and 3.4\u20133.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
       "fixes": [
         {
           "component": "HAProxy Community Edition",
@@ -1531,7 +1543,7 @@
       ],
       "affected": "Per VulDB CVE records: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
       "fixes": [],
-      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17–18, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
+      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17\u201318, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
       "action": "If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
       "gaps": "DrayTek has not yet published a vendor security advisory confirming these CVEs or the 1.5.1.7 fix.",
       "exploitation": {
@@ -2351,6 +2363,543 @@
             "priority_reason",
             "fixes",
             "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myddleware-129697",
+      "product": "Myddleware",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-129697 (CVSS 9.8) allows unauthenticated remote attackers to create ROLE_SUPER_ADMIN users and take over the Myddleware instance and its connected business-application credentials.",
+      "cves": [
+        "CVE-2026-129697"
+      ],
+      "affected": "Myddleware versions 4.2.0 through 4.3.1.",
+      "fixes": [
+        {
+          "component": "Myddleware",
+          "version": "4.3.1-6",
+          "platform": "Web/PHP (Symfony)",
+          "branch": "4.3.x",
+          "cves": [
+            "CVE-2026-129697"
+          ],
+          "source_ids": [
+            "sba-myddleware-129697"
+          ]
+        }
+      ],
+      "summary": "Myddleware 4.2.0 through 4.3.1 omits authentication controls on parts of its web interface including user management (CVE-2026-129697, CVSS 9.8). An unauthenticated remote attacker can create a user with ROLE_SUPER_ADMIN privileges, take over the instance, and access credentials for integrated CRM, ERP, and ticketing systems.",
+      "action": "Upgrade Myddleware to version 4.3.1-6 or later as soon as possible, restrict web-interface exposure to trusted networks, and audit user accounts for unauthorized ROLE_SUPER_ADMIN entries.",
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-129697",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "SBA Research",
+          "source_ids": [
+            "sba-myddleware-129697"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "sba-myddleware-129697",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sbaresearch/advisories/tree/public/2026/SBA-ADV-20261110-01_Myddleware_Missing_Authentication",
+          "label": "SBA Research Advisory SBA-ADV-20261110-01 (Myddleware Missing Authentication)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-129697",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-129697",
+          "label": "CVE-2026-129697 (CVE.org record)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netis-mw5360-144285",
+      "product": "Netis Systems MW5360 Router",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CISA ICSA-26-351-06 discloses a CVSS 10.0 hidden undocumented web-management function in Netis Systems MW5360 routers (<= 1.0.1.7563) enabling unauthenticated remote administrative takeover and arbitrary command execution, with no vendor patch available.",
+      "cves": [
+        "CVE-2026-144285"
+      ],
+      "affected": "Netis Systems MW5360 Router firmware versions through 1.0.1.7563.",
+      "fixes": [],
+      "summary": "CISA advisory ICSA-26-351-06 reports that Netis Systems MW5360 routers through firmware 1.0.1.7563 contain a hidden, undocumented function in the web management interface (CVE-2026-144285, CVSS 10.0). An unauthenticated remote attacker can gain full administrative control, execute arbitrary commands, and disrupt network connectivity. Netis Systems did not respond to CISA coordination and no fix is available.",
+      "action": "Disable WAN/internet exposure of the MW5360 web management interface immediately, isolate affected routers behind a trusted firewall or management VLAN, and plan replacement with a supported router if vendor firmware is not provided.",
+      "gaps": "No vendor patch is available because Netis Systems did not respond to CISA coordination; no active exploitation is reported in the advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144285",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "CISA",
+          "source_ids": [
+            "cisa-icsa-26-351-06",
+            "cve-2026-144285"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cisa-icsa-26-351-06",
+          "kind": "vendor_advisory",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+          "label": "CISA ICS Advisory ICSA-26-351-06 (Netis Systems MW5360)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-144285",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144285",
+          "label": "CVE-2026-144285 (CISA CNA)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "langflow-oss-dec18",
+      "product": "IBM Langflow OSS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "IBM security bulletin 7299648 patches 26 vulnerabilities (up to CVSS 8.8) in Langflow OSS 1.0.0\u20131.13.1, including AST sandbox bypass RCE (CVE-2026-132171) and automatic-login administrator authentication bypass (CVE-2026-132167).",
+      "cves": [
+        "CVE-2026-132171",
+        "CVE-2026-132167",
+        "CVE-2026-132162",
+        "CVE-2026-132160",
+        "CVE-2026-132158",
+        "CVE-2026-132168",
+        "CVE-2026-132169",
+        "CVE-2026-128863",
+        "CVE-2026-132164",
+        "CVE-2026-132163"
+      ],
+      "affected": "Langflow OSS versions 1.0.0 through 1.13.1 (Python package and Docker image).",
+      "fixes": [
+        {
+          "component": "Langflow OSS",
+          "version": "1.13.2",
+          "platform": "Python (PyPI) / Docker",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-132171",
+            "CVE-2026-132167",
+            "CVE-2026-132162",
+            "CVE-2026-132160",
+            "CVE-2026-132158",
+            "CVE-2026-132168",
+            "CVE-2026-132169",
+            "CVE-2026-128863",
+            "CVE-2026-132164",
+            "CVE-2026-132163"
+          ],
+          "source_ids": [
+            "ibm-langflow-7299648"
+          ]
+        }
+      ],
+      "summary": "IBM published security bulletin 7299648 covering 26 vulnerabilities in Langflow OSS 1.0.0 through 1.13.1, led by multiple CVSS 8.8 flaws: AST sandbox bypass code injection leading to remote code execution (CVE-2026-132171), automatic-login authentication bypass granting administrator session tokens (CVE-2026-132167), and assistant-process code execution (CVE-2026-132162). All 26 flaws are fixed in Langflow OSS 1.13.2.",
+      "action": "Back up your database, secret key, and uploaded files, then upgrade Langflow OSS to 1.13.2 (pip install --upgrade 'langflow==1.13.2' or Docker image langflowai/langflow:1.13.2). If automatic login was enabled, migrate the account to password sign-in per IBM's upgrade notes.",
+      "gaps": "No active exploitation reported; item lists the 10 highest-severity CVEs of the 26 covered in IBM bulletin 7299648.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-132171",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "IBM",
+          "source_ids": [
+            "ibm-langflow-7299648",
+            "cve-2026-132171"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ibm-langflow-7299648",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7299648",
+          "label": "IBM Security Bulletin 7299648: Langflow OSS multiple vulnerabilities (fixed in 1.13.2)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-132171",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-132171",
+          "label": "CVE-2026-132171 (IBM CNA)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kamailio-lcr-155679",
+      "product": "Kamailio SIP Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155679 (CVSS 8.7 v4.0 / 7.5 v3.1) is a remote unauthenticated stack-based buffer overflow in Kamailio's lcr module reachable via a crafted SIP Request-URI.",
+      "cves": [
+        "CVE-2026-155679"
+      ],
+      "affected": "Kamailio versions prior to 6.0.9 and 6.1.0 prior to 6.1.6 with the lcr module enabled.",
+      "fixes": [
+        {
+          "component": "Kamailio",
+          "version": "6.0.9",
+          "platform": "Linux/Unix SIP server",
+          "branch": "6.0.x",
+          "cves": [
+            "CVE-2026-155679"
+          ],
+          "source_ids": [
+            "cve-2026-155679",
+            "kamailio-pr-5076"
+          ]
+        },
+        {
+          "component": "Kamailio",
+          "version": "6.1.6",
+          "platform": "Linux/Unix SIP server",
+          "branch": "6.1.x",
+          "cves": [
+            "CVE-2026-155679"
+          ],
+          "source_ids": [
+            "cve-2026-155679",
+            "kamailio-pr-5076"
+          ]
+        }
+      ],
+      "summary": "Kamailio before 6.0.9 and 6.1.0 before 6.1.6 contains a stack-based buffer overflow in the lcr (Least Cost Routing) module's load_gws handling (CVE-2026-155679, CVSS 8.7 v4.0 / 7.5 v3.1). A remote unauthenticated attacker can send a crafted SIP request whose Request-URI user part overflows the matched_gws buffer without bounds checking.",
+      "action": "Upgrade Kamailio to 6.0.9 or 6.1.6 (or apply upstream PR #5076) on deployments using the lcr module.",
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155679",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155679"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-155679",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155679",
+          "label": "CVE-2026-155679 (Kamailio lcr stack buffer overflow)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "kamailio-pr-5076",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/kamailio/kamailio/pull/5076",
+          "label": "Kamailio PR #5076 (lcr load_gws bounds fix)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starlette-multipart-155725",
+      "product": "Starlette (Python ASGI / FastAPI)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155725 (CVSS 7.5) lets an unauthenticated remote attacker stall a Starlette or FastAPI worker's event loop for seconds to minutes with a single multipart/form-data request specifying a slow Python codec such as punycode.",
+      "cves": [
+        "CVE-2026-155725"
+      ],
+      "affected": "Starlette Python package versions >= 0.12.5 and < 1.11.0 (including FastAPI applications using affected Starlette releases).",
+      "fixes": [
+        {
+          "component": "starlette",
+          "version": "1.11.0",
+          "platform": "Python (PyPI)",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-155725"
+          ],
+          "source_ids": [
+            "starlette-ghsa-g2cf",
+            "cve-2026-155725"
+          ]
+        }
+      ],
+      "summary": "Starlette 0.12.5 through < 1.11.0 (the ASGI toolkit underlying FastAPI) passes the client-supplied Content-Type charset parameter in multipart/form-data requests directly to Python's codecs registry in MultiPartParser (CVE-2026-155725, GHSA-g2cf-gvmv-xqv6, CVSS 7.5). Selecting a quadratic-time codec such as punycode lets a single unauthenticated request block the worker event loop for seconds to minutes.",
+      "action": "Upgrade the starlette Python package to version 1.11.0 or later in all Starlette and FastAPI deployments that parse multipart form uploads.",
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155725",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "starlette-ghsa-g2cf",
+            "cve-2026-155725"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "starlette-ghsa-g2cf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Kludex/starlette/security/advisories/GHSA-g2cf-gvmv-xqv6",
+          "label": "Starlette Security Advisory GHSA-g2cf-gvmv-xqv6 (CVE-2026-155725)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-155725",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155725",
+          "label": "CVE-2026-155725 (GitHub CNA)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jetbrains-pycharm-intellij-dec18",
+      "product": "JetBrains PyCharm and IntelliJ Platform",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "JetBrains disclosed CVE-2026-152703 (CVSS 7.1 arbitrary file read via untrusted Jupyter notebooks in PyCharm) and CVE-2026-152693 (CVSS 7.0 arbitrary file write via backend IDE archive installation in IntelliJ Platform 2026.3.1).",
+      "cves": [
+        "CVE-2026-152703",
+        "CVE-2026-152693"
+      ],
+      "affected": "JetBrains PyCharm before 2026.3.2, 2026.2.7, 2026.1.5.3, 2025.3.6.4, and 2025.2.6.5; JetBrains IntelliJ Platform 2026.3.1 (before 2026.3.2).",
+      "fixes": [
+        {
+          "component": "JetBrains PyCharm",
+          "version": "2026.3.2",
+          "platform": "macOS / Windows / Linux",
+          "branch": "2026.3.x",
+          "cves": [
+            "CVE-2026-152703"
+          ],
+          "source_ids": [
+            "cve-2026-152703",
+            "jetbrains-issues-fixed"
+          ]
+        },
+        {
+          "component": "JetBrains PyCharm",
+          "version": "2026.2.7",
+          "platform": "macOS / Windows / Linux",
+          "branch": "2026.2.x",
+          "cves": [
+            "CVE-2026-152703"
+          ],
+          "source_ids": [
+            "cve-2026-152703"
+          ]
+        },
+        {
+          "component": "JetBrains IntelliJ Platform",
+          "version": "2026.3.2",
+          "platform": "macOS / Windows / Linux",
+          "branch": "2026.3.x",
+          "cves": [
+            "CVE-2026-152693"
+          ],
+          "source_ids": [
+            "cve-2026-152693",
+            "jetbrains-issues-fixed"
+          ]
+        }
+      ],
+      "summary": "JetBrains published two IDE security fixes on December 18: CVE-2026-152703 (CVSS 7.1) allows arbitrary file read in PyCharm via untrusted Jupyter notebooks, and CVE-2026-152693 (CVSS 7.0) allows arbitrary file write in IntelliJ Platform 2026.3.1 via backend IDE archive installation. Both are patched in 2026.3.2 (and PyCharm maintenance releases 2026.2.7, 2026.1.5.3, 2025.3.6.4, and 2025.2.6.5).",
+      "action": "Update JetBrains PyCharm and IntelliJ-based IDEs to 2026.3.2 (or the patched PyCharm maintenance branch: 2026.2.7, 2026.1.5.3, 2025.3.6.4, or 2025.2.6.5) via JetBrains Toolbox or IDE updates.",
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152703",
+          "score": 7.1,
+          "version": "3.1",
+          "authority": "JetBrains",
+          "source_ids": [
+            "cve-2026-152703"
+          ]
+        },
+        {
+          "cve": "CVE-2026-152693",
+          "score": 7.0,
+          "version": "3.1",
+          "authority": "JetBrains",
+          "source_ids": [
+            "cve-2026-152693"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-152703",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152703",
+          "label": "CVE-2026-152703 (JetBrains CNA \u2014 PyCharm arbitrary file read)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-152693",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152693",
+          "label": "CVE-2026-152693 (JetBrains CNA \u2014 IntelliJ Platform arbitrary file write)",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "jetbrains-issues-fixed",
+          "kind": "vendor_advisory",
+          "url": "https://www.jetbrains.com/privacy-security/issues-fixed/",
+          "label": "JetBrains Privacy & Security: Issues Fixed",
+          "checked_at": "2026-12-18T18:28:32Z",
+          "supports": [
+            "fixes"
           ]
         }
       ]

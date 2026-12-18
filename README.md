@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 8:29 AM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 10:28 AM PST.
 
 ### Early signals: not yet verified
 
@@ -22,7 +22,8 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 8:29 AM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[Netis Systems MW5360 Router](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-netis-mw5360-144285) — Act soon / Mitigate:** Disable WAN/internet exposure of the MW5360 web management interface immediately, isolate affected routers behind a trusted firewall or management VLAN, and plan replacement with a supported router if vendor firmware is not provided.
+- **[JetBrains PyCharm and IntelliJ Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-jetbrains-pycharm-intellij-dec18) — Act soon / Update:** Update JetBrains PyCharm and IntelliJ-based IDEs to 2026.3.2 (or the patched PyCharm maintenance branch: 2026.2.7, 2026.1.5.3, 2025.3.6.4, or 2025.2.6.5) via JetBrains Toolbox or IDE updates.
 
 ### For app and server owners
 
@@ -48,6 +49,11 @@ No items for this audience in this edition.
 - **[XWiki Blog Application](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-xwiki-blog-155698) — Act soon / Update:** If the XWiki Blog Application is installed, upgrade it to version 9.15.10 or later.
 - **[Red Hat eBPF Manager Operator (bpfman)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-redhat-bpfman-154903) — Act soon / Mitigate:** If you run the Red Hat eBPF Manager Operator (Tech Preview) in multi-tenant OpenShift/Kubernetes clusters, apply the RBAC mitigation in Red Hat Security Bulletin RHSB-2026-022 and KB 7151383 immediately.
 - **[IBM WebSphere Application Server](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-ibm-websphere-137661) — Act soon / Update:** Apply the Interim Fix for APAR DT508542 (including its manual instructions) on WebSphere Application Server 8.5 and 9.0, or plan for Fix Pack 8.5.5.32 / 9.0.5.30 when released (targeted 1Q2027).
+- **[Myddleware](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-myddleware-129697) — Act soon / Update:** Upgrade Myddleware to version 4.3.1-6 or later as soon as possible, restrict web-interface exposure to trusted networks, and audit user accounts for unauthorized ROLE\_SUPER\_ADMIN entries.
+- **[Netis Systems MW5360 Router](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-netis-mw5360-144285) — Act soon / Mitigate:** Disable WAN/internet exposure of the MW5360 web management interface immediately, isolate affected routers behind a trusted firewall or management VLAN, and plan replacement with a supported router if vendor firmware is not provided.
+- **[IBM Langflow OSS](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-langflow-oss-dec18) — Act soon / Update:** Back up your database, secret key, and uploaded files, then upgrade Langflow OSS to 1.13.2 (pip install --upgrade 'langflow==1.13.2' or Docker image langflowai/langflow:1.13.2). If automatic login was enabled, migrate the account to password sign-in per IBM's upgrade notes.
+- **[Kamailio SIP Server](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-kamailio-lcr-155679) — Act soon / Update:** Upgrade Kamailio to 6.0.9 or 6.1.6 (or apply upstream PR #5076) on deployments using the lcr module.
+- **[Starlette (Python ASGI / FastAPI)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-starlette-multipart-155725) — Act soon / Update:** Upgrade the starlette Python package to version 1.11.0 or later in all Starlette and FastAPI deployments that parse multipart form uploads.
 - **[phpxmlrpc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-phpxmlrpc-155645) — Monitor / Update:** Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.
 
 <!-- END GENERATED EDITION -->
