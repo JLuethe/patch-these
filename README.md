@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 12:26 AM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 2:25 AM PST.
 
 ### Early signals: not yet verified
 
@@ -29,6 +29,10 @@ No items for this audience in this edition.
 - **[Istio service mesh (istiod, ztunnel)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-istio) — Act soon / Update:** Upgrade Istio to 1.32.2, 1.31.6 or 1.30.10.
 - **[AWS SageMaker Python SDK (sagemaker)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-aws-sagemaker-python-sdk-149929) — Act soon / Update:** Upgrade the sagemaker Python package to 3.22.1 or later, and confirm that your AWS account owns the default SageMaker S3 bucket in every region you use.
 - **[Valkey](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-valkey-lua-debugger-125943) — Act soon / Update:** Upgrade Valkey to 9.2.2 (on the 9.2 branch) or 9.1.5 (on the 9.1 branch), and restrict SCRIPT DEBUG access via ACLs if you cannot patch immediately.
+- **[LiteLLM Proxy](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-litellm-proxy-dec18) — Act soon / Update:** Upgrade LiteLLM Proxy to 1.114.1, 1.113.7, 1.112.9, or 1.108.33 (or later) and rotate exposed proxy credentials and virtual keys if the proxy was reachable by untrusted callers.
+- **[Apache Traffic Server](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-apache-traffic-server-150543) — Act soon / Update:** Upgrade Apache Traffic Server 9.x deployments to 9.2.17 or later, and 10.1.x/10.2.x deployments to 10.2.2 or later.
+- **[@remix-run/data-table (Remix)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-remix-data-table-154719) — Act soon / Update:** Upgrade @remix-run/data-table to 1.1.0 or later (or upgrade remix to 3.3.0 or update your lockfile so @remix-run/data-table resolves to 1.1.0+).
+- **[WordPress Ultra Addons for Contact Form 7 Pro (HustleWP)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-ultra-addons-cf7-pro-152461) — Act soon / Mitigate:** Disable or remove Ultra Addons for Contact Form 7 Pro until an official patch is released, or enforce strict WAF/virtual-patching rules blocking unauthorized file uploads and monitor web roots for unexpected PHP files.
 
 <!-- END GENERATED EDITION -->
 

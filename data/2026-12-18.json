@@ -4,8 +4,19 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T08:26:05Z",
-  "corrections": [],
+  "updated_at": "2026-12-18T10:25:15Z",
+  "corrections": [
+    {
+      "at": "2026-12-18T10:25:15Z",
+      "summary": "Added 4 verified Act soon items: LiteLLM Proxy (5 Dec 18 advisories up to CVSS 9.9), Apache Traffic Server 9.2.17/10.2.2 (39 CVEs including CVSS 10.0 CVE-2026-150577 and CVE-2026-150543), @remix-run/data-table SQL injection (CVE-2026-154719), and WordPress Ultra Addons for Contact Form 7 Pro unpatched CVSS 10.0 file upload (CVE-2026-152461).",
+      "item_ids": [
+        "litellm-proxy-dec18",
+        "apache-traffic-server-150543",
+        "remix-data-table-154719",
+        "ultra-addons-cf7-pro-152461"
+      ]
+    }
+  ],
   "featured_item_ids": [
     "xwiki-platform-children-rce-152762",
     "istio",
@@ -458,6 +469,484 @@
           "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-wf58-8gqv-r8gc",
           "label": "Valkey Security Advisory GHSA-wf58-8gqv-r8gc",
           "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "litellm-proxy-dec18",
+      "product": "LiteLLM Proxy",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Five newly published advisories include CVSS 9.9 credential theft via mixed-case Content-Type headers, CVSS 9.8 unauthenticated proxy_admin takeover, and guardrail sandbox escape.",
+      "cves": [],
+      "affected": "LiteLLM Proxy versions before 1.108.33, 1.109.0 through 1.112.8, 1.113.0 through 1.113.6, and 1.114.0 (GHSA-pr9m-xfj5-j534 affects versions before 1.108.21 and 1.109.0 through 1.111.0).",
+      "fixes": [
+        {
+          "component": "LiteLLM Proxy (1.114.x)",
+          "version": "1.114.1",
+          "platform": null,
+          "branch": "1.114.x",
+          "cves": [],
+          "source_ids": [
+            "litellm-ghsa-6g5v",
+            "litellm-ghsa-w3rf",
+            "litellm-ghsa-9wxp",
+            "litellm-ghsa-p8hg"
+          ]
+        },
+        {
+          "component": "LiteLLM Proxy (1.113.x)",
+          "version": "1.113.7",
+          "platform": null,
+          "branch": "1.113.x",
+          "cves": [],
+          "source_ids": [
+            "litellm-ghsa-6g5v",
+            "litellm-ghsa-w3rf",
+            "litellm-ghsa-9wxp",
+            "litellm-ghsa-p8hg"
+          ]
+        },
+        {
+          "component": "LiteLLM Proxy (1.109–1.112.x)",
+          "version": "1.112.9",
+          "platform": null,
+          "branch": "1.112.x",
+          "cves": [],
+          "source_ids": [
+            "litellm-ghsa-6g5v",
+            "litellm-ghsa-w3rf",
+            "litellm-ghsa-pr9m",
+            "litellm-ghsa-9wxp",
+            "litellm-ghsa-p8hg"
+          ]
+        },
+        {
+          "component": "LiteLLM Proxy (1.108.x)",
+          "version": "1.108.33",
+          "platform": null,
+          "branch": "1.108.x",
+          "cves": [],
+          "source_ids": [
+            "litellm-ghsa-6g5v",
+            "litellm-ghsa-w3rf",
+            "litellm-ghsa-pr9m",
+            "litellm-ghsa-9wxp",
+            "litellm-ghsa-p8hg"
+          ]
+        }
+      ],
+      "summary": "BerriAI published five security advisories for LiteLLM Proxy on December 18, 2026: GHSA-6g5v-v6mm-qqfv (Critical, CVSS 9.9), where a mixed-case form Content-Type header lets any virtual key bypass request body checks and read proxy credentials; GHSA-pr9m-xfj5-j534 (Critical, CVSS 9.8), enabling unauthenticated proxy_admin takeover via failed-authentication spend-log query injection; GHSA-w3rf-r5cc-8jcg (High, CVSS 8.8), combining authenticated spend-log query injection to proxy_admin with a custom_code guardrail sandbox escape to the container; GHSA-9wxp-g93x-vmcv (High, CVSS 8.2), allowing unauthenticated spend-ledger injection; and GHSA-p8hg-wgxh-3m7x (High, CVSS 7.5), allowing unauthenticated SSRF to internal hosts via MCP OAuth discovery documents.",
+      "action": "Upgrade LiteLLM Proxy to 1.114.1, 1.113.7, 1.112.9, or 1.108.33 (or later) and rotate exposed proxy credentials and virtual keys if the proxy was reachable by untrusted callers.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "litellm-ghsa-6g5v"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+        "original_published_at": "2026-12-18T07:16:00Z",
+        "first_seen_at": "2026-12-18T10:18:56Z",
+        "detected_via": "x:auth"
+      },
+      "sources": [
+        {
+          "id": "litellm-ghsa-6g5v",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+          "label": "LiteLLM Advisory GHSA-6g5v-v6mm-qqfv (CVSS 9.9 credential theft)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "litellm-ghsa-pr9m",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+          "label": "LiteLLM Advisory GHSA-pr9m-xfj5-j534 (CVSS 9.8 unauthenticated proxy_admin takeover)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "litellm-ghsa-w3rf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
+          "label": "LiteLLM Advisory GHSA-w3rf-r5cc-8jcg (CVSS 8.8 spend-log injection & sandbox escape)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "litellm-ghsa-9wxp",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv",
+          "label": "LiteLLM Advisory GHSA-9wxp-g93x-vmcv (CVSS 8.2 spend-ledger injection)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "litellm-ghsa-p8hg",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x",
+          "label": "LiteLLM Advisory GHSA-p8hg-wgxh-3m7x (CVSS 7.5 MCP OAuth SSRF)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "litellm-social",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2133851790059729332",
+          "label": "UpwindMDR on X: Five LiteLLM Proxy vulnerabilities",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-traffic-server-150543",
+      "product": "Apache Traffic Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Apache Traffic Server 9.2.17 and 10.2.2 fix 39 vulnerabilities including CVSS 10.0 request smuggling (CVE-2026-150577), CVSS 10.0 remap ACL fail-open (CVE-2026-150543), and CVSS 9.3 header hash-collision smuggling (CVE-2026-150536).",
+      "cves": [
+        "CVE-2026-150577",
+        "CVE-2026-150543",
+        "CVE-2026-150536",
+        "CVE-2026-150534"
+      ],
+      "affected": "Apache Traffic Server 9.0.0 through 9.2.16, 10.0.0 through 10.1.5, and 10.2.0 through 10.2.1.",
+      "fixes": [
+        {
+          "component": "Apache Traffic Server (10.x)",
+          "version": "10.2.2",
+          "platform": null,
+          "branch": "10.x",
+          "cves": [
+            "CVE-2026-150577",
+            "CVE-2026-150543",
+            "CVE-2026-150536",
+            "CVE-2026-150534"
+          ],
+          "source_ids": [
+            "ats-announce",
+            "ats-cve-150577",
+            "ats-cve-150543",
+            "ats-cve-150536"
+          ]
+        },
+        {
+          "component": "Apache Traffic Server (9.x)",
+          "version": "9.2.17",
+          "platform": null,
+          "branch": "9.x",
+          "cves": [
+            "CVE-2026-150577",
+            "CVE-2026-150536",
+            "CVE-2026-150534"
+          ],
+          "source_ids": [
+            "ats-announce",
+            "ats-cve-150577",
+            "ats-cve-150536"
+          ]
+        }
+      ],
+      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0–10.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
+      "action": "Upgrade Apache Traffic Server 9.x deployments to 9.2.17 or later, and 10.1.x/10.2.x deployments to 10.2.2 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ats-announce"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3",
+        "original_published_at": "2026-12-16T00:06:34Z",
+        "first_seen_at": "2026-12-18T10:20:42Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "ats-announce",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3",
+          "label": "Apache Traffic Server security announcement (39 CVEs fixed in 9.2.17 and 10.2.2)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "ats-cve-150577",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150577",
+          "label": "CVE-2026-150577 (Duplicated Transfer-Encoding: chunked request smuggling)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ats-cve-150543",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150543",
+          "label": "CVE-2026-150543 (Remap ACL fail-open with PLUGIN subject)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ats-cve-150536",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150536",
+          "label": "CVE-2026-150536 (Header FNV-1a hash-collision request smuggling)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ats-social",
+          "kind": "social_report",
+          "url": "https://x.com/superdoccimo/status/2133861611056038263",
+          "label": "superdoccimo on X: Apache Traffic Server 39 CVEs summary",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remix-data-table-154719",
+      "product": "@remix-run/data-table (Remix)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical SQL injection (CVSS 3.1 9.8 / CVSS 4.0 9.3, GHSA-2q5r-7ggr-9fwf) lets unauthenticated attackers inject raw SQL via crafted JSON request bodies interpolated into the sql template tag.",
+      "cves": [
+        "CVE-2026-154719"
+      ],
+      "affected": "@remix-run/data-table versions before 1.1.0 (and remix 3.x releases resolving to @remix-run/data-table < 1.1.0).",
+      "fixes": [
+        {
+          "component": "@remix-run/data-table (npm)",
+          "version": "1.1.0",
+          "platform": null,
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-154719"
+          ],
+          "source_ids": [
+            "remix-ghsa",
+            "remix-cve-154719"
+          ]
+        },
+        {
+          "component": "remix (npm)",
+          "version": "3.3.0",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-154719"
+          ],
+          "source_ids": [
+            "remix-ghsa"
+          ]
+        }
+      ],
+      "summary": "@remix-run/data-table before 1.1.0 contains a critical SQL injection vulnerability (CVE-2026-154719, GHSA-2q5r-7ggr-9fwf; CVSS 3.1 9.8 per VulnCheck, 9.1 per GitHub advisory). The sql tagged-template helper treats any interpolated object containing text and values properties as a trusted SQL fragment, allowing an attacker sending a crafted JSON request body to read, modify, or delete data accessible to the application's database account. Plain strings and numbers from form submissions or query strings are not affected.",
+      "action": "Upgrade @remix-run/data-table to 1.1.0 or later (or upgrade remix to 3.3.0 or update your lockfile so @remix-run/data-table resolves to 1.1.0+).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "remix-ghsa"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/remix-run/remix/security/advisories/GHSA-2q5r-7ggr-9fwf",
+        "original_published_at": "2026-12-17T01:25:29Z",
+        "first_seen_at": "2026-12-18T10:14:17Z",
+        "detected_via": "bluesky"
+      },
+      "sources": [
+        {
+          "id": "remix-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/remix-run/remix/security/advisories/GHSA-2q5r-7ggr-9fwf",
+          "label": "Remix Security Advisory GHSA-2q5r-7ggr-9fwf",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "remix-cve-154719",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154719",
+          "label": "CVE-2026-154719 (@remix-run/data-table SQL injection)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "remix-social",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/stackwatch.de/post/3n4wlx3bsoc23",
+          "label": "stackwatch.de on Bluesky: CVE-2026-154719 in @remix-run/data-table",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultra-addons-cf7-pro-152461",
+      "product": "WordPress Ultra Addons for Contact Form 7 Pro (HustleWP)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unauthenticated CVSS 10.0 arbitrary file upload allowing web shell deployment in all versions through 1.8.25, with no official vendor patch available yet.",
+      "cves": [
+        "CVE-2026-152461"
+      ],
+      "affected": "Ultra Addons for Contact Form 7 Pro (ultimate-addons-for-contact-form-7-pro) versions 1.8.25 and earlier.",
+      "fixes": [],
+      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types—including a web shell—to take over the web server. No official vendor patch is available as of December 18, 2026.",
+      "action": "Disable or remove Ultra Addons for Contact Form 7 Pro until an official patch is released, or enforce strict WAF/virtual-patching rules blocking unauthorized file uploads and monitor web roots for unexpected PHP files.",
+      "gaps": "No official vendor patch is available yet; no confirmed in-the-wild exploitation is reported in the Patchstack advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cf7-patchstack"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://patchstack.com/database/wordpress/plugin/ultimate-addons-for-contact-form-7-pro/vulnerability/wordpress-ultra-addons-for-contact-form-7-pro-plugin-1-8-25-arbitrary-file-upload-vulnerability?_s_id=cve",
+        "original_published_at": "2026-12-18T08:00:19Z",
+        "first_seen_at": "2026-12-18T10:14:17Z",
+        "detected_via": "mastodon"
+      },
+      "sources": [
+        {
+          "id": "cf7-patchstack",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/ultimate-addons-for-contact-form-7-pro/vulnerability/wordpress-ultra-addons-for-contact-form-7-pro-plugin-1-8-25-arbitrary-file-upload-vulnerability?_s_id=cve",
+          "label": "Patchstack Advisory: Ultra Addons for Contact Form 7 Pro <= 1.8.25 Arbitrary File Upload",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cf7-cve-152461",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152461",
+          "label": "CVE-2026-152461 (Ultra Addons for Contact Form 7 Pro)",
+          "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cf7-social",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117806493612499119",
+          "label": "offseq on Mastodon: CVE-2026-152461 in Ultra Addons for Contact Form 7 Pro",
+          "checked_at": "2026-12-18T10:25:15Z",
           "supports": [
             "discovery"
           ]
