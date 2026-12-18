@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 2:25 AM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 4:23 AM PST.
 
 ### Early signals: not yet verified
 
@@ -33,6 +33,8 @@ No items for this audience in this edition.
 - **[Apache Traffic Server](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-apache-traffic-server-150543) — Act soon / Update:** Upgrade Apache Traffic Server 9.x deployments to 9.2.17 or later, and 10.1.x/10.2.x deployments to 10.2.2 or later.
 - **[@remix-run/data-table (Remix)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-remix-data-table-154719) — Act soon / Update:** Upgrade @remix-run/data-table to 1.1.0 or later (or upgrade remix to 3.3.0 or update your lockfile so @remix-run/data-table resolves to 1.1.0+).
 - **[WordPress Ultra Addons for Contact Form 7 Pro (HustleWP)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-ultra-addons-cf7-pro-152461) — Act soon / Mitigate:** Disable or remove Ultra Addons for Contact Form 7 Pro until an official patch is released, or enforce strict WAF/virtual-patching rules blocking unauthorized file uploads and monitor web roots for unexpected PHP files.
+- **[HAProxy (Community Edition, Enterprise, ALOHA, Kubernetes Ingress Controller, Unified Gateway)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-haproxy-dec2026-dos) — Act soon / Update:** Update internet-facing HAProxy instances first to the fixed release for your branch (Community Edition 3.2.29, 3.3.20, 3.4.10, or 3.5.1; Enterprise and ALOHA fixed builds; or latest Kubernetes Ingress Controller/Unified Gateway). If you cannot update immediately, remove h2 from alpn bind lines on exposed frontends (and switch untrusted HTTP/2 backends to HTTP/1.1) and remove quic4@/quic6@ bind lines.
+- **[Zimbra Collaboration Suite (ZCS)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-zimbra-rapid7-lpe-50056) — Act soon / Mitigate:** Ensure Zimbra Collaboration Suite is updated to at least 10.1.23 to close the upstream XSS and document-service RCE entry points that can chain into these local escalations, restrict administrative/webmail exposure, audit and monitor root/sudo activity from the zimbra user (including zmmailboxdmgr, Postfix, zmstat-fd, and zmunbound), and watch Zimbra releases for complete patches.
 
 <!-- END GENERATED EDITION -->
 

@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T10:25:15Z",
+  "updated_at": "2026-12-18T12:23:04Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -14,6 +14,14 @@
         "apache-traffic-server-150543",
         "remix-data-table-154719",
         "ultra-addons-cf7-pro-152461"
+      ]
+    },
+    {
+      "at": "2026-12-18T12:23:04Z",
+      "summary": "Added 2 verified Act soon items: HAProxy December 2026 HTTP/2 and HTTP/3 (QUIC) remote DoS security bulletin, and Zimbra Collaboration Suite Rapid7 Part 4 root local privilege-escalation flaws (CVE-2026-50056, CVE-2026-50057, CVE-2026-93645, CVE-2026-93640) persisting after 10.1.23.",
+      "item_ids": [
+        "haproxy-dec2026-dos",
+        "zimbra-rapid7-lpe-50056"
       ]
     }
   ],
@@ -947,6 +955,174 @@
           "url": "https://infosec.exchange/@offseq/117806493612499119",
           "label": "offseq on Mastodon: CVE-2026-152461 in Ultra Addons for Contact Form 7 Pro",
           "checked_at": "2026-12-18T10:25:15Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haproxy-dec2026-dos",
+      "product": "HAProxy (Community Edition, Enterprise, ALOHA, Kubernetes Ingress Controller, Unified Gateway)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two unauthenticated remote DoS flaws (CVSS 7.5) in HTTP/2 and HTTP/3 (QUIC) crash the entire HAProxy process from a single connection; official fixes are available.",
+      "cves": [],
+      "affected": "HAProxy Community Edition 3.2–3.5 (HTTP/3 QUIC) and 3.4–3.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
+      "fixes": [
+        {
+          "component": "HAProxy Community Edition",
+          "platform": "all",
+          "branch": "3.2 / 3.3 / 3.4 / 3.5",
+          "version": "3.2.29, 3.3.20, 3.4.10, 3.5.1",
+          "cves": [],
+          "source_ids": [
+            "haproxy-dec2026-bulletin"
+          ]
+        },
+        {
+          "component": "HAProxy Enterprise",
+          "platform": "all",
+          "branch": "3.2r1 / 3.3r1 / 3.4r1",
+          "version": "hapee-3.2r1-lb-1.0.0-380.1640, hapee-3.3r1-lb-1.0.0-379.1436, hapee-3.4r1-lb-1.0.0-383.996",
+          "cves": [],
+          "source_ids": [
+            "haproxy-dec2026-bulletin"
+          ]
+        },
+        {
+          "component": "HAProxy ALOHA",
+          "platform": "all",
+          "branch": "17.5 / 18.0 / 18.5",
+          "version": "17.5.42, 18.0.21, 18.5.6",
+          "cves": [],
+          "source_ids": [
+            "haproxy-dec2026-bulletin"
+          ]
+        }
+      ],
+      "summary": "On December 17, 2026, HAProxy Technologies published a security bulletin for two remote, unauthenticated denial-of-service vulnerabilities (both CVSS 3.1 7.5 High, CWE-617; CVE IDs pending in the vendor bulletin). Crafted HTTP/2 HEADERS frames on a stream in an error state, or crafted HTTP/3 over QUIC stream resets on instances with QUIC listeners, trip an internal assertion that stops the entire HAProxy process and drops every active connection. Neither flaw exposes data or allows code execution, and fixed releases are available across Community Edition, Enterprise, ALOHA, and Kubernetes products.",
+      "action": "Update internet-facing HAProxy instances first to the fixed release for your branch (Community Edition 3.2.29, 3.3.20, 3.4.10, or 3.5.1; Enterprise and ALOHA fixed builds; or latest Kubernetes Ingress Controller/Unified Gateway). If you cannot update immediately, remove h2 from alpn bind lines on exposed frontends (and switch untrusted HTTP/2 backends to HTTP/1.1) and remove quic4@/quic6@ bind lines.",
+      "gaps": "CVE identifiers are listed as pending in HAProxy's December 17 bulletin; no in-the-wild exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "haproxy-dec2026-bulletin"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.haproxy.com/blog/december-2026-cve-security-bulletin",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-18T12:18:24.773Z",
+        "detected_via": "x"
+      },
+      "sources": [
+        {
+          "id": "haproxy-dec2026-bulletin",
+          "kind": "vendor_advisory",
+          "url": "https://www.haproxy.com/blog/december-2026-cve-security-bulletin",
+          "label": "HAProxy Technologies: December 2026 - CVE Security Bulletin",
+          "checked_at": "2026-12-18T12:23:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery",
+            "fixes"
+          ]
+        },
+        {
+          "id": "haproxy-social-x",
+          "kind": "social_report",
+          "url": "https://x.com/superdoccimo/status/2133876108915257443",
+          "label": "superdoccimo on X: HAProxy HTTP/2 and HTTP/3 DoS bulletin",
+          "checked_at": "2026-12-18T12:23:04Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zimbra-rapid7-lpe-50056",
+      "product": "Zimbra Collaboration Suite (ZCS)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Four zimbra-to-root local privilege-escalation flaws (CVSS 7.8) with public PoCs persist after ZCS 10.1.23 (three unpatched, one partially fixed) and can chain with prior XSS/RCE flaws.",
+      "cves": [
+        "CVE-2026-50056",
+        "CVE-2026-50057",
+        "CVE-2026-93645",
+        "CVE-2026-93640"
+      ],
+      "affected": "Zimbra Collaboration Suite (ZCS) through 10.1.23 (tested by Rapid7 on 10.1.16, 10.1.21, 10.1.22, and 10.1.23 Network Edition).",
+      "fixes": [],
+      "summary": "On December 17, 2026, Rapid7 disclosed four local privilege-escalation vulnerabilities (all CVSS 7.8 High) in Zimbra Collaboration Suite that allow the Unix zimbra service account to escalate to root via passwordless sudo maintenance wrappers: unrestricted Postfix administration (CVE-2026-50057), JVM argument injection in zmmailboxdmgr (CVE-2026-50056), shell injection in statistics-log rotation (CVE-2026-93645), and root file access through zmunbound (CVE-2026-93640). Three have no public fix as of ZCS 10.1.23 and CVE-2026-93640 is only partially fixed. Public proof-of-concept details exist, and Rapid7 demonstrated chaining them with earlier webmail XSS and document-service RCE flaws.",
+      "action": "Ensure Zimbra Collaboration Suite is updated to at least 10.1.23 to close the upstream XSS and document-service RCE entry points that can chain into these local escalations, restrict administrative/webmail exposure, audit and monitor root/sudo activity from the zimbra user (including zmmailboxdmgr, Postfix, zmstat-fd, and zmunbound), and watch Zimbra releases for complete patches.",
+      "gaps": "Three of the four LPE flaws have no public vendor patch as of ZCS 10.1.23; no confirmed in-the-wild exploitation is reported by Rapid7.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "zimbra-rapid7-part4"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4/",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-18T12:17:36.888Z",
+        "detected_via": "x"
+      },
+      "sources": [
+        {
+          "id": "zimbra-rapid7-part4",
+          "kind": "researcher_report",
+          "url": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4/",
+          "label": "Rapid7: Four Roads to Root: Local Privilege Escalation in Zimbra (Part 4)",
+          "checked_at": "2026-12-18T12:23:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "zimbra-cve-50056",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-50056",
+          "label": "CVE-2026-50056 (Zimbra Collaboration Suite zmmailboxdmgr LPE)",
+          "checked_at": "2026-12-18T12:23:04Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "zimbra-social-x",
+          "kind": "social_report",
+          "url": "https://x.com/ptdbugs/status/2133871276879925497",
+          "label": "ptdbugs on X: public PoC discovered for Zimbra CVE-2026-50056",
+          "checked_at": "2026-12-18T12:23:04Z",
           "supports": [
             "discovery"
           ]
