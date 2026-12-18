@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T20:37:59Z",
+  "updated_at": "2026-12-18T22:24:53Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -80,6 +80,20 @@
       "item_ids": [
         "mitel-micollab-mivb-svi-misa-2026-0015",
         "acronis-backup-cpanel-plugin"
+      ]
+    },
+    {
+      "at": "2026-12-18T22:24:53Z",
+      "summary": "2 PM PT social scan: added 7 verified items (HPE iLO 5/6/7 CVE-2026-155706/155711, llama.cpp ggml-rpc-server CVE-2026-155920, Agenta CVE-2026-155908, AWS Lambda Deploy GitHub Action CVE-2026-155687/155688, IBM Netezza Appliance CVE-2026-128891, XStream CVE-2026-154293, HestiaCP CVE-2026-154143) and 1 early signal (1Password Chromium extension side-channel autofill leak).",
+      "item_ids": [
+        "hpe-ilo-155706",
+        "llama-cpp-rpc",
+        "agenta-admin-auth-155908",
+        "aws-lambda-deploy-155687-155688",
+        "ibm-netezza-128891",
+        "xstream-recordconverter-154293",
+        "hestiacp-proxy-cmdi-154143",
+        "1password"
       ]
     }
   ],
@@ -165,7 +179,7 @@
       ],
       "affected": "Per VulDB CVE records: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
       "fixes": [],
-      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17\u201318, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
+      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17–18, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
       "action": "If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
       "gaps": "DrayTek has not yet published a vendor security advisory confirming these CVEs or the 1.5.1.7 fix.",
       "exploitation": {
@@ -439,7 +453,7 @@
         },
         {
           "cve": "CVE-2026-146888",
-          "score": 9.0,
+          "score": 9,
           "version": "3.1",
           "authority": "Mitel",
           "source_ids": [
@@ -1120,7 +1134,7 @@
           ]
         },
         {
-          "component": "LiteLLM Proxy (1.109\u20131.112.x)",
+          "component": "LiteLLM Proxy (1.109–1.112.x)",
           "version": "1.112.9",
           "platform": null,
           "branch": "1.112.x",
@@ -1297,7 +1311,7 @@
           ]
         }
       ],
-      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0\u201310.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
+      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0–10.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
       "action": "Upgrade Apache Traffic Server 9.x deployments to 9.2.17 or later, and 10.1.x/10.2.x deployments to 10.2.2 or later.",
       "exploitation": {
         "status": "unknown",
@@ -1499,7 +1513,7 @@
       ],
       "affected": "Ultra Addons for Contact Form 7 Pro (ultimate-addons-for-contact-form-7-pro) versions 1.8.25 and earlier.",
       "fixes": [],
-      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types\u2014including a web shell\u2014to take over the web server. No official vendor patch is available as of December 18, 2026.",
+      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types—including a web shell—to take over the web server. No official vendor patch is available as of December 18, 2026.",
       "action": "Disable or remove Ultra Addons for Contact Form 7 Pro until an official patch is released, or enforce strict WAF/virtual-patching rules blocking unauthorized file uploads and monitor web roots for unexpected PHP files.",
       "gaps": "No official vendor patch is available yet; no confirmed in-the-wild exploitation is reported in the Patchstack advisory.",
       "exploitation": {
@@ -1569,7 +1583,7 @@
       "fix_status": "available",
       "priority_reason": "Two unauthenticated remote DoS flaws (CVSS 7.5) in HTTP/2 and HTTP/3 (QUIC) crash the entire HAProxy process from a single connection; official fixes are available.",
       "cves": [],
-      "affected": "HAProxy Community Edition 3.2\u20133.5 (HTTP/3 QUIC) and 3.4\u20133.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
+      "affected": "HAProxy Community Edition 3.2–3.5 (HTTP/3 QUIC) and 3.4–3.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
       "fixes": [
         {
           "component": "HAProxy Community Edition",
@@ -2946,7 +2960,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-144285",
-          "score": 10.0,
+          "score": 10,
           "version": "3.1",
           "authority": "CISA",
           "source_ids": [
@@ -2994,7 +3008,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "IBM security bulletin 7299648 patches 26 vulnerabilities (up to CVSS 8.8) in Langflow OSS 1.0.0\u20131.13.1, including AST sandbox bypass RCE (CVE-2026-132171) and automatic-login administrator authentication bypass (CVE-2026-132167).",
+      "priority_reason": "IBM security bulletin 7299648 patches 26 vulnerabilities (up to CVSS 8.8) in Langflow OSS 1.0.0–1.13.1, including AST sandbox bypass RCE (CVE-2026-132171) and automatic-login administrator authentication bypass (CVE-2026-132167).",
       "cves": [
         "CVE-2026-132171",
         "CVE-2026-132167",
@@ -3328,7 +3342,7 @@
         },
         {
           "cve": "CVE-2026-152693",
-          "score": 7.0,
+          "score": 7,
           "version": "3.1",
           "authority": "JetBrains",
           "source_ids": [
@@ -3342,7 +3356,7 @@
           "id": "cve-2026-152703",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-152703",
-          "label": "CVE-2026-152703 (JetBrains CNA \u2014 PyCharm arbitrary file read)",
+          "label": "CVE-2026-152703 (JetBrains CNA — PyCharm arbitrary file read)",
           "checked_at": "2026-12-18T18:28:32Z",
           "supports": [
             "summary",
@@ -3357,7 +3371,7 @@
           "id": "cve-2026-152693",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-152693",
-          "label": "CVE-2026-152693 (JetBrains CNA \u2014 IntelliJ Platform arbitrary file write)",
+          "label": "CVE-2026-152693 (JetBrains CNA — IntelliJ Platform arbitrary file write)",
           "checked_at": "2026-12-18T18:28:32Z",
           "supports": [
             "summary",
@@ -3764,6 +3778,708 @@
             "action",
             "priority_reason",
             "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hpe-ilo-155706",
+      "product": "HPE Integrated Lights-Out (iLO 5, 6, 7)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155706 (CVSS 9.0) allows unauthenticated remote access to authentication-related information over IPMI-over-LAN on HPE iLO 5, 6, and 7 server management controllers, alongside 12 additional iLO 7 flaws including code execution (HPESBHF05210, HPESBHF05205).",
+      "cves": [
+        "CVE-2026-155706",
+        "CVE-2026-155711"
+      ],
+      "affected": "HPE iLO 7 versions 1.19.00 through 1.25.02 (prior to v1.27); HPE iLO 6 versions 1.10 through prior to v1.79; HPE iLO 5 for Gen10 servers versions 1.35 through prior to v3.22.",
+      "fixes": [
+        {
+          "component": "HPE iLO 7",
+          "version": "1.27",
+          "platform": "HPE ProLiant / iLO 7 Firmware",
+          "branch": "iLO 7",
+          "cves": [
+            "CVE-2026-155706",
+            "CVE-2026-155711"
+          ],
+          "source_ids": [
+            "hpe-hpesbhf05210",
+            "cve-2026-155706",
+            "cve-2026-155711"
+          ]
+        },
+        {
+          "component": "HPE iLO 6",
+          "version": "1.79",
+          "platform": "HPE ProLiant / iLO 6 Firmware",
+          "branch": "iLO 6",
+          "cves": [
+            "CVE-2026-155706"
+          ],
+          "source_ids": [
+            "hpe-hpesbhf05205",
+            "cve-2026-155706"
+          ]
+        },
+        {
+          "component": "HPE iLO 5",
+          "version": "3.22",
+          "platform": "HPE ProLiant Gen10 / iLO 5 Firmware",
+          "branch": "iLO 5",
+          "cves": [
+            "CVE-2026-155706"
+          ],
+          "source_ids": [
+            "hpe-hpesbhf05205",
+            "cve-2026-155706"
+          ]
+        }
+      ],
+      "summary": "HPE published security bulletins HPESBHF05205 and HPESBHF05210 on December 18 addressing CVE-2026-155706 (CVSS 9.0), an unauthenticated IPMI-over-LAN access restriction bypass in HPE Integrated Lights-Out 5, 6, and 7 that can expose authentication-related information. HPESBHF05210 also fixes CVE-2026-155711 (CVSS 5.3) and 11 additional iLO 7 vulnerabilities spanning privilege escalation and remote code execution that HPE warns can be chained to compromise the management controller.",
+      "action": "Update HPE iLO firmware to iLO 7 v1.27 or later, iLO 6 v1.79 or later, or iLO 5 v3.22 or later, and ensure iLO management interfaces and IPMI-over-LAN remain restricted to isolated management networks.",
+      "gaps": "No active exploitation reported; EPSS scores are not yet published for these new CVEs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155706",
+          "score": 9,
+          "version": "3.1",
+          "authority": "HPE",
+          "source_ids": [
+            "hpe-hpesbhf05205",
+            "hpe-hpesbhf05210",
+            "cve-2026-155706"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155711",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "HPE",
+          "source_ids": [
+            "hpe-hpesbhf05210",
+            "cve-2026-155711"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "hpe-hpesbhf05210",
+          "kind": "vendor_advisory",
+          "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05210en_us&docLocale=en_US",
+          "label": "HPE Security Bulletin HPESBHF05210 (iLO 7 Multiple Vulnerabilities)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "hpe-hpesbhf05205",
+          "kind": "vendor_advisory",
+          "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05205en_us&docLocale=en_US",
+          "label": "HPE Security Bulletin HPESBHF05205 (iLO 5/6 IPMI Access Restriction Bypass)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-155706",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155706",
+          "label": "CVE-2026-155706 (HPE CNA)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-155711",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155711",
+          "label": "CVE-2026-155711 (HPE CNA)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llama-cpp-rpc",
+      "product": "llama.cpp (ggml RPC server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-155920 (CVSS 9.3) lets an unauthenticated remote attacker trigger out-of-bounds reads and writes in ggml-rpc-server via zero-stride quantized tensors; the fix PR (#35110) is still open with no patched release yet.",
+      "cves": [
+        "CVE-2026-155920"
+      ],
+      "affected": "ggml-org/llama.cpp builds b12658 through b13467 when running ggml-rpc-server.",
+      "fixes": [],
+      "summary": "llama.cpp builds b12658 through b13467 contain an out-of-bounds read and write vulnerability in rpc_server::deserialize_tensor() (CVE-2026-155920, CVSS 9.3). For block-quantized tensors such as Q8_0 with zero stride (nb[0] = 0), rpc_tensor_nbytes() computes zero bytes and bypasses bounds checks, allowing an unauthenticated remote GRAPH_COMPUTE request to read or write via a client-supplied data pointer. Fix PR #35110 was opened December 18 and has not yet been merged into a release.",
+      "action": "Do not expose ggml-rpc-server to untrusted networks; bind it to localhost or an isolated private network, and watch llama.cpp PR #35110 for a patched release.",
+      "gaps": "No patched release is published yet (PR #35110 is open as of December 18); no active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155920",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155920"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-155920",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155920",
+          "label": "CVE-2026-155920 (CVE.org)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "cvss"
+          ]
+        },
+        {
+          "id": "llama-cpp-pr-35110",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35110",
+          "label": "ggml-org/llama.cpp PR #35110 (rpc: validate nb[0] and zero-byte bounds)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agenta-admin-auth-155908",
+      "product": "Agenta",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155908 (CVSS 9.3) lets any unauthenticated remote attacker who can reach Agenta's /api/admin/ routes gain administrator access when AGENTA_AUTH_KEY is unset or left at the default 'replace-me' value.",
+      "cves": [
+        "CVE-2026-155908"
+      ],
+      "affected": "Agenta versions prior to 0.133.2 (<= 0.133.1) when AGENTA_AUTH_KEY is unset or left as the default placeholder 'replace-me'.",
+      "fixes": [
+        {
+          "component": "agenta",
+          "version": "0.133.2",
+          "platform": "Python (PyPI) / Self-hosted",
+          "branch": "0.x",
+          "cves": [
+            "CVE-2026-155908"
+          ],
+          "source_ids": [
+            "agenta-ghsa-8vcf",
+            "cve-2026-155908"
+          ]
+        }
+      ],
+      "summary": "Agenta versions prior to 0.133.2 ship with a default-credentials vulnerability (CVE-2026-155908, GHSA-8vcf-qp96-h3cw, CVSS 9.3). When AGENTA_AUTH_KEY is unset or left as the 'replace-me' placeholder from self-hosting example files, an unauthenticated remote attacker can authenticate to /api/admin/ endpoints to reset passwords, create accounts, and gain administrator access.",
+      "action": "Upgrade Agenta to version 0.133.2 or later, set a strong unique AGENTA_AUTH_KEY, and rotate any credentials or API tokens if /api/admin/ was reachable with the default key.",
+      "gaps": "No active exploitation reported; EPSS score not yet published.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155908",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155908",
+            "agenta-ghsa-8vcf"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "agenta-ghsa-8vcf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Agenta-AI/agenta/security/advisories/GHSA-8vcf-qp96-h3cw",
+          "label": "Agenta Security Advisory GHSA-8vcf-qp96-h3cw (CVE-2026-155908)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-155908",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155908",
+          "label": "CVE-2026-155908 (CVE.org)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aws-lambda-deploy-155687-155688",
+      "product": "AWS Lambda Deploy GitHub Action (aws-lambda-deploy)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "AWS Security Bulletin 2026-234-aws fixes two credential disclosure flaws in aws-actions/aws-lambda-deploy < 1.2.0 that can leak temporary AWS deployment role credentials (CVE-2026-155687, CVSS 7.7) and GitHub checkout tokens (CVE-2026-155688, CVSS 6.3).",
+      "cves": [
+        "CVE-2026-155687",
+        "CVE-2026-155688"
+      ],
+      "affected": "aws-actions/aws-lambda-deploy GitHub Action versions prior to 1.2.0.",
+      "fixes": [
+        {
+          "component": "aws-actions/aws-lambda-deploy",
+          "version": "1.2.0",
+          "platform": "GitHub Actions",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-155687",
+            "CVE-2026-155688"
+          ],
+          "source_ids": [
+            "aws-2026-234",
+            "cve-2026-155687",
+            "cve-2026-155688"
+          ]
+        }
+      ],
+      "summary": "AWS published Security Bulletin 2026-234-aws on December 18 addressing two credential disclosure vulnerabilities in the AWS Lambda Deploy GitHub Action before v1.2.0. CVE-2026-155687 (CVSS 7.7, GHSA-jp72-g48x-2646) allows an actor who can add a symbolic link to the artifact directory to obtain the deployment role's temporary AWS credentials during ZIP packaging. CVE-2026-155688 (CVSS 6.3, GHSA-p42h-3xqv-8mx6) packages version control metadata that can expose the GitHub checkout token to users with read access to the deployed Lambda function.",
+      "action": "Update GitHub Actions workflows using aws-actions/aws-lambda-deploy to v1.2.0 or later, and review previously deployed Lambda packages if untrusted artifacts or broad Lambda read permissions were present.",
+      "gaps": "No active exploitation reported; EPSS scores not yet published.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155687",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "AWS",
+          "source_ids": [
+            "cve-2026-155687"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155688",
+          "score": 6.3,
+          "version": "3.1",
+          "authority": "AWS",
+          "source_ids": [
+            "cve-2026-155688"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "aws-2026-234",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-234-aws/",
+          "label": "AWS Security Bulletin 2026-234-aws (aws-lambda-deploy)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-155687",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155687",
+          "label": "CVE-2026-155687 (AWS CNA)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-155688",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155688",
+          "label": "CVE-2026-155688 (AWS CNA)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-netezza-128891",
+      "product": "IBM Netezza Appliance",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CVE-2026-128891 (CVSS 9.8) is an unauthenticated remote code execution vulnerability in IBM Netezza Appliance CallHome, NPS, Cyclops, and Platform components caused by an unbounded format string.",
+      "cves": [
+        "CVE-2026-128891"
+      ],
+      "affected": "IBM Netezza Appliance CallHome 1.0.0.0 through 1.0.2.7; NPS and Cyclops 11.3.0.2-IF2 through 11.3.1.5; Platform 1.0.0.0 through 1.0.2.0 SP04.",
+      "fixes": [],
+      "summary": "IBM disclosed CVE-2026-128891 (CVSS 9.8) in IBM Security Bulletin 7301484 on December 18 affecting IBM Netezza Appliance CallHome, NPS, Cyclops, and Platform software. Use of a format string with an unbounded '%s' placeholder could allow a remote attacker to execute arbitrary code. IBM states the vulnerabilities have been addressed in the latest Netezza Appliance releases.",
+      "action": "Check IBM Security Bulletin 7301484 and apply the latest fixed IBM Netezza Appliance release for CallHome, NPS, Cyclops, and Platform, and restrict appliance management and CallHome network paths.",
+      "gaps": "Exact fixed version numbers are listed in the lower remediation table of IBM Security Bulletin 7301484 beyond the automated fetch window; no active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-128891",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "IBM",
+          "source_ids": [
+            "ibm-7301484",
+            "cve-2026-128891"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ibm-7301484",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7301484",
+          "label": "IBM Security Bulletin 7301484: Vulnerabilities in IBM Netezza Appliance",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-128891",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128891",
+          "label": "CVE-2026-128891 (IBM CNA)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xstream-recordconverter-154293",
+      "product": "XStream",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-154293 (CVSS 9.2) bypasses XStream's configured type-permission allowlist when deserializing XML into Java records on JDK 14+, allowing arbitrary class loading and initialization with no fixed release yet.",
+      "cves": [
+        "CVE-2026-154293"
+      ],
+      "affected": "XStream versions 1.4.19 through 1.4.21 (and tested on 1.5.0-SNAPSHOT) on JDK 14+ for applications deserializing untrusted XML into Java records.",
+      "fixes": [],
+      "summary": "XStream 1.4.19 through 1.4.21 contains a type-permission allowlist bypass in RecordConverter (CVE-2026-154293, CVSS 9.2). When deserializing XML into Java records on JDK 14+, RecordConverter resolves a child element's XML class attribute directly via Class.forName() without checking SecurityMapper's allowlist, initializing arbitrary classes on the classpath and potentially enabling code execution.",
+      "action": "Check whether Java 14+ applications using XStream deserialize untrusted XML into Java records; avoid allowing untrusted XML into record types or disable RecordConverter until an upstream XStream fix is released.",
+      "gaps": "No upstream XStream patched release is available yet; no active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154293",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-154293"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-154293",
+          "probability": 0.00753,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-154293"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-154293",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154293",
+          "label": "CVE-2026-154293 (CVE.org)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "cvss"
+          ]
+        },
+        {
+          "id": "xstream-research-154293",
+          "kind": "researcher_report",
+          "url": "https://github.com/tomasilluminati/security-research/blob/main/CVE-2026-154293/README.md",
+          "label": "Tomás Illuminati: CVE-2026-154293 XStream RecordConverter analysis",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss-154293",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-154293",
+          "label": "FIRST EPSS lookup for CVE-2026-154293",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hestiacp-proxy-cmdi-154143",
+      "product": "Hestia Control Panel (HestiaCP)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-154143 (CVSS 9.4, EPSS 3.21% / 88.8th percentile) is a remote OS command injection flaw in HestiaCP Web Domain Proxy <= 1.10.5 with a publicly disclosed exploit.",
+      "cves": [
+        "CVE-2026-154143"
+      ],
+      "affected": "Hestia Control Panel (HestiaCP) versions 1.10.0 through 1.10.5.",
+      "fixes": [
+        {
+          "component": "HestiaCP",
+          "version": "1.10.6",
+          "platform": "Linux",
+          "branch": "1.10.x",
+          "cves": [
+            "CVE-2026-154143"
+          ],
+          "source_ids": [
+            "cve-2026-154143",
+            "hestiacp-1-10-6"
+          ]
+        }
+      ],
+      "summary": "Hestia Control Panel (HestiaCP) versions 1.10.0 through 1.10.5 contain an OS command injection vulnerability in the is_format_valid function of func/main.sh in the Web Domain Proxy component via the v_proxy_ext parameter (CVE-2026-154143, CVSS 9.4). The CVE record notes that a public exploit has been disclosed; the flaw is fixed in version 1.10.6.",
+      "action": "Upgrade HestiaCP to version 1.10.6 or later and restrict control panel access to trusted administrators and IP addresses.",
+      "gaps": "Public exploit disclosed per CVE record; no confirmed in-the-wild exploitation reported yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-154143"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154143",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB CNA",
+          "source_ids": [
+            "cve-2026-154143"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-154143",
+          "probability": 0.0321,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-154143"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-154143",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154143",
+          "label": "CVE-2026-154143 (VulDB CNA)",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "hestiacp-1-10-6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/hestiacp/hestiacp/releases/tag/1.10.6",
+          "label": "HestiaCP 1.10.6 Service Release",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss-154143",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-154143",
+          "label": "FIRST EPSS lookup for CVE-2026-154143",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1password",
+      "product": "1Password Browser Extension (Chromium)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Researcher Oren Yomtov (Terra) reported a side-channel attack in the 1Password Chromium browser extension that lets any visited webpage infer saved email addresses on default settings while the vault is unlocked; card digits and names were patched in 8.12.48.25 and 8.12.50.20.",
+      "cves": [],
+      "affected": "1Password browser extension for Chromium-based browsers (card digit leak fixed in 8.12.48.25; name leak fixed in 8.12.50.20; email address inference remains possible on default autofill settings).",
+      "fixes": [],
+      "summary": "Not yet verified directly from a 1Password security advisory. BleepingComputer reported on December 18 that Terra researcher Oren Yomtov disclosed a side-channel attack against the 1Password Chromium browser extension that measures the autofill popup height while probing characters, allowing any visited website to infer saved vault data while the vault is unlocked. 1Password patched credit card digit leakage in 8.12.48.25 and name leakage in 8.12.50.20, adding an optional setting to disable email and username matching, but email addresses remain exposed under default settings.",
+      "action": "Check that your 1Password browser extension is updated to the latest version (at least 8.12.50.20) and turn off email and username matching in autofill suggestions while watching for a 1Password advisory or default-setting change.",
+      "gaps": "No official 1Password advisory or CVE ID has been verified directly; details currently rest on BleepingComputer's report of the researcher's disclosure.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "bc-1password-sidechannel"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+        "original_published_at": "2026-12-18T19:54:00Z",
+        "first_seen_at": "2026-12-18T22:13:31Z",
+        "detected_via": "mastodon:watch:adamhotep@infosec.exchange"
+      },
+      "sources": [
+        {
+          "id": "bc-1password-sidechannel",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+          "label": "BleepingComputer: Side-channel attack could leak 1Password vault data to any site",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "mastodon-adamhotep-1p",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@adamhotep/117809295999531571",
+          "label": "Mastodon report (@adamhotep@infosec.exchange) on 1Password side-channel",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "discovery"
           ]
         }
       ]
