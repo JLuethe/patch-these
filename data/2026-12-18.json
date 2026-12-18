@@ -1,0 +1,468 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-18",
+  "coverage_start": "2026-12-18",
+  "coverage_end": "2026-12-18",
+  "published_at": "2026-12-18T08:26:05Z",
+  "updated_at": "2026-12-18T08:26:05Z",
+  "corrections": [],
+  "featured_item_ids": [
+    "xwiki-platform-children-rce-152762",
+    "istio",
+    "aws-sagemaker-python-sdk-149929"
+  ],
+  "items": [
+    {
+      "id": "dell-system-update-128955",
+      "product": "Dell System Update (DSU)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "The Hacker News reports Dell DSA-2026-324 fixes nine vulnerabilities in Dell System Update, including a CVSS 9.8 unauthenticated remote code execution flaw (CVE-2026-128955).",
+      "cves": [
+        "CVE-2026-128955"
+      ],
+      "affected": "Per The Hacker News: Dell System Update (DSU) versions prior to 2.3.0.2.",
+      "fixes": [],
+      "summary": "Not yet verified directly from Dell's advisory page. The Hacker News reported on December 18 that Dell published DSA-2026-324 fixing nine vulnerabilities in Dell System Update (DSU), including CVE-2026-128955, described as a critical unauthenticated remote code execution flaw (CVSS 9.8), with fixes in version 2.3.0.2 or later.",
+      "action": "If you run Dell System Update (DSU) on servers or workstations, check Dell advisory DSA-2026-324 and upgrade to DSU 2.3.0.2 or later.",
+      "gaps": "Dell's KB page for DSA-2026-324 returned HTTP 403 to automated fetch and CVE-2026-128955 is not yet published in MITRE/NVD; the remaining eight CVEs and exact affected version list need verification from Dell's advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.dell.com/support/kbdoc/en-us/000515843/dsa-2026-324-security-update-for-dell-system-update-dsu-vulnerabilities",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-18T08:19:32Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "thn-dsu-x",
+          "kind": "social_report",
+          "url": "https://x.com/TheHackersNews/status/2133838903325143522",
+          "label": "The Hacker News on X: Dell DSA-2026-324 / CVE-2026-128955",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "dell-dsa-2026-324",
+          "kind": "vendor_advisory",
+          "url": "https://www.dell.com/support/kbdoc/en-us/000515843/dsa-2026-324-security-update-for-dell-system-update-dsu-vulnerabilities",
+          "label": "Dell DSA-2026-324: Security update for Dell System Update (DSU) Vulnerabilities",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xwiki-platform-children-rce-152762",
+      "product": "XWiki Platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated guest users can execute arbitrary code on vulnerable XWiki servers via the Children macro's root parameter.",
+      "cves": [
+        "CVE-2026-152762"
+      ],
+      "affected": "XWiki Platform 16.10.6 through 16.10.17, 17.3.0 through 17.10.8, and 18.0.0 through 18.4.0.",
+      "fixes": [
+        {
+          "component": "XWiki Platform (18.x)",
+          "version": "18.4.1",
+          "platform": null,
+          "branch": "18.x",
+          "cves": [
+            "CVE-2026-152762"
+          ],
+          "source_ids": [
+            "xwiki-cve-152762"
+          ]
+        },
+        {
+          "component": "XWiki Platform (17.10.x)",
+          "version": "17.10.9",
+          "platform": null,
+          "branch": "17.10.x",
+          "cves": [
+            "CVE-2026-152762"
+          ],
+          "source_ids": [
+            "xwiki-cve-152762"
+          ]
+        },
+        {
+          "component": "XWiki Platform (16.10.x)",
+          "version": "16.10.18",
+          "platform": null,
+          "branch": "16.10.x",
+          "cves": [
+            "CVE-2026-152762"
+          ],
+          "source_ids": [
+            "xwiki-cve-152762"
+          ]
+        }
+      ],
+      "summary": "XWiki Platform has a remote code execution vulnerability (CVE-2026-152762, GHSA-69vh-f8qx-74fg) in the root parameter of the Children macro (xwiki-platform-index-tree-macro). Any unauthenticated guest user who can view the wiki can trigger arbitrary code execution on the server. XWiki patched the flaw in versions 18.4.1, 17.10.9 and 16.10.18, and published a patch commit (bde0c96af4613b29d8607c7f4b14835c60605f1b) for instances that cannot immediately upgrade.",
+      "action": "Upgrade XWiki Platform to 18.4.1, 17.10.9 or 16.10.18, or apply the upstream patch commit if you cannot upgrade right away.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "xwiki-cve-152762"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-69vh-f8qx-74fg",
+        "original_published_at": "2026-12-15T16:27:35Z",
+        "first_seen_at": "2026-12-18T08:20:51Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "xwiki-cve-152762",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152762",
+          "label": "CVE-2026-152762 (XWiki Platform / GHSA-69vh-f8qx-74fg)",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "xwiki-social",
+          "kind": "social_report",
+          "url": "https://x.com/VulnCue/status/2133827103338451219",
+          "label": "VulnCue on X: XWiki Children macro RCE",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "discovery"
+          ]
+        },
+        {
+          "id": "xwiki-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-69vh-f8qx-74fg",
+          "label": "XWiki Security Advisory GHSA-69vh-f8qx-74fg",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istio",
+      "product": "Istio service mesh (istiod, ztunnel)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "ISTIO-SECURITY-2026-011 fixes an unauthenticated control-plane denial of service (CVSS 8.6), an ambient-mode workload identity impersonation flaw in ztunnel (CVSS 8.2), an ambient policy enforcement bypass, and a multicluster secret-access bug.",
+      "cves": [
+        "CVE-2026-145367"
+      ],
+      "affected": "Istio 1.30.0 through 1.30.9, 1.31.0 through 1.31.5, and 1.32.0 through 1.32.1.",
+      "fixes": [
+        {
+          "component": "Istio (1.32.x)",
+          "version": "1.32.2",
+          "platform": null,
+          "branch": "1.32.x",
+          "cves": [
+            "CVE-2026-145367"
+          ],
+          "source_ids": [
+            "istio-2026-011"
+          ]
+        },
+        {
+          "component": "Istio (1.31.x)",
+          "version": "1.31.6",
+          "platform": null,
+          "branch": "1.31.x",
+          "cves": [
+            "CVE-2026-145367"
+          ],
+          "source_ids": [
+            "istio-2026-011"
+          ]
+        },
+        {
+          "component": "Istio (1.30.x)",
+          "version": "1.30.10",
+          "platform": null,
+          "branch": "1.30.x",
+          "cves": [
+            "CVE-2026-145367"
+          ],
+          "source_ids": [
+            "istio-2026-011"
+          ]
+        }
+      ],
+      "summary": "Istio published ISTIO-SECURITY-2026-011 on December 17 covering four new security advisories and completing an earlier fix. GHSA-9437-hqf7-89h4 (CVSS 8.6, High) lets an unauthenticated client on port 15010 exhaust istiod memory by sending large unique ISTIO_VERSION values, knocking down control-plane services mesh-wide. GHSA-232f-jhpg-rvj4 (CVSS 8.2, High) lets a workload impersonate another identity in ambient-mode ztunnel when Istio uses an external signer that copies CSR SubjectAltName entries. GHSA-6v6w-3mxm-pq9g (CVSS 6.8, Moderate) caused ambient-mode PeerAuthentication and AuthorizationPolicy rules with an empty selector ({}) to be silently ignored. GHSA-5fmr-m6jq-h632 (CVSS 6.3, Moderate) lets an authenticated proxy in a multicluster mesh request another cluster's Kubernetes secrets over SDS. The releases also finish fixing CVE-2026-145367 (DENY AuthorizationPolicy using source.trustDomain in ztunnel).",
+      "action": "Upgrade Istio to 1.32.2, 1.31.6 or 1.30.10.",
+      "gaps": "The four newly disclosed GHSAs (GHSA-9437-hqf7-89h4, GHSA-232f-jhpg-rvj4, GHSA-6v6w-3mxm-pq9g, GHSA-5fmr-m6jq-h632) do not have CVE numbers assigned.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "istio-2026-011"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://istio.io/latest/news/security/istio-security-2026-011/",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-18T08:20:28Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "sources": [
+        {
+          "id": "istio-2026-011",
+          "kind": "vendor_advisory",
+          "url": "https://istio.io/latest/news/security/istio-security-2026-011/",
+          "label": "Istio Security Bulletin ISTIO-SECURITY-2026-011",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "istio-social",
+          "kind": "social_report",
+          "url": "https://x.com/likasanma/status/2133814774337008067",
+          "label": "likasanma on X: ISTIO-SECURITY-2026-011 summary",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aws-sagemaker-python-sdk-149929",
+      "product": "AWS SageMaker Python SDK (sagemaker)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "If a remote actor pre-creates the predictable default S3 bucket name in a region before your account uses it, they can receive SageMaker training data and replace model artifacts.",
+      "cves": [
+        "CVE-2026-149929"
+      ],
+      "affected": "AWS SageMaker Python SDK (sagemaker) versions 3.1.0 through 3.22.0.",
+      "fixes": [
+        {
+          "component": "sagemaker (Python SDK)",
+          "version": "3.22.1",
+          "platform": "Python",
+          "branch": null,
+          "cves": [
+            "CVE-2026-149929"
+          ],
+          "source_ids": [
+            "aws-2026-228"
+          ]
+        }
+      ],
+      "summary": "AWS Security Bulletin 2026-228-AWS (published December 17) discloses CVE-2026-149929 (GHSA-gp7j-g575-f9jr) in the SageMaker Python SDK training and AI Registry workflows. The SDK derived a predictable default Amazon S3 bucket name and used it without checking that the caller's AWS account owned the bucket. An unauthenticated third party who created that bucket first in an unused region could receive customer training data and tamper with model artifacts consumed by downstream workflows.",
+      "action": "Upgrade the sagemaker Python package to 3.22.1 or later, and confirm that your AWS account owns the default SageMaker S3 bucket in every region you use.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "aws-2026-228"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://aws.amazon.com/security/security-bulletins/2026-228-aws/",
+        "original_published_at": "2026-12-17T19:30:00Z",
+        "first_seen_at": "2026-12-18T08:20:28Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "sources": [
+        {
+          "id": "aws-2026-228",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-228-aws/",
+          "label": "AWS Security Bulletin 2026-228-AWS (CVE-2026-149929)",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "aws-cve-149929",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149929",
+          "label": "CVE-2026-149929 (GHSA-gp7j-g575-f9jr)",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "aws-social",
+          "kind": "social_report",
+          "url": "https://x.com/likasanma/status/2133836670692724777",
+          "label": "likasanma on X: 2026-228-AWS / CVE-2026-149929",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valkey-lua-debugger-125943",
+      "product": "Valkey",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Authenticated users with EVAL and SCRIPT DEBUG permissions can trigger a heap buffer overflow in the Lua script debugger to corrupt memory and crash the server.",
+      "cves": [
+        "CVE-2026-125943"
+      ],
+      "affected": "Valkey 9.1.0 through 9.1.4 and 9.2.0-rc1 through 9.2.1.",
+      "fixes": [
+        {
+          "component": "Valkey (9.2.x)",
+          "version": "9.2.2",
+          "platform": null,
+          "branch": "9.2.x",
+          "cves": [
+            "CVE-2026-125943"
+          ],
+          "source_ids": [
+            "valkey-cve-125943"
+          ]
+        },
+        {
+          "component": "Valkey (9.1.x)",
+          "version": "9.1.5",
+          "platform": null,
+          "branch": "9.1.x",
+          "cves": [
+            "CVE-2026-125943"
+          ],
+          "source_ids": [
+            "valkey-cve-125943"
+          ]
+        }
+      ],
+      "summary": "Valkey has a heap buffer overflow (CVE-2026-125943, GHSA-wf58-8gqv-r8gc) in the Lua script debugger's print command after failed eval calls. An authenticated user who can run EVAL and SCRIPT DEBUG can write 32 bytes past the end of the Lua stack's heap block, corrupting adjacent Lua objects and crashing the server at an attacker-influenced address.",
+      "action": "Upgrade Valkey to 9.2.2 (on the 9.2 branch) or 9.1.5 (on the 9.1 branch), and restrict SCRIPT DEBUG access via ACLs if you cannot patch immediately.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "valkey-cve-125943"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-wf58-8gqv-r8gc",
+        "original_published_at": "2026-12-14T14:41:36Z",
+        "first_seen_at": "2026-12-18T08:14:59Z",
+        "detected_via": "mastodon:catchup"
+      },
+      "sources": [
+        {
+          "id": "valkey-cve-125943",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-125943",
+          "label": "CVE-2026-125943 (Valkey / GHSA-wf58-8gqv-r8gc)",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "valkey-social",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@nvis/117806075079993536",
+          "label": "nvis on Mastodon: Valkey CVE-2026-125943",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "discovery"
+          ]
+        },
+        {
+          "id": "valkey-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-wf58-8gqv-r8gc",
+          "label": "Valkey Security Advisory GHSA-wf58-8gqv-r8gc",
+          "checked_at": "2026-12-18T08:26:05Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    }
+  ]
+}
