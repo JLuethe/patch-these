@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-17.md) · [Structured data](data/2026-12-17.json)
 
-Coverage: 17 December 2026. Updated: 17 Dec 2026 · 4:25 PM PST.
+Coverage: 17 December 2026. Updated: 17 Dec 2026 · 6:23 PM PST.
 
 ### Early signals: not yet verified
 
@@ -23,6 +23,7 @@ Coverage: 17 December 2026. Updated: 17 Dec 2026 · 4:25 PM PST.
 ### For everyone
 
 - **[WeChat for Android](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-wechat-android-badfriend-candiru) — Act soon / Update:** Update WeChat for Android to 8.0.80 or later from your app store, and keep automatic app updates on.
+- **[Google Chrome (desktop)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-chrome-desktop) — Act soon / Update:** Update Google Chrome to 159.0.8154.112/.113 on Windows and macOS or 159.0.8154.112 on Linux (Settings &gt; About Chrome) and restart the browser to apply the fixes.
 
 ### For app and server owners
 
@@ -36,6 +37,10 @@ Coverage: 17 December 2026. Updated: 17 Dec 2026 · 4:25 PM PST.
 - **[Node.js 26 (and 27 alpha)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-nodejs-26-json-parse-143945) — Act soon / Update:** Upgrade every Node.js 26 install to 26.15.1 or later (27 alpha users to 27.0.0-alpha.0.4.0), then restart all Node.js processes. Rebuild containers whose base images bundle an older Node.js 26. Node.js 22 and 24 need no action.
 - **[Nagios XI](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-nagios-xi) — Act soon / Update:** Upgrade Nagios XI to 2026R2.1.1 or later.
 - **[Wasmtime (Bytecode Alliance)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-wasmtime-cranelift-spillslot-escape) — Act soon / Update:** Upgrade Wasmtime to 36.0.24, 48.0.11, 50.0.4, or 51.0.1 (or later), prioritizing deployments and CLIs that execute untrusted, user-uploaded, or third-party WebAssembly modules.
+- **[Google Chrome (desktop)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-chrome-desktop) — Act soon / Update:** Update Google Chrome to 159.0.8154.112/.113 on Windows and macOS or 159.0.8154.112 on Linux (Settings &gt; About Chrome) and restart the browser to apply the fixes.
+- **[Apache SpamAssassin](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-apache-spamassassin-4-0-3) — Act soon / Update:** Upgrade Apache SpamAssassin mail servers to 4.0.3, or apply your Linux distribution's backported security packages as they become available.
+- **[Apache Pinot](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-apache-pinot-138352) — Act soon / Update:** Upgrade all Apache Pinot components to 1.6.1. If you use the Protobuf codegen decoder, configure pinot.protobuf.codegen.decoder.allowed.jar.locations on each Pinot Server, and ensure the Controller management API requires authentication.
+- **[Vercel Next.js](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-nextjs) — Act soon / Update:** Upgrade Next.js applications to 16.5.2 (Active LTS) or 15.5.31 (Maintenance LTS). If your application relied on Proxy/middleware for authorization, move authorization checks into Server Components, Server Actions, Route Handlers, or your data access layer.
 
 <!-- END GENERATED EDITION -->
 

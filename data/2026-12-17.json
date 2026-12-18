@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-17",
   "coverage_end": "2026-12-17",
   "published_at": "2026-12-17T10:24:20Z",
-  "updated_at": "2026-12-18T00:25:58Z",
+  "updated_at": "2026-12-18T02:23:44Z",
   "corrections": [
     {
       "at": "2026-12-17T10:24:20Z",
@@ -65,6 +65,16 @@
       "item_ids": [
         "meta-box-aio-13355",
         "wasmtime-cranelift-spillslot-escape"
+      ]
+    },
+    {
+      "at": "2026-12-18T02:23:44Z",
+      "summary": "Added Act soon verified updates for Google Chrome desktop (159.0.8154.112/.113, 16 fixes led by Critical CVE-2026-155242), Apache SpamAssassin 4.0.3 (60 fixes including root code execution CVE-2026-133485), Apache Pinot 1.6.1 (Critical Protobuf codegen RCE CVE-2026-138352), and Next.js (16.5.2 and 15.5.31 December 2026 security release).",
+      "item_ids": [
+        "chrome-desktop",
+        "apache-spamassassin-4-0-3",
+        "apache-pinot-138352",
+        "nextjs"
       ]
     }
   ],
@@ -1531,6 +1541,401 @@
           "kind": "social_report",
           "url": "https://x.com/infrastack_ai/status/2133713230048751917",
           "label": "infrastack_ai on X: Wasmtime Cranelift spillslot sandbox escape",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chrome-desktop",
+      "product": "Google Chrome (desktop)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Google shipped 16 security fixes for Chrome desktop, led by a Critical use-after-free in FileAPI (CVE-2026-155242) and 13 High-severity memory corruption and authorization flaws.",
+      "cves": [
+        "CVE-2026-155242",
+        "CVE-2026-155243",
+        "CVE-2026-155244",
+        "CVE-2026-155245",
+        "CVE-2026-155246",
+        "CVE-2026-155247",
+        "CVE-2026-155248",
+        "CVE-2026-155249",
+        "CVE-2026-155250",
+        "CVE-2026-155251",
+        "CVE-2026-155252",
+        "CVE-2026-155253",
+        "CVE-2026-155254",
+        "CVE-2026-155255",
+        "CVE-2026-155256",
+        "CVE-2026-155257"
+      ],
+      "affected": "Google Chrome for Windows and macOS prior to 159.0.8154.112/.113, and Google Chrome for Linux prior to 159.0.8154.112.",
+      "fixes": [
+        {
+          "component": "Google Chrome (Windows, macOS)",
+          "version": "159.0.8154.112/.113",
+          "platform": "Windows, macOS",
+          "branch": "Stable",
+          "cves": [
+            "CVE-2026-155242",
+            "CVE-2026-155243",
+            "CVE-2026-155244",
+            "CVE-2026-155245",
+            "CVE-2026-155246",
+            "CVE-2026-155247",
+            "CVE-2026-155248",
+            "CVE-2026-155249",
+            "CVE-2026-155250",
+            "CVE-2026-155251",
+            "CVE-2026-155252",
+            "CVE-2026-155253",
+            "CVE-2026-155254",
+            "CVE-2026-155255",
+            "CVE-2026-155256",
+            "CVE-2026-155257"
+          ],
+          "source_ids": [
+            "chrome-releases-2026-12-17"
+          ]
+        },
+        {
+          "component": "Google Chrome (Linux)",
+          "version": "159.0.8154.112",
+          "platform": "Linux",
+          "branch": "Stable",
+          "cves": [
+            "CVE-2026-155242",
+            "CVE-2026-155243",
+            "CVE-2026-155244",
+            "CVE-2026-155245",
+            "CVE-2026-155246",
+            "CVE-2026-155247",
+            "CVE-2026-155248",
+            "CVE-2026-155249",
+            "CVE-2026-155250",
+            "CVE-2026-155251",
+            "CVE-2026-155252",
+            "CVE-2026-155253",
+            "CVE-2026-155254",
+            "CVE-2026-155255",
+            "CVE-2026-155256",
+            "CVE-2026-155257"
+          ],
+          "source_ids": [
+            "chrome-releases-2026-12-17"
+          ]
+        }
+      ],
+      "summary": "Google's December 17 Stable Channel Update for Desktop patches 16 security vulnerabilities in Chrome: one Critical use-after-free in FileAPI (CVE-2026-155242), 13 High-severity flaws (including use-after-free bugs in XML, Paint, Prerender, FileSystem, Browser, and Layout, a buffer overflow in Media, an integer overflow in Scroll, and authorization bypasses in Downloads and WebUI), one Medium flaw, and one Low flaw. No in-the-wild exploitation is noted in the release announcement.",
+      "action": "Update Google Chrome to 159.0.8154.112/.113 on Windows and macOS or 159.0.8154.112 on Linux (Settings > About Chrome) and restart the browser to apply the fixes.",
+      "gaps": "Bug details remain restricted while the update rolls out. Chromium-based browsers (Edge, Brave, Vivaldi, Opera) will ship separate updates.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-18T02:16:39Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "chrome-releases-2026-12-17",
+          "kind": "vendor_advisory",
+          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
+          "label": "Chrome Releases: Stable Channel Update for Desktop (December 17, 2026)",
+          "checked_at": "2026-12-18T02:23:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "social-chrome-155242",
+          "kind": "social_report",
+          "url": "https://x.com/sec_alert_chan/status/2133737629631873228",
+          "label": "sec_alert_chan on x: Chrome 159.0.8154.112/.113 CVE-2026-155242",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-spamassassin-4-0-3",
+      "product": "Apache SpamAssassin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Apache SpamAssassin 4.0.3 fixes 60 security issues across releases back to 3.0.0, including code execution via sa-update rulesets (CVE-2026-92866) and code execution as root through spamd user preferences (CVE-2026-133485).",
+      "cves": [
+        "CVE-2026-133485",
+        "CVE-2026-92866",
+        "CVE-2026-117480",
+        "CVE-2026-117481",
+        "CVE-2026-117482",
+        "CVE-2026-116373"
+      ],
+      "affected": "Apache SpamAssassin releases prior to 4.0.3 (affected ranges span 3.0.0 through 4.0.2 depending on the flaw; CVE-2026-133485 affects 3.4.2 through 4.0.2 and CVE-2026-92866 affects 4.0.0 through 4.0.2).",
+      "fixes": [
+        {
+          "component": "Apache SpamAssassin",
+          "version": "4.0.3",
+          "platform": null,
+          "branch": "4.0",
+          "cves": [
+            "CVE-2026-133485",
+            "CVE-2026-92866",
+            "CVE-2026-117480",
+            "CVE-2026-117481",
+            "CVE-2026-117482",
+            "CVE-2026-116373"
+          ],
+          "source_ids": [
+            "spamassassin-403-announce",
+            "spamassassin-security-page"
+          ]
+        }
+      ],
+      "summary": "Apache SpamAssassin 4.0.3, announced on December 17, 2026, resolves 60 security vulnerabilities across spamd, sa-update, and plugins. Notable fixes include code execution as root when a user can configure spamd preferences (CVE-2026-133485), code execution from rulesets evading sa-update checks (CVE-2026-92866), SQL injection and LDAP filter injection in spamd user preference lookups (CVE-2026-117480, CVE-2026-117481), path traversal in spamd --virtual-config-dir (CVE-2026-117482), and denial-of-service flaws in SSL-enabled spamd and message parsing.",
+      "action": "Upgrade Apache SpamAssassin mail servers to 4.0.3, or apply your Linux distribution's backported security packages as they become available.",
+      "gaps": "Only key representative CVEs from the 60-issue release are listed here; see the SpamAssassin security page for the complete CVE list. No in-the-wild exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99",
+        "original_published_at": "2026-12-17T09:53:00Z",
+        "first_seen_at": "2026-12-18T02:16:36Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "spamassassin-403-announce",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99",
+          "label": "ASF Mailing List: [ANNOUNCE] Apache SpamAssassin 4.0.3 available",
+          "checked_at": "2026-12-18T02:23:44Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action",
+            "discovery"
+          ]
+        },
+        {
+          "id": "spamassassin-security-page",
+          "kind": "vendor_advisory",
+          "url": "https://spamassassin.apache.org/security.html",
+          "label": "Apache SpamAssassin Security Page (Fixed in 4.0.3)",
+          "checked_at": "2026-12-18T02:23:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "gaps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-pinot-138352",
+      "product": "Apache Pinot",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Apache rated CVE-2026-138352 Critical: in Pinot 1.2.0 through 1.6.0, a realtime table using the Protobuf codegen decoder can load an attacker-supplied JAR and run arbitrary code on Pinot Servers, without credentials if the Controller API allows anonymous writes.",
+      "cves": [
+        "CVE-2026-138352"
+      ],
+      "affected": "Apache Pinot versions 1.2.0 through 1.6.0 inclusive (when a realtime table uses the Protobuf codegen decoder and an attacker can configure that table and supply a JAR; 23 additional vulnerabilities fixed in 1.6.1 affect releases starting from 0.5.0 through 1.6.0).",
+      "fixes": [
+        {
+          "component": "Apache Pinot",
+          "version": "1.6.1",
+          "platform": null,
+          "branch": "1.6",
+          "cves": [
+            "CVE-2026-138352"
+          ],
+          "source_ids": [
+            "pinot-cve-2026-138352-list",
+            "pinot-fix-commit"
+          ]
+        }
+      ],
+      "summary": "Apache Pinot 1.6.1 fixes 24 security vulnerabilities led by Critical flaw CVE-2026-138352. In versions 1.2.0 through 1.6.0, the Protobuf codegen decoder allowed a realtime table configuration to reference a Java JAR from an untrusted writable location, letting a caller who can write table configurations execute arbitrary code as the Pinot Server process (and without authentication where the Controller management API allows anonymous table and segment writes).",
+      "action": "Upgrade all Apache Pinot components to 1.6.1. If you use the Protobuf codegen decoder, configure pinot.protobuf.codegen.decoder.allowed.jar.locations on each Pinot Server, and ensure the Controller management API requires authentication.",
+      "gaps": "No CVSS score is published on the Apache advisory, and no public proof of concept or in-the-wild exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://lists.apache.org/thread/72zkz4xl0lq01wsjvocrvbhto9yfdght",
+        "original_published_at": "2026-12-16T23:58:00Z",
+        "first_seen_at": "2026-12-18T02:11:28Z",
+        "detected_via": "bluesky"
+      },
+      "sources": [
+        {
+          "id": "pinot-cve-2026-138352-list",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread/72zkz4xl0lq01wsjvocrvbhto9yfdght",
+          "label": "ASF Mailing List: CVE-2026-138352 Apache Pinot Server code execution",
+          "checked_at": "2026-12-18T02:23:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "pinot-fix-commit",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/apache/pinot/commit/c3cf244dd6553e8badde16558ee34688509d7c8c",
+          "label": "Apache Pinot GitHub commit fixing CVE-2026-138352",
+          "checked_at": "2026-12-18T02:23:44Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "ostorlab-pinot-138352",
+          "kind": "researcher_report",
+          "url": "https://blog.ostorlab.co/apache-pinot-protobuf-codegen-rce-cve-2026-138352.html",
+          "label": "Ostorlab: Apache Pinot Protobuf Codegen RCE, Fixed in 1.6.1",
+          "checked_at": "2026-12-18T02:23:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "gaps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "product": "Vercel Next.js",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Next.js December 2026 security updates (16.5.2 and 15.5.31) fix two High-severity credential/key disclosure flaws in App Router Server Action redirect chains and unsafe distDir handling, plus denial-of-service bugs.",
+      "cves": [
+        "CVE-2026-154799",
+        "CVE-2026-154800",
+        "CVE-2026-154801"
+      ],
+      "affected": "Next.js 16.5 releases prior to 16.5.2 (Active LTS) and 15.5 releases prior to 15.5.31 (Maintenance LTS).",
+      "fixes": [
+        {
+          "component": "Next.js (16.5 Active LTS)",
+          "version": "16.5.2",
+          "platform": null,
+          "branch": "16.5",
+          "cves": [
+            "CVE-2026-154799",
+            "CVE-2026-154800",
+            "CVE-2026-154801"
+          ],
+          "source_ids": [
+            "nextjs-dec-2026-release"
+          ]
+        },
+        {
+          "component": "Next.js (15.5 Maintenance LTS)",
+          "version": "15.5.31",
+          "platform": null,
+          "branch": "15.5",
+          "cves": [
+            "CVE-2026-154799",
+            "CVE-2026-154800",
+            "CVE-2026-154801"
+          ],
+          "source_ids": [
+            "nextjs-dec-2026-release"
+          ]
+        }
+      ],
+      "summary": "Vercel's December 2026 Next.js security release (v16.5.2 and v15.5.31) addresses two High-severity disclosures—platform credential leakage via App Router Server Action redirect chains (GHSA-4f2j-f7g9-g3gf) and unsafe distDir exposure of private build artifacts and Server Action encryption keys—along with denial-of-service flaws (CVE-2026-154799, CVE-2026-154800, CVE-2026-154801). Vercel also announced it will no longer classify Proxy (middleware) bypasses as security vulnerabilities.",
+      "action": "Upgrade Next.js applications to 16.5.2 (Active LTS) or 15.5.31 (Maintenance LTS). If your application relied on Proxy/middleware for authorization, move authorization checks into Server Components, Server Actions, Route Handlers, or your data access layer.",
+      "gaps": "No in-the-wild exploitation is reported in the release post.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://nextjs.org/blog/december-2026-security-release",
+        "original_published_at": "2026-12-15T00:00:00Z",
+        "first_seen_at": "2026-12-18T02:11:28Z",
+        "detected_via": "mastodon"
+      },
+      "sources": [
+        {
+          "id": "nextjs-dec-2026-release",
+          "kind": "vendor_advisory",
+          "url": "https://nextjs.org/blog/december-2026-security-release",
+          "label": "Next.js Blog: December 2026 Security Release (v16.5.2 and v15.5.31)",
+          "checked_at": "2026-12-18T02:23:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "social-nextjs-dec2026",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117804651880316339",
+          "label": "DailyCyberSecurity on mastodon: Next.js 16.5.2 and 15.5.31 security update",
           "checked_at": null,
           "supports": [
             "summary"
