@@ -1,1322 +1,1542 @@
 {
- "schema_version": 2,
- "digest_date": "2026-12-17",
- "coverage_start": "2026-12-17",
- "coverage_end": "2026-12-17",
- "published_at": "2026-12-17T10:24:20Z",
- "updated_at": "2026-12-17T22:26:49Z",
- "corrections": [
-  {
-   "at": "2026-12-17T10:24:20Z",
-   "summary": "Added an early signal: ESET reports GhostBroker Android malware rooting phones in the wild with GhostLock (CVE-2026-43499) and Dirty Frag (CVE-2026-43284), plus DarkSwordBroker iOS malware.",
-   "item_ids": [
-    "eset-ghostbroker-darkswordbroker"
-   ]
-  },
-  {
-   "at": "2026-12-17T12:19:51Z",
-   "summary": "Added an Act now early signal: Synacktiv published an advisory and exploit code for an unauthenticated RCE in WALLIX Bastion (fixed in 12.0.27 and 12.5.0).",
-   "item_ids": [
-    "wallix-bastion-libsashimi-rce"
-   ]
-  },
-  {
-   "at": "2026-12-17T14:25:12Z",
-   "summary": "Added Act soon for WeChat for Android (Citizen Lab's BADFRIEND zero-click exploit by Candiru, fixed in 8.0.80) and Act now for the unpatched, exploited Regular Labs Library for Joomla 3 (CVE-2026-149344).",
-   "item_ids": [
-    "wechat-android-badfriend-candiru",
-    "regular-labs-library-j3-149344"
-   ]
-  },
-  {
-   "at": "2026-12-17T18:19:37Z",
-   "summary": "Added Act soon for PHP: the December 17 security releases (8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1) fix 15 advisories, five rated CRITICAL; this replaces the December 16 early signal.",
-   "item_ids": [
-    "php-security-release-dec17"
-   ]
-  },
-  {
-   "at": "2026-12-17T18:19:37Z",
-   "summary": "Added Act now for SonicWall SMA 1000 (CVE-2026-152654, management API authentication bypass with suspected exploitation attempts; fixed in 12.4.3-04052) and Act soon for VMware VMSA-2026-0012 (three CVSS 9.3 guest-to-host flaws in ESX, Workstation and Fusion).",
-   "item_ids": [
-    "sonicwall-sma1000-152654",
-    "vmware-vmsa-2026-0012"
-   ]
-  },
-  {
-   "at": "2026-12-17T20:18:51Z",
-   "summary": "Added Act now for Ping Identity PingAM (CVE-2026-133146, added to CISA KEV on December 17) and Act soon for Node.js 26 (CVE-2026-143945, critical JSON.parse memory corruption fixed in 26.15.1).",
-   "item_ids": [
-    "nodejs-26-json-parse-143945",
-    "pingam-self-registration-133146"
-   ]
-  },
-  {
-   "at": "2026-12-17T22:26:49Z",
-   "summary": "Added Act now for ServiceNow AI Platform (CVE-2026-138442, CVSS 9.3 unauthenticated sandbox escape with limited exploitation confirmed prior to remediation) and Act soon for Nagios XI (2026R2.1.1 SQL injection security release).",
-   "item_ids": [
-    "servicenow-ai-platform",
-    "nagios-xi"
-   ]
-  }
- ],
- "featured_item_ids": [],
- "items": [
-  {
-   "id": "eset-ghostbroker-darkswordbroker",
-   "product": "Android phones (GhostBroker malware) and iPhones (DarkSwordBroker malware)",
-   "audience": "end_users",
-   "kind": "incident",
-   "verification": "early_signal",
-   "priority": "act_soon",
-   "action_type": "investigate",
-   "fix_status": "unknown",
-   "priority_reason": "ESET says GhostBroker exploits two Android kernel flaws in the wild to get root and take remote control of phones, and was spread before the November 2026 Android Security Bulletin was published.",
-   "cves": [
-    "CVE-2026-43499",
-    "CVE-2026-43284",
-    "CVE-2025-43520"
-   ],
-   "affected": "Per ESET: Android devices across many models, firmware builds and kernel versions, including recent models from Samsung, Google, vivo/iQOO, OPPO, Xiaomi, Redmi and OnePlus, that are missing fixes for CVE-2026-43499 (GhostLock) and CVE-2026-43284 (Dirty Frag); and iPhones where the AuraTunnel app is sideloaded. Victims had to install the apps from the AuroraEx scam site, not an official app store.",
-   "fixes": [],
-   "summary": "Not yet verified. ESET Research reported on December 17 that GhostBroker, Android malware posing as an investment app from the fraudulent AuroraEx platform, bundles 133 exploit profiles and uses CVE-2026-43499 (GhostLock) and CVE-2026-43284 (Dirty Frag) to gain temporary root, then turns on accessibility, device admin and screen capture for live screen streaming and remote control. ESET says it is the first documented in-the-wild Android malware using a GhostLock exploit. The same site spreads DarkSwordBroker, an iOS fake VPN app (AuraTunnel) whose kernel exploit closely matches the exploitation of CVE-2025-43520; it targets keychain data, Apple Notes and more than 150 crypto wallet apps. ESET saw few infections and says the scheme is invitation-only.",
-   "action": "Install the latest Android security update for your phone (the 2026-11-05 security patch level or later) and keep iOS up to date. Do not install investment or VPN apps from links or websites a contact sends you; use official app stores only. If you installed apps from AuroraEx or a VPN called AuraTunnel, treat the phone as compromised: back up personal data, factory reset, and move crypto funds and change passwords from a clean device.",
-   "gaps": "ESET says GhostLock was fixed in the Android Security Bulletin at the November 5, 2026 patch level; which patch level covers Dirty Frag on every vendor's phones was not checked, and phones that no longer get updates stay exposed.",
-   "exploitation": {
-    "status": "reported",
-    "source_ids": [
-     "eset-ghostbroker-blog"
-    ]
-   },
-   "kev": [],
-   "cvss": [],
-   "epss": [],
-   "discovery": {
-    "type": "exploitation",
-    "original_url": "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/",
-    "original_published_at": "2026-12-17T10:00:00Z",
-    "first_seen_at": "2026-12-17T10:14:29Z",
-    "detected_via": "mastodon:watch:esetresearch@infosec.exchange"
-   },
-   "sources": [
+  "schema_version": 2,
+  "digest_date": "2026-12-17",
+  "coverage_start": "2026-12-17",
+  "coverage_end": "2026-12-17",
+  "published_at": "2026-12-17T10:24:20Z",
+  "updated_at": "2026-12-18T00:25:58Z",
+  "corrections": [
     {
-     "id": "eset-ghostbroker-blog",
-     "kind": "researcher_report",
-     "url": "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/",
-     "label": "ESET Research: GhostBroker roots Android devices, DarkSwordBroker targets iOS",
-     "checked_at": "2026-12-17T10:24:36Z",
-     "supports": [
-      "summary",
-      "affected",
-      "exploitation",
-      "discovery",
-      "action"
-     ]
+      "at": "2026-12-17T10:24:20Z",
+      "summary": "Added an early signal: ESET reports GhostBroker Android malware rooting phones in the wild with GhostLock (CVE-2026-43499) and Dirty Frag (CVE-2026-43284), plus DarkSwordBroker iOS malware.",
+      "item_ids": [
+        "eset-ghostbroker-darkswordbroker"
+      ]
     },
     {
-     "id": "eset-ghostbroker-pr",
-     "kind": "researcher_report",
-     "url": "https://www.globenewswire.com/news-release/2026/12/17/3423302/0/en/ghostbroker-roots-android-devices-and-darkswordbroker-targets-ios-eset-research-discovers.html",
-     "label": "ESET press release (GlobeNewswire), December 17, 2026",
-     "checked_at": "2026-12-17T10:24:20Z",
-     "supports": [
-      "summary",
-      "affected",
-      "exploitation",
-      "priority_reason",
-      "gaps"
-     ]
+      "at": "2026-12-17T12:19:51Z",
+      "summary": "Added an Act now early signal: Synacktiv published an advisory and exploit code for an unauthenticated RCE in WALLIX Bastion (fixed in 12.0.27 and 12.5.0).",
+      "item_ids": [
+        "wallix-bastion-libsashimi-rce"
+      ]
     },
     {
-     "id": "eset-x-ghostbroker",
-     "kind": "social_report",
-     "url": "https://x.com/ESETresearch/status/2133502556257063231",
-     "label": "ESETresearch on X: GhostBroker thread (1/7)",
-     "checked_at": "2026-12-17T10:24:20Z",
-     "supports": [
-      "summary",
-      "discovery"
-     ]
+      "at": "2026-12-17T14:25:12Z",
+      "summary": "Added Act soon for WeChat for Android (Citizen Lab's BADFRIEND zero-click exploit by Candiru, fixed in 8.0.80) and Act now for the unpatched, exploited Regular Labs Library for Joomla 3 (CVE-2026-149344).",
+      "item_ids": [
+        "wechat-android-badfriend-candiru",
+        "regular-labs-library-j3-149344"
+      ]
     },
     {
-     "id": "bc-ghostbroker",
-     "kind": "researcher_report",
-     "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
-     "label": "BleepingComputer: New GhostBroker Android malware uses 133 exploits to root devices",
-     "checked_at": "2026-12-17T10:24:20Z",
-     "supports": [
-      "summary",
-      "action"
-     ]
+      "at": "2026-12-17T18:19:37Z",
+      "summary": "Added Act soon for PHP: the December 17 security releases (8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1) fix 15 advisories, five rated CRITICAL; this replaces the December 16 early signal.",
+      "item_ids": [
+        "php-security-release-dec17"
+      ]
+    },
+    {
+      "at": "2026-12-17T18:19:37Z",
+      "summary": "Added Act now for SonicWall SMA 1000 (CVE-2026-152654, management API authentication bypass with suspected exploitation attempts; fixed in 12.4.3-04052) and Act soon for VMware VMSA-2026-0012 (three CVSS 9.3 guest-to-host flaws in ESX, Workstation and Fusion).",
+      "item_ids": [
+        "sonicwall-sma1000-152654",
+        "vmware-vmsa-2026-0012"
+      ]
+    },
+    {
+      "at": "2026-12-17T20:18:51Z",
+      "summary": "Added Act now for Ping Identity PingAM (CVE-2026-133146, added to CISA KEV on December 17) and Act soon for Node.js 26 (CVE-2026-143945, critical JSON.parse memory corruption fixed in 26.15.1).",
+      "item_ids": [
+        "nodejs-26-json-parse-143945",
+        "pingam-self-registration-133146"
+      ]
+    },
+    {
+      "at": "2026-12-17T22:26:49Z",
+      "summary": "Added Act now for ServiceNow AI Platform (CVE-2026-138442, CVSS 9.3 unauthenticated sandbox escape with limited exploitation confirmed prior to remediation) and Act soon for Nagios XI (2026R2.1.1 SQL injection security release).",
+      "item_ids": [
+        "servicenow-ai-platform",
+        "nagios-xi"
+      ]
+    },
+    {
+      "at": "2026-12-18T00:25:58Z",
+      "summary": "Added verified Act now item for Meta Box AIO CVE-2026-13355 (active exploitation observed by Patchstack; fixed in 3.12.0) and verified Act soon item for Wasmtime GHSA-grwg-pjfq-cww7 (Critical Cranelift sandbox escape; fixed in 36.0.24/48.0.11/50.0.4/51.0.1).",
+      "item_ids": [
+        "meta-box-aio-13355",
+        "wasmtime-cranelift-spillslot-escape"
+      ]
     }
-   ]
-  },
-  {
-   "id": "wallix-bastion-libsashimi-rce",
-   "product": "WALLIX Bastion",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "early_signal",
-   "priority": "act_now",
-   "action_type": "investigate",
-   "fix_status": "unknown",
-   "priority_reason": "Synacktiv published an advisory and public exploit code on December 17 for an unauthenticated remote code execution flaw in this privileged access management appliance, reachable over its SSH proxy port and leading to root.",
-   "cves": [],
-   "affected": "Per Synacktiv: WALLIX Bastion 12.0.x up to 12.0.26 and 12.1.0 to 12.4.x, with the SSH proxy port (22/tcp) reachable.",
-   "fixes": [],
-   "summary": "Not yet verified against WALLIX's own advisory. Synacktiv reports a memory corruption bug in libsashimi, WALLIX's fork of libssh 0.7.1, that lets an unauthenticated attacker with network access to the Bastion SSH proxy port run commands in the sashimi service and then escalate to root, fully compromising the appliance. Per Synacktiv's timeline, WALLIX released patched versions and its own advisory on October 26, 2026; Synacktiv published its advisory and exploit code on December 17, which makes unpatched appliances much easier to attack.",
-   "action": "Upgrade WALLIX Bastion to 12.0.27 (12.0 branch) or 12.5.0 now, confirming the version in WALLIX's security alerts. Until then, restrict access to the Bastion SSH proxy port to trusted admin networks, and review the appliance for unexpected processes or accounts.",
-   "gaps": "No CVE ID is listed in Synacktiv's advisory. WALLIX's own October 26 alert was not opened to confirm the fixed versions. No exploitation in the wild has been reported.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": []
-   },
-   "kev": [],
-   "cvss": [],
-   "epss": [],
-   "discovery": {
-    "type": "exploitability",
-    "original_url": "https://www.synacktiv.com/en/advisories/wallix-bastion-remote-code-execution",
-    "original_published_at": null,
-    "first_seen_at": "2026-12-17T12:12:58Z",
-    "detected_via": "bluesky:execution:unauthenticated-rce"
-   },
-   "sources": [
+  ],
+  "featured_item_ids": [],
+  "items": [
     {
-     "id": "synacktiv-wallix-adv",
-     "kind": "researcher_report",
-     "url": "https://www.synacktiv.com/en/advisories/wallix-bastion-remote-code-execution",
-     "label": "Synacktiv advisory: WALLIX Bastion remote code execution",
-     "checked_at": "2026-12-17T12:19:46Z",
-     "supports": [
-      "summary",
-      "affected",
-      "action",
-      "priority_reason",
-      "discovery"
-     ]
+      "id": "eset-ghostbroker-darkswordbroker",
+      "product": "Android phones (GhostBroker malware) and iPhones (DarkSwordBroker malware)",
+      "audience": "end_users",
+      "kind": "incident",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "ESET says GhostBroker exploits two Android kernel flaws in the wild to get root and take remote control of phones, and was spread before the November 2026 Android Security Bulletin was published.",
+      "cves": [
+        "CVE-2026-43499",
+        "CVE-2026-43284",
+        "CVE-2025-43520"
+      ],
+      "affected": "Per ESET: Android devices across many models, firmware builds and kernel versions, including recent models from Samsung, Google, vivo/iQOO, OPPO, Xiaomi, Redmi and OnePlus, that are missing fixes for CVE-2026-43499 (GhostLock) and CVE-2026-43284 (Dirty Frag); and iPhones where the AuraTunnel app is sideloaded. Victims had to install the apps from the AuroraEx scam site, not an official app store.",
+      "fixes": [],
+      "summary": "Not yet verified. ESET Research reported on December 17 that GhostBroker, Android malware posing as an investment app from the fraudulent AuroraEx platform, bundles 133 exploit profiles and uses CVE-2026-43499 (GhostLock) and CVE-2026-43284 (Dirty Frag) to gain temporary root, then turns on accessibility, device admin and screen capture for live screen streaming and remote control. ESET says it is the first documented in-the-wild Android malware using a GhostLock exploit. The same site spreads DarkSwordBroker, an iOS fake VPN app (AuraTunnel) whose kernel exploit closely matches the exploitation of CVE-2025-43520; it targets keychain data, Apple Notes and more than 150 crypto wallet apps. ESET saw few infections and says the scheme is invitation-only.",
+      "action": "Install the latest Android security update for your phone (the 2026-11-05 security patch level or later) and keep iOS up to date. Do not install investment or VPN apps from links or websites a contact sends you; use official app stores only. If you installed apps from AuroraEx or a VPN called AuraTunnel, treat the phone as compromised: back up personal data, factory reset, and move crypto funds and change passwords from a clean device.",
+      "gaps": "ESET says GhostLock was fixed in the Android Security Bulletin at the November 5, 2026 patch level; which patch level covers Dirty Frag on every vendor's phones was not checked, and phones that no longer get updates stay exposed.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "eset-ghostbroker-blog"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/",
+        "original_published_at": "2026-12-17T10:00:00Z",
+        "first_seen_at": "2026-12-17T10:14:29Z",
+        "detected_via": "mastodon:watch:esetresearch@infosec.exchange"
+      },
+      "sources": [
+        {
+          "id": "eset-ghostbroker-blog",
+          "kind": "researcher_report",
+          "url": "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/",
+          "label": "ESET Research: GhostBroker roots Android devices, DarkSwordBroker targets iOS",
+          "checked_at": "2026-12-17T10:24:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "discovery",
+            "action"
+          ]
+        },
+        {
+          "id": "eset-ghostbroker-pr",
+          "kind": "researcher_report",
+          "url": "https://www.globenewswire.com/news-release/2026/12/17/3423302/0/en/ghostbroker-roots-android-devices-and-darkswordbroker-targets-ios-eset-research-discovers.html",
+          "label": "ESET press release (GlobeNewswire), December 17, 2026",
+          "checked_at": "2026-12-17T10:24:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "eset-x-ghostbroker",
+          "kind": "social_report",
+          "url": "https://x.com/ESETresearch/status/2133502556257063231",
+          "label": "ESETresearch on X: GhostBroker thread (1/7)",
+          "checked_at": "2026-12-17T10:24:20Z",
+          "supports": [
+            "summary",
+            "discovery"
+          ]
+        },
+        {
+          "id": "bc-ghostbroker",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
+          "label": "BleepingComputer: New GhostBroker Android malware uses 133 exploits to root devices",
+          "checked_at": "2026-12-17T10:24:20Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
     },
     {
-     "id": "synacktiv-bsky-wallix",
-     "kind": "social_report",
-     "url": "https://bsky.app/profile/synacktiv.com/post/3n4uh6xukxs2r",
-     "label": "Synacktiv on Bluesky: unauthenticated RCE in WALLIX Bastion",
-     "checked_at": "2026-12-17T12:19:46Z",
-     "supports": [
-      "discovery"
-     ]
+      "id": "wallix-bastion-libsashimi-rce",
+      "product": "WALLIX Bastion",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Synacktiv published an advisory and public exploit code on December 17 for an unauthenticated remote code execution flaw in this privileged access management appliance, reachable over its SSH proxy port and leading to root.",
+      "cves": [],
+      "affected": "Per Synacktiv: WALLIX Bastion 12.0.x up to 12.0.26 and 12.1.0 to 12.4.x, with the SSH proxy port (22/tcp) reachable.",
+      "fixes": [],
+      "summary": "Not yet verified against WALLIX's own advisory. Synacktiv reports a memory corruption bug in libsashimi, WALLIX's fork of libssh 0.7.1, that lets an unauthenticated attacker with network access to the Bastion SSH proxy port run commands in the sashimi service and then escalate to root, fully compromising the appliance. Per Synacktiv's timeline, WALLIX released patched versions and its own advisory on October 26, 2026; Synacktiv published its advisory and exploit code on December 17, which makes unpatched appliances much easier to attack.",
+      "action": "Upgrade WALLIX Bastion to 12.0.27 (12.0 branch) or 12.5.0 now, confirming the version in WALLIX's security alerts. Until then, restrict access to the Bastion SSH proxy port to trusted admin networks, and review the appliance for unexpected processes or accounts.",
+      "gaps": "No CVE ID is listed in Synacktiv's advisory. WALLIX's own October 26 alert was not opened to confirm the fixed versions. No exploitation in the wild has been reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.synacktiv.com/en/advisories/wallix-bastion-remote-code-execution",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-17T12:12:58Z",
+        "detected_via": "bluesky:execution:unauthenticated-rce"
+      },
+      "sources": [
+        {
+          "id": "synacktiv-wallix-adv",
+          "kind": "researcher_report",
+          "url": "https://www.synacktiv.com/en/advisories/wallix-bastion-remote-code-execution",
+          "label": "Synacktiv advisory: WALLIX Bastion remote code execution",
+          "checked_at": "2026-12-17T12:19:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "synacktiv-bsky-wallix",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/synacktiv.com/post/3n4uh6xukxs2r",
+          "label": "Synacktiv on Bluesky: unauthenticated RCE in WALLIX Bastion",
+          "checked_at": "2026-12-17T12:19:46Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wechat-android-badfriend-candiru",
+      "product": "WeChat for Android",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Citizen Lab found a zero-click exploit chain by spyware vendor Candiru that ran code inside WeChat for Android when the victim only opened the app; it was fired at numbers in several countries.",
+      "cves": [],
+      "affected": "WeChat for Android 8.0.79 and earlier, per Citizen Lab.",
+      "fixes": [
+        {
+          "component": "WeChat for Android",
+          "version": "8.0.80",
+          "platform": "Android",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "citizenlab-badfriend"
+          ]
+        }
+      ],
+      "summary": "Citizen Lab reported on December 17 that spyware company Candiru appears to have built BADFRIEND, a zero-click remote code execution chain against WeChat for Android. It abused WeChat's friend-request flow through two server-side bugs and four app bugs (including one in the SQLCipher library) to run the attacker's code with the app's full privileges; the only action needed was opening WeChat. Logs on a server that appeared to be Candiru's showed the exploit fired at numbers in Israel, Finland, China and Yemen. Tencent mitigated the server-side issues by October 10, 2026, and the client fixes shipped in the 8.0.80 releases.",
+      "action": "Update WeChat for Android to 8.0.80 or later from your app store, and keep automatic app updates on.",
+      "gaps": "No CVE IDs are listed in the report. Citizen Lab assesses the server it found was likely used for development or demos, so the number of real victims is unknown.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "citizenlab-badfriend"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-17T14:15:54Z",
+        "detected_via": "bluesky:watch:campuscodi.risky.biz, bluesky:zero_day:zero-day"
+      },
+      "sources": [
+        {
+          "id": "citizenlab-badfriend",
+          "kind": "researcher_report",
+          "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat/",
+          "label": "Citizen Lab Report 197: BADFRIEND, Candiru's in-the-wild zero-click exploit against Android WeChat users",
+          "checked_at": "2026-12-17T14:24:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "wechat-social",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/campuscodi.risky.biz/post/3n4un2463l22l",
+          "label": "campuscodi.risky.biz: Candiru WeChat zero-day",
+          "checked_at": "2026-12-17T14:24:12Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regular-labs-library-j3-149344",
+      "product": "Regular Labs Library plugin for Joomla 3",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "An unauthenticated file include in this Joomla 3 plugin has been exploited to drop webshells in campaigns on December 5 to 8 and December 16, 2026, and no fix is coming because Joomla 3 is end of life.",
+      "cves": [
+        "CVE-2026-149344"
+      ],
+      "affected": "System - Regular Labs Library plugin for Joomla 3, up to and including 23.9.3039 (the last Joomla 3 release). The Joomla 4, 5 and 6 builds are not affected.",
+      "fixes": [],
+      "summary": "mySites.guru reported on December 17 that the Regular Labs Library plugin for Joomla 3 has an unauthenticated local file include reachable through com_ajax, which attackers have used since December 5 to write webshells onto Joomla 3 sites. The Joomla CNA assigned CVE-2026-149344 (CVSS 4.0 score 9.2) the same day. Regular Labs ended Joomla 3 support in 2023, so no fixed release will ship.",
+      "action": "Plan to move Joomla 3 sites to Joomla 5 or 6 with a current Regular Labs Library (26.x). Until then, apply one of the stopgaps in mySites.guru's write-up (a one-line patch, a guard plugin or server rules), and check sites for webshells and unexpected PHP files.",
+      "gaps": "Details come from mySites.guru's write-up of a user's report; Regular Labs had not published its own notice when checked.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "mysites-guru-149344"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-17T14:15:54Z",
+        "detected_via": "infosec.exchange:local"
+      },
+      "sources": [
+        {
+          "id": "mysites-guru-149344",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344/",
+          "label": "mySites.guru: Regular Labs Library for Joomla 3 has an unpatched file include used to drop webshells",
+          "checked_at": "2026-12-17T14:24:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation",
+            "priority_reason",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "rl-social",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117801698414912178",
+          "label": "DailyCyberSecurity: Regular Labs Library CVE-2026-149344 exploited",
+          "checked_at": "2026-12-17T14:24:12Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "php-security-release-dec17",
+      "product": "PHP (all supported versions)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "PHP released security fixes for every supported branch on December 17, including five CRITICAL flaws (CVSS 4.0 9.2 to 9.3) that can lead to code execution or SQL injection in some configurations. No exploitation has been reported.",
+      "cves": [
+        "CVE-2026-151113",
+        "CVE-2026-150630",
+        "CVE-2026-150691",
+        "CVE-2026-151070",
+        "CVE-2026-128988"
+      ],
+      "affected": "PHP 8.2 before 8.2.37, 8.3 before 8.3.38, 8.4 before 8.4.29, 8.5 before 8.5.14 and 8.6 before 8.6.1. The CRITICAL flaws need specific setups: PHP running as an Apache module (mod_php), OPcache JIT, the gb18030 charset with MySQL, or legacy multibyte charsets with shell escaping.",
+      "fixes": [
+        {
+          "component": "PHP",
+          "version": "8.2.37",
+          "platform": null,
+          "branch": "8.2",
+          "cves": [
+            "CVE-2026-151113",
+            "CVE-2026-150630",
+            "CVE-2026-150691",
+            "CVE-2026-151070",
+            "CVE-2026-128988"
+          ],
+          "source_ids": [
+            "php-net-1217",
+            "php-ghsa-1217"
+          ]
+        },
+        {
+          "component": "PHP",
+          "version": "8.3.38",
+          "platform": null,
+          "branch": "8.3",
+          "cves": [
+            "CVE-2026-151113",
+            "CVE-2026-150630",
+            "CVE-2026-150691",
+            "CVE-2026-151070",
+            "CVE-2026-128988"
+          ],
+          "source_ids": [
+            "php-net-1217",
+            "php-ghsa-1217"
+          ]
+        },
+        {
+          "component": "PHP",
+          "version": "8.4.29",
+          "platform": null,
+          "branch": "8.4",
+          "cves": [
+            "CVE-2026-151113",
+            "CVE-2026-150630",
+            "CVE-2026-150691",
+            "CVE-2026-151070",
+            "CVE-2026-128988"
+          ],
+          "source_ids": [
+            "php-net-1217",
+            "php-ghsa-1217"
+          ]
+        },
+        {
+          "component": "PHP",
+          "version": "8.5.14",
+          "platform": null,
+          "branch": "8.5",
+          "cves": [
+            "CVE-2026-151113",
+            "CVE-2026-150630",
+            "CVE-2026-150691",
+            "CVE-2026-151070",
+            "CVE-2026-128988"
+          ],
+          "source_ids": [
+            "php-net-1217",
+            "php-ghsa-1217"
+          ]
+        },
+        {
+          "component": "PHP",
+          "version": "8.6.1",
+          "platform": null,
+          "branch": "8.6",
+          "cves": [
+            "CVE-2026-151113",
+            "CVE-2026-150630",
+            "CVE-2026-150691",
+            "CVE-2026-151070",
+            "CVE-2026-128988"
+          ],
+          "source_ids": [
+            "php-net-1217",
+            "php-ghsa-1217"
+          ]
+        }
+      ],
+      "summary": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 shipped on December 17 and fix 15 security advisories. The five rated CRITICAL are two memory-safety bugs in the Apache module (CVE-2026-151113 and CVE-2026-150630), JIT memory corruption in OPcache (CVE-2026-150691), a MySQL string-escaping bypass with the gb18030 charset that can lead to SQL injection (CVE-2026-151070), and a shell-escaping bypass with legacy charsets that can lead to command injection (CVE-2026-128988). The other ten fixes are rated high or medium and are mostly crashes, denial of service and information leaks.",
+      "action": "Update PHP to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 or later, or install your distribution's or host's patched package when it ships. Start with servers that run PHP as an Apache module, use OPcache JIT, or connect to MySQL with the gb18030 charset.",
+      "gaps": "EPSS scores were not yet available for these new CVEs. Distribution and hosting packages may arrive later than the upstream releases.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "php-ghsa-1217"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-151113",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-150630",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-150691",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-151070",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128988",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151113",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "PHP",
+          "source_ids": [
+            "php-ghsa-1217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-150630",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "PHP",
+          "source_ids": [
+            "php-ghsa-1217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-150691",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "PHP",
+          "source_ids": [
+            "php-ghsa-1217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-151070",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "PHP",
+          "source_ids": [
+            "php-ghsa-1217"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128988",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "PHP",
+          "source_ids": [
+            "php-ghsa-1217"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.php.net/archive/2026.php",
+        "original_published_at": "2026-12-17T14:14:00Z",
+        "first_seen_at": "2026-12-17T16:18:15Z",
+        "detected_via": "mastodon (campuscodi watch)"
+      },
+      "sources": [
+        {
+          "id": "php-net-1217",
+          "kind": "vendor_advisory",
+          "url": "https://www.php.net/archive/2026.php",
+          "label": "php.net: PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 released (17 Dec 2026)",
+          "checked_at": "2026-12-17T16:23:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "php-ghsa-1217",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/php/php-src/security/advisories",
+          "label": "php-src GitHub security advisories published December 17, 2026",
+          "checked_at": "2026-12-17T16:23:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-1217",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-17T16:23:50Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "php-campuscodi",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@campuscodi/117802151028946970",
+          "label": "Catalin Cimpanu on Mastodon: PHP security update is out",
+          "checked_at": null,
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sonicwall-sma1000-152654",
+      "product": "SonicWall SMA 1000 Series (12.4.x firmware)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "SonicWall disclosed a CVSS 9.8 unauthenticated authentication bypass in the SMA 1000 management API on December 17 and says it is aware of suspected exploitation attempts.",
+      "cves": [
+        "CVE-2026-152654"
+      ],
+      "affected": "SMA 1000 models 6210, 7210 and 8200v running 12.4.3-03670 (platform-hotfix) and older 12.4.x firmware. SonicWall says 12.5.x firmware, SMA 100 appliances and SSL-VPN on SonicWall firewalls are not affected.",
+      "fixes": [
+        {
+          "component": "SMA 1000 firmware",
+          "version": "12.4.3-04052 (platform-hotfix)",
+          "platform": "SMA 1000 6210, 7210, 8200v",
+          "branch": "12.4",
+          "cves": [
+            "CVE-2026-152654"
+          ],
+          "source_ids": [
+            "sonicwall-snwlid-2026-0024"
+          ]
+        }
+      ],
+      "summary": "SonicWall advisory SNWLID-2026-0024 (December 17) says the management console REST API of SMA 1000 appliances on 12.4.x firmware has an authentication bypass (CVE-2026-152654, CVSS 3.0 9.8). A remote, unauthenticated attacker who can reach the management interface can read the configuration and change security settings. Where SSH is reachable, the attacker may be able to take over the operating system. SonicWall says it has seen suspected exploitation attempts, but exploitation of customer systems is unconfirmed.",
+      "action": "Upgrade SMA 1000 appliances on 12.4.x to 12.4.3-04052 (platform-hotfix) or later. Until then, allow the management interface (TCP 8443) and SSH (TCP 22) only from trusted admin networks at an upstream firewall. Check the indicators SonicWall lists, such as management API requests with no admin login, unexpected config exports, SSH setting or key changes, and new accounts.",
+      "gaps": "The advisory's workaround section says to install the fix once it is released, but its Fixed Software section already lists 12.4.3-04052; confirm the build is available in MySonicWall.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "sonicwall-snwlid-2026-0024"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-152654",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217b"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152654",
+          "score": 9.8,
+          "version": "3.0",
+          "authority": "SonicWall",
+          "source_ids": [
+            "sonicwall-snwlid-2026-0024"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-17T18:13:00Z",
+        "detected_via": "mastodon (campuscodi watch)"
+      },
+      "sources": [
+        {
+          "id": "sonicwall-snwlid-2026-0024",
+          "kind": "vendor_advisory",
+          "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+          "label": "SonicWall SNWLID-2026-0024: SMA 1000 Series management API authentication bypass",
+          "checked_at": "2026-12-17T18:18:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "cvss",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cisa-kev-1217b",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-17T18:18:37Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "sonicwall-campuscodi",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@campuscodi/117802927033776894",
+          "label": "Catalin Cimpanu on Mastodon: new SonicWall SMA zero-day",
+          "checked_at": null,
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vmware-vmsa-2026-0012",
+      "product": "VMware ESX, vCenter, Workstation, Fusion and Remote Console",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Broadcom's December 17 advisory VMSA-2026-0012 fixes three CRITICAL (CVSS 9.3) flaws that let an admin inside a virtual machine run code on the host. No exploitation is reported.",
+      "cves": [
+        "CVE-2026-149556",
+        "CVE-2026-149557",
+        "CVE-2026-149558"
+      ],
+      "affected": "VMware ESX 9.1.x, 9.0.x and 8.0, vCenter 9.1.x, 9.0.x and 8.0, Workstation and Fusion 26H1, and Remote Console, including the versions in VMware Cloud Foundation, vSphere Foundation and Telco Cloud. Each flaw needs a specific feature: 3D graphics acceleration (CVE-2026-149556), 9PFS shared folders, which are off by default (CVE-2026-149557), or a VMXNET3 network adapter (CVE-2026-149558).",
+      "fixes": [
+        {
+          "component": "ESX",
+          "version": "9.1.2.0",
+          "platform": null,
+          "branch": "9.1",
+          "cves": [
+            "CVE-2026-149556"
+          ],
+          "source_ids": [
+            "vmsa-2026-0012"
+          ]
+        },
+        {
+          "component": "ESX",
+          "version": "9.0.2.0200",
+          "platform": null,
+          "branch": "9.0",
+          "cves": [
+            "CVE-2026-149556"
+          ],
+          "source_ids": [
+            "vmsa-2026-0012"
+          ]
+        },
+        {
+          "component": "ESXi",
+          "version": "8.0 U3m",
+          "platform": null,
+          "branch": "8.0",
+          "cves": [
+            "CVE-2026-149556"
+          ],
+          "source_ids": [
+            "vmsa-2026-0012"
+          ]
+        },
+        {
+          "component": "Workstation",
+          "version": "26H2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-149556",
+            "CVE-2026-149557",
+            "CVE-2026-149558"
+          ],
+          "source_ids": [
+            "vmsa-2026-0012"
+          ]
+        },
+        {
+          "component": "Fusion",
+          "version": "26H2",
+          "platform": "macOS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-149556",
+            "CVE-2026-149557",
+            "CVE-2026-149558"
+          ],
+          "source_ids": [
+            "vmsa-2026-0012"
+          ]
+        }
+      ],
+      "summary": "Broadcom published VMSA-2026-0012 on December 17, covering 13 CVEs rated CVSS 3 4.4 to 9.3. The three CRITICAL flaws let someone with administrator rights inside a guest VM run code on the host: an out-of-bounds access in the SVGA device in ESX, Workstation and Fusion (CVE-2026-149556), a heap overflow in the 9PFS shared-folders feature in Workstation and Fusion (CVE-2026-149557), and an out-of-bounds write in the VMXNET3 adapter in Workstation and Fusion (CVE-2026-149558). The other CVEs affect vCenter, Workstation for Windows and Remote Console. Broadcom lists no workarounds.",
+      "action": "Update ESX to 9.1.2.0, 9.0.2.0200 or 8.0 U3m, and Workstation and Fusion to 26H2. Update vCenter 9.1 to 9.1.2.0100 and vCenter 8.0 to 8.0 U3n. Start with hosts that run VMs you don't fully trust or that have 3D graphics acceleration enabled.",
+      "gaps": "Broadcom lists the vCenter 9.0.x patch as pending. EPSS scores were not yet available for these new CVEs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vmsa-2026-0012"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149556",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217b"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149557",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217b"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149558",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217b"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149556",
+          "score": 9.3,
+          "version": "3",
+          "authority": "Broadcom",
+          "source_ids": [
+            "vmsa-2026-0012"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149557",
+          "score": 9.3,
+          "version": "3",
+          "authority": "Broadcom",
+          "source_ids": [
+            "vmsa-2026-0012"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149558",
+          "score": 9.3,
+          "version": "3",
+          "authority": "Broadcom",
+          "source_ids": [
+            "vmsa-2026-0012"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-17T18:13:00Z",
+        "detected_via": "x:watchlist"
+      },
+      "sources": [
+        {
+          "id": "vmsa-2026-0012",
+          "kind": "vendor_advisory",
+          "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+          "label": "Broadcom VMSA-2026-0012: VMware ESX, vCenter, Workstation, Fusion and Remote Console updates",
+          "checked_at": "2026-12-17T18:18:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "cvss",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cisa-kev-1217b",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-17T18:18:37Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "vmware-vmwaresrc",
+          "kind": "social_report",
+          "url": "https://x.com/VMwareSRC/status/2133608105099591982",
+          "label": "VMware Security Response Center on X: new Critical advisory",
+          "checked_at": null,
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nodejs-26-json-parse-143945",
+      "product": "Node.js 26 (and 27 alpha)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "The Node.js project rates CVE-2026-143945 critical. An unauthenticated attacker who can send JSON to a Node.js 26 app can crash it, and the project reproduced a code-execution exploit under specific conditions. No exploitation in the wild is reported.",
+      "cves": [
+        "CVE-2026-143945"
+      ],
+      "affected": "Node.js 26 up to 26.15.0 and Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0. Node.js 24 and 22 are not affected.",
+      "fixes": [
+        {
+          "component": "Node.js",
+          "version": "26.15.1",
+          "platform": null,
+          "branch": "26",
+          "cves": [
+            "CVE-2026-143945"
+          ],
+          "source_ids": [
+            "nodejs-blog-143945"
+          ]
+        },
+        {
+          "component": "Node.js",
+          "version": "27.0.0-alpha.0.4.0",
+          "platform": null,
+          "branch": "27 alpha",
+          "cves": [
+            "CVE-2026-143945"
+          ],
+          "source_ids": [
+            "nodejs-blog-143945"
+          ]
+        }
+      ],
+      "summary": "The Node.js project says JSON.parse() in the V8 14.6 engine bundled with Node.js 26 can leave memory corrupted after it rejects certain deeply nested, malformed JSON (CVE-2026-143945). Catching the SyntaxError does not help, and framework JSON body parsers are affected too. The impact is a crash and, in the project's tests, remote code execution against an official 26.15.0 binary when the app echoes parsed JSON back and no reverse proxy sits in front. The fix shipped in 26.15.1 on December 12, and the project announced it as a security fix on December 17.",
+      "action": "Upgrade every Node.js 26 install to 26.15.1 or later (27 alpha users to 27.0.0-alpha.0.4.0), then restart all Node.js processes. Rebuild containers whose base images bundle an older Node.js 26. Node.js 22 and 24 need no action.",
+      "gaps": "No CVSS score or EPSS data was available at publication.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nodejs-blog-143945"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-143945",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217c"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-17T20:11:50Z",
+        "detected_via": "social_collect (bluesky/mastodon/x CVE searches)"
+      },
+      "sources": [
+        {
+          "id": "nodejs-blog-143945",
+          "kind": "vendor_advisory",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "label": "Node.js: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+          "checked_at": "2026-12-17T20:17:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cisa-kev-1217c",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-17T20:17:51Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "nodejs-bsky-143945",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/nodejs.org/post/3n4v5kiohnr2n",
+          "label": "Node.js on Bluesky: security notice for 26.15.1",
+          "checked_at": null,
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pingam-self-registration-133146",
+      "product": "Ping Identity PingAM (self-hosted, including ForgeOps)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "CISA added CVE-2026-133146 to its Known Exploited Vulnerabilities catalog on December 17 with a December 20 due date. The CVE record rates it CVSS 4.0 9.5.",
+      "cves": [
+        "CVE-2026-133146"
+      ],
+      "affected": "Self-hosted PingAM 7.0.0 through 8.1.1 (7.0.0-7.0.2, 7.1.0-7.1.4, 7.2.0-7.2.2, 7.3.0-7.3.3, 7.4.0-7.4.2, 7.5.0-7.5.3, 8.0.0-8.0.2, 8.1.0-8.1.1), including standalone PingAM with PingIDM and ForgeOps deployments. Only default, unhardened deployments with a self-service registration journey exposed in the top-level realm are affected.",
+      "fixes": [],
+      "summary": "PingAM doesn't block every reserved identity name at self-service registration (CVE-2026-133146). On default, unhardened self-hosted deployments that expose self-service registration in the top-level realm, an attacker can register a username that collides with a reserved identity and get temporary elevated access. CISA says the flaw is exploited, has added it to KEV, and calls for forensic triage.",
+      "action": "Apply the fix or mitigation in Ping Identity advisory SECADV202609. Until then, turn off self-service registration in the top-level realm or move it to a subrealm, and harden the deployment. Look for accounts registered with names that match reserved or administrative identities and for unexpected admin activity.",
+      "gaps": "Ping Identity's advisory SECADV202609 (named in the CISA KEV entry) did not load for us, so fixed versions are not listed here. Check that advisory and Ping's PingAM downloads for the fixed builds.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-1217c"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-133146",
+          "listed": true,
+          "date_added": "2026-12-17",
+          "source_ids": [
+            "cisa-kev-1217c"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-133146",
+          "score": 9.5,
+          "version": "4.0",
+          "authority": "Ping Identity",
+          "source_ids": [
+            "cve-133146"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-17T20:18:51Z",
+        "detected_via": "cisa-kev feed check"
+      },
+      "sources": [
+        {
+          "id": "cve-133146",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+          "label": "CVE Record: CVE-2026-133146",
+          "checked_at": "2026-12-17T20:17:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cisa-kev-1217c",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-17T20:17:51Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicenow-ai-platform",
+      "product": "ServiceNow AI Platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "ServiceNow disclosed a CVSS 9.3 unauthenticated sandbox escape (CVE-2026-138442) that allows arbitrary code execution and says it detected limited exploitation prior to remediation.",
+      "cves": [
+        "CVE-2026-138442"
+      ],
+      "affected": "ServiceNow AI Platform versions before Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13; Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8; and Brazil Patch 1 or Patch 2.",
+      "fixes": [
+        {
+          "component": "ServiceNow AI Platform (Yokohama)",
+          "version": "Yokohama Patch 13 Hot Fix 5a",
+          "platform": null,
+          "branch": "Yokohama",
+          "cves": [
+            "CVE-2026-138442"
+          ],
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        },
+        {
+          "component": "ServiceNow AI Platform (Zurich)",
+          "version": "Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13",
+          "platform": null,
+          "branch": "Zurich",
+          "cves": [
+            "CVE-2026-138442"
+          ],
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        },
+        {
+          "component": "ServiceNow AI Platform (Australia)",
+          "version": "Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8",
+          "platform": null,
+          "branch": "Australia",
+          "cves": [
+            "CVE-2026-138442"
+          ],
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        },
+        {
+          "component": "ServiceNow AI Platform (Brazil)",
+          "version": "Brazil Patch 1 or Patch 2",
+          "platform": null,
+          "branch": "Brazil",
+          "cves": [
+            "CVE-2026-138442"
+          ],
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        }
+      ],
+      "summary": "ServiceNow disclosed an unauthenticated sandbox escape in the ServiceNow AI Platform (CVE-2026-138442, CVSS 4.0 9.3, CWE-470 unsafe reflection) on December 17. An unauthenticated attacker can bypass script sandbox restrictions and execute arbitrary code on an affected instance. ServiceNow says it deployed an update to hosted instances, provided the update to partners and self-hosted customers, detected limited exploitation prior to remediation, and notified customers identified as affected directly.",
+      "action": "For self-hosted or partner-hosted ServiceNow AI Platform instances, apply the appropriate security patch now: Yokohama Patch 13 Hot Fix 5a or later, Zurich Patch 10 Hot Fix 4b / Patch 12 / Patch 12a / Patch 13 or later, Australia Patch 5 / 5a / 6 / 7 / 8 or later, or Brazil Patch 1 / 2 or later (see KB3241765). Confirm hosted instances received ServiceNow's update and check for any direct vendor notification.",
+      "gaps": "ServiceNow KB3241765 requires customer authentication; affected ranges, fixes, CVSS 4.0 score, and limited-exploitation confirmation come from ServiceNow's published CNA CVE record. FIRST EPSS has not published a score for CVE-2026-138442 yet.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cve-2026-138442-sn"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138442",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1217-1400"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-138442",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "ServiceNow",
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+        "original_published_at": "2026-12-17T19:46:43Z",
+        "first_seen_at": "2026-12-17T22:13:18Z",
+        "detected_via": "bluesky:privilege:sandbox-escape"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-138442-sn",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+          "label": "CVE-2026-138442 (ServiceNow CNA): Unauthenticated Sandbox Escape in ServiceNow AI Platform (KB3241765)",
+          "checked_at": "2026-12-17T22:26:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "cvss",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cisa-kev-1217-1400",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-17T22:26:49Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "aisecguru-bsky-138442",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n4vd3zrfke2p",
+          "label": "aisecguru on Bluesky: ServiceNow AI Platform CVE-2026-138442 sandbox escape",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nagios-xi",
+      "product": "Nagios XI",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Nagios released Nagios XI 2026R2.1.1 on December 17 to fix a SQL injection vulnerability and strongly recommends upgrading as soon as possible.",
+      "cves": [],
+      "affected": "Nagios XI releases prior to 2026R2.1.1.",
+      "fixes": [
+        {
+          "component": "Nagios XI",
+          "version": "2026R2.1.1",
+          "platform": null,
+          "branch": "2026R2",
+          "cves": [],
+          "source_ids": [
+            "nagios-xi-2026r2-1-1"
+          ]
+        }
+      ],
+      "summary": "Nagios Enterprises released Nagios XI 2026R2.1.1 on December 17, 2026 as a security release fixing a potential SQL injection vulnerability (GL:XI!3011). Nagios strongly recommends upgrading as soon as possible. No CVE identifier or CVSS score has been published in the changelog.",
+      "action": "Upgrade Nagios XI to 2026R2.1.1 or later.",
+      "gaps": "No CVE ID, CVSS score, authentication requirement, or exploitation status is listed in the Nagios XI 2026R2.1.1 changelog.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.nagios.com/changelog/nagios-xi/2026r2-1-1/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-17T22:13:18Z",
+        "detected_via": "bluesky:execution:sql-injection"
+      },
+      "sources": [
+        {
+          "id": "nagios-xi-2026r2-1-1",
+          "kind": "vendor_advisory",
+          "url": "https://www.nagios.com/changelog/nagios-xi/2026r2-1-1/",
+          "label": "Nagios XI 2026R2.1.1 changelog (December 17, 2026)",
+          "checked_at": "2026-12-17T22:26:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "nagiosinc-bsky-2026r211",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/nagiosinc.bsky.social/post/3n4vh5vxdjp2i",
+          "label": "Nagios on Bluesky: Nagios XI 2026R2.1.1 security release",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meta-box-aio-13355",
+      "product": "Meta Box AIO, MB Frontend Submission, and MB User Profile (WordPress)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Patchstack observed active exploitation attempts starting December 17 (04:11 UTC) against CVE-2026-13355 (CVSS 9.8), an unauthenticated WordPress Administrator privilege escalation.",
+      "cves": [
+        "CVE-2026-13355"
+      ],
+      "affected": "WordPress sites running Meta Box AIO 3.11.0 and earlier, or running both standalone extensions MB Frontend Submission 4.6.0 and earlier and MB User Profile 2.6.0 and earlier. The free Meta Box plugin on WordPress.org is not affected.",
+      "fixes": [
+        {
+          "component": "Meta Box AIO",
+          "version": "3.12.0",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-13355"
+          ],
+          "source_ids": [
+            "patchstack-cve-2026-13355"
+          ]
+        },
+        {
+          "component": "MB Frontend Submission",
+          "version": "4.6.1",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-13355"
+          ],
+          "source_ids": [
+            "patchstack-cve-2026-13355"
+          ]
+        },
+        {
+          "component": "MB User Profile",
+          "version": "2.7.0",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-13355"
+          ],
+          "source_ids": [
+            "patchstack-cve-2026-13355"
+          ]
+        }
+      ],
+      "summary": "Patchstack reports active exploitation attempts observed starting December 17, 2026 at 04:11 UTC against CVE-2026-13355 (CVSS 9.8), an unauthenticated privilege escalation flaw in the Meta Box AIO WordPress plugin and its bundled MB Frontend Submission and MB User Profile extensions. Missing authorization chained with an unvalidated role attribute allows an unauthenticated attacker to overwrite a page and create Administrator accounts. Sites running only the free Meta Box plugin are not affected.",
+      "action": "Update Meta Box AIO to 3.12.0 or later immediately (or update standalone MB Frontend Submission to 4.6.1 and MB User Profile to 2.7.0) and audit WordPress Administrator accounts and recently modified pages.",
+      "gaps": "CISA KEV and FIRST EPSS were not checked in this social-only run. Patchstack cites vendor advisory at metabox.io; only Patchstack's primary telemetry and advisory post was read.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "patchstack-cve-2026-13355"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-13355",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Patchstack",
+          "source_ids": [
+            "patchstack-cve-2026-13355"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://patchstack.com/articles/exploitation-attempts-observed-against-meta-box-aio-privilege-escalation-cve-2026-13355/",
+        "original_published_at": "2026-12-17T13:10:05Z",
+        "first_seen_at": "2026-12-18T00:16:50Z",
+        "detected_via": "bluesky:privilege"
+      },
+      "sources": [
+        {
+          "id": "patchstack-cve-2026-13355",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/articles/exploitation-attempts-observed-against-meta-box-aio-privilege-escalation-cve-2026-13355/",
+          "label": "Patchstack: Exploitation Attempts Observed Against Meta Box AIO Privilege Escalation (CVE-2026-13355)",
+          "checked_at": "2026-12-18T00:25:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "cvss",
+            "action",
+            "priority_reason",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "hikosachi-bsky-13355",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/hikosachi.com/post/3n4vntjr7ac25",
+          "label": "hikosachi.com on Bluesky: Meta Box AIO CVE-2026-13355 exploitation observed",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wasmtime-cranelift-spillslot-escape",
+      "product": "Wasmtime (Bytecode Alliance)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Bytecode Alliance published a Critical (CVSS 9.8) advisory for a Cranelift spillslot wraparound in all supported Wasmtime versions that can enable WebAssembly sandbox escape and native code execution.",
+      "cves": [],
+      "affected": "All supported Wasmtime releases prior to 36.0.24, 37.0.0 through 48.0.10, 49.0.0 through 50.0.3, and 51.0.0 across all ISAs (including the Pulley interpreter), when running untrusted or third-party WebAssembly modules.",
+      "fixes": [
+        {
+          "component": "Wasmtime",
+          "version": "36.0.24",
+          "platform": null,
+          "branch": "36.0",
+          "cves": [],
+          "source_ids": [
+            "wasmtime-ghsa-grwg-pjfq-cww7"
+          ]
+        },
+        {
+          "component": "Wasmtime",
+          "version": "48.0.11",
+          "platform": null,
+          "branch": "48.0",
+          "cves": [],
+          "source_ids": [
+            "wasmtime-ghsa-grwg-pjfq-cww7"
+          ]
+        },
+        {
+          "component": "Wasmtime",
+          "version": "50.0.4",
+          "platform": null,
+          "branch": "50.0",
+          "cves": [],
+          "source_ids": [
+            "wasmtime-ghsa-grwg-pjfq-cww7"
+          ]
+        },
+        {
+          "component": "Wasmtime",
+          "version": "51.0.1",
+          "platform": null,
+          "branch": "51.0",
+          "cves": [],
+          "source_ids": [
+            "wasmtime-ghsa-grwg-pjfq-cww7"
+          ]
+        }
+      ],
+      "summary": "Bytecode Alliance advisory GHSA-grwg-pjfq-cww7 (Critical, CVSS 9.8, no CVE assigned) warns that Cranelift's register allocator packs spillslot indices into a 24-bit field without a release-build bounds check. Very large WebAssembly functions with more than 2^24 spillslots can alias spillslots and violate sandbox semantics, potentially enabling arbitrary memory read/write or native code execution on all supported ISAs, including Pulley.",
+      "action": "Upgrade Wasmtime to 36.0.24, 48.0.11, 50.0.4, or 51.0.1 (or later), prioritizing deployments and CLIs that execute untrusted, user-uploaded, or third-party WebAssembly modules.",
+      "gaps": "No CVE identifier is assigned on GHSA-grwg-pjfq-cww7. No in-the-wild exploitation is reported in the advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-18T00:21:40Z",
+        "detected_via": "x:privilege"
+      },
+      "sources": [
+        {
+          "id": "wasmtime-ghsa-grwg-pjfq-cww7",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7",
+          "label": "Bytecode Alliance Wasmtime Advisory GHSA-grwg-pjfq-cww7",
+          "checked_at": "2026-12-18T00:25:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "gaps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "infrastack-x-wasmtime",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2133713230048751917",
+          "label": "infrastack_ai on X: Wasmtime Cranelift spillslot sandbox escape",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "wechat-android-badfriend-candiru",
-   "product": "WeChat for Android",
-   "audience": "end_users",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "Citizen Lab found a zero-click exploit chain by spyware vendor Candiru that ran code inside WeChat for Android when the victim only opened the app; it was fired at numbers in several countries.",
-   "cves": [],
-   "affected": "WeChat for Android 8.0.79 and earlier, per Citizen Lab.",
-   "fixes": [
-    {
-     "component": "WeChat for Android",
-     "version": "8.0.80",
-     "platform": "Android",
-     "branch": null,
-     "cves": [],
-     "source_ids": [
-      "citizenlab-badfriend"
-     ]
-    }
-   ],
-   "summary": "Citizen Lab reported on December 17 that spyware company Candiru appears to have built BADFRIEND, a zero-click remote code execution chain against WeChat for Android. It abused WeChat's friend-request flow through two server-side bugs and four app bugs (including one in the SQLCipher library) to run the attacker's code with the app's full privileges; the only action needed was opening WeChat. Logs on a server that appeared to be Candiru's showed the exploit fired at numbers in Israel, Finland, China and Yemen. Tencent mitigated the server-side issues by October 10, 2026, and the client fixes shipped in the 8.0.80 releases.",
-   "action": "Update WeChat for Android to 8.0.80 or later from your app store, and keep automatic app updates on.",
-   "gaps": "No CVE IDs are listed in the report. Citizen Lab assesses the server it found was likely used for development or demos, so the number of real victims is unknown.",
-   "exploitation": {
-    "status": "reported",
-    "source_ids": [
-     "citizenlab-badfriend"
-    ]
-   },
-   "kev": [],
-   "cvss": [],
-   "epss": [],
-   "discovery": {
-    "type": "exploitation",
-    "original_url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat/",
-    "original_published_at": null,
-    "first_seen_at": "2026-12-17T14:15:54Z",
-    "detected_via": "bluesky:watch:campuscodi.risky.biz, bluesky:zero_day:zero-day"
-   },
-   "sources": [
-    {
-     "id": "citizenlab-badfriend",
-     "kind": "researcher_report",
-     "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat/",
-     "label": "Citizen Lab Report 197: BADFRIEND, Candiru's in-the-wild zero-click exploit against Android WeChat users",
-     "checked_at": "2026-12-17T14:24:12Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "action",
-      "exploitation",
-      "priority_reason",
-      "discovery"
-     ]
-    },
-    {
-     "id": "wechat-social",
-     "kind": "social_report",
-     "url": "https://bsky.app/profile/campuscodi.risky.biz/post/3n4un2463l22l",
-     "label": "campuscodi.risky.biz: Candiru WeChat zero-day",
-     "checked_at": "2026-12-17T14:24:12Z",
-     "supports": [
-      "discovery"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "regular-labs-library-j3-149344",
-   "product": "Regular Labs Library plugin for Joomla 3",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_now",
-   "action_type": "mitigate",
-   "fix_status": "unavailable",
-   "priority_reason": "An unauthenticated file include in this Joomla 3 plugin has been exploited to drop webshells in campaigns on December 5 to 8 and December 16, 2026, and no fix is coming because Joomla 3 is end of life.",
-   "cves": [
-    "CVE-2026-149344"
-   ],
-   "affected": "System - Regular Labs Library plugin for Joomla 3, up to and including 23.9.3039 (the last Joomla 3 release). The Joomla 4, 5 and 6 builds are not affected.",
-   "fixes": [],
-   "summary": "mySites.guru reported on December 17 that the Regular Labs Library plugin for Joomla 3 has an unauthenticated local file include reachable through com_ajax, which attackers have used since December 5 to write webshells onto Joomla 3 sites. The Joomla CNA assigned CVE-2026-149344 (CVSS 4.0 score 9.2) the same day. Regular Labs ended Joomla 3 support in 2023, so no fixed release will ship.",
-   "action": "Plan to move Joomla 3 sites to Joomla 5 or 6 with a current Regular Labs Library (26.x). Until then, apply one of the stopgaps in mySites.guru's write-up (a one-line patch, a guard plugin or server rules), and check sites for webshells and unexpected PHP files.",
-   "gaps": "Details come from mySites.guru's write-up of a user's report; Regular Labs had not published its own notice when checked.",
-   "exploitation": {
-    "status": "reported",
-    "source_ids": [
-     "mysites-guru-149344"
-    ]
-   },
-   "kev": [],
-   "cvss": [],
-   "epss": [],
-   "discovery": {
-    "type": "exploitation",
-    "original_url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344/",
-    "original_published_at": null,
-    "first_seen_at": "2026-12-17T14:15:54Z",
-    "detected_via": "infosec.exchange:local"
-   },
-   "sources": [
-    {
-     "id": "mysites-guru-149344",
-     "kind": "researcher_report",
-     "url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344/",
-     "label": "mySites.guru: Regular Labs Library for Joomla 3 has an unpatched file include used to drop webshells",
-     "checked_at": "2026-12-17T14:24:12Z",
-     "supports": [
-      "summary",
-      "affected",
-      "action",
-      "exploitation",
-      "priority_reason",
-      "gaps",
-      "discovery"
-     ]
-    },
-    {
-     "id": "rl-social",
-     "kind": "social_report",
-     "url": "https://infosec.exchange/@DailyCyberSecurity/117801698414912178",
-     "label": "DailyCyberSecurity: Regular Labs Library CVE-2026-149344 exploited",
-     "checked_at": "2026-12-17T14:24:12Z",
-     "supports": [
-      "discovery"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "php-security-release-dec17",
-   "product": "PHP (all supported versions)",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "PHP released security fixes for every supported branch on December 17, including five CRITICAL flaws (CVSS 4.0 9.2 to 9.3) that can lead to code execution or SQL injection in some configurations. No exploitation has been reported.",
-   "cves": [
-    "CVE-2026-151113",
-    "CVE-2026-150630",
-    "CVE-2026-150691",
-    "CVE-2026-151070",
-    "CVE-2026-128988"
-   ],
-   "affected": "PHP 8.2 before 8.2.37, 8.3 before 8.3.38, 8.4 before 8.4.29, 8.5 before 8.5.14 and 8.6 before 8.6.1. The CRITICAL flaws need specific setups: PHP running as an Apache module (mod_php), OPcache JIT, the gb18030 charset with MySQL, or legacy multibyte charsets with shell escaping.",
-   "fixes": [
-    {
-     "component": "PHP",
-     "version": "8.2.37",
-     "platform": null,
-     "branch": "8.2",
-     "cves": [
-      "CVE-2026-151113",
-      "CVE-2026-150630",
-      "CVE-2026-150691",
-      "CVE-2026-151070",
-      "CVE-2026-128988"
-     ],
-     "source_ids": [
-      "php-net-1217",
-      "php-ghsa-1217"
-     ]
-    },
-    {
-     "component": "PHP",
-     "version": "8.3.38",
-     "platform": null,
-     "branch": "8.3",
-     "cves": [
-      "CVE-2026-151113",
-      "CVE-2026-150630",
-      "CVE-2026-150691",
-      "CVE-2026-151070",
-      "CVE-2026-128988"
-     ],
-     "source_ids": [
-      "php-net-1217",
-      "php-ghsa-1217"
-     ]
-    },
-    {
-     "component": "PHP",
-     "version": "8.4.29",
-     "platform": null,
-     "branch": "8.4",
-     "cves": [
-      "CVE-2026-151113",
-      "CVE-2026-150630",
-      "CVE-2026-150691",
-      "CVE-2026-151070",
-      "CVE-2026-128988"
-     ],
-     "source_ids": [
-      "php-net-1217",
-      "php-ghsa-1217"
-     ]
-    },
-    {
-     "component": "PHP",
-     "version": "8.5.14",
-     "platform": null,
-     "branch": "8.5",
-     "cves": [
-      "CVE-2026-151113",
-      "CVE-2026-150630",
-      "CVE-2026-150691",
-      "CVE-2026-151070",
-      "CVE-2026-128988"
-     ],
-     "source_ids": [
-      "php-net-1217",
-      "php-ghsa-1217"
-     ]
-    },
-    {
-     "component": "PHP",
-     "version": "8.6.1",
-     "platform": null,
-     "branch": "8.6",
-     "cves": [
-      "CVE-2026-151113",
-      "CVE-2026-150630",
-      "CVE-2026-150691",
-      "CVE-2026-151070",
-      "CVE-2026-128988"
-     ],
-     "source_ids": [
-      "php-net-1217",
-      "php-ghsa-1217"
-     ]
-    }
-   ],
-   "summary": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 shipped on December 17 and fix 15 security advisories. The five rated CRITICAL are two memory-safety bugs in the Apache module (CVE-2026-151113 and CVE-2026-150630), JIT memory corruption in OPcache (CVE-2026-150691), a MySQL string-escaping bypass with the gb18030 charset that can lead to SQL injection (CVE-2026-151070), and a shell-escaping bypass with legacy charsets that can lead to command injection (CVE-2026-128988). The other ten fixes are rated high or medium and are mostly crashes, denial of service and information leaks.",
-   "action": "Update PHP to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 or later, or install your distribution's or host's patched package when it ships. Start with servers that run PHP as an Apache module, use OPcache JIT, or connect to MySQL with the gb18030 charset.",
-   "gaps": "EPSS scores were not yet available for these new CVEs. Distribution and hosting packages may arrive later than the upstream releases.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": [
-     "php-ghsa-1217"
-    ]
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-151113",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217"
-     ]
-    },
-    {
-     "cve": "CVE-2026-150630",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217"
-     ]
-    },
-    {
-     "cve": "CVE-2026-150691",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217"
-     ]
-    },
-    {
-     "cve": "CVE-2026-151070",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217"
-     ]
-    },
-    {
-     "cve": "CVE-2026-128988",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-151113",
-     "score": 9.2,
-     "version": "4.0",
-     "authority": "PHP",
-     "source_ids": [
-      "php-ghsa-1217"
-     ]
-    },
-    {
-     "cve": "CVE-2026-150630",
-     "score": 9.2,
-     "version": "4.0",
-     "authority": "PHP",
-     "source_ids": [
-      "php-ghsa-1217"
-     ]
-    },
-    {
-     "cve": "CVE-2026-150691",
-     "score": 9.2,
-     "version": "4.0",
-     "authority": "PHP",
-     "source_ids": [
-      "php-ghsa-1217"
-     ]
-    },
-    {
-     "cve": "CVE-2026-151070",
-     "score": 9.3,
-     "version": "4.0",
-     "authority": "PHP",
-     "source_ids": [
-      "php-ghsa-1217"
-     ]
-    },
-    {
-     "cve": "CVE-2026-128988",
-     "score": 9.2,
-     "version": "4.0",
-     "authority": "PHP",
-     "source_ids": [
-      "php-ghsa-1217"
-     ]
-    }
-   ],
-   "epss": [],
-   "discovery": {
-    "type": "advisory_echo",
-    "original_url": "https://www.php.net/archive/2026.php",
-    "original_published_at": "2026-12-17T14:14:00Z",
-    "first_seen_at": "2026-12-17T16:18:15Z",
-    "detected_via": "mastodon (campuscodi watch)"
-   },
-   "sources": [
-    {
-     "id": "php-net-1217",
-     "kind": "vendor_advisory",
-     "url": "https://www.php.net/archive/2026.php",
-     "label": "php.net: PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 released (17 Dec 2026)",
-     "checked_at": "2026-12-17T16:23:50Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "action",
-      "priority_reason",
-      "discovery"
-     ]
-    },
-    {
-     "id": "php-ghsa-1217",
-     "kind": "vendor_advisory",
-     "url": "https://github.com/php/php-src/security/advisories",
-     "label": "php-src GitHub security advisories published December 17, 2026",
-     "checked_at": "2026-12-17T16:23:50Z",
-     "supports": [
-      "summary",
-      "affected",
-      "cvss",
-      "exploitation",
-      "priority_reason",
-      "fixes"
-     ]
-    },
-    {
-     "id": "cisa-kev-1217",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-     "label": "CISA Known Exploited Vulnerabilities catalog",
-     "checked_at": "2026-12-17T16:23:50Z",
-     "supports": [
-      "kev"
-     ]
-    },
-    {
-     "id": "php-campuscodi",
-     "kind": "social_report",
-     "url": "https://mastodon.social/@campuscodi/117802151028946970",
-     "label": "Catalin Cimpanu on Mastodon: PHP security update is out",
-     "checked_at": null,
-     "supports": [
-      "discovery"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "sonicwall-sma1000-152654",
-   "product": "SonicWall SMA 1000 Series (12.4.x firmware)",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_now",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "SonicWall disclosed a CVSS 9.8 unauthenticated authentication bypass in the SMA 1000 management API on December 17 and says it is aware of suspected exploitation attempts.",
-   "cves": [
-    "CVE-2026-152654"
-   ],
-   "affected": "SMA 1000 models 6210, 7210 and 8200v running 12.4.3-03670 (platform-hotfix) and older 12.4.x firmware. SonicWall says 12.5.x firmware, SMA 100 appliances and SSL-VPN on SonicWall firewalls are not affected.",
-   "fixes": [
-    {
-     "component": "SMA 1000 firmware",
-     "version": "12.4.3-04052 (platform-hotfix)",
-     "platform": "SMA 1000 6210, 7210, 8200v",
-     "branch": "12.4",
-     "cves": [
-      "CVE-2026-152654"
-     ],
-     "source_ids": [
-      "sonicwall-snwlid-2026-0024"
-     ]
-    }
-   ],
-   "summary": "SonicWall advisory SNWLID-2026-0024 (December 17) says the management console REST API of SMA 1000 appliances on 12.4.x firmware has an authentication bypass (CVE-2026-152654, CVSS 3.0 9.8). A remote, unauthenticated attacker who can reach the management interface can read the configuration and change security settings. Where SSH is reachable, the attacker may be able to take over the operating system. SonicWall says it has seen suspected exploitation attempts, but exploitation of customer systems is unconfirmed.",
-   "action": "Upgrade SMA 1000 appliances on 12.4.x to 12.4.3-04052 (platform-hotfix) or later. Until then, allow the management interface (TCP 8443) and SSH (TCP 22) only from trusted admin networks at an upstream firewall. Check the indicators SonicWall lists, such as management API requests with no admin login, unexpected config exports, SSH setting or key changes, and new accounts.",
-   "gaps": "The advisory's workaround section says to install the fix once it is released, but its Fixed Software section already lists 12.4.3-04052; confirm the build is available in MySonicWall.",
-   "exploitation": {
-    "status": "reported",
-    "source_ids": [
-     "sonicwall-snwlid-2026-0024"
-    ]
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-152654",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217b"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-152654",
-     "score": 9.8,
-     "version": "3.0",
-     "authority": "SonicWall",
-     "source_ids": [
-      "sonicwall-snwlid-2026-0024"
-     ]
-    }
-   ],
-   "epss": [],
-   "discovery": {
-    "type": "exploitation",
-    "original_url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
-    "original_published_at": null,
-    "first_seen_at": "2026-12-17T18:13:00Z",
-    "detected_via": "mastodon (campuscodi watch)"
-   },
-   "sources": [
-    {
-     "id": "sonicwall-snwlid-2026-0024",
-     "kind": "vendor_advisory",
-     "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
-     "label": "SonicWall SNWLID-2026-0024: SMA 1000 Series management API authentication bypass",
-     "checked_at": "2026-12-17T18:18:37Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "action",
-      "priority_reason",
-      "exploitation",
-      "cvss",
-      "gaps",
-      "discovery"
-     ]
-    },
-    {
-     "id": "cisa-kev-1217b",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-     "label": "CISA Known Exploited Vulnerabilities catalog",
-     "checked_at": "2026-12-17T18:18:37Z",
-     "supports": [
-      "kev"
-     ]
-    },
-    {
-     "id": "sonicwall-campuscodi",
-     "kind": "social_report",
-     "url": "https://mastodon.social/@campuscodi/117802927033776894",
-     "label": "Catalin Cimpanu on Mastodon: new SonicWall SMA zero-day",
-     "checked_at": null,
-     "supports": [
-      "discovery"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "vmware-vmsa-2026-0012",
-   "product": "VMware ESX, vCenter, Workstation, Fusion and Remote Console",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "Broadcom's December 17 advisory VMSA-2026-0012 fixes three CRITICAL (CVSS 9.3) flaws that let an admin inside a virtual machine run code on the host. No exploitation is reported.",
-   "cves": [
-    "CVE-2026-149556",
-    "CVE-2026-149557",
-    "CVE-2026-149558"
-   ],
-   "affected": "VMware ESX 9.1.x, 9.0.x and 8.0, vCenter 9.1.x, 9.0.x and 8.0, Workstation and Fusion 26H1, and Remote Console, including the versions in VMware Cloud Foundation, vSphere Foundation and Telco Cloud. Each flaw needs a specific feature: 3D graphics acceleration (CVE-2026-149556), 9PFS shared folders, which are off by default (CVE-2026-149557), or a VMXNET3 network adapter (CVE-2026-149558).",
-   "fixes": [
-    {
-     "component": "ESX",
-     "version": "9.1.2.0",
-     "platform": null,
-     "branch": "9.1",
-     "cves": [
-      "CVE-2026-149556"
-     ],
-     "source_ids": [
-      "vmsa-2026-0012"
-     ]
-    },
-    {
-     "component": "ESX",
-     "version": "9.0.2.0200",
-     "platform": null,
-     "branch": "9.0",
-     "cves": [
-      "CVE-2026-149556"
-     ],
-     "source_ids": [
-      "vmsa-2026-0012"
-     ]
-    },
-    {
-     "component": "ESXi",
-     "version": "8.0 U3m",
-     "platform": null,
-     "branch": "8.0",
-     "cves": [
-      "CVE-2026-149556"
-     ],
-     "source_ids": [
-      "vmsa-2026-0012"
-     ]
-    },
-    {
-     "component": "Workstation",
-     "version": "26H2",
-     "platform": null,
-     "branch": null,
-     "cves": [
-      "CVE-2026-149556",
-      "CVE-2026-149557",
-      "CVE-2026-149558"
-     ],
-     "source_ids": [
-      "vmsa-2026-0012"
-     ]
-    },
-    {
-     "component": "Fusion",
-     "version": "26H2",
-     "platform": "macOS",
-     "branch": null,
-     "cves": [
-      "CVE-2026-149556",
-      "CVE-2026-149557",
-      "CVE-2026-149558"
-     ],
-     "source_ids": [
-      "vmsa-2026-0012"
-     ]
-    }
-   ],
-   "summary": "Broadcom published VMSA-2026-0012 on December 17, covering 13 CVEs rated CVSS 3 4.4 to 9.3. The three CRITICAL flaws let someone with administrator rights inside a guest VM run code on the host: an out-of-bounds access in the SVGA device in ESX, Workstation and Fusion (CVE-2026-149556), a heap overflow in the 9PFS shared-folders feature in Workstation and Fusion (CVE-2026-149557), and an out-of-bounds write in the VMXNET3 adapter in Workstation and Fusion (CVE-2026-149558). The other CVEs affect vCenter, Workstation for Windows and Remote Console. Broadcom lists no workarounds.",
-   "action": "Update ESX to 9.1.2.0, 9.0.2.0200 or 8.0 U3m, and Workstation and Fusion to 26H2. Update vCenter 9.1 to 9.1.2.0100 and vCenter 8.0 to 8.0 U3n. Start with hosts that run VMs you don't fully trust or that have 3D graphics acceleration enabled.",
-   "gaps": "Broadcom lists the vCenter 9.0.x patch as pending. EPSS scores were not yet available for these new CVEs.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": [
-     "vmsa-2026-0012"
-    ]
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-149556",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217b"
-     ]
-    },
-    {
-     "cve": "CVE-2026-149557",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217b"
-     ]
-    },
-    {
-     "cve": "CVE-2026-149558",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217b"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-149556",
-     "score": 9.3,
-     "version": "3",
-     "authority": "Broadcom",
-     "source_ids": [
-      "vmsa-2026-0012"
-     ]
-    },
-    {
-     "cve": "CVE-2026-149557",
-     "score": 9.3,
-     "version": "3",
-     "authority": "Broadcom",
-     "source_ids": [
-      "vmsa-2026-0012"
-     ]
-    },
-    {
-     "cve": "CVE-2026-149558",
-     "score": 9.3,
-     "version": "3",
-     "authority": "Broadcom",
-     "source_ids": [
-      "vmsa-2026-0012"
-     ]
-    }
-   ],
-   "epss": [],
-   "discovery": {
-    "type": "advisory_echo",
-    "original_url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
-    "original_published_at": null,
-    "first_seen_at": "2026-12-17T18:13:00Z",
-    "detected_via": "x:watchlist"
-   },
-   "sources": [
-    {
-     "id": "vmsa-2026-0012",
-     "kind": "vendor_advisory",
-     "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
-     "label": "Broadcom VMSA-2026-0012: VMware ESX, vCenter, Workstation, Fusion and Remote Console updates",
-     "checked_at": "2026-12-17T18:18:37Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "action",
-      "priority_reason",
-      "exploitation",
-      "cvss",
-      "gaps",
-      "discovery"
-     ]
-    },
-    {
-     "id": "cisa-kev-1217b",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-     "label": "CISA Known Exploited Vulnerabilities catalog",
-     "checked_at": "2026-12-17T18:18:37Z",
-     "supports": [
-      "kev"
-     ]
-    },
-    {
-     "id": "vmware-vmwaresrc",
-     "kind": "social_report",
-     "url": "https://x.com/VMwareSRC/status/2133608105099591982",
-     "label": "VMware Security Response Center on X: new Critical advisory",
-     "checked_at": null,
-     "supports": [
-      "discovery"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "nodejs-26-json-parse-143945",
-   "product": "Node.js 26 (and 27 alpha)",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "The Node.js project rates CVE-2026-143945 critical. An unauthenticated attacker who can send JSON to a Node.js 26 app can crash it, and the project reproduced a code-execution exploit under specific conditions. No exploitation in the wild is reported.",
-   "cves": [
-    "CVE-2026-143945"
-   ],
-   "affected": "Node.js 26 up to 26.15.0 and Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0. Node.js 24 and 22 are not affected.",
-   "fixes": [
-    {
-     "component": "Node.js",
-     "version": "26.15.1",
-     "platform": null,
-     "branch": "26",
-     "cves": [
-      "CVE-2026-143945"
-     ],
-     "source_ids": [
-      "nodejs-blog-143945"
-     ]
-    },
-    {
-     "component": "Node.js",
-     "version": "27.0.0-alpha.0.4.0",
-     "platform": null,
-     "branch": "27 alpha",
-     "cves": [
-      "CVE-2026-143945"
-     ],
-     "source_ids": [
-      "nodejs-blog-143945"
-     ]
-    }
-   ],
-   "summary": "The Node.js project says JSON.parse() in the V8 14.6 engine bundled with Node.js 26 can leave memory corrupted after it rejects certain deeply nested, malformed JSON (CVE-2026-143945). Catching the SyntaxError does not help, and framework JSON body parsers are affected too. The impact is a crash and, in the project's tests, remote code execution against an official 26.15.0 binary when the app echoes parsed JSON back and no reverse proxy sits in front. The fix shipped in 26.15.1 on December 12, and the project announced it as a security fix on December 17.",
-   "action": "Upgrade every Node.js 26 install to 26.15.1 or later (27 alpha users to 27.0.0-alpha.0.4.0), then restart all Node.js processes. Rebuild containers whose base images bundle an older Node.js 26. Node.js 22 and 24 need no action.",
-   "gaps": "No CVSS score or EPSS data was available at publication.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": [
-     "nodejs-blog-143945"
-    ]
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-143945",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217c"
-     ]
-    }
-   ],
-   "cvss": [],
-   "epss": [],
-   "discovery": {
-    "type": "advisory_echo",
-    "original_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
-    "original_published_at": null,
-    "first_seen_at": "2026-12-17T20:11:50Z",
-    "detected_via": "social_collect (bluesky/mastodon/x CVE searches)"
-   },
-   "sources": [
-    {
-     "id": "nodejs-blog-143945",
-     "kind": "vendor_advisory",
-     "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
-     "label": "Node.js: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
-     "checked_at": "2026-12-17T20:17:51Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "action",
-      "priority_reason",
-      "exploitation",
-      "gaps",
-      "discovery"
-     ]
-    },
-    {
-     "id": "cisa-kev-1217c",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-     "label": "CISA Known Exploited Vulnerabilities catalog",
-     "checked_at": "2026-12-17T20:17:51Z",
-     "supports": [
-      "kev",
-      "exploitation",
-      "priority_reason",
-      "affected",
-      "action"
-     ]
-    },
-    {
-     "id": "nodejs-bsky-143945",
-     "kind": "social_report",
-     "url": "https://bsky.app/profile/nodejs.org/post/3n4v5kiohnr2n",
-     "label": "Node.js on Bluesky: security notice for 26.15.1",
-     "checked_at": null,
-     "supports": [
-      "discovery"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "pingam-self-registration-133146",
-   "product": "Ping Identity PingAM (self-hosted, including ForgeOps)",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_now",
-   "action_type": "mitigate",
-   "fix_status": "unknown",
-   "priority_reason": "CISA added CVE-2026-133146 to its Known Exploited Vulnerabilities catalog on December 17 with a December 20 due date. The CVE record rates it CVSS 4.0 9.5.",
-   "cves": [
-    "CVE-2026-133146"
-   ],
-   "affected": "Self-hosted PingAM 7.0.0 through 8.1.1 (7.0.0-7.0.2, 7.1.0-7.1.4, 7.2.0-7.2.2, 7.3.0-7.3.3, 7.4.0-7.4.2, 7.5.0-7.5.3, 8.0.0-8.0.2, 8.1.0-8.1.1), including standalone PingAM with PingIDM and ForgeOps deployments. Only default, unhardened deployments with a self-service registration journey exposed in the top-level realm are affected.",
-   "fixes": [],
-   "summary": "PingAM doesn't block every reserved identity name at self-service registration (CVE-2026-133146). On default, unhardened self-hosted deployments that expose self-service registration in the top-level realm, an attacker can register a username that collides with a reserved identity and get temporary elevated access. CISA says the flaw is exploited, has added it to KEV, and calls for forensic triage.",
-   "action": "Apply the fix or mitigation in Ping Identity advisory SECADV202609. Until then, turn off self-service registration in the top-level realm or move it to a subrealm, and harden the deployment. Look for accounts registered with names that match reserved or administrative identities and for unexpected admin activity.",
-   "gaps": "Ping Identity's advisory SECADV202609 (named in the CISA KEV entry) did not load for us, so fixed versions are not listed here. Check that advisory and Ping's PingAM downloads for the fixed builds.",
-   "exploitation": {
-    "status": "confirmed",
-    "source_ids": [
-     "cisa-kev-1217c"
-    ]
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-133146",
-     "listed": true,
-     "date_added": "2026-12-17",
-     "source_ids": [
-      "cisa-kev-1217c"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-133146",
-     "score": 9.5,
-     "version": "4.0",
-     "authority": "Ping Identity",
-     "source_ids": [
-      "cve-133146"
-     ]
-    }
-   ],
-   "epss": [],
-   "discovery": {
-    "type": "advisory_echo",
-    "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
-    "original_published_at": null,
-    "first_seen_at": "2026-12-17T20:18:51Z",
-    "detected_via": "cisa-kev feed check"
-   },
-   "sources": [
-    {
-     "id": "cve-133146",
-     "kind": "cve_record",
-     "url": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
-     "label": "CVE Record: CVE-2026-133146",
-     "checked_at": "2026-12-17T20:17:51Z",
-     "supports": [
-      "summary",
-      "affected",
-      "cvss",
-      "discovery"
-     ]
-    },
-    {
-     "id": "cisa-kev-1217c",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-     "label": "CISA Known Exploited Vulnerabilities catalog",
-     "checked_at": "2026-12-17T20:17:51Z",
-     "supports": [
-      "kev",
-      "exploitation",
-      "priority_reason",
-      "affected",
-      "action"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "servicenow-ai-platform",
-   "product": "ServiceNow AI Platform",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_now",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "ServiceNow disclosed a CVSS 9.3 unauthenticated sandbox escape (CVE-2026-138442) that allows arbitrary code execution and says it detected limited exploitation prior to remediation.",
-   "cves": [
-    "CVE-2026-138442"
-   ],
-   "affected": "ServiceNow AI Platform versions before Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13; Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8; and Brazil Patch 1 or Patch 2.",
-   "fixes": [
-    {
-     "component": "ServiceNow AI Platform (Yokohama)",
-     "version": "Yokohama Patch 13 Hot Fix 5a",
-     "platform": null,
-     "branch": "Yokohama",
-     "cves": [
-      "CVE-2026-138442"
-     ],
-     "source_ids": [
-      "cve-2026-138442-sn"
-     ]
-    },
-    {
-     "component": "ServiceNow AI Platform (Zurich)",
-     "version": "Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13",
-     "platform": null,
-     "branch": "Zurich",
-     "cves": [
-      "CVE-2026-138442"
-     ],
-     "source_ids": [
-      "cve-2026-138442-sn"
-     ]
-    },
-    {
-     "component": "ServiceNow AI Platform (Australia)",
-     "version": "Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8",
-     "platform": null,
-     "branch": "Australia",
-     "cves": [
-      "CVE-2026-138442"
-     ],
-     "source_ids": [
-      "cve-2026-138442-sn"
-     ]
-    },
-    {
-     "component": "ServiceNow AI Platform (Brazil)",
-     "version": "Brazil Patch 1 or Patch 2",
-     "platform": null,
-     "branch": "Brazil",
-     "cves": [
-      "CVE-2026-138442"
-     ],
-     "source_ids": [
-      "cve-2026-138442-sn"
-     ]
-    }
-   ],
-   "summary": "ServiceNow disclosed an unauthenticated sandbox escape in the ServiceNow AI Platform (CVE-2026-138442, CVSS 4.0 9.3, CWE-470 unsafe reflection) on December 17. An unauthenticated attacker can bypass script sandbox restrictions and execute arbitrary code on an affected instance. ServiceNow says it deployed an update to hosted instances, provided the update to partners and self-hosted customers, detected limited exploitation prior to remediation, and notified customers identified as affected directly.",
-   "action": "For self-hosted or partner-hosted ServiceNow AI Platform instances, apply the appropriate security patch now: Yokohama Patch 13 Hot Fix 5a or later, Zurich Patch 10 Hot Fix 4b / Patch 12 / Patch 12a / Patch 13 or later, Australia Patch 5 / 5a / 6 / 7 / 8 or later, or Brazil Patch 1 / 2 or later (see KB3241765). Confirm hosted instances received ServiceNow's update and check for any direct vendor notification.",
-   "gaps": "ServiceNow KB3241765 requires customer authentication; affected ranges, fixes, CVSS 4.0 score, and limited-exploitation confirmation come from ServiceNow's published CNA CVE record. FIRST EPSS has not published a score for CVE-2026-138442 yet.",
-   "exploitation": {
-    "status": "confirmed",
-    "source_ids": [
-     "cve-2026-138442-sn"
-    ]
-   },
-   "kev": [
-    {
-     "cve": "CVE-2026-138442",
-     "listed": false,
-     "date_added": null,
-     "source_ids": [
-      "cisa-kev-1217-1400"
-     ]
-    }
-   ],
-   "cvss": [
-    {
-     "cve": "CVE-2026-138442",
-     "score": 9.3,
-     "version": "4.0",
-     "authority": "ServiceNow",
-     "source_ids": [
-      "cve-2026-138442-sn"
-     ]
-    }
-   ],
-   "epss": [],
-   "discovery": {
-    "type": "exploitation",
-    "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
-    "original_published_at": "2026-12-17T19:46:43Z",
-    "first_seen_at": "2026-12-17T22:13:18Z",
-    "detected_via": "bluesky:privilege:sandbox-escape"
-   },
-   "sources": [
-    {
-     "id": "cve-2026-138442-sn",
-     "kind": "cve_record",
-     "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
-     "label": "CVE-2026-138442 (ServiceNow CNA): Unauthenticated Sandbox Escape in ServiceNow AI Platform (KB3241765)",
-     "checked_at": "2026-12-17T22:26:49Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "action",
-      "priority_reason",
-      "exploitation",
-      "cvss",
-      "gaps",
-      "discovery"
-     ]
-    },
-    {
-     "id": "cisa-kev-1217-1400",
-     "kind": "government_alert",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-     "label": "CISA Known Exploited Vulnerabilities catalog",
-     "checked_at": "2026-12-17T22:26:49Z",
-     "supports": [
-      "kev"
-     ]
-    },
-    {
-     "id": "aisecguru-bsky-138442",
-     "kind": "social_report",
-     "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n4vd3zrfke2p",
-     "label": "aisecguru on Bluesky: ServiceNow AI Platform CVE-2026-138442 sandbox escape",
-     "checked_at": null,
-     "supports": [
-      "summary"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "nagios-xi",
-   "product": "Nagios XI",
-   "audience": "applications_and_servers",
-   "kind": "vulnerability",
-   "verification": "verified",
-   "priority": "act_soon",
-   "action_type": "update",
-   "fix_status": "available",
-   "priority_reason": "Nagios released Nagios XI 2026R2.1.1 on December 17 to fix a SQL injection vulnerability and strongly recommends upgrading as soon as possible.",
-   "cves": [],
-   "affected": "Nagios XI releases prior to 2026R2.1.1.",
-   "fixes": [
-    {
-     "component": "Nagios XI",
-     "version": "2026R2.1.1",
-     "platform": null,
-     "branch": "2026R2",
-     "cves": [],
-     "source_ids": [
-      "nagios-xi-2026r2-1-1"
-     ]
-    }
-   ],
-   "summary": "Nagios Enterprises released Nagios XI 2026R2.1.1 on December 17, 2026 as a security release fixing a potential SQL injection vulnerability (GL:XI!3011). Nagios strongly recommends upgrading as soon as possible. No CVE identifier or CVSS score has been published in the changelog.",
-   "action": "Upgrade Nagios XI to 2026R2.1.1 or later.",
-   "gaps": "No CVE ID, CVSS score, authentication requirement, or exploitation status is listed in the Nagios XI 2026R2.1.1 changelog.",
-   "exploitation": {
-    "status": "unknown",
-    "source_ids": []
-   },
-   "kev": [],
-   "cvss": [],
-   "epss": [],
-   "discovery": {
-    "type": "new_flaw",
-    "original_url": "https://www.nagios.com/changelog/nagios-xi/2026r2-1-1/",
-    "original_published_at": null,
-    "first_seen_at": "2026-12-17T22:13:18Z",
-    "detected_via": "bluesky:execution:sql-injection"
-   },
-   "sources": [
-    {
-     "id": "nagios-xi-2026r2-1-1",
-     "kind": "vendor_advisory",
-     "url": "https://www.nagios.com/changelog/nagios-xi/2026r2-1-1/",
-     "label": "Nagios XI 2026R2.1.1 changelog (December 17, 2026)",
-     "checked_at": "2026-12-17T22:26:49Z",
-     "supports": [
-      "summary",
-      "affected",
-      "fixes",
-      "action",
-      "priority_reason",
-      "gaps",
-      "discovery"
-     ]
-    },
-    {
-     "id": "nagiosinc-bsky-2026r211",
-     "kind": "social_report",
-     "url": "https://bsky.app/profile/nagiosinc.bsky.social/post/3n4vh5vxdjp2i",
-     "label": "Nagios on Bluesky: Nagios XI 2026R2.1.1 security release",
-     "checked_at": null,
-     "supports": [
-      "summary",
-      "priority_reason"
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

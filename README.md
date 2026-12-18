@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-17.md) · [Structured data](data/2026-12-17.json)
 
-Coverage: 17 December 2026. Updated: 17 Dec 2026 · 2:26 PM PST.
+Coverage: 17 December 2026. Updated: 17 Dec 2026 · 4:25 PM PST.
 
 ### Early signals: not yet verified
 
@@ -30,10 +30,12 @@ Coverage: 17 December 2026. Updated: 17 Dec 2026 · 2:26 PM PST.
 - **[SonicWall SMA 1000 Series (12.4.x firmware)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-sonicwall-sma1000-152654) — Act now / Update:** Upgrade SMA 1000 appliances on 12.4.x to 12.4.3-04052 (platform-hotfix) or later. Until then, allow the management interface (TCP 8443) and SSH (TCP 22) only from trusted admin networks at an upstream firewall. Check the indicators SonicWall lists, such as management API requests with no admin login, unexpected config exports, SSH setting or key changes, and new accounts.
 - **[Ping Identity PingAM (self-hosted, including ForgeOps)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-pingam-self-registration-133146) — Act now / Mitigate:** Apply the fix or mitigation in Ping Identity advisory SECADV202609. Until then, turn off self-service registration in the top-level realm or move it to a subrealm, and harden the deployment. Look for accounts registered with names that match reserved or administrative identities and for unexpected admin activity.
 - **[ServiceNow AI Platform](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-servicenow-ai-platform) — Act now / Update:** For self-hosted or partner-hosted ServiceNow AI Platform instances, apply the appropriate security patch now: Yokohama Patch 13 Hot Fix 5a or later, Zurich Patch 10 Hot Fix 4b / Patch 12 / Patch 12a / Patch 13 or later, Australia Patch 5 / 5a / 6 / 7 / 8 or later, or Brazil Patch 1 / 2 or later (see KB3241765). Confirm hosted instances received ServiceNow's update and check for any direct vendor notification.
+- **[Meta Box AIO, MB Frontend Submission, and MB User Profile (WordPress)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-meta-box-aio-13355) — Act now / Update:** Update Meta Box AIO to 3.12.0 or later immediately (or update standalone MB Frontend Submission to 4.6.1 and MB User Profile to 2.7.0) and audit WordPress Administrator accounts and recently modified pages.
 - **[PHP (all supported versions)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-php-security-release-dec17) — Act soon / Update:** Update PHP to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 or later, or install your distribution's or host's patched package when it ships. Start with servers that run PHP as an Apache module, use OPcache JIT, or connect to MySQL with the gb18030 charset.
 - **[VMware ESX, vCenter, Workstation, Fusion and Remote Console](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-vmware-vmsa-2026-0012) — Act soon / Update:** Update ESX to 9.1.2.0, 9.0.2.0200 or 8.0 U3m, and Workstation and Fusion to 26H2. Update vCenter 9.1 to 9.1.2.0100 and vCenter 8.0 to 8.0 U3n. Start with hosts that run VMs you don't fully trust or that have 3D graphics acceleration enabled.
 - **[Node.js 26 (and 27 alpha)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-nodejs-26-json-parse-143945) — Act soon / Update:** Upgrade every Node.js 26 install to 26.15.1 or later (27 alpha users to 27.0.0-alpha.0.4.0), then restart all Node.js processes. Rebuild containers whose base images bundle an older Node.js 26. Node.js 22 and 24 need no action.
 - **[Nagios XI](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-nagios-xi) — Act soon / Update:** Upgrade Nagios XI to 2026R2.1.1 or later.
+- **[Wasmtime (Bytecode Alliance)](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-wasmtime-cranelift-spillslot-escape) — Act soon / Update:** Upgrade Wasmtime to 36.0.24, 48.0.11, 50.0.4, or 51.0.1 (or later), prioritizing deployments and CLIs that execute untrusted, user-uploaded, or third-party WebAssembly modules.
 
 <!-- END GENERATED EDITION -->
 
