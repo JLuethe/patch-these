@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-17.md) · [Structured data](data/2026-12-17.json)
 
-Coverage: 17 December 2026. Updated: 17 Dec 2026 · 6:28 PM PST.
+Coverage: 17 December 2026. Updated: 17 Dec 2026 · 8:24 PM PST.
 
 ### Early signals: not yet verified
 
@@ -41,6 +41,10 @@ Coverage: 17 December 2026. Updated: 17 Dec 2026 · 6:28 PM PST.
 - **[Apache SpamAssassin](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-apache-spamassassin-4-0-3) — Act soon / Update:** Upgrade Apache SpamAssassin mail servers to 4.0.3, or apply your Linux distribution's backported security packages as they become available.
 - **[Apache Pinot](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-apache-pinot-138352) — Act soon / Update:** Upgrade all Apache Pinot components to 1.6.1. If you use the Protobuf codegen decoder, configure pinot.protobuf.codegen.decoder.allowed.jar.locations on each Pinot Server, and ensure the Controller management API requires authentication.
 - **[Vercel Next.js](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-nextjs) — Act soon / Update:** Upgrade Next.js applications to 16.5.2 (Active LTS) or 15.5.31 (Maintenance LTS). If your application relied on Proxy/middleware for authorization, move authorization checks into Server Components, Server Actions, Route Handlers, or your data access layer.
+- **[Tenable Identity Exposure](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-tenable-identity-exposure-119314) — Act soon / Update:** Upgrade on-premises Tenable Identity Exposure deployments to version 3.93.6 or 3.77.18 from the Tenable Downloads Portal.
+- **[Tenable Security Center](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-tenable-security-center-131888) — Act soon / Update:** Upgrade Tenable Security Center to version 6.10.0.
+- **[Apache CXF](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-apache-cxf-135912) — Act soon / Update:** Upgrade Apache CXF to 3.6.14, 4.1.10, or 4.2.5 and rebuild affected Java services that use the CXF JMS transport.
+- **[Perl Net::SAML2](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-perl-net-saml2-151127) — Act soon / Update:** Upgrade the Perl Net::SAML2 module to version 0.90 or later and restart services using it for SAML authentication.
 
 <!-- END GENERATED EDITION -->
 

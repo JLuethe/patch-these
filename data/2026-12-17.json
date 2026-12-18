@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-17",
   "coverage_end": "2026-12-17",
   "published_at": "2026-12-17T10:24:20Z",
-  "updated_at": "2026-12-18T02:28:34Z",
+  "updated_at": "2026-12-18T04:24:45Z",
   "corrections": [
     {
       "at": "2026-12-17T10:24:20Z",
@@ -82,6 +82,16 @@
       "summary": "Added the Google Chrome Extended Stable desktop fix (156.0.8078.159 for Windows and macOS), which addresses 10 of these December 17 CVEs including Critical CVE-2026-155242.",
       "item_ids": [
         "chrome-desktop"
+      ]
+    },
+    {
+      "at": "2026-12-18T04:24:45Z",
+      "summary": "Added verified Act soon updates for Tenable Identity Exposure (CVE-2026-119314, CVSS 9.9 AD Events Listener command injection; fixed in 3.93.6/3.77.18), Tenable Security Center 6.10.0 (CVE-2026-131888 CVSS 9.9 SQL injection plus Critical command injections CVE-2026-131889 and CVE-2026-131897), Apache CXF (CVE-2026-135912, CVSS 9.8 JMS StreamMessage deserialization RCE; fixed in 3.6.14/4.1.10/4.2.5), and Perl Net::SAML2 (CVE-2026-151127, CVSS 9.8 SAML authentication bypass; fixed in 0.90).",
+      "item_ids": [
+        "tenable-identity-exposure-119314",
+        "tenable-security-center-131888",
+        "apache-cxf-135912",
+        "perl-net-saml2-151127"
       ]
     }
   ],
@@ -1937,7 +1947,7 @@
           ]
         }
       ],
-      "summary": "Vercel's December 2026 Next.js security release (v16.5.2 and v15.5.31) addresses two High-severity disclosures—platform credential leakage via App Router Server Action redirect chains (GHSA-4f2j-f7g9-g3gf) and unsafe distDir exposure of private build artifacts and Server Action encryption keys—along with denial-of-service flaws (CVE-2026-154799, CVE-2026-154800, CVE-2026-154801). Vercel also announced it will no longer classify Proxy (middleware) bypasses as security vulnerabilities.",
+      "summary": "Vercel's December 2026 Next.js security release (v16.5.2 and v15.5.31) addresses two High-severity disclosures\u2014platform credential leakage via App Router Server Action redirect chains (GHSA-4f2j-f7g9-g3gf) and unsafe distDir exposure of private build artifacts and Server Action encryption keys\u2014along with denial-of-service flaws (CVE-2026-154799, CVE-2026-154800, CVE-2026-154801). Vercel also announced it will no longer classify Proxy (middleware) bypasses as security vulnerabilities.",
       "action": "Upgrade Next.js applications to 16.5.2 (Active LTS) or 15.5.31 (Maintenance LTS). If your application relied on Proxy/middleware for authorization, move authorization checks into Server Components, Server Actions, Route Handlers, or your data access layer.",
       "gaps": "No in-the-wild exploitation is reported in the release post.",
       "exploitation": {
@@ -1979,6 +1989,405 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenable-identity-exposure-119314",
+      "product": "Tenable Identity Exposure",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Tenable rated CVE-2026-119314 Critical (CVSS 9.9): an authenticated, low-privileged remote attacker can inject commands into the Active Directory Events Listener and run arbitrary code as SYSTEM on the Primary Domain Controller emulator (PDCe).",
+      "cves": [
+        "CVE-2026-119314",
+        "CVE-2026-119315",
+        "CVE-2026-119316"
+      ],
+      "affected": "Tenable Identity Exposure on-premises versions 3.93.5 and earlier and 3.77.17 and earlier.",
+      "fixes": [
+        {
+          "component": "Tenable Identity Exposure (3.93)",
+          "version": "3.93.6",
+          "platform": null,
+          "branch": "3.93",
+          "cves": [
+            "CVE-2026-119314",
+            "CVE-2026-119315",
+            "CVE-2026-119316"
+          ],
+          "source_ids": [
+            "tenable-tns-2026-34",
+            "cve-2026-119314"
+          ]
+        },
+        {
+          "component": "Tenable Identity Exposure (3.77)",
+          "version": "3.77.18",
+          "platform": null,
+          "branch": "3.77",
+          "cves": [
+            "CVE-2026-119314",
+            "CVE-2026-119315",
+            "CVE-2026-119316"
+          ],
+          "source_ids": [
+            "tenable-tns-2026-34",
+            "cve-2026-119314"
+          ]
+        }
+      ],
+      "summary": "Tenable advisory TNS-2026-34 resolves three vulnerabilities in on-premises Tenable Identity Exposure, led by Critical command injection flaw CVE-2026-119314 (CVSS 9.9). An authenticated, low-privileged remote attacker can exploit the Active Directory Events Listener to execute arbitrary commands as SYSTEM on the PDCe. The release also fixes a GraphQL API denial-of-service bug (CVE-2026-119315) and local log exposure of the Windows Secure Relay linking key on failed installations (CVE-2026-119316).",
+      "action": "Upgrade on-premises Tenable Identity Exposure deployments to version 3.93.6 or 3.77.18 from the Tenable Downloads Portal.",
+      "gaps": "No in-the-wild exploitation or public proof of concept is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-119314",
+          "score": 9.9,
+          "version": "3.1",
+          "source_ids": [
+            "cve-2026-119314"
+          ],
+          "authority": "Tenable (CNA)"
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.tenable.com/security/tns-2026-34",
+        "original_published_at": "2026-12-17T19:22:06Z",
+        "first_seen_at": "2026-12-18T04:17:58Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "tenable-tns-2026-34",
+          "kind": "vendor_advisory",
+          "url": "https://www.tenable.com/security/tns-2026-34",
+          "label": "Tenable Security Advisory TNS-2026-34",
+          "checked_at": "2026-12-18T04:24:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-119314",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-119314",
+          "label": "CVE-2026-119314 record",
+          "checked_at": "2026-12-18T04:24:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenable-security-center-131888",
+      "product": "Tenable Security Center",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Tenable rated CVE-2026-131888 Critical (CVSS 9.9): a SQL injection bug in a vulnerability analysis filter lets an authenticated low-privileged user run elevated database queries, read cross-organization data and host files, and modify data. The same 6.10.0 release fixes two Critical command injection flaws (CVE-2026-131889 and CVE-2026-131897, CVSS 9.1).",
+      "cves": [
+        "CVE-2026-131888",
+        "CVE-2026-131889",
+        "CVE-2026-131897"
+      ],
+      "affected": "Tenable Security Center versions prior to 6.10.0.",
+      "fixes": [
+        {
+          "component": "Tenable Security Center",
+          "version": "6.10.0",
+          "platform": null,
+          "branch": "6",
+          "cves": [
+            "CVE-2026-131888",
+            "CVE-2026-131889",
+            "CVE-2026-131897"
+          ],
+          "source_ids": [
+            "tenable-tns-2026-39",
+            "cve-2026-131888"
+          ]
+        }
+      ],
+      "summary": "Tenable Security Center 6.10.0 (advisory TNS-2026-39) fixes multiple first-party and bundled third-party vulnerabilities, led by Critical SQL injection flaw CVE-2026-131888 (CVSS 9.9) in a vulnerability analysis filter. Injected SQL runs with elevated database privileges, letting a low-privileged authenticated user read data from other organizations, read files on the host, and modify data. The release also fixes two Critical command injection flaws (CVE-2026-131889 and CVE-2026-131897, CVSS 9.1) and updates SimpleSAMLphp, libcurl, OpenSSL, PostgreSQL, SQLite, Valkey and Apache HTTP Server.",
+      "action": "Upgrade Tenable Security Center to version 6.10.0.",
+      "gaps": "No in-the-wild exploitation or public proof of concept is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-131888",
+          "score": 9.9,
+          "version": "3.1",
+          "source_ids": [
+            "tenable-tns-2026-39",
+            "cve-2026-131888"
+          ],
+          "authority": "Tenable (CNA)"
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.tenable.com/security/tns-2026-39",
+        "original_published_at": "2026-12-17T19:13:05Z",
+        "first_seen_at": "2026-12-18T04:17:58Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "tenable-tns-2026-39",
+          "kind": "vendor_advisory",
+          "url": "https://www.tenable.com/security/tns-2026-39",
+          "label": "Tenable Security Advisory TNS-2026-39",
+          "checked_at": "2026-12-18T04:24:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "cvss",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-131888",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-131888",
+          "label": "CVE-2026-131888 record",
+          "checked_at": "2026-12-18T04:24:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-cxf-135912",
+      "product": "Apache CXF",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-135912 (CVSS 9.8, Apache Important) bypasses CXF's allowObjectMessages restriction on JMS transports by calling StreamMessage.readObject(), enabling unauthenticated Java deserialization and remote code execution before security interceptors run on affected JMS providers such as RabbitMQ's JMS client.",
+      "cves": [
+        "CVE-2026-135912"
+      ],
+      "affected": "Apache CXF versions before 3.6.14, 4.0.0 before 4.1.10, and 4.2.0 before 4.2.5 when using the JMS transport with a provider whose StreamMessage implementation decodes serialized Java objects (such as RabbitMQ JMS client in default configuration).",
+      "fixes": [
+        {
+          "component": "Apache CXF (4.2)",
+          "version": "4.2.5",
+          "platform": null,
+          "branch": "4.2",
+          "cves": [
+            "CVE-2026-135912"
+          ],
+          "source_ids": [
+            "asf-cxf-135912",
+            "cve-2026-135912"
+          ]
+        },
+        {
+          "component": "Apache CXF (4.1)",
+          "version": "4.1.10",
+          "platform": null,
+          "branch": "4.1",
+          "cves": [
+            "CVE-2026-135912"
+          ],
+          "source_ids": [
+            "asf-cxf-135912",
+            "cve-2026-135912"
+          ]
+        },
+        {
+          "component": "Apache CXF (3.6)",
+          "version": "3.6.14",
+          "platform": null,
+          "branch": "3.6",
+          "cves": [
+            "CVE-2026-135912"
+          ],
+          "source_ids": [
+            "asf-cxf-135912",
+            "cve-2026-135912"
+          ]
+        }
+      ],
+      "summary": "Apache CXF's JMS transport blocked inbound ObjectMessages unless allowObjectMessages was enabled, but always parsed inbound StreamMessages with StreamMessage.readObject() (CVE-2026-135912, CVSS 9.8). With JMS providers whose StreamMessage implementation decodes serialized Java objects, such as the RabbitMQ JMS client in its default configuration, an attacker who can publish messages to a consumed destination can trigger Java deserialization before CXF security interceptors run, allowing remote code execution if a gadget chain is on the classpath.",
+      "action": "Upgrade Apache CXF to 3.6.14, 4.1.10, or 4.2.5 and rebuild affected Java services that use the CXF JMS transport.",
+      "gaps": "No in-the-wild exploitation is reported; exploitability depends on using the JMS transport with a provider that decodes serialized Java objects in StreamMessage and having a gadget chain on the classpath.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-135912",
+          "score": 9.8,
+          "version": "3.1",
+          "source_ids": [
+            "cve-2026-135912"
+          ],
+          "authority": "Apache Software Foundation (CNA)"
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://lists.apache.org/thread/5hv4h87ym0f9c3mx4gksk2obkpfob6m6",
+        "original_published_at": "2026-12-11T08:30:00Z",
+        "first_seen_at": "2026-12-18T04:17:58Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "asf-cxf-135912",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread/5hv4h87ym0f9c3mx4gksk2obkpfob6m6",
+          "label": "ASF Mailing List: CVE-2026-135912 Apache CXF JMS StreamMessage deserialization",
+          "checked_at": "2026-12-18T04:24:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-135912",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-135912",
+          "label": "CVE-2026-135912 record",
+          "checked_at": "2026-12-18T04:24:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perl-net-saml2-151127",
+      "product": "Perl Net::SAML2",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-151127 (CVSS 9.8) is an unauthenticated SAML authentication bypass in Perl Net::SAML2 0.86 through 0.89: an attacker holding any single IdP-signed Response can insert a forged Assertion inside the unsigned Signature element to impersonate any user.",
+      "cves": [
+        "CVE-2026-151127"
+      ],
+      "affected": "Perl Net::SAML2 versions 0.86 through 0.89 (before 0.90).",
+      "fixes": [
+        {
+          "component": "Net::SAML2",
+          "version": "0.90",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-151127"
+          ],
+          "source_ids": [
+            "metacpan-net-saml2-090",
+            "cve-2026-151127"
+          ]
+        }
+      ],
+      "summary": "Perl Net::SAML2 versions 0.86 before 0.90 allow SAML authentication bypass via XML signature wrapping (CVE-2026-151127, CVSS 9.8). Because the enveloped-signature transform strips the Signature element before computing the digest, nothing inside it is signed, yet new_from_xml selected the first Assertion in document order under the signed Response\u2014including an unsigned forged Assertion placed inside ds:Signature (such as ds:Object). Anyone holding a single IdP-signed Response can forge a trusted Assertion for another user.",
+      "action": "Upgrade the Perl Net::SAML2 module to version 0.90 or later and restart services using it for SAML authentication.",
+      "gaps": "No in-the-wild exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151127",
+          "score": 9.8,
+          "version": "3.1",
+          "source_ids": [
+            "cve-2026-151127"
+          ],
+          "authority": "CNA"
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://metacpan.org/release/TIMLEGGE/Net-SAML2-0.90/changes",
+        "original_published_at": "2026-12-16T00:36:01Z",
+        "first_seen_at": "2026-12-18T04:17:50Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "metacpan-net-saml2-090",
+          "kind": "vendor_advisory",
+          "url": "https://metacpan.org/release/TIMLEGGE/Net-SAML2-0.90/changes",
+          "label": "MetaCPAN: Net::SAML2 0.90 Changes",
+          "checked_at": "2026-12-18T04:24:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-151127",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151127",
+          "label": "CVE-2026-151127 record",
+          "checked_at": "2026-12-18T04:24:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "cvss"
           ]
         }
       ]
