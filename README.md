@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 6:31 AM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 8:29 AM PST.
 
 ### Early signals: not yet verified
 
@@ -26,6 +26,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[Gravity Forms (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-gravity-forms) — Act now / Update:** Update Gravity Forms to version 3.1.0.3 or later immediately (or the latest 3.2.x release), and audit server logs for unauthorized file downloads.
 - **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-xwiki-platform-children-rce-152762) — Act soon / Update:** Upgrade XWiki Platform to 18.4.1, 17.10.9 or 16.10.18, or apply the upstream patch commit if you cannot upgrade right away.
 - **[Istio service mesh (istiod, ztunnel)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-istio) — Act soon / Update:** Upgrade Istio to 1.32.2, 1.31.6 or 1.30.10.
 - **[AWS SageMaker Python SDK (sagemaker)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-aws-sagemaker-python-sdk-149929) — Act soon / Update:** Upgrade the sagemaker Python package to 3.22.1 or later, and confirm that your AWS account owns the default SageMaker S3 bucket in every region you use.
@@ -40,6 +41,13 @@ No items for this audience in this edition.
 - **[Secomea GateManager](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-secomea-gatemanager-dec18) — Act soon / Mitigate:** Check Secomea's GateManager support portal for fixed firmware builds beyond 11.9.626463021;0 and restrict network exposure of GateManager instances in the meantime.
 - **[Siemens SICAM FCM Configurator](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-siemens-sicam-fcm-121879) — Act soon / Mitigate:** Isolate workstations and engineering networks running SICAM FCM Configurator from untrusted networks and files, follow Siemens's general security recommendations in SSA-924499, and monitor for a vendor patch.
 - **[mcp-atlassian](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-mcp-atlassian-152952) — Act soon / Update:** Upgrade mcp-atlassian to version 0.24.1 or later.
+- **[Samba](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-samba) — Act soon / Update:** Upgrade Samba servers and Active Directory Domain Controllers to 4.25.4, 4.24.11, or 4.23.15 (or apply distribution security updates) as soon as possible, prioritizing exposed AD DCs.
+- **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-canonical-lxd-dec18) — Act soon / Update:** Upgrade Canonical LXD hosts to 4.0.18, 5.0.14, 5.21.12, or 6.10.4, prioritizing multi-tenant clusters and hosts using the xtables firewall backend.
+- **[runc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-runc-tmpcopyup-dec18) — Act soon / Update:** Upgrade runc to 1.4.5, 1.5.4, or 1.6.1 on hosts running Podman, CRI-O/Kubernetes, or Buildah with runc.
+- **[Nextcloud Server](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-nextcloud-server-155682) — Act soon / Update:** Upgrade Nextcloud Server to 33.0.11, 34.0.6, or 35.0.3 as soon as possible, especially on internet-facing instances relying on 2FA.
+- **[XWiki Blog Application](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-xwiki-blog-155698) — Act soon / Update:** If the XWiki Blog Application is installed, upgrade it to version 9.15.10 or later.
+- **[Red Hat eBPF Manager Operator (bpfman)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-redhat-bpfman-154903) — Act soon / Mitigate:** If you run the Red Hat eBPF Manager Operator (Tech Preview) in multi-tenant OpenShift/Kubernetes clusters, apply the RBAC mitigation in Red Hat Security Bulletin RHSB-2026-022 and KB 7151383 immediately.
+- **[IBM WebSphere Application Server](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-ibm-websphere-137661) — Act soon / Update:** Apply the Interim Fix for APAR DT508542 (including its manual instructions) on WebSphere Application Server 8.5 and 9.0, or plan for Fix Pack 8.5.5.32 / 9.0.5.30 when released (targeted 1Q2027).
 - **[phpxmlrpc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-phpxmlrpc-155645) — Monitor / Update:** Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.
 
 <!-- END GENERATED EDITION -->

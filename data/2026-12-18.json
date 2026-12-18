@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T14:31:35Z",
+  "updated_at": "2026-12-18T16:29:20Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -34,6 +34,20 @@
         "mcp-atlassian-152952",
         "phpxmlrpc-155645",
         "draytek-vigor2960-155181"
+      ]
+    },
+    {
+      "at": "2026-12-18T16:29:20Z",
+      "summary": "Added 8 verified items from 8 AM social scan: 1 Act now (Gravity Forms CVE-2026-152596 exploited arbitrary file download) and 7 Act soon (Samba 4.25.4/4.24.11/4.23.15 15-flaw release, Canonical LXD CVSS 9.9 host-root flaws, runc tmpcopyup GHSA-xvf6-j2xc-68w3, Nextcloud Server CVE-2026-155682 2FA bypass, XWiki Blog Application CVE-2026-155698 RCE, Red Hat bpfman CVE-2026-154903 RBAC escalation, and IBM WebSphere CVE-2026-137661 unauth file deletion).",
+      "item_ids": [
+        "gravity-forms",
+        "samba",
+        "canonical-lxd-dec18",
+        "runc-tmpcopyup-dec18",
+        "nextcloud-server-155682",
+        "xwiki-blog-155698",
+        "redhat-bpfman-154903",
+        "ibm-websphere-137661"
       ]
     }
   ],
@@ -1579,6 +1593,764 @@
           "checked_at": "2026-12-18T14:31:35Z",
           "supports": [
             "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravity-forms",
+      "product": "Gravity Forms (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Patchstack marks CVE-2026-152596 (CVSS 7.5 arbitrary file download in Gravity Forms < 3.1.0.3) as known to be exploited in the wild.",
+      "cves": [
+        "CVE-2026-152596"
+      ],
+      "affected": "Gravity Forms WordPress plugin versions prior to 3.1.0.3.",
+      "fixes": [
+        {
+          "component": "Gravity Forms",
+          "version": "3.1.0.3",
+          "platform": "WordPress",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-152596"
+          ],
+          "source_ids": [
+            "patchstack-gf-152596",
+            "cve-2026-152596"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-152596 (CVSS 7.5) is a path traversal vulnerability in the Gravity Forms WordPress plugin prior to 3.1.0.3 that allows arbitrary file download, enabling attackers to retrieve sensitive server files such as configuration secrets. Patchstack flags the flaw as known to be exploited in the wild.",
+      "action": "Update Gravity Forms to version 3.1.0.3 or later immediately (or the latest 3.2.x release), and audit server logs for unauthorized file downloads.",
+      "gaps": "Exploitation details and scope are not public beyond Patchstack's active-exploitation designation.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "patchstack-gf-152596"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152596",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "Patchstack",
+          "source_ids": [
+            "cve-2026-152596",
+            "patchstack-gf-152596"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "patchstack-gf-152596",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/gravityforms/vulnerability/wordpress-gravity-forms-plugin-3-1-0-3-arbitrary-file-download-vulnerability",
+          "label": "Patchstack: WordPress Gravity Forms < 3.1.0.3 Arbitrary File Download (Known to be exploited)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "exploitation",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-152596",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152596",
+          "label": "CVE-2026-152596 (Patchstack CNA)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "samba",
+      "product": "Samba",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Samba 4.25.4, 4.24.11, and 4.23.15 fix 15 flaws including a pre-authentication AD DC LDAP heap overflow (CVE-2026-135113) enabling potential root code execution and an unauthenticated svcctl heap memory leak (CVE-2026-125632) exposing password hashes and DC credentials.",
+      "cves": [
+        "CVE-2026-135113",
+        "CVE-2026-125632",
+        "CVE-2026-151236",
+        "CVE-2026-135115",
+        "CVE-2026-125636",
+        "CVE-2026-135112",
+        "CVE-2026-142144",
+        "CVE-2026-142146",
+        "CVE-2026-142145",
+        "CVE-2026-142149",
+        "CVE-2026-120375",
+        "CVE-2026-142147",
+        "CVE-2026-154252",
+        "CVE-2026-154253",
+        "CVE-2026-154254"
+      ],
+      "affected": "Samba 4.25.x before 4.25.4, 4.24.x before 4.24.11, and 4.23.x before 4.23.15 (CVE-2026-135113 affects 64-bit AD DCs since 4.0.0; CVE-2026-125632 affects all Samba versions since 3.4.0).",
+      "fixes": [
+        {
+          "component": "Samba",
+          "version": "4.25.4",
+          "platform": "Linux/Unix",
+          "branch": "4.25",
+          "cves": [
+            "CVE-2026-135113",
+            "CVE-2026-125632",
+            "CVE-2026-151236"
+          ],
+          "source_ids": [
+            "samba-sec-2026-12-17",
+            "samba-cve-135113"
+          ]
+        },
+        {
+          "component": "Samba",
+          "version": "4.24.11",
+          "platform": "Linux/Unix",
+          "branch": "4.24",
+          "cves": [
+            "CVE-2026-135113",
+            "CVE-2026-125632",
+            "CVE-2026-151236"
+          ],
+          "source_ids": [
+            "samba-sec-2026-12-17",
+            "samba-cve-135113"
+          ]
+        },
+        {
+          "component": "Samba",
+          "version": "4.23.15",
+          "platform": "Linux/Unix",
+          "branch": "4.23",
+          "cves": [
+            "CVE-2026-135113",
+            "CVE-2026-125632",
+            "CVE-2026-151236"
+          ],
+          "source_ids": [
+            "samba-sec-2026-12-17",
+            "samba-cve-135113"
+          ]
+        }
+      ],
+      "summary": "Samba released coordinated security updates (4.25.4, 4.24.11, and 4.23.15) fixing 15 vulnerabilities. CVE-2026-135113 is a pre-authentication heap buffer overflow in the 64-bit Active Directory Domain Controller LDAP server that can crash LDAP processes or allow code execution as root. CVE-2026-125632 lets an anonymous client read up to 8 KiB of process heap memory per svcctl QueryServiceStatusEx request, which reporters used to extract password hashes, the DC machine password, and SMB session keys.",
+      "action": "Upgrade Samba servers and Active Directory Domain Controllers to 4.25.4, 4.24.11, or 4.23.15 (or apply distribution security updates) as soon as possible, prioritizing exposed AD DCs.",
+      "gaps": "No confirmed active exploitation reported in Samba's advisories.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "samba-sec-2026-12-17",
+          "kind": "vendor_advisory",
+          "url": "https://www.samba.org/samba/history/security.html",
+          "label": "Samba Security Releases (17 December 2026)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "samba-cve-135113",
+          "kind": "vendor_advisory",
+          "url": "https://www.samba.org/samba/security/CVE-2026-135113.html",
+          "label": "Samba Advisory: CVE-2026-135113 (Pre-auth AD DC LDAP heap overflow)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "samba-cve-125632",
+          "kind": "vendor_advisory",
+          "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
+          "label": "Samba Advisory: CVE-2026-125632 (Unauth svcctl heap disclosure)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canonical-lxd-dec18",
+      "product": "Canonical LXD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Canonical disclosed multiple CVSS 9.9 critical flaws in LXD allowing authenticated users with container-creation rights to execute commands as host root (CVE-2026-153034) or access host block devices (CVE-2026-153033).",
+      "cves": [
+        "CVE-2026-153034",
+        "CVE-2026-153033"
+      ],
+      "affected": "Canonical LXD 4.0.0 before 4.0.18, 5.0.0 before 5.0.14, 5.21.0 before 5.21.12, and 6.10.0 before 6.10.4.",
+      "fixes": [
+        {
+          "component": "LXD",
+          "version": "4.0.18",
+          "platform": "Linux",
+          "branch": "4.0 LTS",
+          "cves": [
+            "CVE-2026-153034",
+            "CVE-2026-153033"
+          ],
+          "source_ids": [
+            "cve-2026-153034",
+            "cve-2026-153033"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "5.0.14",
+          "platform": "Linux",
+          "branch": "5.0 LTS",
+          "cves": [
+            "CVE-2026-153034",
+            "CVE-2026-153033"
+          ],
+          "source_ids": [
+            "cve-2026-153034",
+            "cve-2026-153033"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "5.21.12",
+          "platform": "Linux",
+          "branch": "5.21 LTS",
+          "cves": [
+            "CVE-2026-153034",
+            "CVE-2026-153033"
+          ],
+          "source_ids": [
+            "cve-2026-153034",
+            "cve-2026-153033"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "6.10.4",
+          "platform": "Linux",
+          "branch": "6.10",
+          "cves": [
+            "CVE-2026-153034",
+            "CVE-2026-153033"
+          ],
+          "source_ids": [
+            "cve-2026-153034",
+            "cve-2026-153033"
+          ]
+        }
+      ],
+      "summary": "Canonical published a batch of December 18 LXD security advisories addressing restricted-project escapes and host compromise. CVE-2026-153034 (CVSS 9.9, GHSA-9423-rjr5-j2vw) is an OS command injection in xtables firewall rule teardown allowing host root command execution; CVE-2026-153033 (CVSS 9.9, GHSA-vgqq-8mqx-j7j3) lets a migration rsync source plant device nodes as root to access host block devices. Additional advisories in the same release fix host file access via disk/ID maps and storage imports, project restriction bypasses, and authentication issues.",
+      "action": "Upgrade Canonical LXD hosts to 4.0.18, 5.0.14, 5.21.12, or 6.10.4, prioritizing multi-tenant clusters and hosts using the xtables firewall backend.",
+      "gaps": "No active exploitation reported; additional CVEs in the same Dec 18 Canonical LXD advisory batch are linked from the GitHub advisories index.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-153034",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Canonical",
+          "source_ids": [
+            "cve-2026-153034"
+          ]
+        },
+        {
+          "cve": "CVE-2026-153033",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Canonical",
+          "source_ids": [
+            "cve-2026-153033"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "lxd-advisories-dec18",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/canonical/lxd/security/advisories",
+          "label": "Canonical LXD Security Advisories (Dec 18, 2026)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-153034",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153034",
+          "label": "CVE-2026-153034 / GHSA-9423-rjr5-j2vw (LXD xtables command injection)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-153033",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153033",
+          "label": "CVE-2026-153033 / GHSA-vgqq-8mqx-j7j3 (LXD migration rsync --devices)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runc-tmpcopyup-dec18",
+      "product": "runc",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity container-to-host file read/overwrite flaw (GHSA-xvf6-j2xc-68w3) in runc's tmpcopyup mount option affects Podman, CRI-O/Kubernetes, and Buildah hosts using runc.",
+      "cves": [],
+      "affected": "runc 1.0.0-rc3 through 1.4.4, 1.5.0-rc.1 through 1.5.3, and 1.6.0-rc.1 through 1.6.0 when using tmpfs mounts with tmpcopyup (Podman, CRI-O, Buildah configured with runc; Docker and containerd are not affected).",
+      "fixes": [
+        {
+          "component": "runc",
+          "version": "1.4.5",
+          "platform": "Linux",
+          "branch": "1.4",
+          "cves": [],
+          "source_ids": [
+            "runc-ghsa-xvf6"
+          ]
+        },
+        {
+          "component": "runc",
+          "version": "1.5.4",
+          "platform": "Linux",
+          "branch": "1.5",
+          "cves": [],
+          "source_ids": [
+            "runc-ghsa-xvf6"
+          ]
+        },
+        {
+          "component": "runc",
+          "version": "1.6.1",
+          "platform": "Linux",
+          "branch": "1.6",
+          "cves": [],
+          "source_ids": [
+            "runc-ghsa-xvf6"
+          ]
+        }
+      ],
+      "summary": "runc's tmpcopyup mount option copies existing mountpoint contents using a path-based tree walk that follows symlinks (GHSA-xvf6-j2xc-68w3). A container sharing a writable volume with another container can race the copy so runc, running as host root, reads arbitrary host files into the new container or creates and overwrites host files.",
+      "action": "Upgrade runc to 1.4.5, 1.5.4, or 1.6.1 on hosts running Podman, CRI-O/Kubernetes, or Buildah with runc.",
+      "gaps": "No CVE identifier is listed in GHSA-xvf6-j2xc-68w3 yet; no active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "runc-ghsa-xvf6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-xvf6-j2xc-68w3",
+          "label": "opencontainers/runc GHSA-xvf6-j2xc-68w3 (tmpcopyup symlink race)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nextcloud-server-155682",
+      "product": "Nextcloud Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155682 (CVSS 8.6) allows an attacker with a user's password to bypass two-factor authentication by appending a NUL byte to the login name.",
+      "cves": [
+        "CVE-2026-155682"
+      ],
+      "affected": "Nextcloud Server versions before 33.0.11, 34.0.0 before 34.0.6, and 35.0.0 before 35.0.3.",
+      "fixes": [
+        {
+          "component": "Nextcloud Server",
+          "version": "33.0.11",
+          "platform": "Web/PHP",
+          "branch": "33.x",
+          "cves": [
+            "CVE-2026-155682"
+          ],
+          "source_ids": [
+            "cve-2026-155682"
+          ]
+        },
+        {
+          "component": "Nextcloud Server",
+          "version": "34.0.6",
+          "platform": "Web/PHP",
+          "branch": "34.x",
+          "cves": [
+            "CVE-2026-155682"
+          ],
+          "source_ids": [
+            "cve-2026-155682",
+            "nextcloud-v34-0-6"
+          ]
+        },
+        {
+          "component": "Nextcloud Server",
+          "version": "35.0.3",
+          "platform": "Web/PHP",
+          "branch": "35.x",
+          "cves": [
+            "CVE-2026-155682"
+          ],
+          "source_ids": [
+            "cve-2026-155682",
+            "nextcloud-v35-0-3"
+          ]
+        }
+      ],
+      "summary": "Nextcloud Server before 33.0.11, 34.0.6, and 35.0.3 contains a two-factor authentication bypass (CVE-2026-155682, CVSS 8.6) where appending a NUL byte to the login username allows an attacker who knows a user's password to skip the second authentication factor.",
+      "action": "Upgrade Nextcloud Server to 33.0.11, 34.0.6, or 35.0.3 as soon as possible, especially on internet-facing instances relying on 2FA.",
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155682",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155682"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-155682",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155682",
+          "label": "CVE-2026-155682 (Nextcloud Server 2FA bypass via NUL byte)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nextcloud-v35-0-3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/nextcloud/server/releases/tag/v35.0.3",
+          "label": "Nextcloud Server v35.0.3 Release",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "nextcloud-v34-0-6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/nextcloud/server/releases/tag/v34.0.6",
+          "label": "Nextcloud Server v34.0.6 Release",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xwiki-blog-155698",
+      "product": "XWiki Blog Application",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155698 (CVSS 9.3) allows unauthenticated guests or users with view rights on a single blog post to achieve remote code execution via blog post layout macros.",
+      "cves": [
+        "CVE-2026-155698"
+      ],
+      "affected": "XWiki Blog Application 9.4 through versions prior to 9.15.10 (only affects XWiki instances where the optional Blog Application is installed).",
+      "fixes": [
+        {
+          "component": "XWiki Blog Application",
+          "version": "9.15.10",
+          "platform": "Java/XWiki",
+          "branch": "9.x",
+          "cves": [
+            "CVE-2026-155698"
+          ],
+          "source_ids": [
+            "xwiki-blog-ghsa",
+            "cve-2026-155698"
+          ]
+        }
+      ],
+      "summary": "XWiki's optional Blog Application (9.4 before 9.15.10) is vulnerable to remote code execution (CVE-2026-155698, CVSS 9.3, GHSA-4pqv-xrv8-ccpf). Guests or low-privilege users with view rights on a blog post can abuse blog post layout macros to execute arbitrary code with elevated privileges.",
+      "action": "If the XWiki Blog Application is installed, upgrade it to version 9.15.10 or later.",
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155698",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "GitHub_M",
+          "source_ids": [
+            "cve-2026-155698"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "xwiki-blog-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki-contrib/application-blog/security/advisories/GHSA-4pqv-xrv8-ccpf",
+          "label": "XWiki Blog Application GHSA-4pqv-xrv8-ccpf",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-155698",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155698",
+          "label": "CVE-2026-155698",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-bpfman-154903",
+      "product": "Red Hat eBPF Manager Operator (bpfman)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-154903 (CVSS 9.9, Red Hat Important) lets namespace-scoped edit/admin users escalate to node kernel compromise and cross-namespace Secret reads via OLM v0 RBAC role aggregation.",
+      "cves": [
+        "CVE-2026-154903"
+      ],
+      "affected": "Red Hat eBPF Manager Operator (bpfman, Tech Preview) when installed via OLM v0 with role aggregation enabled in AllNamespaces mode.",
+      "fixes": [],
+      "summary": "In Red Hat eBPF Manager Operator (bpfman), OLM v0 RBAC role aggregation grants users with namespace-scoped edit or admin permissions the ability to create BpfApplication custom resources (CVE-2026-154903, CVSS 9.9, RHSB-2026-022). Because the operator reconciles those resources using its privileged service account, a namespace tenant can load arbitrary eBPF bytecode into any node kernel (including control-plane nodes) and read Secrets across namespaces.",
+      "action": "If you run the Red Hat eBPF Manager Operator (Tech Preview) in multi-tenant OpenShift/Kubernetes clusters, apply the RBAC mitigation in Red Hat Security Bulletin RHSB-2026-022 and KB 7151383 immediately.",
+      "gaps": "Tech Preview operator; Red Hat currently provides a mitigation procedure rather than a patched operator release.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154903",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "rh-cve-154903"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rh-cve-154903",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-154903",
+          "label": "Red Hat CVE-2026-154903 (bpfman-operator RBAC role aggregation)",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "cvss"
+          ]
+        },
+        {
+          "id": "rh-rhsb-2026-022",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+          "label": "Red Hat Security Bulletin RHSB-2026-022",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "action",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-websphere-137661",
+      "product": "IBM WebSphere Application Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-137661 (CVSS 9.1) allows an unauthenticated remote attacker to delete arbitrary files on IBM WebSphere Application Server traditional 8.5 and 9.0, with no workarounds available.",
+      "cves": [
+        "CVE-2026-137661"
+      ],
+      "affected": "IBM WebSphere Application Server traditional 8.5.0.0 through 8.5.5.31 and 9.0.0.0 through 9.0.5.29.",
+      "fixes": [
+        {
+          "component": "WebSphere Application Server 9.0",
+          "version": "Interim Fix DT508542",
+          "platform": "AIX/IBM i/Linux/Windows/z/OS",
+          "branch": "9.0",
+          "cves": [
+            "CVE-2026-137661"
+          ],
+          "source_ids": [
+            "ibm-was-7300780"
+          ]
+        },
+        {
+          "component": "WebSphere Application Server 8.5",
+          "version": "Interim Fix DT508542",
+          "platform": "AIX/IBM i/Linux/Windows/z/OS",
+          "branch": "8.5",
+          "cves": [
+            "CVE-2026-137661"
+          ],
+          "source_ids": [
+            "ibm-was-7300780"
+          ]
+        }
+      ],
+      "summary": "IBM WebSphere Application Server traditional 8.5 and 9.0 contain a missing-authentication vulnerability (CVE-2026-137661, CVSS 9.1) that allows a remote unauthenticated attacker to delete arbitrary files and cause denial of service. IBM states there are no workarounds or mitigations.",
+      "action": "Apply the Interim Fix for APAR DT508542 (including its manual instructions) on WebSphere Application Server 8.5 and 9.0, or plan for Fix Pack 8.5.5.32 / 9.0.5.30 when released (targeted 1Q2027).",
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-137661",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "IBM",
+          "source_ids": [
+            "ibm-was-7300780"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ibm-was-7300780",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7300780",
+          "label": "IBM Security Bulletin: WebSphere Application Server CVE-2026-137661",
+          "checked_at": "2026-12-18T16:29:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes",
+            "cvss"
           ]
         }
       ]
