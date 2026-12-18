@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T18:28:32Z",
+  "updated_at": "2026-12-18T20:37:59Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -61,12 +61,32 @@
         "starlette-multipart-155725",
         "jetbrains-pycharm-intellij-dec18"
       ]
+    },
+    {
+      "at": "2026-12-18T20:30:04Z",
+      "summary": "Added 6 items from 12 PM social scan: 1 Act soon early signal (Comrex IP audio codecs CRX-2026-005 reported Dropbear SSH malware compromise) and 5 verified Act soon items (QEMU CVE-2026-123071/CVE-2026-144984 VM-to-host chain, Amazon DJL CVE-2026-155221/CVE-2026-155222, Apache Pinot 1.6.1 24-CVE release, Hiyouga LLaMA-Factory unpatched CVE-2026-155266, and pretalx GHSA-5948-5q78-cvg6).",
+      "item_ids": [
+        "comrex-ip-codecs-crx-2026-005",
+        "qemu-xen-xhci-123071-144984",
+        "amazon-djl-155221-155222",
+        "apache-pinot-1-6-1-dec2026",
+        "llamafactory-pickle-155266",
+        "pretalx-xss-ghsa-5948-5q78-cvg6"
+      ]
+    },
+    {
+      "at": "2026-12-18T20:37:59Z",
+      "summary": "Added 2 verified Act now CISA KEV items from feed alert: Mitel MiCollab & MiVB SVI MISA-2026-0015 (8 CVEs added to KEV with Dec 21 deadline and forensics triage requirements) and Acronis Backup plugin for cPanel & WHM (CVE-2026-152070, CVE-2026-152079 added to KEV with Jan 1, 2027 deadline).",
+      "item_ids": [
+        "mitel-micollab-mivb-svi-misa-2026-0015",
+        "acronis-backup-cpanel-plugin"
+      ]
     }
   ],
   "featured_item_ids": [
-    "xwiki-platform-children-rce-152762",
-    "istio",
-    "aws-sagemaker-python-sdk-149929"
+    "mitel-micollab-mivb-svi-misa-2026-0015",
+    "acronis-backup-cpanel-plugin",
+    "xwiki-platform-children-rce-152762"
   ],
   "items": [
     {
@@ -124,6 +144,545 @@
           "checked_at": "2026-12-18T08:26:05Z",
           "supports": [
             "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draytek-vigor2960-155181",
+      "product": "DrayTek Vigor2960",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Three newly published VulDB CVE records (CVE-2026-155181, CVE-2026-155182, CVE-2026-155178) describe high-impact command injection and heap overflow flaws in DrayTek Vigor2960 firmware 1.5.1.6 with public exploits.",
+      "cves": [
+        "CVE-2026-155181",
+        "CVE-2026-155182",
+        "CVE-2026-155178"
+      ],
+      "affected": "Per VulDB CVE records: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
+      "fixes": [],
+      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17\u201318, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
+      "action": "If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
+      "gaps": "DrayTek has not yet published a vendor security advisory confirming these CVEs or the 1.5.1.7 fix.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-155181",
+        "original_published_at": "2026-12-18T00:00:29Z",
+        "first_seen_at": "2026-12-18T14:19:00Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "sources": [
+        {
+          "id": "draytek-cve-155181",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155181",
+          "label": "CVE-2026-155181 (VulDB CNA)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "draytek-cve-155182",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155182",
+          "label": "CVE-2026-155182 (VulDB CNA)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "draytek-cve-155178",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155178",
+          "label": "CVE-2026-155178 (VulDB CNA)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "draytek-bsky-icsda",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/icsda.bsky.social/post/3n4x66mhcnl2y",
+          "label": "ICSDA on Bluesky: DrayTek Vigor2960 1.5.1.6 flaws",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comrex-ip-codecs-crx-2026-005",
+      "product": "Comrex IP Audio Codecs (ACCESS, BRIC-Link, FieldLink)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Comrex reported active malware compromise affecting ~1.2% of Switchboard-connected IP audio codecs via a Dropbear SSH vulnerability (advisory CRX-2026-005).",
+      "cves": [],
+      "affected": "Comrex ACCESS (MultiRack, NX Rack, Portable NX, Rack, Virtual) and BRIC-Link (original, II, III) running firmware 5.5; FieldLink running firmware 2.0.",
+      "fixes": [],
+      "summary": "Comrex issued urgent security advisory CRX-2026-005 on December 18, 2026 after detecting on December 16 that malware compromised customer IP audio codecs (~1.2% of Switchboard-connected users) by exploiting a recently disclosed Dropbear SSH vulnerability allowing remote extraction of private host or user authentication keys. Firmware 5.5-p6 is available for ACCESS and BRIC-Link models; a FieldLink fix is not yet available.",
+      "action": "Immediately update affected Comrex ACCESS and BRIC-Link codecs to firmware 5.5-p6 (via Comrex Disco or Comrex support), eliminate default passwords, restrict internet-facing management services, and monitor FieldLink units until Comrex releases a patch.",
+      "gaps": "Direct primary Comrex CRX-2026-005 advisory page and the specific Dropbear CVE identifier have not yet been verified; FieldLink firmware fix is pending.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "radioworld-comrex-crx-2026-005"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.radioworld.com/news-and-business/headlines/comrex-issues-urgent-security-advisory-for-ip-codecs",
+        "original_published_at": "2026-12-18T00:00:00Z",
+        "first_seen_at": "2026-12-18T20:24:06Z",
+        "detected_via": "x:advisory_allowance"
+      },
+      "sources": [
+        {
+          "id": "radioworld-comrex-crx-2026-005",
+          "kind": "researcher_report",
+          "url": "https://www.radioworld.com/news-and-business/headlines/comrex-issues-urgent-security-advisory-for-ip-codecs",
+          "label": "Radio World: Comrex Issues Urgent Security Advisory for IP Codecs (CRX-2026-005)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "x-w2njl-comrex",
+          "kind": "social_report",
+          "url": "https://x.com/w2njl/status/2134020445808591313",
+          "label": "X (@w2njl): Comrex IP audio codec Dropbear SSH malware compromise alert",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitel-micollab-mivb-svi-misa-2026-0015",
+      "product": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added eight actively exploited Mitel MiCollab and MiVB SVI vulnerabilities from MISA-2026-0015 to the KEV catalog on December 18, 2026 with a 3-day December 21 remediation deadline and forensics triage required on seven of them.",
+      "cves": [
+        "CVE-2026-146868",
+        "CVE-2026-146888",
+        "CVE-2026-155112",
+        "CVE-2026-155111",
+        "CVE-2026-155117",
+        "CVE-2026-146857",
+        "CVE-2026-146859",
+        "CVE-2026-146879"
+      ],
+      "affected": "Mitel MiCollab 10.3 (10.3.0.18) and earlier; Mitel MiVoice Business Solution Virtual Instance (MiVB SVI) R2.1.0.9-5 and earlier (for CVE-2026-146868).",
+      "fixes": [
+        {
+          "component": "Mitel MiCollab",
+          "version": "10.3 HF1 (10.3.0.105)",
+          "platform": null,
+          "branch": "10.3",
+          "cves": [
+            "CVE-2026-146868",
+            "CVE-2026-146888",
+            "CVE-2026-155112",
+            "CVE-2026-155111",
+            "CVE-2026-155117",
+            "CVE-2026-146857",
+            "CVE-2026-146859",
+            "CVE-2026-146879"
+          ],
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        },
+        {
+          "component": "Mitel MiVoice Business Solution Virtual Instance (MiVB SVI)",
+          "version": "R2.1.0.9-06",
+          "platform": null,
+          "branch": "R2.1.0.9",
+          "cves": [
+            "CVE-2026-146868"
+          ],
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        }
+      ],
+      "summary": "CISA added eight actively exploited Mitel MiCollab vulnerabilities from advisory MISA-2026-0015 (revision 3.0) to its Known Exploited Vulnerabilities catalog on December 18, 2026, with a federal due date of December 21, 2026: CVE-2026-146868 (CVSS 9.9 arbitrary file upload affecting MiCollab and MiVB SVI), CVE-2026-146888 (CVSS 9.0 unauthenticated AWV command injection), CVE-2026-155112 (CVSS 8.8 AWV command injection), CVE-2026-155111 (CVSS 8.1 unauthenticated AWV insecure default), CVE-2026-155117 (CVSS 7.8 NPM local privilege escalation), CVE-2026-146857 (CVSS 7.2 AWV SQL injection), CVE-2026-146859 (CVSS 7.2 AWV command injection), and CVE-2026-146879 (CVSS 6.5 AWV hard-coded credentials). CISA flags forensics triage requirements on all of them except CVE-2026-146879. Patches are available in MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-06.",
+      "action": "Upgrade MiCollab to 10.3 HF1 (10.3.0.105) or later and MiVB SVI to R2.1.0.9-06 or later immediately, prioritizing internet-facing systems, and perform forensics triage before assuming systems are clean.",
+      "steps": [
+        "MiCollab: upgrade to 10.3 HF1 (10.3.0.105) or later (which also includes MISA-2026-0012 fixes) and review the additional hardening measures provided with HF1.",
+        "MiVB SVI: upgrade to R2.1.0.9-06 or later and review Mitel's configuration hardening guidance for R2.1.0.9.",
+        "If you cannot upgrade immediately, apply the service-impacting hardening measures in Mitel Knowledge Base article KB000129466, prioritizing deployments reachable from untrusted networks.",
+        "Follow CISA BOD 26-04 and Forensics Triage Requirements (applicable to all listed CVEs except CVE-2026-146879) to check for signs of compromise; federal agencies must remediate by December 21, 2026.",
+        "Contact your Mitel representative or authorized partner if you need access to KB000129466 or upgrade packages."
+      ],
+      "gaps": "Mitel Knowledge Base article KB000129466 requires partner access and was not opened; FIRST EPSS has not published scores for any of these eight CVEs as of December 18, 2026.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-2026-12-18",
+          "mitel-misa-2026-0015"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-146868",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146888",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155112",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155111",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155117",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146857",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146859",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146879",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146868",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Mitel",
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146888",
+          "score": 9.0,
+          "version": "3.1",
+          "authority": "Mitel",
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155112",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Mitel",
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155111",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "Mitel",
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155117",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "Mitel",
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146857",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "Mitel",
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146859",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "Mitel",
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146879",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "Mitel",
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitel-misa-2026-0015",
+          "kind": "vendor_advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "label": "Mitel Product Security Advisory MISA-2026-0015 (Revision 3.0): MiCollab and MiVB SVI Critical Security Update",
+          "checked_at": "2026-12-18T20:37:59Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "exploitation",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-2026-12-18",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (2026.12.18)",
+          "checked_at": "2026-12-18T20:37:59Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "kev",
+            "priority_reason",
+            "steps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acronis-backup-cpanel-plugin",
+      "product": "Acronis Backup plugin for cPanel & WHM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added CVE-2026-152070 and CVE-2026-152079 in the Acronis Backup plugin for cPanel & WHM to the KEV catalog on December 18, 2026 with a January 1, 2027 remediation deadline.",
+      "cves": [
+        "CVE-2026-152070",
+        "CVE-2026-152079"
+      ],
+      "affected": "Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039.",
+      "fixes": [
+        {
+          "component": "Acronis Backup plugin for cPanel & WHM",
+          "version": "1.9.3.1039 (1.9.3 HF5)",
+          "platform": "Linux",
+          "branch": "1.9.3",
+          "cves": [
+            "CVE-2026-152070",
+            "CVE-2026-152079"
+          ],
+          "source_ids": [
+            "acronis-sec-12765",
+            "acronis-sec-12778"
+          ]
+        }
+      ],
+      "summary": "CISA added two actively exploited Acronis Backup plugin for cPanel & WHM local privilege escalation vulnerabilities to its Known Exploited Vulnerabilities catalog on December 18, 2026, with a federal due date of January 1, 2027: CVE-2026-152070 (SEC-12765, improper authorization in system log collection) and CVE-2026-152079 (SEC-12778, OS command injection). Both are rated CVSS 3.0 8.8 by Acronis and affect Linux builds before 1.9.3.1039 (1.9.3 HF5).",
+      "action": "Update Acronis Backup plugin for cPanel & WHM on Linux to build 1.9.3.1039 (1.9.3 HF5) or later immediately, in line with vendor instructions and CISA BOD 26-04 (federal deadline January 1, 2027).",
+      "gaps": "Acronis's public SEC-12765 and SEC-12778 advisories do not list compromise indicators or status for branches other than 1.9.3.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-2026-12-18"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-152070",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-152079",
+          "listed": true,
+          "date_added": "2026-12-18",
+          "source_ids": [
+            "cisa-kev-2026-12-18"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152070",
+          "score": 8.8,
+          "version": "3.0",
+          "authority": "Acronis",
+          "source_ids": [
+            "acronis-sec-12765"
+          ]
+        },
+        {
+          "cve": "CVE-2026-152079",
+          "score": 8.8,
+          "version": "3.0",
+          "authority": "Acronis",
+          "source_ids": [
+            "acronis-sec-12778"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-152070",
+          "probability": 0.0014,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-152079",
+          "probability": 0.00818,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-2026-12-18"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "acronis-sec-12765",
+          "kind": "vendor_advisory",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12765",
+          "label": "Acronis SEC-12765 (CVE-2026-152070): Local privilege escalation due to improper authorization in system log collection",
+          "checked_at": "2026-12-18T20:37:59Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "acronis-sec-12778",
+          "kind": "vendor_advisory",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12778",
+          "label": "Acronis SEC-12778 (CVE-2026-152079): Local privilege escalation due to OS command injection vulnerability",
+          "checked_at": "2026-12-18T20:37:59Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev-2026-12-18",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (2026.12.18)",
+          "checked_at": "2026-12-18T20:37:59Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "kev",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss-2026-12-18",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-152070,CVE-2026-152079",
+          "label": "FIRST EPSS API (2026-12-18)",
+          "checked_at": "2026-12-18T20:37:59Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
@@ -1527,89 +2086,6 @@
       ]
     },
     {
-      "id": "draytek-vigor2960-155181",
-      "product": "DrayTek Vigor2960",
-      "audience": "applications_and_servers",
-      "kind": "vulnerability",
-      "verification": "early_signal",
-      "priority": "act_soon",
-      "action_type": "investigate",
-      "fix_status": "unknown",
-      "priority_reason": "Three newly published VulDB CVE records (CVE-2026-155181, CVE-2026-155182, CVE-2026-155178) describe high-impact command injection and heap overflow flaws in DrayTek Vigor2960 firmware 1.5.1.6 with public exploits.",
-      "cves": [
-        "CVE-2026-155181",
-        "CVE-2026-155182",
-        "CVE-2026-155178"
-      ],
-      "affected": "Per VulDB CVE records: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
-      "fixes": [],
-      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17\u201318, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
-      "action": "If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
-      "gaps": "DrayTek has not yet published a vendor security advisory confirming these CVEs or the 1.5.1.7 fix.",
-      "exploitation": {
-        "status": "unknown",
-        "source_ids": []
-      },
-      "kev": [],
-      "cvss": [],
-      "epss": [],
-      "discovery": {
-        "type": "exploitability",
-        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-155181",
-        "original_published_at": "2026-12-18T00:00:29Z",
-        "first_seen_at": "2026-12-18T14:19:00Z",
-        "detected_via": "bluesky:catchup:cve"
-      },
-      "sources": [
-        {
-          "id": "draytek-cve-155181",
-          "kind": "cve_record",
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155181",
-          "label": "CVE-2026-155181 (VulDB CNA)",
-          "checked_at": "2026-12-18T14:31:35Z",
-          "supports": [
-            "summary",
-            "affected",
-            "action",
-            "priority_reason",
-            "discovery"
-          ]
-        },
-        {
-          "id": "draytek-cve-155182",
-          "kind": "cve_record",
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155182",
-          "label": "CVE-2026-155182 (VulDB CNA)",
-          "checked_at": "2026-12-18T14:31:35Z",
-          "supports": [
-            "summary",
-            "affected"
-          ]
-        },
-        {
-          "id": "draytek-cve-155178",
-          "kind": "cve_record",
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155178",
-          "label": "CVE-2026-155178 (VulDB CNA)",
-          "checked_at": "2026-12-18T14:31:35Z",
-          "supports": [
-            "summary",
-            "affected"
-          ]
-        },
-        {
-          "id": "draytek-bsky-icsda",
-          "kind": "social_report",
-          "url": "https://bsky.app/profile/icsda.bsky.social/post/3n4x66mhcnl2y",
-          "label": "ICSDA on Bluesky: DrayTek Vigor2960 1.5.1.6 flaws",
-          "checked_at": "2026-12-18T14:31:35Z",
-          "supports": [
-            "discovery"
-          ]
-        }
-      ]
-    },
-    {
       "id": "gravity-forms",
       "product": "Gravity Forms (WordPress plugin)",
       "audience": "applications_and_servers",
@@ -2899,6 +3375,394 @@
           "label": "JetBrains Privacy & Security: Issues Fixed",
           "checked_at": "2026-12-18T18:28:32Z",
           "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qemu-xen-xhci-123071-144984",
+      "product": "QEMU (Xen console & xHCI USB 3 controller)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Octane Security published a technical writeup and guest-to-host demonstration chaining CVE-2026-123071 (Xen console ~2 KB heap out-of-bounds write) with CVE-2026-144984 (xHCI host stack read / ASLR defeat).",
+      "cves": [
+        "CVE-2026-123071",
+        "CVE-2026-144984"
+      ],
+      "affected": "QEMU hosts running Xen guests (including KVM hosts with QEMU Xen emulation) for CVE-2026-123071, and guests with usb-uas or usb-mtp devices attached to the xHCI controller for CVE-2026-144984 (confirmed on upstream commit b428fe0362 / v11.1.0-rc2).",
+      "fixes": [
+        {
+          "component": "QEMU (upstream)",
+          "version": "commits de0a9f21 and 1ec51a50",
+          "platform": "Linux/Virtualization",
+          "branch": "upstream",
+          "cves": [
+            "CVE-2026-123071",
+            "CVE-2026-144984"
+          ],
+          "source_ids": [
+            "octane-qemu-2026"
+          ]
+        }
+      ],
+      "summary": "Octane Security disclosed full details on December 18, 2026 for two QEMU hypervisor vulnerabilities that break VM-to-host isolation: CVE-2026-123071, a heap buffer underflow/out-of-bounds write in the Xen console backend (buffer_append) allowing a malicious guest to write up to ~2 KB of attacker-controlled data onto a live host QEMU device object; and CVE-2026-144984, an xHCI USB 3 controller bug allowing repeatable 34-byte reads of host stack memory to recover QEMU's ASLR base address when usb-uas or usb-mtp is attached.",
+      "action": "Apply upstream QEMU patches (commits de0a9f21 and 1ec51a50) or corresponding Linux distribution QEMU security updates, and avoid attaching unnecessary usb-uas/usb-mtp devices on xHCI controllers.",
+      "gaps": "No in-the-wild exploitation is reported; CVSS scores are not yet assigned and CVE-2026-144984 is not yet published in the MITRE CVE API.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "octane-qemu-2026",
+          "kind": "researcher_report",
+          "url": "https://www.octane.security/post/qemu-cve-2026-123071-cve-2026-144984",
+          "label": "Octane Security: Xen and the art of finding hypervisor bugs in QEMU (CVE-2026-123071, CVE-2026-144984)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-123071",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-123071",
+          "label": "CVE-2026-123071 (Red Hat CNA)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amazon-djl-155221-155222",
+      "product": "Amazon Deep Java Library (DJL)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155221 (CVSS 9.8 Critical) enables arbitrary code execution via bundled Java source compilation when loading an untrusted model package in ai.djl:api < 0.37.0.",
+      "cves": [
+        "CVE-2026-155221",
+        "CVE-2026-155222"
+      ],
+      "affected": "Amazon Deep Java Library (ai.djl:api) versions prior to 0.37.0.",
+      "fixes": [
+        {
+          "component": "ai.djl:api",
+          "version": "0.37.0",
+          "platform": "Java",
+          "branch": "0.37.x",
+          "cves": [
+            "CVE-2026-155221",
+            "CVE-2026-155222"
+          ],
+          "source_ids": [
+            "aws-2026-233-djl",
+            "cve-2026-155221",
+            "cve-2026-155222"
+          ]
+        }
+      ],
+      "summary": "AWS Security Bulletin 2026-233-AWS (published December 18, 2026) addresses two vulnerabilities in Amazon Deep Java Library (DJL) before 0.37.0: CVE-2026-155221 (CVSS 3.1 9.8), where loading a model package containing bundled Java source files allows arbitrary code execution in the host process; and CVE-2026-155222 (CVSS 3.1 5.8), an SSRF flaw in remote URL loading that can reach non-public network destinations including cloud instance metadata services.",
+      "action": "Upgrade ai.djl:api to version 0.37.0 or later, which disables compilation of bundled Java sources by default and restricts remote URL loading.",
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155221",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "AWS",
+          "source_ids": [
+            "cve-2026-155221"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155222",
+          "score": 5.8,
+          "version": "3.1",
+          "authority": "AWS",
+          "source_ids": [
+            "cve-2026-155222"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "aws-2026-233-djl",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+          "label": "AWS Security Bulletin 2026-233-AWS: Deep Java Library (DJL)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-155221",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155221",
+          "label": "CVE-2026-155221 (AWS CNA)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-155222",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155222",
+          "label": "CVE-2026-155222 (AWS CNA)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-pinot-1-6-1-dec2026",
+      "product": "Apache Pinot",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Apache Pinot 1.6.1 fixes 24 vulnerabilities including Critical Protobuf codegen server RCE (CVE-2026-138352), predictable ZooKeeper Basic Auth admin credentials (CVE-2026-138351), and unauthenticated broker auth bypasses.",
+      "cves": [
+        "CVE-2026-138352",
+        "CVE-2026-138351",
+        "CVE-2026-136456",
+        "CVE-2026-149217"
+      ],
+      "affected": "Apache Pinot 0.11.0 through 1.6.0 (CVE-2026-138351), 1.0.0 through 1.6.0 (CVE-2026-136456), 1.2.0 through 1.6.0 (CVE-2026-138352), and 1.6.0 (CVE-2026-149217).",
+      "fixes": [
+        {
+          "component": "Apache Pinot",
+          "version": "1.6.1",
+          "platform": "Java",
+          "branch": "1.6.x",
+          "cves": [
+            "CVE-2026-138352",
+            "CVE-2026-138351",
+            "CVE-2026-136456",
+            "CVE-2026-149217"
+          ],
+          "source_ids": [
+            "oss-sec-pinot-161",
+            "cve-2026-138352",
+            "cve-2026-138351",
+            "cve-2026-149217"
+          ]
+        }
+      ],
+      "summary": "Apache Pinot 1.6.1 addresses 24 security vulnerabilities (announced on oss-sec December 17, 2026). Highlights include Critical CVE-2026-138352 (arbitrary code execution on Pinot Servers via the Protobuf codegen decoder loading untrusted JARs, requiring no credentials where anonymous table/segment writes are allowed), CVE-2026-138351 (fixed bootstrap administrator password across Controllers, Brokers, and Servers when ZooKeeper Basic Auth initializes without access.control.init.password), CVE-2026-136456 (unauthenticated broker metadata read and logging-level changes), and CVE-2026-149217 (unauthenticated broker SQL routing debug metadata disclosure).",
+      "action": "Upgrade Apache Pinot to 1.6.1 immediately. If using ZooKeeper-backed Basic Auth, rotate all default administrator credentials on Controllers, Brokers, and Servers (upgrading alone does not rotate existing passwords), and configure pinot.protobuf.codegen.decoder.allowed.jar.locations on consuming Servers.",
+      "gaps": "No active in-the-wild exploitation reported; social posts report public exploit tooling for CVE-2026-149217.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "oss-sec-pinot-161",
+          "kind": "vendor_advisory",
+          "url": "https://seclists.org/oss-sec/2026/q4/1229",
+          "label": "Apache Pinot 1.6.1 security release announcement (oss-sec, 24 vulnerabilities)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-138352",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138352",
+          "label": "CVE-2026-138352 (Apache CNA)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-138351",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138351",
+          "label": "CVE-2026-138351 (Apache CNA)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-149217",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149217",
+          "label": "CVE-2026-149217 (Apache CNA)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llamafactory-pickle-155266",
+      "product": "Hiyouga LLaMA-Factory",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CISA CSAF advisory VU#758452 (CVE-2026-155266, CVSS 7.8) warns of unpatched arbitrary code execution via insecure pickle deserialization in LLaMA-Factory v1 FSDP2 checkpoint loading.",
+      "cves": [
+        "CVE-2026-155266"
+      ],
+      "affected": "All current versions of hiyouga/LlamaFactory (no patched release listed).",
+      "fixes": [],
+      "summary": "CISA published CSAF advisory va-26-352-01 (VU#758452 / CVE-2026-155266, CVSS 3.1 7.8) on December 18, 2026 for hiyouga/LlamaFactory. The framework insecurely deserializes pickle objects during v1 FSDP2 checkpoint loading, allowing a crafted checkpoint payload to execute arbitrary code with the privileges of the LlamaFactory process.",
+      "action": "Load LLaMA-Factory checkpoints only from verified, trusted sources, run training/checkpoint-loading workloads in isolated least-privilege sandboxes, and monitor the upstream repository for a fix.",
+      "gaps": "No upstream fixed version is listed as of December 18, 2026; no active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155266",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CISA",
+          "source_ids": [
+            "cisa-llamafactory-155266",
+            "cve-2026-155266"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cisa-llamafactory-155266",
+          "kind": "government_alert",
+          "url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-352-01.json",
+          "label": "CISA CSAF Advisory va-26-352-01 (VU#758452): LlamaFactory Unsafe Deserialization",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-155266",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155266",
+          "label": "CVE-2026-155266 (CISA CNA)",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pretalx-xss-ghsa-5948-5q78-cvg6",
+      "product": "pretalx",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "GHSA-5948-5q78-cvg6 (CVSS 8.7 High) allows stored XSS in the pretalx organiser backend prior to version 2026.2.0.",
+      "cves": [],
+      "affected": "pretalx versions prior to 2026.2.0.",
+      "fixes": [
+        {
+          "component": "pretalx",
+          "version": "2026.2.0",
+          "platform": "Python/pip",
+          "branch": "2026.2.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-5948-5q78-cvg6"
+          ]
+        }
+      ],
+      "summary": "GitHub Security Advisory GHSA-5948-5q78-cvg6 (published December 18, 2026, CVSS 3.1 8.7 High) discloses a stored Cross-Site Scripting vulnerability in the pretalx organiser backend affecting versions prior to 2026.2.0.",
+      "action": "Upgrade pretalx to version 2026.2.0 or later.",
+      "gaps": "No CVE assigned yet; no active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-5948-5q78-cvg6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-5948-5q78-cvg6",
+          "label": "GHSA-5948-5q78-cvg6: pretalx Stored XSS in Organiser Backend",
+          "checked_at": "2026-12-18T20:30:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
             "fixes"
           ]
         }

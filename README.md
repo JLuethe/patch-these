@@ -13,12 +13,13 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 10:28 AM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 12:37 PM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Dell System Update (DSU)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-dell-system-update-128955):** If you run Dell System Update (DSU) on servers or workstations, check Dell advisory DSA-2026-324 and upgrade to DSU 2.3.0.2 or later. Source: [The Hacker News on X: Dell DSA-2026-324 / CVE-2026-128955](https://x.com/TheHackersNews/status/2133838903325143522) · [Dell DSA-2026-324: Security update for Dell System Update (DSU) Vulnerabilities](https://www.dell.com/support/kbdoc/en-us/000515843/dsa-2026-324-security-update-for-dell-system-update-dsu-vulnerabilities).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [DrayTek Vigor2960](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-draytek-vigor2960-155181):** If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later. Source: [CVE-2026-155181 (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-155181) · [CVE-2026-155182 (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-155182).
+- **Not yet verified. Independence unconfirmed. Exploitation report. [Comrex IP Audio Codecs (ACCESS, BRIC-Link, FieldLink)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-comrex-ip-codecs-crx-2026-005):** Immediately update affected Comrex ACCESS and BRIC-Link codecs to firmware 5.5-p6 (via Comrex Disco or Comrex support), eliminate default passwords, restrict internet-facing management services, and monitor FieldLink units until Comrex releases a patch. Source: [Radio World: Comrex Issues Urgent Security Advisory for IP Codecs (CRX-2026-005)](https://www.radioworld.com/news-and-business/headlines/comrex-issues-urgent-security-advisory-for-ip-codecs) · [X (@w2njl): Comrex IP audio codec Dropbear SSH malware compromise alert](https://x.com/w2njl/status/2134020445808591313).
 
 ### For everyone
 
@@ -27,6 +28,8 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 10:28 AM PST.
 
 ### For app and server owners
 
+- **[Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-mitel-micollab-mivb-svi-misa-2026-0015) — Act now / Update:** Upgrade MiCollab to 10.3 HF1 (10.3.0.105) or later and MiVB SVI to R2.1.0.9-06 or later immediately, prioritizing internet-facing systems, and perform forensics triage before assuming systems are clean.
+- **[Acronis Backup plugin for cPanel &amp; WHM](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-acronis-backup-cpanel-plugin) — Act now / Update:** Update Acronis Backup plugin for cPanel &amp; WHM on Linux to build 1.9.3.1039 (1.9.3 HF5) or later immediately, in line with vendor instructions and CISA BOD 26-04 (federal deadline January 1, 2027).
 - **[Gravity Forms (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-gravity-forms) — Act now / Update:** Update Gravity Forms to version 3.1.0.3 or later immediately (or the latest 3.2.x release), and audit server logs for unauthorized file downloads.
 - **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-xwiki-platform-children-rce-152762) — Act soon / Update:** Upgrade XWiki Platform to 18.4.1, 17.10.9 or 16.10.18, or apply the upstream patch commit if you cannot upgrade right away.
 - **[Istio service mesh (istiod, ztunnel)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-istio) — Act soon / Update:** Upgrade Istio to 1.32.2, 1.31.6 or 1.30.10.
@@ -54,6 +57,11 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 10:28 AM PST.
 - **[IBM Langflow OSS](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-langflow-oss-dec18) — Act soon / Update:** Back up your database, secret key, and uploaded files, then upgrade Langflow OSS to 1.13.2 (pip install --upgrade 'langflow==1.13.2' or Docker image langflowai/langflow:1.13.2). If automatic login was enabled, migrate the account to password sign-in per IBM's upgrade notes.
 - **[Kamailio SIP Server](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-kamailio-lcr-155679) — Act soon / Update:** Upgrade Kamailio to 6.0.9 or 6.1.6 (or apply upstream PR #5076) on deployments using the lcr module.
 - **[Starlette (Python ASGI / FastAPI)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-starlette-multipart-155725) — Act soon / Update:** Upgrade the starlette Python package to version 1.11.0 or later in all Starlette and FastAPI deployments that parse multipart form uploads.
+- **[QEMU (Xen console &amp; xHCI USB 3 controller)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-qemu-xen-xhci-123071-144984) — Act soon / Update:** Apply upstream QEMU patches (commits de0a9f21 and 1ec51a50) or corresponding Linux distribution QEMU security updates, and avoid attaching unnecessary usb-uas/usb-mtp devices on xHCI controllers.
+- **[Amazon Deep Java Library (DJL)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-amazon-djl-155221-155222) — Act soon / Update:** Upgrade ai.djl:api to version 0.37.0 or later, which disables compilation of bundled Java sources by default and restricts remote URL loading.
+- **[Apache Pinot](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-apache-pinot-1-6-1-dec2026) — Act soon / Update:** Upgrade Apache Pinot to 1.6.1 immediately. If using ZooKeeper-backed Basic Auth, rotate all default administrator credentials on Controllers, Brokers, and Servers (upgrading alone does not rotate existing passwords), and configure pinot.protobuf.codegen.decoder.allowed.jar.locations on consuming Servers.
+- **[Hiyouga LLaMA-Factory](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-llamafactory-pickle-155266) — Act soon / Mitigate:** Load LLaMA-Factory checkpoints only from verified, trusted sources, run training/checkpoint-loading workloads in isolated least-privilege sandboxes, and monitor the upstream repository for a fix.
+- **[pretalx](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-pretalx-xss-ghsa-5948-5q78-cvg6) — Act soon / Update:** Upgrade pretalx to version 2026.2.0 or later.
 - **[phpxmlrpc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-phpxmlrpc-155645) — Monitor / Update:** Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.
 
 <!-- END GENERATED EDITION -->
