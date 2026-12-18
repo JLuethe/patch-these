@@ -13,11 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 4:23 AM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 6:31 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Dell System Update (DSU)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-dell-system-update-128955):** If you run Dell System Update (DSU) on servers or workstations, check Dell advisory DSA-2026-324 and upgrade to DSU 2.3.0.2 or later. Source: [The Hacker News on X: Dell DSA-2026-324 / CVE-2026-128955](https://x.com/TheHackersNews/status/2133838903325143522) · [Dell DSA-2026-324: Security update for Dell System Update (DSU) Vulnerabilities](https://www.dell.com/support/kbdoc/en-us/000515843/dsa-2026-324-security-update-for-dell-system-update-dsu-vulnerabilities).
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [DrayTek Vigor2960](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-draytek-vigor2960-155181):** If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later. Source: [CVE-2026-155181 (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-155181) · [CVE-2026-155182 (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-155182).
 
 ### For everyone
 
@@ -35,6 +36,11 @@ No items for this audience in this edition.
 - **[WordPress Ultra Addons for Contact Form 7 Pro (HustleWP)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-ultra-addons-cf7-pro-152461) — Act soon / Mitigate:** Disable or remove Ultra Addons for Contact Form 7 Pro until an official patch is released, or enforce strict WAF/virtual-patching rules blocking unauthorized file uploads and monitor web roots for unexpected PHP files.
 - **[HAProxy (Community Edition, Enterprise, ALOHA, Kubernetes Ingress Controller, Unified Gateway)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-haproxy-dec2026-dos) — Act soon / Update:** Update internet-facing HAProxy instances first to the fixed release for your branch (Community Edition 3.2.29, 3.3.20, 3.4.10, or 3.5.1; Enterprise and ALOHA fixed builds; or latest Kubernetes Ingress Controller/Unified Gateway). If you cannot update immediately, remove h2 from alpn bind lines on exposed frontends (and switch untrusted HTTP/2 backends to HTTP/1.1) and remove quic4@/quic6@ bind lines.
 - **[Zimbra Collaboration Suite (ZCS)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-zimbra-rapid7-lpe-50056) — Act soon / Mitigate:** Ensure Zimbra Collaboration Suite is updated to at least 10.1.23 to close the upstream XSS and document-service RCE entry points that can chain into these local escalations, restrict administrative/webmail exposure, audit and monitor root/sudo activity from the zimbra user (including zmmailboxdmgr, Postfix, zmstat-fd, and zmunbound), and watch Zimbra releases for complete patches.
+- **[Perfex CRM](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-perfex-crm-132058) — Act soon / Update:** Upgrade Perfex CRM to 3.4.2 or later (fixed in 3.4.1).
+- **[Secomea GateManager](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-secomea-gatemanager-dec18) — Act soon / Mitigate:** Check Secomea's GateManager support portal for fixed firmware builds beyond 11.9.626463021;0 and restrict network exposure of GateManager instances in the meantime.
+- **[Siemens SICAM FCM Configurator](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-siemens-sicam-fcm-121879) — Act soon / Mitigate:** Isolate workstations and engineering networks running SICAM FCM Configurator from untrusted networks and files, follow Siemens's general security recommendations in SSA-924499, and monitor for a vendor patch.
+- **[mcp-atlassian](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-mcp-atlassian-152952) — Act soon / Update:** Upgrade mcp-atlassian to version 0.24.1 or later.
+- **[phpxmlrpc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-phpxmlrpc-155645) — Monitor / Update:** Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.
 
 <!-- END GENERATED EDITION -->
 

@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T12:23:04Z",
+  "updated_at": "2026-12-18T14:31:35Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -22,6 +22,18 @@
       "item_ids": [
         "haproxy-dec2026-dos",
         "zimbra-rapid7-lpe-50056"
+      ]
+    },
+    {
+      "at": "2026-12-18T14:31:35Z",
+      "summary": "Added 5 verified items (Perfex CRM CVSS 10.0 unauthenticated RCE CVE-2026-132058, Secomea GateManager CVSS 10.0/9.9 flaws CVE-2026-128897/128899/110515, Siemens SICAM FCM Configurator unpatched CVSS 9.8 traversal CVE-2026-121879, mcp-atlassian CVSS 9.6 SSRF CVE-2026-152952, phpxmlrpc Wrapper code injection CVE-2026-155645) and 1 early signal (DrayTek Vigor2960 1.5.1.6 command injection/heap overflow CVE-2026-155181/155182/155178).",
+      "item_ids": [
+        "perfex-crm-132058",
+        "secomea-gatemanager-dec18",
+        "siemens-sicam-fcm-121879",
+        "mcp-atlassian-152952",
+        "phpxmlrpc-155645",
+        "draytek-vigor2960-155181"
       ]
     }
   ],
@@ -1123,6 +1135,448 @@
           "url": "https://x.com/ptdbugs/status/2133871276879925497",
           "label": "ptdbugs on X: public PoC discovered for Zimbra CVE-2026-50056",
           "checked_at": "2026-12-18T12:23:04Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perfex-crm-132058",
+      "product": "Perfex CRM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CERT Polska disclosed a CVSS 10.0 unauthenticated remote code execution vulnerability (CVE-2026-132058) via PHP deserialization of the autologin cookie.",
+      "cves": [
+        "CVE-2026-132058"
+      ],
+      "affected": "Perfex CRM versions before 3.4.1.",
+      "fixes": [
+        {
+          "component": "Perfex CRM",
+          "version": "3.4.2",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-132058"
+          ],
+          "source_ids": [
+            "certpl-perfex-132058",
+            "perfex-cve-132058"
+          ]
+        }
+      ],
+      "summary": "CERT Polska published advisory CVE-2026-132058 (CVSS v4.0 10.0) on December 18, 2026 for an insecure deserialization flaw in Perfex CRM at /admin/authentication/. The autologin ('remember me') cookie is passed directly to PHP's unserialize() before authentication, allowing an unauthenticated remote attacker to execute arbitrary code with a crafted cookie. The flaw was fixed in Perfex CRM 3.4.1, and the vendor recommends updating to 3.4.2 or later.",
+      "action": "Upgrade Perfex CRM to 3.4.2 or later (fixed in 3.4.1).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "certpl-perfex-132058"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://cert.pl/posts/2026/12/CVE-2026-132058",
+        "original_published_at": "2026-12-18T14:12:51Z",
+        "first_seen_at": "2026-12-18T14:24:12Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "certpl-perfex-132058",
+          "kind": "vendor_advisory",
+          "url": "https://cert.pl/posts/2026/12/CVE-2026-132058",
+          "label": "CERT Polska Advisory: CVE-2026-132058 in Perfex CRM",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "perfex-cve-132058",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-132058",
+          "label": "CVE-2026-132058 (CERT-PL CNA)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "discovery"
+          ]
+        },
+        {
+          "id": "perfex-changelog-341",
+          "kind": "vendor_advisory",
+          "url": "https://perfexcrm.com/docs/classic/3.x/changelog/version-3-4-1-security-maintenance-release",
+          "label": "Perfex CRM Version 3.4.1 Security & Maintenance Release",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secomea-gatemanager-dec18",
+      "product": "Secomea GateManager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Secomea published three critical GateManager CVEs on December 18, including two CVSS 10.0 unauthenticated flaws allowing unrestricted TCP connections (SSRF) and arbitrary file path overwrite.",
+      "cves": [
+        "CVE-2026-128897",
+        "CVE-2026-128899",
+        "CVE-2026-110515"
+      ],
+      "affected": "Secomea GateManager 11.9.626463021;0 (CVE-2026-128897, CVE-2026-128899) and 11.9.626364010;0 (CVE-2026-110515).",
+      "fixes": [],
+      "summary": "Secomea published three critical CVE records for GateManager on December 18, 2026: CVE-2026-128897 (CVSS v3.1 10.0), an SSRF flaw allowing native peers to open unrestricted GateManager-side TCP connections; CVE-2026-128899 (CVSS v3.1 10.0), allowing an appliance response to overwrite an attacker-selected file path; and CVE-2026-110515 (CVSS v3.1 9.9), a cross-domain authorization bypass allowing tampering with objects outside ACL constraints.",
+      "action": "Check Secomea's GateManager support portal for fixed firmware builds beyond 11.9.626463021;0 and restrict network exposure of GateManager instances in the meantime.",
+      "gaps": "Secomea's CVE records list the affected 11.9 builds and link to Secomea's general cybersecurity advisory page without specifying a minimum fixed build number.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "secomea-cve-128897"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-128897",
+        "original_published_at": "2026-12-18T13:38:51Z",
+        "first_seen_at": "2026-12-18T14:25:45Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "secomea-cve-128897",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128897",
+          "label": "CVE-2026-128897 (Secomea CNA, CVSS 10.0 SSRF)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "secomea-cve-128899",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128899",
+          "label": "CVE-2026-128899 (Secomea CNA, CVSS 10.0 path overwrite)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "secomea-cve-110515",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-110515",
+          "label": "CVE-2026-110515 (Secomea CNA, CVSS 9.9 ACL bypass)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "siemens-sicam-fcm-121879",
+      "product": "Siemens SICAM FCM Configurator",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVSS 9.8 directory path traversal enabling arbitrary code execution affects all versions of Siemens SICAM FCM Configurator with no patch currently available.",
+      "cves": [
+        "CVE-2026-121879"
+      ],
+      "affected": "Siemens SICAM FCM Configurator, all versions.",
+      "fixes": [],
+      "summary": "Siemens ProductCERT advisory SSA-924499 covers CVE-2026-121879 (CVSS v3.1 9.8, v4.0 9.3), a directory path traversal vulnerability in all versions of SICAM FCM Configurator that allows an attacker to overwrite local files and achieve arbitrary code execution. Siemens states that no fix is currently available and is preparing updates; public disclosure activity increased on December 18.",
+      "action": "Isolate workstations and engineering networks running SICAM FCM Configurator from untrusted networks and files, follow Siemens's general security recommendations in SSA-924499, and monitor for a vendor patch.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "siemens-ssa-924499"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://cert-portal.siemens.com/productcert/html/ssa-924499.html",
+        "original_published_at": "2026-12-08T12:31:00Z",
+        "first_seen_at": "2026-12-18T14:23:57Z",
+        "detected_via": "x:zero_day"
+      },
+      "sources": [
+        {
+          "id": "siemens-ssa-924499",
+          "kind": "vendor_advisory",
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-924499.html",
+          "label": "Siemens ProductCERT SSA-924499 (CVE-2026-121879)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-atlassian-152952",
+      "product": "mcp-atlassian",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.6) path injection and credential-forwarding SSRF lets MCP tool callers bypass READ_ONLY_MODE and fetch arbitrary authenticated Confluence endpoints.",
+      "cves": [
+        "CVE-2026-152952"
+      ],
+      "affected": "mcp-atlassian (PyPI) versions before 0.24.1.",
+      "fixes": [
+        {
+          "component": "mcp-atlassian",
+          "version": "0.24.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-152952"
+          ],
+          "source_ids": [
+            "mcp-atlassian-ghsa",
+            "mcp-atlassian-cve"
+          ]
+        }
+      ],
+      "summary": "mcp-atlassian before 0.24.1 is affected by CVE-2026-152952 (GHSA-cf68-pxw7-c8fr, Critical, CVSS 9.6), a path injection and SSRF flaw in the confluence_download_attachment tool. Unvalidated attachment_id values are interpolated directly into authenticated requests, letting tool callers use directory traversal to access out-of-scope Confluence REST paths or forward service-account credentials to unintended targets.",
+      "action": "Upgrade mcp-atlassian to version 0.24.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mcp-atlassian-ghsa"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-cf68-pxw7-c8fr",
+        "original_published_at": "2026-12-15T21:44:20Z",
+        "first_seen_at": "2026-12-18T14:24:20Z",
+        "detected_via": "x:file_request"
+      },
+      "sources": [
+        {
+          "id": "mcp-atlassian-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-cf68-pxw7-c8fr",
+          "label": "mcp-atlassian Security Advisory GHSA-cf68-pxw7-c8fr",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "mcp-atlassian-cve",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152952",
+          "label": "CVE-2026-152952 (VulnCheck CNA)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phpxmlrpc-155645",
+      "product": "phpxmlrpc",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "PHP code injection in the optional Wrapper API when wrapping untrusted remote XML-RPC servers; maintainer rates it Moderate because Client and Server components do not use Wrapper by default.",
+      "cves": [
+        "CVE-2026-155645"
+      ],
+      "affected": "phpxmlrpc/phpxmlrpc (Composer) versions before 4.11.7.",
+      "fixes": [
+        {
+          "component": "phpxmlrpc/phpxmlrpc",
+          "version": "4.11.7",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-155645"
+          ],
+          "source_ids": [
+            "phpxmlrpc-ghsa"
+          ]
+        }
+      ],
+      "summary": "phpxmlrpc published GHSA-6mvh-rhx6-3rpp (CVE-2026-155645) on December 18, 2026 for a PHP code injection flaw in Wrapper::buildWrapMethodSource and Wrapper::wrapXmlrpcMethod. A malicious or intercepted XML-RPC server returning a crafted method name via system.listMethods can inject arbitrary PHP code into generated wrapper code. The maintainer notes the Wrapper API is not used by default in Client or Server components.",
+      "action": "Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "phpxmlrpc-ghsa"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-6mvh-rhx6-3rpp",
+        "original_published_at": "2026-12-18T13:10:23Z",
+        "first_seen_at": "2026-12-18T14:25:52Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "phpxmlrpc-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-6mvh-rhx6-3rpp",
+          "label": "phpxmlrpc Security Advisory GHSA-6mvh-rhx6-3rpp (CVE-2026-155645)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draytek-vigor2960-155181",
+      "product": "DrayTek Vigor2960",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Three newly published VulDB CVE records (CVE-2026-155181, CVE-2026-155182, CVE-2026-155178) describe high-impact command injection and heap overflow flaws in DrayTek Vigor2960 firmware 1.5.1.6 with public exploits.",
+      "cves": [
+        "CVE-2026-155181",
+        "CVE-2026-155182",
+        "CVE-2026-155178"
+      ],
+      "affected": "Per VulDB CVE records: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
+      "fixes": [],
+      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17–18, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
+      "action": "If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
+      "gaps": "DrayTek has not yet published a vendor security advisory confirming these CVEs or the 1.5.1.7 fix.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-155181",
+        "original_published_at": "2026-12-18T00:00:29Z",
+        "first_seen_at": "2026-12-18T14:19:00Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "sources": [
+        {
+          "id": "draytek-cve-155181",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155181",
+          "label": "CVE-2026-155181 (VulDB CNA)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "draytek-cve-155182",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155182",
+          "label": "CVE-2026-155182 (VulDB CNA)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "draytek-cve-155178",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155178",
+          "label": "CVE-2026-155178 (VulDB CNA)",
+          "checked_at": "2026-12-18T14:31:35Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "draytek-bsky-icsda",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/icsda.bsky.social/post/3n4x66mhcnl2y",
+          "label": "ICSDA on Bluesky: DrayTek Vigor2960 1.5.1.6 flaws",
+          "checked_at": "2026-12-18T14:31:35Z",
           "supports": [
             "discovery"
           ]
