@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-17",
   "coverage_end": "2026-12-17",
   "published_at": "2026-12-17T10:24:20Z",
-  "updated_at": "2026-12-18T04:24:45Z",
+  "updated_at": "2026-12-18T06:29:10Z",
   "corrections": [
     {
       "at": "2026-12-17T10:24:20Z",
@@ -92,6 +92,19 @@
         "tenable-security-center-131888",
         "apache-cxf-135912",
         "perl-net-saml2-151127"
+      ]
+    },
+    {
+      "at": "2026-12-18T06:29:10Z",
+      "summary": "Added 6 verified Act soon items (MariaDB Server MDEV-41496, Open WebUI GHSA-p369-m483-pcw7, Cisco ASA/FTD SSL VPN auth bypass CVE-2026-131525..131529, AWS Media Resource Manager CVE-2026-152803, Spring LDAP CVE-2026-59484/59455, Spring Integration CVE-2026-123882) and updated WeChat for Android BADFRIEND with CVE-2026-51936 from Citizen Lab Report 197.",
+      "item_ids": [
+        "mariadb-server-mdev-41496",
+        "open-webui-terminal-preview-rce",
+        "cisco-asa-ftd-vpn-authbypass-131525",
+        "aws-media-resource-manager-152803",
+        "spring-ldap-59484-59455",
+        "spring-integration-123882",
+        "wechat-android-badfriend-candiru"
       ]
     }
   ],
@@ -253,7 +266,9 @@
       "action_type": "update",
       "fix_status": "available",
       "priority_reason": "Citizen Lab found a zero-click exploit chain by spyware vendor Candiru that ran code inside WeChat for Android when the victim only opened the app; it was fired at numbers in several countries.",
-      "cves": [],
+      "cves": [
+        "CVE-2026-51936"
+      ],
       "affected": "WeChat for Android 8.0.79 and earlier, per Citizen Lab.",
       "fixes": [
         {
@@ -269,7 +284,7 @@
       ],
       "summary": "Citizen Lab reported on December 17 that spyware company Candiru appears to have built BADFRIEND, a zero-click remote code execution chain against WeChat for Android. It abused WeChat's friend-request flow through two server-side bugs and four app bugs (including one in the SQLCipher library) to run the attacker's code with the app's full privileges; the only action needed was opening WeChat. Logs on a server that appeared to be Candiru's showed the exploit fired at numbers in Israel, Finland, China and Yemen. Tencent mitigated the server-side issues by October 10, 2026, and the client fixes shipped in the 8.0.80 releases.",
       "action": "Update WeChat for Android to 8.0.80 or later from your app store, and keep automatic app updates on.",
-      "gaps": "No CVE IDs are listed in the report. Citizen Lab assesses the server it found was likely used for development or demos, so the number of real victims is unknown.",
+      "gaps": "Citizen Lab Report 197 identifies CVE-2026-51936 (the SQLCipher vulnerability fixed in SQLCipher 4.15.0) as part of the chain; Citizen Lab assesses the server it found was likely used for development or demos, so the number of real victims is unknown.",
       "exploitation": {
         "status": "reported",
         "source_ids": [
@@ -281,7 +296,7 @@
       "epss": [],
       "discovery": {
         "type": "exploitation",
-        "original_url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat/",
+        "original_url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
         "original_published_at": null,
         "first_seen_at": "2026-12-17T14:15:54Z",
         "detected_via": "bluesky:watch:campuscodi.risky.biz, bluesky:zero_day:zero-day"
@@ -290,9 +305,9 @@
         {
           "id": "citizenlab-badfriend",
           "kind": "researcher_report",
-          "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat/",
+          "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
           "label": "Citizen Lab Report 197: BADFRIEND, Candiru's in-the-wild zero-click exploit against Android WeChat users",
-          "checked_at": "2026-12-17T14:24:12Z",
+          "checked_at": "2026-12-18T06:29:10Z",
           "supports": [
             "summary",
             "affected",
@@ -2388,6 +2403,609 @@
             "action",
             "priority_reason",
             "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mariadb-server-mdev-41496",
+      "product": "MariaDB Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 3.1 9.9, GHSA-5f8v-c933-4pq5 / MDEV-41496) stack-based buffer overflow in MariaDB Server via RPAD() with a character-set-changing user variable; demonstrated to cause remote code execution by an authenticated user, with no workaround.",
+      "cves": [],
+      "affected": "MariaDB Server 10.11.1\u201310.11.19, 11.4.1\u201311.4.13, 11.8.1\u201311.8.9, 12.3.1\u201312.3.3, and 13.0.1\u201313.1.1.",
+      "fixes": [
+        {
+          "component": "MariaDB Server",
+          "version": "10.11.20",
+          "platform": null,
+          "branch": "10.11",
+          "cves": [],
+          "source_ids": [
+            "mariadb-ghsa-5f8v"
+          ]
+        },
+        {
+          "component": "MariaDB Server",
+          "version": "11.4.14",
+          "platform": null,
+          "branch": "11.4",
+          "cves": [],
+          "source_ids": [
+            "mariadb-ghsa-5f8v"
+          ]
+        },
+        {
+          "component": "MariaDB Server",
+          "version": "11.8.10",
+          "platform": null,
+          "branch": "11.8",
+          "cves": [],
+          "source_ids": [
+            "mariadb-ghsa-5f8v"
+          ]
+        },
+        {
+          "component": "MariaDB Server",
+          "version": "12.3.4",
+          "platform": null,
+          "branch": "12.3",
+          "cves": [],
+          "source_ids": [
+            "mariadb-ghsa-5f8v"
+          ]
+        },
+        {
+          "component": "MariaDB Server",
+          "version": "13.1.2",
+          "platform": null,
+          "branch": "13.1",
+          "cves": [],
+          "source_ids": [
+            "mariadb-ghsa-5f8v"
+          ]
+        }
+      ],
+      "summary": "MariaDB Server has a critical stack-based buffer overflow (GHSA-5f8v-c933-4pq5 / MDEV-41496, CVSS 3.1 9.9) in RPAD() when a user variable is both read as the pad string and reassigned to a wider multi-byte character set in the same statement. Because RPAD() sizes its result buffer from the character set known at prepare time but pads using the runtime value, an authenticated database user can write attacker-controlled data past the stack buffer, which was demonstrated to achieve remote code execution. There is no workaround.",
+      "action": "Upgrade MariaDB Server to 10.11.20, 11.4.14, 11.8.10, 12.3.4, or 13.1.2 (or later) and restart the server.",
+      "gaps": "No CVE ID has been assigned yet; no in-the-wild exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5",
+        "original_published_at": "2026-12-16T00:00:00Z",
+        "first_seen_at": "2026-12-18T06:22:00Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "mariadb-ghsa-5f8v",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5",
+          "label": "MariaDB/server GHSA-5f8v-c933-4pq5 (MDEV-41496): Out-of-bound buffer write via RPAD()",
+          "checked_at": "2026-12-18T06:29:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-webui-terminal-preview-rce",
+      "product": "Open WebUI",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 3.1 9.6, GHSA-p369-m483-pcw7) path traversal in Open WebUI's Browser tab preview proxy lets untrusted script in a previewed page call any non-admin endpoint on a configured terminal server\u2014including running shell commands\u2014with a non-expiring token.",
+      "cves": [],
+      "affected": "Open WebUI 0.13.0 through 0.13.4 where tool servers are enabled (default) and a terminal server connection is configured.",
+      "fixes": [
+        {
+          "component": "open-webui",
+          "version": "0.13.5",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "open-webui-ghsa-p369"
+          ]
+        }
+      ],
+      "summary": "Open WebUI 0.13.0 through 0.13.4 contains a critical path-traversal vulnerability (GHSA-p369-m483-pcw7, CVSS 3.1 9.6) in the Browser tab preview proxy route (/api/v1/terminals/{server_id}/browser/view/{sid}/{token}/{path}). Because the route appends the requested path to the session prefix before normalizing, encoded parent-directory segments escape the preview prefix and forward requests authenticated with the terminal server's key to any non-administrative terminal server endpoint. Untrusted script inside a previewed page can read its own preview URL, read/write/delete files, and execute shell commands as the terminal service account; the preview token does not expire on sign-out or restart.",
+      "action": "Upgrade Open WebUI to version 0.13.5 or later.",
+      "gaps": "No CVE ID is listed in the advisory yet; no in-the-wild exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-18T06:22:00Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "sources": [
+        {
+          "id": "open-webui-ghsa-p369",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7",
+          "label": "open-webui/open-webui GHSA-p369-m483-pcw7: Browser preview path traversal to terminal server API",
+          "checked_at": "2026-12-18T06:29:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cisco-asa-ftd-vpn-authbypass-131525",
+      "product": "Cisco Secure Firewall ASA and Secure Firewall Threat Defense (FTD) Software",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Four remote access SSL VPN flaws (CVE-2026-131525, CVE-2026-131526, CVE-2026-131527, CVE-2026-131529; CVSS up to 7.4) let an unauthenticated remote attacker bypass VPN authentication or hijack a pending VPN session on exposed ASA and FTD appliances, with no workarounds.",
+      "cves": [
+        "CVE-2026-131525",
+        "CVE-2026-131526",
+        "CVE-2026-131527",
+        "CVE-2026-131529"
+      ],
+      "affected": "Cisco Secure Firewall ASA Software (9.18 and earlier, 9.20, 9.22, 9.23, 9.24) and Secure Firewall FTD Software (7.2 and earlier, 7.4, 7.6, 7.7, 10.0, 10.1) configured for remote access SSL VPN with AAA-only tunnel groups or certificate tunnel groups with SCEP enrollment enabled. Cisco Secure Access was already fixed by Cisco.",
+      "fixes": [
+        {
+          "component": "Cisco Secure Firewall ASA Software",
+          "version": "9.20.4.54",
+          "platform": null,
+          "branch": "9.20",
+          "cves": [
+            "CVE-2026-131525",
+            "CVE-2026-131526",
+            "CVE-2026-131527",
+            "CVE-2026-131529"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure Firewall ASA Software",
+          "version": "9.22.3.50",
+          "platform": null,
+          "branch": "9.22",
+          "cves": [
+            "CVE-2026-131525",
+            "CVE-2026-131526",
+            "CVE-2026-131527",
+            "CVE-2026-131529"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure Firewall ASA Software",
+          "version": "9.24.10.3",
+          "platform": null,
+          "branch": "9.24",
+          "cves": [
+            "CVE-2026-131525",
+            "CVE-2026-131526",
+            "CVE-2026-131527",
+            "CVE-2026-131529"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure Firewall FTD Software",
+          "version": "7.4.12-HZ-3 (hot fix)",
+          "platform": null,
+          "branch": "7.4",
+          "cves": [
+            "CVE-2026-131525",
+            "CVE-2026-131526",
+            "CVE-2026-131527",
+            "CVE-2026-131529"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure Firewall FTD Software",
+          "version": "7.6.10-ES-1 (hot fix)",
+          "platform": null,
+          "branch": "7.6",
+          "cves": [
+            "CVE-2026-131525",
+            "CVE-2026-131526",
+            "CVE-2026-131527",
+            "CVE-2026-131529"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        },
+        {
+          "component": "Cisco Secure Firewall FTD Software",
+          "version": "10.1.1-F-2 / 10.1.1-E-1 (hot fix)",
+          "platform": null,
+          "branch": "10.1",
+          "cves": [
+            "CVE-2026-131525",
+            "CVE-2026-131526",
+            "CVE-2026-131527",
+            "CVE-2026-131529"
+          ],
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ]
+        }
+      ],
+      "summary": "Cisco disclosed four vulnerabilities in the remote access SSL VPN feature of Cisco Secure Firewall ASA and FTD Software (cisco-sa-asaftd-authbypass-h79qD82x, updated December 17, 2026): CVE-2026-131525, CVE-2026-131526, and CVE-2026-131527 allow an unauthenticated remote attacker to bypass authentication and obtain a valid SSL VPN connection (CVSS 7.4), and CVE-2026-131529 allows hijacking another user's pending VPN session (CVSS 5.3). There are no workarounds.",
+      "action": "Upgrade affected Cisco Secure Firewall ASA appliances to 9.20.4.54, 9.22.3.50, or 9.24.10.3, and FTD appliances to hot fix 7.4.12-HZ-3, 7.6.10-ES-1, or 10.1.1-F-2 (Secure Firewall 200 Series) / 10.1.1-E-1 (all other platforms). Migrate off older branches (ASA 9.18/9.23; FTD 7.2/7.7/10.0).",
+      "gaps": "Cisco PSIRT states it is not aware of any public announcements or malicious use of these four vulnerabilities.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-131525",
+          "score": 7.4,
+          "version": "3.1",
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ],
+          "authority": "vendor"
+        },
+        {
+          "cve": "CVE-2026-131526",
+          "score": 7.4,
+          "version": "3.1",
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ],
+          "authority": "vendor"
+        },
+        {
+          "cve": "CVE-2026-131527",
+          "score": 7.4,
+          "version": "3.1",
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ],
+          "authority": "vendor"
+        },
+        {
+          "cve": "CVE-2026-131529",
+          "score": 5.3,
+          "version": "3.1",
+          "source_ids": [
+            "cisco-sa-asaftd-authbypass"
+          ],
+          "authority": "vendor"
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+        "original_published_at": "2026-12-16T16:00:00Z",
+        "first_seen_at": "2026-12-17T16:25:57Z",
+        "detected_via": "cisco-psirt"
+      },
+      "sources": [
+        {
+          "id": "cisco-sa-asaftd-authbypass",
+          "kind": "vendor_advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+          "label": "Cisco Security Advisory cisco-sa-asaftd-authbypass-h79qD82x",
+          "checked_at": "2026-12-18T06:29:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason",
+            "cvss",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aws-media-resource-manager-152803",
+      "product": "AWS Media Resource Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-152803 lets an unauthenticated remote attacker forge a Cognito identity token and gain administrator access to an AWS Media Resource Manager deployment and its managed workstations; two companion flaws allow authenticated privilege escalation.",
+      "cves": [
+        "CVE-2026-152803",
+        "CVE-2026-151562",
+        "CVE-2026-152804"
+      ],
+      "affected": "AWS Media Resource Manager deployments running versions before 1.0.4 (including forked or derivative code).",
+      "fixes": [
+        {
+          "component": "AWS Media Resource Manager",
+          "version": "1.0.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-152803",
+            "CVE-2026-151562",
+            "CVE-2026-152804"
+          ],
+          "source_ids": [
+            "aws-2026-217"
+          ]
+        }
+      ],
+      "summary": "AWS Security Bulletin 2026-217-AWS discloses three authentication and authorization flaws in the open-source Media Resource Manager solution before 1.0.4. CVE-2026-152803 is a missing signature verification in the API authorizer that allows an unauthenticated remote actor to obtain administrator access by sending a forged Cognito identity token. CVE-2026-151562 allows an authenticated user to edit their own Cognito profile attributes to gain admin status, and CVE-2026-152804 lets authenticated users invoke admin API handlers to reset any directory account's password and act on other users' workstations.",
+      "action": "Upgrade AWS Media Resource Manager to version 1.0.4 and redeploy the solution (patching any forked code), then audit the deployment for unauthorized password resets, user creations, or workstation changes.",
+      "gaps": "No in-the-wild exploitation is reported in the AWS bulletin.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://aws.amazon.com/security/security-bulletins/2026-217-aws/",
+        "original_published_at": "2026-12-15T19:00:00Z",
+        "first_seen_at": "2026-12-18T06:08:16Z",
+        "detected_via": "x:catchup, bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "aws-2026-217",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-217-aws/",
+          "label": "AWS Security Bulletin 2026-217-AWS: Media Resource Manager API auth issues",
+          "checked_at": "2026-12-18T06:29:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring-ldap-59484-59455",
+      "product": "Spring LDAP",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two Critical Spring LDAP flaws published December 17, 2026: CVE-2026-59484 skips user password verification when ExternalTlsDirContextAuthenticationStrategy is used, and CVE-2026-59455 exposes the spring-ldap-test embedded ApacheDS server on all network interfaces without authentication.",
+      "cves": [
+        "CVE-2026-59484",
+        "CVE-2026-59455"
+      ],
+      "affected": "Spring LDAP 4.2.0, 4.1.0\u20134.1.3, 4.0.0\u20134.0.7, 3.3.0\u20133.3.10, 3.2.0\u20133.2.20, and 2.4.7 and earlier.",
+      "fixes": [
+        {
+          "component": "Spring LDAP",
+          "version": "4.2.1",
+          "platform": null,
+          "branch": "4.2",
+          "cves": [
+            "CVE-2026-59484",
+            "CVE-2026-59455"
+          ],
+          "source_ids": [
+            "spring-cve-2026-59484",
+            "spring-cve-2026-59455"
+          ]
+        },
+        {
+          "component": "Spring LDAP",
+          "version": "4.1.4",
+          "platform": null,
+          "branch": "4.1",
+          "cves": [
+            "CVE-2026-59484",
+            "CVE-2026-59455"
+          ],
+          "source_ids": [
+            "spring-cve-2026-59484",
+            "spring-cve-2026-59455"
+          ]
+        },
+        {
+          "component": "Spring LDAP",
+          "version": "4.0.8",
+          "platform": null,
+          "branch": "4.0",
+          "cves": [
+            "CVE-2026-59484",
+            "CVE-2026-59455"
+          ],
+          "source_ids": [
+            "spring-cve-2026-59484",
+            "spring-cve-2026-59455"
+          ]
+        }
+      ],
+      "summary": "Spring published two critical advisories for Spring LDAP on December 17, 2026. Under CVE-2026-59484, applications using a ContextSource configured with ExternalTlsDirContextAuthenticationStrategy to authenticate users via LdapTemplate, LdapClient, or getContext(String, String) fail to verify the user's password, allowing login with any password if the username is known. Under CVE-2026-59455, the EmbeddedLdapServer in spring-ldap-test binds to all network interfaces and accepts anonymous connections, exposing the embedded directory on shared CI or development networks.",
+      "action": "Upgrade Spring LDAP to OSS 4.2.1, 4.1.4, or 4.0.8 (or Enterprise Support releases 3.3.11, 3.2.21, 2.4.8), and firewall or avoid running EmbeddedLdapServer on shared networks.",
+      "gaps": "No in-the-wild exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://spring.io/security/cve-2026-59484",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-18T04:30:17Z",
+        "detected_via": "mastodon:catchup, bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "spring-cve-2026-59484",
+          "kind": "vendor_advisory",
+          "url": "https://spring.io/security/cve-2026-59484",
+          "label": "Spring Security Advisory CVE-2026-59484 (Spring LDAP password verification bypass)",
+          "checked_at": "2026-12-18T06:29:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "spring-cve-2026-59455",
+          "kind": "vendor_advisory",
+          "url": "https://spring.io/security/cve-2026-59455",
+          "label": "Spring Security Advisory CVE-2026-59455 (Spring LDAP embedded ApacheDS binds all interfaces)",
+          "checked_at": "2026-12-18T06:29:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring-integration-123882",
+      "product": "Spring Integration",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity deserialization allowlist bypass (CVE-2026-123882, published December 17, 2026): Spring Integration's AllowListTypeIdResolver fails to check array and generic type arguments, allowing attackers supplying JSON type IDs to instantiate excluded classes on the classpath.",
+      "cves": [
+        "CVE-2026-123882"
+      ],
+      "affected": "Spring Integration 7.2.0, 7.1.0\u20137.1.3, 7.0.0\u20137.0.8, 6.5.0\u20136.5.12, 6.4.0\u20136.4.14, and 5.5.23 and earlier.",
+      "fixes": [
+        {
+          "component": "Spring Integration",
+          "version": "7.2.1",
+          "platform": null,
+          "branch": "7.2",
+          "cves": [
+            "CVE-2026-123882"
+          ],
+          "source_ids": [
+            "spring-cve-2026-123882"
+          ]
+        },
+        {
+          "component": "Spring Integration",
+          "version": "7.1.4",
+          "platform": null,
+          "branch": "7.1",
+          "cves": [
+            "CVE-2026-123882"
+          ],
+          "source_ids": [
+            "spring-cve-2026-123882"
+          ]
+        },
+        {
+          "component": "Spring Integration",
+          "version": "7.0.9",
+          "platform": null,
+          "branch": "7.0",
+          "cves": [
+            "CVE-2026-123882"
+          ],
+          "source_ids": [
+            "spring-cve-2026-123882"
+          ]
+        }
+      ],
+      "summary": "Spring Integration's AllowListTypeIdResolver used by JacksonJsonUtils and JacksonMessagingUtils checks only the raw class of a resolved JSON type ID against the trusted-package allowlist, treating array type IDs as trusted and omitting checks on generic type arguments (CVE-2026-123882). An attacker who can supply JSON with type IDs to an affected mapper can bypass the allowlist and cause Jackson to instantiate excluded classes on the application's classpath.",
+      "action": "Upgrade Spring Integration to OSS 7.2.1, 7.1.4, or 7.0.9 (or the corresponding Enterprise Support release for 6.5/6.4/5.5).",
+      "gaps": "No in-the-wild exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://spring.io/security/cve-2026-123882",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-18T04:30:17Z",
+        "detected_via": "mastodon:catchup, bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "spring-cve-2026-123882",
+          "kind": "vendor_advisory",
+          "url": "https://spring.io/security/cve-2026-123882",
+          "label": "Spring Security Advisory CVE-2026-123882 (Spring Integration JSON deserialization allowlist bypass)",
+          "checked_at": "2026-12-18T06:29:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "discovery"
           ]
         }
       ]

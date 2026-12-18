@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-17.md) · [Structured data](data/2026-12-17.json)
 
-Coverage: 17 December 2026. Updated: 17 Dec 2026 · 8:24 PM PST.
+Coverage: 17 December 2026. Updated: 17 Dec 2026 · 10:29 PM PST.
 
 ### Early signals: not yet verified
 
@@ -45,6 +45,12 @@ Coverage: 17 December 2026. Updated: 17 Dec 2026 · 8:24 PM PST.
 - **[Tenable Security Center](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-tenable-security-center-131888) — Act soon / Update:** Upgrade Tenable Security Center to version 6.10.0.
 - **[Apache CXF](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-apache-cxf-135912) — Act soon / Update:** Upgrade Apache CXF to 3.6.14, 4.1.10, or 4.2.5 and rebuild affected Java services that use the CXF JMS transport.
 - **[Perl Net::SAML2](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-perl-net-saml2-151127) — Act soon / Update:** Upgrade the Perl Net::SAML2 module to version 0.90 or later and restart services using it for SAML authentication.
+- **[MariaDB Server](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-mariadb-server-mdev-41496) — Act soon / Update:** Upgrade MariaDB Server to 10.11.20, 11.4.14, 11.8.10, 12.3.4, or 13.1.2 (or later) and restart the server.
+- **[Open WebUI](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-open-webui-terminal-preview-rce) — Act soon / Update:** Upgrade Open WebUI to version 0.13.5 or later.
+- **[Cisco Secure Firewall ASA and Secure Firewall Threat Defense (FTD) Software](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-cisco-asa-ftd-vpn-authbypass-131525) — Act soon / Update:** Upgrade affected Cisco Secure Firewall ASA appliances to 9.20.4.54, 9.22.3.50, or 9.24.10.3, and FTD appliances to hot fix 7.4.12-HZ-3, 7.6.10-ES-1, or 10.1.1-F-2 (Secure Firewall 200 Series) / 10.1.1-E-1 (all other platforms). Migrate off older branches (ASA 9.18/9.23; FTD 7.2/7.7/10.0).
+- **[AWS Media Resource Manager](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-aws-media-resource-manager-152803) — Act soon / Update:** Upgrade AWS Media Resource Manager to version 1.0.4 and redeploy the solution (patching any forked code), then audit the deployment for unauthorized password resets, user creations, or workstation changes.
+- **[Spring LDAP](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-spring-ldap-59484-59455) — Act soon / Update:** Upgrade Spring LDAP to OSS 4.2.1, 4.1.4, or 4.0.8 (or Enterprise Support releases 3.3.11, 3.2.21, 2.4.8), and firewall or avoid running EmbeddedLdapServer on shared networks.
+- **[Spring Integration](https://jluethe.github.io/patch-these/digests/2026-12-17/#item-spring-integration-123882) — Act soon / Update:** Upgrade Spring Integration to OSS 7.2.1, 7.1.4, or 7.0.9 (or the corresponding Enterprise Support release for 6.5/6.4/5.5).
 
 <!-- END GENERATED EDITION -->
 
