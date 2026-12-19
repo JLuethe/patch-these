@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-19T10:28:18Z",
+  "updated_at": "2026-12-19T12:22:08Z",
   "corrections": [
     {
       "at": "2026-12-19T10:28:18Z",
@@ -17,6 +17,22 @@
         "sanalpospro-prestashop-138673",
         "qcadoo-mes-155809",
         "ibm-netezza-128888"
+      ]
+    },
+    {
+      "at": "2026-12-19T12:22:08Z",
+      "summary": "4 AM social scan: added 10 verified items (2 Act now: PyPI qorin-ui/qorin-widgets stealer, Tenda HG9/HG10 CVE-2026-155217; 8 Act soon: Slim Framework XML DoS, HPE iLO 7 FUM CVE-2026-155716, PackageKit DNF LPE CVE-2026-13085, WsgiDAV CVE-2026-150378, WP Rocket CVE-2026-147316, PublishPress Revisions CVE-2026-152498, Inductive Automation Ignition CVE-2026-146833, django-helpdesk CVE-2026-152128).",
+      "item_ids": [
+        "pypi-qorin-ui-qorin-widgets",
+        "tenda-hg9-hg10-155217",
+        "slim-framework-xml-dos-2026-12",
+        "hpe-ilo7-fum-155716",
+        "packagekit-dnf-lpe-13085",
+        "wsgidav-auth-bypass-150378",
+        "wordpress-wp-rocket-147316",
+        "wordpress-publishpress-revisions-152498",
+        "inductive-automation-ignition-146833",
+        "django-helpdesk-152128"
       ]
     }
   ],
@@ -144,7 +160,7 @@
           "id": "piskuit-researcher-blog",
           "kind": "researcher_report",
           "url": "https://subjective.work/blog/piskuit/en.html",
-          "label": "Mohammed al-Ramadany: PiSKuit \u2014 WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
+          "label": "Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
           "checked_at": "2026-12-19T08:27:10Z",
           "supports": [
             "summary",
@@ -169,7 +185,7 @@
     },
     {
       "id": "wordpress-pods-3-3-9-3",
-      "product": "WordPress Pods \u2013 Custom Content Types and Fields plugin",
+      "product": "WordPress Pods – Custom Content Types and Fields plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -178,10 +194,10 @@
       "fix_status": "available",
       "priority_reason": "Critical CVSS 9.8 unauthenticated SQL injection (WPSEC-2026-5770) in Pods <= 3.3.9.2, installed on 100,000+ WordPress sites, with security release 3.3.9.3 and 2.7+ backports available.",
       "cves": [],
-      "affected": "Pods \u2013 Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
+      "affected": "Pods – Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
       "fixes": [
         {
-          "component": "Pods \u2013 Custom Content Types and Fields",
+          "component": "Pods – Custom Content Types and Fields",
           "version": "3.3.9.3",
           "platform": "WordPress",
           "branch": "3.3",
@@ -257,7 +273,7 @@
       "cves": [
         "CVE-2026-149818"
       ],
-      "affected": "grpcio Python package 1.84.0\u20131.84.4, 1.85.0\u20131.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
+      "affected": "grpcio Python package 1.84.0–1.84.4, 1.85.0–1.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
       "fixes": [
         {
           "component": "grpcio",
@@ -790,7 +806,7 @@
         "CVE-2026-146805",
         "CVE-2026-146801"
       ],
-      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5\u20132.7.3) and TZ Portfolio 4.0.0\u20134.1.2 on Joomla sites.",
+      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5–2.7.3) and TZ Portfolio 4.0.0–4.1.2 on Joomla sites.",
       "fixes": [
         {
           "component": "TZ Portfolio+",
@@ -894,7 +910,7 @@
           ]
         }
       ],
-      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value\u2014such as from a parsed request body\u2014AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
+      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value—such as from a parsed request body—AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
       "action": "Upgrade laminas/laminas-db to version 2.22.2 via Composer and validate that application code rejects unexpected array values before passing user input to insert or update calls.",
       "steps": [
         "Upgrade laminas/laminas-db to 2.22.2 (composer update laminas/laminas-db) across PHP applications.",
@@ -1128,7 +1144,7 @@
       "cves": [
         "CVE-2026-128888"
       ],
-      "affected": "IBM Netezza Appliance CallHome 1.0.0.0\u20131.0.2.7, NPS 11.3.0.2-IF2\u201311.3.1.5, Cyclops 11.3.0.2-IF2\u201311.3.1.5, and Platform 1.0.0.0\u20131.0.2.0 SP04.",
+      "affected": "IBM Netezza Appliance CallHome 1.0.0.0–1.0.2.7, NPS 11.3.0.2-IF2–11.3.1.5, Cyclops 11.3.0.2-IF2–11.3.1.5, and Platform 1.0.0.0–1.0.2.0 SP04.",
       "fixes": [],
       "summary": "IBM disclosed CVE-2026-128888 (CVSS 3.1 8.8 High) in IBM Security Bulletin 7301139 on December 18, 2026. Incorrect default permissions in IBM Netezza Appliance CallHome, NPS, Cyclops, and Platform software allow a local attacker to gain elevated privileges due to improper access control.",
       "action": "Review IBM Security Bulletin 7301139 and apply the vendor's recommended patches or permission remediations across affected Netezza Appliance components.",
@@ -1186,6 +1202,883 @@
             "affected",
             "action",
             "steps",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pypi-qorin-ui-qorin-widgets",
+      "product": "PyPI packages qorin-ui and qorin-widgets (malicious supply-chain packages)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "OSV malware advisories MAL-2026-22081 and MAL-2026-22082 confirm both PyPI packages execute an install-time credential and wallet stealer in setup.py during pip install.",
+      "cves": [],
+      "affected": "Any Python environment or developer workstation that installed PyPI packages qorin-ui or qorin-widgets (both removed from PyPI on December 19, 2026).",
+      "fixes": [],
+      "summary": "Malicious PyPI packages qorin-ui (MAL-2026-22081) and qorin-widgets (MAL-2026-22082) run a stealer payload from setup.py automatically during pip install. Per OSV/Amazon Inspector analysis, the packages harvest .env files, Foundry wallets.json, MetaMask browser-extension vault data, SSH private keys (id_ed25519 and id_rsa), ~/.npmrc, ~/.git-credentials, and 0x-prefixed private keys. Both packages have been removed from PyPI (returning HTTP 404).",
+      "action": "Check Python environments, build logs, and lockfiles for qorin-ui or qorin-widgets; if installed, remove the packages, check for ~/.cache/.p_qorinui, and immediately rotate any exposed .env secrets, SSH keys, npm/git tokens, and cryptocurrency wallets.",
+      "steps": [
+        "Search requirements files, lockfiles, CI logs, and pip caches for qorin-ui or qorin-widgets.",
+        "On any affected host, uninstall the packages and check for the ~/.cache/.p_qorinui marker file.",
+        "Rotate all secrets from .env files, ~/.ssh keys, ~/.npmrc, ~/.git-credentials, and any Foundry or MetaMask wallets present on the machine."
+      ],
+      "gaps": "No CVE assigned; tracked under OSV MAL-2026-22081 and MAL-2026-22082.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "osv-mal-2026-22081",
+          "osv-mal-2026-22082"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/vigi_hq/status/2134261152054174179",
+        "original_published_at": "2026-12-19T12:14:45Z",
+        "first_seen_at": "2026-12-19T12:16:00Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "sources": [
+        {
+          "id": "osv-mal-2026-22081",
+          "kind": "researcher_report",
+          "url": "https://osv.dev/vulnerability/MAL-2026-22081",
+          "label": "OSV MAL-2026-22081: Malicious code in qorin-ui (PyPI)",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "osv-mal-2026-22082",
+          "kind": "researcher_report",
+          "url": "https://osv.dev/vulnerability/MAL-2026-22082",
+          "label": "OSV MAL-2026-22082: Malicious code in qorin-widgets (PyPI)",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-vigi-007-2026",
+          "kind": "social_report",
+          "url": "https://x.com/vigi_hq/status/2134261152054174179",
+          "label": "@vigi_hq: Pre-advisory PyPI catch VIGI-007-2026 (qorin-ui and qorin-widgets)",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-hg9-hg10-155217",
+      "product": "Tenda HG9 and HG10 routers",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVSS 10.0 Critical unauthenticated remote OS command injection in ATE Factory Service (/bin/ate generic_ate) with a public exploit disclosed and no vendor patch available.",
+      "cves": [
+        "CVE-2026-155217"
+      ],
+      "affected": "Tenda HG9 and HG10 firmware 3.3.0-250113.",
+      "fixes": [],
+      "summary": "Tenda HG9 and HG10 routers running firmware 3.3.0-250113 contain an unauthenticated remote OS command injection vulnerability in the generic_ate function of /bin/ate (ATE Factory Service). The CVE record notes that a public exploit has been disclosed and no vendor fix is listed.",
+      "action": "Block external WAN and untrusted LAN access to management and ATE factory service ports on Tenda HG9/HG10 devices immediately, isolate affected units, and contact Tenda or your ISP for updated firmware or replacement hardware.",
+      "steps": [
+        "Verify whether any Tenda HG9 or HG10 routers on your network run firmware 3.3.0-250113.",
+        "Disable remote administration and block untrusted network access to management and factory service ports.",
+        "Monitor Tenda support channels for patched firmware or replace affected devices if no update is issued."
+      ],
+      "gaps": "No vendor patch or fixed firmware version is listed in the CVE record; in-the-wild exploitation is not yet confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155217"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155217",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-155217"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/SecAlertsCo/status/2134253148680138948",
+        "original_published_at": "2026-12-19T11:42:57Z",
+        "first_seen_at": "2026-12-19T12:16:00Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155217",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155217",
+          "label": "CVE-2026-155217: Tenda HG9/HG10 ATE Factory Service OS command injection",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "x-secalertsco-155217",
+          "kind": "social_report",
+          "url": "https://x.com/SecAlertsCo/status/2134253148680138948",
+          "label": "@SecAlertsCo: Public PoC alert for CVE-2026-155217",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slim-framework-xml-dos-2026-12",
+      "product": "Slim Framework (PHP)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.5) unauthenticated XML entity expansion denial of service bypassing PHP memory_limit on libxml < 2.13, including official Debian-based PHP Docker images; fixed today in Slim 4.16.2 and 3.13.3.",
+      "cves": [],
+      "affected": "Slim 4 (4.2.0 through 4.16.1) using BodyParsingMiddleware and Slim 3 (3.0.0 through 3.13.2) running on PHP builds with libxml older than 2.13.",
+      "fixes": [
+        {
+          "component": "Slim 4",
+          "version": "4.16.2",
+          "platform": "PHP",
+          "branch": "4.x",
+          "cves": [],
+          "source_ids": [
+            "slim-advisory-2026-12-19"
+          ]
+        },
+        {
+          "component": "Slim 3",
+          "version": "3.13.3",
+          "platform": "PHP",
+          "branch": "3.x",
+          "cves": [],
+          "source_ids": [
+            "slim-advisory-2026-12-19"
+          ]
+        }
+      ],
+      "summary": "Slim Framework's XML request body parser uses simplexml_load_string() in a way that accepts DOCTYPE entity declarations, allowing a small crafted XML request to expand into hundreds of megabytes outside PHP's memory_limit when the application reads or serializes getParsedBody(). Even JSON-only APIs can be affected if a client sends an XML Content-Type and the app logs or serializes parsed bodies. Fixed in Slim 4.16.2 and 3.13.3 (GHSA-jjw6-p6v3-7mc7); note that XML body parsing now requires the PHP dom extension.",
+      "action": "Upgrade Slim 4 applications to 4.16.2 and Slim 3 applications to 3.13.3 (ensuring the PHP dom extension is installed if you parse XML), or upgrade libxml to 2.13+ / register a custom XML parser that rejects DOCTYPE entity declarations.",
+      "steps": [
+        "Run composer update slim/slim to upgrade to 4.16.2 (Slim 4) or 3.13.3 (Slim 3).",
+        "Confirm the PHP dom extension is installed (e.g., php84-dom on Alpine) if your application parses XML request bodies.",
+        "If you cannot upgrade immediately, upgrade libxml to 2.13+ or register a custom XML media-type parser rejecting DOCTYPE entity declarations."
+      ],
+      "gaps": "No CVE assigned yet; tracked as GHSA-jjw6-p6v3-7mc7. No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "slim-advisory-2026-12-19"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.slimframework.com/2026/12/19/slim-xml-entity-expansion-security-advisory.html",
+        "original_published_at": "2026-12-19T10:45:10Z",
+        "first_seen_at": "2026-12-19T12:11:17Z",
+        "detected_via": "bluesky:akrabat.com"
+      },
+      "sources": [
+        {
+          "id": "slim-advisory-2026-12-19",
+          "kind": "vendor_advisory",
+          "url": "https://www.slimframework.com/2026/12/19/slim-xml-entity-expansion-security-advisory.html",
+          "label": "Slim Framework Security Advisory: XML entity expansion DoS (GHSA-jjw6-p6v3-7mc7)",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "discovery",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "bsky-akrabat-slim-2026-12-19",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/akrabat.com/post/3n4zdcsrd322i",
+          "label": "akrabat.com (Rob Allen): Slim Framework 3.13.3 & 4.16.2 security release",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hpe-ilo7-fum-155716",
+      "product": "HPE Integrated Lights-Out 7 (iLO 7)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "CVSS 3.1 9.1 Critical (CVSS 4.0 8.6 High) memory corruption in HPE iLO 7 Firmware Update Manager (hpesbhf05210en_us) allowing an authenticated privileged user to execute arbitrary code via a crafted firmware package.",
+      "cves": [
+        "CVE-2026-155716"
+      ],
+      "affected": "HPE Integrated Lights-Out 7 (iLO 7) firmware 1.19.00 through 1.25.02.",
+      "fixes": [],
+      "summary": "A memory corruption vulnerability in HPE iLO 7 Firmware Update Manager (FUM), tracked as CVE-2026-155716 (HPE bulletin hpesbhf05210en_us), allows an authenticated privileged user to trigger arbitrary code execution or denial of service by uploading a specially crafted firmware package.",
+      "action": "Review HPE security bulletin hpesbhf05210en_us for the fixed iLO 7 firmware release, strictly limit iLO 7 management network access and privileged accounts, and apply the HPE firmware update once available.",
+      "steps": [
+        "Check HPE iLO 7 firmware versions across ProLiant servers for versions 1.19.00 through 1.25.02.",
+        "Consult HPE bulletin hpesbhf05210en_us for firmware remediation guidance and apply the update when released.",
+        "Restrict iLO 7 management interfaces to isolated out-of-band management VLANs and audit privileged iLO accounts."
+      ],
+      "gaps": "The CVE record lists versions 1.19.00 through 1.25.02 as affected without naming a fixed firmware version in the JSON payload.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155716"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155716",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "HPE",
+          "source_ids": [
+            "cve-2026-155716"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155716",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "HPE",
+          "source_ids": [
+            "cve-2026-155716"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05210en_us&docLocale=en_US",
+        "original_published_at": "2026-12-18T21:28:03Z",
+        "first_seen_at": "2026-12-19T12:11:17Z",
+        "detected_via": "mastodon:offseq"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155716",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155716",
+          "label": "CVE-2026-155716: HPE iLO 7 Firmware Update Manager memory corruption",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "hpe-hpesbhf05210",
+          "kind": "vendor_advisory",
+          "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05210en_us&docLocale=en_US",
+          "label": "HPE Security Bulletin hpesbhf05210en_us (iLO 7 FUM)",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packagekit-dnf-lpe-13085",
+      "product": "PackageKit (classic DNF backend on RHEL and Linux)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVSS 7.8 High local privilege escalation to root in PackageKit's classic DNF backend via unvalidated distro_id path traversal (GHSA-gmhf-fxfx-m2w9), affecting RHEL and Linux hosts with no distro patch yet.",
+      "cves": [
+        "CVE-2026-13085"
+      ],
+      "affected": "Linux systems running PackageKit with the classic DNF backend, including Red Hat Enterprise Linux 8, 9, and 10.",
+      "fixes": [],
+      "summary": "PackageKit's classic DNF backend fails to validate the caller-supplied distro_id parameter in UpgradeSystem before using it in root-owned cache paths under /var/cache/PackageKit. A local unprivileged user can supply path traversal sequences to write into attacker-controlled or root-owned paths, enabling local privilege escalation.",
+      "action": "On multi-user RHEL and Linux servers where PackageKit is not required, mask packagekit.service or restrict PackageKit UpgradeSystem actions via Polkit until your distribution ships a patched PackageKit package.",
+      "steps": [
+        "Check whether PackageKit is installed and active (systemctl status packagekit.service).",
+        "On servers that do not need GUI/PackageKit updates, disable and mask packagekit.service or add a Polkit rule denying UpgradeSystem to unprivileged users.",
+        "Track Red Hat advisory CVE-2026-13085 / Bugzilla 2470782 and apply the patched PackageKit package when released."
+      ],
+      "gaps": "No distribution patch version is published yet in the CVE record; in-the-wild exploitation is not reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-13085"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-13085",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "cve-2026-13085"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/PackageKit/PackageKit/security/advisories/GHSA-gmhf-fxfx-m2w9",
+        "original_published_at": "2026-12-18T20:58:18Z",
+        "first_seen_at": "2026-12-19T12:16:00Z",
+        "detected_via": "x:file_request"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-13085",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-13085",
+          "label": "CVE-2026-13085: PackageKit classic DNF UpgradeSystem path traversal LPE",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "redhat-cve-2026-13085",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-13085",
+          "label": "Red Hat Security Advisory page for CVE-2026-13085",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "affected",
+            "discovery"
+          ]
+        },
+        {
+          "id": "packagekit-dnf-lpe-13085-origin",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/PackageKit/PackageKit/security/advisories/GHSA-gmhf-fxfx-m2w9",
+          "label": "PackageKit (classic DNF backend on RHEL and Linux) primary advisory",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wsgidav-auth-bypass-150378",
+      "product": "WsgiDAV (Python WebDAV server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 7.4 High authentication bypass (GHSA-8f37-66c5-2fp4) allowing unauthenticated access to protected WebDAV shares via dot path segment normalization mismatch; fixed in WsgiDAV 4.4.0.",
+      "cves": [
+        "CVE-2026-150378"
+      ],
+      "affected": "WsgiDAV versions through 4.3.5.",
+      "fixes": [
+        {
+          "component": "WsgiDAV",
+          "version": "4.4.0",
+          "platform": "Python",
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-150378"
+          ],
+          "source_ids": [
+            "cve-2026-150378",
+            "ghsa-8f37-66c5-2fp4"
+          ]
+        }
+      ],
+      "summary": "In WsgiDAV through 4.3.5, share routing selects the authentication realm and read-only policy using a literal prefix match on the unnormalized request path, while filesystem lookup later normalizes dot path segments. An unauthenticated attacker can insert dot segments to bypass authentication and read protected WebDAV shares.",
+      "action": "Upgrade WsgiDAV to version 4.4.0 or later immediately and restart your WSGI/WebDAV service.",
+      "steps": [
+        "Check installed WsgiDAV version (pip show WsgiDAV).",
+        "Upgrade to WsgiDAV 4.4.0 or later and restart the WebDAV server.",
+        "Review WebDAV access logs for requests containing dot path segments targeting protected shares."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-150378"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150378",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "GitHub_M",
+          "source_ids": [
+            "cve-2026-150378"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/mar10/wsgidav/security/advisories/GHSA-8f37-66c5-2fp4",
+        "original_published_at": "2026-12-19T00:35:41Z",
+        "first_seen_at": "2026-12-19T12:16:00Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-150378",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150378",
+          "label": "CVE-2026-150378: WsgiDAV unauthenticated access to protected shares",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-8f37-66c5-2fp4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mar10/wsgidav/security/advisories/GHSA-8f37-66c5-2fp4",
+          "label": "GitHub Advisory GHSA-8f37-66c5-2fp4 (WsgiDAV 4.4.0)",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-wp-rocket-147316",
+      "product": "WP Rocket WordPress plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 7.1 High Stored XSS in WP Rocket (one of the most widely deployed WordPress caching plugins) affecting versions through 3.24.3; fixed in 3.24.4.",
+      "cves": [
+        "CVE-2026-147316"
+      ],
+      "affected": "WP Media WP Rocket WordPress plugin versions through 3.24.3.",
+      "fixes": [
+        {
+          "component": "WP Rocket",
+          "version": "3.24.4",
+          "platform": "WordPress",
+          "branch": "3.24",
+          "cves": [
+            "CVE-2026-147316"
+          ],
+          "source_ids": [
+            "cve-2026-147316"
+          ]
+        }
+      ],
+      "summary": "WP Media's WP Rocket caching plugin for WordPress versions through 3.24.3 contains a Stored Cross-Site Scripting (XSS) vulnerability (CVE-2026-147316, CVSS 7.1 High) disclosed via Patchstack on December 19, 2026. The issue is resolved in version 3.24.4.",
+      "action": "Update WP Rocket to version 3.24.4 or later across all WordPress sites.",
+      "steps": [
+        "Check the installed WP Rocket version in WordPress Plugins or via WP-CLI.",
+        "Update WP Rocket to 3.24.4 or later and clear the plugin cache."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-147316"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-147316",
+          "score": 7.1,
+          "version": "3.1",
+          "authority": "Patchstack",
+          "source_ids": [
+            "cve-2026-147316"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-3-cross-site-scripting-xss-vulnerability?_s_id=cve",
+        "original_published_at": "2026-12-19T09:09:44Z",
+        "first_seen_at": "2026-12-19T12:16:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-147316",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-147316",
+          "label": "CVE-2026-147316: WP Rocket <= 3.24.3 Stored XSS",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "discovery",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wordpress-wp-rocket-147316-origin",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-3-cross-site-scripting-xss-vulnerability?_s_id=cve",
+          "label": "WP Rocket WordPress plugin primary advisory",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-publishpress-revisions-152498",
+      "product": "PublishPress Revisions WordPress plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 8.5 High Blind SQL Injection in PublishPress Revisions versions before 4.4.2; fixed in 4.4.2.",
+      "cves": [
+        "CVE-2026-152498"
+      ],
+      "affected": "PublishPress Revisions (revisionary) WordPress plugin versions before 4.4.2.",
+      "fixes": [
+        {
+          "component": "PublishPress Revisions",
+          "version": "4.4.2",
+          "platform": "WordPress",
+          "branch": "4.4",
+          "cves": [
+            "CVE-2026-152498"
+          ],
+          "source_ids": [
+            "cve-2026-152498"
+          ]
+        }
+      ],
+      "summary": "PublishPress Revisions for WordPress versions before 4.4.2 contains a Blind SQL Injection vulnerability (CVE-2026-152498, CVSS 8.5 High) that allows authenticated users to inject SQL queries into the WordPress database. Fixed in version 4.4.2.",
+      "action": "Update PublishPress Revisions to version 4.4.2 or later.",
+      "steps": [
+        "Check the installed version of PublishPress Revisions (slug: revisionary).",
+        "Update to version 4.4.2 or later via WordPress Plugins or WP-CLI."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152498"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152498",
+          "score": 8.5,
+          "version": "3.1",
+          "authority": "Patchstack",
+          "source_ids": [
+            "cve-2026-152498"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://patchstack.com/database/wordpress/plugin/revisionary/vulnerability/wordpress-publishpress-revisions-plugin-4-4-2-sql-injection-vulnerability?_s_id=cve",
+        "original_published_at": "2026-12-19T08:00:47Z",
+        "first_seen_at": "2026-12-19T12:16:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-152498",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152498",
+          "label": "CVE-2026-152498: PublishPress Revisions < 4.4.2 Blind SQL Injection",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "discovery",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wordpress-publishpress-revisions-152498-origin",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/revisionary/vulnerability/wordpress-publishpress-revisions-plugin-4-4-2-sql-injection-vulnerability?_s_id=cve",
+          "label": "PublishPress Revisions WordPress plugin primary advisory",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inductive-automation-ignition-146833",
+      "product": "Inductive Automation Ignition Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA ICS advisory ICSA-26-351-03 (CVSS 4.0 7.1 High / 3.1 6.5 Medium) reports an authorization bypass in Ignition Gateway allowing authenticated Vision users to perform unauthorized database writes; fixed in Ignition 8.3.11.",
+      "cves": [
+        "CVE-2026-146833"
+      ],
+      "affected": "Inductive Automation Ignition Gateway 8.1 and 8.3.0 through 8.3.10.",
+      "fixes": [
+        {
+          "component": "Ignition Gateway",
+          "version": "8.3.11",
+          "platform": "Cross-platform",
+          "branch": "8.3",
+          "cves": [
+            "CVE-2026-146833"
+          ],
+          "source_ids": [
+            "cisa-icsa-26-351-03",
+            "cve-2026-146833"
+          ]
+        }
+      ],
+      "summary": "Inductive Automation Ignition Gateway does not properly enforce the Legacy Database Access client permission on certain database operations (CVE-2026-146833, CISA ICSA-26-351-03). An authenticated Vision client user lacking that permission can perform unauthorized database operations, including writes, against project database connections. Fixed in Ignition 8.3.11.",
+      "action": "Upgrade Ignition Gateway to version 8.3.11 or later, and ensure OT/SCADA database connections follow least-privilege permissions.",
+      "steps": [
+        "Inventory Ignition Gateway installations running 8.1 or 8.3.0 through 8.3.10.",
+        "Schedule and apply the upgrade to Ignition Gateway 8.3.11 or later.",
+        "Audit Vision client permissions and database datasource privileges."
+      ],
+      "gaps": "CISA advisory lists 8.1 as affected alongside 8.3.0-8.3.10 and recommends upgrading to 8.3.11 or later; no in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cisa-icsa-26-351-03"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146833",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CISA-ADP",
+          "source_ids": [
+            "cisa-icsa-26-351-03"
+          ]
+        },
+        {
+          "cve": "CVE-2026-146833",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "CISA",
+          "source_ids": [
+            "cve-2026-146833"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+        "original_published_at": "2026-12-18T00:11:19Z",
+        "first_seen_at": "2026-12-19T12:16:00Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "cisa-icsa-26-351-03",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+          "label": "CISA ICSA-26-351-03: Inductive Automation Ignition",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "discovery",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-146833",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-146833",
+          "label": "CVE-2026-146833: Inductive Automation Ignition Gateway Incorrect Authorization",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "django-helpdesk-152128",
+      "product": "django-helpdesk",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 8.1 High per-queue staff authorization bypass (GHSA-jh3j-fh4x-98pj) allowing restricted staff to read and modify foreign tickets and private follow-ups; fixed in django-helpdesk 2.4.1.",
+      "cves": [
+        "CVE-2026-152128"
+      ],
+      "affected": "django-helpdesk versions through 2.4.0 when per-queue staff permissions are enabled.",
+      "fixes": [
+        {
+          "component": "django-helpdesk",
+          "version": "2.4.1",
+          "platform": "Python / Django",
+          "branch": "2.4",
+          "cves": [
+            "CVE-2026-152128"
+          ],
+          "source_ids": [
+            "cve-2026-152128"
+          ]
+        }
+      ],
+      "summary": "In django-helpdesk through 2.4.0, when per-queue staff permissions are enabled, several views that resolve tickets or follow-ups from caller-supplied IDs omit the required queue permission check or check the wrong object, allowing restricted staff users to read and modify tickets and private follow-ups in other queues. Fixed in 2.4.1.",
+      "action": "Upgrade django-helpdesk to version 2.4.1 or later.",
+      "steps": [
+        "Check your installed django-helpdesk version (pip show django-helpdesk).",
+        "Upgrade to django-helpdesk 2.4.1 or later and restart your Django application."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152128"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152128",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "GitHub_M",
+          "source_ids": [
+            "cve-2026-152128"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/django-helpdesk/django-helpdesk/security/advisories/GHSA-jh3j-fh4x-98pj",
+        "original_published_at": "2026-12-18T23:08:44Z",
+        "first_seen_at": "2026-12-19T12:16:00Z",
+        "detected_via": "x:advisory_allowance"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-152128",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152128",
+          "label": "CVE-2026-152128: django-helpdesk per-queue authorization bypass",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "discovery",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "django-helpdesk-152128-origin",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/django-helpdesk/django-helpdesk/security/advisories/GHSA-jh3j-fh4x-98pj",
+          "label": "django-helpdesk primary advisory",
+          "checked_at": "2026-12-19T12:22:08Z",
+          "supports": [
             "discovery"
           ]
         }

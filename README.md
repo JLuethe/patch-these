@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 2:28 AM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 4:22 AM PST.
 
 ### Early signals: not yet verified
 
@@ -21,11 +21,13 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 2:28 AM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[Tenda HG9 and HG10 routers](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-hg9-hg10-155217) — Act now / Mitigate:** Block external WAN and untrusted LAN access to management and ATE factory service ports on Tenda HG9/HG10 devices immediately, isolate affected units, and contact Tenda or your ISP for updated firmware or replacement hardware.
 
 ### For app and server owners
 
 - **[Mogh Tech Komodo Periphery (self-hosted Docker management)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-komodo-periphery-110631) — Act now / Mitigate:** Immediately verify that Komodo Periphery port 8120 is not exposed to untrusted networks, configure explicit core\_public\_keys or passkeys, upgrade to the latest Komodo release, and inspect managed hosts for unauthorized container or terminal activity.
+- **[PyPI packages qorin-ui and qorin-widgets (malicious supply-chain packages)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-pypi-qorin-ui-qorin-widgets) — Act now / Rotate credentials:** Check Python environments, build logs, and lockfiles for qorin-ui or qorin-widgets; if installed, remove the packages, check for ~/.cache/.p\_qorinui, and immediately rotate any exposed .env secrets, SSH keys, npm/git tokens, and cryptocurrency wallets.
+- **[Tenda HG9 and HG10 routers](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-hg9-hg10-155217) — Act now / Mitigate:** Block external WAN and untrusted LAN access to management and ATE factory service ports on Tenda HG9/HG10 devices immediately, isolate affected units, and contact Tenda or your ISP for updated firmware or replacement hardware.
 - **[WordPress Pods – Custom Content Types and Fields plugin](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wordpress-pods-3-3-9-3) — Act soon / Update:** Update the Pods WordPress plugin to 3.3.9.3 (or the corresponding 2.7+ backported security release) immediately.
 - **[gRPC Python (grpcio) AsyncIO server](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-grpcio-asyncio-149818) — Act soon / Update:** Upgrade grpcio to 1.84.5, 1.85.5, or 1.86.1 (or later) on all services running grpc.aio AsyncIO servers.
 - **[Ruflo MCP Bridge](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-ruflo-mcp-bridge-59726) — Act soon / Update:** Upgrade Ruflo to 3.16.3 or later, ensure port 3001 is not exposed externally, and rotate any provider API keys that were present in exposed containers.
@@ -39,6 +41,14 @@ No items for this audience in this edition.
 - **[EticSoft SanalPosPRO PrestaShop Payment Module](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-sanalpospro-prestashop-138673) — Act soon / Update:** Update the SanalPosPRO PrestaShop Payment Module to version 10.1.1 or later and review recent payment module transactions and admin logs for unauthorized activity.
 - **[qcadoo MES (Manufacturing Execution System)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-qcadoo-mes-155809) — Act soon / Update:** Upgrade qcadoo MES to version 3.2.3 or later and audit installed plugins for unauthorized additions.
 - **[IBM Netezza Appliance (CallHome, NPS, Cyclops, Platform)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-ibm-netezza-128888) — Act soon / Check applicability:** Review IBM Security Bulletin 7301139 and apply the vendor's recommended patches or permission remediations across affected Netezza Appliance components.
+- **[Slim Framework (PHP)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-slim-framework-xml-dos-2026-12) — Act soon / Update:** Upgrade Slim 4 applications to 4.16.2 and Slim 3 applications to 3.13.3 (ensuring the PHP dom extension is installed if you parse XML), or upgrade libxml to 2.13+ / register a custom XML parser that rejects DOCTYPE entity declarations.
+- **[HPE Integrated Lights-Out 7 (iLO 7)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-hpe-ilo7-fum-155716) — Act soon / Mitigate:** Review HPE security bulletin hpesbhf05210en\_us for the fixed iLO 7 firmware release, strictly limit iLO 7 management network access and privileged accounts, and apply the HPE firmware update once available.
+- **[PackageKit (classic DNF backend on RHEL and Linux)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-packagekit-dnf-lpe-13085) — Act soon / Mitigate:** On multi-user RHEL and Linux servers where PackageKit is not required, mask packagekit.service or restrict PackageKit UpgradeSystem actions via Polkit until your distribution ships a patched PackageKit package.
+- **[WsgiDAV (Python WebDAV server)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wsgidav-auth-bypass-150378) — Act soon / Update:** Upgrade WsgiDAV to version 4.4.0 or later immediately and restart your WSGI/WebDAV service.
+- **[WP Rocket WordPress plugin](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wordpress-wp-rocket-147316) — Act soon / Update:** Update WP Rocket to version 3.24.4 or later across all WordPress sites.
+- **[PublishPress Revisions WordPress plugin](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wordpress-publishpress-revisions-152498) — Act soon / Update:** Update PublishPress Revisions to version 4.4.2 or later.
+- **[Inductive Automation Ignition Gateway](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-inductive-automation-ignition-146833) — Act soon / Update:** Upgrade Ignition Gateway to version 8.3.11 or later, and ensure OT/SCADA database connections follow least-privilege permissions.
+- **[django-helpdesk](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-django-helpdesk-152128) — Act soon / Update:** Upgrade django-helpdesk to version 2.4.1 or later.
 
 <!-- END GENERATED EDITION -->
 
