@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 3:59 PM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 4:30 PM PST.
 
 ### Early signals: not yet verified
 
@@ -74,6 +74,12 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 3:59 PM PST.
 - **[Hestia Control Panel (HestiaCP)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-hestiacp-proxy-cmdi-154143) — Act soon / Update:** Upgrade HestiaCP to version 1.10.6 or later and restrict control panel access to trusted administrators and IP addresses.
 - **[Google ChromeOS / ChromeOS Flex](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-chromeos) — Act soon / Update:** Update ChromeOS and ChromeOS Flex devices on the Stable channel to OS version 16868.42.0 (Browser version 158.0.8127.138) or later via Settings &gt; About ChromeOS &gt; Check for updates, then restart to apply.
 - **[Microsoft Edge (Chromium-based)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-microsoft-edge) — Act soon / Update:** Update Microsoft Edge on the Stable channel to 159.0.4402.72 or later (at minimum 159.0.4402.70) via Menu (...) &gt; Help and feedback &gt; About Microsoft Edge, then restart the browser.
+- **[Open Policy Agent (OPA)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-open-policy-agent-ghsa-9fg8-2894-vcxm) — Act soon / Update:** Upgrade OPA and Go applications embedding github.com/open-policy-agent/opa to version 1.23.3 or later, and rebuild any optimized policy bundles created with opa build -O 2.
+- **[Budibase (@budibase/server)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-budibase-server) — Act soon / Update:** Upgrade Budibase (@budibase/server) to version 4.0.0 or later and review datasource plugins uploaded by builder accounts.
+- **[Tapflow (@tapflowio/relay)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-tapflow-relay-155382) — Act soon / Update:** Upgrade @tapflowio/relay, the tapflow CLI, and Docker images to 0.27.0 or later. If the relay was reachable from untrusted networks, rotate the JWT secret, revoke all personal access tokens, and have users reset passwords.
+- **[IBM Financial Transaction Manager (FTM)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-ibm-ftm-18088) — Act soon / Update:** Update IBM Financial Transaction Manager (FTM) for Red Hat OpenShift deployments to version 4.0.11.3.
+- **[ServiceNow AI Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-servicenow-ai-platform) — Act soon / Update:** For on-premises or self-hosted ServiceNow AI Platform instances, apply Yokohama Patch 13 Hot Fix 5a, Zurich Patch 12/13, Australia Patch 5a–9, or Brazil Patch 2/3 per KB3241765.
+- **[InstaWP Connect (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-instawp-connect-152856) — Act soon / Update:** Update the InstaWP Connect WordPress plugin to version 0.1.4.8 or later and audit WordPress administrator accounts for unauthorized additions.
 - **[phpxmlrpc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-phpxmlrpc-155645) — Monitor / Update:** Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.
 
 <!-- END GENERATED EDITION -->

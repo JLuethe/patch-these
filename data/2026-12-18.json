@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T23:59:54Z",
+  "updated_at": "2026-12-19T00:30:22Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -102,6 +102,18 @@
       "item_ids": [
         "chromeos",
         "microsoft-edge"
+      ]
+    },
+    {
+      "at": "2026-12-19T00:30:22Z",
+      "summary": "4 PM PT social scan: added 6 verified Act soon items \u2014 Open Policy Agent (GHSA-9fg8-2894-vcxm, fixed 1.23.3), Budibase @budibase/server (CVE-2026-152009, CVSS 9.4 RCE, fixed 4.0.0), Tapflow relay (CVE-2026-155382, CVSS 9.8 path traversal, fixed 0.27.0), IBM Financial Transaction Manager (CVE-2026-18088, CVSS 9.3 XSS, fixed 4.0.11.3), ServiceNow AI Platform (CVE-2026-129922, CVSS 8.7 unauth XSS), and InstaWP Connect (CVE-2026-152856, CVSS 8.1 unauth admin takeover, fixed 0.1.4.8).",
+      "item_ids": [
+        "open-policy-agent-ghsa-9fg8-2894-vcxm",
+        "budibase-server",
+        "tapflow-relay-155382",
+        "ibm-ftm-18088",
+        "servicenow-ai-platform",
+        "instawp-connect-152856"
       ]
     }
   ],
@@ -4796,6 +4808,503 @@
           "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-153268,CVE-2026-153331",
           "label": "FIRST EPSS API (2026-12-18)",
           "checked_at": "2026-12-18T23:59:54Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-policy-agent-ghsa-9fg8-2894-vcxm",
+      "product": "Open Policy Agent (OPA)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity authorization bypass in OPA <= 1.23.2 (GHSA-9fg8-2894-vcxm, no CVE assigned yet): partial evaluation and optimized builds can silently allow queries that the authored Rego policy rejects.",
+      "cves": [],
+      "affected": "Open Policy Agent (OPA) <= 1.23.2 (Go module github.com/open-policy-agent/opa) when using partial evaluation or optimized builds (opa build -O 2, opa eval --partial, Compile API, data filters, or rego.WithPartialEval).",
+      "fixes": [
+        {
+          "component": "Open Policy Agent (OPA)",
+          "version": "1.23.3",
+          "platform": null,
+          "branch": "1.23.x",
+          "cves": [],
+          "source_ids": [
+            "opa-ghsa-9fg8-2894-vcxm"
+          ]
+        }
+      ],
+      "summary": "Open Policy Agent (OPA) versions 1.23.2 and earlier contain a High-severity logic flaw in partial evaluation and optimized builds (GHSA-9fg8-2894-vcxm; no CVE assigned yet). When a Rego policy binds a variable to an unknown value that may be missing and uses it only inside a negation (not), optimization drops the authored presence check and can allow queries that the original policy rejects. Evaluating policies without optimization is unaffected. Fixed in OPA 1.23.3.",
+      "action": "Upgrade OPA and Go applications embedding github.com/open-policy-agent/opa to version 1.23.3 or later, and rebuild any optimized policy bundles created with opa build -O 2.",
+      "gaps": "No CVE ID assigned yet; no public exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "opa-ghsa-9fg8-2894-vcxm"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "opa-ghsa-9fg8-2894-vcxm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/open-policy-agent/opa/security/advisories/GHSA-9fg8-2894-vcxm",
+          "label": "Open Policy Agent Security Advisory GHSA-9fg8-2894-vcxm",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budibase-server",
+      "product": "Budibase (@budibase/server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-152009 (CVSS 4.0 9.4 Critical) allows authenticated builders to achieve remote code execution as root via unsandboxed require() of datasource plugins (incomplete fix of GHSA-gwr2-pgg3-p7xp).",
+      "cves": [
+        "CVE-2026-152009"
+      ],
+      "affected": "Budibase (@budibase/server) versions before 4.0.0.",
+      "fixes": [
+        {
+          "component": "@budibase/server",
+          "version": "4.0.0",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-152009"
+          ],
+          "source_ids": [
+            "cve-2026-152009",
+            "budibase-ghsa-6wc7-w493-mw5m"
+          ]
+        }
+      ],
+      "summary": "Budibase versions prior to 4.0.0 contain a Critical remote code execution vulnerability (CVE-2026-152009 / GHSA-6wc7-w493-mw5m, CVSS 4.0 9.4) resulting from an incomplete fix for GHSA-gwr2-pgg3-p7xp. The datasource plugin loader in @budibase/server loads uploaded plugin JavaScript directly with Node.js require() in the main server process\u2014running as root in the default Docker image\u2014allowing an authenticated builder to execute arbitrary code. Fixed in Budibase 4.0.0.",
+      "action": "Upgrade Budibase (@budibase/server) to version 4.0.0 or later and review datasource plugins uploaded by builder accounts.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "budibase-ghsa-6wc7-w493-mw5m"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152009",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "GitHub CNA",
+          "source_ids": [
+            "cve-2026-152009"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-152009",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152009",
+          "label": "CVE-2026-152009 (GitHub CNA)",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "budibase-ghsa-6wc7-w493-mw5m",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Budibase/budibase/security/advisories/GHSA-6wc7-w493-mw5m",
+          "label": "Budibase Security Advisory GHSA-6wc7-w493-mw5m",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tapflow-relay-155382",
+      "product": "Tapflow (@tapflowio/relay)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155382 (CVSS 3.1 9.8 Critical) is an unauthenticated path traversal in the Tapflow relay static file handler that exposes the JWT secret and database, enabling full admin takeover.",
+      "cves": [
+        "CVE-2026-155382"
+      ],
+      "affected": "Tapflow (@tapflowio/relay and tapflow CLI) versions <= 0.26.1.",
+      "fixes": [
+        {
+          "component": "@tapflowio/relay / tapflow",
+          "version": "0.27.0",
+          "platform": null,
+          "branch": "0.27.x",
+          "cves": [
+            "CVE-2026-155382"
+          ],
+          "source_ids": [
+            "cve-2026-155382",
+            "tapflow-ghsa-pq37-jfvf-hhhc"
+          ]
+        }
+      ],
+      "summary": "Tapflow versions 0.26.1 and earlier contain a Critical unauthenticated path traversal vulnerability (CVE-2026-155382 / GHSA-pq37-jfvf-hhhc, CVSS 3.1 9.8) in the relay's serveStatic handler. Because raw request paths are joined to the dashboard directory without boundary checks, any network attacker able to reach the relay port directly can read arbitrary files accessible to the relay user, including the persisted JWT secret and tapflow.db database, enabling admin account takeover and token forging. Fixed in 0.27.0.",
+      "action": "Upgrade @tapflowio/relay, the tapflow CLI, and Docker images to 0.27.0 or later. If the relay was reachable from untrusted networks, rotate the JWT secret, revoke all personal access tokens, and have users reset passwords.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "tapflow-ghsa-pq37-jfvf-hhhc"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155382",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "GitHub CNA",
+          "source_ids": [
+            "cve-2026-155382"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-155382",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155382",
+          "label": "CVE-2026-155382 (GitHub CNA)",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "tapflow-ghsa-pq37-jfvf-hhhc",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/jo-duchan/tapflow/security/advisories/GHSA-pq37-jfvf-hhhc",
+          "label": "Tapflow Security Advisory GHSA-pq37-jfvf-hhhc",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-ftm-18088",
+      "product": "IBM Financial Transaction Manager (FTM)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-18088 (CVSS 3.1 9.3 Critical) is a cross-site scripting vulnerability in IBM Financial Transaction Manager allowing remote attackers to steal sensitive data and perform unauthorized actions.",
+      "cves": [
+        "CVE-2026-18088"
+      ],
+      "affected": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.2.",
+      "fixes": [
+        {
+          "component": "IBM Financial Transaction Manager (FTM) for Red Hat OpenShift",
+          "version": "4.0.11.3",
+          "platform": "Red Hat OpenShift",
+          "branch": "4.0.11.x",
+          "cves": [
+            "CVE-2026-18088"
+          ],
+          "source_ids": [
+            "ibm-ftm-7300731"
+          ]
+        }
+      ],
+      "summary": "IBM disclosed a Critical cross-site scripting vulnerability in IBM Financial Transaction Manager (CVE-2026-18088, CVSS 3.1 9.3) affecting versions 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0 through 4.0.10.0, and 4.0.11.0 through 4.0.11.2. A remote attacker can exploit the flaw to obtain sensitive information and perform unauthorized actions. IBM states there are no workarounds and recommends updating to FTM 4.0.11.3.",
+      "action": "Update IBM Financial Transaction Manager (FTM) for Red Hat OpenShift deployments to version 4.0.11.3.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ibm-ftm-7300731"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-18088",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "IBM CNA",
+          "source_ids": [
+            "cve-2026-18088",
+            "ibm-ftm-7300731"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-18088",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-18088",
+          "label": "CVE-2026-18088 (IBM CNA)",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ibm-ftm-7300731",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7300731",
+          "label": "IBM Security Bulletin 7300731 (IBM Financial Transaction Manager)",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicenow-ai-platform",
+      "product": "ServiceNow AI Platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-129922 (CVSS 4.0 8.7 High) allows an unauthenticated attacker to execute script content in the browser of users visiting an affected ServiceNow AI Platform page.",
+      "cves": [
+        "CVE-2026-129922"
+      ],
+      "affected": "ServiceNow AI Platform versions prior to Yokohama Patch 13 Hot Fix 5a, Zurich Patch 12 / 13, Australia Patch 5a\u20139, and Brazil Patch 2 / 3.",
+      "fixes": [
+        {
+          "component": "ServiceNow AI Platform",
+          "version": "Yokohama Patch 13 Hot Fix 5a / Zurich Patch 12+ / Australia Patch 5a+ / Brazil Patch 2+",
+          "platform": null,
+          "branch": "Yokohama / Zurich / Australia / Brazil",
+          "cves": [
+            "CVE-2026-129922"
+          ],
+          "source_ids": [
+            "cve-2026-129922",
+            "servicenow-kb3241765"
+          ]
+        }
+      ],
+      "summary": "ServiceNow disclosed an unauthenticated cross-site scripting vulnerability in the ServiceNow AI Platform (CVE-2026-129922, CVSS 4.0 8.7) that enables an unauthenticated attacker to execute script content in the browser of another user visiting an affected page. Cloud instances have been patched; on-premises and self-hosted instances must apply the December 2026 security patches.",
+      "action": "For on-premises or self-hosted ServiceNow AI Platform instances, apply Yokohama Patch 13 Hot Fix 5a, Zurich Patch 12/13, Australia Patch 5a\u20139, or Brazil Patch 2/3 per KB3241765.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-129922"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-129922",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "ServiceNow CNA",
+          "source_ids": [
+            "cve-2026-129922"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-129922",
+          "probability": 0.00497,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-129922"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-129922",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-129922",
+          "label": "CVE-2026-129922 (ServiceNow CNA)",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "servicenow-kb3241765",
+          "kind": "vendor_advisory",
+          "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+          "label": "ServiceNow KB3241765 December 2026 CVE Advisory Notification",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss-129922",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-129922",
+          "label": "FIRST EPSS lookup for CVE-2026-129922",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instawp-connect-152856",
+      "product": "InstaWP Connect (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-152856 (CVSS 3.1 8.1 High, EPSS 1.27%) allows unauthenticated privilege escalation via administrator account takeover in InstaWP Connect <= 0.1.4.7 (40,000+ active installs).",
+      "cves": [
+        "CVE-2026-152856"
+      ],
+      "affected": "InstaWP Connect \u2013 1-click WP Staging & Migration WordPress plugin versions <= 0.1.4.7.",
+      "fixes": [
+        {
+          "component": "InstaWP Connect",
+          "version": "0.1.4.8",
+          "platform": "WordPress",
+          "branch": "0.1.4.x",
+          "cves": [
+            "CVE-2026-152856"
+          ],
+          "source_ids": [
+            "cve-2026-152856",
+            "instawp-wporg"
+          ]
+        }
+      ],
+      "summary": "The InstaWP Connect WordPress plugin (40,000+ active installations) is vulnerable to unauthenticated authentication bypass leading to administrator account takeover in versions 0.1.4.7 and earlier (CVE-2026-152856, CVSS 3.1 8.1) due to insecure handling in handle_auto_login_request(). Version 0.1.4.8 is available on WordPress.org.",
+      "action": "Update the InstaWP Connect WordPress plugin to version 0.1.4.8 or later and audit WordPress administrator accounts for unauthorized additions.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152856"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152856",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "Wordfence CNA",
+          "source_ids": [
+            "cve-2026-152856"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-152856",
+          "probability": 0.01265,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-152856"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-152856",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152856",
+          "label": "CVE-2026-152856 (Wordfence CNA)",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "instawp-wporg",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/instawp-connect/",
+          "label": "WordPress.org: InstaWP Connect 0.1.4.8",
+          "checked_at": "2026-12-19T00:30:22Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss-152856",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-152856",
+          "label": "FIRST EPSS lookup for CVE-2026-152856",
+          "checked_at": "2026-12-19T00:30:22Z",
           "supports": [
             "epss"
           ]
