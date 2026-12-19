@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 10:28 AM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 12:25 PM PST.
 
 ### Early signals: not yet verified
 
@@ -76,6 +76,14 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 10:28 AM PST.
 - **[Grokability Snipe-IT](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-snipe-it-remote-user-156125) — Act soon / Update:** Upgrade Snipe-IT to version 8.8.1 or later and verify that any reverse proxy strips untrusted remote-user headers.
 - **[ToolJet](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tooljet-ssrf-ipv6-156112) — Act soon / Update:** Upgrade ToolJet to version 4.0.6-LTS or later and block egress to internal services and cloud metadata endpoints.
 - **[BerriAI LiteLLM](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-litellm-gemini-ssrf-156181) — Act soon / Update:** Upgrade LiteLLM to 1.108.25, 1.112.2, 1.113.0rc2, or the latest patched branch releases (1.108.33, 1.112.9, 1.113.7, or 1.114.1, which also fix the Dec 18 critical advisories).
+- **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-canonical-lxd-host-root-127164) — Act soon / Update:** Upgrade LXD servers to 5.0.14, 5.21.12, or 6.10.4 immediately, especially on multi-tenant hosts.
+- **[8theme XStore WordPress Theme](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wordpress-xstore-theme-152407) — Act soon / Update:** Update the XStore WordPress theme to version 9.7.12 or later immediately.
+- **[Ruijie ReyeeOS](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-ruijie-reyeeos-easydiscovery-151156) — Act soon / Mitigate:** Restrict network access to Ruijie ReyeeOS management and EasyDiscovery interfaces to trusted administrative VLANs and monitor Ruijie for a patched firmware release.
+- **[SUSE Rancher Fleet](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-suse-rancher-fleet-144838) — Act soon / Update:** Upgrade Rancher Fleet to 0.13.19, 0.14.14, 0.15.10, 0.16.5, or 0.17.1 depending on your branch.
+- **[Red Hat Ansible Automation Platform Gateway](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-redhat-aap-gateway-151697) — Act soon / Update:** Apply the Red Hat AAP 2.6 and 2.7 gateway errata (RHSA-2026:118847, RHSA-2026:118860, RHSA-2026:118913) and audit role assignments after in-place upgrades.
+- **[QICK (Quantum Instrumentation Control Kit)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-qick-pyro4-pickle-rce-ch2c) — Act soon / Mitigate:** Disable QICK's optional Pyro4 control server or restrict network access to the RFSoC control port to trusted hosts on an isolated lab network.
+- **[Appcircle Git Clone Component](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-appcircle-git-clone-cmdi-85752) — Act soon / Update:** Update appcircle-git-clone-component to version 1.1.2 or later in your CI workflows.
+- **[Starlette (and FastAPI)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-starlette-fastapi-newline-route-155940) — Monitor / Update:** Upgrade Starlette to 1.11.1 or later and enforce authorization directly on application endpoints rather than relying solely on upstream path blocks.
 
 <!-- END GENERATED EDITION -->
 

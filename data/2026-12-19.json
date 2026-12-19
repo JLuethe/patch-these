@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-19T18:28:54Z",
+  "updated_at": "2026-12-19T20:25:08Z",
   "corrections": [
     {
       "at": "2026-12-19T10:28:18Z",
@@ -74,6 +74,20 @@
         "tooljet-ssrf-ipv6-156112",
         "litellm-gemini-ssrf-156181",
         "caido-0-60-1-security-poc"
+      ]
+    },
+    {
+      "at": "2026-12-19T20:25:08Z",
+      "summary": "12 PM social scan: added 8 verified items (7 Act soon: Canonical LXD host-root profile propagation CVE-2026-127164, WordPress XStore theme blind SQLi CVE-2026-152407, Ruijie ReyeeOS 2.248 EasyDiscovery OS command injection with public PoC CVE-2026-151156, SUSE Rancher Fleet cluster takeover CVE-2026-144838, Red Hat AAP 2.6/2.7 gateway role-sync mismatch CVE-2026-151697, QICK unauthenticated Pyro4 pickle RCE as root GHSA-ch2c-r9xf-w5m8, and Appcircle Git Clone OS command injection CVE-2026-85752; plus 1 Monitor: Starlette/FastAPI trailing-newline route-matching bypass CVE-2026-155940).",
+      "item_ids": [
+        "canonical-lxd-host-root-127164",
+        "wordpress-xstore-theme-152407",
+        "ruijie-reyeeos-easydiscovery-151156",
+        "suse-rancher-fleet-144838",
+        "redhat-aap-gateway-151697",
+        "qick-pyro4-pickle-rce-ch2c",
+        "appcircle-git-clone-cmdi-85752",
+        "starlette-fastapi-newline-route-155940"
       ]
     }
   ],
@@ -201,7 +215,7 @@
           "id": "piskuit-researcher-blog",
           "kind": "researcher_report",
           "url": "https://subjective.work/blog/piskuit/en.html",
-          "label": "Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
+          "label": "Mohammed al-Ramadany: PiSKuit \u2014 WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
           "checked_at": "2026-12-19T08:27:10Z",
           "supports": [
             "summary",
@@ -226,7 +240,7 @@
     },
     {
       "id": "wordpress-pods-3-3-9-3",
-      "product": "WordPress Pods – Custom Content Types and Fields plugin",
+      "product": "WordPress Pods \u2013 Custom Content Types and Fields plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -235,10 +249,10 @@
       "fix_status": "available",
       "priority_reason": "Critical CVSS 9.8 unauthenticated SQL injection (WPSEC-2026-5770) in Pods <= 3.3.9.2, installed on 100,000+ WordPress sites, with security release 3.3.9.3 and 2.7+ backports available.",
       "cves": [],
-      "affected": "Pods – Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
+      "affected": "Pods \u2013 Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
       "fixes": [
         {
-          "component": "Pods – Custom Content Types and Fields",
+          "component": "Pods \u2013 Custom Content Types and Fields",
           "version": "3.3.9.3",
           "platform": "WordPress",
           "branch": "3.3",
@@ -314,7 +328,7 @@
       "cves": [
         "CVE-2026-149818"
       ],
-      "affected": "grpcio Python package 1.84.0–1.84.4, 1.85.0–1.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
+      "affected": "grpcio Python package 1.84.0\u20131.84.4, 1.85.0\u20131.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
       "fixes": [
         {
           "component": "grpcio",
@@ -847,7 +861,7 @@
         "CVE-2026-146805",
         "CVE-2026-146801"
       ],
-      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5–2.7.3) and TZ Portfolio 4.0.0–4.1.2 on Joomla sites.",
+      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5\u20132.7.3) and TZ Portfolio 4.0.0\u20134.1.2 on Joomla sites.",
       "fixes": [
         {
           "component": "TZ Portfolio+",
@@ -951,7 +965,7 @@
           ]
         }
       ],
-      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value—such as from a parsed request body—AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
+      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value\u2014such as from a parsed request body\u2014AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
       "action": "Upgrade laminas/laminas-db to version 2.22.2 via Composer and validate that application code rejects unexpected array values before passing user input to insert or update calls.",
       "steps": [
         "Upgrade laminas/laminas-db to 2.22.2 (composer update laminas/laminas-db) across PHP applications.",
@@ -1185,7 +1199,7 @@
       "cves": [
         "CVE-2026-128888"
       ],
-      "affected": "IBM Netezza Appliance CallHome 1.0.0.0–1.0.2.7, NPS 11.3.0.2-IF2–11.3.1.5, Cyclops 11.3.0.2-IF2–11.3.1.5, and Platform 1.0.0.0–1.0.2.0 SP04.",
+      "affected": "IBM Netezza Appliance CallHome 1.0.0.0\u20131.0.2.7, NPS 11.3.0.2-IF2\u201311.3.1.5, Cyclops 11.3.0.2-IF2\u201311.3.1.5, and Platform 1.0.0.0\u20131.0.2.0 SP04.",
       "fixes": [],
       "summary": "IBM disclosed CVE-2026-128888 (CVSS 3.1 8.8 High) in IBM Security Bulletin 7301139 on December 18, 2026. Incorrect default permissions in IBM Netezza Appliance CallHome, NPS, Cyclops, and Platform software allow a local attacker to gain elevated privileges due to improper access control.",
       "action": "Review IBM Security Bulletin 7301139 and apply the vendor's recommended patches or permission remediations across affected Netezza Appliance components.",
@@ -2924,7 +2938,7 @@
       "summary": "In Eclipse Grizzly before 4.1.0 and 5.0.0 through <5.0.3, repeated HTTP/2 requests trigger frequent HTTP 431 errors and a denial-of-service condition due to a truncated flag not being reset. Fixed in 4.1.0 and 5.0.3.",
       "action": "Upgrade Eclipse Grizzly to version 4.1.0 (4.x) or 5.0.3 (5.x) or later.",
       "steps": [
-        "Check Java services and GlassFish deployments for Eclipse Grizzly < 4.1.0 or 5.0.0–5.0.2.",
+        "Check Java services and GlassFish deployments for Eclipse Grizzly < 4.1.0 or 5.0.0\u20135.0.2.",
         "Upgrade to Grizzly 4.1.0+ or 5.0.3+ and redeploy."
       ],
       "gaps": "No in-the-wild exploitation reported.",
@@ -2986,7 +3000,7 @@
     },
     {
       "id": "wordpress-media-sweep-152352",
-      "product": "WordPress Media Sweep – WordPress Media Cleaner plugin",
+      "product": "WordPress Media Sweep \u2013 WordPress Media Cleaner plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -2997,7 +3011,7 @@
       "cves": [
         "CVE-2026-152352"
       ],
-      "affected": "WordPress Media Sweep – WordPress Media Cleaner plugin versions before 1.4.1.",
+      "affected": "WordPress Media Sweep \u2013 WordPress Media Cleaner plugin versions before 1.4.1.",
       "fixes": [
         {
           "component": "media-sweep WordPress plugin",
@@ -3013,7 +3027,7 @@
           ]
         }
       ],
-      "summary": "The WPCreatix Media Sweep – WordPress Media Cleaner plugin before 1.4.1 is vulnerable to High-severity Cross-Site Request Forgery (CVE-2026-152352, CVSS 8.8). Fixed in version 1.4.1.",
+      "summary": "The WPCreatix Media Sweep \u2013 WordPress Media Cleaner plugin before 1.4.1 is vulnerable to High-severity Cross-Site Request Forgery (CVE-2026-152352, CVSS 8.8). Fixed in version 1.4.1.",
       "action": "Update the Media Sweep WordPress plugin to version 1.4.1 or later.",
       "steps": [
         "Open WordPress Plugins and check the Media Sweep plugin version.",
@@ -3450,7 +3464,7 @@
           ]
         }
       ],
-      "summary": "XWiki Platform contains a Critical remote code execution vulnerability (CVE-2026-154961, CVSS 4.0 9.3) in the bundled AttachmentSelector page of the Attachment Application. Because Attachment Application ships with XWiki Standard, every default instance is affected, and any user with view rights—including anonymous guests on public wikis—can execute arbitrary code.",
+      "summary": "XWiki Platform contains a Critical remote code execution vulnerability (CVE-2026-154961, CVSS 4.0 9.3) in the bundled AttachmentSelector page of the Attachment Application. Because Attachment Application ships with XWiki Standard, every default instance is affected, and any user with view rights\u2014including anonymous guests on public wikis\u2014can execute arbitrary code.",
       "action": "Upgrade XWiki Platform to 16.10.18, 17.10.9, or 18.4.0 (or later) immediately.",
       "steps": [
         "Identify all XWiki Standard / Platform instances and check their version.",
@@ -4520,6 +4534,801 @@
           "supports": [
             "summary",
             "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canonical-lxd-host-root-127164",
+      "product": "Canonical LXD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.9) authorization bypass in LXD profile update propagation allowing a user with profile edit rights in an unrestricted project to execute commands as root on a multi-tenant host (CVE-2026-127164).",
+      "cves": [
+        "CVE-2026-127164"
+      ],
+      "affected": "Canonical LXD 5.0.0 before 5.0.14, 5.21.0 before 5.21.12, and 6.10.0 before 6.10.4.",
+      "fixes": [
+        {
+          "component": "LXD",
+          "version": "5.0.14",
+          "platform": "Linux",
+          "branch": "5.0 LTS",
+          "cves": [
+            "CVE-2026-127164"
+          ],
+          "source_ids": [
+            "cve-2026-127164",
+            "ghsa-lxd-127164"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "5.21.12",
+          "platform": "Linux",
+          "branch": "5.21 LTS",
+          "cves": [
+            "CVE-2026-127164"
+          ],
+          "source_ids": [
+            "cve-2026-127164",
+            "ghsa-lxd-127164"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "6.10.4",
+          "platform": "Linux",
+          "branch": "6.10",
+          "cves": [
+            "CVE-2026-127164"
+          ],
+          "source_ids": [
+            "cve-2026-127164",
+            "ghsa-lxd-127164"
+          ]
+        }
+      ],
+      "summary": "Canonical LXD fails to enforce restricted-project checks when propagating profile updates to instances across projects (CVE-2026-127164, CVSS 9.9), allowing an authenticated user with edit permissions on a profile in an unrestricted project to push privileged settings or hooks to restricted instances and gain root execution on the host.",
+      "action": "Upgrade LXD servers to 5.0.14, 5.21.12, or 6.10.4 immediately, especially on multi-tenant hosts.",
+      "steps": [
+        "Update LXD packages or snaps to 5.0.14 (5.0 LTS), 5.21.12 (5.21 LTS), or 6.10.4 (6.10).",
+        "Audit profile edit entitlements and cross-project profile inheritance on multi-tenant LXD hosts."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-127164"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-127164",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Canonical",
+          "source_ids": [
+            "cve-2026-127164",
+            "ghsa-lxd-127164"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/canonical/lxd/security/advisories/GHSA-rc2q-6638-4368",
+        "original_published_at": "2026-12-18T14:23:17Z",
+        "first_seen_at": "2026-12-19T20:25:08Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-127164",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-127164",
+          "label": "CVE-2026-127164: Host compromise in LXD via profile updates bypassing restricted project controls",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-lxd-127164",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-rc2q-6638-4368",
+          "label": "Canonical LXD Security Advisory GHSA-rc2q-6638-4368",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-xstore-theme-152407",
+      "product": "8theme XStore WordPress Theme",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.3) unauthenticated blind SQL injection in the 8theme XStore WordPress theme before 9.7.12 (CVE-2026-152407), published today.",
+      "cves": [
+        "CVE-2026-152407"
+      ],
+      "affected": "8theme XStore WordPress theme versions before 9.7.12.",
+      "fixes": [
+        {
+          "component": "XStore WordPress theme",
+          "version": "9.7.12",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-152407"
+          ],
+          "source_ids": [
+            "cve-2026-152407",
+            "patchstack-xstore-152407"
+          ]
+        }
+      ],
+      "summary": "The 8theme XStore WordPress theme before 9.7.12 contains an unauthenticated blind SQL injection vulnerability (CVE-2026-152407, CVSS 9.3) that allows remote attackers to extract sensitive data from the site's database.",
+      "action": "Update the XStore WordPress theme to version 9.7.12 or later immediately.",
+      "steps": [
+        "Update the XStore theme to 9.7.12 or later in WordPress.",
+        "Review web server and database logs for anomalous blind SQL injection probing if the site is internet-facing."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152407"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152407",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "Patchstack",
+          "source_ids": [
+            "cve-2026-152407"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://patchstack.com/database/wordpress/theme/xstore/vulnerability/wordpress-xstore-theme-9-7-12-sql-injection-vulnerability?_s_id=cve",
+        "original_published_at": "2026-12-19T18:14:05Z",
+        "first_seen_at": "2026-12-19T20:25:08Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-152407",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152407",
+          "label": "CVE-2026-152407: WordPress XStore theme < 9.7.12 Blind SQL Injection",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "patchstack-xstore-152407",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/theme/xstore/vulnerability/wordpress-xstore-theme-9-7-12-sql-injection-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory for WordPress XStore theme < 9.7.12 SQL Injection",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruijie-reyeeos-easydiscovery-151156",
+      "product": "Ruijie ReyeeOS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical unauthenticated OS command injection in Ruijie ReyeeOS 2.248 EasyDiscovery Discovery Daemon (CVE-2026-151156, CVSS 10.0 on GHSA) with public PoC circulating and no vendor patch confirmed.",
+      "cves": [
+        "CVE-2026-151156"
+      ],
+      "affected": "Ruijie ReyeeOS 2.248 (Easydisc SON EasyDiscovery Discovery Daemon).",
+      "fixes": [],
+      "summary": "Ruijie ReyeeOS 2.248 suffers from an unauthenticated OS command injection vulnerability in the EasyDiscovery Discovery Daemon via the networkId parameter (CVE-2026-151156). A public exploit has been disclosed and is circulating on X, with no vendor firmware patch confirmed yet.",
+      "action": "Restrict network access to Ruijie ReyeeOS management and EasyDiscovery interfaces to trusted administrative VLANs and monitor Ruijie for a patched firmware release.",
+      "steps": [
+        "Segment Ruijie ReyeeOS devices so untrusted local or remote hosts cannot reach the EasyDiscovery Discovery Daemon.",
+        "Disable EasyDiscovery / SON discovery services where not required and watch Ruijie advisories for a firmware fix."
+      ],
+      "gaps": "No fixed firmware version is listed by Ruijie yet; in-the-wild exploitation has not been confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-151156",
+          "ghsa-ruijie-151156"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151156",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "GitHub Advisory Database",
+          "source_ids": [
+            "ghsa-ruijie-151156"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://github.com/advisories/GHSA-f9pc-h3c9-6xr9",
+        "original_published_at": "2026-12-14T15:31:15Z",
+        "first_seen_at": "2026-12-19T20:25:08Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-151156",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151156",
+          "label": "CVE-2026-151156: Ruijie ReyeeOS 2.248 EasyDiscovery OS command injection",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-ruijie-151156",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-f9pc-h3c9-6xr9",
+          "label": "GitHub Advisory GHSA-f9pc-h3c9-6xr9 (CVE-2026-151156)",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suse-rancher-fleet-144838",
+      "product": "SUSE Rancher Fleet",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.3) multi-cluster takeover in SUSE Rancher Fleet where a compromised downstream agent can rewrite its status.namespace to access Secrets and take over other managed clusters (CVE-2026-144838).",
+      "cves": [
+        "CVE-2026-144838"
+      ],
+      "affected": "SUSE Rancher Fleet 0.13.0 before 0.13.19, 0.14.0 before 0.14.14, 0.15.0 before 0.15.10, 0.16.0 before 0.16.5, and 0.17.0 before 0.17.1.",
+      "fixes": [
+        {
+          "component": "Rancher Fleet",
+          "version": "0.13.19",
+          "platform": "Kubernetes",
+          "branch": "0.13",
+          "cves": [
+            "CVE-2026-144838"
+          ],
+          "source_ids": [
+            "cve-2026-144838",
+            "ghsa-fleet-144838"
+          ]
+        },
+        {
+          "component": "Rancher Fleet",
+          "version": "0.14.14",
+          "platform": "Kubernetes",
+          "branch": "0.14",
+          "cves": [
+            "CVE-2026-144838"
+          ],
+          "source_ids": [
+            "cve-2026-144838",
+            "ghsa-fleet-144838"
+          ]
+        },
+        {
+          "component": "Rancher Fleet",
+          "version": "0.15.10",
+          "platform": "Kubernetes",
+          "branch": "0.15",
+          "cves": [
+            "CVE-2026-144838"
+          ],
+          "source_ids": [
+            "cve-2026-144838",
+            "ghsa-fleet-144838"
+          ]
+        },
+        {
+          "component": "Rancher Fleet",
+          "version": "0.16.5",
+          "platform": "Kubernetes",
+          "branch": "0.16",
+          "cves": [
+            "CVE-2026-144838"
+          ],
+          "source_ids": [
+            "cve-2026-144838",
+            "ghsa-fleet-144838"
+          ]
+        },
+        {
+          "component": "Rancher Fleet",
+          "version": "0.17.1",
+          "platform": "Kubernetes",
+          "branch": "0.17",
+          "cves": [
+            "CVE-2026-144838"
+          ],
+          "source_ids": [
+            "cve-2026-144838",
+            "ghsa-fleet-144838"
+          ]
+        }
+      ],
+      "summary": "SUSE Rancher Fleet trusted the management namespace recorded in a Cluster resource's status even though downstream cluster agents can update their own status (CVE-2026-144838, CVSS 8.3). An attacker controlling one managed cluster can redirect status.namespace to access Secrets on the management cluster and take over all managed clusters.",
+      "action": "Upgrade Rancher Fleet to 0.13.19, 0.14.14, 0.15.10, 0.16.5, or 0.17.1 depending on your branch.",
+      "steps": [
+        "Upgrade Rancher Fleet controllers to the patched release for your active branch (0.13.19+, 0.14.14+, 0.15.10+, 0.16.5+, or 0.17.1+).",
+        "Audit Cluster resources on the Fleet management cluster for unexpected status.namespace modifications."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-144838"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144838",
+          "score": 8.3,
+          "version": "3.1",
+          "authority": "SUSE",
+          "source_ids": [
+            "cve-2026-144838"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/rancher/fleet/security/advisories/GHSA-4f2x-g5vm-q6x9",
+        "original_published_at": "2026-12-17T13:51:54Z",
+        "first_seen_at": "2026-12-19T20:25:08Z",
+        "detected_via": "bluesky"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-144838",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144838",
+          "label": "CVE-2026-144838: Rancher Fleet downstream agent cluster takeover",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-fleet-144838",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rancher/fleet/security/advisories/GHSA-4f2x-g5vm-q6x9",
+          "label": "Rancher Fleet Security Advisory GHSA-4f2x-g5vm-q6x9",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-aap-gateway-151697",
+      "product": "Red Hat Ansible Automation Platform Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.8) role-assignment mismatch after in-place upgrades to Red Hat Ansible Automation Platform 2.6 or 2.7 that can grant unintended privileges during downstream sync (CVE-2026-151697).",
+      "cves": [
+        "CVE-2026-151697"
+      ],
+      "affected": "Red Hat Ansible Automation Platform 2.6 and 2.7 (automation-gateway, python3.12-django-ansible-base, and gateway-rhel9 container images) upgraded in place prior to the Dec 18 errata.",
+      "fixes": [
+        {
+          "component": "automation-gateway (AAP 2.6 RHEL 9)",
+          "version": "2.6.20261214-2.el9ap",
+          "platform": "RHEL 9",
+          "branch": "2.6",
+          "cves": [
+            "CVE-2026-151697"
+          ],
+          "source_ids": [
+            "cve-2026-151697",
+            "rh-cve-2026-151697"
+          ]
+        },
+        {
+          "component": "python3.12-django-ansible-base (AAP 2.6 RHEL 9)",
+          "version": "2.6.20261214-1.el9ap",
+          "platform": "RHEL 9",
+          "branch": "2.6",
+          "cves": [
+            "CVE-2026-151697"
+          ],
+          "source_ids": [
+            "cve-2026-151697",
+            "rh-cve-2026-151697"
+          ]
+        },
+        {
+          "component": "gateway-rhel9 container (AAP 2.6 / 2.7)",
+          "version": "RHSA-2026:118847 / RHSA-2026:118860 / RHSA-2026:118913",
+          "platform": "Container",
+          "branch": "2.6 / 2.7",
+          "cves": [
+            "CVE-2026-151697"
+          ],
+          "source_ids": [
+            "cve-2026-151697",
+            "rh-cve-2026-151697"
+          ]
+        }
+      ],
+      "summary": "When an existing Red Hat Ansible Automation Platform deployment is upgraded in place to AAP 2.6 or 2.7, the gateway migration fails to record stable object identifiers for organization- and team-scoped role assignments (CVE-2026-151697, CVSS 8.8). Subsequent resource syncs match by ambiguous numeric keys, which can revoke legitimate access or grant unintended privileges when keys collide.",
+      "action": "Apply the Red Hat AAP 2.6 and 2.7 gateway errata (RHSA-2026:118847, RHSA-2026:118860, RHSA-2026:118913) and audit role assignments after in-place upgrades.",
+      "steps": [
+        "Install the patched automation-gateway / python3.12-django-ansible-base RPMs or updated AAP 2.6/2.7 gateway-rhel9 container images.",
+        "Review organization- and team-scoped role assignments on any deployment upgraded in place to AAP 2.6 or 2.7."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-151697"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151697",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "cve-2026-151697"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://access.redhat.com/security/cve/CVE-2026-151697",
+        "original_published_at": "2026-12-18T18:59:24Z",
+        "first_seen_at": "2026-12-19T20:25:08Z",
+        "detected_via": "bluesky"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-151697",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151697",
+          "label": "CVE-2026-151697: Red Hat AAP gateway role-assignment sync mismatch",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "rh-cve-2026-151697",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-151697",
+          "label": "Red Hat Security CVE-2026-151697",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qick-pyro4-pickle-rce-ch2c",
+      "product": "QICK (Quantum Instrumentation Control Kit)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "High (CVSS 8.8) unauthenticated pickle deserialization in QICK's optional Pyro4 control server allowing arbitrary code execution as root on RFSoC boards (GHSA-ch2c-r9xf-w5m8), published today with no fix released yet.",
+      "cves": [],
+      "affected": "QICK (pip package qick) versions <= 0.2.450 when the optional Pyro4 remote-control server is enabled.",
+      "fixes": [],
+      "summary": "QICK's optional Pyro4 remote-control server accepts unauthenticated connections configured with the pickle deserializer while running as root on RFSoC boards (GHSA-ch2c-r9xf-w5m8, CVSS 8.8). Any host that can reach the Pyro4 port can execute arbitrary code as root; no patched version is listed yet.",
+      "action": "Disable QICK's optional Pyro4 control server or restrict network access to the RFSoC control port to trusted hosts on an isolated lab network.",
+      "steps": [
+        "Firewall or VLAN-isolate RFSoC boards running QICK's Pyro4 server so untrusted hosts cannot reach the control port.",
+        "Monitor openquantumhardware/qick for a patched release replacing pickle or adding authentication."
+      ],
+      "gaps": "No CVE assigned and no patched release published yet; no in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-qick-ch2c"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/openquantumhardware/qick/security/advisories/GHSA-ch2c-r9xf-w5m8",
+        "original_published_at": "2026-12-19T01:40:22Z",
+        "first_seen_at": "2026-12-19T20:25:08Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "sources": [
+        {
+          "id": "ghsa-qick-ch2c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openquantumhardware/qick/security/advisories/GHSA-ch2c-r9xf-w5m8",
+          "label": "QICK Security Advisory GHSA-ch2c-r9xf-w5m8: Unauthenticated Pyro4 pickle RCE as root",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appcircle-git-clone-cmdi-85752",
+      "product": "Appcircle Git Clone Component",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.8) OS command injection in the Appcircle Git Clone CI component before 1.1.2 via crafted branch or tag names (CVE-2026-85752).",
+      "cves": [
+        "CVE-2026-85752"
+      ],
+      "affected": "appcircle-git-clone-component versions before 1.1.2.",
+      "fixes": [
+        {
+          "component": "appcircle-git-clone-component",
+          "version": "1.1.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-85752"
+          ],
+          "source_ids": [
+            "cve-2026-85752",
+            "ghsa-appcircle-85752"
+          ]
+        }
+      ],
+      "summary": "Appcircle Git Clone component versions before 1.1.2 interpolate AC_GIT_BRANCH, AC_GIT_TAG, and AC_GIT_COMMIT values into a shell command executed via Open3.popen3 (CVE-2026-85752, CVSS 8.8), allowing an attacker who controls a repository ref used by a triggered build to execute arbitrary OS commands on the CI runner.",
+      "action": "Update appcircle-git-clone-component to version 1.1.2 or later in your CI workflows.",
+      "steps": [
+        "Upgrade the Appcircle Git Clone workflow step to 1.1.2 or later.",
+        "Audit CI build triggers and runner secrets if untrusted branches or tags can trigger builds."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-85752"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-85752",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "GitHub Advisory",
+          "source_ids": [
+            "cve-2026-85752",
+            "ghsa-appcircle-85752"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/appcircleio/appcircle-git-clone-component/security/advisories/GHSA-3fhh-cg98-6xv9",
+        "original_published_at": "2026-12-18T18:47:55Z",
+        "first_seen_at": "2026-12-19T20:25:08Z",
+        "detected_via": "bluesky"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-85752",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-85752",
+          "label": "CVE-2026-85752: Appcircle Git Clone component OS command injection",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-appcircle-85752",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/appcircleio/appcircle-git-clone-component/security/advisories/GHSA-3fhh-cg98-6xv9",
+          "label": "Appcircle Security Advisory GHSA-3fhh-cg98-6xv9",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starlette-fastapi-newline-route-155940",
+      "product": "Starlette (and FastAPI)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Medium (CVSS 4.8) trailing-newline route-matching discrepancy in widely deployed Starlette/FastAPI apps that can bypass exact-path reverse-proxy or gateway access rules (CVE-2026-155940).",
+      "cves": [
+        "CVE-2026-155940"
+      ],
+      "affected": "Starlette 0.1.3 before 1.11.1 (including FastAPI applications running affected Starlette versions).",
+      "fixes": [
+        {
+          "component": "starlette",
+          "version": "1.11.1",
+          "platform": "Python",
+          "branch": null,
+          "cves": [
+            "CVE-2026-155940"
+          ],
+          "source_ids": [
+            "cve-2026-155940",
+            "ghsa-starlette-155940"
+          ]
+        }
+      ],
+      "summary": "Starlette's router matched request paths containing a trailing newline (%0A), dispatching paths such as /admin%0A to /admin (CVE-2026-155940, CVSS 4.8). Applications built on Starlette or FastAPI that rely on upstream reverse proxies, API gateways, or ingress rules to block exact paths can have those rules bypassed.",
+      "action": "Upgrade Starlette to 1.11.1 or later and enforce authorization directly on application endpoints rather than relying solely on upstream path blocks.",
+      "steps": [
+        "Upgrade the starlette Python package to 1.11.1 or later in Starlette and FastAPI deployments.",
+        "Verify that sensitive routes enforce authentication and authorization in application code as well as at the proxy layer."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155940"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155940",
+          "score": 4.8,
+          "version": "3.1",
+          "authority": "GitHub Advisory",
+          "source_ids": [
+            "cve-2026-155940",
+            "ghsa-starlette-155940"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-r9ph-x68w-rx5r",
+        "original_published_at": "2026-12-18T21:20:05Z",
+        "first_seen_at": "2026-12-19T20:25:08Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155940",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155940",
+          "label": "CVE-2026-155940: Starlette route matcher accepts trailing newline in request paths",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-starlette-155940",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Kludex/starlette/security/advisories/GHSA-r9ph-x68w-rx5r",
+          "label": "Starlette Security Advisory GHSA-r9ph-x68w-rx5r",
+          "checked_at": "2026-12-19T20:25:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
             "discovery"
           ]
         }
