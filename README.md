@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 8:24 AM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 10:28 AM PST.
 
 ### Early signals: not yet verified
 
@@ -26,6 +26,7 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 8:24 AM PST.
 - **[FreeRDP (client and freerdp-proxy)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-freerdp-3-34-0-156035-91978) — Act soon / Update:** Update FreeRDP clients and freerdp-proxy deployments to version 3.34.0 or later.
 - **[libexpat (XML parser library)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-libexpat-doprolog-oob-154165) — Act soon / Mitigate:** Disable external DTD / parameter entity parsing in applications using libexpat where possible, or backport upstream PR #1575 until the next libexpat release and OS distro packages ship.
 - **[Tenda AC6 Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-ac6-httpd-cmdi-153349) — Act soon / Mitigate:** Disable WAN/remote web administration on Tenda AC6 routers immediately, restrict management access to trusted LAN devices, and monitor Tenda for a firmware update (or replace the router if end-of-life).
+- **[Caido (web security auditing toolkit)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-caido-0-60-1-security-poc) — Act soon / Update:** Update Caido CLI and Desktop installations to version 0.60.1 or later.
 
 ### For app and server owners
 
@@ -70,6 +71,11 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 8:24 AM PST.
 - **[Slim-Psr7 and Slim 3 (PHP web framework)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-slim-psr7-1-9-0-slim-3-13-4) — Act soon / Update:** Update slim/psr7 to 1.9.0 or later and slim/slim 3.x applications to 3.13.4 or later via Composer.
 - **[libexpat (XML parser library)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-libexpat-doprolog-oob-154165) — Act soon / Mitigate:** Disable external DTD / parameter entity parsing in applications using libexpat where possible, or backport upstream PR #1575 until the next libexpat release and OS distro packages ship.
 - **[Tenda AC6 Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-ac6-httpd-cmdi-153349) — Act soon / Mitigate:** Disable WAN/remote web administration on Tenda AC6 routers immediately, restrict management access to trusted LAN devices, and monitor Tenda for a firmware update (or replace the router if end-of-life).
+- **[MIT krb5 (Kerberos 5)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-mit-krb5-kadmind-155441) — Act soon / Update:** Upgrade MIT krb5 1.22.4 deployments running kadmind to version 1.22.5 or apply the upstream fix commit.
+- **[Gitea (self-hosted Git platform)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-gitea-28-5-0-security) — Act soon / Update:** Upgrade Gitea instances to version 28.5.0 or later and rotate any credentials stored in Terraform state for public users or organizations.
+- **[Grokability Snipe-IT](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-snipe-it-remote-user-156125) — Act soon / Update:** Upgrade Snipe-IT to version 8.8.1 or later and verify that any reverse proxy strips untrusted remote-user headers.
+- **[ToolJet](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tooljet-ssrf-ipv6-156112) — Act soon / Update:** Upgrade ToolJet to version 4.0.6-LTS or later and block egress to internal services and cloud metadata endpoints.
+- **[BerriAI LiteLLM](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-litellm-gemini-ssrf-156181) — Act soon / Update:** Upgrade LiteLLM to 1.108.25, 1.112.2, 1.113.0rc2, or the latest patched branch releases (1.108.33, 1.112.9, 1.113.7, or 1.114.1, which also fix the Dec 18 critical advisories).
 
 <!-- END GENERATED EDITION -->
 

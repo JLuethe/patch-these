@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-19T16:24:14Z",
+  "updated_at": "2026-12-19T18:28:54Z",
   "corrections": [
     {
       "at": "2026-12-19T10:28:18Z",
@@ -62,6 +62,18 @@
         "slim-psr7-1-9-0-slim-3-13-4",
         "libexpat-doprolog-oob-154165",
         "tenda-ac6-httpd-cmdi-153349"
+      ]
+    },
+    {
+      "at": "2026-12-19T18:28:54Z",
+      "summary": "10 AM social scan: added 6 verified Act soon items (MIT krb5 1.22.4 kadmind invalid-pointer free CVE-2026-155441, Gitea 28.5.0 fixing 22 flaws including RCE CVE-2026-72504 and Terraform credential leak CVE-2026-78035, Snipe-IT Remote User auth bypass CVE-2026-156125, ToolJet IPv6 SSRF bypass CVE-2026-156112, LiteLLM Gemini agents SSRF CVE-2026-156181, and Caido v0.60.1 security release with reported PoC).",
+      "item_ids": [
+        "mit-krb5-kadmind-155441",
+        "gitea-28-5-0-security",
+        "snipe-it-remote-user-156125",
+        "tooljet-ssrf-ipv6-156112",
+        "litellm-gemini-ssrf-156181",
+        "caido-0-60-1-security-poc"
       ]
     }
   ],
@@ -3970,6 +3982,545 @@
             "priority_reason",
             "discovery",
             "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mit-krb5-kadmind-155441",
+      "product": "MIT krb5 (Kerberos 5)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.9) invalid-pointer free in kadmind during password-change requests in MIT krb5 1.22.4, published today and fixed in krb5 1.22.5.",
+      "cves": [
+        "CVE-2026-155441"
+      ],
+      "affected": "MIT krb5 1.22.4.",
+      "fixes": [
+        {
+          "component": "MIT krb5",
+          "version": "1.22.5",
+          "platform": null,
+          "branch": "1.22",
+          "cves": [
+            "CVE-2026-155441"
+          ],
+          "source_ids": [
+            "cve-2026-155441",
+            "mit-krb5-1-22-5"
+          ]
+        }
+      ],
+      "summary": "MIT krb5 1.22.4 contains a kadmind regression (CVE-2026-155441, CVSS 9.9) in which an authenticated attacker can cause kadmind to free an invalid pointer during a password-change request, risking service crash or memory corruption. MIT Kerberos fixed the issue in release 1.22.5.",
+      "action": "Upgrade MIT krb5 1.22.4 deployments running kadmind to version 1.22.5 or apply the upstream fix commit.",
+      "steps": [
+        "Check whether Kerberos KDC/admin servers run MIT krb5 1.22.4.",
+        "Upgrade MIT krb5 to version 1.22.5 (or apply upstream commit 7481bbaa) and restart kadmind."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155441"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155441",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-155441"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://web.mit.edu/kerberos/krb5-1.22/krb5-1.22.5.html",
+        "original_published_at": "2026-12-19T16:48:22Z",
+        "first_seen_at": "2026-12-19T18:28:54Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155441",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155441",
+          "label": "CVE-2026-155441: MIT krb5 1.22.4 kadmind invalid-pointer free",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mit-krb5-1-22-5",
+          "kind": "vendor_advisory",
+          "url": "https://web.mit.edu/kerberos/krb5-1.22/krb5-1.22.5.html",
+          "label": "MIT Kerberos 5 Release 1.22.5 announcement",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gitea-28-5-0-security",
+      "product": "Gitea (self-hosted Git platform)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Gitea 28.5.0 patches 22 security vulnerabilities including server-side RCE via git-hook overwrite (CVE-2026-72504), private repository exposure (CVE-2026-21390), and unauthenticated Terraform state credential leaks (CVE-2026-78035).",
+      "cves": [
+        "CVE-2026-72504",
+        "CVE-2026-21390",
+        "CVE-2026-78035",
+        "CVE-2026-154985"
+      ],
+      "affected": "Gitea before 28.5.0.",
+      "fixes": [
+        {
+          "component": "Gitea",
+          "version": "28.5.0",
+          "platform": null,
+          "branch": "28",
+          "cves": [
+            "CVE-2026-72504",
+            "CVE-2026-21390",
+            "CVE-2026-78035",
+            "CVE-2026-154985"
+          ],
+          "source_ids": [
+            "gitea-28-5-0-blog"
+          ]
+        }
+      ],
+      "summary": "Gitea 28.5.0 fixes 22 security vulnerabilities, led by an RCE flaw where host-less push-mirror LFS sync URLs follow symlinks to overwrite git hooks and execute commands as the Gitea system user (CVE-2026-72504), private repository exfiltration through host-less migration addresses (CVE-2026-21390), and unauthenticated download of Terraform state files containing credentials for public users and organizations (CVE-2026-78035).",
+      "action": "Upgrade Gitea instances to version 28.5.0 or later and rotate any credentials stored in Terraform state for public users or organizations.",
+      "steps": [
+        "Upgrade Gitea servers to version 28.5.0 or later.",
+        "Audit and rotate credentials stored in Terraform state backends associated with public users or organizations."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "gitea-28-5-0-blog"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://blog.gitea.com/release-of-28.5.0/",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-19T18:28:54Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "gitea-28-5-0-blog",
+          "kind": "vendor_advisory",
+          "url": "https://blog.gitea.com/release-of-28.5.0/",
+          "label": "Gitea Blog: Gitea 28.5.0 is released (22 security fixes)",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snipe-it-remote-user-156125",
+      "product": "Grokability Snipe-IT",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) pre-authentication account takeover via Remote User HTTP header spoofing in Snipe-IT before 8.8.1 (CVE-2026-156125), published today.",
+      "cves": [
+        "CVE-2026-156125"
+      ],
+      "affected": "Grokability Snipe-IT <= 8.8.0 (before 8.8.1) when login_remote_user_header_name is set to an HTTP_-prefixed header name.",
+      "fixes": [
+        {
+          "component": "Snipe-IT",
+          "version": "8.8.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156125"
+          ],
+          "source_ids": [
+            "cve-2026-156125",
+            "ghsa-snipe-it-156125"
+          ]
+        }
+      ],
+      "summary": "Grokability Snipe-IT before 8.8.1 contains an authentication bypass in LoginController::loginViaRemoteUser (CVE-2026-156125, CVSS 9.8). When login_remote_user_header_name is configured to an HTTP_-prefixed $_SERVER key, an unauthenticated attacker can spoof the corresponding HTTP header to sign in as any user.",
+      "action": "Upgrade Snipe-IT to version 8.8.1 or later and verify that any reverse proxy strips untrusted remote-user headers.",
+      "steps": [
+        "Upgrade Snipe-IT instances to version 8.8.1 or later.",
+        "Review remote-user authentication settings and confirm reverse proxies overwrite or strip client-supplied identity headers."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156125"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156125",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156125"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/grokability/snipe-it/security/advisories/GHSA-hr9m-63rg-9v85",
+        "original_published_at": "2026-12-19T15:21:00Z",
+        "first_seen_at": "2026-12-19T18:28:54Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156125",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156125",
+          "label": "CVE-2026-156125: Snipe-IT authentication bypass via Remote User header spoofing",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-snipe-it-156125",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/grokability/snipe-it/security/advisories/GHSA-hr9m-63rg-9v85",
+          "label": "GitHub Security Advisory GHSA-hr9m-63rg-9v85 (Snipe-IT)",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tooljet-ssrf-ipv6-156112",
+      "product": "ToolJet",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.3) SSRF denylist bypass via bracketed IPv6 literals in ToolJet before 4.0.6-LTS (CVE-2026-156112), reachable without login on public apps with client-resolved URLs, published today.",
+      "cves": [
+        "CVE-2026-156112"
+      ],
+      "affected": "ToolJet before 4.0.6-LTS.",
+      "fixes": [
+        {
+          "component": "ToolJet",
+          "version": "4.0.6-LTS",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156112"
+          ],
+          "source_ids": [
+            "cve-2026-156112",
+            "ghsa-tooljet-156112"
+          ]
+        }
+      ],
+      "summary": "ToolJet before 4.0.6-LTS contains an SSRF denylist bypass in validateUrlForSSRF (CVE-2026-156112, CVSS 9.3) that allows bracketed IPv6 literals such as loopback or IPv4-mapped cloud metadata addresses to bypass filtering. Data-source authors, or anonymous visitors on public apps with client-resolved URLs, can reach internal services and cloud metadata endpoints.",
+      "action": "Upgrade ToolJet to version 4.0.6-LTS or later and block egress to internal services and cloud metadata endpoints.",
+      "steps": [
+        "Upgrade ToolJet deployments to version 4.0.6-LTS or later.",
+        "Restrict outbound network access from ToolJet workers to internal networks and cloud metadata services (IMDSv2)."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156112"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156112",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156112"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-4r2r-4q39-r74r",
+        "original_published_at": "2026-12-19T15:21:13Z",
+        "first_seen_at": "2026-12-19T18:28:54Z",
+        "detected_via": "x:file_request"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156112",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156112",
+          "label": "CVE-2026-156112: ToolJet SSRF via bracketed IPv6 literals",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-tooljet-156112",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-4r2r-4q39-r74r",
+          "label": "GitHub Security Advisory GHSA-4r2r-4q39-r74r (ToolJet)",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "litellm-gemini-ssrf-156181",
+      "product": "BerriAI LiteLLM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.8) SSRF in LiteLLM Gemini managed agents /v1beta/agents routes allowing any valid API key holder to direct proxy requests to arbitrary hosts (CVE-2026-156181), published today.",
+      "cves": [
+        "CVE-2026-156181"
+      ],
+      "affected": "BerriAI LiteLLM 1.87.0 before 1.108.25, 1.109.0 before 1.112.2, and 1.113.0.dev1 before 1.113.0rc2.",
+      "fixes": [
+        {
+          "component": "LiteLLM",
+          "version": "1.108.25",
+          "platform": null,
+          "branch": "1.108",
+          "cves": [
+            "CVE-2026-156181"
+          ],
+          "source_ids": [
+            "cve-2026-156181",
+            "ghsa-litellm-156181"
+          ]
+        },
+        {
+          "component": "LiteLLM",
+          "version": "1.112.2",
+          "platform": null,
+          "branch": "1.112",
+          "cves": [
+            "CVE-2026-156181"
+          ],
+          "source_ids": [
+            "cve-2026-156181",
+            "ghsa-litellm-156181"
+          ]
+        },
+        {
+          "component": "LiteLLM",
+          "version": "1.113.0rc2",
+          "platform": null,
+          "branch": "1.113",
+          "cves": [
+            "CVE-2026-156181"
+          ],
+          "source_ids": [
+            "cve-2026-156181",
+            "ghsa-litellm-156181"
+          ]
+        }
+      ],
+      "summary": "BerriAI LiteLLM Gemini managed agents routes under /v1beta/agents fail to restrict caller-supplied provider endpoint fields (CVE-2026-156181, CVSS 8.8), allowing any valid API key holder to direct the LiteLLM proxy to send requests to arbitrary internal or external hosts.",
+      "action": "Upgrade LiteLLM to 1.108.25, 1.112.2, 1.113.0rc2, or the latest patched branch releases (1.108.33, 1.112.9, 1.113.7, or 1.114.1, which also fix the Dec 18 critical advisories).",
+      "steps": [
+        "Upgrade LiteLLM proxy deployments to a patched release (1.108.33+, 1.112.9+, 1.113.7+, or 1.114.1+ recommended to cover both this SSRF and the Dec 18 advisories).",
+        "Restrict outbound proxy egress so LiteLLM cannot reach internal services or cloud metadata endpoints."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156181"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156181",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156181"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+        "original_published_at": "2026-12-19T15:19:58Z",
+        "first_seen_at": "2026-12-19T18:28:54Z",
+        "detected_via": "x:file_request"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156181",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156181",
+          "label": "CVE-2026-156181: BerriAI LiteLLM SSRF via /v1beta/agents routes",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-litellm-156181",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+          "label": "GitHub Security Advisory GHSA-mr5r-2ffj-28wp (LiteLLM)",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caido-0-60-1-security-poc",
+      "product": "Caido (web security auditing toolkit)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Caido v0.60.1 shipped an 'Important security fix' with no public CVE or details yet; a researcher reported today that Caido emailed users about a critical vulnerability and that a web-hosted PoC was already produced.",
+      "cves": [],
+      "affected": "Caido CLI and Desktop before v0.60.1.",
+      "fixes": [
+        {
+          "component": "Caido",
+          "version": "0.60.1",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "caido-v0-60-1-release"
+          ]
+        }
+      ],
+      "summary": "Caido released v0.60.1 on Dec 14 with only an 'Important security fix, please update' changelog entry and no public CVE or technical advisory yet. On Dec 19, a security researcher reported that Caido emailed users warning of a critical vulnerability (not known to be exploited in the wild) and that a web-hosted PoC had already been built.",
+      "action": "Update Caido CLI and Desktop installations to version 0.60.1 or later.",
+      "steps": [
+        "Update Caido CLI and Desktop to v0.60.1 or later from the official GitHub releases page."
+      ],
+      "gaps": "No public CVE or official technical advisory has been published yet; the critical severity and PoC claims come from a researcher's social post and have not been independently verified.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "caido-v0-60-1-release"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/AlphaRingo/status/2134345785290412308",
+        "original_published_at": "2026-12-19T17:51:04Z",
+        "first_seen_at": "2026-12-19T18:28:54Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "sources": [
+        {
+          "id": "caido-v0-60-1-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/caido/caido/releases/tag/v0.60.1",
+          "label": "Caido v0.60.1 release notes ('Important security fix, please update')",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "caido-poc-x",
+          "kind": "social_report",
+          "url": "https://x.com/AlphaRingo/status/2134345785290412308",
+          "label": "Researcher report on X noting Caido 0.60.1 critical advisory email and PoC",
+          "checked_at": "2026-12-19T18:28:54Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "discovery"
           ]
         }
       ]
