@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 4:22 AM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 6:28 AM PST.
 
 ### Early signals: not yet verified
 
@@ -22,6 +22,7 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 4:22 AM PST.
 ### For everyone
 
 - **[Tenda HG9 and HG10 routers](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-hg9-hg10-155217) — Act now / Mitigate:** Block external WAN and untrusted LAN access to management and ATE factory service ports on Tenda HG9/HG10 devices immediately, isolate affected units, and contact Tenda or your ISP for updated firmware or replacement hardware.
+- **[TOTOLINK X6000R Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-totolink-x6000r-155294-155295) — Act soon / Mitigate:** Disable WAN/remote administration on TOTOLINK X6000R routers immediately, restrict management access to trusted LAN devices only, and monitor TOTOLINK for patched firmware.
 
 ### For app and server owners
 
@@ -49,6 +50,15 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 4:22 AM PST.
 - **[PublishPress Revisions WordPress plugin](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wordpress-publishpress-revisions-152498) — Act soon / Update:** Update PublishPress Revisions to version 4.4.2 or later.
 - **[Inductive Automation Ignition Gateway](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-inductive-automation-ignition-146833) — Act soon / Update:** Upgrade Ignition Gateway to version 8.3.11 or later, and ensure OT/SCADA database connections follow least-privilege permissions.
 - **[django-helpdesk](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-django-helpdesk-152128) — Act soon / Update:** Upgrade django-helpdesk to version 2.4.1 or later.
+- **[Acronis Backup plugin for cPanel &amp; WHM and Plesk extension](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-acronis-cpanel-plesk-155513-152080) — Act soon / Update:** Update the Acronis Backup plugin for cPanel &amp; WHM to build 1.9.3.1040 or later, and the Acronis Backup extension for Plesk to build 1.8.13.666 or later.
+- **[ellite Wallos (self-hosted subscription tracker)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wallos-sqlite-disclosure-156015) — Act soon / Update:** Upgrade Wallos to version 5.11.3 or later and verify that HTTP access to db/wallos.db is blocked.
+- **[ZITADEL (identity infrastructure)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-zitadel-project-takeover-155592-155594) — Act soon / Update:** Upgrade ZITADEL to version 4.22.1 or later (or at least 4.20.8 on the 4.20 line for CVE-2026-155594).
+- **[TOTOLINK X6000R Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-totolink-x6000r-155294-155295) — Act soon / Mitigate:** Disable WAN/remote administration on TOTOLINK X6000R routers immediately, restrict management access to trusted LAN devices only, and monitor TOTOLINK for patched firmware.
+- **[AWS aws-c-mqtt (MQTT5 client library)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-aws-c-mqtt-154223) — Act soon / Update:** Update aws-c-mqtt (and any AWS IoT Device SDKs bundling it) to version 1.1.2 or later.
+- **[Nerves nerves\_ssh (Elixir embedded SSH library)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-nerves-ssh-timing-154286) — Act soon / Update:** Upgrade nerves\_ssh to version 1.3.2 or later and prefer SSH public-key authentication over passwords on embedded Nerves devices.
+- **[XWiki Platform (VFS API)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-xwiki-vfs-xss-154029) — Act soon / Update:** Upgrade XWiki Platform to version 16.10.18 (16.10 LTS) or 17.10.9 or later.
+- **[Eclipse Grizzly (Java NIO/HTTP2 framework)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-eclipse-grizzly-http2-dos-77712) — Act soon / Update:** Upgrade Eclipse Grizzly to version 4.1.0 (4.x) or 5.0.3 (5.x) or later.
+- **[WordPress Media Sweep – WordPress Media Cleaner plugin](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wordpress-media-sweep-152352) — Act soon / Update:** Update the Media Sweep WordPress plugin to version 1.4.1 or later.
 
 <!-- END GENERATED EDITION -->
 
