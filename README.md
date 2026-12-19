@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 6:24 PM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 9:13 PM PST.
 
 ### Early signals: not yet verified
 
@@ -24,6 +24,7 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 6:24 PM PST.
 
 ### For everyone
 
+- **[DCN DCME-720 gateways and Tenda AC18 routers (VShell campaign)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-fortiguard-vshell-dcn-tenda) — Act now / Mitigate:** Remove DCN DCME-720 and Tenda AC18 management interfaces from internet exposure, check for unauthorized boot persistence or unexpected binaries, and replace unsupported or unpatched edge hardware.
 - **[Netis Systems MW5360 Router](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-netis-mw5360-144285) — Act soon / Mitigate:** Disable WAN/internet exposure of the MW5360 web management interface immediately, isolate affected routers behind a trusted firewall or management VLAN, and plan replacement with a supported router if vendor firmware is not provided.
 - **[JetBrains PyCharm and IntelliJ Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-jetbrains-pycharm-intellij-dec18) — Act soon / Update:** Update JetBrains PyCharm and IntelliJ-based IDEs to 2026.3.2 (or the patched PyCharm maintenance branch: 2026.2.7, 2026.1.5.3, 2025.3.6.4, or 2025.2.6.5) via JetBrains Toolbox or IDE updates.
 - **[Google ChromeOS / ChromeOS Flex](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-chromeos) — Act soon / Update:** Update ChromeOS and ChromeOS Flex devices on the Stable channel to OS version 16868.42.0 (Browser version 158.0.8127.138) or later via Settings &gt; About ChromeOS &gt; Check for updates, then restart to apply.
@@ -36,6 +37,7 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 6:24 PM PST.
 - **[Acronis Backup plugin for cPanel &amp; WHM](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-acronis-backup-cpanel-plugin) — Act now / Update:** Update Acronis Backup plugin for cPanel &amp; WHM on Linux to build 1.9.3.1039 (1.9.3 HF5) or later immediately, in line with vendor instructions and CISA BOD 26-04 (federal deadline January 1, 2027).
 - **[Gravity Forms (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-gravity-forms) — Act now / Update:** Update Gravity Forms to version 3.1.0.3 or later immediately (or the latest 3.2.x release), and audit server logs for unauthorized file downloads.
 - **[HPE Integrated Lights-Out (iLO 5, 6, 7)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-hpe-ilo-155706) — Act now / Update:** Update HPE iLO firmware to iLO 7 v1.27 or later, iLO 6 v1.79 or later, or iLO 5 v3.22 or later, and ensure iLO management interfaces and IPMI-over-LAN remain restricted to isolated management networks.
+- **[DCN DCME-720 gateways and Tenda AC18 routers (VShell campaign)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-fortiguard-vshell-dcn-tenda) — Act now / Mitigate:** Remove DCN DCME-720 and Tenda AC18 management interfaces from internet exposure, check for unauthorized boot persistence or unexpected binaries, and replace unsupported or unpatched edge hardware.
 - **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-xwiki-platform-children-rce-152762) — Act soon / Update:** Upgrade XWiki Platform to 18.4.1, 17.10.9 or 16.10.18, or apply the upstream patch commit if you cannot upgrade right away.
 - **[Istio service mesh (istiod, ztunnel)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-istio) — Act soon / Update:** Upgrade Istio to 1.32.2, 1.31.6 or 1.30.10.
 - **[AWS SageMaker Python SDK (sagemaker)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-aws-sagemaker-python-sdk-149929) — Act soon / Update:** Upgrade the sagemaker Python package to 3.22.1 or later, and confirm that your AWS account owns the default SageMaker S3 bucket in every region you use.
@@ -88,6 +90,10 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 6:24 PM PST.
 - **[Kata Containers (Dragonball)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-kata-containers-dragonball-93417) — Act soon / Update:** Upgrade Kata Containers deployments using the Dragonball hypervisor to version 4.0.0 or later.
 - **[WPO365 (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-wpo365-login-144039) — Act soon / Update:** Update the WPO365 (wpo365-login) WordPress plugin to version 46.0 or later and review WordPress administrator accounts.
 - **[Social Icons Widget &amp; Block by WPZOOM (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-wpzoom-social-icons-150834) — Act soon / Update:** Update the Social Icons Widget &amp; Block by WPZOOM WordPress plugin to version 5.0.6 or later.
+- **[RackTables (data center asset management)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-racktables-74910) — Act soon / Update:** Upgrade RackTables immediately to version 0.22.1, restrict network access to the RackTables web interface, and verify secret.php and server logs for unexpected modifications.
+- **[LinkPi ENC1 / ENC1v2 / ENC1v3 video encoders](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-linkpi-enc1-155911-155912) — Act soon / Mitigate:** Isolate LinkPi ENC1 web management interfaces on a restricted management VLAN with no internet exposure, disable unnecessary services, rotate configured streaming credentials if previously exposed, and watch LinkPi for a patched firmware build.
+- **[Church Admin (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-wordpress-church-admin-150849) — Act soon / Update:** Update the Church Admin WordPress plugin to version 5.1.17 or later.
+- **[Woostify Pro (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-wordpress-woostify-pro-152597) — Act soon / Update:** Update the Woostify Pro WordPress plugin to version 1.9.6 or later.
 - **[phpxmlrpc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-phpxmlrpc-155645) — Monitor / Update:** Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.
 
 <!-- END GENERATED EDITION -->
