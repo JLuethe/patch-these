@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-19T14:28:21Z",
+  "updated_at": "2026-12-19T16:24:14Z",
   "corrections": [
     {
       "at": "2026-12-19T10:28:18Z",
@@ -48,6 +48,20 @@
         "xwiki-vfs-xss-154029",
         "eclipse-grizzly-http2-dos-77712",
         "wordpress-media-sweep-152352"
+      ]
+    },
+    {
+      "at": "2026-12-19T16:24:14Z",
+      "summary": "8 AM social scan: added 8 verified Act soon items (Xen Orchestra/XOA CVE-2026-91974/91976/91975 unauthenticated RCE and LDAP auth bypass, N-able ProSpamFilter cPanel/DirectAdmin LPE CVE-2026-156209/156210, XWiki AttachmentSelector Critical RCE CVE-2026-154961, FreeRDP 3.34.0 proxy UAF and client heap overflows CVE-2026-156035/91978/156039, WWBN AVideo 29.11.0 credential exposure CVE-2026-156045, Slim-Psr7 1.9.0 & Slim 3.13.4 security fixes, libexpat doProlog heap OOB write CVE-2026-154165, and Tenda AC6 Critical command injection CVE-2026-153349).",
+      "item_ids": [
+        "xen-orchestra-91974-91976-91975",
+        "nable-prospamfilter-156209-156210",
+        "xwiki-attachmentselector-rce-154961",
+        "freerdp-3-34-0-156035-91978",
+        "wwbn-avideo-29-11-0-156045",
+        "slim-psr7-1-9-0-slim-3-13-4",
+        "libexpat-doprolog-oob-154165",
+        "tenda-ac6-httpd-cmdi-153349"
       ]
     }
   ],
@@ -175,7 +189,7 @@
           "id": "piskuit-researcher-blog",
           "kind": "researcher_report",
           "url": "https://subjective.work/blog/piskuit/en.html",
-          "label": "Mohammed al-Ramadany: PiSKuit \u2014 WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
+          "label": "Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
           "checked_at": "2026-12-19T08:27:10Z",
           "supports": [
             "summary",
@@ -200,7 +214,7 @@
     },
     {
       "id": "wordpress-pods-3-3-9-3",
-      "product": "WordPress Pods \u2013 Custom Content Types and Fields plugin",
+      "product": "WordPress Pods – Custom Content Types and Fields plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -209,10 +223,10 @@
       "fix_status": "available",
       "priority_reason": "Critical CVSS 9.8 unauthenticated SQL injection (WPSEC-2026-5770) in Pods <= 3.3.9.2, installed on 100,000+ WordPress sites, with security release 3.3.9.3 and 2.7+ backports available.",
       "cves": [],
-      "affected": "Pods \u2013 Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
+      "affected": "Pods – Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
       "fixes": [
         {
-          "component": "Pods \u2013 Custom Content Types and Fields",
+          "component": "Pods – Custom Content Types and Fields",
           "version": "3.3.9.3",
           "platform": "WordPress",
           "branch": "3.3",
@@ -288,7 +302,7 @@
       "cves": [
         "CVE-2026-149818"
       ],
-      "affected": "grpcio Python package 1.84.0\u20131.84.4, 1.85.0\u20131.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
+      "affected": "grpcio Python package 1.84.0–1.84.4, 1.85.0–1.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
       "fixes": [
         {
           "component": "grpcio",
@@ -821,7 +835,7 @@
         "CVE-2026-146805",
         "CVE-2026-146801"
       ],
-      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5\u20132.7.3) and TZ Portfolio 4.0.0\u20134.1.2 on Joomla sites.",
+      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5–2.7.3) and TZ Portfolio 4.0.0–4.1.2 on Joomla sites.",
       "fixes": [
         {
           "component": "TZ Portfolio+",
@@ -925,7 +939,7 @@
           ]
         }
       ],
-      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value\u2014such as from a parsed request body\u2014AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
+      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value—such as from a parsed request body—AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
       "action": "Upgrade laminas/laminas-db to version 2.22.2 via Composer and validate that application code rejects unexpected array values before passing user input to insert or update calls.",
       "steps": [
         "Upgrade laminas/laminas-db to 2.22.2 (composer update laminas/laminas-db) across PHP applications.",
@@ -1159,7 +1173,7 @@
       "cves": [
         "CVE-2026-128888"
       ],
-      "affected": "IBM Netezza Appliance CallHome 1.0.0.0\u20131.0.2.7, NPS 11.3.0.2-IF2\u201311.3.1.5, Cyclops 11.3.0.2-IF2\u201311.3.1.5, and Platform 1.0.0.0\u20131.0.2.0 SP04.",
+      "affected": "IBM Netezza Appliance CallHome 1.0.0.0–1.0.2.7, NPS 11.3.0.2-IF2–11.3.1.5, Cyclops 11.3.0.2-IF2–11.3.1.5, and Platform 1.0.0.0–1.0.2.0 SP04.",
       "fixes": [],
       "summary": "IBM disclosed CVE-2026-128888 (CVSS 3.1 8.8 High) in IBM Security Bulletin 7301139 on December 18, 2026. Incorrect default permissions in IBM Netezza Appliance CallHome, NPS, Cyclops, and Platform software allow a local attacker to gain elevated privileges due to improper access control.",
       "action": "Review IBM Security Bulletin 7301139 and apply the vendor's recommended patches or permission remediations across affected Netezza Appliance components.",
@@ -2898,7 +2912,7 @@
       "summary": "In Eclipse Grizzly before 4.1.0 and 5.0.0 through <5.0.3, repeated HTTP/2 requests trigger frequent HTTP 431 errors and a denial-of-service condition due to a truncated flag not being reset. Fixed in 4.1.0 and 5.0.3.",
       "action": "Upgrade Eclipse Grizzly to version 4.1.0 (4.x) or 5.0.3 (5.x) or later.",
       "steps": [
-        "Check Java services and GlassFish deployments for Eclipse Grizzly < 4.1.0 or 5.0.0\u20135.0.2.",
+        "Check Java services and GlassFish deployments for Eclipse Grizzly < 4.1.0 or 5.0.0–5.0.2.",
         "Upgrade to Grizzly 4.1.0+ or 5.0.3+ and redeploy."
       ],
       "gaps": "No in-the-wild exploitation reported.",
@@ -2960,7 +2974,7 @@
     },
     {
       "id": "wordpress-media-sweep-152352",
-      "product": "WordPress Media Sweep \u2013 WordPress Media Cleaner plugin",
+      "product": "WordPress Media Sweep – WordPress Media Cleaner plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -2971,7 +2985,7 @@
       "cves": [
         "CVE-2026-152352"
       ],
-      "affected": "WordPress Media Sweep \u2013 WordPress Media Cleaner plugin versions before 1.4.1.",
+      "affected": "WordPress Media Sweep – WordPress Media Cleaner plugin versions before 1.4.1.",
       "fixes": [
         {
           "component": "media-sweep WordPress plugin",
@@ -2987,7 +3001,7 @@
           ]
         }
       ],
-      "summary": "The WPCreatix Media Sweep \u2013 WordPress Media Cleaner plugin before 1.4.1 is vulnerable to High-severity Cross-Site Request Forgery (CVE-2026-152352, CVSS 8.8). Fixed in version 1.4.1.",
+      "summary": "The WPCreatix Media Sweep – WordPress Media Cleaner plugin before 1.4.1 is vulnerable to High-severity Cross-Site Request Forgery (CVE-2026-152352, CVSS 8.8). Fixed in version 1.4.1.",
       "action": "Update the Media Sweep WordPress plugin to version 1.4.1 or later.",
       "steps": [
         "Open WordPress Plugins and check the Media Sweep plugin version.",
@@ -3046,6 +3060,916 @@
           "supports": [
             "fixes",
             "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xen-orchestra-91974-91976-91975",
+      "product": "Xen Orchestra and Xen Orchestra Appliance (XOA)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three Critical/High flaws published today in Xen Orchestra hypervisor management: unauthenticated RCE via /api/updater WebSocket (CVE-2026-91974, CVSS 9.3), LDAP authentication bypass via null password (CVE-2026-91976, CVSS 9.2), and cleartext xoa SSH password exposure in XenStore (CVE-2026-91975, CVSS 8.7).",
+      "cves": [
+        "CVE-2026-91974",
+        "CVE-2026-91976",
+        "CVE-2026-91975"
+      ],
+      "affected": "Xen Orchestra Appliance xoa-updater before 0.53.0 (CVE-2026-91974, CVE-2026-91975); Xen Orchestra xo-server-auth-ldap before 0.10.14 (CVE-2026-91976).",
+      "fixes": [
+        {
+          "component": "xoa-updater (Xen Orchestra Appliance)",
+          "version": "0.53.0",
+          "platform": "Xen Orchestra Appliance",
+          "branch": null,
+          "cves": [
+            "CVE-2026-91974",
+            "CVE-2026-91975"
+          ],
+          "source_ids": [
+            "cve-2026-91974",
+            "cve-2026-91975",
+            "ghsa-xoa-updater-rce",
+            "ghsa-xoa-xenstore"
+          ]
+        },
+        {
+          "component": "xo-server-auth-ldap",
+          "version": "0.10.14",
+          "platform": "Xen Orchestra",
+          "branch": null,
+          "cves": [
+            "CVE-2026-91976"
+          ],
+          "source_ids": [
+            "cve-2026-91976",
+            "ghsa-xo-ldap-bypass"
+          ]
+        }
+      ],
+      "summary": "Vates disclosed three severe vulnerabilities in Xen Orchestra and Xen Orchestra Appliance: xoa-updater before 0.53.0 allows unauthenticated remote code execution through the /api/updater WebSocket endpoint (CVE-2026-91974) and stores the xoa SSH password in cleartext in XenStore (CVE-2026-91975); xo-server-auth-ldap before 0.10.14 allows remote attackers to bypass LDAP authentication for any known username by passing a null password (CVE-2026-91976).",
+      "action": "Update Xen Orchestra Appliance xoa-updater to 0.53.0 or later, update xo-server-auth-ldap to 0.10.14 or later, and rotate the xoa SSH password after patching.",
+      "steps": [
+        "Upgrade Xen Orchestra Appliance so xoa-updater is at least 0.53.0 and xo-server-auth-ldap is at least 0.10.14.",
+        "Rotate the xoa SSH password and restrict Xen Orchestra management interfaces to trusted administrative networks."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-91974",
+          "cve-2026-91976",
+          "cve-2026-91975"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-91974",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-91974"
+          ]
+        },
+        {
+          "cve": "CVE-2026-91976",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-91976"
+          ]
+        },
+        {
+          "cve": "CVE-2026-91975",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-91975"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch",
+        "original_published_at": "2026-12-19T15:22:58Z",
+        "first_seen_at": "2026-12-19T16:24:14Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-91974",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-91974",
+          "label": "CVE-2026-91974: Xen Orchestra Appliance xoa-updater unauthenticated WebSocket RCE",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-91976",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-91976",
+          "label": "CVE-2026-91976: Xen Orchestra xo-server-auth-ldap LDAP authentication bypass",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-91975",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-91975",
+          "label": "CVE-2026-91975: Xen Orchestra Appliance cleartext xoa SSH password in XenStore",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-xoa-updater-rce",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch",
+          "label": "GitHub Security Advisory GHSA-49m6-wr7w-2vch (xoa-updater RCE)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        },
+        {
+          "id": "ghsa-xo-ldap-bypass",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-639q-f4mp-w69f",
+          "label": "GitHub Security Advisory GHSA-639q-f4mp-w69f (xo-server-auth-ldap auth bypass)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "ghsa-xoa-xenstore",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2rm4-7pjj-q4gq",
+          "label": "GitHub Security Advisory GHSA-2rm4-7pjj-q4gq (xoa-updater XenStore password exposure)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nable-prospamfilter-156209-156210",
+      "product": "N-able ProSpamFilter add-on for cPanel and DirectAdmin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two CVSS 8.5 High local privilege escalation flaws published today in N-able ProSpamFilter add-ons for cPanel and DirectAdmin allowing local users to obtain root-level access to add-on credentials.",
+      "cves": [
+        "CVE-2026-156209",
+        "CVE-2026-156210"
+      ],
+      "affected": "N-able ProSpamFilter add-on for cPanel before v3.0.1797600620 (CVE-2026-156209); N-able ProSpamFilter add-on for DirectAdmin before 4.0.1797661647 (CVE-2026-156210).",
+      "fixes": [
+        {
+          "component": "N-able ProSpamFilter add-on for cPanel",
+          "version": "v3.0.1797600620",
+          "platform": "Linux / cPanel",
+          "branch": "3.0",
+          "cves": [
+            "CVE-2026-156209"
+          ],
+          "source_ids": [
+            "cve-2026-156209",
+            "nable-adv-cpanel"
+          ]
+        },
+        {
+          "component": "N-able ProSpamFilter add-on for DirectAdmin",
+          "version": "4.0.1797661647",
+          "platform": "Linux / DirectAdmin",
+          "branch": "4.0",
+          "cves": [
+            "CVE-2026-156210"
+          ],
+          "source_ids": [
+            "cve-2026-156210",
+            "nable-adv-directadmin"
+          ]
+        }
+      ],
+      "summary": "N-able patched local privilege escalation vulnerabilities in its ProSpamFilter hosting control-panel add-ons for cPanel (CVE-2026-156209) and DirectAdmin (CVE-2026-156210). Neither add-on reliably verifies the calling process of a privileged helper binary, allowing a local user with shell/command execution to obtain root-level access to the add-on's credentials.",
+      "action": "Update the N-able ProSpamFilter cPanel add-on to v3.0.1797600620 or later and the DirectAdmin add-on to 4.0.1797661647 or later.",
+      "steps": [
+        "Check installed N-able ProSpamFilter add-on versions on shared cPanel and DirectAdmin servers.",
+        "Upgrade to v3.0.1797600620+ (cPanel) or 4.0.1797661647+ (DirectAdmin) and rotate ProSpamFilter API/admin credentials if untrusted local users have server access."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156209",
+          "cve-2026-156210"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156209",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "N-able",
+          "source_ids": [
+            "cve-2026-156209"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156210",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "N-able",
+          "source_ids": [
+            "cve-2026-156210"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://me.n-able.com/s/security-advisory/aArVy0000002wcbKAA",
+        "original_published_at": "2026-12-19T15:46:44Z",
+        "first_seen_at": "2026-12-19T16:24:14Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156209",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156209",
+          "label": "CVE-2026-156209: N-able ProSpamFilter add-on for cPanel LPE",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156210",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156210",
+          "label": "CVE-2026-156210: N-able ProSpamFilter add-on for DirectAdmin LPE",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nable-adv-cpanel",
+          "kind": "vendor_advisory",
+          "url": "https://me.n-able.com/s/security-advisory/aArVy0000002wcbKAA",
+          "label": "N-able Security Advisory (ProSpamFilter for cPanel)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        },
+        {
+          "id": "nable-adv-directadmin",
+          "kind": "vendor_advisory",
+          "url": "https://me.n-able.com/s/security-advisory/aArVy0000002weDKAQ",
+          "label": "N-able Security Advisory (ProSpamFilter for DirectAdmin)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xwiki-attachmentselector-rce-154961",
+      "product": "XWiki Platform (Attachment Application)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 4.0 9.3 Critical remote code execution in bundled XWiki AttachmentSelector page exploitable by any user with view rights, including unauthenticated guests on public wikis.",
+      "cves": [
+        "CVE-2026-154961"
+      ],
+      "affected": "XWiki Platform 6.4-milestone-1 before 16.10.18, 17.0.0-rc-1 before 17.10.9, and 18.0.0-rc-1 before 18.4.0 (affects all XWiki Standard instances).",
+      "fixes": [
+        {
+          "component": "XWiki Platform",
+          "version": "16.10.18",
+          "platform": null,
+          "branch": "16.10",
+          "cves": [
+            "CVE-2026-154961"
+          ],
+          "source_ids": [
+            "cve-2026-154961",
+            "ghsa-xwiki-rce"
+          ]
+        },
+        {
+          "component": "XWiki Platform",
+          "version": "17.10.9",
+          "platform": null,
+          "branch": "17.10",
+          "cves": [
+            "CVE-2026-154961"
+          ],
+          "source_ids": [
+            "cve-2026-154961",
+            "ghsa-xwiki-rce"
+          ]
+        },
+        {
+          "component": "XWiki Platform",
+          "version": "18.4.0",
+          "platform": null,
+          "branch": "18.4",
+          "cves": [
+            "CVE-2026-154961"
+          ],
+          "source_ids": [
+            "cve-2026-154961",
+            "ghsa-xwiki-rce"
+          ]
+        }
+      ],
+      "summary": "XWiki Platform contains a Critical remote code execution vulnerability (CVE-2026-154961, CVSS 4.0 9.3) in the bundled AttachmentSelector page of the Attachment Application. Because Attachment Application ships with XWiki Standard, every default instance is affected, and any user with view rights—including anonymous guests on public wikis—can execute arbitrary code.",
+      "action": "Upgrade XWiki Platform to 16.10.18, 17.10.9, or 18.4.0 (or later) immediately.",
+      "steps": [
+        "Identify all XWiki Standard / Platform instances and check their version.",
+        "Upgrade to 16.10.18, 17.10.9, or 18.4.0+, prioritizing internet-facing wikis where guests have view access."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-154961"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154961",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "GitHub_M",
+          "source_ids": [
+            "cve-2026-154961"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-5h3w-2vfr-q9vr",
+        "original_published_at": "2026-12-17T10:56:38Z",
+        "first_seen_at": "2026-12-19T16:24:14Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-154961",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154961",
+          "label": "CVE-2026-154961: XWiki Platform AttachmentSelector RCE",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-xwiki-rce",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-5h3w-2vfr-q9vr",
+          "label": "GitHub Security Advisory GHSA-5h3w-2vfr-q9vr (XWiki RCE)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freerdp-3-34-0-156035-91978",
+      "product": "FreeRDP (client and freerdp-proxy)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Multiple memory-corruption vulnerabilities published today in FreeRDP before 3.34.0, including a CVSS 8.2 heap use-after-free race in freerdp-proxy (CVE-2026-156035) and client heap overflows/OOB writes (CVE-2026-91978, CVE-2026-156039).",
+      "cves": [
+        "CVE-2026-156035",
+        "CVE-2026-91978",
+        "CVE-2026-156039"
+      ],
+      "affected": "FreeRDP before 3.34.0 (CVE-2026-156035); FreeRDP 3.0.0 before 3.34.0 (CVE-2026-91978); FreeRDP 3.31.1 before 3.34.0 (CVE-2026-156039).",
+      "fixes": [
+        {
+          "component": "FreeRDP",
+          "version": "3.34.0",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-156035",
+            "CVE-2026-91978",
+            "CVE-2026-156039"
+          ],
+          "source_ids": [
+            "cve-2026-156035",
+            "cve-2026-91978",
+            "cve-2026-156039",
+            "ghsa-freerdp-proxy-uaf"
+          ]
+        }
+      ],
+      "summary": "FreeRDP 3.34.0 patches multiple memory-corruption flaws disclosed today across the RDP proxy and client: a heap use-after-free race condition in freerdp-proxy's RDPDR channel handling (CVE-2026-156035, CVSS 8.2), a heap-based buffer overflow in the IMA ADPCM microphone encoder (CVE-2026-91978), and a heap out-of-bounds write in TSMF video playback (CVE-2026-156039), alongside additional DoS and UAF fixes.",
+      "action": "Update FreeRDP clients and freerdp-proxy deployments to version 3.34.0 or later.",
+      "steps": [
+        "Upgrade freerdp-proxy servers and desktop FreeRDP clients to 3.34.0 or apply distro security packages once available."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156035",
+          "cve-2026-91978",
+          "cve-2026-156039"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156035",
+          "score": 8.2,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156035"
+          ]
+        },
+        {
+          "cve": "CVE-2026-91978",
+          "score": 6,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-91978"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156039",
+          "score": 6,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156039"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-cgj9-v847-mprc",
+        "original_published_at": "2026-12-19T15:22:38Z",
+        "first_seen_at": "2026-12-19T16:24:14Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156035",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156035",
+          "label": "CVE-2026-156035: FreeRDP freerdp-proxy RDPDR heap UAF race",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-91978",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-91978",
+          "label": "CVE-2026-91978: FreeRDP IMA ADPCM encoder heap buffer overflow",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156039",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156039",
+          "label": "CVE-2026-156039: FreeRDP TSMF video playback heap OOB write",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-freerdp-proxy-uaf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-cgj9-v847-mprc",
+          "label": "GitHub Security Advisory GHSA-cgj9-v847-mprc (FreeRDP proxy UAF)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wwbn-avideo-29-11-0-156045",
+      "product": "WWBN AVideo (self-hosted video platform)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated admin account takeover via YPTSocket presence broadcast exposing logged-in users' _user_hash_ credentials (CVE-2026-156045), published today alongside 15 additional authorization, XSS, and CSRF fixes in AVideo 29.11.0.",
+      "cves": [
+        "CVE-2026-156045"
+      ],
+      "affected": "WWBN AVideo before 29.11.0.",
+      "fixes": [
+        {
+          "component": "WWBN AVideo",
+          "version": "29.11.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156045"
+          ],
+          "source_ids": [
+            "cve-2026-156045",
+            "ghsa-avideo-cred"
+          ]
+        }
+      ],
+      "summary": "WWBN AVideo before 29.11.0 exposes logged-in users' full page URLs including _user_hash_ login tokens to anonymous socket clients through the YPTSocket users_id_online broadcast (CVE-2026-156045, CVSS 7.6), enabling attackers to replay harvested tokens and sign in as any user, including administrators. AVideo 29.11.0 also patches 15 sibling authorization, information disclosure, XSS, and CSRF flaws.",
+      "action": "Upgrade WWBN AVideo to version 29.11.0 or later and invalidate active user sessions.",
+      "steps": [
+        "Upgrade WWBN AVideo instances to 29.11.0 or later.",
+        "Invalidate active sessions and rotate administrator credentials after upgrading."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156045"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156045",
+          "score": 7.6,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156045"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/WWBN/AVideo/security/advisories/GHSA-8372-493j-w5px",
+        "original_published_at": "2026-12-19T15:22:27Z",
+        "first_seen_at": "2026-12-19T16:24:14Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156045",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156045",
+          "label": "CVE-2026-156045: WWBN AVideo YPTSocket credential exposure",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-avideo-cred",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/WWBN/AVideo/security/advisories/GHSA-8372-493j-w5px",
+          "label": "GitHub Security Advisory GHSA-8372-493j-w5px (AVideo credential exposure)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slim-psr7-1-9-0-slim-3-13-4",
+      "product": "Slim-Psr7 and Slim 3 (PHP web framework)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three newly published GitHub Security Advisories fixed today in Slim-Psr7 1.9.0 and Slim 3.13.4: reverse-proxy header spoofing (GHSA-wpq2-j7jw-g9rq), cross-response header leakage in withAddedHeader() (GHSA-qjg3-3jm7-c72h), and cookie attribute injection (GHSA-4527-qqg9-hmh2).",
+      "cves": [],
+      "affected": "slim/psr7 before 1.9.0 (all three advisories); slim/slim 3.x before 3.13.4 (cookie attribute injection, GHSA-4527-qqg9-hmh2).",
+      "fixes": [
+        {
+          "component": "slim/psr7",
+          "version": "1.9.0",
+          "platform": "PHP / Composer",
+          "branch": "1.x",
+          "cves": [],
+          "source_ids": [
+            "slim-psr7-release-1-9-0",
+            "ghsa-slim-header-spoof"
+          ]
+        },
+        {
+          "component": "slim/slim",
+          "version": "3.13.4",
+          "platform": "PHP / Composer",
+          "branch": "3.x",
+          "cves": [],
+          "source_ids": [
+            "slim-release-3-13-4"
+          ]
+        }
+      ],
+      "summary": "Slim Framework maintainers released Slim-Psr7 1.9.0 and Slim 3.13.4 to patch three security vulnerabilities without assigned CVEs yet: CGI-style header normalization enabling header spoofing behind reverse proxies (GHSA-wpq2-j7jw-g9rq), withAddedHeader() mutating headers on the original request/response and leaking header values between responses (GHSA-qjg3-3jm7-c72h), and cookie attribute injection via semicolons or control characters in cookie domains and paths (GHSA-4527-qqg9-hmh2).",
+      "action": "Update slim/psr7 to 1.9.0 or later and slim/slim 3.x applications to 3.13.4 or later via Composer.",
+      "steps": [
+        "Run composer update slim/psr7 (to 1.9.0+) and/or slim/slim (to 3.13.4+ for Slim 3 apps) and redeploy."
+      ],
+      "gaps": "No CVE IDs assigned yet; no in-the-wild exploitation confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "slim-psr7-release-1-9-0"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/slimphp/Slim-Psr7/releases/tag/1.9.0",
+        "original_published_at": "2026-12-19T15:04:14Z",
+        "first_seen_at": "2026-12-19T16:24:14Z",
+        "detected_via": "bluesky:no_cve"
+      },
+      "sources": [
+        {
+          "id": "slim-psr7-release-1-9-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/slimphp/Slim-Psr7/releases/tag/1.9.0",
+          "label": "Slim-Psr7 1.9.0 release notes (GHSA-wpq2-j7jw-g9rq, GHSA-qjg3-3jm7-c72h, GHSA-4527-qqg9-hmh2)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "discovery",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "slim-release-3-13-4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/slimphp/Slim/releases/tag/3.13.4",
+          "label": "Slim 3.13.4 release notes (GHSA-4527-qqg9-hmh2)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "ghsa-slim-header-spoof",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/slimphp/Slim-Psr7/security/advisories/GHSA-wpq2-j7jw-g9rq",
+          "label": "GitHub Security Advisory GHSA-wpq2-j7jw-g9rq (Slim-Psr7 header spoofing)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libexpat-doprolog-oob-154165",
+      "product": "libexpat (XML parser library)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVSS 4.0 8.8 High out-of-bounds heap write in widely used libexpat XML parser (through 2.11.0); upstream fix is merged in PR #1575 but no tagged release past 2.11.0 is out yet.",
+      "cves": [
+        "CVE-2026-154165"
+      ],
+      "affected": "libexpat through 2.11.0 (latest tagged release R_2_11_0).",
+      "fixes": [],
+      "summary": "libexpat through 2.11.0 contains an out-of-bounds heap write vulnerability in doProlog() (lib/xmlparse.c, CVE-2026-154165, CVSS 4.0 8.8) because external entity subparsers share the parent parser's element declaration scaffold state. Crafted XML documents with external DTDs and parameter entities can underflow scaffLevel and corrupt heap memory. A fix was merged upstream in PR #1575, but no new release beyond 2.11.0 has been tagged yet.",
+      "action": "Disable external DTD / parameter entity parsing in applications using libexpat where possible, or backport upstream PR #1575 until the next libexpat release and OS distro packages ship.",
+      "steps": [
+        "Audit applications that parse untrusted XML with libexpat and disable external entity/DTD processing if not required.",
+        "Track OS vendor backports or build from upstream PR #1575 if parsing untrusted XML with external DTDs."
+      ],
+      "gaps": "Upstream fix is merged on master (PR #1575) but no tagged release past 2.11.0 is available yet; no in-the-wild exploitation confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-154165"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154165",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-154165"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/libexpat/libexpat/pull/1575",
+        "original_published_at": "2026-12-16T14:03:46Z",
+        "first_seen_at": "2026-12-19T16:24:14Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-154165",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154165",
+          "label": "CVE-2026-154165: libexpat doProlog() out-of-bounds heap write",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "libexpat-pr-1575",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/libexpat/libexpat/pull/1575",
+          "label": "libexpat PR #1575 (merged fix for CVE-2026-154165)",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-ac6-httpd-cmdi-153349",
+      "product": "Tenda AC6 Wi-Fi router",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVSS 4.0 10.0 Critical unauthenticated remote OS command injection in Tenda AC6 httpd (/goform/fast_setting_internet_set) with public PoC disclosed and no vendor patch confirmed.",
+      "cves": [
+        "CVE-2026-153349"
+      ],
+      "affected": "Tenda AC6 firmware 15.03.05.16.",
+      "fixes": [],
+      "summary": "Tenda AC6 router firmware 15.03.05.16 contains a Critical unauthenticated remote OS command injection vulnerability (CVE-2026-153349, CVSS 4.0 10.0) in the httpd component (/goform/fast_setting_internet_set). A public PoC has been disclosed and no vendor firmware patch has been confirmed.",
+      "action": "Disable WAN/remote web administration on Tenda AC6 routers immediately, restrict management access to trusted LAN devices, and monitor Tenda for a firmware update (or replace the router if end-of-life).",
+      "steps": [
+        "Confirm remote/WAN web administration is disabled on Tenda AC6 routers.",
+        "Isolate router management to trusted local devices and plan replacement if Tenda does not release a firmware fix."
+      ],
+      "gaps": "Public PoC disclosed; no vendor patch or in-the-wild exploitation confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-153349"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-153349",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-153349"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-153349",
+        "original_published_at": "2026-12-16T10:45:22Z",
+        "first_seen_at": "2026-12-19T16:24:14Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-153349",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153349",
+          "label": "CVE-2026-153349: Tenda AC6 httpd OS command injection",
+          "checked_at": "2026-12-19T16:24:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "discovery",
+            "exploitation"
           ]
         }
       ]

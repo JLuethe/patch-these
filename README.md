@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 6:28 AM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 8:24 AM PST.
 
 ### Early signals: not yet verified
 
@@ -23,6 +23,9 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 6:28 AM PST.
 
 - **[Tenda HG9 and HG10 routers](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-hg9-hg10-155217) — Act now / Mitigate:** Block external WAN and untrusted LAN access to management and ATE factory service ports on Tenda HG9/HG10 devices immediately, isolate affected units, and contact Tenda or your ISP for updated firmware or replacement hardware.
 - **[TOTOLINK X6000R Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-totolink-x6000r-155294-155295) — Act soon / Mitigate:** Disable WAN/remote administration on TOTOLINK X6000R routers immediately, restrict management access to trusted LAN devices only, and monitor TOTOLINK for patched firmware.
+- **[FreeRDP (client and freerdp-proxy)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-freerdp-3-34-0-156035-91978) — Act soon / Update:** Update FreeRDP clients and freerdp-proxy deployments to version 3.34.0 or later.
+- **[libexpat (XML parser library)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-libexpat-doprolog-oob-154165) — Act soon / Mitigate:** Disable external DTD / parameter entity parsing in applications using libexpat where possible, or backport upstream PR #1575 until the next libexpat release and OS distro packages ship.
+- **[Tenda AC6 Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-ac6-httpd-cmdi-153349) — Act soon / Mitigate:** Disable WAN/remote web administration on Tenda AC6 routers immediately, restrict management access to trusted LAN devices, and monitor Tenda for a firmware update (or replace the router if end-of-life).
 
 ### For app and server owners
 
@@ -59,6 +62,14 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 6:28 AM PST.
 - **[XWiki Platform (VFS API)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-xwiki-vfs-xss-154029) — Act soon / Update:** Upgrade XWiki Platform to version 16.10.18 (16.10 LTS) or 17.10.9 or later.
 - **[Eclipse Grizzly (Java NIO/HTTP2 framework)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-eclipse-grizzly-http2-dos-77712) — Act soon / Update:** Upgrade Eclipse Grizzly to version 4.1.0 (4.x) or 5.0.3 (5.x) or later.
 - **[WordPress Media Sweep – WordPress Media Cleaner plugin](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wordpress-media-sweep-152352) — Act soon / Update:** Update the Media Sweep WordPress plugin to version 1.4.1 or later.
+- **[Xen Orchestra and Xen Orchestra Appliance (XOA)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-xen-orchestra-91974-91976-91975) — Act soon / Update:** Update Xen Orchestra Appliance xoa-updater to 0.53.0 or later, update xo-server-auth-ldap to 0.10.14 or later, and rotate the xoa SSH password after patching.
+- **[N-able ProSpamFilter add-on for cPanel and DirectAdmin](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-nable-prospamfilter-156209-156210) — Act soon / Update:** Update the N-able ProSpamFilter cPanel add-on to v3.0.1797600620 or later and the DirectAdmin add-on to 4.0.1797661647 or later.
+- **[XWiki Platform (Attachment Application)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-xwiki-attachmentselector-rce-154961) — Act soon / Update:** Upgrade XWiki Platform to 16.10.18, 17.10.9, or 18.4.0 (or later) immediately.
+- **[FreeRDP (client and freerdp-proxy)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-freerdp-3-34-0-156035-91978) — Act soon / Update:** Update FreeRDP clients and freerdp-proxy deployments to version 3.34.0 or later.
+- **[WWBN AVideo (self-hosted video platform)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wwbn-avideo-29-11-0-156045) — Act soon / Update:** Upgrade WWBN AVideo to version 29.11.0 or later and invalidate active user sessions.
+- **[Slim-Psr7 and Slim 3 (PHP web framework)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-slim-psr7-1-9-0-slim-3-13-4) — Act soon / Update:** Update slim/psr7 to 1.9.0 or later and slim/slim 3.x applications to 3.13.4 or later via Composer.
+- **[libexpat (XML parser library)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-libexpat-doprolog-oob-154165) — Act soon / Mitigate:** Disable external DTD / parameter entity parsing in applications using libexpat where possible, or backport upstream PR #1575 until the next libexpat release and OS distro packages ship.
+- **[Tenda AC6 Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-ac6-httpd-cmdi-153349) — Act soon / Mitigate:** Disable WAN/remote web administration on Tenda AC6 routers immediately, restrict management access to trusted LAN devices, and monitor Tenda for a firmware update (or replace the router if end-of-life).
 
 <!-- END GENERATED EDITION -->
 
