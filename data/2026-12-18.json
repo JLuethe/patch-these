@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-18T22:24:53Z",
+  "updated_at": "2026-12-18T23:59:54Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -95,6 +95,14 @@
         "hestiacp-proxy-cmdi-154143",
         "1password"
       ]
+    },
+    {
+      "at": "2026-12-18T23:59:54Z",
+      "summary": "Feed alert update: added 2 verified Act soon items \u2014 Google ChromeOS / ChromeOS Flex Stable 16868.42.0 (34 CVEs including Critical CVE-2026-155242 and CVE-2026-147984) and Microsoft Edge Chromium-based 159.0.4402.70/.72 (219 MSRC Chromium CVEs including 15 Critical use-after-free flaws up to CVSS 9.6).",
+      "item_ids": [
+        "chromeos",
+        "microsoft-edge"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -179,7 +187,7 @@
       ],
       "affected": "Per VulDB CVE records: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
       "fixes": [],
-      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17–18, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
+      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17\u201318, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
       "action": "If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
       "gaps": "DrayTek has not yet published a vendor security advisory confirming these CVEs or the 1.5.1.7 fix.",
       "exploitation": {
@@ -300,6 +308,66 @@
           "checked_at": "2026-12-18T20:30:04Z",
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1password",
+      "product": "1Password Browser Extension (Chromium)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Researcher Oren Yomtov (Terra) reported a side-channel attack in the 1Password Chromium browser extension that lets any visited webpage infer saved email addresses on default settings while the vault is unlocked; card digits and names were patched in 8.12.48.25 and 8.12.50.20.",
+      "cves": [],
+      "affected": "1Password browser extension for Chromium-based browsers (card digit leak fixed in 8.12.48.25; name leak fixed in 8.12.50.20; email address inference remains possible on default autofill settings).",
+      "fixes": [],
+      "summary": "Not yet verified directly from a 1Password security advisory. BleepingComputer reported on December 18 that Terra researcher Oren Yomtov disclosed a side-channel attack against the 1Password Chromium browser extension that measures the autofill popup height while probing characters, allowing any visited website to infer saved vault data while the vault is unlocked. 1Password patched credit card digit leakage in 8.12.48.25 and name leakage in 8.12.50.20, adding an optional setting to disable email and username matching, but email addresses remain exposed under default settings.",
+      "action": "Check that your 1Password browser extension is updated to the latest version (at least 8.12.50.20) and turn off email and username matching in autofill suggestions while watching for a 1Password advisory or default-setting change.",
+      "gaps": "No official 1Password advisory or CVE ID has been verified directly; details currently rest on BleepingComputer's report of the researcher's disclosure.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "bc-1password-sidechannel"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+        "original_published_at": "2026-12-18T19:54:00Z",
+        "first_seen_at": "2026-12-18T22:13:31Z",
+        "detected_via": "mastodon:watch:adamhotep@infosec.exchange"
+      },
+      "sources": [
+        {
+          "id": "bc-1password-sidechannel",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+          "label": "BleepingComputer: Side-channel attack could leak 1Password vault data to any site",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "mastodon-adamhotep-1p",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@adamhotep/117809295999531571",
+          "label": "Mastodon report (@adamhotep@infosec.exchange) on 1Password side-channel",
+          "checked_at": "2026-12-18T22:24:53Z",
+          "supports": [
+            "discovery"
           ]
         }
       ]
@@ -1134,7 +1202,7 @@
           ]
         },
         {
-          "component": "LiteLLM Proxy (1.109–1.112.x)",
+          "component": "LiteLLM Proxy (1.109\u20131.112.x)",
           "version": "1.112.9",
           "platform": null,
           "branch": "1.112.x",
@@ -1311,7 +1379,7 @@
           ]
         }
       ],
-      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0–10.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
+      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0\u201310.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
       "action": "Upgrade Apache Traffic Server 9.x deployments to 9.2.17 or later, and 10.1.x/10.2.x deployments to 10.2.2 or later.",
       "exploitation": {
         "status": "unknown",
@@ -1513,7 +1581,7 @@
       ],
       "affected": "Ultra Addons for Contact Form 7 Pro (ultimate-addons-for-contact-form-7-pro) versions 1.8.25 and earlier.",
       "fixes": [],
-      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types—including a web shell—to take over the web server. No official vendor patch is available as of December 18, 2026.",
+      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types\u2014including a web shell\u2014to take over the web server. No official vendor patch is available as of December 18, 2026.",
       "action": "Disable or remove Ultra Addons for Contact Form 7 Pro until an official patch is released, or enforce strict WAF/virtual-patching rules blocking unauthorized file uploads and monitor web roots for unexpected PHP files.",
       "gaps": "No official vendor patch is available yet; no confirmed in-the-wild exploitation is reported in the Patchstack advisory.",
       "exploitation": {
@@ -1583,7 +1651,7 @@
       "fix_status": "available",
       "priority_reason": "Two unauthenticated remote DoS flaws (CVSS 7.5) in HTTP/2 and HTTP/3 (QUIC) crash the entire HAProxy process from a single connection; official fixes are available.",
       "cves": [],
-      "affected": "HAProxy Community Edition 3.2–3.5 (HTTP/3 QUIC) and 3.4–3.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
+      "affected": "HAProxy Community Edition 3.2\u20133.5 (HTTP/3 QUIC) and 3.4\u20133.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
       "fixes": [
         {
           "component": "HAProxy Community Edition",
@@ -3008,7 +3076,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "IBM security bulletin 7299648 patches 26 vulnerabilities (up to CVSS 8.8) in Langflow OSS 1.0.0–1.13.1, including AST sandbox bypass RCE (CVE-2026-132171) and automatic-login administrator authentication bypass (CVE-2026-132167).",
+      "priority_reason": "IBM security bulletin 7299648 patches 26 vulnerabilities (up to CVSS 8.8) in Langflow OSS 1.0.0\u20131.13.1, including AST sandbox bypass RCE (CVE-2026-132171) and automatic-login administrator authentication bypass (CVE-2026-132167).",
       "cves": [
         "CVE-2026-132171",
         "CVE-2026-132167",
@@ -3356,7 +3424,7 @@
           "id": "cve-2026-152703",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-152703",
-          "label": "CVE-2026-152703 (JetBrains CNA — PyCharm arbitrary file read)",
+          "label": "CVE-2026-152703 (JetBrains CNA \u2014 PyCharm arbitrary file read)",
           "checked_at": "2026-12-18T18:28:32Z",
           "supports": [
             "summary",
@@ -3371,7 +3439,7 @@
           "id": "cve-2026-152693",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-152693",
-          "label": "CVE-2026-152693 (JetBrains CNA — IntelliJ Platform arbitrary file write)",
+          "label": "CVE-2026-152693 (JetBrains CNA \u2014 IntelliJ Platform arbitrary file write)",
           "checked_at": "2026-12-18T18:28:32Z",
           "supports": [
             "summary",
@@ -4305,7 +4373,7 @@
           "id": "xstream-research-154293",
           "kind": "researcher_report",
           "url": "https://github.com/tomasilluminati/security-research/blob/main/CVE-2026-154293/README.md",
-          "label": "Tomás Illuminati: CVE-2026-154293 XStream RecordConverter analysis",
+          "label": "Tom\u00e1s Illuminati: CVE-2026-154293 XStream RecordConverter analysis",
           "checked_at": "2026-12-18T22:24:53Z",
           "supports": [
             "summary",
@@ -4425,61 +4493,311 @@
       ]
     },
     {
-      "id": "1password",
-      "product": "1Password Browser Extension (Chromium)",
-      "audience": "end_users",
+      "id": "chromeos",
+      "product": "Google ChromeOS / ChromeOS Flex",
+      "audience": "both",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "priority": "act_soon",
-      "action_type": "investigate",
-      "fix_status": "unknown",
-      "priority_reason": "Researcher Oren Yomtov (Terra) reported a side-channel attack in the 1Password Chromium browser extension that lets any visited webpage infer saved email addresses on default settings while the vault is unlocked; card digits and names were patched in 8.12.48.25 and 8.12.50.20.",
-      "cves": [],
-      "affected": "1Password browser extension for Chromium-based browsers (card digit leak fixed in 8.12.48.25; name leak fixed in 8.12.50.20; email address inference remains possible on default autofill settings).",
-      "fixes": [],
-      "summary": "Not yet verified directly from a 1Password security advisory. BleepingComputer reported on December 18 that Terra researcher Oren Yomtov disclosed a side-channel attack against the 1Password Chromium browser extension that measures the autofill popup height while probing characters, allowing any visited website to infer saved vault data while the vault is unlocked. 1Password patched credit card digit leakage in 8.12.48.25 and name leakage in 8.12.50.20, adding an optional setting to disable email and username matching, but email addresses remain exposed under default settings.",
-      "action": "Check that your 1Password browser extension is updated to the latest version (at least 8.12.50.20) and turn off email and username matching in autofill suggestions while watching for a 1Password advisory or default-setting change.",
-      "gaps": "No official 1Password advisory or CVE ID has been verified directly; details currently rest on BleepingComputer's report of the researcher's disclosure.",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Google's December 18 ChromeOS and ChromeOS Flex Stable update (16868.42.0 / Browser 158.0.8127.138) fixes 34 security vulnerabilities, led by 2 Critical flaws (CVE-2026-155242 use-after-free in FileAPI and CVE-2026-147984 out-of-bounds read in CSS) and 30 High-severity memory-corruption and authorization flaws.",
+      "cves": [
+        "CVE-2026-155242",
+        "CVE-2026-147984",
+        "CVE-2026-155246",
+        "CVE-2026-153148",
+        "CVE-2026-153097",
+        "CVE-2026-153178",
+        "CVE-2026-153275",
+        "CVE-2026-153132",
+        "CVE-2026-153176",
+        "CVE-2026-155254",
+        "CVE-2026-153329",
+        "CVE-2026-155251",
+        "CVE-2026-130982",
+        "CVE-2026-155243",
+        "CVE-2026-153311",
+        "CVE-2026-155244",
+        "CVE-2026-153288",
+        "CVE-2026-153238",
+        "CVE-2026-153219",
+        "CVE-2026-155256",
+        "CVE-2026-155252",
+        "CVE-2026-155257",
+        "CVE-2026-153250",
+        "CVE-2026-153151",
+        "CVE-2026-153236",
+        "CVE-2026-153292",
+        "CVE-2026-153150",
+        "CVE-2026-153137",
+        "CVE-2026-153167",
+        "CVE-2026-155248",
+        "CVE-2026-155247",
+        "CVE-2026-153189",
+        "CVE-2026-153212",
+        "CVE-2026-153294"
+      ],
+      "affected": "ChromeOS and ChromeOS Flex devices on the Stable channel prior to OS version 16868.42.0 (Browser version 158.0.8127.138).",
+      "fixes": [
+        {
+          "component": "ChromeOS / ChromeOS Flex",
+          "version": "16868.42.0 (Browser 158.0.8127.138)",
+          "platform": "ChromeOS, ChromeOS Flex",
+          "branch": "Stable",
+          "cves": [
+            "CVE-2026-155242",
+            "CVE-2026-147984",
+            "CVE-2026-155246",
+            "CVE-2026-153148",
+            "CVE-2026-153097",
+            "CVE-2026-153178",
+            "CVE-2026-153275",
+            "CVE-2026-153132",
+            "CVE-2026-153176",
+            "CVE-2026-155254",
+            "CVE-2026-153329",
+            "CVE-2026-155251",
+            "CVE-2026-130982",
+            "CVE-2026-155243",
+            "CVE-2026-153311",
+            "CVE-2026-155244",
+            "CVE-2026-153288",
+            "CVE-2026-153238",
+            "CVE-2026-153219",
+            "CVE-2026-155256",
+            "CVE-2026-155252",
+            "CVE-2026-155257",
+            "CVE-2026-153250",
+            "CVE-2026-153151",
+            "CVE-2026-153236",
+            "CVE-2026-153292",
+            "CVE-2026-153150",
+            "CVE-2026-153137",
+            "CVE-2026-153167",
+            "CVE-2026-155248",
+            "CVE-2026-155247",
+            "CVE-2026-153189",
+            "CVE-2026-153212",
+            "CVE-2026-153294"
+          ],
+          "source_ids": [
+            "chromeos-stable-2026-12-18"
+          ]
+        }
+      ],
+      "summary": "Google's December 18 Stable Channel Update for ChromeOS and ChromeOS Flex brings most devices to OS version 16868.42.0 (Browser version 158.0.8127.138) with 34 security fixes: 2 Critical flaws (CVE-2026-155242 use-after-free in FileAPI and CVE-2026-147984 out-of-bounds read in CSS), 30 High-severity flaws across DOM, Layout, Paint, Frames, Safebrowsing, Autofill, FileSystem, and WebUI, 1 Medium flaw (CVE-2026-155256), and 1 Low flaw (CVE-2026-155257). None are in CISA KEV or reported as exploited.",
+      "action": "Update ChromeOS and ChromeOS Flex devices on the Stable channel to OS version 16868.42.0 (Browser version 158.0.8127.138) or later via Settings > About ChromeOS > Check for updates, then restart to apply.",
+      "gaps": "Individual bug details remain restricted while the update rolls out across devices over the coming days.",
       "exploitation": {
         "status": "unknown",
-        "source_ids": [
-          "bc-1password-sidechannel"
-        ]
+        "source_ids": []
       },
       "kev": [],
       "cvss": [],
-      "epss": [],
-      "discovery": {
-        "type": "new_flaw",
-        "original_url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
-        "original_published_at": "2026-12-18T19:54:00Z",
-        "first_seen_at": "2026-12-18T22:13:31Z",
-        "detected_via": "mastodon:watch:adamhotep@infosec.exchange"
-      },
-      "sources": [
+      "epss": [
         {
-          "id": "bc-1password-sidechannel",
-          "kind": "researcher_report",
-          "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
-          "label": "BleepingComputer: Side-channel attack could leak 1Password vault data to any site",
-          "checked_at": "2026-12-18T22:24:53Z",
-          "supports": [
-            "summary",
-            "affected",
-            "action",
-            "priority_reason",
-            "exploitation",
-            "discovery"
+          "cve": "CVE-2026-155242",
+          "probability": 0.00408,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-chromeos-2026-12-18"
           ]
         },
         {
-          "id": "mastodon-adamhotep-1p",
-          "kind": "social_report",
-          "url": "https://infosec.exchange/@adamhotep/117809295999531571",
-          "label": "Mastodon report (@adamhotep@infosec.exchange) on 1Password side-channel",
-          "checked_at": "2026-12-18T22:24:53Z",
+          "cve": "CVE-2026-147984",
+          "probability": 0.00443,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-chromeos-2026-12-18"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "chromeos-stable-2026-12-18",
+          "kind": "vendor_advisory",
+          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html",
+          "label": "Chrome Releases: Stable Channel Update for ChromeOS / ChromeOS Flex (December 18, 2026)",
+          "checked_at": "2026-12-18T23:59:54Z",
           "supports": [
-            "discovery"
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action",
+            "cves"
+          ]
+        },
+        {
+          "id": "first-epss-chromeos-2026-12-18",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-155242,CVE-2026-147984",
+          "label": "FIRST EPSS API (2026-12-18)",
+          "checked_at": "2026-12-18T23:59:54Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-edge",
+      "product": "Microsoft Edge (Chromium-based)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Microsoft published 219 Chromium security advisories in MSRC on December 18 for Microsoft Edge (fixed in 159.0.4402.70; current Stable 159.0.4402.72), including 15 Critical use-after-free flaws (12 rated CVSS 3.1 9.6) and V8 memory-corruption bugs.",
+      "cves": [
+        "CVE-2026-153268",
+        "CVE-2026-153285",
+        "CVE-2026-153284",
+        "CVE-2026-153280",
+        "CVE-2026-153281",
+        "CVE-2026-153260",
+        "CVE-2026-153117",
+        "CVE-2026-153115",
+        "CVE-2026-153102",
+        "CVE-2026-153100",
+        "CVE-2026-153172",
+        "CVE-2026-153119",
+        "CVE-2026-153270",
+        "CVE-2026-153315",
+        "CVE-2026-153124",
+        "CVE-2026-153331"
+      ],
+      "affected": "Microsoft Edge (Chromium-based) Stable channel prior to 159.0.4402.70 (latest Stable as of December 18 is 159.0.4402.72).",
+      "fixes": [
+        {
+          "component": "Microsoft Edge (Chromium-based)",
+          "version": "159.0.4402.70 (current Stable 159.0.4402.72)",
+          "platform": "Windows, macOS, Linux",
+          "branch": "Stable 159",
+          "cves": [
+            "CVE-2026-153268",
+            "CVE-2026-153285",
+            "CVE-2026-153284",
+            "CVE-2026-153280",
+            "CVE-2026-153281",
+            "CVE-2026-153260",
+            "CVE-2026-153117",
+            "CVE-2026-153115",
+            "CVE-2026-153102",
+            "CVE-2026-153100",
+            "CVE-2026-153172",
+            "CVE-2026-153119",
+            "CVE-2026-153270",
+            "CVE-2026-153315",
+            "CVE-2026-153124",
+            "CVE-2026-153331"
+          ],
+          "source_ids": [
+            "edge-relnotes-security",
+            "msrc-cve-2026-153268",
+            "msrc-cve-2026-153331"
+          ]
+        }
+      ],
+      "summary": "On December 18, Microsoft published 219 Chromium security advisories in the Security Update Guide corresponding to Microsoft Edge Stable 159.0.4402.70 (superseded December 18 by 159.0.4402.72, alongside Extended Stable 156.0.4314.155). The batch includes 15 Critical use-after-free vulnerabilities\u201412 rated CVSS 3.1 9.6, including CVE-2026-153268 in Network, CVE-2026-153284 in SiteIsolation, CVE-2026-153285 in Navigation, and CVE-2026-153280 in BFCache\u2014plus over 200 additional memory-corruption and authorization flaws such as V8 out-of-bounds write CVE-2026-153331 (CVSS 8.8). None are in CISA KEV or reported as exploited.",
+      "action": "Update Microsoft Edge on the Stable channel to 159.0.4402.72 or later (at minimum 159.0.4402.70) via Menu (...) > Help and feedback > About Microsoft Edge, then restart the browser.",
+      "gaps": "Only the 15 Critical CVEs and representative V8 flaw CVE-2026-153331 from MSRC's 219 December 18 Chromium advisories are listed here; see Microsoft's Security Update Guide for the complete list.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-153268",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "MSRC",
+          "source_ids": [
+            "msrc-cve-2026-153268"
+          ]
+        },
+        {
+          "cve": "CVE-2026-153331",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "MSRC",
+          "source_ids": [
+            "msrc-cve-2026-153331"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-153268",
+          "probability": 0.00642,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-edge-2026-12-18"
+          ]
+        },
+        {
+          "cve": "CVE-2026-153331",
+          "probability": 0.00541,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-edge-2026-12-18"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "edge-relnotes-security",
+          "kind": "vendor_advisory",
+          "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security",
+          "label": "Microsoft Edge Security Update Release Notes (December 17-18, 2026)",
+          "checked_at": "2026-12-18T23:59:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "msrc-cve-2026-153268",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153268",
+          "label": "MSRC: Chromium CVE-2026-153268 (Use after free in Network, CVSS 9.6)",
+          "checked_at": "2026-12-18T23:59:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "cves"
+          ]
+        },
+        {
+          "id": "msrc-cve-2026-153331",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153331",
+          "label": "MSRC: Chromium CVE-2026-153331 (Out of bounds write in V8, CVSS 8.8)",
+          "checked_at": "2026-12-18T23:59:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "cves"
+          ]
+        },
+        {
+          "id": "first-epss-edge-2026-12-18",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-153268,CVE-2026-153331",
+          "label": "FIRST EPSS API (2026-12-18)",
+          "checked_at": "2026-12-18T23:59:54Z",
+          "supports": [
+            "epss"
           ]
         }
       ]

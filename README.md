@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 2:24 PM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 3:59 PM PST.
 
 ### Early signals: not yet verified
 
@@ -26,6 +26,8 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 2:24 PM PST.
 
 - **[Netis Systems MW5360 Router](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-netis-mw5360-144285) — Act soon / Mitigate:** Disable WAN/internet exposure of the MW5360 web management interface immediately, isolate affected routers behind a trusted firewall or management VLAN, and plan replacement with a supported router if vendor firmware is not provided.
 - **[JetBrains PyCharm and IntelliJ Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-jetbrains-pycharm-intellij-dec18) — Act soon / Update:** Update JetBrains PyCharm and IntelliJ-based IDEs to 2026.3.2 (or the patched PyCharm maintenance branch: 2026.2.7, 2026.1.5.3, 2025.3.6.4, or 2025.2.6.5) via JetBrains Toolbox or IDE updates.
+- **[Google ChromeOS / ChromeOS Flex](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-chromeos) — Act soon / Update:** Update ChromeOS and ChromeOS Flex devices on the Stable channel to OS version 16868.42.0 (Browser version 158.0.8127.138) or later via Settings &gt; About ChromeOS &gt; Check for updates, then restart to apply.
+- **[Microsoft Edge (Chromium-based)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-microsoft-edge) — Act soon / Update:** Update Microsoft Edge on the Stable channel to 159.0.4402.72 or later (at minimum 159.0.4402.70) via Menu (...) &gt; Help and feedback &gt; About Microsoft Edge, then restart the browser.
 
 ### For app and server owners
 
@@ -70,6 +72,8 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 2:24 PM PST.
 - **[IBM Netezza Appliance](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-ibm-netezza-128891) — Act soon / Check applicability:** Check IBM Security Bulletin 7301484 and apply the latest fixed IBM Netezza Appliance release for CallHome, NPS, Cyclops, and Platform, and restrict appliance management and CallHome network paths.
 - **[XStream](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-xstream-recordconverter-154293) — Act soon / Mitigate:** Check whether Java 14+ applications using XStream deserialize untrusted XML into Java records; avoid allowing untrusted XML into record types or disable RecordConverter until an upstream XStream fix is released.
 - **[Hestia Control Panel (HestiaCP)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-hestiacp-proxy-cmdi-154143) — Act soon / Update:** Upgrade HestiaCP to version 1.10.6 or later and restrict control panel access to trusted administrators and IP addresses.
+- **[Google ChromeOS / ChromeOS Flex](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-chromeos) — Act soon / Update:** Update ChromeOS and ChromeOS Flex devices on the Stable channel to OS version 16868.42.0 (Browser version 158.0.8127.138) or later via Settings &gt; About ChromeOS &gt; Check for updates, then restart to apply.
+- **[Microsoft Edge (Chromium-based)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-microsoft-edge) — Act soon / Update:** Update Microsoft Edge on the Stable channel to 159.0.4402.72 or later (at minimum 159.0.4402.70) via Menu (...) &gt; Help and feedback &gt; About Microsoft Edge, then restart the browser.
 - **[phpxmlrpc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-phpxmlrpc-155645) — Monitor / Update:** Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.
 
 <!-- END GENERATED EDITION -->
