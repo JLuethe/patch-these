@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-18.md) · [Structured data](data/2026-12-18.json)
 
-Coverage: 18 December 2026. Updated: 18 Dec 2026 · 4:30 PM PST.
+Coverage: 18 December 2026. Updated: 18 Dec 2026 · 6:24 PM PST.
 
 ### Early signals: not yet verified
 
@@ -28,6 +28,7 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 4:30 PM PST.
 - **[JetBrains PyCharm and IntelliJ Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-jetbrains-pycharm-intellij-dec18) — Act soon / Update:** Update JetBrains PyCharm and IntelliJ-based IDEs to 2026.3.2 (or the patched PyCharm maintenance branch: 2026.2.7, 2026.1.5.3, 2025.3.6.4, or 2025.2.6.5) via JetBrains Toolbox or IDE updates.
 - **[Google ChromeOS / ChromeOS Flex](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-chromeos) — Act soon / Update:** Update ChromeOS and ChromeOS Flex devices on the Stable channel to OS version 16868.42.0 (Browser version 158.0.8127.138) or later via Settings &gt; About ChromeOS &gt; Check for updates, then restart to apply.
 - **[Microsoft Edge (Chromium-based)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-microsoft-edge) — Act soon / Update:** Update Microsoft Edge on the Stable channel to 159.0.4402.72 or later (at minimum 159.0.4402.70) via Menu (...) &gt; Help and feedback &gt; About Microsoft Edge, then restart the browser.
+- **[WeeChat](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-weechat-relay-86036) — Act soon / Update:** Upgrade WeeChat to version 4.9.4 or later immediately on any host running the WeeChat relay plugin, or disable/firewall the relay port until upgraded.
 
 ### For app and server owners
 
@@ -80,6 +81,13 @@ Coverage: 18 December 2026. Updated: 18 Dec 2026 · 4:30 PM PST.
 - **[IBM Financial Transaction Manager (FTM)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-ibm-ftm-18088) — Act soon / Update:** Update IBM Financial Transaction Manager (FTM) for Red Hat OpenShift deployments to version 4.0.11.3.
 - **[ServiceNow AI Platform](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-servicenow-ai-platform) — Act soon / Update:** For on-premises or self-hosted ServiceNow AI Platform instances, apply Yokohama Patch 13 Hot Fix 5a, Zurich Patch 12/13, Australia Patch 5a–9, or Brazil Patch 2/3 per KB3241765.
 - **[InstaWP Connect (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-instawp-connect-152856) — Act soon / Update:** Update the InstaWP Connect WordPress plugin to version 0.1.4.8 or later and audit WordPress administrator accounts for unauthorized additions.
+- **[ConnectWise R1Soft Server Backup Manager and Continuity Backup](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-connectwise-r1soft-155756) — Act soon / Update:** Upgrade R1Soft Server Backup Manager to 6.18.8.275 and Continuity Backup Agents to 6.18.8.275 (Linux) or 6.18.8.274 (Windows). Until patched, restrict inbound TCP port 1167 to trusted management networks only.
+- **[Kubernetes Cluster API Provider Azure (CAPZ)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-kubernetes-capz-dec2026) — Act soon / Update:** Upgrade Cluster API Provider Azure (CAPZ) on management clusters to version 1.26.3 or 1.27.2 (or later) and audit AzureClusterIdentity resources across namespaces.
+- **[Sudo](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-sudo-sssd-155918) — Act soon / Update:** For Linux and Unix servers using SSSD to manage sudo rules, apply your distribution's patched sudo package as soon as released or build from upstream with commit 202323bcec3d0b150a24e0f50873ffc98e55ee74.
+- **[WeeChat](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-weechat-relay-86036) — Act soon / Update:** Upgrade WeeChat to version 4.9.4 or later immediately on any host running the WeeChat relay plugin, or disable/firewall the relay port until upgraded.
+- **[Kata Containers (Dragonball)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-kata-containers-dragonball-93417) — Act soon / Update:** Upgrade Kata Containers deployments using the Dragonball hypervisor to version 4.0.0 or later.
+- **[WPO365 (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-wpo365-login-144039) — Act soon / Update:** Update the WPO365 (wpo365-login) WordPress plugin to version 46.0 or later and review WordPress administrator accounts.
+- **[Social Icons Widget &amp; Block by WPZOOM (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-wpzoom-social-icons-150834) — Act soon / Update:** Update the Social Icons Widget &amp; Block by WPZOOM WordPress plugin to version 5.0.6 or later.
 - **[phpxmlrpc](https://jluethe.github.io/patch-these/digests/2026-12-18/#item-phpxmlrpc-155645) — Monitor / Update:** Upgrade phpxmlrpc/phpxmlrpc to 4.11.7 or later, prioritizing applications that use the Wrapper API against untrusted XML-RPC servers.
 
 <!-- END GENERATED EDITION -->

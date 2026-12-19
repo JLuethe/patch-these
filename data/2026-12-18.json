@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-18",
   "coverage_end": "2026-12-18",
   "published_at": "2026-12-18T08:26:05Z",
-  "updated_at": "2026-12-19T00:30:22Z",
+  "updated_at": "2026-12-19T02:24:31Z",
   "corrections": [
     {
       "at": "2026-12-18T10:25:15Z",
@@ -98,7 +98,7 @@
     },
     {
       "at": "2026-12-18T23:59:54Z",
-      "summary": "Feed alert update: added 2 verified Act soon items \u2014 Google ChromeOS / ChromeOS Flex Stable 16868.42.0 (34 CVEs including Critical CVE-2026-155242 and CVE-2026-147984) and Microsoft Edge Chromium-based 159.0.4402.70/.72 (219 MSRC Chromium CVEs including 15 Critical use-after-free flaws up to CVSS 9.6).",
+      "summary": "Feed alert update: added 2 verified Act soon items — Google ChromeOS / ChromeOS Flex Stable 16868.42.0 (34 CVEs including Critical CVE-2026-155242 and CVE-2026-147984) and Microsoft Edge Chromium-based 159.0.4402.70/.72 (219 MSRC Chromium CVEs including 15 Critical use-after-free flaws up to CVSS 9.6).",
       "item_ids": [
         "chromeos",
         "microsoft-edge"
@@ -106,7 +106,7 @@
     },
     {
       "at": "2026-12-19T00:30:22Z",
-      "summary": "4 PM PT social scan: added 6 verified Act soon items \u2014 Open Policy Agent (GHSA-9fg8-2894-vcxm, fixed 1.23.3), Budibase @budibase/server (CVE-2026-152009, CVSS 9.4 RCE, fixed 4.0.0), Tapflow relay (CVE-2026-155382, CVSS 9.8 path traversal, fixed 0.27.0), IBM Financial Transaction Manager (CVE-2026-18088, CVSS 9.3 XSS, fixed 4.0.11.3), ServiceNow AI Platform (CVE-2026-129922, CVSS 8.7 unauth XSS), and InstaWP Connect (CVE-2026-152856, CVSS 8.1 unauth admin takeover, fixed 0.1.4.8).",
+      "summary": "4 PM PT social scan: added 6 verified Act soon items — Open Policy Agent (GHSA-9fg8-2894-vcxm, fixed 1.23.3), Budibase @budibase/server (CVE-2026-152009, CVSS 9.4 RCE, fixed 4.0.0), Tapflow relay (CVE-2026-155382, CVSS 9.8 path traversal, fixed 0.27.0), IBM Financial Transaction Manager (CVE-2026-18088, CVSS 9.3 XSS, fixed 4.0.11.3), ServiceNow AI Platform (CVE-2026-129922, CVSS 8.7 unauth XSS), and InstaWP Connect (CVE-2026-152856, CVSS 8.1 unauth admin takeover, fixed 0.1.4.8).",
       "item_ids": [
         "open-policy-agent-ghsa-9fg8-2894-vcxm",
         "budibase-server",
@@ -114,6 +114,19 @@
         "ibm-ftm-18088",
         "servicenow-ai-platform",
         "instawp-connect-152856"
+      ]
+    },
+    {
+      "at": "2026-12-19T02:24:31Z",
+      "summary": "6 PM PT social scan: added 7 verified Act soon items — ConnectWise R1Soft / Continuity Backup (CVE-2026-155756, CVSS 9.8 auth bypass, fixed 6.18.8.275/.274), Kubernetes CAPZ (CVE-2026-150035, CVE-2026-153059, CVE-2026-153060, CVSS 9.6-9.9, fixed 1.26.3/1.27.2), Sudo SSSD privilege escalation (CVE-2026-155918, CVSS 7.3, upstream commit 202323b), WeeChat relay auth bypass (CVE-2026-86036, CVSS 10.0, fixed 4.9.4), Kata Containers Dragonball VM escape (CVE-2026-93417, CVSS 9.0, fixed 4.0.0), WordPress WPO365 (CVE-2026-144039, CVSS 9.8, fixed 46.0), and WordPress Social Icons Widget & Block by WPZOOM (CVE-2026-150834, CVSS 9.8, fixed 5.0.6).",
+      "item_ids": [
+        "connectwise-r1soft-155756",
+        "kubernetes-capz-dec2026",
+        "sudo-sssd-155918",
+        "weechat-relay-86036",
+        "kata-containers-dragonball-93417",
+        "wpo365-login-144039",
+        "wpzoom-social-icons-150834"
       ]
     }
   ],
@@ -199,7 +212,7 @@
       ],
       "affected": "Per VulDB CVE records: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
       "fixes": [],
-      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17\u201318, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
+      "summary": "Not yet confirmed from a DrayTek vendor advisory. VulDB CVE records published December 17–18, 2026 describe two authenticated command injection flaws (CVE-2026-155181 in doAPMUpload, CVE-2026-155182 in cvmupload) and a heap-based buffer overflow (CVE-2026-155178 in app_guest_export) in mainfunction.cgi on DrayTek Vigor2960 1.5.1.6, noting public exploit code and listing firmware 1.5.1.7 as unaffected.",
       "action": "If you operate DrayTek Vigor2960 routers, restrict management interface access from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
       "gaps": "DrayTek has not yet published a vendor security advisory confirming these CVEs or the 1.5.1.7 fix.",
       "exploitation": {
@@ -1214,7 +1227,7 @@
           ]
         },
         {
-          "component": "LiteLLM Proxy (1.109\u20131.112.x)",
+          "component": "LiteLLM Proxy (1.109–1.112.x)",
           "version": "1.112.9",
           "platform": null,
           "branch": "1.112.x",
@@ -1391,7 +1404,7 @@
           ]
         }
       ],
-      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0\u201310.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
+      "summary": "Apache Traffic Server released versions 9.2.17 and 10.2.2 to fix 39 vulnerabilities across its proxy and caching engine. The highest-impact flaws include CVE-2026-150577 (CVSS 3.1 10.0), where duplicated Transfer-Encoding: chunked header lines cause the request body to be parsed as subsequent requests (request smuggling); CVE-2026-150543 (CVSS 3.1 10.0), where IP-based remap ACLs fail open in 10.2.0–10.2.1 when proxy.config.acl.subjects selects PLUGIN and no plugin sets a verified client address; CVE-2026-150536 (CVSS 3.1 9.3 / CVSS 4.0 9.2), enabling request smuggling via FNV-1a header-name hash collisions; and CVE-2026-150534 (CVSS 3.1 8.8), a buffer overflow in the experimental stek_share plugin.",
       "action": "Upgrade Apache Traffic Server 9.x deployments to 9.2.17 or later, and 10.1.x/10.2.x deployments to 10.2.2 or later.",
       "exploitation": {
         "status": "unknown",
@@ -1593,7 +1606,7 @@
       ],
       "affected": "Ultra Addons for Contact Form 7 Pro (ultimate-addons-for-contact-form-7-pro) versions 1.8.25 and earlier.",
       "fixes": [],
-      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types\u2014including a web shell\u2014to take over the web server. No official vendor patch is available as of December 18, 2026.",
+      "summary": "Patchstack disclosed a critical unauthenticated arbitrary file upload vulnerability (CVE-2026-152461, CVSS 3.1 10.0) in the WordPress plugin Ultra Addons for Contact Form 7 Pro by HustleWP affecting all versions through 1.8.25. An unauthenticated remote attacker can upload dangerous file types—including a web shell—to take over the web server. No official vendor patch is available as of December 18, 2026.",
       "action": "Disable or remove Ultra Addons for Contact Form 7 Pro until an official patch is released, or enforce strict WAF/virtual-patching rules blocking unauthorized file uploads and monitor web roots for unexpected PHP files.",
       "gaps": "No official vendor patch is available yet; no confirmed in-the-wild exploitation is reported in the Patchstack advisory.",
       "exploitation": {
@@ -1663,7 +1676,7 @@
       "fix_status": "available",
       "priority_reason": "Two unauthenticated remote DoS flaws (CVSS 7.5) in HTTP/2 and HTTP/3 (QUIC) crash the entire HAProxy process from a single connection; official fixes are available.",
       "cves": [],
-      "affected": "HAProxy Community Edition 3.2\u20133.5 (HTTP/3 QUIC) and 3.4\u20133.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
+      "affected": "HAProxy Community Edition 3.2–3.5 (HTTP/3 QUIC) and 3.4–3.5 (HTTP/2); HAProxy Enterprise 3.2r1+ and 3.4r1+; HAProxy ALOHA 17.5+ and 18.5+; HAProxy Kubernetes Ingress Controller and Unified Gateway for Kubernetes.",
       "fixes": [
         {
           "component": "HAProxy Community Edition",
@@ -3088,7 +3101,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "IBM security bulletin 7299648 patches 26 vulnerabilities (up to CVSS 8.8) in Langflow OSS 1.0.0\u20131.13.1, including AST sandbox bypass RCE (CVE-2026-132171) and automatic-login administrator authentication bypass (CVE-2026-132167).",
+      "priority_reason": "IBM security bulletin 7299648 patches 26 vulnerabilities (up to CVSS 8.8) in Langflow OSS 1.0.0–1.13.1, including AST sandbox bypass RCE (CVE-2026-132171) and automatic-login administrator authentication bypass (CVE-2026-132167).",
       "cves": [
         "CVE-2026-132171",
         "CVE-2026-132167",
@@ -3436,7 +3449,7 @@
           "id": "cve-2026-152703",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-152703",
-          "label": "CVE-2026-152703 (JetBrains CNA \u2014 PyCharm arbitrary file read)",
+          "label": "CVE-2026-152703 (JetBrains CNA — PyCharm arbitrary file read)",
           "checked_at": "2026-12-18T18:28:32Z",
           "supports": [
             "summary",
@@ -3451,7 +3464,7 @@
           "id": "cve-2026-152693",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-152693",
-          "label": "CVE-2026-152693 (JetBrains CNA \u2014 IntelliJ Platform arbitrary file write)",
+          "label": "CVE-2026-152693 (JetBrains CNA — IntelliJ Platform arbitrary file write)",
           "checked_at": "2026-12-18T18:28:32Z",
           "supports": [
             "summary",
@@ -4385,7 +4398,7 @@
           "id": "xstream-research-154293",
           "kind": "researcher_report",
           "url": "https://github.com/tomasilluminati/security-research/blob/main/CVE-2026-154293/README.md",
-          "label": "Tom\u00e1s Illuminati: CVE-2026-154293 XStream RecordConverter analysis",
+          "label": "Tomás Illuminati: CVE-2026-154293 XStream RecordConverter analysis",
           "checked_at": "2026-12-18T22:24:53Z",
           "supports": [
             "summary",
@@ -4713,7 +4726,7 @@
           ]
         }
       ],
-      "summary": "On December 18, Microsoft published 219 Chromium security advisories in the Security Update Guide corresponding to Microsoft Edge Stable 159.0.4402.70 (superseded December 18 by 159.0.4402.72, alongside Extended Stable 156.0.4314.155). The batch includes 15 Critical use-after-free vulnerabilities\u201412 rated CVSS 3.1 9.6, including CVE-2026-153268 in Network, CVE-2026-153284 in SiteIsolation, CVE-2026-153285 in Navigation, and CVE-2026-153280 in BFCache\u2014plus over 200 additional memory-corruption and authorization flaws such as V8 out-of-bounds write CVE-2026-153331 (CVSS 8.8). None are in CISA KEV or reported as exploited.",
+      "summary": "On December 18, Microsoft published 219 Chromium security advisories in the Security Update Guide corresponding to Microsoft Edge Stable 159.0.4402.70 (superseded December 18 by 159.0.4402.72, alongside Extended Stable 156.0.4314.155). The batch includes 15 Critical use-after-free vulnerabilities—12 rated CVSS 3.1 9.6, including CVE-2026-153268 in Network, CVE-2026-153284 in SiteIsolation, CVE-2026-153285 in Navigation, and CVE-2026-153280 in BFCache—plus over 200 additional memory-corruption and authorization flaws such as V8 out-of-bounds write CVE-2026-153331 (CVSS 8.8). None are in CISA KEV or reported as exploited.",
       "action": "Update Microsoft Edge on the Stable channel to 159.0.4402.72 or later (at minimum 159.0.4402.70) via Menu (...) > Help and feedback > About Microsoft Edge, then restart the browser.",
       "gaps": "Only the 15 Critical CVEs and representative V8 flaw CVE-2026-153331 from MSRC's 219 December 18 Chromium advisories are listed here; see Microsoft's Security Update Guide for the complete list.",
       "exploitation": {
@@ -4897,7 +4910,7 @@
           ]
         }
       ],
-      "summary": "Budibase versions prior to 4.0.0 contain a Critical remote code execution vulnerability (CVE-2026-152009 / GHSA-6wc7-w493-mw5m, CVSS 4.0 9.4) resulting from an incomplete fix for GHSA-gwr2-pgg3-p7xp. The datasource plugin loader in @budibase/server loads uploaded plugin JavaScript directly with Node.js require() in the main server process\u2014running as root in the default Docker image\u2014allowing an authenticated builder to execute arbitrary code. Fixed in Budibase 4.0.0.",
+      "summary": "Budibase versions prior to 4.0.0 contain a Critical remote code execution vulnerability (CVE-2026-152009 / GHSA-6wc7-w493-mw5m, CVSS 4.0 9.4) resulting from an incomplete fix for GHSA-gwr2-pgg3-p7xp. The datasource plugin loader in @budibase/server loads uploaded plugin JavaScript directly with Node.js require() in the main server process—running as root in the default Docker image—allowing an authenticated builder to execute arbitrary code. Fixed in Budibase 4.0.0.",
       "action": "Upgrade Budibase (@budibase/server) to version 4.0.0 or later and review datasource plugins uploaded by builder accounts.",
       "gaps": "No confirmed in-the-wild exploitation reported.",
       "exploitation": {
@@ -5126,7 +5139,7 @@
       "cves": [
         "CVE-2026-129922"
       ],
-      "affected": "ServiceNow AI Platform versions prior to Yokohama Patch 13 Hot Fix 5a, Zurich Patch 12 / 13, Australia Patch 5a\u20139, and Brazil Patch 2 / 3.",
+      "affected": "ServiceNow AI Platform versions prior to Yokohama Patch 13 Hot Fix 5a, Zurich Patch 12 / 13, Australia Patch 5a–9, and Brazil Patch 2 / 3.",
       "fixes": [
         {
           "component": "ServiceNow AI Platform",
@@ -5143,7 +5156,7 @@
         }
       ],
       "summary": "ServiceNow disclosed an unauthenticated cross-site scripting vulnerability in the ServiceNow AI Platform (CVE-2026-129922, CVSS 4.0 8.7) that enables an unauthenticated attacker to execute script content in the browser of another user visiting an affected page. Cloud instances have been patched; on-premises and self-hosted instances must apply the December 2026 security patches.",
-      "action": "For on-premises or self-hosted ServiceNow AI Platform instances, apply Yokohama Patch 13 Hot Fix 5a, Zurich Patch 12/13, Australia Patch 5a\u20139, or Brazil Patch 2/3 per KB3241765.",
+      "action": "For on-premises or self-hosted ServiceNow AI Platform instances, apply Yokohama Patch 13 Hot Fix 5a, Zurich Patch 12/13, Australia Patch 5a–9, or Brazil Patch 2/3 per KB3241765.",
       "gaps": "No confirmed in-the-wild exploitation reported.",
       "exploitation": {
         "status": "unknown",
@@ -5225,7 +5238,7 @@
       "cves": [
         "CVE-2026-152856"
       ],
-      "affected": "InstaWP Connect \u2013 1-click WP Staging & Migration WordPress plugin versions <= 0.1.4.7.",
+      "affected": "InstaWP Connect – 1-click WP Staging & Migration WordPress plugin versions <= 0.1.4.7.",
       "fixes": [
         {
           "component": "InstaWP Connect",
@@ -5307,6 +5320,666 @@
           "checked_at": "2026-12-19T00:30:22Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connectwise-r1soft-155756",
+      "product": "ConnectWise R1Soft Server Backup Manager and Continuity Backup",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155756 (CVSS 3.1 9.8 Critical) is an unauthenticated remote authentication bypass in the R1Soft Server Backup and Continuity Backup agent allowing arbitrary command execution with agent privileges.",
+      "cves": [
+        "CVE-2026-155756"
+      ],
+      "affected": "ConnectWise R1Soft Server Backup Manager and Continuity Backup versions prior to 6.18.8.",
+      "fixes": [
+        {
+          "component": "R1Soft Server Backup Manager",
+          "version": "6.18.8.275",
+          "platform": "Server",
+          "branch": "6.18.8",
+          "cves": [
+            "CVE-2026-155756"
+          ],
+          "source_ids": [
+            "connectwise-bulletin-155756",
+            "cve-2026-155756"
+          ]
+        },
+        {
+          "component": "Continuity Backup Agent (Linux)",
+          "version": "6.18.8.275",
+          "platform": "Linux",
+          "branch": "6.18.8",
+          "cves": [
+            "CVE-2026-155756"
+          ],
+          "source_ids": [
+            "connectwise-bulletin-155756"
+          ]
+        },
+        {
+          "component": "Continuity Backup Agent (Windows)",
+          "version": "6.18.8.274",
+          "platform": "Windows",
+          "branch": "6.18.8",
+          "cves": [
+            "CVE-2026-155756"
+          ],
+          "source_ids": [
+            "connectwise-bulletin-155756"
+          ]
+        }
+      ],
+      "summary": "ConnectWise R1Soft Server Backup Manager and Continuity Backup versions prior to 6.18.8 contain a Critical authentication bypass vulnerability (CVE-2026-155756, CVSS 3.1 9.8, CWE-337) caused by predictable pseudorandom values in agent authentication. An unauthenticated remote attacker can authenticate as a trusted Backup Manager and execute commands with agent privileges.",
+      "action": "Upgrade R1Soft Server Backup Manager to 6.18.8.275 and Continuity Backup Agents to 6.18.8.275 (Linux) or 6.18.8.274 (Windows). Until patched, restrict inbound TCP port 1167 to trusted management networks only.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "connectwise-bulletin-155756",
+          "cve-2026-155756"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155756",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "ConnectWise CNA",
+          "source_ids": [
+            "connectwise-bulletin-155756",
+            "cve-2026-155756"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "connectwise-bulletin-155756",
+          "kind": "vendor_advisory",
+          "url": "https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin",
+          "label": "ConnectWise R1Soft and Continuity Backup 6.18.8 Security Bulletin",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-155756",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155756",
+          "label": "CVE-2026-155756 (ConnectWise CNA)",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-capz-dec2026",
+      "product": "Kubernetes Cluster API Provider Azure (CAPZ)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three Critical vulnerabilities in CAPZ (CVE-2026-150035 CVSS 9.9, CVE-2026-153060 CVSS 9.9, CVE-2026-153059 CVSS 9.6) allow cross-namespace Azure credential theft and arbitrary file reads from the CAPZ controller pod.",
+      "cves": [
+        "CVE-2026-150035",
+        "CVE-2026-153059",
+        "CVE-2026-153060"
+      ],
+      "affected": "Cluster API Provider Azure (CAPZ) versions < 1.26.3 and 1.27.0 through 1.27.1 (CVE-2026-153059 affects >= 1.18.0).",
+      "fixes": [
+        {
+          "component": "cluster-api-provider-azure",
+          "version": "1.26.3",
+          "platform": "Kubernetes",
+          "branch": "1.26.x",
+          "cves": [
+            "CVE-2026-150035",
+            "CVE-2026-153059",
+            "CVE-2026-153060"
+          ],
+          "source_ids": [
+            "cve-2026-150035",
+            "cve-2026-153059",
+            "cve-2026-153060"
+          ]
+        },
+        {
+          "component": "cluster-api-provider-azure",
+          "version": "1.27.2",
+          "platform": "Kubernetes",
+          "branch": "1.27.x",
+          "cves": [
+            "CVE-2026-150035",
+            "CVE-2026-153059",
+            "CVE-2026-153060"
+          ],
+          "source_ids": [
+            "cve-2026-150035",
+            "cve-2026-153059",
+            "cve-2026-153060"
+          ]
+        }
+      ],
+      "summary": "Kubernetes Cluster API Provider Azure (CAPZ) disclosed three Critical AzureClusterIdentity flaws: allowedNamespaces enforcement missing outside AzureCluster and AzureManagedControlPlane controllers (CVE-2026-150035, CVSS 3.1 9.9), unvalidated clientSecret namespace allowing cross-namespace Azure credential theft (CVE-2026-153060, CVSS 3.1 9.9), and arbitrary file read from the CAPZ controller pod via spec.certPath (CVE-2026-153059, CVSS 3.1 9.6). All three are fixed in 1.26.3 and 1.27.2.",
+      "action": "Upgrade Cluster API Provider Azure (CAPZ) on management clusters to version 1.26.3 or 1.27.2 (or later) and audit AzureClusterIdentity resources across namespaces.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-150035",
+          "cve-2026-153059",
+          "cve-2026-153060"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150035",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Kubernetes CNA",
+          "source_ids": [
+            "cve-2026-150035"
+          ]
+        },
+        {
+          "cve": "CVE-2026-153060",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Kubernetes CNA",
+          "source_ids": [
+            "cve-2026-153060"
+          ]
+        },
+        {
+          "cve": "CVE-2026-153059",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "Kubernetes CNA",
+          "source_ids": [
+            "cve-2026-153059"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-150035",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150035",
+          "label": "CVE-2026-150035 / GHSA-j8rp-m8w3-6jwm (Kubernetes CNA)",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-153059",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153059",
+          "label": "CVE-2026-153059 / GHSA-qwpp-jxj9-mmg2 (Kubernetes CNA)",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-153060",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153060",
+          "label": "CVE-2026-153060 / GHSA-hxf7-fh84-qwmh (Kubernetes CNA)",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sudo-sssd-155918",
+      "product": "Sudo",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155918 (CVSS 4.0 7.3 High) allows local privilege escalation on Linux/Unix servers using SSSD-managed sudo rules by bypassing site Defaults settings when cn=defaults queries fail.",
+      "cves": [
+        "CVE-2026-155918"
+      ],
+      "affected": "Sudo versions 1.8.6 through 1.9.17p2 on systems using SSSD for sudoers rules.",
+      "fixes": [
+        {
+          "component": "sudo",
+          "version": "upstream commit 202323b",
+          "platform": "Linux / Unix",
+          "branch": "main",
+          "cves": [
+            "CVE-2026-155918"
+          ],
+          "source_ids": [
+            "sudo-commit-202323b",
+            "cve-2026-155918"
+          ]
+        }
+      ],
+      "summary": "Sudo versions 1.8.6 through 1.9.17p2 contain a local privilege escalation vulnerability (CVE-2026-155918, CVSS 4.0 7.3 / CVSS 3.1 7.0) on hosts managing sudo rules via SSSD. Because sudo_sss_getdefs() treated failed SSSD cn=defaults queries as non-fatal, local users could bypass site Defaults restrictions. Upstream merged the fix in commit 202323b on December 18, 2026.",
+      "action": "For Linux and Unix servers using SSSD to manage sudo rules, apply your distribution's patched sudo package as soon as released or build from upstream with commit 202323bcec3d0b150a24e0f50873ffc98e55ee74.",
+      "gaps": "No tagged sudo release newer than 1.9.17p2 is published yet; monitor OS distribution advisories. No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155918"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155918",
+          "score": 7.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155918"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-155918",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155918",
+          "label": "CVE-2026-155918",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "sudo-commit-202323b",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sudo-project/sudo/commit/202323bcec3d0b150a24e0f50873ffc98e55ee74",
+          "label": "sudo-project/sudo commit 202323b (SSSD getdefs fix)",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weechat-relay-86036",
+      "product": "WeeChat",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-86036 (CVSS 3.1 10.0 Critical) is a remotely reachable pre-authentication bypass of the WeeChat relay password when a client selects the 'plain' password hash algorithm.",
+      "cves": [
+        "CVE-2026-86036"
+      ],
+      "affected": "WeeChat versions 4.3.0 through 4.9.3 with the relay plugin enabled.",
+      "fixes": [
+        {
+          "component": "WeeChat",
+          "version": "4.9.4",
+          "platform": "Cross-platform",
+          "branch": "4.9.x",
+          "cves": [
+            "CVE-2026-86036"
+          ],
+          "source_ids": [
+            "weechat-ghsa-68ff",
+            "cve-2026-86036"
+          ]
+        }
+      ],
+      "summary": "WeeChat versions 4.3.0 through 4.9.3 contain a Critical pre-authentication bypass in the relay server (CVE-2026-86036 / GHSA-68ff-gq39-pqjm, CVSS 3.1 10.0). Because relay_auth_password_hash lacks a switch case for the 'plain' algorithm, it returns success without checking the password. Fixed in WeeChat 4.9.4.",
+      "action": "Upgrade WeeChat to version 4.9.4 or later immediately on any host running the WeeChat relay plugin, or disable/firewall the relay port until upgraded.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "weechat-ghsa-68ff",
+          "cve-2026-86036"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-86036",
+          "score": 10,
+          "version": "3.1",
+          "authority": "GitHub CNA",
+          "source_ids": [
+            "weechat-ghsa-68ff",
+            "cve-2026-86036"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "weechat-ghsa-68ff",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/weechat/weechat/security/advisories/GHSA-68ff-gq39-pqjm",
+          "label": "WeeChat Security Advisory GHSA-68ff-gq39-pqjm",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-86036",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-86036",
+          "label": "CVE-2026-86036",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kata-containers-dragonball-93417",
+      "product": "Kata Containers (Dragonball)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-93417 (CVSS 4.0 9.0 Critical) allows a compromised guest kernel in Kata Containers 3.x using Dragonball to escape the VM and execute code as root on the host.",
+      "cves": [
+        "CVE-2026-93417"
+      ],
+      "affected": "Kata Containers versions >= 3.0.0 and < 4.0.0 using the Dragonball hypervisor.",
+      "fixes": [
+        {
+          "component": "Kata Containers (Dragonball)",
+          "version": "4.0.0",
+          "platform": "Linux / Kubernetes",
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-93417"
+          ],
+          "source_ids": [
+            "kata-ghsa-fgm4",
+            "cve-2026-93417"
+          ]
+        }
+      ],
+      "summary": "Kata Containers 3.x using the Dragonball hypervisor is vulnerable to a guest-to-host VM escape (CVE-2026-93417 / GHSA-fgm4-mv68-h344, CVSS 4.0 9.0). Missing buffer-length validation in Dragonball's virtio-blk emulation allows a compromised guest kernel to trigger out-of-bounds io_uring read/write operations in the host containerd-shim-kata-v2 process running as root. Fixed in Kata Containers 4.0.0.",
+      "action": "Upgrade Kata Containers deployments using the Dragonball hypervisor to version 4.0.0 or later.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "kata-ghsa-fgm4",
+          "cve-2026-93417"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-93417",
+          "score": 9,
+          "version": "4.0",
+          "authority": "GitHub CNA",
+          "source_ids": [
+            "kata-ghsa-fgm4",
+            "cve-2026-93417"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-93417",
+          "probability": 0.00474,
+          "score_date": "2026-12-18",
+          "source_ids": [
+            "first-epss-93417"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "kata-ghsa-fgm4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-fgm4-mv68-h344",
+          "label": "Kata Containers Security Advisory GHSA-fgm4-mv68-h344",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-93417",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-93417",
+          "label": "CVE-2026-93417",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "first-epss-93417",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-93417",
+          "label": "FIRST EPSS lookup for CVE-2026-93417",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wpo365-login-144039",
+      "product": "WPO365 (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-144039 (CVSS 3.1 9.8 Critical) allows unauthenticated privilege escalation in the WPO365 Microsoft 365 login WordPress plugin versions <= 45.5.",
+      "cves": [
+        "CVE-2026-144039"
+      ],
+      "affected": "WordPress WPO365 (wpo365-login) plugin versions <= 45.5.",
+      "fixes": [
+        {
+          "component": "WPO365 (wpo365-login)",
+          "version": "46.0",
+          "platform": "WordPress",
+          "branch": "46.x",
+          "cves": [
+            "CVE-2026-144039"
+          ],
+          "source_ids": [
+            "cve-2026-144039"
+          ]
+        }
+      ],
+      "summary": "The WPO365 WordPress plugin (wpo365-login) versions 45.5 and earlier contain a Critical incorrect privilege assignment vulnerability (CVE-2026-144039, CVSS 3.1 9.8) allowing unauthenticated privilege escalation. Fixed in version 46.0.",
+      "action": "Update the WPO365 (wpo365-login) WordPress plugin to version 46.0 or later and review WordPress administrator accounts.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-144039"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144039",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Patchstack CNA",
+          "source_ids": [
+            "cve-2026-144039"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-144039",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144039",
+          "label": "CVE-2026-144039 (Patchstack CNA)",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wpzoom-social-icons-150834",
+      "product": "Social Icons Widget & Block by WPZOOM (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-150834 (CVSS 3.1 9.8 Critical) is an unauthenticated PHP Object Injection vulnerability in Social Icons Widget & Block by WPZOOM <= 5.0.5.",
+      "cves": [
+        "CVE-2026-150834"
+      ],
+      "affected": "WordPress Social Icons Widget & Block by WPZOOM (social-icons-widget-by-wpzoom) plugin versions <= 5.0.5.",
+      "fixes": [
+        {
+          "component": "Social Icons Widget & Block by WPZOOM",
+          "version": "5.0.6",
+          "platform": "WordPress",
+          "branch": "5.0.x",
+          "cves": [
+            "CVE-2026-150834"
+          ],
+          "source_ids": [
+            "cve-2026-150834"
+          ]
+        }
+      ],
+      "summary": "The Social Icons Widget & Block by WPZOOM WordPress plugin versions 5.0.5 and earlier contain a Critical deserialization of untrusted data vulnerability (CVE-2026-150834, CVSS 3.1 9.8) allowing unauthenticated PHP Object Injection. Fixed in version 5.0.6.",
+      "action": "Update the Social Icons Widget & Block by WPZOOM WordPress plugin to version 5.0.6 or later.",
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-150834"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150834",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Patchstack CNA",
+          "source_ids": [
+            "cve-2026-150834"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-150834",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150834",
+          "label": "CVE-2026-150834 (Patchstack CNA)",
+          "checked_at": "2026-12-19T02:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation"
           ]
         }
       ]
