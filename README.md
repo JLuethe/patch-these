@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 12:27 AM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 2:28 AM PST.
 
 ### Early signals: not yet verified
 
@@ -32,6 +32,13 @@ No items for this audience in this edition.
 - **[HeadlessX](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-headlessx-api-proxy-154738) — Act soon / Update:** Upgrade HeadlessX to 2.2.0 or later and rotate DASHBOARD\_INTERNAL\_API\_KEY and any generated API keys if the dashboard was exposed.
 - **[libEtPan mail library (GnuTLS backend)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-libetpan-gnutls-152982) — Act soon / Mitigate:** Audit mail clients and server tools built against libEtPan with GnuTLS; build against the OpenSSL backend with strict certificate verification or apply the upstream fix from PR #474 until a new release ships.
 - **[WordPress VikAppointments Services Booking Calendar plugin](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wordpress-vikappointments-145201) — Act soon / Mitigate:** Check whether a patched release beyond 1.2.24 is available from the vendor; if not, deactivate the plugin or block unauthenticated access to its AJAX upload endpoints via WAF/server rules immediately.
+- **[Weblate (web-based continuous localization platform)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-weblate-backup-rce-4145567) — Act soon / Check applicability:** Update Weblate to the latest available release, restrict permissions for creating projects and importing project backups to trusted administrators, and review recent project backup imports for unexpected files or modifications.
+- **[Gravity Forms (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-gravity-forms-118130) — Act soon / Check applicability:** Check Gravity Forms immediately for a patch beyond 3.2.2, disable script execution in WordPress upload directories, and audit public forms that accept file uploads.
+- **[TemPlaza TZ Portfolio+ / TZ Portfolio (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tz-portfolio-plus-146805) — Act soon / Update:** Update TZ Portfolio+ to 2.7.5 and complete its post-install setup wizard immediately (or upgrade TZ Portfolio 4 to 5.0.0), and check Joomla access logs for suspicious shownIds requests.
+- **[Laminas laminas/laminas-db (PHP database library)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-laminas-db-lp-2026-12) — Act soon / Update:** Upgrade laminas/laminas-db to version 2.22.2 via Composer and validate that application code rejects unexpected array values before passing user input to insert or update calls.
+- **[EticSoft SanalPosPRO PrestaShop Payment Module](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-sanalpospro-prestashop-138673) — Act soon / Update:** Update the SanalPosPRO PrestaShop Payment Module to version 10.1.1 or later and review recent payment module transactions and admin logs for unauthorized activity.
+- **[qcadoo MES (Manufacturing Execution System)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-qcadoo-mes-155809) — Act soon / Update:** Upgrade qcadoo MES to version 3.2.3 or later and audit installed plugins for unauthorized additions.
+- **[IBM Netezza Appliance (CallHome, NPS, Cyclops, Platform)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-ibm-netezza-128888) — Act soon / Check applicability:** Review IBM Security Bulletin 7301139 and apply the vendor's recommended patches or permission remediations across affected Netezza Appliance components.
 
 <!-- END GENERATED EDITION -->
 

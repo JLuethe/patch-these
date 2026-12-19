@@ -4,8 +4,22 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-19T08:27:10Z",
-  "corrections": [],
+  "updated_at": "2026-12-19T10:28:18Z",
+  "corrections": [
+    {
+      "at": "2026-12-19T10:28:18Z",
+      "summary": "2 AM social scan: added 7 verified Act soon items (Weblate HackerOne #4145567 Critical RCE, Gravity Forms CVE-2026-118130 unauthenticated file upload, TZ Portfolio+ 2.7.5 CVE-2026-146805/146801 SQLi, Laminas laminas-db LP-2026-12 SQLi, SanalPosPRO PrestaShop CVE-2026-138673 CVSS 9.8, qcadoo MES CVE-2026-155809, and IBM Netezza Appliance CVE-2026-128888).",
+      "item_ids": [
+        "weblate-backup-rce-4145567",
+        "gravity-forms-118130",
+        "tz-portfolio-plus-146805",
+        "laminas-db-lp-2026-12",
+        "sanalpospro-prestashop-138673",
+        "qcadoo-mes-155809",
+        "ibm-netezza-128888"
+      ]
+    }
+  ],
   "featured_item_ids": [
     "komodo-periphery-110631",
     "wordpress-pods-3-3-9-3",
@@ -130,7 +144,7 @@
           "id": "piskuit-researcher-blog",
           "kind": "researcher_report",
           "url": "https://subjective.work/blog/piskuit/en.html",
-          "label": "Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
+          "label": "Mohammed al-Ramadany: PiSKuit \u2014 WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
           "checked_at": "2026-12-19T08:27:10Z",
           "supports": [
             "summary",
@@ -155,7 +169,7 @@
     },
     {
       "id": "wordpress-pods-3-3-9-3",
-      "product": "WordPress Pods – Custom Content Types and Fields plugin",
+      "product": "WordPress Pods \u2013 Custom Content Types and Fields plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -164,10 +178,10 @@
       "fix_status": "available",
       "priority_reason": "Critical CVSS 9.8 unauthenticated SQL injection (WPSEC-2026-5770) in Pods <= 3.3.9.2, installed on 100,000+ WordPress sites, with security release 3.3.9.3 and 2.7+ backports available.",
       "cves": [],
-      "affected": "Pods – Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
+      "affected": "Pods \u2013 Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
       "fixes": [
         {
-          "component": "Pods – Custom Content Types and Fields",
+          "component": "Pods \u2013 Custom Content Types and Fields",
           "version": "3.3.9.3",
           "platform": "WordPress",
           "branch": "3.3",
@@ -243,7 +257,7 @@
       "cves": [
         "CVE-2026-149818"
       ],
-      "affected": "grpcio Python package 1.84.0–1.84.4, 1.85.0–1.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
+      "affected": "grpcio Python package 1.84.0\u20131.84.4, 1.85.0\u20131.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
       "fixes": [
         {
           "component": "grpcio",
@@ -619,6 +633,560 @@
             "steps",
             "cvss",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weblate-backup-rce-4145567",
+      "product": "Weblate (web-based continuous localization platform)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Disclosed on HackerOne on December 19, 2026 (CVSS 9.9 Critical, no CVE assigned yet): an authenticated user who can add a project to a workspace can upload a crafted project backup to achieve remote code execution as the Weblate service user.",
+      "cves": [],
+      "affected": "Weblate instances allowing authenticated users to import project backups (exact fixed version not stated in the public HackerOne report).",
+      "fixes": [],
+      "summary": "HackerOne report #4145567 (disclosed December 19, 2026, rated Critical / CVSS 9.9, no CVE assigned yet) details a remote code execution vulnerability in Weblate. An authenticated user permitted to add a project to a workspace can upload a project backup whose local_revision value is passed to Git as an option without validation, allowing arbitrary file writes to paths writable by the Weblate service user and leading to code execution.",
+      "action": "Update Weblate to the latest available release, restrict permissions for creating projects and importing project backups to trusted administrators, and review recent project backup imports for unexpected files or modifications.",
+      "steps": [
+        "Check your Weblate deployment against the latest upstream release and apply any security updates covering project backup revision validation.",
+        "Restrict project creation and project backup import privileges to trusted administrators only.",
+        "Audit recent project backup imports and files writable by the Weblate service user for unauthorized changes."
+      ],
+      "gaps": "No CVE identifier or fixed Weblate version number is listed in the public HackerOne disclosure summary.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://hackerone.com/reports/4145567",
+        "original_published_at": "2026-12-19T09:22:40Z",
+        "first_seen_at": "2026-12-19T10:19:00Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "h1-weblate-4145567",
+          "kind": "researcher_report",
+          "url": "https://hackerone.com/reports/4145567",
+          "label": "HackerOne #4145567: Project backup revision option injection enables RCE as the Weblate service user",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "rynosec-x-weblate",
+          "kind": "social_report",
+          "url": "https://x.com/rynosec/status/2134222337100894277",
+          "label": "rynosec on X: Weblate HackerOne #4145567 disclosure",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravity-forms-118130",
+      "product": "Gravity Forms (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CVE-2026-118130 (CVSS 3.1 8.1 High, published December 19, 2026) allows unauthenticated arbitrary file upload in Gravity Forms <= 3.2.2 via file upload field extension validation bypass, enabling remote code execution where server configuration permits execution.",
+      "cves": [
+        "CVE-2026-118130"
+      ],
+      "affected": "Gravity Forms WordPress plugin versions up to and including 3.2.2.",
+      "fixes": [],
+      "summary": "Gravity Forms for WordPress through version 3.2.2 is vulnerable to unauthenticated arbitrary file upload (CVE-2026-118130, CVSS 3.1 8.1) in the upload_tmp_file function due to insufficient file extension validation. Unauthenticated attackers can bypass extension restrictions on forms with file upload fields, potentially achieving remote code execution if the web server allows execution of uploaded files.",
+      "action": "Check Gravity Forms immediately for a patch beyond 3.2.2, disable script execution in WordPress upload directories, and audit public forms that accept file uploads.",
+      "steps": [
+        "Check the Gravity Forms dashboard and changelog for an update newer than 3.2.2 and apply it as soon as available.",
+        "Ensure PHP and other script execution is disabled in wp-content/uploads (including Gravity Forms upload folders) at the web server level.",
+        "Review public-facing forms using File Upload fields and audit upload directories for unexpected files."
+      ],
+      "gaps": "The CVE record lists all versions through 3.2.2 as affected and does not yet name a fixed release.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-118130",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "Wordfence",
+          "source_ids": [
+            "cve-2026-118130-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9b170c06-0a97-44e1-a3eb-428057c27a53?source=cve",
+        "original_published_at": "2026-12-19T08:25:40Z",
+        "first_seen_at": "2026-12-19T10:17:18Z",
+        "detected_via": "mastodon:offseq"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-118130-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-118130",
+          "label": "CVE-2026-118130: Gravity Forms <= 3.2.2 unauthenticated arbitrary file upload",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "wordfence-118130",
+          "kind": "researcher_report",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9b170c06-0a97-44e1-a3eb-428057c27a53?source=cve",
+          "label": "Wordfence Threat Intelligence: Gravity Forms <= 3.2.2 Arbitrary File Upload",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tz-portfolio-plus-146805",
+      "product": "TemPlaza TZ Portfolio+ / TZ Portfolio (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated SQL injection (CVSS 4.0 9.3 Critical) in public Portfolio and Search views; TemPlaza released TZ Portfolio+ 2.7.5 on December 19, 2026, and sites must finish the post-install setup wizard or the vulnerable files stay active.",
+      "cves": [
+        "CVE-2026-146805",
+        "CVE-2026-146801"
+      ],
+      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5\u20132.7.3) and TZ Portfolio 4.0.0\u20134.1.2 on Joomla sites.",
+      "fixes": [
+        {
+          "component": "TZ Portfolio+",
+          "version": "2.7.5",
+          "platform": "Joomla",
+          "branch": "2.7",
+          "cves": [
+            "CVE-2026-146805"
+          ],
+          "source_ids": [
+            "mysitesguru-tz-portfolio"
+          ]
+        },
+        {
+          "component": "TZ Portfolio",
+          "version": "5.0.0",
+          "platform": "Joomla",
+          "branch": "5.0",
+          "cves": [
+            "CVE-2026-146801"
+          ],
+          "source_ids": [
+            "mysitesguru-tz-portfolio"
+          ]
+        }
+      ],
+      "summary": "TemPlaza's TZ Portfolio+ (CVE-2026-146805) and TZ Portfolio 4 (CVE-2026-146801, CVSS 4.0 9.3 Critical) contain an unauthenticated SQL injection vulnerability in public Portfolio and Search views caused by missing integer casting on the shownIds parameter. TemPlaza released TZ Portfolio 5.0.0 on December 15 and followed with TZ Portfolio+ 2.7.5 on December 19, 2026 so existing TZ Portfolio+ sites can patch in place; administrators must finish the 2.7.5 setup wizard after installing or the old vulnerable files remain in place.",
+      "action": "Update TZ Portfolio+ to 2.7.5 and complete its post-install setup wizard immediately (or upgrade TZ Portfolio 4 to 5.0.0), and check Joomla access logs for suspicious shownIds requests.",
+      "steps": [
+        "Update TZ Portfolio+ to version 2.7.5 on all affected Joomla sites.",
+        "Complete the TZ Portfolio+ 2.7.5 setup wizard after installation so the patched files are copied into place.",
+        "For sites running TZ Portfolio 4, upgrade to TZ Portfolio 5.0.0 and review web logs for anomalous requests to Portfolio or Search views."
+      ],
+      "gaps": "No confirmed in-the-wild exploitation reported yet, though the vulnerable views are publicly reachable without authentication.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://mysites.guru/blog/tz-portfolio-5-0-0-sql-injection/",
+        "original_published_at": "2026-12-16T22:30:28Z",
+        "first_seen_at": "2026-12-19T10:19:00Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-146805-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-146805",
+          "label": "CVE-2026-146805: TZ Portfolio+ unauthenticated SQL injection",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mysitesguru-tz-portfolio",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/tz-portfolio-5-0-0-sql-injection/",
+          "label": "mySites.guru: TZ Portfolio+ 2.7.5 and TZ Portfolio 5.0.0 Fix a No-Login SQL Injection",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laminas-db-lp-2026-12",
+      "product": "Laminas laminas/laminas-db (PHP database library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Laminas Security Advisory LP-2026-12 (CVSS 3.1 8.8 High, GHSA-r2h8-qxc7-p29f, no CVE yet): passing array values to Insert::values(), Insert::__set(), or Update::set() allows SQL injection that bypasses prepared statements.",
+      "cves": [],
+      "affected": "laminas/laminas-db versions 2.4.0 through 2.22.1.",
+      "fixes": [
+        {
+          "component": "laminas/laminas-db",
+          "version": "2.22.2",
+          "platform": "PHP",
+          "branch": "2.22",
+          "cves": [],
+          "source_ids": [
+            "laminas-lp-2026-12"
+          ]
+        }
+      ],
+      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value\u2014such as from a parsed request body\u2014AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
+      "action": "Upgrade laminas/laminas-db to version 2.22.2 via Composer and validate that application code rejects unexpected array values before passing user input to insert or update calls.",
+      "steps": [
+        "Upgrade laminas/laminas-db to 2.22.2 (composer update laminas/laminas-db) across PHP applications.",
+        "Review application code that passes parsed request data directly into Insert::values(), Insert::__set(), or Update::set() and enforce scalar type validation.",
+        "Also check for phpdb/php-db dependencies affected by companion advisory GHSA-49f5-x8xq-3p4c."
+      ],
+      "gaps": "No CVE identifier has been assigned yet; tracked under LP-2026-12 and GHSA-r2h8-qxc7-p29f.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://getlaminas.org/security/advisory/LP-2026-12",
+        "original_published_at": "2026-12-16T00:00:00Z",
+        "first_seen_at": "2026-12-19T10:19:00Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "laminas-lp-2026-12",
+          "kind": "vendor_advisory",
+          "url": "https://getlaminas.org/security/advisory/LP-2026-12",
+          "label": "Laminas Security Advisory LP-2026-12: SQL injection via array values in Insert::values() and Update::set()",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sanalpospro-prestashop-138673",
+      "product": "EticSoft SanalPosPRO PrestaShop Payment Module",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-138673 (CVSS 3.1 9.8 Critical, published December 18, 2026): missing authentication for a critical function allows authentication bypass in the SanalPosPRO PrestaShop payment module 10.1.0.",
+      "cves": [
+        "CVE-2026-138673"
+      ],
+      "affected": "EticSoft SanalPosPRO PrestaShop Payment Module version 10.1.0 (before 10.1.1).",
+      "fixes": [
+        {
+          "component": "SanalPosPRO PrestaShop Payment Module",
+          "version": "10.1.1",
+          "platform": "PrestaShop",
+          "branch": "10.1",
+          "cves": [
+            "CVE-2026-138673"
+          ],
+          "source_ids": [
+            "cve-2026-138673-record",
+            "trcert-tr-26-1782"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-138673 (CVSS 3.1 9.8 Critical, TR-26-1782) is a missing authentication vulnerability in EticSoft's SanalPosPRO PrestaShop Payment Module version 10.1.0 that allows unauthenticated remote attackers to bypass authentication for critical payment module functions. EticSoft fixed the issue in version 10.1.1.",
+      "action": "Update the SanalPosPRO PrestaShop Payment Module to version 10.1.1 or later and review recent payment module transactions and admin logs for unauthorized activity.",
+      "steps": [
+        "Upgrade SanalPosPRO for PrestaShop from 10.1.0 to 10.1.1 or later.",
+        "Audit recent payment callbacks, order status changes, and module configuration logs for unauthorized modifications."
+      ],
+      "gaps": "No active exploitation reported yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-138673",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "TR-CERT",
+          "source_ids": [
+            "cve-2026-138673-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1782",
+        "original_published_at": "2026-12-18T11:15:03Z",
+        "first_seen_at": "2026-12-19T10:19:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-138673-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138673",
+          "label": "CVE-2026-138673: SanalPosPRO PrestaShop Payment Module Missing Authorization",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "trcert-tr-26-1782",
+          "kind": "government_alert",
+          "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1782",
+          "label": "TR-CERT Advisory TR-26-1782: SanalPosPRO PrestaShop Payment Module",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qcadoo-mes-155809",
+      "product": "qcadoo MES (Manufacturing Execution System)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155809 (CVSS 3.1 8.8 / 4.0 8.7 High, published December 18, 2026): missing role check in the plugin installer lets any authenticated user trigger plugin downloads; fixed in qcadoo MES 3.2.3.",
+      "cves": [
+        "CVE-2026-155809"
+      ],
+      "affected": "qcadoo MES versions before 3.2.3.",
+      "fixes": [
+        {
+          "component": "qcadoo MES",
+          "version": "3.2.3",
+          "platform": "Java",
+          "branch": "3.2",
+          "cves": [
+            "CVE-2026-155809"
+          ],
+          "source_ids": [
+            "cve-2026-155809-record",
+            "qcadoo-mes-3-2-3"
+          ]
+        }
+      ],
+      "summary": "qcadoo MES prior to version 3.2.3 contains a missing authorization vulnerability (CVE-2026-155809, CVSS 3.1 8.8 / 4.0 8.7 High) in PluginManagmentUrlController's performDownload.html endpoint. Because the action lacks a role check and only requires basic authentication, low-privileged authenticated users can invoke plugin installer downloads. Fixed in qcadoo MES 3.2.3.",
+      "action": "Upgrade qcadoo MES to version 3.2.3 or later and audit installed plugins for unauthorized additions.",
+      "steps": [
+        "Upgrade qcadoo MES to version 3.2.3 or later.",
+        "Review installed qcadoo plugins and application logs for unexpected calls to performDownload.html."
+      ],
+      "gaps": "No active exploitation reported yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155809",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155809-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/qcadoo/mes/releases/tag/3.2.3",
+        "original_published_at": "2026-12-18T19:42:22Z",
+        "first_seen_at": "2026-12-19T10:17:18Z",
+        "detected_via": "bluesky:thehackerwire"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155809-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155809",
+          "label": "CVE-2026-155809: qcadoo MES Missing Authorization via Plugin Installer",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "qcadoo-mes-3-2-3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/qcadoo/mes/releases/tag/3.2.3",
+          "label": "GitHub Release: qcadoo/mes 3.2.3",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-netezza-128888",
+      "product": "IBM Netezza Appliance (CallHome, NPS, Cyclops, Platform)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CVE-2026-128888 (CVSS 3.1 8.8 High, published December 18, 2026, IBM Bulletin 7301139): incorrect default permissions across Netezza CallHome, NPS, Cyclops, and Platform allow local attackers to escalate privileges.",
+      "cves": [
+        "CVE-2026-128888"
+      ],
+      "affected": "IBM Netezza Appliance CallHome 1.0.0.0\u20131.0.2.7, NPS 11.3.0.2-IF2\u201311.3.1.5, Cyclops 11.3.0.2-IF2\u201311.3.1.5, and Platform 1.0.0.0\u20131.0.2.0 SP04.",
+      "fixes": [],
+      "summary": "IBM disclosed CVE-2026-128888 (CVSS 3.1 8.8 High) in IBM Security Bulletin 7301139 on December 18, 2026. Incorrect default permissions in IBM Netezza Appliance CallHome, NPS, Cyclops, and Platform software allow a local attacker to gain elevated privileges due to improper access control.",
+      "action": "Review IBM Security Bulletin 7301139 and apply the vendor's recommended patches or permission remediations across affected Netezza Appliance components.",
+      "steps": [
+        "Consult IBM Security Bulletin 7301139 to obtain the appropriate Netezza CallHome, NPS, Cyclops, and Platform fixes.",
+        "Restrict local shell and administrative access on Netezza appliances until remediation is applied."
+      ],
+      "gaps": "Exact fixed version numbers are provided in IBM Security Bulletin 7301139 rather than the public CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-128888",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "IBM",
+          "source_ids": [
+            "cve-2026-128888-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.ibm.com/support/pages/node/7301139",
+        "original_published_at": "2026-12-18T20:37:05Z",
+        "first_seen_at": "2026-12-19T10:17:18Z",
+        "detected_via": "bluesky:thehackerwire"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-128888-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128888",
+          "label": "CVE-2026-128888: IBM Netezza Appliance Incorrect Default Permissions",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-bulletin-7301139",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7301139",
+          "label": "IBM Security Bulletin 7301139: IBM Netezza Appliance CVE-2026-128888",
+          "checked_at": "2026-12-19T10:28:18Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "discovery"
           ]
         }
       ]
