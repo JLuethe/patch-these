@@ -1,0 +1,627 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-19",
+  "coverage_start": "2026-12-19",
+  "coverage_end": "2026-12-19",
+  "published_at": "2026-12-19T08:27:10Z",
+  "updated_at": "2026-12-19T08:27:10Z",
+  "corrections": [],
+  "featured_item_ids": [
+    "komodo-periphery-110631",
+    "wordpress-pods-3-3-9-3",
+    "grpcio-asyncio-149818"
+  ],
+  "items": [
+    {
+      "id": "komodo-periphery-110631",
+      "product": "Mogh Tech Komodo Periphery (self-hosted Docker management)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "VulnCheck KEV lists CVE-2026-110631 (CVSS 4.0 9.3) as exploited in the wild; default empty core_public_keys and passkeys lists fail open on port 8120, allowing unauthenticated root command execution on managed hosts.",
+      "cves": [
+        "CVE-2026-110631"
+      ],
+      "affected": "Mogh Tech Komodo Periphery through 2.3.4 when core_public_keys and passkeys are left empty (default).",
+      "fixes": [],
+      "summary": "Komodo Periphery through version 2.3.4 fails open by default when core_public_keys and passkeys lists are empty. An unauthenticated attacker who can reach port 8120 can present any generated keypair to connect as a trusted Core and invoke Periphery API requests, including terminal sessions and container operations, typically executing commands as root. VulnCheck KEV lists CVE-2026-110631 as actively exploited in the wild (confirmed December 19, 2026); it is not yet listed in CISA KEV.",
+      "action": "Immediately verify that Komodo Periphery port 8120 is not exposed to untrusted networks, configure explicit core_public_keys or passkeys, upgrade to the latest Komodo release, and inspect managed hosts for unauthorized container or terminal activity.",
+      "steps": [
+        "Restrict network access to Komodo Periphery port 8120 so only trusted Komodo Core hosts can connect.",
+        "Configure non-empty core_public_keys or passkeys on every Periphery agent rather than relying on defaults.",
+        "Check for a newer Komodo release beyond 2.3.4 and audit managed hosts for unexpected containers, SSH keys, or terminal sessions."
+      ],
+      "gaps": "NVD lists versions through 2.3.4 as affected with no fixed release specified; CISA KEV does not yet list CVE-2026-110631.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-vulncheck-110631"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-110631",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "nvd-cve-2026-110631"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://exploitpulse.com/event/vulncheck-cve-2026-110631",
+        "original_published_at": "2026-12-19T06:25:49Z",
+        "first_seen_at": "2026-12-19T08:15:48Z",
+        "detected_via": "bluesky:exploitpulse"
+      },
+      "sources": [
+        {
+          "id": "nvd-cve-2026-110631",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110631",
+          "label": "NVD CVE-2026-110631: Komodo Periphery authentication bypass",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "exploitpulse-vulncheck-110631",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/vulncheck-cve-2026-110631",
+          "label": "ExploitPulse (VulnCheck KEV): CVE-2026-110631 exploited in the wild",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glinet-flint2-piskuit-bypass",
+      "product": "GL.iNet Flint 2 (GL-MT6000) Wi-Fi router",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Researcher Mohammed al-Ramadany published 'PiSKuit' hours after GL.iNet released firmware 4.11.5 (intended to patch SAEnguine), showing WPA2 and mixed WPA2/WPA3 networks can still be joined without the Wi-Fi password and routers can be rebooted or frozen unauthenticated.",
+      "cves": [],
+      "affected": "GL.iNet Flint 2 (GL-MT6000) running proprietary MediaTek mt_wifi driver 7.6.7.1, including newly released firmware 4.11.5 (and earlier 4.11.4).",
+      "fixes": [],
+      "summary": "Not yet acknowledged by GL.iNet or MediaTek. Hours after GL.iNet released firmware 4.11.5 on December 18, 2026 to address the SAEnguine MediaTek Wi-Fi driver flaws, security researcher Mohammed al-Ramadany published follow-up research ('PiSKuit') showing that firmware 4.11.5 still allows unauthenticated attackers within Wi-Fi range to join WPA2-only and mixed WPA2/WPA3 networks without knowing the password, bypass authentication on WPA3-only networks under specific conditions, and trigger unauthenticated router reboots or freezes requiring a physical power cycle.",
+      "action": "Do not rely on GL.iNet firmware 4.11.5 alone to secure Flint 2 Wi-Fi networks: isolate wireless clients from sensitive LAN hosts and router administration interfaces, watch for a further GL.iNet/MediaTek driver update, or consider mainline OpenWrt using the open-source mt76 driver if supported by your setup.",
+      "steps": [
+        "Treat Wi-Fi networks served by GL.iNet Flint 2 (including firmware 4.11.5) as potentially bypassable by nearby attackers until GL.iNet ships a complete fix.",
+        "Restrict router management access and sensitive internal services from wireless clients, and use WPA3-only mode where compatible (while noting specific bypass conditions remain).",
+        "Monitor GL.iNet firmware releases for an updated MediaTek mt_wifi driver beyond 7.6.7.1, or evaluate mainline OpenWrt with the open-source mt76 driver."
+      ],
+      "gaps": "No CVE numbers or vendor acknowledgment from GL.iNet or MediaTek yet; other GL.iNet models using the same proprietary MediaTek driver may also be affected.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://subjective.work/blog/piskuit/en.html",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-19T08:15:48Z",
+        "detected_via": "x:auth"
+      },
+      "sources": [
+        {
+          "id": "piskuit-researcher-blog",
+          "kind": "researcher_report",
+          "url": "https://subjective.work/blog/piskuit/en.html",
+          "label": "Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "thecybersecguru-x-piskuit",
+          "kind": "social_report",
+          "url": "https://x.com/thecybersecguru/status/2134188870527078401",
+          "label": "TheCyberSecGuru on X: GL.iNet Flint 2 firmware 4.11.5 PiSKuit bypass",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-pods-3-3-9-3",
+      "product": "WordPress Pods – Custom Content Types and Fields plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical CVSS 9.8 unauthenticated SQL injection (WPSEC-2026-5770) in Pods <= 3.3.9.2, installed on 100,000+ WordPress sites, with security release 3.3.9.3 and 2.7+ backports available.",
+      "cves": [],
+      "affected": "Pods – Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
+      "fixes": [
+        {
+          "component": "Pods – Custom Content Types and Fields",
+          "version": "3.3.9.3",
+          "platform": "WordPress",
+          "branch": "3.3",
+          "cves": [],
+          "source_ids": [
+            "pods-3-3-9-3-release",
+            "wpsec-2026-5770"
+          ]
+        }
+      ],
+      "summary": "Pods Framework released security update 3.3.9.3 (along with backports for major branches starting at 2.7+) on December 17, 2026. On December 18, WPSec disclosed WPSEC-2026-5770 (CVSS 3.1 9.8), an unauthenticated SQL injection via the _pods_id parameter in front-end form submissions (PodsAPI::process_form via the pods_admin AJAX action) affecting versions 3.3.0 through 3.3.9.2, alongside additional authenticated SQL injection, IDOR, and mass-assignment fixes.",
+      "action": "Update the Pods WordPress plugin to 3.3.9.3 (or the corresponding 2.7+ backported security release) immediately.",
+      "steps": [
+        "Update Pods to 3.3.9.3 via the WordPress dashboard or WP-CLI; sites on legacy 2.7+ branches should install the corresponding backported security release.",
+        "Review database and web server logs for suspicious pods_admin AJAX requests containing _pods_id parameters if your site exposed front-end Pods forms."
+      ],
+      "gaps": "No CVE identifier has been published yet for WPSEC-2026-5770; no active exploitation is confirmed yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://pods.io/2026/12/17/pods-3-3-9-3-security-release-and-backported-releases/",
+        "original_published_at": "2026-12-17T00:00:00Z",
+        "first_seen_at": "2026-12-19T08:19:58Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "pods-3-3-9-3-release",
+          "kind": "vendor_advisory",
+          "url": "https://pods.io/2026/12/17/pods-3-3-9-3-security-release-and-backported-releases/",
+          "label": "Pods Framework: Pods 3.3.9.3 Security Release and Backported Releases",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "discovery"
+          ]
+        },
+        {
+          "id": "wpsec-2026-5770",
+          "kind": "researcher_report",
+          "url": "https://wpsec.com/vuln/WPSEC-2026-5770/",
+          "label": "WPSec WPSEC-2026-5770: Pods <= 3.3.9.2 Unauthenticated SQL Injection (CVSS 9.8)",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grpcio-asyncio-149818",
+      "product": "gRPC Python (grpcio) AsyncIO server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical CVSS 9.2 use-after-free and DoS in grpcio AsyncIO (grpc.aio) servers (CVE-2026-149818 / GHSA-7cp4-9h55-9589) triggered before interceptors or authentication run.",
+      "cves": [
+        "CVE-2026-149818"
+      ],
+      "affected": "grpcio Python package 1.84.0–1.84.4, 1.85.0–1.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
+      "fixes": [
+        {
+          "component": "grpcio",
+          "version": "1.84.5",
+          "platform": "Python (pip)",
+          "branch": "1.84",
+          "cves": [
+            "CVE-2026-149818"
+          ],
+          "source_ids": [
+            "grpc-ghsa-7cp4-9h55-9589"
+          ]
+        },
+        {
+          "component": "grpcio",
+          "version": "1.85.5",
+          "platform": "Python (pip)",
+          "branch": "1.85",
+          "cves": [
+            "CVE-2026-149818"
+          ],
+          "source_ids": [
+            "grpc-ghsa-7cp4-9h55-9589"
+          ]
+        },
+        {
+          "component": "grpcio",
+          "version": "1.86.1",
+          "platform": "Python (pip)",
+          "branch": "1.86",
+          "cves": [
+            "CVE-2026-149818"
+          ],
+          "source_ids": [
+            "grpc-ghsa-7cp4-9h55-9589"
+          ]
+        }
+      ],
+      "summary": "gRPC published GHSA-7cp4-9h55-9589 (CVE-2026-149818, Critical) for a memory corruption and denial-of-service flaw in gRPC Python (grpcio) AsyncIO (grpc.aio) servers. A request carrying an HTTP/2 :path header that is not valid UTF-8 triggers a use-after-free on servers with registered methods (potentially leading to remote code execution) and halts RPC acceptance on all grpc.aio servers. The bug executes before interceptors and authentication handlers run.",
+      "action": "Upgrade grpcio to 1.84.5, 1.85.5, or 1.86.1 (or later) on all services running grpc.aio AsyncIO servers.",
+      "steps": [
+        "Upgrade grpcio via pip/poetry/uv to 1.84.5, 1.85.5, or 1.86.1 or later and restart AsyncIO gRPC server processes.",
+        "Prioritize internet-facing or untrusted-network grpc.aio endpoints, as the flaw bypasses interceptor-level authentication."
+      ],
+      "gaps": "No active exploitation has been reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149818",
+          "score": 9.2,
+          "version": "3.1",
+          "authority": "gRPC",
+          "source_ids": [
+            "grpc-ghsa-7cp4-9h55-9589"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "grpc-ghsa-7cp4-9h55-9589",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/grpc/grpc/security/advisories/GHSA-7cp4-9h55-9589",
+          "label": "gRPC GitHub Security Advisory GHSA-7cp4-9h55-9589 (CVE-2026-149818)",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruflo-mcp-bridge-59726",
+      "product": "Ruflo MCP Bridge",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 10.0 unauthenticated remote code execution in Ruflo's default Docker Compose MCP bridge (< 3.16.3), exposing root shell execution and provider API keys.",
+      "cves": [
+        "CVE-2026-59726"
+      ],
+      "affected": "Ruflo prior to 3.16.3 using the default Docker Compose MCP bridge deployment.",
+      "fixes": [
+        {
+          "component": "ruflo",
+          "version": "3.16.3",
+          "platform": "Docker",
+          "branch": "3.16",
+          "cves": [
+            "CVE-2026-59726"
+          ],
+          "source_ids": [
+            "nvd-cve-2026-59726",
+            "ruflo-v3-16-3"
+          ]
+        }
+      ],
+      "summary": "Ruflo versions prior to 3.16.3 shipped a default Docker Compose configuration that exposed the MCP bridge endpoints (POST /mcp and POST /mcp/:group on port 3001) without authentication. An unauthenticated network attacker can invoke terminal_execute to obtain a root shell inside the bridge container, extract stored LLM provider API keys, and poison AgentDB state. Version 3.16.3 binds the bridge to localhost and enforces token authentication.",
+      "action": "Upgrade Ruflo to 3.16.3 or later, ensure port 3001 is not exposed externally, and rotate any provider API keys that were present in exposed containers.",
+      "steps": [
+        "Upgrade Ruflo to 3.16.3 or later and redeploy with localhost binding and token authentication enabled.",
+        "Rotate LLM provider API keys and inspect AgentDB data if port 3001 was reachable from untrusted networks."
+      ],
+      "gaps": "No confirmed in-the-wild exploitation reported yet, though public PoC references exist.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-59726",
+          "score": 10,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-cve-2026-59726"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-59726",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59726",
+          "label": "NVD CVE-2026-59726: Ruflo MCP bridge unauthenticated RCE",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ruflo-v3-16-3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ruvnet/ruflo/releases/tag/v3.16.3",
+          "label": "Ruflo v3.16.3 release notes",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "fixes",
+            "action",
+            "steps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlessx-api-proxy-154738",
+      "product": "HeadlessX",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical CVSS 9.8 missing authentication in HeadlessX (< 2.2.0) dashboard API proxy route allows unauthenticated attackers to invoke internal backend APIs with full privileges.",
+      "cves": [
+        "CVE-2026-154738"
+      ],
+      "affected": "HeadlessX versions prior to 2.2.0.",
+      "fixes": [
+        {
+          "component": "HeadlessX",
+          "version": "2.2.0",
+          "platform": null,
+          "branch": "2.2",
+          "cves": [
+            "CVE-2026-154738"
+          ],
+          "source_ids": [
+            "nvd-cve-2026-154738",
+            "headlessx-v2-2-0"
+          ]
+        }
+      ],
+      "summary": "HeadlessX before 2.2.0 contains a missing authentication vulnerability (CVE-2026-154738, CVSS 3.1 9.8) in its dashboard catch-all API proxy route, which injects DASHBOARD_INTERNAL_API_KEY without verifying a user session. Unauthenticated remote attackers can call backend API routes with internal privileges to create API keys, modify configuration, manage proxies, and execute scraping jobs.",
+      "action": "Upgrade HeadlessX to 2.2.0 or later and rotate DASHBOARD_INTERNAL_API_KEY and any generated API keys if the dashboard was exposed.",
+      "steps": [
+        "Upgrade HeadlessX to release v2.2.0 or later.",
+        "Rotate DASHBOARD_INTERNAL_API_KEY and audit created API keys and proxy configuration on exposed instances."
+      ],
+      "gaps": "No active exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154738",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-cve-2026-154738"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-154738",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154738",
+          "label": "NVD CVE-2026-154738: HeadlessX missing authentication in dashboard proxy",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "headlessx-v2-2-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/saifyxpro/HeadlessX/releases/tag/v2.2.0",
+          "label": "HeadlessX v2.2.0 release",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "fixes",
+            "action",
+            "steps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libetpan-gnutls-152982",
+      "product": "libEtPan mail library (GnuTLS backend)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unpatched improper TLS certificate validation in libEtPan <= 2.0.1 GnuTLS backend (CVE-2026-152982, CVSS 4.0 9.1 / CVSS 3.1 7.4) allows on-path interception of IMAP, POP3, and SMTP credentials and OAuth2 tokens.",
+      "cves": [
+        "CVE-2026-152982"
+      ],
+      "affected": "libEtPan through 2.0.1 when built with the GnuTLS backend.",
+      "fixes": [],
+      "summary": "libEtPan through version 2.0.1 does not verify peer certificates in its GnuTLS backend (ssl_data_new performs gnutls_handshake without certificate verification). An on-path attacker can present any self-signed certificate to intercept IMAP, POP3, and SMTP sessions and steal passwords, OAuth2 tokens, and email contents. No official release containing a fix has shipped yet (upstream PR #474 is open).",
+      "action": "Audit mail clients and server tools built against libEtPan with GnuTLS; build against the OpenSSL backend with strict certificate verification or apply the upstream fix from PR #474 until a new release ships.",
+      "steps": [
+        "Check whether your applications or Linux packages link libEtPan against GnuTLS.",
+        "Where possible, switch builds to a properly verifying TLS backend or apply upstream PR #474 and monitor distro security updates."
+      ],
+      "gaps": "No official patched release of libEtPan has been published yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152982",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "nvd-cve-2026-152982"
+          ]
+        },
+        {
+          "cve": "CVE-2026-152982",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-cve-2026-152982"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-152982",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152982",
+          "label": "NVD CVE-2026-152982: libEtPan GnuTLS improper certificate validation",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "vulncheck-libetpan-152982",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/libetpan-through-2.0.1-improper-certificate-validation-in-gnutls-backend",
+          "label": "VulnCheck Advisory: libEtPan <= 2.0.1 GnuTLS certificate validation",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-vikappointments-145201",
+      "product": "WordPress VikAppointments Services Booking Calendar plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical CVSS 9.8 unauthenticated arbitrary file upload leading to remote code execution in VikAppointments <= 1.2.24 (CVE-2026-145201).",
+      "cves": [
+        "CVE-2026-145201"
+      ],
+      "affected": "VikAppointments Services Booking Calendar WordPress plugin versions up to and including 1.2.24.",
+      "fixes": [],
+      "summary": "The VikAppointments Services Booking Calendar plugin for WordPress (<= 1.2.24) is vulnerable to unauthenticated arbitrary file upload (CVE-2026-145201, CVSS 3.1 9.8) via missing capability checks on the media.dropupload and configuration.mailpreview AJAX tasks combined with a bypassable pre-dispatch hook and a publicly leaked nonce, allowing remote attackers to upload malicious files and achieve remote code execution.",
+      "action": "Check whether a patched release beyond 1.2.24 is available from the vendor; if not, deactivate the plugin or block unauthenticated access to its AJAX upload endpoints via WAF/server rules immediately.",
+      "steps": [
+        "Update VikAppointments immediately if a release fixing CVE-2026-145201 (> 1.2.24) is available.",
+        "If no fix is available yet, temporarily deactivate the plugin or block unauthenticated requests to media.dropupload and configuration.mailpreview AJAX handlers."
+      ],
+      "gaps": "NVD lists all versions through 1.2.24 as affected with no fixed version specified yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145201",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-cve-2026-145201"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-145201",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145201",
+          "label": "NVD CVE-2026-145201: VikAppointments <= 1.2.24 arbitrary file upload",
+          "checked_at": "2026-12-19T08:27:10Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    }
+  ]
+}
