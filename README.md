@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 12:25 PM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 2:21 PM PST.
 
 ### Early signals: not yet verified
 
@@ -27,6 +27,7 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 12:25 PM PST.
 - **[libexpat (XML parser library)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-libexpat-doprolog-oob-154165) — Act soon / Mitigate:** Disable external DTD / parameter entity parsing in applications using libexpat where possible, or backport upstream PR #1575 until the next libexpat release and OS distro packages ship.
 - **[Tenda AC6 Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-ac6-httpd-cmdi-153349) — Act soon / Mitigate:** Disable WAN/remote web administration on Tenda AC6 routers immediately, restrict management access to trusted LAN devices, and monitor Tenda for a firmware update (or replace the router if end-of-life).
 - **[Caido (web security auditing toolkit)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-caido-0-60-1-security-poc) — Act soon / Update:** Update Caido CLI and Desktop installations to version 0.60.1 or later.
+- **[JetBrains Rider &amp; DataGrip](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-jetbrains-rider-datagrip-2026-3-2) — Act soon / Update:** Update JetBrains Rider and JetBrains DataGrip to 2026.3.2 or later.
 
 ### For app and server owners
 
@@ -83,6 +84,13 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 12:25 PM PST.
 - **[Red Hat Ansible Automation Platform Gateway](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-redhat-aap-gateway-151697) — Act soon / Update:** Apply the Red Hat AAP 2.6 and 2.7 gateway errata (RHSA-2026:118847, RHSA-2026:118860, RHSA-2026:118913) and audit role assignments after in-place upgrades.
 - **[QICK (Quantum Instrumentation Control Kit)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-qick-pyro4-pickle-rce-ch2c) — Act soon / Mitigate:** Disable QICK's optional Pyro4 control server or restrict network access to the RFSoC control port to trusted hosts on an isolated lab network.
 - **[Appcircle Git Clone Component](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-appcircle-git-clone-cmdi-85752) — Act soon / Update:** Update appcircle-git-clone-component to version 1.1.2 or later in your CI workflows.
+- **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-canonical-lxd-auth-cert-bypass-153053) — Act soon / Update:** Upgrade LXD servers to 4.0.18, 5.0.14, 5.21.12, or 6.10.4.
+- **[Red Hat OpenShift Container Platform ORAN O2 IMS Operator](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-redhat-openshift-oran-o2ims-155066) — Act soon / Update:** Apply Red Hat errata RHSA-2026:118210 (OpenShift 4.22) or RHSA-2026:118192 (OpenShift 5.0) to update the ORAN O2 IMS operator.
+- **[Red Hat Trusted Artifact Signer Policy Controller Operator](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-redhat-rhtas-policy-controller-156000) — Act soon / Update:** Apply Red Hat errata RHSA-2026:119421 to update the Policy Controller Operator on Red Hat Trusted Artifact Signer 1.5.
+- **[Agentica (Python AI agent framework)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-agentica-sandbox-escape-154724) — Act soon / Update:** Upgrade the agentica Python package to 1.6.6 or later.
+- **[Eclipse Grizzly &amp; Grizzly Memcached](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-eclipse-grizzly-hpack-140986-memcached-88821) — Act soon / Update:** Upgrade Eclipse Grizzly to 5.0.4+ and Eclipse Grizzly Memcached to 1.4.1+.
+- **[Microchip eCos SDK &amp; Ethernet Switch Software (VSC6810/6812/6813/6815)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-microchip-ecos-switch-overflow-86568) — Act soon / Update:** Update Microchip switch software stacks to 2026.09 (or check OEM switch vendor firmware updates) and restrict management HTTP/HTTPS interfaces from untrusted networks.
+- **[Justniffer (TCP packet sniffer)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-justniffer-ip-fragment-102528) — Act soon / Update:** Upgrade Justniffer to version 0.6.14 or later.
 - **[Starlette (and FastAPI)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-starlette-fastapi-newline-route-155940) — Monitor / Update:** Upgrade Starlette to 1.11.1 or later and enforce authorization directly on application endpoints rather than relying solely on upstream path blocks.
 
 <!-- END GENERATED EDITION -->

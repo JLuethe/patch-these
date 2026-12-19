@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-19T20:25:08Z",
+  "updated_at": "2026-12-19T22:21:34Z",
   "corrections": [
     {
       "at": "2026-12-19T10:28:18Z",
@@ -88,6 +88,21 @@
         "qick-pyro4-pickle-rce-ch2c",
         "appcircle-git-clone-cmdi-85752",
         "starlette-fastapi-newline-route-155940"
+      ]
+    },
+    {
+      "at": "2026-12-19T22:21:34Z",
+      "summary": "2 PM social scan: added 8 verified Act soon items (Canonical LXD auth/cert bypass CVE-2026-153053, Red Hat OpenShift ORAN O2 IMS cross-namespace BareMetalHost hijack CVE-2026-155066, Red Hat Trusted Artifact Signer Policy Controller Operator config injection CVE-2026-156000, Agentica sandbox escape CVE-2026-154724, Eclipse Grizzly HPACK desync CVE-2026-140986 & Memcached deserialization CVE-2026-88821, Microchip eCos/switch stack buffer overflow CVE-2026-86568, JetBrains Rider & DataGrip 2026.3.2 code execution CVE-2026-152690/152702, and Justniffer IP fragment over-read CVE-2026-102528); updated WWBN AVideo 29.11.0 item to include CVE-2026-156043 and CVE-2026-156044.",
+      "item_ids": [
+        "canonical-lxd-auth-cert-bypass-153053",
+        "redhat-openshift-oran-o2ims-155066",
+        "redhat-rhtas-policy-controller-156000",
+        "agentica-sandbox-escape-154724",
+        "eclipse-grizzly-hpack-140986-memcached-88821",
+        "microchip-ecos-switch-overflow-86568",
+        "jetbrains-rider-datagrip-2026-3-2",
+        "justniffer-ip-fragment-102528",
+        "wwbn-avideo-29-11-0-156045"
       ]
     }
   ],
@@ -215,7 +230,7 @@
           "id": "piskuit-researcher-blog",
           "kind": "researcher_report",
           "url": "https://subjective.work/blog/piskuit/en.html",
-          "label": "Mohammed al-Ramadany: PiSKuit \u2014 WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
+          "label": "Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
           "checked_at": "2026-12-19T08:27:10Z",
           "supports": [
             "summary",
@@ -240,7 +255,7 @@
     },
     {
       "id": "wordpress-pods-3-3-9-3",
-      "product": "WordPress Pods \u2013 Custom Content Types and Fields plugin",
+      "product": "WordPress Pods – Custom Content Types and Fields plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -249,10 +264,10 @@
       "fix_status": "available",
       "priority_reason": "Critical CVSS 9.8 unauthenticated SQL injection (WPSEC-2026-5770) in Pods <= 3.3.9.2, installed on 100,000+ WordPress sites, with security release 3.3.9.3 and 2.7+ backports available.",
       "cves": [],
-      "affected": "Pods \u2013 Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
+      "affected": "Pods – Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
       "fixes": [
         {
-          "component": "Pods \u2013 Custom Content Types and Fields",
+          "component": "Pods – Custom Content Types and Fields",
           "version": "3.3.9.3",
           "platform": "WordPress",
           "branch": "3.3",
@@ -328,7 +343,7 @@
       "cves": [
         "CVE-2026-149818"
       ],
-      "affected": "grpcio Python package 1.84.0\u20131.84.4, 1.85.0\u20131.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
+      "affected": "grpcio Python package 1.84.0–1.84.4, 1.85.0–1.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
       "fixes": [
         {
           "component": "grpcio",
@@ -861,7 +876,7 @@
         "CVE-2026-146805",
         "CVE-2026-146801"
       ],
-      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5\u20132.7.3) and TZ Portfolio 4.0.0\u20134.1.2 on Joomla sites.",
+      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5–2.7.3) and TZ Portfolio 4.0.0–4.1.2 on Joomla sites.",
       "fixes": [
         {
           "component": "TZ Portfolio+",
@@ -965,7 +980,7 @@
           ]
         }
       ],
-      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value\u2014such as from a parsed request body\u2014AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
+      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value—such as from a parsed request body—AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
       "action": "Upgrade laminas/laminas-db to version 2.22.2 via Composer and validate that application code rejects unexpected array values before passing user input to insert or update calls.",
       "steps": [
         "Upgrade laminas/laminas-db to 2.22.2 (composer update laminas/laminas-db) across PHP applications.",
@@ -1199,7 +1214,7 @@
       "cves": [
         "CVE-2026-128888"
       ],
-      "affected": "IBM Netezza Appliance CallHome 1.0.0.0\u20131.0.2.7, NPS 11.3.0.2-IF2\u201311.3.1.5, Cyclops 11.3.0.2-IF2\u201311.3.1.5, and Platform 1.0.0.0\u20131.0.2.0 SP04.",
+      "affected": "IBM Netezza Appliance CallHome 1.0.0.0–1.0.2.7, NPS 11.3.0.2-IF2–11.3.1.5, Cyclops 11.3.0.2-IF2–11.3.1.5, and Platform 1.0.0.0–1.0.2.0 SP04.",
       "fixes": [],
       "summary": "IBM disclosed CVE-2026-128888 (CVSS 3.1 8.8 High) in IBM Security Bulletin 7301139 on December 18, 2026. Incorrect default permissions in IBM Netezza Appliance CallHome, NPS, Cyclops, and Platform software allow a local attacker to gain elevated privileges due to improper access control.",
       "action": "Review IBM Security Bulletin 7301139 and apply the vendor's recommended patches or permission remediations across affected Netezza Appliance components.",
@@ -2938,7 +2953,7 @@
       "summary": "In Eclipse Grizzly before 4.1.0 and 5.0.0 through <5.0.3, repeated HTTP/2 requests trigger frequent HTTP 431 errors and a denial-of-service condition due to a truncated flag not being reset. Fixed in 4.1.0 and 5.0.3.",
       "action": "Upgrade Eclipse Grizzly to version 4.1.0 (4.x) or 5.0.3 (5.x) or later.",
       "steps": [
-        "Check Java services and GlassFish deployments for Eclipse Grizzly < 4.1.0 or 5.0.0\u20135.0.2.",
+        "Check Java services and GlassFish deployments for Eclipse Grizzly < 4.1.0 or 5.0.0–5.0.2.",
         "Upgrade to Grizzly 4.1.0+ or 5.0.3+ and redeploy."
       ],
       "gaps": "No in-the-wild exploitation reported.",
@@ -3000,7 +3015,7 @@
     },
     {
       "id": "wordpress-media-sweep-152352",
-      "product": "WordPress Media Sweep \u2013 WordPress Media Cleaner plugin",
+      "product": "WordPress Media Sweep – WordPress Media Cleaner plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -3011,7 +3026,7 @@
       "cves": [
         "CVE-2026-152352"
       ],
-      "affected": "WordPress Media Sweep \u2013 WordPress Media Cleaner plugin versions before 1.4.1.",
+      "affected": "WordPress Media Sweep – WordPress Media Cleaner plugin versions before 1.4.1.",
       "fixes": [
         {
           "component": "media-sweep WordPress plugin",
@@ -3027,7 +3042,7 @@
           ]
         }
       ],
-      "summary": "The WPCreatix Media Sweep \u2013 WordPress Media Cleaner plugin before 1.4.1 is vulnerable to High-severity Cross-Site Request Forgery (CVE-2026-152352, CVSS 8.8). Fixed in version 1.4.1.",
+      "summary": "The WPCreatix Media Sweep – WordPress Media Cleaner plugin before 1.4.1 is vulnerable to High-severity Cross-Site Request Forgery (CVE-2026-152352, CVSS 8.8). Fixed in version 1.4.1.",
       "action": "Update the Media Sweep WordPress plugin to version 1.4.1 or later.",
       "steps": [
         "Open WordPress Plugins and check the Media Sweep plugin version.",
@@ -3464,7 +3479,7 @@
           ]
         }
       ],
-      "summary": "XWiki Platform contains a Critical remote code execution vulnerability (CVE-2026-154961, CVSS 4.0 9.3) in the bundled AttachmentSelector page of the Attachment Application. Because Attachment Application ships with XWiki Standard, every default instance is affected, and any user with view rights\u2014including anonymous guests on public wikis\u2014can execute arbitrary code.",
+      "summary": "XWiki Platform contains a Critical remote code execution vulnerability (CVE-2026-154961, CVSS 4.0 9.3) in the bundled AttachmentSelector page of the Attachment Application. Because Attachment Application ships with XWiki Standard, every default instance is affected, and any user with view rights—including anonymous guests on public wikis—can execute arbitrary code.",
       "action": "Upgrade XWiki Platform to 16.10.18, 17.10.9, or 18.4.0 (or later) immediately.",
       "steps": [
         "Identify all XWiki Standard / Platform instances and check their version.",
@@ -3681,7 +3696,9 @@
       "fix_status": "available",
       "priority_reason": "Unauthenticated admin account takeover via YPTSocket presence broadcast exposing logged-in users' _user_hash_ credentials (CVE-2026-156045), published today alongside 15 additional authorization, XSS, and CSRF fixes in AVideo 29.11.0.",
       "cves": [
-        "CVE-2026-156045"
+        "CVE-2026-156045",
+        "CVE-2026-156043",
+        "CVE-2026-156044"
       ],
       "affected": "WWBN AVideo before 29.11.0.",
       "fixes": [
@@ -3691,7 +3708,9 @@
           "platform": null,
           "branch": null,
           "cves": [
-            "CVE-2026-156045"
+            "CVE-2026-156045",
+            "CVE-2026-156043",
+            "CVE-2026-156044"
           ],
           "source_ids": [
             "cve-2026-156045",
@@ -3721,6 +3740,24 @@
           "authority": "VulnCheck",
           "source_ids": [
             "cve-2026-156045"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156043",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156043"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156044",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156044"
           ]
         }
       ],
@@ -3757,6 +3794,32 @@
           "supports": [
             "fixes",
             "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-156043",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156043",
+          "label": "CVE-2026-156043: AVideo before 29.11.0 Unauthenticated XSS via forged socket callbacks",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-156044",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156044",
+          "label": "CVE-2026-156044: AVideo before 29.11.0 XSS via forged YPTSocket live callbacks",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
           ]
         }
       ]
@@ -5329,6 +5392,887 @@
             "affected",
             "fixes",
             "cvss",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canonical-lxd-auth-cert-bypass-153053",
+      "product": "Canonical LXD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.9) improper authentication, authorization, and certificate validation in LXD allowing a restricted client to bypass project isolation, obtain unrestricted access or cluster secrets, and access cross-project volumes (CVE-2026-153053).",
+      "cves": [
+        "CVE-2026-153053"
+      ],
+      "affected": "Canonical LXD 4.0.0 before 4.0.18, 5.0.0 before 5.0.14, 5.21.0 before 5.21.12, and 6.10.0 before 6.10.4.",
+      "fixes": [
+        {
+          "component": "LXD",
+          "version": "4.0.18",
+          "platform": "Linux",
+          "branch": "4.0 LTS",
+          "cves": [
+            "CVE-2026-153053"
+          ],
+          "source_ids": [
+            "cve-2026-153053",
+            "ghsa-lxd-153053"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "5.0.14",
+          "platform": "Linux",
+          "branch": "5.0 LTS",
+          "cves": [
+            "CVE-2026-153053"
+          ],
+          "source_ids": [
+            "cve-2026-153053",
+            "ghsa-lxd-153053"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "5.21.12",
+          "platform": "Linux",
+          "branch": "5.21 LTS",
+          "cves": [
+            "CVE-2026-153053"
+          ],
+          "source_ids": [
+            "cve-2026-153053",
+            "ghsa-lxd-153053"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "6.10.4",
+          "platform": "Linux",
+          "branch": "6.10",
+          "cves": [
+            "CVE-2026-153053"
+          ],
+          "source_ids": [
+            "cve-2026-153053",
+            "ghsa-lxd-153053"
+          ]
+        }
+      ],
+      "summary": "Improper authentication, authorization, and certificate validation in Canonical LXD (CVE-2026-153053, CVSS 9.9) allows a restricted client to bypass project isolation, obtain unrestricted access or cluster secrets, and access cross-project volumes via crafted requests or certificates.",
+      "action": "Upgrade LXD servers to 4.0.18, 5.0.14, 5.21.12, or 6.10.4.",
+      "steps": [
+        "Upgrade LXD snaps or packages to 4.0.18 (4.0 LTS), 5.0.14 (5.0 LTS), 5.21.12 (5.21 LTS), or 6.10.4 (6.10).",
+        "Review restricted client certificates and project isolation configurations on multi-tenant or clustered LXD deployments."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-153053"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-153053",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Canonical",
+          "source_ids": [
+            "cve-2026-153053"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/canonical/lxd/security/advisories/GHSA-wv58-grgp-4xjh",
+        "original_published_at": "2026-12-18T15:18:19Z",
+        "first_seen_at": "2026-12-19T22:21:34Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-153053",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153053",
+          "label": "CVE-2026-153053: Improper authorization and certificate validation in LXD",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-lxd-153053",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-wv58-grgp-4xjh",
+          "label": "Canonical LXD Security Advisory GHSA-wv58-grgp-4xjh",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-openshift-oran-o2ims-155066",
+      "product": "Red Hat OpenShift Container Platform ORAN O2 IMS Operator",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.9, Red Hat Important) cross-namespace BareMetalHost hijack and cluster privilege escalation in OpenShift ORAN O2 IMS Operator (CVE-2026-155066), patched in RHSA-2026:118210 and RHSA-2026:118192.",
+      "cves": [
+        "CVE-2026-155066"
+      ],
+      "affected": "Red Hat OpenShift Container Platform 4.22 and 5.0 o-cloud-manager-rhel9-operator prior to RHSA-2026:118210 and RHSA-2026:118192.",
+      "fixes": [
+        {
+          "component": "openshift4/o-cloud-manager-rhel9-operator",
+          "version": "RHSA-2026:118210",
+          "platform": "OpenShift 4.22",
+          "branch": "4.22",
+          "cves": [
+            "CVE-2026-155066"
+          ],
+          "source_ids": [
+            "cve-2026-155066",
+            "rhsa-2026-118210"
+          ]
+        },
+        {
+          "component": "openshift5/o-cloud-manager-rhel9-operator",
+          "version": "RHSA-2026:118192",
+          "platform": "OpenShift 5.0",
+          "branch": "5.0",
+          "cves": [
+            "CVE-2026-155066"
+          ],
+          "source_ids": [
+            "cve-2026-155066",
+            "rhsa-2026-118192"
+          ]
+        }
+      ],
+      "summary": "In Red Hat OpenShift ORAN O2 IMS (CVE-2026-155066, CVSS 9.9), tenant-created AllocatedNode references can select a BareMetalHost in another namespace—with deletion potentially powering off and wiping the host—and a NodeAllocationRequest name association can attach to another provisioning request to trigger managed-cluster credentials, RBAC, or node operations.",
+      "action": "Apply Red Hat errata RHSA-2026:118210 (OpenShift 4.22) or RHSA-2026:118192 (OpenShift 5.0) to update the ORAN O2 IMS operator.",
+      "steps": [
+        "Update openshift4/o-cloud-manager-rhel9-operator via RHSA-2026:118210 (OCP 4.22) or openshift5/o-cloud-manager-rhel9-operator via RHSA-2026:118192 (OCP 5.0).",
+        "Review tenant RBAC and OLMv0 role aggregation around AllocatedNode and NodeAllocationRequest resources."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155066"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155066",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "cve-2026-155066"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://access.redhat.com/errata/RHSA-2026:118210",
+        "original_published_at": "2026-12-17T18:47:41Z",
+        "first_seen_at": "2026-12-19T22:21:34Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155066",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155066",
+          "label": "CVE-2026-155066: OpenShift ORAN O2 IMS privilege escalation",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "rhsa-2026-118210",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/errata/RHSA-2026:118210",
+          "label": "Red Hat Security Advisory RHSA-2026:118210 (OCP 4.22)",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        },
+        {
+          "id": "rhsa-2026-118192",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/errata/RHSA-2026:118192",
+          "label": "Red Hat Security Advisory RHSA-2026:118192 (OCP 5.0)",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-rhtas-policy-controller-156000",
+      "product": "Red Hat Trusted Artifact Signer Policy Controller Operator",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Red Hat Important privilege escalation / privileged configuration injection in Policy Controller Operator (CVE-2026-156000) published today, fixed in RHSA-2026:119421.",
+      "cves": [
+        "CVE-2026-156000"
+      ],
+      "affected": "Red Hat Trusted Artifact Signer 1.5 policy-controller-operator prior to RHSA-2026:119421.",
+      "fixes": [
+        {
+          "component": "rhtas/policy-controller-rhel9-operator",
+          "version": "RHSA-2026:119421",
+          "platform": "Red Hat Trusted Artifact Signer 1.5",
+          "branch": "1.5",
+          "cves": [
+            "CVE-2026-156000"
+          ],
+          "source_ids": [
+            "cve-2026-156000",
+            "rhsa-2026-119421"
+          ]
+        }
+      ],
+      "summary": "In Red Hat Trusted Artifact Signer 1.5 Policy Controller Operator (CVE-2026-156000, Red Hat Important), a PolicyController specification passed into a Helm installation can influence container images, RBAC, and admission-webhook configuration, potentially allowing a user who can edit an accepted resource to escalate privileges (default deployments include a fail-closed webhook restricting resource creation to a fixed namespace).",
+      "action": "Apply Red Hat errata RHSA-2026:119421 to update the Policy Controller Operator on Red Hat Trusted Artifact Signer 1.5.",
+      "steps": [
+        "Update rhtas/policy-controller-rhel9-operator and rhtas/policy-controller-operator-bundle via RHSA-2026:119421.",
+        "Verify that the fail-closed admission webhook and namespace restrictions remain enforced."
+      ],
+      "gaps": "No CVSS score published yet in the CVE record; Red Hat rates severity Important. No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156000"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://access.redhat.com/errata/RHSA-2026:119421",
+        "original_published_at": "2026-12-19T20:42:42Z",
+        "first_seen_at": "2026-12-19T22:21:34Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156000",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156000",
+          "label": "CVE-2026-156000: Policy Controller Operator privileged configuration injection",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "rhsa-2026-119421",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/errata/RHSA-2026:119421",
+          "label": "Red Hat Security Advisory RHSA-2026:119421",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agentica-sandbox-escape-154724",
+      "product": "Agentica (Python AI agent framework)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.3) sandbox escape in Agentica before 1.6.6 allowing prompt-injection-driven sandboxed commands to execute arbitrary commands on the host via a nested Git repository core.fsmonitor hook (CVE-2026-154724).",
+      "cves": [
+        "CVE-2026-154724"
+      ],
+      "affected": "Agentica (PyPI package agentica) versions before 1.6.6.",
+      "fixes": [
+        {
+          "component": "agentica",
+          "version": "1.6.6",
+          "platform": "PyPI / Python",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154724"
+          ],
+          "source_ids": [
+            "cve-2026-154724",
+            "agentica-v166"
+          ]
+        }
+      ],
+      "summary": "Agentica before 1.6.6 (CVE-2026-154724, CVSS 4.0 9.3) allows an attacker with sandboxed command execution—such as through prompt injection—to plant a nested Git repository with core.fsmonitor configured; when the host runs git status, the fsmonitor command executes outside the sandbox with host privileges.",
+      "action": "Upgrade the agentica Python package to 1.6.6 or later.",
+      "steps": [
+        "Upgrade agentica to v1.6.6+ (e.g., pip install -U 'agentica>=1.6.6').",
+        "Inspect workspaces handled by Agentica agents for unexpected nested .git directories or core.fsmonitor config entries."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-154724"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154724",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-154724"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/shibing624/agentica/releases/tag/v1.6.6",
+        "original_published_at": "2026-12-17T01:25:24Z",
+        "first_seen_at": "2026-12-19T22:21:34Z",
+        "detected_via": "x:privilege"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-154724",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154724",
+          "label": "CVE-2026-154724: Agentica before 1.6.6 Sandbox Escape via Nested Repository core.fsmonitor",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "agentica-v166",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/shibing624/agentica/releases/tag/v1.6.6",
+          "label": "Agentica v1.6.6 Release",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eclipse-grizzly-hpack-140986-memcached-88821",
+      "product": "Eclipse Grizzly & Grizzly Memcached",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two Critical (CVSS 4.0 9.2) flaws in Eclipse Grizzly: HTTP/2 HPACK header-table desynchronization before 5.0.4 (CVE-2026-140986) and unsafe Java deserialization in Grizzly Memcached before 1.4.1 (CVE-2026-88821).",
+      "cves": [
+        "CVE-2026-140986",
+        "CVE-2026-88821"
+      ],
+      "affected": "Eclipse Grizzly before 5.0.4 (CVE-2026-140986) and Eclipse Grizzly Memcached before 1.4.1 (CVE-2026-88821).",
+      "fixes": [
+        {
+          "component": "Eclipse Grizzly",
+          "version": "5.0.4",
+          "platform": "Java / GlassFish",
+          "branch": "5.0",
+          "cves": [
+            "CVE-2026-140986"
+          ],
+          "source_ids": [
+            "cve-2026-140986",
+            "grizzly-504"
+          ]
+        },
+        {
+          "component": "Eclipse Grizzly Memcached",
+          "version": "1.4.1",
+          "platform": "Java / GlassFish",
+          "branch": "1.4",
+          "cves": [
+            "CVE-2026-88821"
+          ],
+          "source_ids": [
+            "cve-2026-88821",
+            "grizzly-mc-141"
+          ]
+        }
+      ],
+      "summary": "Eclipse Grizzly before 5.0.4 skips decoding the remainder of an HTTP/2 request header block after certain stream errors or ignored frames while keeping the connection open, desynchronizing the HPACK dynamic table across requests (CVE-2026-140986, CVSS 4.0 9.2). Separately, Eclipse Grizzly Memcached before 1.4.1 deserializes Java-object cache values with ObjectInputStream without an ObjectInputFilter, enabling remote code execution if cache traffic or servers are tampered with (CVE-2026-88821, CVSS 4.0 9.2).",
+      "action": "Upgrade Eclipse Grizzly to 5.0.4+ and Eclipse Grizzly Memcached to 1.4.1+.",
+      "steps": [
+        "Update glassfish-grizzly dependencies and GlassFish servers to Eclipse Grizzly 5.0.4 or later.",
+        "Update glassfish-grizzly-memcached to 1.4.1 or later and ensure memcached networks are isolated."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-140986",
+          "cve-2026-88821"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-140986",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "Eclipse Foundation",
+          "source_ids": [
+            "cve-2026-140986"
+          ]
+        },
+        {
+          "cve": "CVE-2026-88821",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "Eclipse Foundation",
+          "source_ids": [
+            "cve-2026-88821"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/eclipse-ee4j/glassfish-grizzly/releases/tag/5.0.4",
+        "original_published_at": "2026-12-16T16:31:39Z",
+        "first_seen_at": "2026-12-19T22:21:34Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-140986",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-140986",
+          "label": "CVE-2026-140986: Eclipse Grizzly HTTP/2 HPACK desynchronization",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-88821",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-88821",
+          "label": "CVE-2026-88821: Eclipse Grizzly Memcached unsafe Java deserialization",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "grizzly-504",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/eclipse-ee4j/glassfish-grizzly/releases/tag/5.0.4",
+          "label": "Eclipse Grizzly 5.0.4 Release",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        },
+        {
+          "id": "grizzly-mc-141",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/eclipse-ee4j/glassfish-grizzly-memcached/releases/tag/1.4.1",
+          "label": "Eclipse Grizzly Memcached 1.4.1 Release",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microchip-ecos-switch-overflow-86568",
+      "product": "Microchip eCos SDK & Ethernet Switch Software (VSC6810/6812/6813/6815)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.3) unauthenticated stack-based buffer overflow in session cookie handling across Microchip eCos SDK and VSC6810/6812/6813/6815 switch software (CVE-2026-86568).",
+      "cves": [
+        "CVE-2026-86568"
+      ],
+      "affected": "Microchip eCos through 3.66; VSC6810 CEServices, VSC6812 WebStaX, VSC6813 SMBStaX, and VSC6815 IStaX before 2026.09.",
+      "fixes": [
+        {
+          "component": "VSC6810 CEServices / VSC6812 WebStaX / VSC6813 SMBStaX / VSC6815 IStaX",
+          "version": "2026.09",
+          "platform": "Embedded / Network Switch",
+          "branch": null,
+          "cves": [
+            "CVE-2026-86568"
+          ],
+          "source_ids": [
+            "cve-2026-86568",
+            "microchip-86568"
+          ]
+        }
+      ],
+      "summary": "Microchip disclosed an unauthenticated stack-based buffer overflow in session cookie parsing (CVE-2026-86568, CVSS 4.0 9.3) affecting eCos through 3.66 and switch software stacks VSC6810 CEServices, VSC6812 WebStaX, VSC6813 SMBStaX, and VSC6815 IStaX prior to 2026.09.",
+      "action": "Update Microchip switch software stacks to 2026.09 (or check OEM switch vendor firmware updates) and restrict management HTTP/HTTPS interfaces from untrusted networks.",
+      "steps": [
+        "Upgrade VSC6810/VSC6812/VSC6813/VSC6815 switch software to release 2026.09 or apply downstream switch-vendor firmware updates.",
+        "Isolate switch web management interfaces on a dedicated management VLAN."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed; OEM switches built on Microchip eCos/IStaX/WebStaX may ship fixes on separate timelines.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-86568"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-86568",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "Microchip",
+          "source_ids": [
+            "cve-2026-86568"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.microchip.com/en-us/solutions/technologies/embedded-security/how-to-report-potential-product-security-vulnerabilities/ecos-sdk-unauthenticated-stack-based-buffer-overflow-in-session-cookie",
+        "original_published_at": "2026-12-16T16:41:43Z",
+        "first_seen_at": "2026-12-19T22:21:34Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-86568",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-86568",
+          "label": "CVE-2026-86568: Microchip eCos SDK unauthenticated stack buffer overflow",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "microchip-86568",
+          "kind": "vendor_advisory",
+          "url": "https://www.microchip.com/en-us/solutions/technologies/embedded-security/how-to-report-potential-product-security-vulnerabilities/ecos-sdk-unauthenticated-stack-based-buffer-overflow-in-session-cookie",
+          "label": "Microchip Security Advisory for CVE-2026-86568",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jetbrains-rider-datagrip-2026-3-2",
+      "product": "JetBrains Rider & DataGrip",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 7.8) local code execution when opening untrusted projects in JetBrains Rider via Claude Code hook migration (CVE-2026-152690) and in DataGrip Safe Mode via data source history (CVE-2026-152702), fixed in 2026.3.2.",
+      "cves": [
+        "CVE-2026-152690",
+        "CVE-2026-152702"
+      ],
+      "affected": "JetBrains Rider 2026.3 before 2026.3.2 (CVE-2026-152690) and JetBrains DataGrip 2026.2 to before 2026.3.2 (CVE-2026-152702).",
+      "fixes": [
+        {
+          "component": "JetBrains Rider",
+          "version": "2026.3.2",
+          "platform": "Desktop",
+          "branch": "2026.3",
+          "cves": [
+            "CVE-2026-152690"
+          ],
+          "source_ids": [
+            "cve-2026-152690",
+            "jetbrains-fixes"
+          ]
+        },
+        {
+          "component": "JetBrains DataGrip",
+          "version": "2026.3.2",
+          "platform": "Desktop",
+          "branch": "2026.3",
+          "cves": [
+            "CVE-2026-152702"
+          ],
+          "source_ids": [
+            "cve-2026-152702",
+            "jetbrains-fixes"
+          ]
+        }
+      ],
+      "summary": "JetBrains patched two High (CVSS 7.8) code-execution vulnerabilities in 2026.3.2: Rider before 2026.3.2 could execute code in untrusted projects via Claude Code hook migration (CVE-2026-152690), and DataGrip before 2026.3.2 could execute code in Safe Mode via data source history (CVE-2026-152702).",
+      "action": "Update JetBrains Rider and JetBrains DataGrip to 2026.3.2 or later.",
+      "steps": [
+        "Update Rider and DataGrip to version 2026.3.2 via JetBrains Toolbox or the IDE updater.",
+        "Avoid opening untrusted repositories in affected versions before updating."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152690",
+          "cve-2026-152702"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152690",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "JetBrains",
+          "source_ids": [
+            "cve-2026-152690"
+          ]
+        },
+        {
+          "cve": "CVE-2026-152702",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "JetBrains",
+          "source_ids": [
+            "cve-2026-152702"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.jetbrains.com/privacy-security/issues-fixed/",
+        "original_published_at": "2026-12-18T16:36:11Z",
+        "first_seen_at": "2026-12-19T22:21:34Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-152690",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152690",
+          "label": "CVE-2026-152690: JetBrains Rider untrusted project code execution",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-152702",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152702",
+          "label": "CVE-2026-152702: JetBrains DataGrip Safe Mode code execution",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "jetbrains-fixes",
+          "kind": "vendor_advisory",
+          "url": "https://www.jetbrains.com/privacy-security/issues-fixed/",
+          "label": "JetBrains Fixed Security Issues",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "justniffer-ip-fragment-102528",
+      "product": "Justniffer (TCP packet sniffer)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.2) remote buffer over-read in Justniffer TCP/IP packet reassembly when handling undersized or malformed IP fragments (CVE-2026-102528), fixed in 0.6.14.",
+      "cves": [
+        "CVE-2026-102528"
+      ],
+      "affected": "Justniffer versions prior to 0.6.14.",
+      "fixes": [
+        {
+          "component": "justniffer",
+          "version": "0.6.14",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [
+            "CVE-2026-102528"
+          ],
+          "source_ids": [
+            "cve-2026-102528",
+            "justniffer-0614"
+          ]
+        }
+      ],
+      "summary": "Justniffer prior to 0.6.14 contains a buffer over-read vulnerability in its TCP/IP packet reassembly logic when processing undersized or malformed IP fragments (CVE-2026-102528, CVSS 8.2), allowing remote network attackers on monitored traffic paths to trigger out-of-bounds reads or denial of service.",
+      "action": "Upgrade Justniffer to version 0.6.14 or later.",
+      "steps": [
+        "Upgrade Justniffer packages or builds to v0.6.14+."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-102528"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-102528",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "cve-2026-102528"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/onotelli/justniffer/security/advisories/GHSA-3gvq-jf6c-94v8",
+        "original_published_at": "2026-12-18T18:44:38Z",
+        "first_seen_at": "2026-12-19T22:21:34Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-102528",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-102528",
+          "label": "CVE-2026-102528: Justniffer buffer over-read in IP fragment handling",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "justniffer-0614",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/onotelli/justniffer/releases/tag/v0.6.14",
+          "label": "Justniffer v0.6.14 Release",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        },
+        {
+          "id": "ghsa-justniffer-102528",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/onotelli/justniffer/security/advisories/GHSA-3gvq-jf6c-94v8",
+          "label": "Justniffer Security Advisory GHSA-3gvq-jf6c-94v8",
+          "checked_at": "2026-12-19T22:21:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
             "discovery"
           ]
         }
