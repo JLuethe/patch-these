@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 6:25 AM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 8:25 AM PST.
 
 ### Early signals: not yet verified
 
@@ -28,6 +28,7 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 6:25 AM PST.
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Fanvil i16S](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-fanvil-i16s-cmdi-151104):** Segment Fanvil i16S VoIP devices onto an isolated voice VLAN, block external access to their web/diagnostic endpoints, and check Fanvil support for a firmware update. Source: [CVE-2026-151104: Fanvil i16S /customer/bin/I10V OS command injection (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-151104) · [SecAlertsCo on X: public PoC alert for Fanvil i16S CVE-2026-151104](https://x.com/SecAlertsCo/status/2134614532181901459).
 - **Not yet verified. Single source. New exploit or fix bypass. [TOTOLINK A720R](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-a720r-156196):** Ensure TOTOLINK A720R routers do not expose management interfaces to the WAN, restrict local administration access, and plan replacement if no supported firmware update is issued. Source: [CVE-2026-156196 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156196).
 - **Not yet verified. Single source. New exploit or fix bypass. [TOTOLINK N600R](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-n600r-156197):** Disable remote management on TOTOLINK N600R routers, segment them away from untrusted networks, and replace unsupported units if no vendor firmware fix is forthcoming. Source: [CVE-2026-156197 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156197).
+- **Not yet verified. Single source. Published CVE, not yet checked. [Tenda W18E](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-tenda-w18e-151302):** Ensure Tenda W18E routers do not expose management interfaces to the WAN, restrict local administration access to trusted networks, and plan replacement if Tenda does not issue a patched firmware release. Source: [CVE-2026-151302 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-151302).
 
 ### For everyone
 
