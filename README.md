@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 4:24 AM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 6:25 AM PST.
 
 ### Early signals: not yet verified
 
@@ -26,6 +26,8 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 4:24 AM PST.
 - **Not yet verified. Independence unconfirmed. New report. [sigplus for Joomla](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-sigplus-joomla-path-traversal-1-5-0-310):** Update the sigplus Joomla extension to version 1.5.0.310 immediately. Source: [mySites.guru: sigplus 1.5.0.310 quietly fixes a gallery path traversal in Joomla](https://mysites.guru/blog/sigplus-1-5-0-310-security-release/) · [mySites.guru on X: sigplus 1.5.0.310 silent path traversal fix](https://x.com/mysitesguru/status/2134621697798005219).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Symetrix Edge Audio DSP](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-symetrix-edge-dsp-156191):** Isolate Symetrix Edge Audio DSP management interfaces on a dedicated, non-routable AV/control VLAN and monitor Symetrix support for a firmware fix. Source: [CVE-2026-156191: Symetrix Edge Audio DSP arc\_mix\_cgi stack-based buffer overflow (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-156191) · [OffSeq on Mastodon: Symetrix Edge Audio DSP CVE-2026-156191 alert](https://infosec.exchange/@offseq/117818526021076115).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Fanvil i16S](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-fanvil-i16s-cmdi-151104):** Segment Fanvil i16S VoIP devices onto an isolated voice VLAN, block external access to their web/diagnostic endpoints, and check Fanvil support for a firmware update. Source: [CVE-2026-151104: Fanvil i16S /customer/bin/I10V OS command injection (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-151104) · [SecAlertsCo on X: public PoC alert for Fanvil i16S CVE-2026-151104](https://x.com/SecAlertsCo/status/2134614532181901459).
+- **Not yet verified. Single source. New exploit or fix bypass. [TOTOLINK A720R](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-a720r-156196):** Ensure TOTOLINK A720R routers do not expose management interfaces to the WAN, restrict local administration access, and plan replacement if no supported firmware update is issued. Source: [CVE-2026-156196 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156196).
+- **Not yet verified. Single source. New exploit or fix bypass. [TOTOLINK N600R](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-n600r-156197):** Disable remote management on TOTOLINK N600R routers, segment them away from untrusted networks, and replace unsupported units if no vendor firmware fix is forthcoming. Source: [CVE-2026-156197 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156197).
 
 ### For everyone
 
@@ -45,6 +47,11 @@ No items for this audience in this edition.
 - **[Backup and Staging by WP Time Capsule (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-time-capsule-rce-107236) — Act soon / Update:** Update Backup and Staging by WP Time Capsule to version 1.22.30 or later before December 25, and remove any leftover restore helper files from the web root.
 - **[useSend](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-usesend-signin-ato-155010) — Act soon / Update:** Upgrade self-hosted useSend deployments to version 1.11.1 or later and review recent sign-in logs for anomalous authentication attempts.
 - **[Front End Users (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-front-end-users-ato-83529) — Act soon / Update:** Update the Front End Users WordPress plugin to version 3.2.36 or later and audit WordPress administrator accounts for unauthorized changes.
+- **[Red Hat Kernel Module Management Operator for OpenShift](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-redhat-openshift-kmm-155139) — Act soon / Mitigate:** Review Red Hat Security Bulletin RHSB-2026-022 and KB 7151436, restrict RBAC permissions to create or modify BootModuleConfig and Module custom resources to cluster administrators only, and apply Red Hat's remediation guidance.
+- **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-canonical-lxd-pki-mac-153038-153039) — Act soon / Update:** Upgrade Canonical LXD to 4.0.18, 5.0.14, 5.21.12, or 6.10.4 (or later) and verify PKI CRLs are kept current.
+- **[SigNoz](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-signoz-clickhouse-sqli-155143) — Act soon / Update:** Upgrade SigNoz to version 0.156.0 or later.
+- **[Sonatype Nexus Repository 3](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-sonatype-nexus-repo3-150117) — Act soon / Update:** Upgrade Sonatype Nexus Repository 3 to 3.98.0 or later, and review anonymous read permissions on Docker proxy repositories.
+- **[XWiki File Manager Application](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-xwiki-filemanager-rce-155102) — Act soon / Update:** Upgrade the XWiki File Manager Application extension to version 2.1 or later via the XWiki Extension Manager.
 
 <!-- END GENERATED EDITION -->
 
