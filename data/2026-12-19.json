@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-20T04:21:25Z",
+  "updated_at": "2026-12-20T06:19:39Z",
   "corrections": [
     {
       "at": "2026-12-19T10:28:18Z",
@@ -141,6 +141,19 @@
         "draytek-vigor2960-155968",
         "qemu-hostfall-vm-escape-18204"
       ]
+    },
+    {
+      "at": "2026-12-20T06:19:39Z",
+      "summary": "10 PM full run: added 5 verified Act soon items (Canonical LXD CVE-2026-153054/153055 CVSS 9.9, Amazon FreeRTOS-Plus-TCP CVE-2026-144287 CVSS 9.2, OpenStack Manila CVE-2026-154844 CVSS 9.0, HPE iLO 7 CVE-2026-155714 CVSS 8.8, openGraphScraper CVE-2026-156006 CVSS 8.7), added 1 early_signal Act soon item (MitraStar GPT-2741GNAC CVE-2026-155970 CVSS 9.4/9.9 with public exploit and no patch), and expanded DrayTek Vigor2960 early signal (draytek-vigor2960-155968) with sibling CVEs CVE-2026-155967 and CVE-2026-155969.",
+      "item_ids": [
+        "draytek-vigor2960-155968",
+        "canonical-lxd-import-traversal-153054",
+        "freertos-plus-tcp-144287",
+        "openstack-manila-nfs-154844",
+        "hpe-ilo-7-ssh-155714",
+        "open-graph-scraper-dos-156006",
+        "mitrastar-gpt2741gnac-155970"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -267,7 +280,7 @@
           "id": "piskuit-researcher-blog",
           "kind": "researcher_report",
           "url": "https://subjective.work/blog/piskuit/en.html",
-          "label": "Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
+          "label": "Mohammed al-Ramadany: PiSKuit \u2014 WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)",
           "checked_at": "2026-12-19T08:27:10Z",
           "supports": [
             "summary",
@@ -292,7 +305,7 @@
     },
     {
       "id": "wordpress-pods-3-3-9-3",
-      "product": "WordPress Pods – Custom Content Types and Fields plugin",
+      "product": "WordPress Pods \u2013 Custom Content Types and Fields plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -301,10 +314,10 @@
       "fix_status": "available",
       "priority_reason": "Critical CVSS 9.8 unauthenticated SQL injection (WPSEC-2026-5770) in Pods <= 3.3.9.2, installed on 100,000+ WordPress sites, with security release 3.3.9.3 and 2.7+ backports available.",
       "cves": [],
-      "affected": "Pods – Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
+      "affected": "Pods \u2013 Custom Content Types and Fields plugin 3.3.0 through 3.3.9.2 (WPSEC-2026-5770); vendor advises Pods 2.0+ are affected by the broader security release.",
       "fixes": [
         {
-          "component": "Pods – Custom Content Types and Fields",
+          "component": "Pods \u2013 Custom Content Types and Fields",
           "version": "3.3.9.3",
           "platform": "WordPress",
           "branch": "3.3",
@@ -380,7 +393,7 @@
       "cves": [
         "CVE-2026-149818"
       ],
-      "affected": "grpcio Python package 1.84.0–1.84.4, 1.85.0–1.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
+      "affected": "grpcio Python package 1.84.0\u20131.84.4, 1.85.0\u20131.85.4, and 1.86.0 running AsyncIO (grpc.aio) servers. Sync grpc.server() and clients are not affected.",
       "fixes": [
         {
           "component": "grpcio",
@@ -913,7 +926,7 @@
         "CVE-2026-146805",
         "CVE-2026-146801"
       ],
-      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5–2.7.3) and TZ Portfolio 4.0.0–4.1.2 on Joomla sites.",
+      "affected": "TZ Portfolio+ versions below 2.7.5 (2.2.5\u20132.7.3) and TZ Portfolio 4.0.0\u20134.1.2 on Joomla sites.",
       "fixes": [
         {
           "component": "TZ Portfolio+",
@@ -1017,7 +1030,7 @@
           ]
         }
       ],
-      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value—such as from a parsed request body—AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
+      "summary": "Laminas advisory LP-2026-12 (GHSA-r2h8-qxc7-p29f / GHSA-49f5-x8xq-3p4c, CVSS 3.1 8.8 High, no CVE assigned yet) discloses an SQL injection flaw in laminas/laminas-db 2.4.0 through 2.22.1. When Insert::values(), Insert::__set(), or Update::set() receives an array as a column value\u2014such as from a parsed request body\u2014AbstractSql::resolveColumnValue() treats it as an internal column reference and interpolates fromTable without quoting, bypassing prepared statements. Fixed in laminas/laminas-db 2.22.2.",
       "action": "Upgrade laminas/laminas-db to version 2.22.2 via Composer and validate that application code rejects unexpected array values before passing user input to insert or update calls.",
       "steps": [
         "Upgrade laminas/laminas-db to 2.22.2 (composer update laminas/laminas-db) across PHP applications.",
@@ -1251,7 +1264,7 @@
       "cves": [
         "CVE-2026-128888"
       ],
-      "affected": "IBM Netezza Appliance CallHome 1.0.0.0–1.0.2.7, NPS 11.3.0.2-IF2–11.3.1.5, Cyclops 11.3.0.2-IF2–11.3.1.5, and Platform 1.0.0.0–1.0.2.0 SP04.",
+      "affected": "IBM Netezza Appliance CallHome 1.0.0.0\u20131.0.2.7, NPS 11.3.0.2-IF2\u201311.3.1.5, Cyclops 11.3.0.2-IF2\u201311.3.1.5, and Platform 1.0.0.0\u20131.0.2.0 SP04.",
       "fixes": [],
       "summary": "IBM disclosed CVE-2026-128888 (CVSS 3.1 8.8 High) in IBM Security Bulletin 7301139 on December 18, 2026. Incorrect default permissions in IBM Netezza Appliance CallHome, NPS, Cyclops, and Platform software allow a local attacker to gain elevated privileges due to improper access control.",
       "action": "Review IBM Security Bulletin 7301139 and apply the vendor's recommended patches or permission remediations across affected Netezza Appliance components.",
@@ -2990,7 +3003,7 @@
       "summary": "In Eclipse Grizzly before 4.1.0 and 5.0.0 through <5.0.3, repeated HTTP/2 requests trigger frequent HTTP 431 errors and a denial-of-service condition due to a truncated flag not being reset. Fixed in 4.1.0 and 5.0.3.",
       "action": "Upgrade Eclipse Grizzly to version 4.1.0 (4.x) or 5.0.3 (5.x) or later.",
       "steps": [
-        "Check Java services and GlassFish deployments for Eclipse Grizzly < 4.1.0 or 5.0.0–5.0.2.",
+        "Check Java services and GlassFish deployments for Eclipse Grizzly < 4.1.0 or 5.0.0\u20135.0.2.",
         "Upgrade to Grizzly 4.1.0+ or 5.0.3+ and redeploy."
       ],
       "gaps": "No in-the-wild exploitation reported.",
@@ -3052,7 +3065,7 @@
     },
     {
       "id": "wordpress-media-sweep-152352",
-      "product": "WordPress Media Sweep – WordPress Media Cleaner plugin",
+      "product": "WordPress Media Sweep \u2013 WordPress Media Cleaner plugin",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
@@ -3063,7 +3076,7 @@
       "cves": [
         "CVE-2026-152352"
       ],
-      "affected": "WordPress Media Sweep – WordPress Media Cleaner plugin versions before 1.4.1.",
+      "affected": "WordPress Media Sweep \u2013 WordPress Media Cleaner plugin versions before 1.4.1.",
       "fixes": [
         {
           "component": "media-sweep WordPress plugin",
@@ -3079,7 +3092,7 @@
           ]
         }
       ],
-      "summary": "The WPCreatix Media Sweep – WordPress Media Cleaner plugin before 1.4.1 is vulnerable to High-severity Cross-Site Request Forgery (CVE-2026-152352, CVSS 8.8). Fixed in version 1.4.1.",
+      "summary": "The WPCreatix Media Sweep \u2013 WordPress Media Cleaner plugin before 1.4.1 is vulnerable to High-severity Cross-Site Request Forgery (CVE-2026-152352, CVSS 8.8). Fixed in version 1.4.1.",
       "action": "Update the Media Sweep WordPress plugin to version 1.4.1 or later.",
       "steps": [
         "Open WordPress Plugins and check the Media Sweep plugin version.",
@@ -3516,7 +3529,7 @@
           ]
         }
       ],
-      "summary": "XWiki Platform contains a Critical remote code execution vulnerability (CVE-2026-154961, CVSS 4.0 9.3) in the bundled AttachmentSelector page of the Attachment Application. Because Attachment Application ships with XWiki Standard, every default instance is affected, and any user with view rights—including anonymous guests on public wikis—can execute arbitrary code.",
+      "summary": "XWiki Platform contains a Critical remote code execution vulnerability (CVE-2026-154961, CVSS 4.0 9.3) in the bundled AttachmentSelector page of the Attachment Application. Because Attachment Application ships with XWiki Standard, every default instance is affected, and any user with view rights\u2014including anonymous guests on public wikis\u2014can execute arbitrary code.",
       "action": "Upgrade XWiki Platform to 16.10.18, 17.10.9, or 18.4.0 (or later) immediately.",
       "steps": [
         "Identify all XWiki Standard / Platform instances and check their version.",
@@ -5608,7 +5621,7 @@
           ]
         }
       ],
-      "summary": "In Red Hat OpenShift ORAN O2 IMS (CVE-2026-155066, CVSS 9.9), tenant-created AllocatedNode references can select a BareMetalHost in another namespace—with deletion potentially powering off and wiping the host—and a NodeAllocationRequest name association can attach to another provisioning request to trigger managed-cluster credentials, RBAC, or node operations.",
+      "summary": "In Red Hat OpenShift ORAN O2 IMS (CVE-2026-155066, CVSS 9.9), tenant-created AllocatedNode references can select a BareMetalHost in another namespace\u2014with deletion potentially powering off and wiping the host\u2014and a NodeAllocationRequest name association can attach to another provisioning request to trigger managed-cluster credentials, RBAC, or node operations.",
       "action": "Apply Red Hat errata RHSA-2026:118210 (OpenShift 4.22) or RHSA-2026:118192 (OpenShift 5.0) to update the ORAN O2 IMS operator.",
       "steps": [
         "Update openshift4/o-cloud-manager-rhel9-operator via RHSA-2026:118210 (OCP 4.22) or openshift5/o-cloud-manager-rhel9-operator via RHSA-2026:118192 (OCP 5.0).",
@@ -5789,7 +5802,7 @@
           ]
         }
       ],
-      "summary": "Agentica before 1.6.6 (CVE-2026-154724, CVSS 4.0 9.3) allows an attacker with sandboxed command execution—such as through prompt injection—to plant a nested Git repository with core.fsmonitor configured; when the host runs git status, the fsmonitor command executes outside the sandbox with host privileges.",
+      "summary": "Agentica before 1.6.6 (CVE-2026-154724, CVSS 4.0 9.3) allows an attacker with sandboxed command execution\u2014such as through prompt injection\u2014to plant a nested Git repository with core.fsmonitor configured; when the host runs git status, the fsmonitor command executes outside the sandbox with host privileges.",
       "action": "Upgrade the agentica Python package to 1.6.6 or later.",
       "steps": [
         "Upgrade agentica to v1.6.6+ (e.g., pip install -U 'agentica>=1.6.6').",
@@ -6426,7 +6439,7 @@
       "summary": "wolfSSL published two High (CVSS 4.0 8.3) authentication bypass vulnerabilities on December 19, 2026. In CVE-2026-150192, wolfSSL_clear() resets peer ephemeral-key flags while leaving the previous peer certificate public key in its slot, allowing a subsequent handshake on the reused WOLFSSL object to accept a peer that does not hold the private key for its presented certificate. In CVE-2026-150191, wolfSSL_X509_verify_cert() in OPENSSL_EXTRA builds can leave a stale temporary CA loaded, allowing a forged leaf certificate to verify under a real intermediate and trusted root. Both fixes are merged on GitHub (PRs #11834 and #11835) but are not yet in a released wolfSSL version.",
       "action": "Audit wolfSSL deployments for WOLFSSL object reuse via wolfSSL_clear() or direct OPENSSL_EXTRA wolfSSL_X509_verify_cert() calls; backport upstream PRs #11834 and #11835 or avoid reusing WOLFSSL objects until the next release ships.",
       "steps": [
-        "Check whether applications using wolfSSL 5.8.4–5.9.4 (or 4.6.0+ with TLS 1.2) call wolfSSL_clear() to reuse WOLFSSL objects across handshakes or call wolfSSL_X509_verify_cert() with OPENSSL_EXTRA enabled.",
+        "Check whether applications using wolfSSL 5.8.4\u20135.9.4 (or 4.6.0+ with TLS 1.2) call wolfSSL_clear() to reuse WOLFSSL objects across handshakes or call wolfSSL_X509_verify_cert() with OPENSSL_EXTRA enabled.",
         "Apply upstream patches from wolfSSL PR #11834 and PR #11835, or recreate WOLFSSL objects instead of calling wolfSSL_clear() until wolfSSL ships a release containing the fixes."
       ],
       "gaps": "No in-the-wild exploitation reported; no released wolfSSL version includes the fixes yet.",
@@ -6613,7 +6626,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 4.0 9.1) channel-binding enforcement bypass in Eclipse Vert.x PostgreSQL Client 5.2.0–5.2.4 (CVE-2026-153824) allows man-in-the-middle server impersonation and credential disclosure; fixed in 5.2.5.",
+      "priority_reason": "Critical (CVSS 4.0 9.1) channel-binding enforcement bypass in Eclipse Vert.x PostgreSQL Client 5.2.0\u20135.2.4 (CVE-2026-153824) allows man-in-the-middle server impersonation and credential disclosure; fixed in 5.2.5.",
       "cves": [
         "CVE-2026-153824"
       ],
@@ -6636,7 +6649,7 @@
       "summary": "In Eclipse Vert.x PostgreSQL Client 5.2.0 through 5.2.4, ChannelBinding.REQUIRE is only passed to the SCRAM authentication session and is not enforced when the server replies with AuthenticationOk, AuthenticationCleartextPassword, or AuthenticationMD5Password. A man-in-the-middle attacker able to present a certificate the client accepts can impersonate the PostgreSQL server and capture cleartext passwords or offline-crackable MD5 responses.",
       "action": "Upgrade io.vertx:vertx-pg-client to version 5.2.5 or later and ensure strict TLS certificate and hostname verification are enabled.",
       "steps": [
-        "Upgrade io.vertx:vertx-pg-client from 5.2.0–5.2.4 to 5.2.5 or later.",
+        "Upgrade io.vertx:vertx-pg-client from 5.2.0\u20135.2.4 to 5.2.5 or later.",
         "Verify that PostgreSQL client connections enforce strict TLS certificate validation and hostname verification rather than trust-all settings."
       ],
       "gaps": "No in-the-wild exploitation reported.",
@@ -7315,7 +7328,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High (CVSS 4.0 8.3) information disclosure in Nodemailer 3.0.0–10.6.2 (CVE-2026-156110) shares default attachments arrays across messages when attachDataUrls is enabled, leaking inline images to other recipients and opening undecodable data: URLs as local file paths; fixed in 10.6.3.",
+      "priority_reason": "High (CVSS 4.0 8.3) information disclosure in Nodemailer 3.0.0\u201310.6.2 (CVE-2026-156110) shares default attachments arrays across messages when attachDataUrls is enabled, leaking inline images to other recipients and opening undecodable data: URLs as local file paths; fixed in 10.6.3.",
       "cves": [
         "CVE-2026-156110"
       ],
@@ -7335,7 +7348,7 @@
           ]
         }
       ],
-      "summary": "Nodemailer 3.0.0 through 10.6.2 contains a High (CVSS 4.0 8.3) information disclosure vulnerability (CVE-2026-156110, GHSA-w5r8-mmxv-957g). MailMessage copied transporter default attachments by reference, so enabling attachDataUrls pushed converted inline HTML data: images onto the shared array—leaking them into subsequent emails—and caused undecodable data: URLs to be treated as local file paths.",
+      "summary": "Nodemailer 3.0.0 through 10.6.2 contains a High (CVSS 4.0 8.3) information disclosure vulnerability (CVE-2026-156110, GHSA-w5r8-mmxv-957g). MailMessage copied transporter default attachments by reference, so enabling attachDataUrls pushed converted inline HTML data: images onto the shared array\u2014leaking them into subsequent emails\u2014and caused undecodable data: URLs to be treated as local file paths.",
       "action": "Upgrade the nodemailer npm package to version 10.6.3 or later.",
       "steps": [
         "Audit Node.js services for nodemailer versions 3.0.0 through 10.6.2, especially where attachDataUrls is enabled or user-controlled HTML is mailed.",
@@ -8077,15 +8090,17 @@
       "priority": "act_soon",
       "action_type": "investigate",
       "fix_status": "unknown",
-      "priority_reason": "Newly published VulDB CVE record (CVE-2026-155968, CVSS 4.0 9.4 / 3.1 9.1) reports remote OS command injection in DrayTek Vigor2960 firmware 1.5.1.6 with a public exploit; awaiting DrayTek vendor advisory confirmation.",
+      "priority_reason": "Three newly published VulDB CVE records (CVE-2026-155967 CVSS 4.0 9.4/3.1 9.1, CVE-2026-155968 CVSS 4.0 9.4/3.1 9.1, CVE-2026-155969 CVSS 4.0 9.4/3.1 9.9) report remote OS command injection in DrayTek Vigor2960 firmware 1.5.1.6 with public exploits; awaiting DrayTek vendor advisory confirmation.",
       "cves": [
-        "CVE-2026-155968"
+        "CVE-2026-155967",
+        "CVE-2026-155968",
+        "CVE-2026-155969"
       ],
       "affected": "Per VulDB CVE record: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
       "fixes": [],
-      "summary": "Not yet confirmed from a DrayTek vendor advisory. A VulDB CNA CVE record published December 20, 2026 (CVE-2026-155968, CVSS 4.0 9.4 / 3.1 9.1) describes an OS command injection vulnerability in the delete_wlan_profile function of mainfunction.cgi (via profile_number/previous_number) on DrayTek Vigor2960 firmware 1.5.1.6, noting that remote exploitation is possible and public exploit code exists. VulDB lists firmware 1.5.1.7 as unaffected.",
+      "summary": "Not yet confirmed from a DrayTek vendor advisory. Three VulDB CNA CVE records published December 20, 2026 describe OS command injection vulnerabilities in /cgi-bin/mainfunction.cgi on DrayTek Vigor2960 firmware 1.5.1.6: CVE-2026-155967 (CVSS 4.0 9.4 / 3.1 9.1, AP Map Deletion delete_map_profile), CVE-2026-155968 (CVSS 4.0 9.4 / 3.1 9.1, delete_wlan_profile), and CVE-2026-155969 (CVSS 4.0 9.4 / 3.1 9.9, Switch Management setSWMOption). All three records note remote exploitation is possible, public exploit code exists, and firmware 1.5.1.7 is unaffected.",
       "action": "Restrict management interface access on DrayTek Vigor2960 routers from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
-      "gaps": "DrayTek has not yet published a vendor security advisory confirming CVE-2026-155968 or the 1.5.1.7 fix.",
+      "gaps": "DrayTek has not yet published a vendor security advisory confirming CVE-2026-155967, CVE-2026-155968, CVE-2026-155969, or the 1.5.1.7 fix.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -8101,6 +8116,24 @@
           "authority": "VulDB",
           "source_ids": [
             "cve-2026-155968"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155967",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-155967"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155969",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-155969"
           ]
         }
       ],
@@ -8136,6 +8169,32 @@
           "checked_at": "2026-12-20T04:21:25Z",
           "supports": [
             "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-155967",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155967",
+          "label": "CVE-2026-155967: DrayTek Vigor2960 mainfunction.cgi delete_map_profile OS command injection (VulDB CNA)",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-155969",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155969",
+          "label": "CVE-2026-155969: DrayTek Vigor2960 mainfunction.cgi setSWMOption command injection (VulDB CNA)",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
           ]
         }
       ]
@@ -8232,6 +8291,642 @@
           "supports": [
             "summary",
             "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canonical-lxd-import-traversal-153054",
+      "product": "Canonical LXD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.9) path traversal, symlink following, and race conditions in LXD instance and volume imports/migrations allow restricted project users to read, overwrite, or delete arbitrary host files (CVE-2026-153054), alongside a High (CVSS 7.7) persistent daemon crash DoS (CVE-2026-153055).",
+      "cves": [
+        "CVE-2026-153054",
+        "CVE-2026-153055"
+      ],
+      "affected": "Canonical LXD 4.0.0 before 4.0.18, 5.0.0 before 5.0.14, 5.21.0 before 5.21.12, and 6.10.0 before 6.10.4.",
+      "fixes": [
+        {
+          "component": "LXD",
+          "version": "4.0.18",
+          "platform": "Linux",
+          "branch": "4.0 LTS",
+          "cves": [
+            "CVE-2026-153054",
+            "CVE-2026-153055"
+          ],
+          "source_ids": [
+            "cve-2026-153054",
+            "cve-2026-153055"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "5.0.14",
+          "platform": "Linux",
+          "branch": "5.0 LTS",
+          "cves": [
+            "CVE-2026-153054",
+            "CVE-2026-153055"
+          ],
+          "source_ids": [
+            "cve-2026-153054",
+            "cve-2026-153055"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "5.21.12",
+          "platform": "Linux",
+          "branch": "5.21 LTS",
+          "cves": [
+            "CVE-2026-153054",
+            "CVE-2026-153055"
+          ],
+          "source_ids": [
+            "cve-2026-153054",
+            "cve-2026-153055"
+          ]
+        },
+        {
+          "component": "LXD",
+          "version": "6.10.4",
+          "platform": "Linux",
+          "branch": "6.10",
+          "cves": [
+            "CVE-2026-153054",
+            "CVE-2026-153055"
+          ],
+          "source_ids": [
+            "cve-2026-153054",
+            "cve-2026-153055"
+          ]
+        }
+      ],
+      "summary": "Canonical published advisories for two additional LXD flaws: CVE-2026-153054 (CVSS 9.9, GHSA-wg3h-2cvm-6756), where path traversal, symlink following, and race conditions in instance and volume imports, migrations, and refreshes allow an authenticated user in a restricted project to read, overwrite, or delete arbitrary host files and other projects' volumes; and CVE-2026-153055 (CVSS 7.7, GHSA-pv89-jf8c-f8gw), an uncaught exception in request and instance configuration handling that allows a restricted-project user to crash the LXD daemon persistently.",
+      "action": "Upgrade Canonical LXD hosts to 4.0.18, 5.0.14, 5.21.12, or 6.10.4 immediately, especially on multi-tenant deployments.",
+      "steps": [
+        "Upgrade LXD packages or snaps to 4.0.18 (4.0 LTS), 5.0.14 (5.0 LTS), 5.21.12 (5.21 LTS), or 6.10.4 (6.10).",
+        "Review restricted-project permissions and audit recent instance or volume import operations on multi-tenant hosts."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-153054"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-153054",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Canonical",
+          "source_ids": [
+            "cve-2026-153054"
+          ]
+        },
+        {
+          "cve": "CVE-2026-153055",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "Canonical",
+          "source_ids": [
+            "cve-2026-153055"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/canonical/lxd/security/advisories/GHSA-wg3h-2cvm-6756",
+        "original_published_at": "2026-12-18T15:19:00Z",
+        "first_seen_at": "2026-12-20T06:19:39Z",
+        "detected_via": "bluesky:thehackerwire"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-153054",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153054",
+          "label": "CVE-2026-153054: Path traversal and symlink following in instance and volume imports in LXD",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-153055",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153055",
+          "label": "CVE-2026-153055: Uncaught exception in request and instance configuration handling in LXD",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-lxd-153054",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/canonical/lxd/security/advisories/GHSA-wg3h-2cvm-6756",
+          "label": "Canonical LXD Security Advisory GHSA-wg3h-2cvm-6756",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freertos-plus-tcp-144287",
+      "product": "Amazon FreeRTOS-Plus-TCP",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.2 / 3.1 8.1) remote unauthenticated use-after-free in the TCP listen handler of Amazon FreeRTOS-Plus-TCP V4.2.0 through V4.4.2; fixed in V4.4.3.",
+      "cves": [
+        "CVE-2026-144287"
+      ],
+      "affected": "Amazon FreeRTOS-Plus-TCP V4.2.0 through V4.4.2 (before V4.4.3).",
+      "fixes": [
+        {
+          "component": "FreeRTOS-Plus-TCP",
+          "version": "V4.4.3",
+          "platform": "Embedded / RTOS",
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-144287"
+          ],
+          "source_ids": [
+            "cve-2026-144287",
+            "aws-2026-236"
+          ]
+        }
+      ],
+      "summary": "Amazon FreeRTOS-Plus-TCP V4.2.0 through V4.4.2 contains a use-after-free vulnerability in its TCP listen handler (CVE-2026-144287, CVSS 4.0 9.2 / 3.1 8.1, AWS Security Bulletin 2026-236-aws). A remote unauthenticated attacker can trigger heap memory corruption or crash affected embedded and IoT devices via crafted TCP connection requests. Fixed in FreeRTOS-Plus-TCP V4.4.3.",
+      "action": "Update firmware builds incorporating FreeRTOS-Plus-TCP to V4.4.3 or later and redeploy to network-reachable embedded devices.",
+      "steps": [
+        "Upgrade the FreeRTOS-Plus-TCP dependency to V4.4.3.",
+        "Rebuild and roll out firmware updates to affected embedded and IoT devices, prioritizing devices with exposed TCP listeners."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-144287"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144287",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "AMZN",
+          "source_ids": [
+            "cve-2026-144287"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://aws.amazon.com/security/security-bulletins/2026-236-aws/",
+        "original_published_at": "2026-12-18T20:34:00Z",
+        "first_seen_at": "2026-12-20T06:19:39Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-144287",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144287",
+          "label": "CVE-2026-144287: Use after free in the TCP listen handler in FreeRTOS-Plus-TCP",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "aws-2026-236",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-236-aws/",
+          "label": "AWS Security Bulletin 2026-236-aws (FreeRTOS-Plus-TCP V4.4.3)",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openstack-manila-nfs-154844",
+      "product": "OpenStack Manila",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.0) NFS export injection in OpenStack Manila via crafted IPv6 scope identifiers in IP access rules (CVE-2026-154844, OSSA-2026-059); fixed in 21.0.4, 22.0.3, and 23.0.2.",
+      "cves": [
+        "CVE-2026-154844"
+      ],
+      "affected": "OpenStack Manila 21.0.0 before 21.0.4, 22.0.0 before 22.0.3, and 23.0.0 before 23.0.2.",
+      "fixes": [
+        {
+          "component": "OpenStack Manila",
+          "version": "21.0.4",
+          "platform": "Linux",
+          "branch": "21.0.x",
+          "cves": [
+            "CVE-2026-154844"
+          ],
+          "source_ids": [
+            "cve-2026-154844",
+            "ossa-2026-059"
+          ]
+        },
+        {
+          "component": "OpenStack Manila",
+          "version": "22.0.3",
+          "platform": "Linux",
+          "branch": "22.0.x",
+          "cves": [
+            "CVE-2026-154844"
+          ],
+          "source_ids": [
+            "cve-2026-154844",
+            "ossa-2026-059"
+          ]
+        },
+        {
+          "component": "OpenStack Manila",
+          "version": "23.0.2",
+          "platform": "Linux",
+          "branch": "23.0.x",
+          "cves": [
+            "CVE-2026-154844"
+          ],
+          "source_ids": [
+            "cve-2026-154844",
+            "ossa-2026-059"
+          ]
+        }
+      ],
+      "summary": "OpenStack Manila before 21.0.4, 22.0.3, and 23.0.2 mishandles validation of IP access rules (CVE-2026-154844, CVSS 9.0, OSSA-2026-059). By adding an access rule containing a crafted IPv6 scope identifier to an NFS share, an authenticated project member can inject arbitrary entries into the NFS exports configuration of the share server.",
+      "action": "Upgrade OpenStack Manila to 21.0.4, 22.0.3, or 23.0.2 and audit existing NFS share access rules for unexpected IPv6 scope identifiers.",
+      "steps": [
+        "Update OpenStack Manila to 21.0.4, 22.0.3, or 23.0.2.",
+        "Audit existing Manila NFS export configurations and IP access rules for anomalous entries."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-154844"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154844",
+          "score": 9.0,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-154844"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://security.openstack.org/ossa/OSSA-2026-059.html",
+        "original_published_at": "2026-12-17T05:23:00Z",
+        "first_seen_at": "2026-12-20T06:19:39Z",
+        "detected_via": "bluesky:cve_repost"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-154844",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154844",
+          "label": "CVE-2026-154844: OpenStack Manila NFS export injection via IPv6 scope identifier",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ossa-2026-059",
+          "kind": "vendor_advisory",
+          "url": "https://security.openstack.org/ossa/OSSA-2026-059.html",
+          "label": "OpenStack Security Advisory OSSA-2026-059",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hpe-ilo-7-ssh-155714",
+      "product": "HPE Integrated Lights-Out 7 (iLO 7)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 3.1 8.8) SSH configuration access-control flaw in HPE Integrated Lights-Out 7 (iLO 7) firmware 1.24.00 through 1.25.02 allowing code execution with elevated permissions (CVE-2026-155714, hpesbhf05210en_us).",
+      "cves": [
+        "CVE-2026-155714"
+      ],
+      "affected": "HPE Integrated Lights-Out 7 (iLO 7) firmware 1.24.00 through 1.25.02.",
+      "fixes": [
+        {
+          "component": "HPE iLO 7 firmware",
+          "version": "later than 1.25.02 (per hpesbhf05210en_us)",
+          "platform": "Server BMC Firmware",
+          "branch": "1.25.x",
+          "cves": [
+            "CVE-2026-155714"
+          ],
+          "source_ids": [
+            "cve-2026-155714",
+            "hpe-hpesbhf05210"
+          ]
+        }
+      ],
+      "summary": "HPE disclosed CVE-2026-155714 (CVSS 3.1 8.8 / 4.0 8.5, advisory hpesbhf05210en_us), a security vulnerability in HPE Integrated Lights-Out 7 (iLO 7) SSH configuration access controls affecting firmware versions 1.24.00 through 1.25.02 that could allow an attacker with low local privileges to execute code with elevated permissions.",
+      "action": "Update HPE iLO 7 firmware past 1.25.02 per HPE bulletin hpesbhf05210en_us and ensure iLO management interfaces are isolated to dedicated out-of-band management networks.",
+      "steps": [
+        "Check HPE support bulletin hpesbhf05210en_us and upgrade iLO 7 firmware on affected servers beyond 1.25.02.",
+        "Restrict iLO SSH and management access to trusted administrative jump hosts on an isolated management VLAN."
+      ],
+      "gaps": "No in-the-wild exploitation reported; exact fixed build number requires HPE support portal login.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155714"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155714",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "HPE",
+          "source_ids": [
+            "cve-2026-155714"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05210en_us&docLocale=en_US",
+        "original_published_at": "2026-12-18T21:21:00Z",
+        "first_seen_at": "2026-12-20T06:19:39Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155714",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155714",
+          "label": "CVE-2026-155714: HPE iLO 7 SSH configuration access controls privilege escalation",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "hpe-hpesbhf05210",
+          "kind": "vendor_advisory",
+          "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05210en_us&docLocale=en_US",
+          "label": "HPE Security Bulletin hpesbhf05210en_us",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-graph-scraper-dos-156006",
+      "product": "openGraphScraper (Node.js)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 4.0 8.7 / 3.1 7.5) remote unauthenticated denial-of-service in open-graph-scraper <= 6.14.1 via unbounded response buffering when fetching attacker-controlled URLs (CVE-2026-156006).",
+      "cves": [
+        "CVE-2026-156006"
+      ],
+      "affected": "open-graph-scraper (npm) through 6.14.1.",
+      "fixes": [
+        {
+          "component": "open-graph-scraper",
+          "version": "PR #275 (commit 913a2eb5)",
+          "platform": "Node.js",
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-156006"
+          ],
+          "source_ids": [
+            "cve-2026-156006",
+            "ogs-pr-275"
+          ]
+        }
+      ],
+      "summary": "VulnCheck disclosed CVE-2026-156006 (CVSS 4.0 8.7 / 3.1 7.5) on December 19, 2026 in the popular Node.js link-preview library open-graph-scraper through 6.14.1. Its requestAndResultsFormatter() function buffers entire fetched HTTP response bodies in memory without a size limit, allowing a remote attacker who supplies a URL returning an oversized response to exhaust server memory and crash the Node.js process. A fix was merged in GitHub PR #275.",
+      "action": "Update open-graph-scraper to a release incorporating PR #275 (commit 913a2eb5) or enforce strict response-size limits and timeouts around link-preview fetches.",
+      "steps": [
+        "Upgrade open-graph-scraper beyond 6.14.1 once the release containing PR #275 is published, or apply commit 913a2eb55f2ac023eadb226552235cd881c8f7e7.",
+        "Enforce outbound HTTP proxy response-size caps and per-request memory/timeout limits for user-supplied URL preview endpoints."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156006"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156006",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156006"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.vulncheck.com/advisories/opengraphscraper-through-6.14.1-denial-of-service-via-unbounded-response-buffering",
+        "original_published_at": "2026-12-19T13:11:00Z",
+        "first_seen_at": "2026-12-20T06:19:39Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156006",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156006",
+          "label": "CVE-2026-156006: openGraphScraper through 6.14.1 DoS via unbounded response buffering",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ogs-pr-275",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/jshemas/openGraphScraper/pull/275",
+          "label": "openGraphScraper GitHub PR #275 (patch commit 913a2eb5)",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "vulncheck-ogs-156006",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/opengraphscraper-through-6.14.1-denial-of-service-via-unbounded-response-buffering",
+          "label": "VulnCheck Advisory: openGraphScraper CVE-2026-156006",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitrastar-gpt2741gnac-155970",
+      "product": "MitraStar GPT-2741GNAC",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Newly published VulDB CVE record (CVE-2026-155970, CVSS 4.0 9.4 / 3.1 9.9) reports remote OS command injection in MitraStar GPT-2741GNAC router firmware ES_g8.10_110WVI0b47 with a public exploit and no vendor patch yet.",
+      "cves": [
+        "CVE-2026-155970"
+      ],
+      "affected": "Per VulDB CVE record: MitraStar GPT-2741GNAC router firmware ES_g8.10_110WVI0b47.",
+      "fixes": [],
+      "summary": "Not yet confirmed from a MitraStar or ISP vendor advisory. A VulDB CNA CVE record published December 20, 2026 (CVE-2026-155970, CVSS 4.0 9.4 / 3.1 9.9) describes an OS command injection vulnerability in mhs_diagnose.cgi (component minihttpd_root) on MitraStar GPT-2741GNAC routers running firmware ES_g8.10_110WVI0b47, noting that remote exploitation is possible, public exploit code is available, and no vendor patch has been released.",
+      "action": "Disable WAN/remote administration on MitraStar GPT-2741GNAC routers, restrict management interface access to trusted LAN hosts, and watch for ISP or MitraStar firmware updates.",
+      "steps": [
+        "Ensure remote management (WAN HTTP/HTTPS access) is disabled on MitraStar GPT-2741GNAC routers.",
+        "Isolate the router's web administration interface to trusted local networks and monitor ISP/vendor channels for a patched firmware release."
+      ],
+      "gaps": "No MitraStar or ISP vendor advisory or firmware patch is available yet; details currently come from the VulDB CNA CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155970"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155970",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-155970"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-155970",
+        "original_published_at": "2026-12-20T03:15:00Z",
+        "first_seen_at": "2026-12-20T06:19:39Z",
+        "detected_via": "mastodon:offseq"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155970",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155970",
+          "label": "CVE-2026-155970: MitraStar GPT-2741GNAC mhs_diagnose.cgi OS command injection (VulDB CNA)",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "offseq-155970",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117816756702069556",
+          "label": "OffSeq Mastodon alert on CVE-2026-155970",
+          "checked_at": "2026-12-20T06:19:39Z",
+          "supports": [
             "discovery"
           ]
         }
