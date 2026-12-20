@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-19T22:21:34Z",
+  "updated_at": "2026-12-20T00:22:50Z",
   "corrections": [
     {
       "at": "2026-12-19T10:28:18Z",
@@ -103,6 +103,18 @@
         "jetbrains-rider-datagrip-2026-3-2",
         "justniffer-ip-fragment-102528",
         "wwbn-avideo-29-11-0-156045"
+      ]
+    },
+    {
+      "at": "2026-12-20T00:22:50Z",
+      "summary": "4 PM social scan: added 1 Act now early exploitation signal (Apple iOS/WebKit Lavazza 'God's Seagull' watering-hole campaign targeting CVE-2025-43529) and 5 verified Act soon items (wolfSSL cert/TLS bypass CVE-2026-150191/150192, http4k-format-fory deserialization CVE-2026-156111, Eclipse Vert.x PostgreSQL channel-binding bypass CVE-2026-153824, JetBrains IntelliJ IDEA & PyCharm 2026.3.2 CVE-2026-152680/152683/152686, and WatchGuard Agent Windows LPE CVE-2026-139946/139962).",
+      "item_ids": [
+        "apple-ios-lavazza-gods-seagull-43529",
+        "wolfssl-cert-auth-bypass-150191-150192",
+        "http4k-format-fory-deserialization-156111",
+        "eclipse-vertx-pg-channel-binding-153824",
+        "jetbrains-intellij-pycharm-2026-3-2",
+        "watchguard-agent-lpe-139946-139962"
       ]
     }
   ],
@@ -6273,6 +6285,686 @@
             "summary",
             "affected",
             "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-ios-lavazza-gods-seagull-43529",
+      "product": "Apple iOS / WebKit (Lavazza \"God's Seagull\" watering-hole campaign)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Security researcher Scott Helme reported active watering-hole distribution of an iPhone exploit kit ('God's Seagull') across 32 compromised Lavazza country websites, serving DarkSword/Coruna chains for iOS 18 and earlier plus a limited-impact payload targeting CISA KEV WebKit flaw CVE-2025-43529 on iOS 26.0 and 26.1.",
+      "cves": [
+        "CVE-2025-43529"
+      ],
+      "affected": "Unpatched Apple iPhones running iOS 18.x before 18.7.3 (targeted by DarkSword/Coruna chains) and iOS 26.0 or 26.1 (targeted by a limited-impact CVE-2025-43529 WebKit payload).",
+      "fixes": [],
+      "summary": "Not yet confirmed by Lavazza or Apple. On December 19, 2026, security researcher Scott Helme reported that 32 national Lavazza websites (.com, .it, .co.uk, .fr, .de, and others) were compromised to serve an iPhone exploit kit calling itself 'God's Seagull' via lubodomdlya[.]com. According to Helme, the kit delivers DarkSword and Coruna exploit chains against iOS 18 and earlier, plus a lower-impact payload targeting CVE-2025-43529 (a CISA KEV WebKit use-after-free fixed in iOS 26.2 and 18.7.3) against iOS 26.0 and 26.1. Subsequent social reports noted Lavazza sites entering maintenance.",
+      "action": "Update iPhones and iPads to iOS/iPadOS 26.2 (or 18.7.3 on the iOS 18 branch) immediately, and avoid visiting affected Lavazza regional sites on unpatched devices until remediation is confirmed.",
+      "steps": [
+        "Open Settings > General > Software Update on iOS/iPadOS devices and install iOS 26.2 or 18.7.3 (or later).",
+        "Block or monitor DNS/HTTP traffic to lubodomdlya[.]com in enterprise and mobile security controls.",
+        "Review recent browsing history for affected Lavazza country domains if managing unpatched iOS devices."
+      ],
+      "gaps": "Watering-hole compromise and exploit-kit payload details come from researcher Scott Helme's X posts and secondary reporting; neither Lavazza nor Apple has published a formal statement on this campaign.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "helme-lavazza-x",
+          "helme-lavazza-payload-x",
+          "cve-2025-43529"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2025-43529",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "cve-2025-43529"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://x.com/Scott_Helme/status/2134303842607026262",
+        "original_published_at": "2026-12-19T15:04:24Z",
+        "first_seen_at": "2026-12-20T00:13:00Z",
+        "detected_via": "mastodon:openb.app"
+      },
+      "sources": [
+        {
+          "id": "helme-lavazza-x",
+          "kind": "researcher_report",
+          "url": "https://x.com/Scott_Helme/status/2134303842607026262",
+          "label": "Scott Helme (@Scott_Helme): Lavazza websites serving God's Seagull iPhone exploit kit",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "helme-lavazza-payload-x",
+          "kind": "researcher_report",
+          "url": "https://x.com/Scott_Helme/status/2134306125566947618",
+          "label": "Scott Helme (@Scott_Helme): DarkSword/Coruna and CVE-2025-43529 payload breakdown",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2025-43529",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2025-43529",
+          "label": "CVE-2025-43529: Apple WebKit use-after-free (fixed in iOS 26.2 / 18.7.3)",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wolfssl-cert-auth-bypass-150191-150192",
+      "product": "wolfSSL",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Two newly published High (CVSS 4.0 8.3) wolfSSL certificate-verification and TLS peer-authentication bypass flaws (CVE-2026-150191, CVE-2026-150192) affect current stable 5.9.4 with fixes merged on GitHub but not yet in a released version.",
+      "cves": [
+        "CVE-2026-150191",
+        "CVE-2026-150192"
+      ],
+      "affected": "wolfSSL 5.8.4 through 5.9.4 for CVE-2026-150191 (OPENSSL_EXTRA builds calling wolfSSL_X509_verify_cert() directly) and wolfSSL 5.9.2 through 5.9.4 for CVE-2026-150192 (TLS 1.2 form present since 4.6.0, applications reusing WOLFSSL objects across handshakes via wolfSSL_clear()).",
+      "fixes": [],
+      "summary": "wolfSSL published two High (CVSS 4.0 8.3) authentication bypass vulnerabilities on December 19, 2026. In CVE-2026-150192, wolfSSL_clear() resets peer ephemeral-key flags while leaving the previous peer certificate public key in its slot, allowing a subsequent handshake on the reused WOLFSSL object to accept a peer that does not hold the private key for its presented certificate. In CVE-2026-150191, wolfSSL_X509_verify_cert() in OPENSSL_EXTRA builds can leave a stale temporary CA loaded, allowing a forged leaf certificate to verify under a real intermediate and trusted root. Both fixes are merged on GitHub (PRs #11834 and #11835) but are not yet in a released wolfSSL version.",
+      "action": "Audit wolfSSL deployments for WOLFSSL object reuse via wolfSSL_clear() or direct OPENSSL_EXTRA wolfSSL_X509_verify_cert() calls; backport upstream PRs #11834 and #11835 or avoid reusing WOLFSSL objects until the next release ships.",
+      "steps": [
+        "Check whether applications using wolfSSL 5.8.4–5.9.4 (or 4.6.0+ with TLS 1.2) call wolfSSL_clear() to reuse WOLFSSL objects across handshakes or call wolfSSL_X509_verify_cert() with OPENSSL_EXTRA enabled.",
+        "Apply upstream patches from wolfSSL PR #11834 and PR #11835, or recreate WOLFSSL objects instead of calling wolfSSL_clear() until wolfSSL ships a release containing the fixes."
+      ],
+      "gaps": "No in-the-wild exploitation reported; no released wolfSSL version includes the fixes yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-150191",
+          "cve-2026-150192"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150191",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "wolfSSL",
+          "source_ids": [
+            "cve-2026-150191"
+          ]
+        },
+        {
+          "cve": "CVE-2026-150192",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "wolfSSL",
+          "source_ids": [
+            "cve-2026-150192"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-150192",
+        "original_published_at": "2026-12-19T21:46:50Z",
+        "first_seen_at": "2026-12-20T00:18:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-150191",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150191",
+          "label": "CVE-2026-150191: wolfSSL_X509_verify_cert() stale temporary CA verification bypass",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-150192",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150192",
+          "label": "CVE-2026-150192: wolfSSL_clear() peer certificate public key retention bypass",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "wolfssl-pr-11835",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/wolfSSL/wolfssl/pull/11835",
+          "label": "wolfSSL PR #11835: wolfSSL_clear drop previous peer certificate public key",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "http4k-format-fory-deserialization-156111",
+      "product": "http4k (org.http4k:http4k-format-fory)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.2) unauthenticated insecure deserialization in org.http4k:http4k-format-fory 6.58.0.0 before 6.65.0.0-ee via disabled Apache Fory class registration by default, enabling arbitrary class instantiation on untrusted request bodies.",
+      "cves": [
+        "CVE-2026-156111"
+      ],
+      "affected": "org.http4k:http4k-format-fory versions 6.58.0.0 through before 6.65.0.0-ee (Maven).",
+      "fixes": [
+        {
+          "component": "org.http4k:http4k-format-fory",
+          "version": "6.65.0.0-ee",
+          "platform": "JVM / Maven",
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-156111"
+          ],
+          "source_ids": [
+            "cve-2026-156111",
+            "http4k-ghsa"
+          ]
+        }
+      ],
+      "summary": "http4k-format-fory versions 6.58.0.0 before 6.65.0.0-ee ship with requireClassRegistration(false) in standardConfig(), allowing unauthenticated attackers sending untrusted bodies to Fory.autoBody<T>() or Fory.asA() handlers to instantiate arbitrary JVM classes via reflection.",
+      "action": "Upgrade org.http4k:http4k-format-fory to 6.65.0.0-ee or later, or explicitly enable Fory class registration with an allowlist.",
+      "steps": [
+        "Check Maven/Gradle dependencies for org.http4k:http4k-format-fory versions >= 6.58.0.0 and < 6.65.0.0-ee.",
+        "Upgrade to 6.65.0.0-ee or later, or configure requireClassRegistration(true) with explicitly registered classes if immediate upgrade is not possible."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156111",
+          "http4k-ghsa"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156111",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CVE CNA",
+          "source_ids": [
+            "cve-2026-156111"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/http4k/http4k/security/advisories/GHSA-96pg-gr7h-87hj",
+        "original_published_at": "2026-12-19T15:21:15Z",
+        "first_seen_at": "2026-12-20T00:18:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156111",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156111",
+          "label": "CVE-2026-156111: http4k-format-fory insecure deserialization",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "http4k-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/http4k/http4k/security/advisories/GHSA-96pg-gr7h-87hj",
+          "label": "GHSA-96pg-gr7h-87hj: http4k-format-fory requireClassRegistration(false) default",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eclipse-vertx-pg-channel-binding-153824",
+      "product": "Eclipse Vert.x PostgreSQL Client (io.vertx:vertx-pg-client)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.1) channel-binding enforcement bypass in Eclipse Vert.x PostgreSQL Client 5.2.0–5.2.4 (CVE-2026-153824) allows man-in-the-middle server impersonation and credential disclosure; fixed in 5.2.5.",
+      "cves": [
+        "CVE-2026-153824"
+      ],
+      "affected": "Eclipse Vert.x PostgreSQL Client (io.vertx:vertx-pg-client) versions 5.2.0 through 5.2.4.",
+      "fixes": [
+        {
+          "component": "io.vertx:vertx-pg-client",
+          "version": "5.2.5",
+          "platform": "JVM / Maven",
+          "branch": "5.2",
+          "cves": [
+            "CVE-2026-153824"
+          ],
+          "source_ids": [
+            "cve-2026-153824",
+            "vertx-ghsa"
+          ]
+        }
+      ],
+      "summary": "In Eclipse Vert.x PostgreSQL Client 5.2.0 through 5.2.4, ChannelBinding.REQUIRE is only passed to the SCRAM authentication session and is not enforced when the server replies with AuthenticationOk, AuthenticationCleartextPassword, or AuthenticationMD5Password. A man-in-the-middle attacker able to present a certificate the client accepts can impersonate the PostgreSQL server and capture cleartext passwords or offline-crackable MD5 responses.",
+      "action": "Upgrade io.vertx:vertx-pg-client to version 5.2.5 or later and ensure strict TLS certificate and hostname verification are enabled.",
+      "steps": [
+        "Upgrade io.vertx:vertx-pg-client from 5.2.0–5.2.4 to 5.2.5 or later.",
+        "Verify that PostgreSQL client connections enforce strict TLS certificate validation and hostname verification rather than trust-all settings."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-153824",
+          "vertx-ghsa"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-153824",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "Eclipse Foundation",
+          "source_ids": [
+            "cve-2026-153824"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/eclipse-vertx/vertx-sql-client/security/advisories/GHSA-2h7m-j69c-62vc",
+        "original_published_at": "2026-12-17T16:14:36Z",
+        "first_seen_at": "2026-12-20T00:18:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-153824",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-153824",
+          "label": "CVE-2026-153824: Eclipse Vert.x PostgreSQL client ChannelBinding.REQUIRE bypass",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "vertx-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/eclipse-vertx/vertx-sql-client/security/advisories/GHSA-2h7m-j69c-62vc",
+          "label": "GHSA-2h7m-j69c-62vc: Vert.x PostgreSQL Client channel binding downgrade",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jetbrains-intellij-pycharm-2026-3-2",
+      "product": "JetBrains IntelliJ IDEA & PyCharm",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.3 / 7.8) local code-execution vulnerabilities in JetBrains IntelliJ IDEA Safe Mode (Gradle JVM and Maven toolchains config: CVE-2026-152680, CVE-2026-152683) and PyCharm settings import (CVE-2026-152686), patched in 2026.3.2 and maintenance releases.",
+      "cves": [
+        "CVE-2026-152680",
+        "CVE-2026-152683",
+        "CVE-2026-152686"
+      ],
+      "affected": "JetBrains IntelliJ IDEA before 2025.2.6.6, 2025.3.6.4, 2026.1.5.3, 2026.2.7, and 2026.3.2 (CVE-2026-152680), IntelliJ IDEA 2026.2 before 2026.2.7 and 2026.3 before 2026.3.2 (CVE-2026-152683), and JetBrains PyCharm before 2026.3.2 (CVE-2026-152686).",
+      "fixes": [
+        {
+          "component": "JetBrains IntelliJ IDEA",
+          "version": "2026.3.2",
+          "platform": "Desktop",
+          "branch": "2026.3",
+          "cves": [
+            "CVE-2026-152680",
+            "CVE-2026-152683"
+          ],
+          "source_ids": [
+            "cve-2026-152680",
+            "cve-2026-152683",
+            "jetbrains-fixes"
+          ]
+        },
+        {
+          "component": "JetBrains IntelliJ IDEA",
+          "version": "2026.2.7",
+          "platform": "Desktop",
+          "branch": "2026.2",
+          "cves": [
+            "CVE-2026-152680",
+            "CVE-2026-152683"
+          ],
+          "source_ids": [
+            "cve-2026-152680",
+            "cve-2026-152683",
+            "jetbrains-fixes"
+          ]
+        },
+        {
+          "component": "JetBrains PyCharm",
+          "version": "2026.3.2",
+          "platform": "Desktop",
+          "branch": "2026.3",
+          "cves": [
+            "CVE-2026-152686"
+          ],
+          "source_ids": [
+            "cve-2026-152686",
+            "jetbrains-fixes"
+          ]
+        }
+      ],
+      "summary": "JetBrains patched three High code-execution flaws in IntelliJ IDEA and PyCharm. In IntelliJ IDEA, opening untrusted projects in Safe Mode could still execute code via Gradle JVM configuration (CVE-2026-152680, CVSS 8.3) or Maven toolchains configuration (CVE-2026-152683, CVSS 8.3). In PyCharm before 2026.3.2, importing a crafted settings archive could execute arbitrary code (CVE-2026-152686, CVSS 7.8).",
+      "action": "Update IntelliJ IDEA to 2026.3.2 (or 2026.2.7 / 2026.1.5.3 / 2025.3.6.4 / 2025.2.6.6 on older branches) and PyCharm to 2026.3.2 or later.",
+      "steps": [
+        "Update IntelliJ IDEA and PyCharm via JetBrains Toolbox or the built-in IDE updater.",
+        "Avoid opening untrusted projects or importing untrusted settings archives until updated."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152680",
+          "cve-2026-152683",
+          "cve-2026-152686"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152680",
+          "score": 8.3,
+          "version": "3.1",
+          "authority": "JetBrains",
+          "source_ids": [
+            "cve-2026-152680"
+          ]
+        },
+        {
+          "cve": "CVE-2026-152683",
+          "score": 8.3,
+          "version": "3.1",
+          "authority": "JetBrains",
+          "source_ids": [
+            "cve-2026-152683"
+          ]
+        },
+        {
+          "cve": "CVE-2026-152686",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "JetBrains",
+          "source_ids": [
+            "cve-2026-152686"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.jetbrains.com/privacy-security/issues-fixed/",
+        "original_published_at": "2026-12-18T16:36:16Z",
+        "first_seen_at": "2026-12-20T00:13:00Z",
+        "detected_via": "bluesky:thehackerwire.bsky.social"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-152680",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152680",
+          "label": "CVE-2026-152680: IntelliJ IDEA Safe Mode code execution via Gradle JVM config",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-152683",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152683",
+          "label": "CVE-2026-152683: IntelliJ IDEA Safe Mode code execution via Maven toolchains config",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-152686",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152686",
+          "label": "CVE-2026-152686: PyCharm code execution via crafted settings archive",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "jetbrains-fixes",
+          "kind": "vendor_advisory",
+          "url": "https://www.jetbrains.com/privacy-security/issues-fixed/",
+          "label": "JetBrains Fixed Security Issues",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watchguard-agent-lpe-139946-139962",
+      "product": "WatchGuard Agent (Windows)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High (CVSS 4.0 8.5) missing-authentication flaws in WatchGuard Agent for Windows IPC channels (CVE-2026-139946, CVE-2026-139962) allow local unprivileged attackers to tamper with SYSTEM-level drive encryption or BitLocker key protectors; fixed in 1.25.15.0000.",
+      "cves": [
+        "CVE-2026-139946",
+        "CVE-2026-139962"
+      ],
+      "affected": "WatchGuard Agent for Windows versions before 1.25.15.0000.",
+      "fixes": [
+        {
+          "component": "WatchGuard Agent",
+          "version": "1.25.15.0000",
+          "platform": "Windows",
+          "branch": "1.25",
+          "cves": [
+            "CVE-2026-139946",
+            "CVE-2026-139962"
+          ],
+          "source_ids": [
+            "cve-2026-139946",
+            "cve-2026-139962",
+            "watchguard-psirt-139962"
+          ]
+        }
+      ],
+      "summary": "WatchGuard patched two High (CVSS 4.0 8.5) local privilege-escalation vulnerabilities in WatchGuard Agent for Windows before 1.25.15.0000. Missing authentication in the drive encryption enrollment IPC channel (CVE-2026-139962) and unrestricted shared memory channel (CVE-2026-139946) allow a local unprivileged or low-integrity attacker to inject data consumed by the SYSTEM-level agent service and apply an attacker-chosen BitLocker key protector.",
+      "action": "Update WatchGuard Agent on Windows endpoints and servers to version 1.25.15.0000 or later.",
+      "steps": [
+        "Check WatchGuard Agent versions across Windows endpoints and servers.",
+        "Deploy WatchGuard Agent 1.25.15.0000 or later via WatchGuard Cloud or your endpoint management tool."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-139946",
+          "cve-2026-139962",
+          "watchguard-psirt-139962"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139946",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "WatchGuard",
+          "source_ids": [
+            "cve-2026-139946"
+          ]
+        },
+        {
+          "cve": "CVE-2026-139962",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "WatchGuard",
+          "source_ids": [
+            "cve-2026-139962"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://psirt.watchguard.com/CVE-2026-139962",
+        "original_published_at": "2026-12-16T16:51:21Z",
+        "first_seen_at": "2026-12-20T00:13:00Z",
+        "detected_via": "bluesky:dasgeldco.bsky.social"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-139946",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-139946",
+          "label": "CVE-2026-139946: WatchGuard Agent encryption shared memory missing authentication",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-139962",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-139962",
+          "label": "CVE-2026-139962: WatchGuard Agent drive encryption IPC missing authentication",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "watchguard-psirt-139962",
+          "kind": "vendor_advisory",
+          "url": "https://psirt.watchguard.com/CVE-2026-139962",
+          "label": "WatchGuard PSIRT: CVE-2026-139962",
+          "checked_at": "2026-12-20T00:22:50Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
             "discovery"
           ]
         }

@@ -13,10 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 2:21 PM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 4:22 PM PST.
 
 ### Early signals: not yet verified
 
+- **Not yet verified. Independence unconfirmed. Exploitation report. [Apple iOS / WebKit (Lavazza "God's Seagull" watering-hole campaign)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-apple-ios-lavazza-gods-seagull-43529):** Update iPhones and iPads to iOS/iPadOS 26.2 (or 18.7.3 on the iOS 18 branch) immediately, and avoid visiting affected Lavazza regional sites on unpatched devices until remediation is confirmed. Source: [Scott Helme (@Scott\_Helme): Lavazza websites serving God's Seagull iPhone exploit kit](https://x.com/Scott_Helme/status/2134303842607026262) · [Scott Helme (@Scott\_Helme): DarkSword/Coruna and CVE-2025-43529 payload breakdown](https://x.com/Scott_Helme/status/2134306125566947618).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [GL.iNet Flint 2 (GL-MT6000) Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-glinet-flint2-piskuit-bypass):** Do not rely on GL.iNet firmware 4.11.5 alone to secure Flint 2 Wi-Fi networks: isolate wireless clients from sensitive LAN hosts and router administration interfaces, watch for a further GL.iNet/MediaTek driver update, or consider mainline OpenWrt using the open-source mt76 driver if supported by your setup. Source: [Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)](https://subjective.work/blog/piskuit/en.html) · [TheCyberSecGuru on X: GL.iNet Flint 2 firmware 4.11.5 PiSKuit bypass](https://x.com/thecybersecguru/status/2134188870527078401).
 
 ### For everyone
@@ -28,6 +29,8 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 2:21 PM PST.
 - **[Tenda AC6 Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-tenda-ac6-httpd-cmdi-153349) — Act soon / Mitigate:** Disable WAN/remote web administration on Tenda AC6 routers immediately, restrict management access to trusted LAN devices, and monitor Tenda for a firmware update (or replace the router if end-of-life).
 - **[Caido (web security auditing toolkit)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-caido-0-60-1-security-poc) — Act soon / Update:** Update Caido CLI and Desktop installations to version 0.60.1 or later.
 - **[JetBrains Rider &amp; DataGrip](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-jetbrains-rider-datagrip-2026-3-2) — Act soon / Update:** Update JetBrains Rider and JetBrains DataGrip to 2026.3.2 or later.
+- **[JetBrains IntelliJ IDEA &amp; PyCharm](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-jetbrains-intellij-pycharm-2026-3-2) — Act soon / Update:** Update IntelliJ IDEA to 2026.3.2 (or 2026.2.7 / 2026.1.5.3 / 2025.3.6.4 / 2025.2.6.6 on older branches) and PyCharm to 2026.3.2 or later.
+- **[WatchGuard Agent (Windows)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-watchguard-agent-lpe-139946-139962) — Act soon / Update:** Update WatchGuard Agent on Windows endpoints and servers to version 1.25.15.0000 or later.
 
 ### For app and server owners
 
@@ -91,6 +94,10 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 2:21 PM PST.
 - **[Eclipse Grizzly &amp; Grizzly Memcached](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-eclipse-grizzly-hpack-140986-memcached-88821) — Act soon / Update:** Upgrade Eclipse Grizzly to 5.0.4+ and Eclipse Grizzly Memcached to 1.4.1+.
 - **[Microchip eCos SDK &amp; Ethernet Switch Software (VSC6810/6812/6813/6815)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-microchip-ecos-switch-overflow-86568) — Act soon / Update:** Update Microchip switch software stacks to 2026.09 (or check OEM switch vendor firmware updates) and restrict management HTTP/HTTPS interfaces from untrusted networks.
 - **[Justniffer (TCP packet sniffer)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-justniffer-ip-fragment-102528) — Act soon / Update:** Upgrade Justniffer to version 0.6.14 or later.
+- **[wolfSSL](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-wolfssl-cert-auth-bypass-150191-150192) — Act soon / Mitigate:** Audit wolfSSL deployments for WOLFSSL object reuse via wolfSSL\_clear() or direct OPENSSL\_EXTRA wolfSSL\_X509\_verify\_cert() calls; backport upstream PRs #11834 and #11835 or avoid reusing WOLFSSL objects until the next release ships.
+- **[http4k (org.http4k:http4k-format-fory)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-http4k-format-fory-deserialization-156111) — Act soon / Update:** Upgrade org.http4k:http4k-format-fory to 6.65.0.0-ee or later, or explicitly enable Fory class registration with an allowlist.
+- **[Eclipse Vert.x PostgreSQL Client (io.vertx:vertx-pg-client)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-eclipse-vertx-pg-channel-binding-153824) — Act soon / Update:** Upgrade io.vertx:vertx-pg-client to version 5.2.5 or later and ensure strict TLS certificate and hostname verification are enabled.
+- **[WatchGuard Agent (Windows)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-watchguard-agent-lpe-139946-139962) — Act soon / Update:** Update WatchGuard Agent on Windows endpoints and servers to version 1.25.15.0000 or later.
 - **[Starlette (and FastAPI)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-starlette-fastapi-newline-route-155940) — Monitor / Update:** Upgrade Starlette to 1.11.1 or later and enforce authorization directly on application endpoints rather than relying solely on upstream path blocks.
 
 <!-- END GENERATED EDITION -->
