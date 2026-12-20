@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 12:22 AM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 2:26 AM PST.
 
 ### Early signals: not yet verified
 
@@ -21,6 +21,8 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 12:22 AM PST.
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [D-Link AQUILA PRO AI M60](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-dlink-aquila-m60-152164):** Disable WAN/remote administration on D-Link AQUILA PRO AI M60 routers, restrict management access to trusted LAN devices, and monitor D-Link for firmware updates. Source: [CVE-2026-152164: D-Link AQUILA PRO AI M60 flupl OS command injection (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-152164) · [X alert by @SaifuddinAmri on public PoC for CVE-2026-152164](https://x.com/SaifuddinAmri/status/2134556910611271714).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Linksys LN1400 / MBE7000 / MX6200](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-linksys-ln1400-mbe7000-mx6200-155219):** Disable remote management on Linksys LN1400, MBE7000, and MX6200 routers, isolate administration interfaces to trusted LAN hosts, and watch Linksys for patched firmware. Source: [CVE-2026-155219: Linksys LN1400/MBE7000/MX6200 JNAP OS command injection (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-155219) · [X alert by @SaifuddinAmri on public PoC for CVE-2026-155219](https://x.com/SaifuddinAmri/status/2134556910611271714).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Netis NC63](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-netis-nc63-152160):** Disable WAN/remote management on Netis NC63 routers, restrict management access to trusted LAN devices, and monitor Netis for a firmware update. Source: [CVE-2026-152160: Netis NC63 Wake-on-LAN/WPS-PIN OS command injection (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-152160) · [X alert by @SecAlertsCo on public PoC for CVE-2026-152160](https://x.com/SecAlertsCo/status/2134554156769681489).
+- **Not yet verified. Single source. New report. [Apple devices (27.3 silent fix, no CVE)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-apple-27-3-silent-fix-remote-compromise):** Ensure Apple devices are updated to the latest 27.3 release and watch for Stefan Esser's upcoming writeup or an Apple security advisory update clarifying affected models and components. Source: [Stefan Esser (@i0n1c) on X: upcoming writeup on uncredited Apple 27.3 remote-compromise bug](https://x.com/i0n1c/status/2134568151816003709).
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Linksys MR6350](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-linksys-mr6350-155988-155989):** Disable remote WAN management on Linksys MR6350 routers, restrict local administrative access to trusted devices, and monitor Linksys support channels for patched firmware. Source: [CVE-2026-155988: Linksys MR6350 offline-notifier.cron OS command injection (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-155988) · [CVE-2026-155989: Linksys MR6350 sct\_server OS command injection (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-155989).
 
 ### For everyone
 
@@ -34,6 +36,9 @@ No items for this audience in this edition.
 - **[Eclipse Vert.x (vertx-auth-ldap)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-eclipse-vertx-auth-ldap-153857) — Act soon / Update:** Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.
 - **[GuruxDLMS.c](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-gurux-dlms-c-oob-write-155680) — Act soon / Update:** Upgrade GuruxDLMS.c to release 9.0.2608.1701 or apply commit 4046d8bfc70807992b6d310db24b8be2b307312f, and restrict network exposure of DLMS/COSEM endpoints.
 - **[VoidAuth](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-voidauth-totp-mfa-bypass-155599) — Act soon / Mitigate:** Block or disable public passkey enrollment during password reset (/api/public/reset\_password/passkey/\*) at your reverse proxy until VoidAuth ships a patched release beyond v1.19.4, and monitor for unexpected passkey enrollments.
+- **[XWiki Platform (JCaptcha Application)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-xwiki-jcaptcha-rce-154997) — Act soon / Update:** Upgrade XWiki Platform to 16.10.18 or later, 17.10.10 or later, 18.4.2 or later, or 18.6.0-rc-1 or later.
+- **[Monoscope](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-monoscope-sqli-154827) — Act soon / Update:** Upgrade Monoscope deployments to version 0.6.32 or later immediately.
+- **[Xen Project Hypervisor (x86)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-xen-xsa537-iommu-119786) — Act soon / Update:** Update x86 Xen hosts to the tip of your stable branch and apply xsa537.patch (Xen 4.20.x / xen-unstable) or xsa537-4.19.patch (Xen 4.17.x-4.19.x), or install your distribution's patched Xen packages.
 
 <!-- END GENERATED EDITION -->
 
