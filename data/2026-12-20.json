@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-20",
   "coverage_end": "2026-12-20",
   "published_at": "2026-12-20T08:22:53Z",
-  "updated_at": "2026-12-20T16:25:41Z",
+  "updated_at": "2026-12-20T18:23:14Z",
   "corrections": [
     {
       "at": "2026-12-20T08:22:53Z",
@@ -66,6 +66,22 @@
       "summary": "8 AM social scan: added 1 Act soon early_signal item (Tenda W18E CVE-2026-151302 CVSS 10.0 httpd OS command injection via logoUrl, public exploit, no vendor patch; advisory_echo).",
       "item_ids": [
         "tenda-w18e-151302"
+      ]
+    },
+    {
+      "at": "2026-12-20T18:23:14Z",
+      "summary": "10 AM social scan: added 1 Act now early_signal (Feast Feature Server CVE-2026-23537 VulnCheck KEV report), 7 verified Act soon items (Floci CVE-2026-156316/156317, IBM ContextForge MCP Gateway CVE-2026-127068, HeadlessX CVE-2026-156301, and 4 WPScan Critical WordPress plugins), and 2 Act soon early_signal items (TOTOLINK X5000R CVE-2026-156211, A7100RU CVE-2026-156212).",
+      "item_ids": [
+        "feast-feature-server-23537",
+        "floci-docker-host-takeover-156316-156317",
+        "ibm-contextforge-mcp-gateway-127068",
+        "headlessx-default-creds-156301",
+        "totolink-x5000r-156211",
+        "totolink-a7100ru-156212",
+        "wp-user-forms-privesc-115234",
+        "wp-roster-ato-115238",
+        "wp-pvr-media-reviews-rce-128900",
+        "wp-chat-ai-dispatcher-file-delete-115258"
       ]
     }
   ],
@@ -1692,7 +1708,7 @@
         },
         {
           "cve": "CVE-2026-156192",
-          "score": 10.0,
+          "score": 10,
           "version": "4.0",
           "authority": "VulDB",
           "source_ids": [
@@ -2099,7 +2115,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-156196",
-          "score": 10.0,
+          "score": 10,
           "version": "4.0",
           "authority": "VulDB",
           "source_ids": [
@@ -2669,7 +2685,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-151302",
-          "score": 10.0,
+          "score": 10,
           "version": "4.0",
           "authority": "VulDB",
           "source_ids": [
@@ -2698,6 +2714,830 @@
             "cvss",
             "priority_reason",
             "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feast-feature-server-23537",
+      "product": "Feast Feature Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Unauthenticated arbitrary JSON file write in Feast Feature Server /save-document (CVE-2026-23537, CVSS 3.1 9.1 Critical, fixed in 0.59.0) was reported on December 20, 2026 as listed in VulnCheck KEV for in-the-wild exploitation (not yet in CISA KEV).",
+      "cves": [
+        "CVE-2026-23537"
+      ],
+      "affected": "Feast Feature Server versions before 0.59.0 exposing the /save-document endpoint.",
+      "fixes": [],
+      "summary": "ExploitPulse reported on December 20, 2026 that VulnCheck's KEV catalog lists CVE-2026-23537 in Feast Feature Server as exploited in the wild (it is not yet in CISA KEV or ENISA EU KEV). Red Hat and NVD confirm CVE-2026-23537 (CVSS 3.1 9.1 Critical) is an unauthenticated path-restriction bypass in the /save-document endpoint allowing remote attackers to write arbitrary JSON files to the server filesystem, overwrite configuration or startup scripts, and potentially achieve remote code execution.",
+      "action": "Check whether you run Feast Feature Server exposing /save-document, verify the reported VulnCheck KEV exploitation status, and evaluate upgrading to Feast 0.59.0 or restricting access to /save-document.",
+      "steps": [
+        "Upgrade Feast Feature Server deployments to version 0.59.0 or newer.",
+        "Restrict network access to the Feast Feature Server API and ensure /save-document is not exposed to untrusted networks.",
+        "Review server logs and filesystems for unexpected writes to configuration or startup files via /save-document."
+      ],
+      "gaps": "In-the-wild exploitation is reported via ExploitPulse citing VulnCheck KEV; CISA KEV and ENISA EU KEV have not yet listed CVE-2026-23537.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-feast-23537"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-23537",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-23537",
+            "redhat-cve-2026-23537"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://exploitpulse.com/event/feast-feature-server-2026-12-20",
+        "original_published_at": "2026-12-20T16:41:22Z",
+        "first_seen_at": "2026-12-20T18:11:50Z",
+        "detected_via": "bluesky"
+      },
+      "sources": [
+        {
+          "id": "redhat-cve-2026-23537",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-23537",
+          "label": "Red Hat CVE-2026-23537: Feast Feature Server /save-document arbitrary file write",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-23537",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23537",
+          "label": "NVD CVE-2026-23537 (CVSS 3.1 9.1 Critical)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "exploitpulse-feast-23537",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/feast-feature-server-2026-12-20",
+          "label": "ExploitPulse: Feast Feature Server CVE-2026-23537 listed in VulnCheck KEV",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "bsky-exploitpulse-23537",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/exploitpulse.bsky.social/post/3n54hooo56o2f",
+          "label": "ExploitPulse on Bluesky: Feast Feature Server CVE-2026-23537",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "floci-docker-host-takeover-156316-156317",
+      "product": "Floci (local AWS emulator)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two Critical unauthenticated vulnerabilities in Floci < 2.7.0 (CVE-2026-156316 and CVE-2026-156317, CVSS 4.0 9.3 / 3.1 9.8) allow Docker host takeover via CodeBuild privilegedMode and arbitrary Docker host filesystem access via Lambda hot-reload; fixed in 2.7.0.",
+      "cves": [
+        "CVE-2026-156316",
+        "CVE-2026-156317"
+      ],
+      "affected": "Floci 1.5.10 before 2.7.0 (CVE-2026-156316) and 1.5.8 before 2.7.0 (CVE-2026-156317), including io.github.hectorvent:floci <= 2.4.0.",
+      "fixes": [
+        {
+          "component": "Floci (io.floci:floci)",
+          "version": "2.7.0",
+          "platform": null,
+          "branch": "2.7.x",
+          "cves": [
+            "CVE-2026-156316",
+            "CVE-2026-156317"
+          ],
+          "source_ids": [
+            "floci-ghsa-rx5g",
+            "floci-ghsa-jvv3",
+            "floci-release-270"
+          ]
+        }
+      ],
+      "summary": "Floci before 2.7.0 has two Critical unauthenticated vulnerabilities reachable by any caller able to access port 4566. CVE-2026-156316 (GHSA-rx5g-fxx9-fc5r, CVSS 4.0 9.3 / 3.1 9.8) lets unauthenticated requests set CodeBuild privilegedMode or privilegedModeOverride to launch privileged Docker containers and take over the Docker host. CVE-2026-156317 (GHSA-jvv3-hmpf-c8qj, CVSS 4.0 9.3 / 3.1 9.8) lets unauthenticated Lambda hot-reload requests bind-mount arbitrary absolute Docker host paths into the function container.",
+      "action": "Upgrade Floci to version 2.7.0 or later and bind port 4566 to localhost only so untrusted networks cannot reach the emulator.",
+      "steps": [
+        "Upgrade Floci (io.floci:floci) to version 2.7.0 or newer.",
+        "Ensure Floci port 4566 is bound to localhost rather than exposed on shared or public network interfaces."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in the advisories.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "floci-ghsa-rx5g",
+          "floci-ghsa-jvv3"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156316",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156316"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156317",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156317"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "floci-ghsa-rx5g",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/floci-io/floci/security/advisories/GHSA-rx5g-fxx9-fc5r",
+          "label": "Floci GHSA-rx5g-fxx9-fc5r (CVE-2026-156316: CodeBuild privilegedMode Docker host escape)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "floci-ghsa-jvv3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/floci-io/floci/security/advisories/GHSA-jvv3-hmpf-c8qj",
+          "label": "Floci GHSA-jvv3-hmpf-c8qj (CVE-2026-156317: Lambda hot-reload host filesystem access)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "floci-release-270",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/floci-io/floci/releases/tag/2.7.0",
+          "label": "Floci 2.7.0 release",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-156316",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156316",
+          "label": "CVE-2026-156316 record",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "cvss",
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "cve-2026-156317",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156317",
+          "label": "CVE-2026-156317 record",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "cvss",
+            "affected",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-contextforge-mcp-gateway-127068",
+      "product": "IBM ContextForge MCP Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity improper access control in IBM ContextForge MCP Gateway v1.0.0–v1.1.1 (CVE-2026-127068, CVSS 3.1 8.5) allows an authenticated user to inject elicitation requests into another user's session under their identity; fixed in v1.1.2.",
+      "cves": [
+        "CVE-2026-127068"
+      ],
+      "affected": "IBM ContextForge MCP Gateway versions v1.0.0 through v1.1.1.",
+      "fixes": [
+        {
+          "component": "IBM ContextForge MCP Gateway",
+          "version": "1.1.2",
+          "platform": null,
+          "branch": "1.1.x",
+          "cves": [
+            "CVE-2026-127068"
+          ],
+          "source_ids": [
+            "ibm-contextforge-127068",
+            "ibm-contextforge-pr7553"
+          ]
+        }
+      ],
+      "summary": "IBM ContextForge MCP Gateway v1.0.0 through v1.1.1 fails to verify session ownership on its elicitation creation endpoint (CVE-2026-127068, CVSS 3.1 8.5 High). Any authenticated user can queue elicitation messages into other users' sessions and trigger requests under another session's authenticated identity. IBM fixed the issue in v1.1.2.",
+      "action": "Upgrade IBM ContextForge MCP Gateway to v1.1.2 immediately, or set MCPGATEWAY_ELICITATION_ENABLED=false as a temporary workaround.",
+      "steps": [
+        "Upgrade IBM ContextForge MCP Gateway deployments from v1.0.0–v1.1.1 to v1.1.2 or later.",
+        "If immediate upgrade is not possible, disable elicitation by setting MCPGATEWAY_ELICITATION_ENABLED=false in the gateway environment."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in IBM's bulletin.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ibm-contextforge-127068"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-127068",
+          "score": 8.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-contextforge-127068"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ibm-contextforge-127068",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/security-bulletin-ibm-contextforge-mcp-gateway-affected-improper-access-control-elicitation-session-handling",
+          "label": "IBM Security Bulletin: ContextForge MCP Gateway CVE-2026-127068",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "steps",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ibm-contextforge-pr7553",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/IBM/mcp-context-forge/pull/7553",
+          "label": "IBM mcp-context-forge PR #7553 (fix for CVE-2026-127068)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlessx-default-creds-156301",
+      "product": "HeadlessX",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical default credentials vulnerability in HeadlessX < 2.2.0 (CVE-2026-156301, CVSS 4.0 9.3 / 3.1 9.8) exposes PostgreSQL (postgres:postgres) and passwordless Redis on all network interfaces via Docker Compose; fixed in v2.2.0.",
+      "cves": [
+        "CVE-2026-156301"
+      ],
+      "affected": "HeadlessX versions before 2.2.0 deployed with the default Docker Compose stack.",
+      "fixes": [
+        {
+          "component": "HeadlessX",
+          "version": "2.2.0",
+          "platform": null,
+          "branch": "2.2.x",
+          "cves": [
+            "CVE-2026-156301"
+          ],
+          "source_ids": [
+            "cve-2026-156301",
+            "headlessx-v220"
+          ]
+        }
+      ],
+      "summary": "HeadlessX before 2.2.0 ships a Docker Compose configuration that binds PostgreSQL and Redis to all network interfaces with default credentials (postgres:postgres) and no Redis password (CVE-2026-156301, CVSS 4.0 9.3 / 3.1 9.8). Unauthenticated network attackers can read or alter API keys, job results, and job queue state. Version 2.2.0 addresses this exposure.",
+      "action": "Upgrade HeadlessX to v2.2.0, bind PostgreSQL and Redis ports to localhost only, set strong credentials, and rotate any exposed API keys.",
+      "steps": [
+        "Upgrade HeadlessX to v2.2.0 or later and update your Docker Compose configuration so PostgreSQL and Redis are not exposed beyond localhost.",
+        "Replace default PostgreSQL credentials, enable Redis authentication, and rotate API keys stored in exposed instances."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in the CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156301"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156301",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156301"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156301",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156301",
+          "label": "CVE-2026-156301: HeadlessX < 2.2.0 default PostgreSQL/Redis exposure",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "headlessx-v220",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/saifyxpro/HeadlessX/releases/tag/v2.2.0",
+          "label": "HeadlessX v2.2.0 release",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-x5000r-156211",
+      "product": "TOTOLINK X5000R",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Newly published VulDB CNA record CVE-2026-156211 (CVSS 4.0 / 3.1 10.0) reports remote improper authentication in /cgi-bin/cstecgi.cgi on TOTOLINK X5000R firmware 9.1.0cu.2350_B20230313 and 9.1.0cu.2415_B20250515, with a publicly disclosed exploit and no vendor patch.",
+      "cves": [
+        "CVE-2026-156211"
+      ],
+      "affected": "Per VulDB CVE record: TOTOLINK X5000R firmware 9.1.0cu.2350_B20230313 and 9.1.0cu.2415_B20250515.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a TOTOLINK vendor advisory. VulDB CNA published CVE-2026-156211 (CVSS 4.0 / 3.1 10.0) on December 20, 2026 reporting improper authentication in /cgi-bin/cstecgi.cgi via manipulation of the p argument on TOTOLINK X5000R firmware 9.1.0cu.2350_B20230313 and 9.1.0cu.2415_B20250515. The record states the flaw is remotely exploitable with a publicly disclosed exploit and no confirmed vendor patch.",
+      "action": "Disable WAN/remote management on TOTOLINK X5000R routers, restrict local admin access, and plan hardware replacement if TOTOLINK does not issue a firmware fix.",
+      "steps": [
+        "Disable WAN/remote administration on TOTOLINK X5000R routers and verify /cgi-bin/cstecgi.cgi is unreachable from the internet.",
+        "Monitor TOTOLINK support for firmware updates beyond 9.1.0cu.2415_B20250515, or replace unsupported routers."
+      ],
+      "gaps": "No TOTOLINK vendor advisory or firmware patch is available; details rest on the VulDB CNA CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156211"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156211",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156211"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156211",
+        "original_published_at": "2026-12-20T15:15:16Z",
+        "first_seen_at": "2026-12-20T18:16:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156211",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156211",
+          "label": "CVE-2026-156211 (VulDB CNA record)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-a7100ru-156212",
+      "product": "TOTOLINK A7100RU",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Newly published VulDB CNA record CVE-2026-156212 (CVSS 4.0 / 3.1 10.0) reports a remote stack-based buffer overflow in setDiagnosisCfg of /cgi-bin/cstecgi.cgi on TOTOLINK A7100RU up to 7.4cu.2313_B20191024, with a publicly disclosed exploit and no vendor patch.",
+      "cves": [
+        "CVE-2026-156212"
+      ],
+      "affected": "Per VulDB CVE record: TOTOLINK A7100RU firmware up to 7.4cu.2313_B20191024.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a TOTOLINK vendor advisory. VulDB CNA published CVE-2026-156212 (CVSS 4.0 / 3.1 10.0) on December 20, 2026 reporting a stack-based buffer overflow in the setDiagnosisCfg function of /cgi-bin/cstecgi.cgi via the ip argument on TOTOLINK A7100RU up to firmware 7.4cu.2313_B20191024. The record states the flaw is remotely exploitable with a publicly disclosed exploit and no confirmed vendor patch.",
+      "action": "Disable WAN/remote management on TOTOLINK A7100RU routers, restrict local admin access, and plan hardware replacement if TOTOLINK does not issue a firmware fix.",
+      "steps": [
+        "Disable WAN/remote administration on TOTOLINK A7100RU routers and verify /cgi-bin/cstecgi.cgi is unreachable from the internet.",
+        "Monitor TOTOLINK support for firmware updates beyond 7.4cu.2313_B20191024, or replace unsupported routers."
+      ],
+      "gaps": "No TOTOLINK vendor advisory or firmware patch is available; details rest on the VulDB CNA CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156212"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156212",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156212"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156212",
+        "original_published_at": "2026-12-20T15:30:19Z",
+        "first_seen_at": "2026-12-20T18:16:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156212",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156212",
+          "label": "CVE-2026-156212 (VulDB CNA record)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-user-forms-privesc-115234",
+      "product": "User Forms (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated privilege escalation in User Forms WordPress plugin before 1.3 (CVE-2026-115234) allows an attacker to register an administrator account during public signup; fixed in 1.3.",
+      "cves": [
+        "CVE-2026-115234"
+      ],
+      "affected": "User Forms WordPress plugin versions before 1.3.",
+      "fixes": [
+        {
+          "component": "User Forms",
+          "version": "1.3",
+          "platform": "WordPress",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-115234"
+          ],
+          "source_ids": [
+            "cve-2026-115234",
+            "wpscan-115234"
+          ]
+        }
+      ],
+      "summary": "The User Forms WordPress plugin before 1.3 fails to restrict which account fields can be set during unauthenticated registration (CVE-2026-115234, published December 20, 2026 by WPScan CNA). An unauthenticated attacker can register a new account with the administrator role and take over the site.",
+      "action": "Update the User Forms WordPress plugin to version 1.3 or later and audit WordPress administrator accounts for unauthorized additions.",
+      "steps": [
+        "Upgrade User Forms to version 1.3 or newer on all WordPress sites.",
+        "Review the WordPress Users list for any unexpected administrator accounts."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in the CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-115234"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-115234",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-115234",
+          "label": "CVE-2026-115234 (WPScan CNA record)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wpscan-115234",
+          "kind": "vendor_advisory",
+          "url": "https://wpscan.com/vulnerability/af07f62d-3967-4bea-8976-6a6d7f1f95e9/",
+          "label": "WPScan: User Forms < 1.3 Unauthenticated Privilege Escalation",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-roster-ato-115238",
+      "product": "WP Roster (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated account takeover in WP Roster WordPress plugin before 2.35 (CVE-2026-115238) allows attackers to overwrite any user's email address, including administrators, and reset the password; fixed in 2.35.",
+      "cves": [
+        "CVE-2026-115238"
+      ],
+      "affected": "WP Roster WordPress plugin versions before 2.35.",
+      "fixes": [
+        {
+          "component": "WP Roster",
+          "version": "2.35",
+          "platform": "WordPress",
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-115238"
+          ],
+          "source_ids": [
+            "cve-2026-115238",
+            "wpscan-115238"
+          ]
+        }
+      ],
+      "summary": "The WP Roster WordPress plugin before 2.35 lacks authentication, capability, and ownership checks in a user account update function (CVE-2026-115238, published December 20, 2026 by WPScan CNA). Unauthenticated attackers can overwrite any user's email address, including an administrator's, and use the standard password-reset flow to take over the site.",
+      "action": "Update the WP Roster WordPress plugin to version 2.35 or later and verify administrator email addresses.",
+      "steps": [
+        "Upgrade WP Roster to version 2.35 or newer on all WordPress sites.",
+        "Check administrator user profiles to confirm email addresses have not been altered."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in the CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-115238"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-115238",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-115238",
+          "label": "CVE-2026-115238 (WPScan CNA record)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wpscan-115238",
+          "kind": "vendor_advisory",
+          "url": "https://wpscan.com/vulnerability/3655ec19-da51-4ae1-a4bd-b48def95cb39/",
+          "label": "WPScan: WP Roster < 2.35 Unauthenticated Account Takeover",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-pvr-media-reviews-rce-128900",
+      "product": "Photo & Video Reviews for WooCommerce — PVR Media Reviews (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated arbitrary file upload RCE in Photo & Video Reviews for WooCommerce — PVR Media Reviews before 1.3.8 (CVE-2026-128900) lets attackers upload PHP files via product reviews; fixed in 1.3.8.",
+      "cves": [
+        "CVE-2026-128900"
+      ],
+      "affected": "Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin versions before 1.3.8.",
+      "fixes": [
+        {
+          "component": "Photo & Video Reviews for WooCommerce — PVR Media Reviews",
+          "version": "1.3.8",
+          "platform": "WordPress",
+          "branch": "1.3.x",
+          "cves": [
+            "CVE-2026-128900"
+          ],
+          "source_ids": [
+            "cve-2026-128900",
+            "wpscan-128900"
+          ]
+        }
+      ],
+      "summary": "The Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin before 1.3.8 fails to properly validate file types uploaded with product reviews (CVE-2026-128900, published December 20, 2026 by WPScan CNA). Unauthenticated users can upload arbitrary files, including PHP scripts, to achieve remote code execution.",
+      "action": "Update Photo & Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or later and inspect upload directories for unexpected PHP files.",
+      "steps": [
+        "Upgrade Photo & Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or newer.",
+        "Inspect wp-content/uploads for unauthorized PHP files."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in the CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-128900"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-128900",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128900",
+          "label": "CVE-2026-128900 (WPScan CNA record)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wpscan-128900",
+          "kind": "vendor_advisory",
+          "url": "https://wpscan.com/vulnerability/4ccf8efe-14bf-486f-b463-92184a44c743/",
+          "label": "WPScan: PVR Media Reviews < 1.3.8 Unauthenticated Arbitrary File Upload",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-chat-ai-dispatcher-file-delete-115258",
+      "product": "Chat AI with Dispatcher (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated arbitrary file deletion in Chat AI with Dispatcher WordPress plugin before 2.3 (CVE-2026-115258) when its public chat widget is active can cause DoS or full site takeover by deleting core configuration files; fixed in 2.3.",
+      "cves": [
+        "CVE-2026-115258"
+      ],
+      "affected": "Chat AI with Dispatcher WordPress plugin versions before 2.3 when the public chat widget is enabled.",
+      "fixes": [
+        {
+          "component": "Chat AI with Dispatcher",
+          "version": "2.3",
+          "platform": "WordPress",
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-115258"
+          ],
+          "source_ids": [
+            "cve-2026-115258",
+            "wpscan-115258"
+          ]
+        }
+      ],
+      "summary": "The Chat AI with Dispatcher WordPress plugin before 2.3 fails to validate user-supplied file paths before deleting files when its public chat widget is active (CVE-2026-115258, published December 20, 2026 by WPScan CNA). Unauthenticated attackers can delete arbitrary server files, risking denial of service or full site takeover if core configuration files such as wp-config.php are removed.",
+      "action": "Update Chat AI with Dispatcher to version 2.3 or later, or disable the public chat widget until patched.",
+      "steps": [
+        "Upgrade Chat AI with Dispatcher to version 2.3 or newer on all WordPress sites.",
+        "If immediate upgrade is not possible, disable the plugin's public chat widget."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in the CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-115258"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-115258",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-115258",
+          "label": "CVE-2026-115258 (WPScan CNA record)",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wpscan-115258",
+          "kind": "vendor_advisory",
+          "url": "https://wpscan.com/vulnerability/c5cbc758-9968-43f4-9f17-989df66bbe63/",
+          "label": "WPScan: Chat AI with Dispatcher < 2.3 Unauthenticated Arbitrary File Deletion",
+          "checked_at": "2026-12-20T18:23:14Z",
+          "supports": [
+            "fixes",
+            "affected"
           ]
         }
       ]
