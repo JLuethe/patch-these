@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-20",
   "coverage_end": "2026-12-20",
   "published_at": "2026-12-20T08:22:53Z",
-  "updated_at": "2026-12-20T20:29:44Z",
+  "updated_at": "2026-12-20T22:26:35Z",
   "corrections": [
     {
       "at": "2026-12-20T08:22:53Z",
@@ -94,6 +94,19 @@
         "dlink-dap2310-156216",
         "linksys-wrt320n-156218-156219"
       ]
+    },
+    {
+      "at": "2026-12-20T22:26:35Z",
+      "summary": "2 PM social scan: added 3 verified Act soon items (Portkey AI Gateway CVE-2026-156320 unauthenticated /log/stream credential leak, Oracle OpenGrok CVE-2026-127465 CVSS 9.8 takeover, TrustLynx SignBox CVE-2026-128971 unauthenticated root path traversal), 2 new early signals (Phoca Download < 6.1.9 silent fix with no CVE or Joomla 3/4/5 patch; TOTOLINK A3700R CVE-2026-156232 unauthenticated file upload), and expanded Symetrix Edge Audio DSP (+CVE-2026-156190) and Netis NC63 (+CVE-2026-156226) with sibling CVSS 10.0 CVEs.",
+      "item_ids": [
+        "portkey-ai-gateway-156320",
+        "phoca-download-6-1-9-silent-fix",
+        "totolink-a3700r-156232",
+        "oracle-opengrok-127465",
+        "trustlynx-signbox-128971",
+        "symetrix-edge-dsp-156191",
+        "netis-nc63-152160"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -111,14 +124,14 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unknown",
-      "priority_reason": "Actively exploited in the wild on December 18\u201319, 2026: GitHub account massimotest2028 opened 20 fork PRs across 11 open-source repositories (including Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi) to exfiltrate CI and preview-build secrets.",
+      "priority_reason": "Actively exploited in the wild on December 18–19, 2026: GitHub account massimotest2028 opened 20 fork PRs across 11 open-source repositories (including Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi) to exfiltrate CI and preview-build secrets.",
       "cves": [],
-      "affected": "Open-source repositories running unapproved fork pull-request code in secret-bearing GitHub Actions workflow_run / pull_request_target jobs or Vercel/Netlify preview builds (specifically observed targeting Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi on Dec 18\u201319, 2026).",
+      "affected": "Open-source repositories running unapproved fork pull-request code in secret-bearing GitHub Actions workflow_run / pull_request_target jobs or Vercel/Netlify preview builds (specifically observed targeting Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi on Dec 18–19, 2026).",
       "fixes": [],
       "summary": "Between December 18 and 19, 2026, GitHub account massimotest2028 opened 20 pull requests across 11 open-source projects, modifying build commands executed in secret-bearing GitHub Actions workflow_run jobs (Gemini CLI, Genesis) and Vercel/Netlify preview builds (Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, Strapi). The modified commands encrypted environment variables and exfiltrated them via public Actions artifacts or ntfy.sh; SafeDep and StepSecurity confirmed GEMINI_API_KEY was captured in an encrypted public artifact and seven preview builds uploaded their build environments.",
-      "action": "Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18\u201319, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.",
+      "action": "Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18–19, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.",
       "steps": [
-        "Audit repository PR history and CI/preview build logs from December 18\u201319 for activity by massimotest2028 or outbound requests to ntfy.sh.",
+        "Audit repository PR history and CI/preview build logs from December 18–19 for activity by massimotest2028 or outbound requests to ntfy.sh.",
         "Rotate every environment variable, API key (including GEMINI_API_KEY and repository tokens), Vercel/Netlify token, and cloud role accessible to affected jobs, and delete exposed public Actions artifacts.",
         "Enable fork build approval controls (such as Vercel Git Fork Protection) and never execute untrusted fork PR code or configuration files in workflow_run or pull_request_target jobs that have access to secrets."
       ],
@@ -365,7 +378,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical CVSS 9.6 privilege escalation in ZITADEL 4.15.2\u20134.20.7 (CVE-2026-155597) allows organization administrators to impersonate users in other organizations via Service User ID collision with no configuration workaround; fixed in 4.20.8.",
+      "priority_reason": "Critical CVSS 9.6 privilege escalation in ZITADEL 4.15.2–4.20.7 (CVE-2026-155597) allows organization administrators to impersonate users in other organizations via Service User ID collision with no configuration workaround; fixed in 4.20.8.",
       "cves": [
         "CVE-2026-155597"
       ],
@@ -483,7 +496,7 @@
           ]
         }
       ],
-      "summary": "In Eclipse Vert.x 4.0.0\u20134.5.37 and 5.0.0\u20135.2.4, LdapAuthentication.authenticate in vertx-auth-ldap does not reject empty passwords before binding to the LDAP server, allowing unauthenticated login bypass against LDAP directories that permit unauthenticated binds.",
+      "summary": "In Eclipse Vert.x 4.0.0–4.5.37 and 5.0.0–5.2.4, LdapAuthentication.authenticate in vertx-auth-ldap does not reject empty passwords before binding to the LDAP server, allowing unauthenticated login bypass against LDAP directories that permit unauthenticated binds.",
       "action": "Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.",
       "steps": [
         "Update io.vertx:vertx-auth-ldap dependencies to 4.5.38 or 5.2.5 and redeploy affected Java services.",
@@ -1017,13 +1030,14 @@
       "priority": "act_soon",
       "action_type": "investigate",
       "fix_status": "unavailable",
-      "priority_reason": "VulDB CNA CVE record (CVE-2026-152160, CVSS 10.0) reports unauthenticated remote OS command injection in Netis NC63 routers (firmware 3.0.0.3327) with a public PoC and no vendor patch yet.",
+      "priority_reason": "VulDB CNA CVE records CVE-2026-152160 and CVE-2026-156226 (both CVSS 4.0 10.0) report unauthenticated remote OS command injection and a remote stack-based buffer overflow in Netis NC63 routers (firmware 3.0.0.3327) with public PoCs and no vendor patch yet.",
       "cves": [
-        "CVE-2026-152160"
+        "CVE-2026-152160",
+        "CVE-2026-156226"
       ],
       "affected": "Per VulDB CVE record: Netis NC63 firmware 3.0.0.3327.",
       "fixes": [],
-      "summary": "Not yet confirmed by a Netis vendor advisory. VulDB CNA CVE record CVE-2026-152160 (CVSS 10.0) reports unauthenticated remote OS command injection in the Wake-on-LAN/WPS-PIN component (wakeup_mac/pin_host arguments) of Netis NC63 routers running firmware 3.0.0.3327, with public proof-of-concept code disclosed and no vendor fix yet.",
+      "summary": "Not yet confirmed by a Netis vendor advisory. VulDB CNA records CVE-2026-152160 and CVE-2026-156226 (both CVSS 4.0 10.0) report unauthenticated remote OS command injection in the Wake-on-LAN/WPS-PIN component and a remote stack-based buffer overflow in netis.cgi (FUN_00402f84) on Netis NC63 routers running firmware 3.0.0.3327, both with public proof-of-concept disclosures and no vendor fix yet.",
       "action": "Disable WAN/remote management on Netis NC63 routers, restrict management access to trusted LAN devices, and monitor Netis for a firmware update.",
       "steps": [
         "Verify that Netis NC63 remote management is disabled and not exposed to the internet.",
@@ -1045,6 +1059,15 @@
           "authority": "VulDB",
           "source_ids": [
             "cve-2026-152160"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156226",
+          "score": 10.0,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156226"
           ]
         }
       ],
@@ -1080,6 +1103,20 @@
           "checked_at": "2026-12-20T08:22:53Z",
           "supports": [
             "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-156226",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156226",
+          "label": "CVE-2026-156226: Netis NC63 netis.cgi stack-based buffer overflow (VulDB CNA)",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
           ]
         }
       ]
@@ -1686,14 +1723,15 @@
       "priority": "act_soon",
       "action_type": "investigate",
       "fix_status": "unavailable",
-      "priority_reason": "Newly published VulDB CNA records CVE-2026-156191 and CVE-2026-156192 (both CVSS 4.0 10.0) report a remote unauthenticated stack-based buffer overflow and an improper authentication flaw in Symetrix Edge Audio DSP 1.26 IsUserAuthenticated (arc_mix_cgi, arc_web_cgi, dialer_cgi) with no vendor patch confirmed.",
+      "priority_reason": "Newly published VulDB CNA records CVE-2026-156190, CVE-2026-156191, and CVE-2026-156192 (all CVSS 4.0 10.0) report remote unauthenticated OS command injection in arc_mix_cgi, a stack-based buffer overflow, and improper authentication in Symetrix Edge Audio DSP 1.26 with no vendor patch confirmed.",
       "cves": [
+        "CVE-2026-156190",
         "CVE-2026-156191",
         "CVE-2026-156192"
       ],
       "affected": "Per VulDB CVE record: Symetrix Edge Audio DSP 1.26.",
       "fixes": [],
-      "summary": "Not yet confirmed by a Symetrix vendor advisory. VulDB CNA published CVE-2026-156191 and CVE-2026-156192 (both CVSS 4.0 10.0) on December 20, 2026 reporting a stack-based buffer overflow via the Instance argument in arc_mix_cgi and an improper authentication flaw in IsUserAuthenticated across arc_mix_cgi, arc_web_cgi, and dialer_cgi on Symetrix Edge Audio DSP 1.26. Both flaws are remotely exploitable, a public exploit is noted for CVE-2026-156191, and no vendor patch is confirmed.",
+      "summary": "Not yet confirmed by a Symetrix vendor advisory. VulDB CNA records CVE-2026-156190, CVE-2026-156191, and CVE-2026-156192 (all CVSS 4.0 10.0) report three remote critical flaws in Symetrix Edge Audio DSP 1.26: OS command injection in arc_mix_cgi, plus a stack-based buffer overflow and an improper authentication flaw in IsUserAuthenticated across arc_mix_cgi, arc_web_cgi, and dialer_cgi. The vendor did not respond to early disclosure and no patch is available.",
       "action": "Isolate Symetrix Edge Audio DSP management interfaces on a dedicated, non-routable AV/control VLAN and monitor Symetrix support for a firmware fix.",
       "steps": [
         "Verify that Symetrix Edge Audio DSP devices are not exposed to the internet or general corporate networks.",
@@ -1708,6 +1746,15 @@
       },
       "kev": [],
       "cvss": [
+        {
+          "cve": "CVE-2026-156190",
+          "score": 10.0,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156190"
+          ]
+        },
         {
           "cve": "CVE-2026-156191",
           "score": 10,
@@ -1767,6 +1814,20 @@
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156192",
           "label": "CVE-2026-156192 (VulDB CNA record)",
           "checked_at": "2026-12-20T14:25:43Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156190",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156190",
+          "label": "CVE-2026-156190: Symetrix Edge Audio DSP 1.26 arc_mix_cgi OS command injection (VulDB CNA)",
+          "checked_at": "2026-12-20T22:26:35Z",
           "supports": [
             "summary",
             "affected",
@@ -2245,7 +2306,7 @@
         "Audit OpenShift clusters for installed Kernel Module Management Operator instances and review who holds RBAC permissions on BootModuleConfig and Module resources.",
         "Remove tenant-level create/update permissions for BootModuleConfig and Module CRs and follow Red Hat KB 7151436 / RHSB-2026-022 for operator updates and hardening."
       ],
-      "gaps": "No in-the-wild exploitation is reported; the CVE record does not list a single fixed operator version string\u2014consult Red Hat KB 7151436 for channel-specific errata.",
+      "gaps": "No in-the-wild exploitation is reported; the CVE record does not list a single fixed operator version string—consult Red Hat KB 7151436 for channel-specific errata.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -2547,7 +2608,7 @@
       "summary": "Sonatype Nexus Repository 3 (3.91.0 through versions before 3.98.0) fails to enforce the 'Allow Anonymous Docker Pulls' setting on Docker proxy repositories configured with path-based routing (CVE-2026-150117, CVSS 4.0 8.2). When global anonymous access is enabled and the anonymous user has repository read permission, unauthenticated clients can still pull Docker images despite the repository setting being turned off.",
       "action": "Upgrade Sonatype Nexus Repository 3 to 3.98.0 or later, and review anonymous read permissions on Docker proxy repositories.",
       "steps": [
-        "Upgrade Nexus Repository 3 instances running 3.91.0\u20133.97.x to 3.98.0 or newer.",
+        "Upgrade Nexus Repository 3 instances running 3.91.0–3.97.x to 3.98.0 or newer.",
         "Until upgraded, remove anonymous read permissions from sensitive path-based Docker proxy repositories or disable global anonymous access."
       ],
       "gaps": "No in-the-wild exploitation is reported in the advisory.",
@@ -2972,7 +3033,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity improper access control in IBM ContextForge MCP Gateway v1.0.0\u2013v1.1.1 (CVE-2026-127068, CVSS 3.1 8.5) allows an authenticated user to inject elicitation requests into another user's session under their identity; fixed in v1.1.2.",
+      "priority_reason": "High-severity improper access control in IBM ContextForge MCP Gateway v1.0.0–v1.1.1 (CVE-2026-127068, CVSS 3.1 8.5) allows an authenticated user to inject elicitation requests into another user's session under their identity; fixed in v1.1.2.",
       "cves": [
         "CVE-2026-127068"
       ],
@@ -2995,7 +3056,7 @@
       "summary": "IBM ContextForge MCP Gateway v1.0.0 through v1.1.1 fails to verify session ownership on its elicitation creation endpoint (CVE-2026-127068, CVSS 3.1 8.5 High). Any authenticated user can queue elicitation messages into other users' sessions and trigger requests under another session's authenticated identity. IBM fixed the issue in v1.1.2.",
       "action": "Upgrade IBM ContextForge MCP Gateway to v1.1.2 immediately, or set MCPGATEWAY_ELICITATION_ENABLED=false as a temporary workaround.",
       "steps": [
-        "Upgrade IBM ContextForge MCP Gateway deployments from v1.0.0\u2013v1.1.1 to v1.1.2 or later.",
+        "Upgrade IBM ContextForge MCP Gateway deployments from v1.0.0–v1.1.1 to v1.1.2 or later.",
         "If immediate upgrade is not possible, disable elicitation by setting MCPGATEWAY_ELICITATION_ENABLED=false in the gateway environment."
       ],
       "gaps": "No in-the-wild exploitation is reported in IBM's bulletin.",
@@ -3409,21 +3470,21 @@
     },
     {
       "id": "wp-pvr-media-reviews-rce-128900",
-      "product": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews (WordPress plugin)",
+      "product": "Photo & Video Reviews for WooCommerce — PVR Media Reviews (WordPress plugin)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Unauthenticated arbitrary file upload RCE in Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews before 1.3.8 (CVE-2026-128900) lets attackers upload PHP files via product reviews; fixed in 1.3.8.",
+      "priority_reason": "Unauthenticated arbitrary file upload RCE in Photo & Video Reviews for WooCommerce — PVR Media Reviews before 1.3.8 (CVE-2026-128900) lets attackers upload PHP files via product reviews; fixed in 1.3.8.",
       "cves": [
         "CVE-2026-128900"
       ],
-      "affected": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews WordPress plugin versions before 1.3.8.",
+      "affected": "Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin versions before 1.3.8.",
       "fixes": [
         {
-          "component": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews",
+          "component": "Photo & Video Reviews for WooCommerce — PVR Media Reviews",
           "version": "1.3.8",
           "platform": "WordPress",
           "branch": "1.3.x",
@@ -3436,10 +3497,10 @@
           ]
         }
       ],
-      "summary": "The Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews WordPress plugin before 1.3.8 fails to properly validate file types uploaded with product reviews (CVE-2026-128900, published December 20, 2026 by WPScan CNA). Unauthenticated users can upload arbitrary files, including PHP scripts, to achieve remote code execution.",
-      "action": "Update Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews to version 1.3.8 or later and inspect upload directories for unexpected PHP files.",
+      "summary": "The Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin before 1.3.8 fails to properly validate file types uploaded with product reviews (CVE-2026-128900, published December 20, 2026 by WPScan CNA). Unauthenticated users can upload arbitrary files, including PHP scripts, to achieve remote code execution.",
+      "action": "Update Photo & Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or later and inspect upload directories for unexpected PHP files.",
       "steps": [
-        "Upgrade Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews to version 1.3.8 or newer.",
+        "Upgrade Photo & Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or newer.",
         "Inspect wp-content/uploads for unauthorized PHP files."
       ],
       "gaps": "No in-the-wild exploitation is reported in the CVE record.",
@@ -3562,7 +3623,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity missing authentication vulnerability in ComfyUI-Manager 2.48.1\u20133.43.1 and 4.0\u20134.4.1 (CVE-2026-156189 / GHSA-9jhg-2m86-wg34, CVSS 4.0 8.7 / 3.1 7.5) exposes saved Matrix passwords and YouML API tokens via unauthenticated GET routes on network-reachable ComfyUI servers; fixed in 3.43.2 and 4.4.2.",
+      "priority_reason": "High-severity missing authentication vulnerability in ComfyUI-Manager 2.48.1–3.43.1 and 4.0–4.4.1 (CVE-2026-156189 / GHSA-9jhg-2m86-wg34, CVSS 4.0 8.7 / 3.1 7.5) exposes saved Matrix passwords and YouML API tokens via unauthenticated GET routes on network-reachable ComfyUI servers; fixed in 3.43.2 and 4.4.2.",
       "cves": [
         "CVE-2026-156189"
       ],
@@ -3940,6 +4001,438 @@
             "affected",
             "cvss",
             "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portkey-ai-gateway-156320",
+      "product": "Portkey AI Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-156320 (CVSS 4.0 8.7) exposes Portkey AI Gateway's /log/stream SSE endpoint without authentication in default mode (1.8.3 through 1.15.2), leaking live LLM provider API keys, Authorization headers, prompts, and responses.",
+      "cves": [
+        "CVE-2026-156320"
+      ],
+      "affected": "Portkey AI Gateway 1.8.3 through 1.15.2 (pkg:npm/@portkey-ai/gateway) in default mode.",
+      "fixes": [
+        {
+          "component": "Portkey AI Gateway",
+          "version": "main (commit 669825c)",
+          "platform": null,
+          "branch": "main",
+          "cves": [
+            "CVE-2026-156320"
+          ],
+          "source_ids": [
+            "portkey-fix-commit"
+          ]
+        }
+      ],
+      "summary": "Portkey AI Gateway versions 1.8.3 through 1.15.2 leave the /log/stream server-sent events route unauthenticated in default mode. Any caller able to reach the gateway port can stream live proxied traffic, including upstream LLM provider API keys, Authorization headers, prompts, and model responses. A fix was merged to main in commit 669825cbe89ee51569918b8f78a9db486fd69dd4, though v1.15.2 remains the latest tagged GitHub release.",
+      "action": "Restrict network access to the Portkey AI Gateway port and /log/stream immediately, build from main with commit 669825cbe89ee51569918b8f78a9db486fd69dd4, and rotate any LLM provider API keys if the gateway port was exposed.",
+      "steps": [
+        "Check whether Portkey AI Gateway 1.8.3–1.15.2 is reachable from untrusted networks and block /log/stream at the reverse proxy or firewall.",
+        "Deploy a build containing commit 669825cbe89ee51569918b8f78a9db486fd69dd4 (PR #1657) or wait for the next tagged release beyond v1.15.2.",
+        "Rotate upstream LLM provider API keys and tokens if the gateway port was exposed to untrusted networks."
+      ],
+      "gaps": "No tagged release newer than v1.15.2 has been published on GitHub yet; no active exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156320",
+          "vulncheck-portkey-156320"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156320",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156320",
+            "vulncheck-portkey-156320"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156320",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156320"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156320",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156320",
+          "label": "CVE-2026-156320: Portkey AI Gateway missing authentication via /log/stream (VulnCheck CNA)",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "vulncheck-portkey-156320",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/portkey-ai-gateway-1.8.3-through-1.15.2-missing-authentication-via-log-stream",
+          "label": "VulnCheck advisory: Portkey AI Gateway 1.8.3 through 1.15.2 Missing Authentication via /log/stream",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "portkey-fix-commit",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Portkey-AI/gateway/commit/669825cbe89ee51569918b8f78a9db486fd69dd4",
+          "label": "Portkey-AI/gateway commit 669825c: add auth validation for public routes (PR #1657)",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phoca-download-6-1-9-silent-fix",
+      "product": "Phoca Download (Joomla)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Independent package diff by mySites.guru on Dec 20, 2026 revealed that Phoca Download 6.1.9 silently fixed three access-control flaws—including unauthenticated listing of all published files in hidden/members-only categories—with no CVE, no changelog details, and no fix for Joomla 3, 4, or 5.",
+      "cves": [],
+      "affected": "Phoca Download for Joomla versions below 6.1.9 (including Joomla 3, 4, and 5 branches, which have no fixed release).",
+      "fixes": [],
+      "summary": "On December 20, 2026, Phoca released Phoca Download 6.1.9 labeled only as a security release with no changelog details or CVE. A package diff by mySites.guru found three silently patched access-control flaws: unauthenticated visitors can list the title, stored filename, and ID of every published file (including unpublished, restricted, and scheduled categories) via five editor helper views; guests can download files from unpublished Public categories; and front-end users can unpublish or delete other users' files. Only Joomla 6 received 6.1.9; Joomla 3, 4, and 5 remain unpatched.",
+      "action": "Update Joomla 6 sites to Phoca Download 6.1.9 immediately; on Joomla 3, 4, or 5 sites running Phoca Download, audit sensitive files and restrict or disable the extension until a fix is available or you migrate to Joomla 6.",
+      "steps": [
+        "Upgrade Phoca Download to 6.1.9 on Joomla 6 sites.",
+        "On Joomla 3, 4, and 5 sites, check whether Phoca Download stores restricted or unpublished files and plan migration or access restrictions since no patch exists for those branches."
+      ],
+      "gaps": "No CVE or vendor advisory details have been published yet; findings come from mySites.guru's independent diff of the 6.1.8 and 6.1.9 release packages.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mysitesguru-phoca-619"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://mysites.guru/blog/phoca-download-6-1-9-guest-file-disclosure/",
+        "original_published_at": "2026-12-20T21:56:52Z",
+        "first_seen_at": "2026-12-20T22:26:35Z",
+        "detected_via": "x:silent_fix"
+      },
+      "sources": [
+        {
+          "id": "mysitesguru-phoca-619",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/phoca-download-6-1-9-guest-file-disclosure/",
+          "label": "mySites.guru: Phoca Download 6.1.9 quietly closes a guest file list leak",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "x-mysitesguru-phoca-619",
+          "kind": "social_report",
+          "url": "https://x.com/mysitesguru/status/2134770030982172853",
+          "label": "X post by @mysitesguru announcing Phoca Download < 6.1.9 silent fix",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-a3700r-156232",
+      "product": "TOTOLINK A3700R",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Newly published VulDB CNA record CVE-2026-156232 (CVSS 3.1 9.8 / 4.0 9.3) reports unauthenticated remote arbitrary file upload in TOTOLINK A3700R firmware 6322 with a public exploit and no vendor patch yet.",
+      "cves": [
+        "CVE-2026-156232"
+      ],
+      "affected": "Per VulDB CVE record: TOTOLINK A3700R firmware 6322.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a TOTOLINK vendor advisory. VulDB CNA record CVE-2026-156232 (CVSS 3.1 9.8 / 4.0 9.3) reports an unauthenticated remote unrestricted file upload vulnerability in the UploadCustomModule function of /www/cgi-bin/cstecgi.cgi on TOTOLINK A3700R routers running firmware 6322. A public exploit disclosure is available and no vendor patch has been released.",
+      "action": "Disable WAN/remote management on TOTOLINK A3700R routers, restrict management interfaces to trusted LAN hosts, and monitor TOTOLINK for a firmware fix.",
+      "steps": [
+        "Confirm remote/WAN management is disabled on TOTOLINK A3700R routers so /www/cgi-bin/cstecgi.cgi is not reachable from the internet.",
+        "Isolate router administration to trusted LAN devices and check TOTOLINK support for a firmware update."
+      ],
+      "gaps": "No TOTOLINK vendor advisory or patched firmware is available yet; details come from the VulDB CNA record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156232"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156232",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156232"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156232",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156232"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156232",
+        "original_published_at": "2026-12-20T20:30:14Z",
+        "first_seen_at": "2026-12-20T22:26:35Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156232",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156232",
+          "label": "CVE-2026-156232: TOTOLINK A3700R UploadCustomModule unrestricted file upload (VulDB CNA)",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "x-enclaveradar-156232",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2134764892234166361",
+          "label": "X post by @EnclaveRadar flagging TOTOLINK A3700R unauthenticated file write (CVE-2026-156232)",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oracle-opengrok-127465",
+      "product": "Oracle OpenGrok",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Oracle CNA CVE-2026-127465 (CVSS 3.1 9.8) is an easily exploitable unauthenticated HTTP vulnerability in OpenGrok 1.15.0 that allows full takeover of the OpenGrok instance.",
+      "cves": [
+        "CVE-2026-127465"
+      ],
+      "affected": "Oracle OpenGrok 1.15.0.",
+      "fixes": [
+        {
+          "component": "Oracle OpenGrok",
+          "version": "1.15.1",
+          "platform": null,
+          "branch": "1.15",
+          "cves": [
+            "CVE-2026-127465"
+          ],
+          "source_ids": [
+            "opengrok-release-1-15-1"
+          ]
+        }
+      ],
+      "summary": "Oracle disclosed CVE-2026-127465 (CVSS 3.1 9.8), an easily exploitable vulnerability in OpenGrok 1.15.0 that allows an unauthenticated attacker with HTTP network access to compromise and take over OpenGrok (high confidentiality, integrity, and availability impact). OpenGrok 1.15.1 is available.",
+      "action": "Update Oracle OpenGrok from 1.15.0 to 1.15.1 and restrict HTTP access to trusted networks.",
+      "steps": [
+        "Check your deployed OpenGrok version and upgrade 1.15.0 instances to 1.15.1.",
+        "Ensure OpenGrok web interfaces are not exposed to untrusted networks."
+      ],
+      "gaps": "Oracle's advisory does not disclose component-level technical details; no active exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-127465"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-127465",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Oracle",
+          "source_ids": [
+            "cve-2026-127465"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-127465",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-127465",
+          "label": "CVE-2026-127465: Oracle OpenGrok 1.15.0 unauthenticated takeover (Oracle CNA)",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "opengrok-release-1-15-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/oracle/opengrok/releases/tag/1.15.1",
+          "label": "Oracle OpenGrok 1.15.1 release on GitHub",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trustlynx-signbox-128971",
+      "product": "TrustLynx SignBox (DMSS)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-128971 (CVSS 3.1 9.8 / 4.0 9.3) is an unauthenticated path traversal in TrustLynx SignBox's archive-file-system microservice (running as root on port 8096), allowing arbitrary file read, write, deletion, and root RCE.",
+      "cves": [
+        "CVE-2026-128971"
+      ],
+      "affected": "TrustLynx SignBox (DMSS) archive-file-system microservice (dmss-archive-file-system-services) versions before 26.4.0.3.",
+      "fixes": [
+        {
+          "component": "TrustLynx SignBox archive-file-system",
+          "version": "26.4.0.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-128971"
+          ],
+          "source_ids": [
+            "offseq-trustlynx-128971"
+          ]
+        }
+      ],
+      "summary": "The archive-file-system microservice of TrustLynx SignBox (DMSS, default port 8096) exposes unauthenticated file upload, download, and delete endpoints without sanitizing path traversal sequences in directory parameters. Because the service runs as root, any client able to reach port 8096 can read, overwrite, or delete arbitrary files and achieve root remote code execution. TrustLynx fixed the flaw in version 26.4.0.3.",
+      "action": "Update TrustLynx SignBox archive-file-system to 26.4.0.3 and ensure port 8096 is blocked from untrusted networks.",
+      "steps": [
+        "Upgrade TrustLynx SignBox (DMSS) archive-file-system to version 26.4.0.3 or later.",
+        "Verify firewall rules block external access to port 8096."
+      ],
+      "gaps": "No active exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-128971",
+          "offseq-trustlynx-128971"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-128971",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CERT.LV",
+          "source_ids": [
+            "cve-2026-128971"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128971",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CERT.LV",
+          "source_ids": [
+            "cve-2026-128971"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-128971",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128971",
+          "label": "CVE-2026-128971: TrustLynx SignBox archive-file-system unauthenticated path traversal",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "offseq-trustlynx-128971",
+          "kind": "researcher_report",
+          "url": "https://offseq.com/en/research/trustlynx-signbox-path-traversal-rce/",
+          "label": "OffSeq research: Unauthenticated path traversal to root RCE in TrustLynx SignBox archive service",
+          "checked_at": "2026-12-20T22:26:35Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
             "exploitation"
           ]
         }

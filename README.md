@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 12:29 PM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 2:26 PM PST.
 
 ### Early signals: not yet verified
 
@@ -35,6 +35,8 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 12:29 PM PST.
 - **Not yet verified. Single source. New report. [Kimai](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-kimai-saml-replay-pr6411):** If you run Kimai with SAML authentication enabled, monitor Kimai releases for the next version including PR #6411 and ensure SAML assertions use short validity windows and strict TLS. Source: [kimai/kimai PR #6411: Prevent SAML replay attacks](https://github.com/kimai/kimai/pull/6411).
 - **Not yet verified. Single source. New exploit or fix bypass. [D-Link DAP-2310](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-dlink-dap2310-156216):** Isolate D-Link DAP-2310 management interfaces from untrusted networks and the internet, and replace the access point if it is end-of-life with no vendor firmware fix. Source: [CVE-2026-156216 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156216).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Linksys WRT320N](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-linksys-wrt320n-156218-156219):** Disable remote/WAN management on Linksys WRT320N routers and replace legacy hardware that no longer receives security firmware updates. Source: [CVE-2026-156218 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156218) · [CVE-2026-156219 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156219).
+- **Not yet verified. Independence unconfirmed. New report. [Phoca Download (Joomla)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-phoca-download-6-1-9-silent-fix):** Update Joomla 6 sites to Phoca Download 6.1.9 immediately; on Joomla 3, 4, or 5 sites running Phoca Download, audit sensitive files and restrict or disable the extension until a fix is available or you migrate to Joomla 6. Source: [mySites.guru: Phoca Download 6.1.9 quietly closes a guest file list leak](https://mysites.guru/blog/phoca-download-6-1-9-guest-file-disclosure/) · [X post by @mysitesguru announcing Phoca Download &lt; 6.1.9 silent fix](https://x.com/mysitesguru/status/2134770030982172853).
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [TOTOLINK A3700R](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-a3700r-156232):** Disable WAN/remote management on TOTOLINK A3700R routers, restrict management interfaces to trusted LAN hosts, and monitor TOTOLINK for a firmware fix. Source: [CVE-2026-156232: TOTOLINK A3700R UploadCustomModule unrestricted file upload (VulDB CNA)](https://www.cve.org/CVERecord?id=CVE-2026-156232) · [X post by @EnclaveRadar flagging TOTOLINK A3700R unauthenticated file write (CVE-2026-156232)](https://x.com/EnclaveRadar/status/2134764892234166361).
 
 ### For everyone
 
@@ -68,6 +70,9 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 12:29 PM PST.
 - **[Chat AI with Dispatcher (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-chat-ai-dispatcher-file-delete-115258) — Act soon / Update:** Update Chat AI with Dispatcher to version 2.3 or later, or disable the public chat widget until patched.
 - **[ComfyUI-Manager](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-comfyui-manager-cred-leak-156189) — Act soon / Update:** Update ComfyUI-Manager to 3.43.2 or later (3.x custom node) or 4.4.2 or later (4.x package; current tag 4.7), rotate any Matrix, YouML, OpenArt, or ComfyWorkflows credentials previously saved on exposed instances, and keep ComfyUI bound to localhost or behind authentication.
 - **[Laminar](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-laminar-shared-eval-sqli-156142) — Act soon / Update:** Upgrade Laminar to v0.3.5 or later (latest release is v0.3.6).
+- **[Portkey AI Gateway](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-portkey-ai-gateway-156320) — Act soon / Mitigate:** Restrict network access to the Portkey AI Gateway port and /log/stream immediately, build from main with commit 669825cbe89ee51569918b8f78a9db486fd69dd4, and rotate any LLM provider API keys if the gateway port was exposed.
+- **[Oracle OpenGrok](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-oracle-opengrok-127465) — Act soon / Update:** Update Oracle OpenGrok from 1.15.0 to 1.15.1 and restrict HTTP access to trusted networks.
+- **[TrustLynx SignBox (DMSS)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-trustlynx-signbox-128971) — Act soon / Update:** Update TrustLynx SignBox archive-file-system to 26.4.0.3 and ensure port 8096 is blocked from untrusted networks.
 
 <!-- END GENERATED EDITION -->
 
