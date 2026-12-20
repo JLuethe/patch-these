@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-19",
   "coverage_end": "2026-12-19",
   "published_at": "2026-12-19T08:27:10Z",
-  "updated_at": "2026-12-20T02:29:02Z",
+  "updated_at": "2026-12-20T04:21:25Z",
   "corrections": [
     {
       "at": "2026-12-19T10:28:18Z",
@@ -128,6 +128,18 @@
         "digitalocean-do-agent-156263",
         "yq-lua-scalar-injection-155915",
         "redhat-openshift-olmv0-154890-154329"
+      ]
+    },
+    {
+      "at": "2026-12-20T04:21:25Z",
+      "summary": "8 PM social scan: added 4 verified Act soon items (OpenTofu CVE-2026-156109 SSH bastion host key bypass, Etherpad GHSA-2q3v-mhfm-cp37 unauthenticated DoS, Mission Control CVE-2026-156022 cross-agent auth bypass, Docker Desktop ECI CVE-2026-152995) and 2 Act soon early signals (DrayTek Vigor2960 CVE-2026-155968 OS command injection with public exploit, QEMU HostFall VM escape PoC chaining CVE-2026-18204).",
+      "item_ids": [
+        "opentofu-bastion-host-key-156109",
+        "etherpad-multipart-dos-2026-12",
+        "mission-control-cross-agent-156022",
+        "docker-desktop-eci-152995",
+        "draytek-vigor2960-155968",
+        "qemu-hostfall-vm-escape-18204"
       ]
     }
   ],
@@ -7680,6 +7692,547 @@
             "cvss",
             "priority_reason",
             "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opentofu-bastion-host-key-156109",
+      "product": "OpenTofu",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.0 / 3.1 8.3) SSH bastion host key verification bypass in OpenTofu before 1.12.13 and 1.13.0 before 1.13.11 (CVE-2026-156109 / GHSA-fcgm-g35j-h6rw) allows an attacker to impersonate an explicitly pinned SSH bastion.",
+      "cves": [
+        "CVE-2026-156109"
+      ],
+      "affected": "OpenTofu versions before 1.12.13 and 1.13.0 before 1.13.11 when using the SSH communicator with bastion_host_key.",
+      "fixes": [
+        {
+          "component": "OpenTofu",
+          "version": "1.12.13 / 1.13.11",
+          "platform": "Cross-platform",
+          "branch": "1.12.x / 1.13.x",
+          "cves": [
+            "CVE-2026-156109"
+          ],
+          "source_ids": [
+            "opentofu-ghsa-fcgm",
+            "cve-2026-156109"
+          ]
+        }
+      ],
+      "summary": "OpenTofu before 1.12.13 and 1.13.0 before 1.13.11 fails to enforce the configured bastion_host_key in its SSH communicator because the bastion SSH client configuration is built with the target's host_key instead. An attacker able to impersonate or redirect the bastion endpoint can present a different host key and intercept connections.",
+      "action": "Upgrade OpenTofu to 1.12.13 or 1.13.11 (or later) in any environment using SSH provisioners or connections through a bastion host.",
+      "steps": [
+        "Identify OpenTofu installations on 1.12.x (< 1.12.13) or 1.13.x (< 1.13.11), especially CI/CD runners using SSH bastion_host_key.",
+        "Upgrade OpenTofu to 1.12.13 or 1.13.11 or newer."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "opentofu-ghsa-fcgm",
+          "cve-2026-156109"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156109",
+          "score": 9.0,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-156109"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156109",
+          "score": 8.3,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "opentofu-ghsa-fcgm"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/opentofu/opentofu/security/advisories/GHSA-fcgm-g35j-h6rw",
+        "original_published_at": "2026-12-04T10:49:44Z",
+        "first_seen_at": "2026-12-20T04:16:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "opentofu-ghsa-fcgm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/opentofu/opentofu/security/advisories/GHSA-fcgm-g35j-h6rw",
+          "label": "OpenTofu GHSA-fcgm-g35j-h6rw: bastion_host_key verification bypass",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-156109",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156109",
+          "label": "CVE-2026-156109: OpenTofu SSH Bastion Host Key Verification Bypass",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etherpad-multipart-dos-2026-12",
+      "product": "Etherpad (etherpad-lite)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 3.1 7.5) unauthenticated single-request server crash in Etherpad <= 3.3.28 (GHSA-2q3v-mhfm-cp37, no CVE assigned yet), published Dec 19, 2026; fixed in 3.3.29.",
+      "cves": [],
+      "affected": "Etherpad (etherpad-lite) versions <= 3.3.28.",
+      "fixes": [
+        {
+          "component": "etherpad-lite",
+          "version": "3.3.29",
+          "platform": "Node.js",
+          "branch": "3.3.x",
+          "cves": [],
+          "source_ids": [
+            "etherpad-ghsa-2q3v"
+          ]
+        }
+      ],
+      "summary": "Etherpad published repository security advisory GHSA-2q3v-mhfm-cp37 (High, CVSS 3.1 7.5, no CVE assigned yet) on December 19, 2026 for an unauthenticated denial-of-service vulnerability affecting etherpad-lite <= 3.3.28. A single multipart/form-data request containing a field part with a Content-Transfer-Encoding: 7bit or 8bit header triggers an unsupported encoding exception in the bundled formidable library that escapes as an unhandled promise rejection, crashing the Etherpad process.",
+      "action": "Upgrade Etherpad (etherpad-lite) to version 3.3.29 or later.",
+      "steps": [
+        "Check deployed Etherpad instances for etherpad-lite versions <= 3.3.28.",
+        "Upgrade to etherpad-lite 3.3.29."
+      ],
+      "gaps": "No CVE assigned yet; no in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "etherpad-ghsa-2q3v"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/ether/etherpad/security/advisories/GHSA-2q3v-mhfm-cp37",
+        "original_published_at": "2026-12-19T12:17:04Z",
+        "first_seen_at": "2026-12-20T04:16:00Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "sources": [
+        {
+          "id": "etherpad-ghsa-2q3v",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ether/etherpad/security/advisories/GHSA-2q3v-mhfm-cp37",
+          "label": "Etherpad GHSA-2q3v-mhfm-cp37: Unauthenticated server crash via multipart Content-Transfer-Encoding",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mission-control-cross-agent-156022",
+      "product": "Mission Control (builderz-labs/mission-control)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 3.1 7.6 / 4.0 7.2) cross-agent authorization bypass in Mission Control before 2.4.1 (CVE-2026-156022 / GHSA-5xmx-rh59-cjq7) lets an operator-scoped agent API key read and modify other agents and inject session messages.",
+      "cves": [
+        "CVE-2026-156022"
+      ],
+      "affected": "Mission Control (builderz-labs/mission-control) versions before 2.4.1.",
+      "fixes": [
+        {
+          "component": "Mission Control",
+          "version": "2.4.1",
+          "platform": "Cross-platform",
+          "branch": "2.4.x",
+          "cves": [
+            "CVE-2026-156022"
+          ],
+          "source_ids": [
+            "cve-2026-156022",
+            "mission-control-v241"
+          ]
+        }
+      ],
+      "summary": "Mission Control before 2.4.1 contains an authorization bypass (CVE-2026-156022 / GHSA-5xmx-rh59-cjq7, CVSS 3.1 7.6 / 4.0 7.2) where agent routes omit self-access checks. An operator-scoped agent API key can read and modify other agents in the workspace, overwrite another agent's role and gateway_config, inject session messages, obtain session keys, and terminate sessions.",
+      "action": "Upgrade Mission Control to version 2.4.1 or later and review agent API keys and configurations for unauthorized changes.",
+      "steps": [
+        "Check Mission Control deployments for versions earlier than 2.4.1.",
+        "Upgrade to v2.4.1 and audit agent roles, gateway_config, and API keys."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156022"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156022",
+          "score": 7.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156022"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156022",
+          "score": 7.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156022"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/builderz-labs/mission-control/security/advisories/GHSA-5xmx-rh59-cjq7",
+        "original_published_at": "2026-12-19T13:11:09Z",
+        "first_seen_at": "2026-12-20T04:16:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156022",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156022",
+          "label": "CVE-2026-156022: Mission Control Cross-Agent Authorization Bypass",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "mission-control-v241",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/builderz-labs/mission-control/releases/tag/v2.4.1",
+          "label": "Mission Control v2.4.1 release",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "mission-control-ghsa-5xmx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/builderz-labs/mission-control/security/advisories/GHSA-5xmx-rh59-cjq7",
+          "label": "Mission Control GHSA-5xmx-rh59-cjq7: Cross-Agent Authorization Bypass",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-desktop-eci-152995",
+      "product": "Docker Desktop (Enhanced Container Isolation)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 4.0 7.3) isolation flaw in Docker Desktop Enhanced Container Isolation (CVE-2026-152995) left sensitive VM device nodes world-readable and writable, allowing cross-container storage access or disk corruption; fixed in Docker Desktop 4.103.0.",
+      "cves": [
+        "CVE-2026-152995"
+      ],
+      "affected": "Docker Desktop versions before 4.103.0 using Enhanced Container Isolation (ECI).",
+      "fixes": [
+        {
+          "component": "Docker Desktop",
+          "version": "4.103.0",
+          "platform": "Windows / macOS / Linux",
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-152995"
+          ],
+          "source_ids": [
+            "cve-2026-152995",
+            "docker-desktop-41030"
+          ]
+        }
+      ],
+      "summary": "Docker Desktop Enhanced Container Isolation (ECI) before version 4.103.0 left sensitive VM device nodes world-readable and writable (CVE-2026-152995, CVSS 4.0 7.3). An attacker inside an ECI container that has access to a VM block device through privileged mode or an explicit device mapping can read or modify shared VM storage, exposing other containers' data or corrupting the disk.",
+      "action": "Update Docker Desktop to version 4.103.0 or later.",
+      "steps": [
+        "Check Docker Desktop version on developer workstations and managed endpoints using ECI.",
+        "Update Docker Desktop to 4.103.0 or newer."
+      ],
+      "gaps": "No in-the-wild exploitation reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152995"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152995",
+          "score": 7.3,
+          "version": "4.0",
+          "authority": "Docker",
+          "source_ids": [
+            "cve-2026-152995"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://docs.docker.com/desktop/release-notes/#41030",
+        "original_published_at": "2026-12-16T18:44:21Z",
+        "first_seen_at": "2026-12-20T04:16:00Z",
+        "detected_via": "x:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-152995",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152995",
+          "label": "CVE-2026-152995: Docker Desktop ECI exposes sensitive VM devices",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "docker-desktop-41030",
+          "kind": "vendor_advisory",
+          "url": "https://docs.docker.com/desktop/release-notes/#41030",
+          "label": "Docker Desktop 4.103.0 release notes",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "fixes",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draytek-vigor2960-155968",
+      "product": "DrayTek Vigor2960",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Newly published VulDB CVE record (CVE-2026-155968, CVSS 4.0 9.4 / 3.1 9.1) reports remote OS command injection in DrayTek Vigor2960 firmware 1.5.1.6 with a public exploit; awaiting DrayTek vendor advisory confirmation.",
+      "cves": [
+        "CVE-2026-155968"
+      ],
+      "affected": "Per VulDB CVE record: DrayTek Vigor2960 firmware 1.5.1.6 (1.5.1.7 listed as unaffected).",
+      "fixes": [],
+      "summary": "Not yet confirmed from a DrayTek vendor advisory. A VulDB CNA CVE record published December 20, 2026 (CVE-2026-155968, CVSS 4.0 9.4 / 3.1 9.1) describes an OS command injection vulnerability in the delete_wlan_profile function of mainfunction.cgi (via profile_number/previous_number) on DrayTek Vigor2960 firmware 1.5.1.6, noting that remote exploitation is possible and public exploit code exists. VulDB lists firmware 1.5.1.7 as unaffected.",
+      "action": "Restrict management interface access on DrayTek Vigor2960 routers from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later.",
+      "gaps": "DrayTek has not yet published a vendor security advisory confirming CVE-2026-155968 or the 1.5.1.7 fix.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155968"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155968",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-155968"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-155968",
+        "original_published_at": "2026-12-20T02:45:10Z",
+        "first_seen_at": "2026-12-20T04:12:00Z",
+        "detected_via": "mastodon:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-155968",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155968",
+          "label": "CVE-2026-155968 (VulDB CNA): DrayTek Vigor2960 OS command injection",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "draytek-155968-mastodon",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117816402601656140",
+          "label": "OffSeq on Mastodon: DrayTek Vigor2960 CVE-2026-155968 alert",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qemu-hostfall-vm-escape-18204",
+      "product": "QEMU (usb-ccid / USB device emulation)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Public PoC ('HostFall') reported for a guest-to-host VM escape on stock QEMU 10.2.1 chaining confirmed usb-ccid heap leak CVE-2026-18204 with a reported USBDevice.port forgery (referenced as CVE-2026-144214, not yet published on CVE.org).",
+      "cves": [
+        "CVE-2026-18204",
+        "CVE-2026-144214"
+      ],
+      "affected": "QEMU hosts exposing usb-ccid (CCID smart card reader) and USB device emulation to untrusted guests; social reports cite stock QEMU 10.2.1 on Ubuntu 26.04.1 LTS.",
+      "fixes": [],
+      "summary": "Early signal on new exploitability. Security reports on December 19-20, 2026 describe a public proof-of-concept guest-to-host VM escape chain ('HostFall') targeting stock QEMU 10.2.1 by chaining CVE-2026-18204 (a confirmed out-of-bounds read in QEMU's usb-ccid ccid_reserve_recv_buf() that leaks host heap memory to a guest, tracked in QEMU GitLab #4086 and Red Hat) with a reported USBDevice.port forgery (cited in social posts as CVE-2026-144214, which is not yet published in the CVE.org registry).",
+      "action": "Disable unused usb-ccid and emulated USB devices on QEMU/KVM guests running untrusted workloads, and monitor QEMU and Linux distribution advisories for patches.",
+      "gaps": "Upstream QEMU and distribution patches for the full chain are not yet confirmed; CVE-2026-144214 is not yet published on CVE.org.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-18204",
+          "qemu-gitlab-4086"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-18204",
+          "score": 3.8,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "cve-2026-18204"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://gitlab.com/qemu-project/qemu/-/issues/4086",
+        "original_published_at": "2026-12-17T11:39:28Z",
+        "first_seen_at": "2026-12-20T04:12:00Z",
+        "detected_via": "mastodon:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-18204",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-18204",
+          "label": "CVE-2026-18204: QEMU usb-ccid host heap leak via OOB read",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "qemu-gitlab-4086",
+          "kind": "vendor_advisory",
+          "url": "https://gitlab.com/qemu-project/qemu/-/issues/4086",
+          "label": "QEMU GitLab issue #4086 (usb-ccid)",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "redhat-cve-2026-18204",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-18204",
+          "label": "Red Hat CVE-2026-18204",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "hostfall-mastodon",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@DailyCyberSecurity/117816322081720873",
+          "label": "DailyCyberSecurity on Mastodon: HostFall QEMU VM escape PoC report",
+          "checked_at": "2026-12-20T04:21:25Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "discovery"
           ]
         }
       ]

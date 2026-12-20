@@ -13,12 +13,14 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 6:29 PM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 8:21 PM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Exploitation report. [Apple iOS / WebKit (Lavazza "God's Seagull" watering-hole campaign)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-apple-ios-lavazza-gods-seagull-43529):** Update iPhones and iPads to iOS/iPadOS 26.2 (or 18.7.3 on the iOS 18 branch) immediately, and avoid visiting affected Lavazza regional sites on unpatched devices until remediation is confirmed. Source: [Scott Helme (@Scott\_Helme): Lavazza websites serving God's Seagull iPhone exploit kit](https://x.com/Scott_Helme/status/2134303842607026262) · [Scott Helme (@Scott\_Helme): DarkSword/Coruna and CVE-2025-43529 payload breakdown](https://x.com/Scott_Helme/status/2134306125566947618).
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [GL.iNet Flint 2 (GL-MT6000) Wi-Fi router](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-glinet-flint2-piskuit-bypass):** Do not rely on GL.iNet firmware 4.11.5 alone to secure Flint 2 Wi-Fi networks: isolate wireless clients from sensitive LAN hosts and router administration interfaces, watch for a further GL.iNet/MediaTek driver update, or consider mainline OpenWrt using the open-source mt76 driver if supported by your setup. Source: [Mohammed al-Ramadany: PiSKuit — WPA2/WPA3 Bypasses on GL.iNet's Fixed MediaTek Driver (4.11.5)](https://subjective.work/blog/piskuit/en.html) · [TheCyberSecGuru on X: GL.iNet Flint 2 firmware 4.11.5 PiSKuit bypass](https://x.com/thecybersecguru/status/2134188870527078401).
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [DrayTek Vigor2960](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-draytek-vigor2960-155968):** Restrict management interface access on DrayTek Vigor2960 routers from untrusted networks and check DrayTek's official firmware portal for version 1.5.1.7 or later. Source: [CVE-2026-155968 (VulDB CNA): DrayTek Vigor2960 OS command injection](https://www.cve.org/CVERecord?id=CVE-2026-155968) · [OffSeq on Mastodon: DrayTek Vigor2960 CVE-2026-155968 alert](https://infosec.exchange/@offseq/117816402601656140).
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [QEMU (usb-ccid / USB device emulation)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-qemu-hostfall-vm-escape-18204):** Disable unused usb-ccid and emulated USB devices on QEMU/KVM guests running untrusted workloads, and monitor QEMU and Linux distribution advisories for patches. Source: [CVE-2026-18204: QEMU usb-ccid host heap leak via OOB read](https://www.cve.org/CVERecord?id=CVE-2026-18204) · [QEMU GitLab issue #4086 (usb-ccid)](https://gitlab.com/qemu-project/qemu/-/issues/4086).
 
 ### For everyone
 
@@ -31,6 +33,7 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 6:29 PM PST.
 - **[JetBrains Rider &amp; DataGrip](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-jetbrains-rider-datagrip-2026-3-2) — Act soon / Update:** Update JetBrains Rider and JetBrains DataGrip to 2026.3.2 or later.
 - **[JetBrains IntelliJ IDEA &amp; PyCharm](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-jetbrains-intellij-pycharm-2026-3-2) — Act soon / Update:** Update IntelliJ IDEA to 2026.3.2 (or 2026.2.7 / 2026.1.5.3 / 2025.3.6.4 / 2025.2.6.6 on older branches) and PyCharm to 2026.3.2 or later.
 - **[WatchGuard Agent (Windows)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-watchguard-agent-lpe-139946-139962) — Act soon / Update:** Update WatchGuard Agent on Windows endpoints and servers to version 1.25.15.0000 or later.
+- **[Docker Desktop (Enhanced Container Isolation)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-docker-desktop-eci-152995) — Act soon / Update:** Update Docker Desktop to version 4.103.0 or later.
 
 ### For app and server owners
 
@@ -105,6 +108,10 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 6:29 PM PST.
 - **[DigitalOcean do-agent](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-digitalocean-do-agent-156263) — Act soon / Update:** Verify that DigitalOcean droplets are running do-agent 3.18.18 or later and manually upgrade any hosts where automatic updates are disabled.
 - **[mikefarah/yq](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-yq-lua-scalar-injection-155915) — Act soon / Mitigate:** Avoid converting untrusted YAML/JSON into executed Lua with yq &lt;= 4.55.1, or build from commit 439064596bab0d4438dd228ca58b94407165b37a until the next yq release ships.
 - **[Red Hat OpenShift Data Foundation &amp; Logging Operator](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-redhat-openshift-olmv0-154890-154329) — Act soon / Update:** Apply Red Hat's RHSB-2026-022 operator errata (including RHSA-2026:118845, 119024, 119025, 119352 for OpenShift Logging) and follow Red Hat's OLMv0 RBAC mitigation guidance for OpenShift Data Foundation 4.
+- **[OpenTofu](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-opentofu-bastion-host-key-156109) — Act soon / Update:** Upgrade OpenTofu to 1.12.13 or 1.13.11 (or later) in any environment using SSH provisioners or connections through a bastion host.
+- **[Etherpad (etherpad-lite)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-etherpad-multipart-dos-2026-12) — Act soon / Update:** Upgrade Etherpad (etherpad-lite) to version 3.3.29 or later.
+- **[Mission Control (builderz-labs/mission-control)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-mission-control-cross-agent-156022) — Act soon / Update:** Upgrade Mission Control to version 2.4.1 or later and review agent API keys and configurations for unauthorized changes.
+- **[Docker Desktop (Enhanced Container Isolation)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-docker-desktop-eci-152995) — Act soon / Update:** Update Docker Desktop to version 4.103.0 or later.
 - **[Starlette (and FastAPI)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-starlette-fastapi-newline-route-155940) — Monitor / Update:** Upgrade Starlette to 1.11.1 or later and enforce authorization directly on application endpoints rather than relying solely on upstream path blocks.
 
 <!-- END GENERATED EDITION -->
