@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-20",
   "coverage_end": "2026-12-20",
   "published_at": "2026-12-20T08:22:53Z",
-  "updated_at": "2026-12-20T10:26:43Z",
+  "updated_at": "2026-12-20T12:24:04Z",
   "corrections": [
     {
       "at": "2026-12-20T08:22:53Z",
@@ -33,6 +33,19 @@
         "monoscope-sqli-154827",
         "xen-xsa537-iommu-119786"
       ]
+    },
+    {
+      "at": "2026-12-20T12:24:04Z",
+      "summary": "4 AM social scan: added 3 early signals (sigplus 1.5.0.310 for Joomla silent path traversal fix with no CVE; Symetrix Edge Audio DSP CVE-2026-156191 CVSS 10.0; Fanvil i16S CVE-2026-151104 CVSS 10.0), expanded Linksys MR6350 with sibling CVE-2026-155991, and added 3 verified Act soon items (WP Time Capsule unauth RCE CVE-2026-107236, useSend account takeover CVE-2026-155010, WordPress Front End Users account takeover CVE-2026-83529).",
+      "item_ids": [
+        "sigplus-joomla-path-traversal-1-5-0-310",
+        "symetrix-edge-dsp-156191",
+        "fanvil-i16s-cmdi-151104",
+        "linksys-mr6350-155988-155989",
+        "wp-time-capsule-rce-107236",
+        "usesend-signin-ato-155010",
+        "wp-front-end-users-ato-83529"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -50,14 +63,14 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unknown",
-      "priority_reason": "Actively exploited in the wild on December 18\u201319, 2026: GitHub account massimotest2028 opened 20 fork PRs across 11 open-source repositories (including Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi) to exfiltrate CI and preview-build secrets.",
+      "priority_reason": "Actively exploited in the wild on December 18–19, 2026: GitHub account massimotest2028 opened 20 fork PRs across 11 open-source repositories (including Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi) to exfiltrate CI and preview-build secrets.",
       "cves": [],
-      "affected": "Open-source repositories running unapproved fork pull-request code in secret-bearing GitHub Actions workflow_run / pull_request_target jobs or Vercel/Netlify preview builds (specifically observed targeting Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi on Dec 18\u201319, 2026).",
+      "affected": "Open-source repositories running unapproved fork pull-request code in secret-bearing GitHub Actions workflow_run / pull_request_target jobs or Vercel/Netlify preview builds (specifically observed targeting Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi on Dec 18–19, 2026).",
       "fixes": [],
       "summary": "Between December 18 and 19, 2026, GitHub account massimotest2028 opened 20 pull requests across 11 open-source projects, modifying build commands executed in secret-bearing GitHub Actions workflow_run jobs (Gemini CLI, Genesis) and Vercel/Netlify preview builds (Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, Strapi). The modified commands encrypted environment variables and exfiltrated them via public Actions artifacts or ntfy.sh; SafeDep and StepSecurity confirmed GEMINI_API_KEY was captured in an encrypted public artifact and seven preview builds uploaded their build environments.",
-      "action": "Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18\u201319, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.",
+      "action": "Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18–19, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.",
       "steps": [
-        "Audit repository PR history and CI/preview build logs from December 18\u201319 for activity by massimotest2028 or outbound requests to ntfy.sh.",
+        "Audit repository PR history and CI/preview build logs from December 18–19 for activity by massimotest2028 or outbound requests to ntfy.sh.",
         "Rotate every environment variable, API key (including GEMINI_API_KEY and repository tokens), Vercel/Netlify token, and cloud role accessible to affected jobs, and delete exposed public Actions artifacts.",
         "Enable fork build approval controls (such as Vercel Git Fork Protection) and never execute untrusted fork PR code or configuration files in workflow_run or pull_request_target jobs that have access to secrets."
       ],
@@ -304,7 +317,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical CVSS 9.6 privilege escalation in ZITADEL 4.15.2\u20134.20.7 (CVE-2026-155597) allows organization administrators to impersonate users in other organizations via Service User ID collision with no configuration workaround; fixed in 4.20.8.",
+      "priority_reason": "Critical CVSS 9.6 privilege escalation in ZITADEL 4.15.2–4.20.7 (CVE-2026-155597) allows organization administrators to impersonate users in other organizations via Service User ID collision with no configuration workaround; fixed in 4.20.8.",
       "cves": [
         "CVE-2026-155597"
       ],
@@ -422,7 +435,7 @@
           ]
         }
       ],
-      "summary": "In Eclipse Vert.x 4.0.0\u20134.5.37 and 5.0.0\u20135.2.4, LdapAuthentication.authenticate in vertx-auth-ldap does not reject empty passwords before binding to the LDAP server, allowing unauthenticated login bypass against LDAP directories that permit unauthenticated binds.",
+      "summary": "In Eclipse Vert.x 4.0.0–4.5.37 and 5.0.0–5.2.4, LdapAuthentication.authenticate in vertx-auth-ldap does not reject empty passwords before binding to the LDAP server, allowing unauthenticated login bypass against LDAP directories that permit unauthenticated binds.",
       "action": "Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.",
       "steps": [
         "Update io.vertx:vertx-auth-ldap dependencies to 4.5.38 or 5.2.5 and redeploy affected Java services.",
@@ -691,7 +704,7 @@
         },
         {
           "cve": "CVE-2026-155983",
-          "score": 10.0,
+          "score": 10,
           "version": "4.0",
           "authority": "VulDB",
           "source_ids": [
@@ -700,7 +713,7 @@
         },
         {
           "cve": "CVE-2026-155984",
-          "score": 10.0,
+          "score": 10,
           "version": "4.0",
           "authority": "VulDB",
           "source_ids": [
@@ -1082,25 +1095,27 @@
       "priority": "act_soon",
       "action_type": "investigate",
       "fix_status": "unavailable",
-      "priority_reason": "Two newly published VulDB CNA CVE records (CVE-2026-155988 CVSS 4.0 9.4 and CVE-2026-155989 CVSS 4.0 10.0) report remote OS command injection in Linksys MR6350 routers with public exploits noted and no vendor patch confirmed.",
+      "priority_reason": "Three newly published VulDB CNA CVE records (CVE-2026-155988 CVSS 4.0 9.4, CVE-2026-155989 CVSS 4.0 10.0, and CVE-2026-155991 CVSS 4.0 10.0) report remote OS command injection and broken firmware signature verification in Linksys MR6350 routers with public exploits noted and no vendor patch confirmed.",
       "cves": [
         "CVE-2026-155988",
-        "CVE-2026-155989"
+        "CVE-2026-155989",
+        "CVE-2026-155991"
       ],
       "affected": "Per VulDB CVE records: Linksys MR6350 firmware 1.1.3.216612 and 1.1.3.216943.",
       "fixes": [],
-      "summary": "Not yet confirmed by a Linksys vendor advisory. Two VulDB CNA CVE records published December 20, 2026 report OS command injection in Linksys MR6350 routers running firmware 1.1.3.216612 or 1.1.3.216943: CVE-2026-155988 (CVSS 4.0 9.4) in /usr/sbin/offline-notifier.cron and CVE-2026-155989 (CVSS 4.0 10.0) in /usr/sbin/sct_server. Both records note public exploit availability and no confirmed vendor patch.",
+      "summary": "Not yet confirmed by a Linksys vendor advisory. Three VulDB CNA CVE records published December 20, 2026 affect Linksys MR6350 routers running firmware 1.1.3.216612 or 1.1.3.216943: CVE-2026-155988 (CVSS 4.0 9.4) OS command injection in /usr/sbin/offline-notifier.cron, CVE-2026-155989 (CVSS 4.0 10.0) OS command injection in /usr/sbin/sct_server, and CVE-2026-155991 (CVSS 4.0 10.0) improper cryptographic signature verification in verify_linksys_header (/usr/sbin/fwcc). No vendor firmware patch is confirmed.",
       "action": "Disable remote WAN management on Linksys MR6350 routers, restrict local administrative access to trusted devices, and monitor Linksys support channels for patched firmware.",
       "steps": [
         "Confirm remote management is disabled on Linksys MR6350 routers running firmware 1.1.3.216612 or 1.1.3.216943.",
         "Restrict access to router management services to trusted LAN clients and watch Linksys support pages for a firmware update."
       ],
-      "gaps": "No Linksys vendor advisory or firmware fix is available yet; social commentary notes the CVE-2026-155989 test was conducted on the same network segment in an emulator.",
+      "gaps": "No Linksys vendor advisory or firmware fix is available yet; social commentary notes CVE-2026-155989 was tested on the same network segment in an emulator and CVE-2026-155991 requires intercepting or redirecting firmware update traffic.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
           "cve-2026-155988",
-          "cve-2026-155989"
+          "cve-2026-155989",
+          "cve-2026-155991"
         ]
       },
       "kev": [],
@@ -1121,6 +1136,15 @@
           "authority": "VulDB",
           "source_ids": [
             "cve-2026-155989"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155991",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-155991"
           ]
         }
       ],
@@ -1171,6 +1195,20 @@
           "checked_at": "2026-12-20T10:26:43Z",
           "supports": [
             "discovery"
+          ]
+        },
+        {
+          "id": "cve-2026-155991",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155991",
+          "label": "CVE-2026-155991: Linksys MR6350 fwcc firmware signature verification flaw (VulDB CNA)",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
           ]
         }
       ]
@@ -1527,6 +1565,459 @@
           "checked_at": "2026-12-20T10:26:43Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sigplus-joomla-path-traversal-1-5-0-310",
+      "product": "sigplus for Joomla",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Silent security fix with no release notes, advisory, or CVE: mySites.guru confirmed sigplus before 1.5.0.310 lets gallery activation tags traverse outside the Joomla image folder and publish previews of any PHP-readable images on the server.",
+      "cves": [],
+      "affected": "sigplus for Joomla all versions before 1.5.0.310.",
+      "fixes": [],
+      "summary": "No vendor advisory or CVE has been issued. On December 19, 2026, sigplus 1.5.0.310 for Joomla was quietly released with a Bitbucket commit fixing relative path handling in gallery activation tags. mySites.guru identified the unannounced change by diffing releases and confirmed on a test site that earlier versions did not confine gallery source paths to the image base folder, allowing tags with ../ or leading / to publish image previews and thumbnails from outside the website root.",
+      "action": "Update the sigplus Joomla extension to version 1.5.0.310 immediately.",
+      "steps": [
+        "Check installed Joomla extensions for sigplus versions earlier than 1.5.0.310.",
+        "Upgrade sigplus to 1.5.0.310 and audit recent articles or modules for gallery tags containing relative or absolute paths."
+      ],
+      "gaps": "No official vendor security advisory or CVE identifier has been published; assessment relies on mySites.guru's release diff and test-site confirmation.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://mysites.guru/blog/sigplus-1-5-0-310-security-release/",
+        "original_published_at": "2026-12-20T12:07:26Z",
+        "first_seen_at": "2026-12-20T12:24:04Z",
+        "detected_via": "x:file_request, bluesky:mysites.guru"
+      },
+      "sources": [
+        {
+          "id": "mysites-sigplus-1-5-0-310",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/sigplus-1-5-0-310-security-release/",
+          "label": "mySites.guru: sigplus 1.5.0.310 quietly fixes a gallery path traversal in Joomla",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "mysites-x-sigplus",
+          "kind": "social_report",
+          "url": "https://x.com/mysitesguru/status/2134621697798005219",
+          "label": "mySites.guru on X: sigplus 1.5.0.310 silent path traversal fix",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symetrix-edge-dsp-156191",
+      "product": "Symetrix Edge Audio DSP",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Newly published VulDB CNA record CVE-2026-156191 (CVSS 4.0 10.0) reports a remote, unauthenticated stack-based buffer overflow in Symetrix Edge Audio DSP 1.26 arc_mix_cgi with a public exploit noted and no vendor patch confirmed.",
+      "cves": [
+        "CVE-2026-156191"
+      ],
+      "affected": "Per VulDB CVE record: Symetrix Edge Audio DSP 1.26.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a Symetrix vendor advisory. VulDB CNA published CVE-2026-156191 (CVSS 4.0 10.0) on December 20, 2026 reporting a stack-based buffer overflow in the IsUserAuthenticated function of arc_mix_cgi on Symetrix Edge Audio DSP 1.26 via manipulation of the Instance argument. The record notes the flaw is remotely exploitable with a publicly available exploit and no confirmed vendor patch.",
+      "action": "Isolate Symetrix Edge Audio DSP management interfaces on a dedicated, non-routable AV/control VLAN and monitor Symetrix support for a firmware fix.",
+      "steps": [
+        "Verify that Symetrix Edge Audio DSP devices are not exposed to the internet or general corporate networks.",
+        "Restrict HTTP/CGI management access to trusted AV control hosts via firewall ACLs and watch Symetrix support channels for patched firmware."
+      ],
+      "gaps": "No Symetrix vendor advisory or firmware patch is available yet; details currently rest on the VulDB CNA CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156191"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156191",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156191"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156191",
+        "original_published_at": "2026-12-20T11:45:09Z",
+        "first_seen_at": "2026-12-20T12:24:04Z",
+        "detected_via": "mastodon:offseq"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156191",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156191",
+          "label": "CVE-2026-156191: Symetrix Edge Audio DSP arc_mix_cgi stack-based buffer overflow (VulDB CNA)",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "offseq-156191",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@offseq/117818526021076115",
+          "label": "OffSeq on Mastodon: Symetrix Edge Audio DSP CVE-2026-156191 alert",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fanvil-i16s-cmdi-151104",
+      "product": "Fanvil i16S",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Public exploit availability flagged on social media for CVE-2026-151104 (CVSS 4.0 10.0), a remote unauthenticated OS command injection in the Fanvil i16S /customer/bin/I10V diagnostic endpoint with no confirmed vendor patch.",
+      "cves": [
+        "CVE-2026-151104"
+      ],
+      "affected": "Per VulDB CVE record: Fanvil i16S firmware 2.12.0 through 2.12.19.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a Fanvil vendor advisory. VulDB CNA CVE-2026-151104 (CVSS 4.0 10.0) describes a remote OS command injection in the /customer/bin/I10V diagnostic endpoint on Fanvil i16S VoIP intercom devices running firmware up to 2.12.19. Social reports on December 20, 2026 highlighted public PoC availability with no confirmed firmware patch.",
+      "action": "Segment Fanvil i16S VoIP devices onto an isolated voice VLAN, block external access to their web/diagnostic endpoints, and check Fanvil support for a firmware update.",
+      "steps": [
+        "Audit VoIP deployments for Fanvil i16S devices running firmware 2.12.19 or earlier.",
+        "Restrict network access to device HTTP management and diagnostic interfaces to trusted administration hosts only."
+      ],
+      "gaps": "No Fanvil vendor advisory or patched firmware version has been confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-151104"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151104",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-151104"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-151104",
+        "original_published_at": "2026-12-14T10:45:12Z",
+        "first_seen_at": "2026-12-20T12:24:04Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-151104",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151104",
+          "label": "CVE-2026-151104: Fanvil i16S /customer/bin/I10V OS command injection (VulDB CNA)",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "secalerts-x-151104",
+          "kind": "social_report",
+          "url": "https://x.com/SecAlertsCo/status/2134614532181901459",
+          "label": "SecAlertsCo on X: public PoC alert for Fanvil i16S CVE-2026-151104",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-time-capsule-rce-107236",
+      "product": "Backup and Staging by WP Time Capsule (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated remote code execution in WP Time Capsule before 1.22.30 (CVE-2026-107236) via an exposed restore helper; WPScan published the advisory December 20 and scheduled PoC publication for December 25, 2026.",
+      "cves": [
+        "CVE-2026-107236"
+      ],
+      "affected": "Backup and Staging by WP Time Capsule WordPress plugin versions before 1.22.30 (on sites where a restore has been performed).",
+      "fixes": [
+        {
+          "component": "Backup and Staging by WP Time Capsule",
+          "version": "1.22.30",
+          "platform": "WordPress",
+          "branch": "1.22.x",
+          "cves": [
+            "CVE-2026-107236"
+          ],
+          "source_ids": [
+            "wpscan-107236",
+            "cve-2026-107236"
+          ]
+        }
+      ],
+      "summary": "Backup and Staging by WP Time Capsule before 1.22.30 does not prevent unauthenticated access to a restore helper it copies into the web root during a restore, and builds a PHP configuration file from unsanitized request input that it then includes. Unauthenticated attackers can execute arbitrary PHP code on affected WordPress sites where a restore was performed. WPScan published CVE-2026-107236 on December 20, 2026 and noted that PoC details will be released on December 25, 2026.",
+      "action": "Update Backup and Staging by WP Time Capsule to version 1.22.30 or later before December 25, and remove any leftover restore helper files from the web root.",
+      "steps": [
+        "Upgrade the wp-time-capsule plugin to version 1.22.30 or newer on all WordPress installations.",
+        "Inspect the site web root for any leftover WP Time Capsule restore bridge/helper files from past restores and remove them."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "wpscan-107236"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wpscan-107236",
+          "kind": "vendor_advisory",
+          "url": "https://wpscan.com/vulnerability/e0bf4c5c-5683-45b4-98a0-d84c41d1eb18/",
+          "label": "WPScan: Backup and Staging by WP Time Capsule < 1.22.30 Unauthenticated RCE (CVE-2026-107236)",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-107236",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-107236",
+          "label": "CVE-2026-107236 record (WPScan CNA)",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usesend-signin-ato-155010",
+      "product": "useSend",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.1) unauthenticated account takeover in useSend email sign-in flow (CVE-2026-155010 / GHSA-3xfc-489w-pv9m) allowing brute-force login to any account including admins; fixed in 1.11.1.",
+      "cves": [
+        "CVE-2026-155010"
+      ],
+      "affected": "useSend self-hosted instances with email sign-in enabled, versions <= 1.11.0 per GitHub Advisory GHSA-3xfc-489w-pv9m (CVE-2026-155010 lists < 1.11.0).",
+      "fixes": [
+        {
+          "component": "useSend",
+          "version": "1.11.1",
+          "platform": "self-hosted",
+          "branch": "1.11.x",
+          "cves": [
+            "CVE-2026-155010"
+          ],
+          "source_ids": [
+            "ghsa-usesend-155010"
+          ]
+        }
+      ],
+      "summary": "In useSend, email sign-in codes were short (5-character base36), failed guesses were not rate-limited, and requesting new codes added additional valid codes instead of invalidating previous ones. An unauthenticated attacker could brute-force sign-in codes and take over any account using email sign-in, including administrator accounts. The fix limits each address to 5 wrong attempts before invalidating codes and replaces older codes on new requests.",
+      "action": "Upgrade self-hosted useSend deployments to version 1.11.1 or later and review recent sign-in logs for anomalous authentication attempts.",
+      "steps": [
+        "Upgrade self-hosted useSend instances to v1.11.1 or newer.",
+        "Audit authentication logs for repeated sign-in code requests or verification attempts and rotate active admin sessions if suspicious activity is found."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-usesend-155010",
+          "cve-2026-155010"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155010",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-155010"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-usesend-155010",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/usesend/useSend/security/advisories/GHSA-3xfc-489w-pv9m",
+          "label": "GitHub Security Advisory GHSA-3xfc-489w-pv9m: useSend email sign-in code guessing",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-155010",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155010",
+          "label": "CVE-2026-155010 record (VulnCheck CNA)",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-front-end-users-ato-83529",
+      "product": "Front End Users (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 3.1 9.8) unauthenticated privilege escalation and admin account takeover in WordPress Front End Users plugin <= 3.2.35 (CVE-2026-83529); fixed in 3.2.36.",
+      "cves": [
+        "CVE-2026-83529"
+      ],
+      "affected": "Front End Users (front-end-only-users) WordPress plugin versions <= 3.2.35.",
+      "fixes": [
+        {
+          "component": "Front End Users",
+          "version": "3.2.36",
+          "platform": "WordPress",
+          "branch": "3.2.x",
+          "cves": [
+            "CVE-2026-83529"
+          ],
+          "source_ids": [
+            "wordfence-83529",
+            "cve-2026-83529"
+          ]
+        }
+      ],
+      "summary": "The Front End Users plugin for WordPress (<= 3.2.35) fails to validate a user's identity before processing account detail updates via the User_ID parameter. Unauthenticated attackers can modify arbitrary users' email addresses and passwords, including WordPress administrator accounts, leading to full site takeover.",
+      "action": "Update the Front End Users WordPress plugin to version 3.2.36 or later and audit WordPress administrator accounts for unauthorized changes.",
+      "steps": [
+        "Upgrade front-end-only-users to version 3.2.36 or newer immediately.",
+        "Review all WordPress administrator accounts and email addresses for unauthorized modifications and reset compromised credentials."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-83529"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-83529",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Wordfence",
+          "source_ids": [
+            "cve-2026-83529"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wordfence-83529",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/69d2f69d-945b-4ae5-afd7-7e0ea9098ba7?source=cve",
+          "label": "Wordfence: Front End Users <= 3.2.35 Unauthenticated Privilege Escalation (CVE-2026-83529)",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-83529",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-83529",
+          "label": "CVE-2026-83529 record (Wordfence CNA)",
+          "checked_at": "2026-12-20T12:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
           ]
         }
       ]
