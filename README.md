@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-19.md) · [Structured data](data/2026-12-19.json)
 
-Coverage: 19 December 2026. Updated: 19 Dec 2026 · 4:22 PM PST.
+Coverage: 19 December 2026. Updated: 19 Dec 2026 · 6:29 PM PST.
 
 ### Early signals: not yet verified
 
@@ -98,6 +98,13 @@ Coverage: 19 December 2026. Updated: 19 Dec 2026 · 4:22 PM PST.
 - **[http4k (org.http4k:http4k-format-fory)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-http4k-format-fory-deserialization-156111) — Act soon / Update:** Upgrade org.http4k:http4k-format-fory to 6.65.0.0-ee or later, or explicitly enable Fory class registration with an allowlist.
 - **[Eclipse Vert.x PostgreSQL Client (io.vertx:vertx-pg-client)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-eclipse-vertx-pg-channel-binding-153824) — Act soon / Update:** Upgrade io.vertx:vertx-pg-client to version 5.2.5 or later and ensure strict TLS certificate and hostname verification are enabled.
 - **[WatchGuard Agent (Windows)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-watchguard-agent-lpe-139946-139962) — Act soon / Update:** Update WatchGuard Agent on Windows endpoints and servers to version 1.25.15.0000 or later.
+- **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-canonical-lxd-nic-isolation-153050) — Act soon / Update:** Upgrade Canonical LXD hosts to 4.0.18, 5.0.14, 5.21.12, or 6.10.4 (or later).
+- **[Craft CMS](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-craft-cms-inactive-account-156062) — Act soon / Update:** Upgrade craftcms/cms to version 5.12.0 or later.
+- **[Dolibarr ERP CRM](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-dolibarr-website-php-injection-156008) — Act soon / Mitigate:** Apply upstream commit aec83b2fa08818a5d5b105380282c7d4d0290f00 (PR #44580) to htdocs/website/index.php or restrict website module write permissions until the next Dolibarr release ships.
+- **[Nodemailer](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-nodemailer-attachdataurls-156110) — Act soon / Update:** Upgrade the nodemailer npm package to version 10.6.3 or later.
+- **[DigitalOcean do-agent](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-digitalocean-do-agent-156263) — Act soon / Update:** Verify that DigitalOcean droplets are running do-agent 3.18.18 or later and manually upgrade any hosts where automatic updates are disabled.
+- **[mikefarah/yq](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-yq-lua-scalar-injection-155915) — Act soon / Mitigate:** Avoid converting untrusted YAML/JSON into executed Lua with yq &lt;= 4.55.1, or build from commit 439064596bab0d4438dd228ca58b94407165b37a until the next yq release ships.
+- **[Red Hat OpenShift Data Foundation &amp; Logging Operator](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-redhat-openshift-olmv0-154890-154329) — Act soon / Update:** Apply Red Hat's RHSB-2026-022 operator errata (including RHSA-2026:118845, 119024, 119025, 119352 for OpenShift Logging) and follow Red Hat's OLMv0 RBAC mitigation guidance for OpenShift Data Foundation 4.
 - **[Starlette (and FastAPI)](https://jluethe.github.io/patch-these/digests/2026-12-19/#item-starlette-fastapi-newline-route-155940) — Monitor / Update:** Upgrade Starlette to 1.11.1 or later and enforce authorization directly on application endpoints rather than relying solely on upstream path blocks.
 
 <!-- END GENERATED EDITION -->
