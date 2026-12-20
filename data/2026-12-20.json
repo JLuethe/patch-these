@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-20",
   "coverage_end": "2026-12-20",
   "published_at": "2026-12-20T08:22:53Z",
-  "updated_at": "2026-12-20T18:23:14Z",
+  "updated_at": "2026-12-20T20:29:44Z",
   "corrections": [
     {
       "at": "2026-12-20T08:22:53Z",
@@ -83,6 +83,17 @@
         "wp-pvr-media-reviews-rce-128900",
         "wp-chat-ai-dispatcher-file-delete-115258"
       ]
+    },
+    {
+      "at": "2026-12-20T20:29:44Z",
+      "summary": "12 PM social scan: added 2 verified Act soon items (ComfyUI-Manager CVE-2026-156189 unauthenticated credential exposure, Laminar CVE-2026-156142 shared-evaluation SQL injection) and 3 early signals (Kimai pre-CVE SAML replay fix PR #6411, D-Link DAP-2310 CVE-2026-156216 OS command injection, Linksys WRT320N CVE-2026-156218/156219 buffer overflows).",
+      "item_ids": [
+        "comfyui-manager-cred-leak-156189",
+        "laminar-shared-eval-sqli-156142",
+        "kimai-saml-replay-pr6411",
+        "dlink-dap2310-156216",
+        "linksys-wrt320n-156218-156219"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -100,14 +111,14 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unknown",
-      "priority_reason": "Actively exploited in the wild on December 18–19, 2026: GitHub account massimotest2028 opened 20 fork PRs across 11 open-source repositories (including Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi) to exfiltrate CI and preview-build secrets.",
+      "priority_reason": "Actively exploited in the wild on December 18\u201319, 2026: GitHub account massimotest2028 opened 20 fork PRs across 11 open-source repositories (including Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi) to exfiltrate CI and preview-build secrets.",
       "cves": [],
-      "affected": "Open-source repositories running unapproved fork pull-request code in secret-bearing GitHub Actions workflow_run / pull_request_target jobs or Vercel/Netlify preview builds (specifically observed targeting Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi on Dec 18–19, 2026).",
+      "affected": "Open-source repositories running unapproved fork pull-request code in secret-bearing GitHub Actions workflow_run / pull_request_target jobs or Vercel/Netlify preview builds (specifically observed targeting Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi on Dec 18\u201319, 2026).",
       "fixes": [],
       "summary": "Between December 18 and 19, 2026, GitHub account massimotest2028 opened 20 pull requests across 11 open-source projects, modifying build commands executed in secret-bearing GitHub Actions workflow_run jobs (Gemini CLI, Genesis) and Vercel/Netlify preview builds (Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, Strapi). The modified commands encrypted environment variables and exfiltrated them via public Actions artifacts or ntfy.sh; SafeDep and StepSecurity confirmed GEMINI_API_KEY was captured in an encrypted public artifact and seven preview builds uploaded their build environments.",
-      "action": "Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18–19, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.",
+      "action": "Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18\u201319, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.",
       "steps": [
-        "Audit repository PR history and CI/preview build logs from December 18–19 for activity by massimotest2028 or outbound requests to ntfy.sh.",
+        "Audit repository PR history and CI/preview build logs from December 18\u201319 for activity by massimotest2028 or outbound requests to ntfy.sh.",
         "Rotate every environment variable, API key (including GEMINI_API_KEY and repository tokens), Vercel/Netlify token, and cloud role accessible to affected jobs, and delete exposed public Actions artifacts.",
         "Enable fork build approval controls (such as Vercel Git Fork Protection) and never execute untrusted fork PR code or configuration files in workflow_run or pull_request_target jobs that have access to secrets."
       ],
@@ -354,7 +365,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical CVSS 9.6 privilege escalation in ZITADEL 4.15.2–4.20.7 (CVE-2026-155597) allows organization administrators to impersonate users in other organizations via Service User ID collision with no configuration workaround; fixed in 4.20.8.",
+      "priority_reason": "Critical CVSS 9.6 privilege escalation in ZITADEL 4.15.2\u20134.20.7 (CVE-2026-155597) allows organization administrators to impersonate users in other organizations via Service User ID collision with no configuration workaround; fixed in 4.20.8.",
       "cves": [
         "CVE-2026-155597"
       ],
@@ -472,7 +483,7 @@
           ]
         }
       ],
-      "summary": "In Eclipse Vert.x 4.0.0–4.5.37 and 5.0.0–5.2.4, LdapAuthentication.authenticate in vertx-auth-ldap does not reject empty passwords before binding to the LDAP server, allowing unauthenticated login bypass against LDAP directories that permit unauthenticated binds.",
+      "summary": "In Eclipse Vert.x 4.0.0\u20134.5.37 and 5.0.0\u20135.2.4, LdapAuthentication.authenticate in vertx-auth-ldap does not reject empty passwords before binding to the LDAP server, allowing unauthenticated login bypass against LDAP directories that permit unauthenticated binds.",
       "action": "Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.",
       "steps": [
         "Update io.vertx:vertx-auth-ldap dependencies to 4.5.38 or 5.2.5 and redeploy affected Java services.",
@@ -2234,7 +2245,7 @@
         "Audit OpenShift clusters for installed Kernel Module Management Operator instances and review who holds RBAC permissions on BootModuleConfig and Module resources.",
         "Remove tenant-level create/update permissions for BootModuleConfig and Module CRs and follow Red Hat KB 7151436 / RHSB-2026-022 for operator updates and hardening."
       ],
-      "gaps": "No in-the-wild exploitation is reported; the CVE record does not list a single fixed operator version string—consult Red Hat KB 7151436 for channel-specific errata.",
+      "gaps": "No in-the-wild exploitation is reported; the CVE record does not list a single fixed operator version string\u2014consult Red Hat KB 7151436 for channel-specific errata.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -2536,7 +2547,7 @@
       "summary": "Sonatype Nexus Repository 3 (3.91.0 through versions before 3.98.0) fails to enforce the 'Allow Anonymous Docker Pulls' setting on Docker proxy repositories configured with path-based routing (CVE-2026-150117, CVSS 4.0 8.2). When global anonymous access is enabled and the anonymous user has repository read permission, unauthenticated clients can still pull Docker images despite the repository setting being turned off.",
       "action": "Upgrade Sonatype Nexus Repository 3 to 3.98.0 or later, and review anonymous read permissions on Docker proxy repositories.",
       "steps": [
-        "Upgrade Nexus Repository 3 instances running 3.91.0–3.97.x to 3.98.0 or newer.",
+        "Upgrade Nexus Repository 3 instances running 3.91.0\u20133.97.x to 3.98.0 or newer.",
         "Until upgraded, remove anonymous read permissions from sensitive path-based Docker proxy repositories or disable global anonymous access."
       ],
       "gaps": "No in-the-wild exploitation is reported in the advisory.",
@@ -2961,7 +2972,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity improper access control in IBM ContextForge MCP Gateway v1.0.0–v1.1.1 (CVE-2026-127068, CVSS 3.1 8.5) allows an authenticated user to inject elicitation requests into another user's session under their identity; fixed in v1.1.2.",
+      "priority_reason": "High-severity improper access control in IBM ContextForge MCP Gateway v1.0.0\u2013v1.1.1 (CVE-2026-127068, CVSS 3.1 8.5) allows an authenticated user to inject elicitation requests into another user's session under their identity; fixed in v1.1.2.",
       "cves": [
         "CVE-2026-127068"
       ],
@@ -2984,7 +2995,7 @@
       "summary": "IBM ContextForge MCP Gateway v1.0.0 through v1.1.1 fails to verify session ownership on its elicitation creation endpoint (CVE-2026-127068, CVSS 3.1 8.5 High). Any authenticated user can queue elicitation messages into other users' sessions and trigger requests under another session's authenticated identity. IBM fixed the issue in v1.1.2.",
       "action": "Upgrade IBM ContextForge MCP Gateway to v1.1.2 immediately, or set MCPGATEWAY_ELICITATION_ENABLED=false as a temporary workaround.",
       "steps": [
-        "Upgrade IBM ContextForge MCP Gateway deployments from v1.0.0–v1.1.1 to v1.1.2 or later.",
+        "Upgrade IBM ContextForge MCP Gateway deployments from v1.0.0\u2013v1.1.1 to v1.1.2 or later.",
         "If immediate upgrade is not possible, disable elicitation by setting MCPGATEWAY_ELICITATION_ENABLED=false in the gateway environment."
       ],
       "gaps": "No in-the-wild exploitation is reported in IBM's bulletin.",
@@ -3398,21 +3409,21 @@
     },
     {
       "id": "wp-pvr-media-reviews-rce-128900",
-      "product": "Photo & Video Reviews for WooCommerce — PVR Media Reviews (WordPress plugin)",
+      "product": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews (WordPress plugin)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Unauthenticated arbitrary file upload RCE in Photo & Video Reviews for WooCommerce — PVR Media Reviews before 1.3.8 (CVE-2026-128900) lets attackers upload PHP files via product reviews; fixed in 1.3.8.",
+      "priority_reason": "Unauthenticated arbitrary file upload RCE in Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews before 1.3.8 (CVE-2026-128900) lets attackers upload PHP files via product reviews; fixed in 1.3.8.",
       "cves": [
         "CVE-2026-128900"
       ],
-      "affected": "Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin versions before 1.3.8.",
+      "affected": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews WordPress plugin versions before 1.3.8.",
       "fixes": [
         {
-          "component": "Photo & Video Reviews for WooCommerce — PVR Media Reviews",
+          "component": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews",
           "version": "1.3.8",
           "platform": "WordPress",
           "branch": "1.3.x",
@@ -3425,10 +3436,10 @@
           ]
         }
       ],
-      "summary": "The Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin before 1.3.8 fails to properly validate file types uploaded with product reviews (CVE-2026-128900, published December 20, 2026 by WPScan CNA). Unauthenticated users can upload arbitrary files, including PHP scripts, to achieve remote code execution.",
-      "action": "Update Photo & Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or later and inspect upload directories for unexpected PHP files.",
+      "summary": "The Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews WordPress plugin before 1.3.8 fails to properly validate file types uploaded with product reviews (CVE-2026-128900, published December 20, 2026 by WPScan CNA). Unauthenticated users can upload arbitrary files, including PHP scripts, to achieve remote code execution.",
+      "action": "Update Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews to version 1.3.8 or later and inspect upload directories for unexpected PHP files.",
       "steps": [
-        "Upgrade Photo & Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or newer.",
+        "Upgrade Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews to version 1.3.8 or newer.",
         "Inspect wp-content/uploads for unauthorized PHP files."
       ],
       "gaps": "No in-the-wild exploitation is reported in the CVE record.",
@@ -3538,6 +3549,398 @@
           "supports": [
             "fixes",
             "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comfyui-manager-cred-leak-156189",
+      "product": "ComfyUI-Manager",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity missing authentication vulnerability in ComfyUI-Manager 2.48.1\u20133.43.1 and 4.0\u20134.4.1 (CVE-2026-156189 / GHSA-9jhg-2m86-wg34, CVSS 4.0 8.7 / 3.1 7.5) exposes saved Matrix passwords and YouML API tokens via unauthenticated GET routes on network-reachable ComfyUI servers; fixed in 3.43.2 and 4.4.2.",
+      "cves": [
+        "CVE-2026-156189"
+      ],
+      "affected": "ComfyUI-Manager 2.48.1 through 3.43.1 (3.x custom node) and 4.0 through 4.4.1 (4.x pip package) on network-reachable ComfyUI servers where sharing credentials were saved.",
+      "fixes": [
+        {
+          "component": "ComfyUI-Manager (3.x custom node)",
+          "version": "3.43.2",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-156189"
+          ],
+          "source_ids": [
+            "ghsa-9jhg-2m86-wg34",
+            "cve-2026-156189"
+          ]
+        },
+        {
+          "component": "ComfyUI-Manager (4.x pip package)",
+          "version": "4.4.2",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-156189"
+          ],
+          "source_ids": [
+            "ghsa-9jhg-2m86-wg34",
+            "cve-2026-156189"
+          ]
+        }
+      ],
+      "summary": "ComfyUI-Manager 2.48.1 through 3.43.1 and 4.0 through 4.4.1 return saved Matrix passwords and YouML API tokens from unauthenticated GET routes (/manager/get_matrix_auth and /manager/youml/settings, or /v2/manager/... in 4.x), and earlier versions up to 3.42 / 4.3 also returned saved OpenArt and ComfyWorkflows share keys (CVE-2026-156189, CVSS 4.0 8.7 / 3.1 7.5). Any client that can reach a ComfyUI server started with --listen on a non-loopback address or behind an unauthenticated proxy can read saved credentials; security_level does not protect these routes.",
+      "action": "Update ComfyUI-Manager to 3.43.2 or later (3.x custom node) or 4.4.2 or later (4.x package; current tag 4.7), rotate any Matrix, YouML, OpenArt, or ComfyWorkflows credentials previously saved on exposed instances, and keep ComfyUI bound to localhost or behind authentication.",
+      "steps": [
+        "Update ComfyUI-Manager to 3.43.2 or later (for custom_nodes/ 3.x) or 4.4.2 or later (for the 4.x comfyui-manager pip package; ComfyUI 0.47.0+ pins a fixed version in manager_requirements.txt).",
+        "Rotate any Matrix passwords, YouML API tokens, OpenArt keys, or ComfyWorkflows share keys saved on network-reachable ComfyUI servers.",
+        "Restrict ComfyUI to loopback or place it behind an authenticated reverse proxy."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in the GitHub Security Advisory or CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-9jhg-2m86-wg34",
+          "cve-2026-156189"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156189",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156189"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-9jhg-2m86-wg34",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Comfy-Org/ComfyUI-Manager/security/advisories/GHSA-9jhg-2m86-wg34",
+          "label": "ComfyUI-Manager GHSA-9jhg-2m86-wg34",
+          "checked_at": "2026-12-20T20:29:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156189",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156189",
+          "label": "CVE-2026-156189: ComfyUI-Manager missing authentication on credential routes",
+          "checked_at": "2026-12-20T20:29:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laminar-shared-eval-sqli-156142",
+      "product": "Laminar",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity incorrect authorization and SQL injection vulnerability in Laminar before 0.3.5 (CVE-2026-156142, CVSS 4.0 8.7 / 3.1 7.5) lets unauthenticated attackers holding a public share link execute client-supplied SQL fragments; fixed in v0.3.5 (latest v0.3.6).",
+      "cves": [
+        "CVE-2026-156142"
+      ],
+      "affected": "Laminar (lmnr-ai/lmnr) versions before 0.3.5.",
+      "fixes": [
+        {
+          "component": "Laminar",
+          "version": "0.3.5",
+          "platform": null,
+          "branch": "0.3.x",
+          "cves": [
+            "CVE-2026-156142"
+          ],
+          "source_ids": [
+            "cve-2026-156142",
+            "laminar-v035"
+          ]
+        }
+      ],
+      "summary": "Laminar before 0.3.5 contains an incorrect authorization flaw in its public shared evaluation endpoints (/api/shared/evals/[evaluationId]) that accepts and executes client-supplied SQL fragments (CVE-2026-156142, CVSS 4.0 8.7 / 3.1 7.5). Unauthenticated attackers holding a shared evaluation link can run arbitrary SQL fragments against the backend database. Version 0.3.5 fixes the authorization and query-scoping gaps.",
+      "action": "Upgrade Laminar to v0.3.5 or later (latest release is v0.3.6).",
+      "steps": [
+        "Upgrade Laminar to v0.3.5 or later (v0.3.6 is the latest release).",
+        "Review any publicly shared evaluation or trace links if you operated an earlier version exposed to untrusted users."
+      ],
+      "gaps": "No in-the-wild exploitation is reported in the CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156142"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156142",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156142"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156142",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156142",
+          "label": "CVE-2026-156142: Laminar < 0.3.5 shared evaluation SQL fragment execution",
+          "checked_at": "2026-12-20T20:29:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "laminar-v035",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/lmnr-ai/lmnr/releases/tag/v0.3.5",
+          "label": "Laminar v0.3.5 release",
+          "checked_at": "2026-12-20T20:29:44Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kimai-saml-replay-pr6411",
+      "product": "Kimai",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Pre-CVE security fix merged in kimai/kimai PR #6411 on December 20, 2026 prevents SAML response replay attacks by caching SAML message IDs; no advisory, CVE, or patched release beyond 2.76.0 has been published yet.",
+      "cves": [],
+      "affected": "Kimai instances using SAML authentication (through at least release 2.76.0; exact affected range not yet stated in an advisory).",
+      "fixes": [],
+      "summary": "Not yet accompanied by a security advisory or CVE. On December 20, 2026, Kimai maintainer kevinpapst opened and merged PR #6411 ('Prevent SAML replay attacks'), modifying src/Saml/SamlAuthenticator.php and config/packages/cache.yaml to cache SAML response message IDs for their validity duration and reject reused responses. No release containing this commit has been published yet beyond 2.76.0 (December 17, 2026).",
+      "action": "If you run Kimai with SAML authentication enabled, monitor Kimai releases for the next version including PR #6411 and ensure SAML assertions use short validity windows and strict TLS.",
+      "steps": [
+        "Check whether SAML authentication is enabled on your Kimai instance.",
+        "Watch kimai/kimai releases beyond 2.76.0 for the release containing PR #6411 and plan to upgrade once published."
+      ],
+      "gaps": "No formal security advisory, CVE ID, severity rating, or tagged release has been published yet; details come from the merged pull request.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "kimai-pr-6411"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/kimai/kimai/pull/6411",
+        "original_published_at": "2026-12-20T18:17:49Z",
+        "first_seen_at": "2026-12-20T20:23:42Z",
+        "detected_via": "github:security_pr"
+      },
+      "sources": [
+        {
+          "id": "kimai-pr-6411",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/kimai/kimai/pull/6411",
+          "label": "kimai/kimai PR #6411: Prevent SAML replay attacks",
+          "checked_at": "2026-12-20T20:29:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dap2310-156216",
+      "product": "D-Link DAP-2310",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Newly published VulDB CNA record CVE-2026-156216 (CVSS 4.0 9.4 / 3.1 9.9) reports remote OS command injection in /sbin/atp ExeShell on D-Link DAP-2310 firmware 1.00_o772, with a publicly disclosed exploit and no vendor patch.",
+      "cves": [
+        "CVE-2026-156216"
+      ],
+      "affected": "Per VulDB CVE record: D-Link DAP-2310 firmware 1.00_o772.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a D-Link vendor advisory. VulDB CNA published CVE-2026-156216 (CVSS 4.0 9.4 / 3.1 9.9) on December 20, 2026 reporting OS command injection in the ExeShell function of /sbin/atp in the Web Backend via the exeshell argument on D-Link DAP-2310 firmware 1.00_o772. The record states the flaw is remotely exploitable with a publicly available exploit and no confirmed vendor patch.",
+      "action": "Isolate D-Link DAP-2310 management interfaces from untrusted networks and the internet, and replace the access point if it is end-of-life with no vendor firmware fix.",
+      "steps": [
+        "Verify the DAP-2310 web management interface is unreachable from the internet or untrusted VLANs.",
+        "Check D-Link support status for DAP-2310 and plan hardware replacement if no firmware update is forthcoming."
+      ],
+      "gaps": "No D-Link vendor advisory or firmware patch is available; details rest on the VulDB CNA CVE record.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156216"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156216",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156216"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156216",
+        "original_published_at": "2026-12-20T16:30:10Z",
+        "first_seen_at": "2026-12-20T20:19:05Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156216",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156216",
+          "label": "CVE-2026-156216 (VulDB CNA record)",
+          "checked_at": "2026-12-20T20:29:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linksys-wrt320n-156218-156219",
+      "product": "Linksys WRT320N",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Newly published VulDB CNA records CVE-2026-156218 (CVSS 4.0 9.4 / 3.1 9.9) and CVE-2026-156219 (CVSS 4.0 9.4 / 3.1 9.1) report remote buffer overflows in Linksys WRT320N firmware 1.0.05.002 with public exploits and no vendor patch.",
+      "cves": [
+        "CVE-2026-156218",
+        "CVE-2026-156219"
+      ],
+      "affected": "Per VulDB CVE records: Linksys WRT320N firmware 1.0.05.002.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a Linksys vendor advisory. VulDB CNA published CVE-2026-156218 (CVSS 4.0 9.4 / 3.1 9.9) and CVE-2026-156219 (CVSS 4.0 9.4 / 3.1 9.1) on December 20, 2026 reporting remote buffer overflows in Linksys WRT320N firmware 1.0.05.002: a stack-based buffer overflow in httpd get_merge_ipaddr and a buffer overflow in apply.cgi validate_forward_single (enable argument). Both records report publicly available exploits and no vendor fix.",
+      "action": "Disable remote/WAN management on Linksys WRT320N routers and replace legacy hardware that no longer receives security firmware updates.",
+      "steps": [
+        "Disable WAN/remote administration on Linksys WRT320N routers and restrict management access to trusted LAN hosts.",
+        "Replace unsupported WRT320N routers with a currently maintained model."
+      ],
+      "gaps": "No Linksys vendor advisory or firmware patch is available; details rest on the VulDB CNA CVE records.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156218",
+          "cve-2026-156219"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156218",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156218"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156219",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156219"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156218",
+        "original_published_at": "2026-12-20T17:00:13Z",
+        "first_seen_at": "2026-12-20T20:19:05Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156218",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156218",
+          "label": "CVE-2026-156218 (VulDB CNA record)",
+          "checked_at": "2026-12-20T20:29:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156219",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156219",
+          "label": "CVE-2026-156219 (VulDB CNA record)",
+          "checked_at": "2026-12-20T20:29:44Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
           ]
         }
       ]

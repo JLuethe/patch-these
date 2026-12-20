@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 10:23 AM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 12:29 PM PST.
 
 ### Early signals: not yet verified
 
@@ -32,10 +32,13 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 10:23 AM PST.
 - **Not yet verified. Single source. Published CVE, not yet checked. [Tenda W18E](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-tenda-w18e-151302):** Ensure Tenda W18E routers do not expose management interfaces to the WAN, restrict local administration access to trusted networks, and plan replacement if Tenda does not issue a patched firmware release. Source: [CVE-2026-151302 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-151302).
 - **Not yet verified. Single source. New exploit or fix bypass. [TOTOLINK X5000R](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-x5000r-156211):** Disable WAN/remote management on TOTOLINK X5000R routers, restrict local admin access, and plan hardware replacement if TOTOLINK does not issue a firmware fix. Source: [CVE-2026-156211 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156211).
 - **Not yet verified. Single source. New exploit or fix bypass. [TOTOLINK A7100RU](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-a7100ru-156212):** Disable WAN/remote management on TOTOLINK A7100RU routers, restrict local admin access, and plan hardware replacement if TOTOLINK does not issue a firmware fix. Source: [CVE-2026-156212 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156212).
+- **Not yet verified. Single source. New report. [Kimai](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-kimai-saml-replay-pr6411):** If you run Kimai with SAML authentication enabled, monitor Kimai releases for the next version including PR #6411 and ensure SAML assertions use short validity windows and strict TLS. Source: [kimai/kimai PR #6411: Prevent SAML replay attacks](https://github.com/kimai/kimai/pull/6411).
+- **Not yet verified. Single source. New exploit or fix bypass. [D-Link DAP-2310](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-dlink-dap2310-156216):** Isolate D-Link DAP-2310 management interfaces from untrusted networks and the internet, and replace the access point if it is end-of-life with no vendor firmware fix. Source: [CVE-2026-156216 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156216).
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Linksys WRT320N](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-linksys-wrt320n-156218-156219):** Disable remote/WAN management on Linksys WRT320N routers and replace legacy hardware that no longer receives security firmware updates. Source: [CVE-2026-156218 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156218) · [CVE-2026-156219 (VulDB CNA record)](https://www.cve.org/CVERecord?id=CVE-2026-156219).
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[ComfyUI-Manager](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-comfyui-manager-cred-leak-156189) — Act soon / Update:** Update ComfyUI-Manager to 3.43.2 or later (3.x custom node) or 4.4.2 or later (4.x package; current tag 4.7), rotate any Matrix, YouML, OpenArt, or ComfyWorkflows credentials previously saved on exposed instances, and keep ComfyUI bound to localhost or behind authentication.
 
 ### For app and server owners
 
@@ -63,6 +66,8 @@ No items for this audience in this edition.
 - **[WP Roster (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-roster-ato-115238) — Act soon / Update:** Update the WP Roster WordPress plugin to version 2.35 or later and verify administrator email addresses.
 - **[Photo &amp; Video Reviews for WooCommerce — PVR Media Reviews (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-pvr-media-reviews-rce-128900) — Act soon / Update:** Update Photo &amp; Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or later and inspect upload directories for unexpected PHP files.
 - **[Chat AI with Dispatcher (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-chat-ai-dispatcher-file-delete-115258) — Act soon / Update:** Update Chat AI with Dispatcher to version 2.3 or later, or disable the public chat widget until patched.
+- **[ComfyUI-Manager](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-comfyui-manager-cred-leak-156189) — Act soon / Update:** Update ComfyUI-Manager to 3.43.2 or later (3.x custom node) or 4.4.2 or later (4.x package; current tag 4.7), rotate any Matrix, YouML, OpenArt, or ComfyWorkflows credentials previously saved on exposed instances, and keep ComfyUI bound to localhost or behind authentication.
+- **[Laminar](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-laminar-shared-eval-sqli-156142) — Act soon / Update:** Upgrade Laminar to v0.3.5 or later (latest release is v0.3.6).
 
 <!-- END GENERATED EDITION -->
 
