@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 8:22 PM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 10:27 PM PST.
 
 ### Early signals: not yet verified
 
@@ -45,6 +45,7 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 8:22 PM PST.
 - **[Apple macOS](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-apple-macos-syslogd-113929) — Act soon / Update:** Install macOS Golden Gate 27.3, macOS Tahoe 26.7.4, or macOS Sequoia 15.8.4 via System Settings &gt; Software Update.
 - **[FreeRDP](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-freerdp-tsmf-uaf-156038) — Act soon / Update:** Upgrade FreeRDP clients to version 3.34.0 or later.
 - **[Wireshark](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wireshark) — Act soon / Update:** Update Wireshark to 5.0.1 (or 4.6.11 on the 4.6 branch) before opening untrusted packet captures.
+- **[GPAC (including MP4Box)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-gpac-ait-oob-write-156242) — Act soon / Mitigate:** Sandbox GPAC / MP4Box media-processing pipelines handling untrusted MPEG-2 Transport Streams and monitor GPAC releases for a patch.
 
 ### For app and server owners
 
@@ -53,6 +54,7 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 8:22 PM PST.
 - **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-xwiki-platform-hql-injection-52472) — Act now / Update:** Upgrade XWiki Platform to 16.10.9, 17.4.2, or 17.5.0 (or newer) immediately and review REST search logs for exploitation attempts.
 - **[Quantum CatDV Server (formerly Square Box CatDV)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-quantum-catdv-server) — Act now / Update:** Upgrade Quantum CatDV Server to 10.8.1 immediately, restrict network access to the server, and audit user accounts for unauthorized administrator accounts created in December 2026.
 - **[Keycloak (upstream), Red Hat build of Keycloak and Red Hat Single Sign-On 7](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-keycloak) — Act now / Update:** Patch Keycloak immediately (upstream 26.8.3, Red Hat build of Keycloak 26.4.19, or Red Hat Single Sign-On 7 18.0.22) and review realm admin accounts, identity-provider linking settings, and authentication events for suspicious brokered logins.
+- **[Wasp (wasp, @wasp.sh/wasp-cli, @wasp.sh/spec)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wasp-auth-takeover-ghsa-xpfx) — Act now / Update:** Update Wasp everywhere your app is built (including CI) to the patched release for your branch (0.26.2, 0.25.1, 0.24.1, 0.23.1, 0.22.1, 0.21.2, 0.20.3, or 0.16.9), rebuild and redeploy immediately, then log out affected users and inspect for unauthorized access.
 - **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-canonical-lxd-restricted-project-153047-153051-153056) — Act soon / Update:** Upgrade Canonical LXD to 4.0.18, 5.0.14, 5.21.12, or 6.10.4 (or later) immediately, especially on multi-tenant hosts using restricted projects or OVN.
 - **[ZITADEL](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-zitadel-cross-org-impersonation-155597) — Act soon / Update:** Upgrade ZITADEL deployments to version 4.20.8 or later immediately; no configuration workaround is available.
 - **[Eclipse Vert.x (vertx-auth-ldap)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-eclipse-vertx-auth-ldap-153857) — Act soon / Update:** Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.
@@ -101,6 +103,14 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 8:22 PM PST.
 - **[BaaRai ARTEX](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-baarai-artex) — Act soon / Update:** Upgrade BaaRai ARTEX to version 0.7.1 or later immediately.
 - **[pypdf (Python PDF library)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-pypdf) — Act soon / Update:** Update pypdf to a release containing PR #4676 as soon as available, and enforce per-worker memory limits on services that parse untrusted PDFs.
 - **[Kirby CMS](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-kirby-cms) — Act soon / Update:** Update Kirby CMS to version 4.9.6 (4.x branch) or 5.6.0 (5.x branch).
+- **[LiteLLM Proxy (litellm)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-litellm-proxy-ghsa-6g5v) — Act soon / Update:** Upgrade LiteLLM Proxy to 1.114.1, 1.113.7, 1.112.9, or 1.108.33 (or a patched enterprise private registry image). If you cannot upgrade immediately, reject requests at your reverse proxy or load balancer whose Content-Type media type is not lowercase.
+- **[TOTOLINK CA3000X-PoE](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-ca3000x-poe-156281) — Act soon / Mitigate:** Immediately isolate TOTOLINK CA3000X-PoE management interfaces from the internet and untrusted networks, restrict administrative access to a dedicated management VLAN, and monitor TOTOLINK for firmware updates.
+- **[TOTOLINK A950RG](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-totolink-a950rg-156337-156338) — Act soon / Mitigate:** Restrict TOTOLINK A950RG administrative interfaces to trusted local networks, enforce strong unique admin credentials, and monitor for firmware updates.
+- **[Tanium Enforce Client Extension, TanOS, and Threat Response](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-tanium-dec2026-116655-155877-131799) — Act soon / Update:** Apply the Tanium updates for Endpoint Configuration Toolset (1.71.25+), TanOS (1.8.6.0224, 1.9.0.0130, or 1.9.1.0271), and Threat Response (4.12.363 or 4.17.344).
+- **[Kubernetes Cluster API Provider Azure (CAPZ)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-cluster-api-provider-azure-153061) — Act soon / Update:** Upgrade Cluster API Provider Azure (CAPZ) to version 1.26.3 or later.
+- **[OpenRiak (riak\_core and riak\_kv)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-openriak-handoff-dos-77861-123636) — Act soon / Update:** Upgrade OpenRiak riak\_kv to 3.4.2+, apply riak\_core advisory patches, and firewall the partition handoff TCP port so only trusted cluster peers can connect.
+- **[Wallos](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wallos-sso-bypass-152127) — Act soon / Update:** Update Wallos to version 5.8.2 or later.
+- **[GPAC (including MP4Box)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-gpac-ait-oob-write-156242) — Act soon / Mitigate:** Sandbox GPAC / MP4Box media-processing pipelines handling untrusted MPEG-2 Transport Streams and monitor GPAC releases for a patch.
 
 <!-- END GENERATED EDITION -->
 
