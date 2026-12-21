@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 2:26 PM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 4:27 PM PST.
 
 ### Early signals: not yet verified
 
@@ -41,10 +41,12 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 2:26 PM PST.
 ### For everyone
 
 - **[ComfyUI-Manager](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-comfyui-manager-cred-leak-156189) — Act soon / Update:** Update ComfyUI-Manager to 3.43.2 or later (3.x custom node) or 4.4.2 or later (4.x package; current tag 4.7), rotate any Matrix, YouML, OpenArt, or ComfyWorkflows credentials previously saved on exposed instances, and keep ComfyUI bound to localhost or behind authentication.
+- **[Linksys Velop LN1100](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-linksys-velop-ln1100-156241) — Act soon / Mitigate:** Disable remote management on Linksys Velop LN1100, restrict administrative access to trusted local devices, and watch for a Linksys firmware update.
 
 ### For app and server owners
 
 - **[GitHub Actions &amp; Vercel/Netlify Preview Builds (massimotest2028 fork-PR campaign)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-github-fork-pr-ci-secret-theft-massimotest2028) — Act now / Rotate credentials:** Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18–19, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.
+- **[SonicWall SMA 1000 Series](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-sonicwall-sma-1000-152654) — Act now / Update:** Update SonicWall SMA 1000 12.4.x appliances to 12.4.3-04052 or later immediately, block external access to management (TCP 8443) and SSH (TCP 22) at the upstream firewall, and check for compromise.
 - **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-canonical-lxd-restricted-project-153047-153051-153056) — Act soon / Update:** Upgrade Canonical LXD to 4.0.18, 5.0.14, 5.21.12, or 6.10.4 (or later) immediately, especially on multi-tenant hosts using restricted projects or OVN.
 - **[ZITADEL](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-zitadel-cross-org-impersonation-155597) — Act soon / Update:** Upgrade ZITADEL deployments to version 4.20.8 or later immediately; no configuration workaround is available.
 - **[Eclipse Vert.x (vertx-auth-ldap)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-eclipse-vertx-auth-ldap-153857) — Act soon / Update:** Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.
@@ -73,6 +75,13 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 2:26 PM PST.
 - **[Portkey AI Gateway](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-portkey-ai-gateway-156320) — Act soon / Mitigate:** Restrict network access to the Portkey AI Gateway port and /log/stream immediately, build from main with commit 669825cbe89ee51569918b8f78a9db486fd69dd4, and rotate any LLM provider API keys if the gateway port was exposed.
 - **[Oracle OpenGrok](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-oracle-opengrok-127465) — Act soon / Update:** Update Oracle OpenGrok from 1.15.0 to 1.15.1 and restrict HTTP access to trusted networks.
 - **[TrustLynx SignBox (DMSS)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-trustlynx-signbox-128971) — Act soon / Update:** Update TrustLynx SignBox archive-file-system to 26.4.0.3 and ensure port 8096 is blocked from untrusted networks.
+- **[TRENDnet TEW-921DAP](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-trendnet-tew-921dap-156245) — Act soon / Mitigate:** Restrict TRENDnet TEW-921DAP management and web interfaces to trusted internal networks and block untrusted or external access until TRENDnet releases patched firmware.
+- **[Fanvil V64 VoIP Phone](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-fanvil-v64-151105) — Act soon / Mitigate:** Isolate Fanvil V64 VoIP phones on a segmented voice VLAN and block untrusted network access to the XGUI embedded web server until Fanvil releases patched firmware.
+- **[RaspAP (raspap-webgui)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-raspap-webgui-155655) — Act soon / Update:** Update RaspAP (raspap-webgui) to 3.6.1 or later.
+- **[Robusta (Kubernetes Runner)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-robusta-runner-155660) — Act soon / Update:** Upgrade Robusta to 0.55.0 or later and enforce Kubernetes NetworkPolicies restricting access to the runner service.
+- **[Elementor Website Builder (WordPress)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-elementor-xss-112220) — Act soon / Update:** Update the Elementor WordPress plugin to 4.4.1 or later (latest is 4.4.3).
+- **[Netlify GoTrue](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-netlify-gotrue-155626) — Act soon / Mitigate:** Audit self-hosted Netlify GoTrue deployments for unconfirmed pre-created accounts, disable password login where external SSO is authoritative, or migrate to a maintained fork that clears passwords on external provider confirmation.
+- **[IBM ContextForge MCP Gateway (mcp-context-forge)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-ibm-contextforge-mcp-gateway-156321) — Act soon / Update:** Update IBM mcp-context-forge to 1.1.3 or later.
 
 <!-- END GENERATED EDITION -->
 

@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-20",
   "coverage_end": "2026-12-20",
   "published_at": "2026-12-20T08:22:53Z",
-  "updated_at": "2026-12-20T22:26:35Z",
+  "updated_at": "2026-12-21T00:27:08Z",
   "corrections": [
     {
       "at": "2026-12-20T08:22:53Z",
@@ -106,6 +106,21 @@
         "trustlynx-signbox-128971",
         "symetrix-edge-dsp-156191",
         "netis-nc63-152160"
+      ]
+    },
+    {
+      "at": "2026-12-21T00:27:08Z",
+      "summary": "4 PM social scan: added 1 verified Act now item (SonicWall SMA 1000 CVE-2026-152654 CVSS 9.8 management API auth bypass with suspected exploitation, fixed in 12.4.3-04052) and 8 verified Act soon items (TRENDnet TEW-921DAP CVE-2026-156245/156244/156246 CVSS 10.0 unpatched; Linksys Velop LN1100 CVE-2026-156241 CVSS 9.4 unpatched; Fanvil V64 CVE-2026-151105 CVSS 10.0 unpatched; RaspAP CVE-2026-155655 fixed in 3.6.1; Robusta CVE-2026-155660 fixed in 0.55.0; Elementor CVE-2026-112220 fixed in 4.4.1; Netlify GoTrue CVE-2026-155626 unpatched; IBM mcp-context-forge CVE-2026-156321 fixed in 1.1.3).",
+      "item_ids": [
+        "sonicwall-sma-1000-152654",
+        "trendnet-tew-921dap-156245",
+        "linksys-velop-ln1100-156241",
+        "fanvil-v64-151105",
+        "raspap-webgui-155655",
+        "robusta-runner-155660",
+        "wp-elementor-xss-112220",
+        "netlify-gotrue-155626",
+        "ibm-contextforge-mcp-gateway-156321"
       ]
     }
   ],
@@ -1063,7 +1078,7 @@
         },
         {
           "cve": "CVE-2026-156226",
-          "score": 10.0,
+          "score": 10,
           "version": "4.0",
           "authority": "VulDB",
           "source_ids": [
@@ -1748,7 +1763,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-156190",
-          "score": 10.0,
+          "score": 10,
           "version": "4.0",
           "authority": "VulDB",
           "source_ids": [
@@ -4433,6 +4448,857 @@
             "summary",
             "affected",
             "fixes",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sonicwall-sma-1000-152654",
+      "product": "SonicWall SMA 1000 Series",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-152654 (CVSS 3.1 9.8) is an unauthenticated management REST API authentication bypass on SonicWall SMA 1000 12.4.x appliances with suspected exploitation reported by SonicWall.",
+      "cves": [
+        "CVE-2026-152654"
+      ],
+      "affected": "SonicWall SMA 1000 Series (6210, 7210, 8200v - all hypervisors) running firmware 12.4.3-03670 (platform-hotfix) and older 12.4.x versions. Firmware 12.5.0 is not affected.",
+      "fixes": [
+        {
+          "component": "SonicWall SMA 1000 firmware",
+          "version": "12.4.3-04052",
+          "platform": "Linux",
+          "branch": "12.4.x",
+          "cves": [
+            "CVE-2026-152654"
+          ],
+          "source_ids": [
+            "sonicwall-notice-152654"
+          ]
+        }
+      ],
+      "summary": "The management console REST API of SonicWall SMA 1000 Series appliances running 12.4.x firmware has an unauthenticated authentication bypass (CVE-2026-152654, CVSS 9.8). A remote attacker who can reach the management interface can read appliance configurations and alter security-relevant settings, and may take over the underlying OS if SSH is reachable. SonicWall states it is aware of suspected exploitation (customer impact unconfirmed) and released firmware 12.4.3-04052.",
+      "action": "Update SonicWall SMA 1000 12.4.x appliances to 12.4.3-04052 or later immediately, block external access to management (TCP 8443) and SSH (TCP 22) at the upstream firewall, and check for compromise.",
+      "steps": [
+        "Upgrade SMA 1000 (6210, 7210, 8200v) 12.4.x firmware to 12.4.3-04052 or later.",
+        "Restrict management interface (TCP 8443) and SSH (TCP 22) to trusted administrative networks using an upstream firewall or ACL.",
+        "Audit appliance logs and configuration for unauthorized changes or SSH tampering."
+      ],
+      "gaps": "SonicWall notes suspected exploitation, though exploitation affecting customers remains unconfirmed.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "sonicwall-notice-152654"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152654",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "SonicWall",
+          "source_ids": [
+            "cve-2026-152654",
+            "sonicwall-notice-152654"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-152654",
+          "probability": 0.01925,
+          "score_date": "2026-12-20",
+          "source_ids": [
+            "first-epss-cve-2026-152654"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sonicwall-notice-152654",
+          "kind": "vendor_advisory",
+          "url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE",
+          "label": "SonicWall Product Notice: SMA 1000 Series 12.4.3 Firmware affected by Vulnerability (CVE-2026-152654)",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-152654",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152654",
+          "label": "CVE-2026-152654: SonicWall SMA1000 management REST API authentication bypass",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "first-epss-cve-2026-152654",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-152654",
+          "label": "FIRST EPSS score for CVE-2026-152654",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendnet-tew-921dap-156245",
+      "product": "TRENDnet TEW-921DAP",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-156245 (CVSS 4.0/3.1 10.0) and sibling flaws CVE-2026-156244/156246 expose unauthenticated access in TRENDnet TEW-921DAP with public exploits noted and no vendor fix available.",
+      "cves": [
+        "CVE-2026-156245",
+        "CVE-2026-156244",
+        "CVE-2026-156246"
+      ],
+      "affected": "TRENDnet TEW-921DAP firmware versions 2.13B02 and 2.18B03.",
+      "fixes": [],
+      "summary": "Three missing-authentication vulnerabilities were published on December 20, 2026 for TRENDnet TEW-921DAP access points running firmware 2.13B02 and 2.18B03: CVE-2026-156245 (CVSS 10.0) in the Action Dispatcher (/www/cgi/ssi), CVE-2026-156244 (CVSS 4.0 8.7 / 3.1 7.5) in /www/cgi/ssi, and CVE-2026-156246 (CVSS 4.0 6.9 / 3.1 5.3) in the JSON Dispatcher (snmp.lua). Public exploits are noted for CVE-2026-156245 and CVE-2026-156246, and no vendor fix is listed.",
+      "action": "Restrict TRENDnet TEW-921DAP management and web interfaces to trusted internal networks and block untrusted or external access until TRENDnet releases patched firmware.",
+      "steps": [
+        "Place TEW-921DAP management interfaces on an isolated management VLAN unreachable from guest or untrusted networks.",
+        "Disable remote web administration and monitor TRENDnet support for firmware updates beyond 2.18B03."
+      ],
+      "gaps": "No vendor patch is available yet; active in-the-wild exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156245",
+          "cve-2026-156244",
+          "cve-2026-156246"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156245",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156245"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156245",
+          "score": 10,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156245"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156244",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156244"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156246",
+          "score": 6.9,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156246"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156245",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156245",
+          "label": "CVE-2026-156245: TRENDnet TEW-921DAP Action Dispatcher /www/cgi/ssi missing authentication",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156244",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156244",
+          "label": "CVE-2026-156244: TRENDnet TEW-921DAP ssi missing authentication",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156246",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156246",
+          "label": "CVE-2026-156246: TRENDnet TEW-921DAP JSON Dispatcher snmp.lua missing authentication",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linksys-velop-ln1100-156241",
+      "product": "Linksys Velop LN1100",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-156241 (CVSS 4.0 9.4 / 3.1 9.1) is a remote OS command injection in Linksys Velop LN1100 JNAP Action Handler with a public exploit noted and no vendor fix listed.",
+      "cves": [
+        "CVE-2026-156241"
+      ],
+      "affected": "Linksys Velop LN1100 firmware version 1.0.9.216616.",
+      "fixes": [],
+      "summary": "A remote OS command injection vulnerability (CVE-2026-156241, CVSS 4.0 9.4 / 3.1 9.1) affects the BTRequestGetSmartConnectStatus function in /etc/init.d/run_central.sh of the JNAP Action Handler on Linksys Velop LN1100 firmware 1.0.9.216616. A public exploit is noted and no fixed firmware version is listed.",
+      "action": "Disable remote management on Linksys Velop LN1100, restrict administrative access to trusted local devices, and watch for a Linksys firmware update.",
+      "steps": [
+        "Ensure remote management is disabled and the router's JNAP interface is not exposed to the internet.",
+        "Limit local administrative credentials and monitor Linksys support for firmware updates newer than 1.0.9.216616."
+      ],
+      "gaps": "No vendor patch is available yet; active in-the-wild exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156241"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156241",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156241"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156241",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-156241"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156241",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156241",
+          "label": "CVE-2026-156241: Linksys Velop LN1100 JNAP Action run_central.sh OS command injection",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fanvil-v64-151105",
+      "product": "Fanvil V64 VoIP Phone",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-151105 (CVSS 4.0/3.1 10.0) is an unauthenticated remote OS command injection in the Fanvil V64 XGUI Embedded Web Server with a public PoC disclosed and no vendor fix listed.",
+      "cves": [
+        "CVE-2026-151105"
+      ],
+      "affected": "Fanvil V64 firmware versions up to 2.12.17.7 and 2.12.26.1.",
+      "fixes": [],
+      "summary": "An unauthenticated remote OS command injection vulnerability (CVE-2026-151105, CVSS 10.0) affects the XGUI Embedded Web Server on Fanvil V64 VoIP phones running firmware up to 2.12.17.7 / 2.12.26.1. A public proof-of-concept exploit has been disclosed and no fixed firmware is listed.",
+      "action": "Isolate Fanvil V64 VoIP phones on a segmented voice VLAN and block untrusted network access to the XGUI embedded web server until Fanvil releases patched firmware.",
+      "steps": [
+        "Restrict HTTP/HTTPS access to Fanvil V64 management interfaces to trusted VoIP administration subnets only.",
+        "Verify V64 devices are not reachable from the internet or untrusted user networks and monitor Fanvil for firmware updates."
+      ],
+      "gaps": "No vendor fix is listed; active in-the-wild exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-151105"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151105",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-151105"
+          ]
+        },
+        {
+          "cve": "CVE-2026-151105",
+          "score": 10,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-151105"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-151105",
+          "probability": 0.03661,
+          "score_date": "2026-12-20",
+          "source_ids": [
+            "first-epss-cve-2026-151105"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-151105",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151105",
+          "label": "CVE-2026-151105: Fanvil V64 XGUI Embedded Web Server OS command injection",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "first-epss-cve-2026-151105",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-151105",
+          "label": "FIRST EPSS score for CVE-2026-151105",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raspap-webgui-155655",
+      "product": "RaspAP (raspap-webgui)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155655 (CVSS 4.0 8.6 / 3.1 7.2) is an OS command injection in RaspAP's saveDHCPConfig handler fixed in RaspAP 3.6.1 released today.",
+      "cves": [
+        "CVE-2026-155655"
+      ],
+      "affected": "RaspAP raspap-webgui versions through 3.6.0.",
+      "fixes": [
+        {
+          "component": "RaspAP raspap-webgui",
+          "version": "3.6.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-155655"
+          ],
+          "source_ids": [
+            "raspap-release-361"
+          ]
+        }
+      ],
+      "summary": "RaspAP raspap-webgui through 3.6.0 contains an OS command injection vulnerability (CVE-2026-155655, CVSS 4.0 8.6 / 3.1 7.2) in saveDHCPConfig via the interface POST parameter. RaspAP 3.6.1 (released December 20, 2026) fixes this issue via PR #2283 alongside an AJAX PATH_INFO authentication bypass fix.",
+      "action": "Update RaspAP (raspap-webgui) to 3.6.1 or later.",
+      "steps": [
+        "Upgrade raspap-webgui to version 3.6.1 or later.",
+        "Restrict access to the RaspAP web management interface to trusted local networks."
+      ],
+      "gaps": "No active exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155655"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155655",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-155655"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155655",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-155655"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-155655",
+          "probability": 0.02684,
+          "score_date": "2026-12-20",
+          "source_ids": [
+            "first-epss-cve-2026-155655"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-155655",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155655",
+          "label": "CVE-2026-155655: RaspAP raspap-webgui OS command injection via DHCP interface name",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "raspap-release-361",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/RaspAP/raspap-webgui/releases/tag/3.6.1",
+          "label": "RaspAP raspap-webgui v3.6.1 release notes (includes PR #2283 fix)",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "first-epss-cve-2026-155655",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-155655",
+          "label": "FIRST EPSS score for CVE-2026-155655",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robusta-runner-155660",
+      "product": "Robusta (Kubernetes Runner)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-155660 (CVSS 3.1 8.8 / 4.0 8.7) allows network-adjacent attackers or compromised Kubernetes pods to invoke Robusta playbook actions without authentication via POST /api/trigger.",
+      "cves": [
+        "CVE-2026-155660"
+      ],
+      "affected": "Robusta versions before 0.55.0.",
+      "fixes": [
+        {
+          "component": "Robusta runner",
+          "version": "0.55.0",
+          "platform": "Kubernetes",
+          "branch": null,
+          "cves": [
+            "CVE-2026-155660"
+          ],
+          "source_ids": [
+            "robusta-release-0550",
+            "cve-2026-155660"
+          ]
+        }
+      ],
+      "summary": "Robusta versions before 0.55.0 contain a missing authentication vulnerability (CVE-2026-155660 / GHSA-69rv-pvw8-m2q8, CVSS 3.1 8.8 / 4.0 8.7) on the runner's POST /api/trigger endpoint, allowing any network-adjacent attacker such as a compromised pod to invoke playbook actions. Robusta fixed this in version 0.55.0.",
+      "action": "Upgrade Robusta to 0.55.0 or later and enforce Kubernetes NetworkPolicies restricting access to the runner service.",
+      "steps": [
+        "Upgrade Robusta runner deployments to version 0.55.0 or later.",
+        "Apply Kubernetes NetworkPolicies so only authorized cluster components can reach the runner API."
+      ],
+      "gaps": "No active exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155660"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155660",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-155660"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155660",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-155660"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-155660",
+          "probability": 0.00584,
+          "score_date": "2026-12-20",
+          "source_ids": [
+            "first-epss-cve-2026-155660"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-155660",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155660",
+          "label": "CVE-2026-155660: Robusta missing authentication via runner POST /api/trigger",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "robusta-release-0550",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/robusta-dev/robusta/releases/tag/0.55.0",
+          "label": "Robusta v0.55.0 release notes (security fixes for runner)",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "first-epss-cve-2026-155660",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-155660",
+          "label": "FIRST EPSS score for CVE-2026-155660",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-elementor-xss-112220",
+      "product": "Elementor Website Builder (WordPress)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-112220 (CVSS 3.1 7.5) is an unauthenticated stored XSS via comment lightbox links in Elementor before 4.4.1, affecting a widely deployed WordPress plugin.",
+      "cves": [
+        "CVE-2026-112220"
+      ],
+      "affected": "Elementor WordPress plugin versions before 4.4.1.",
+      "fixes": [
+        {
+          "component": "Elementor WordPress plugin",
+          "version": "4.4.1",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-112220"
+          ],
+          "source_ids": [
+            "cve-2026-112220"
+          ]
+        }
+      ],
+      "summary": "The Elementor WordPress plugin before 4.4.1 does not properly sanitize attacker-controlled data inside a crafted lightbox action link submitted via public comments, enabling unauthenticated stored XSS (CVE-2026-112220, CVSS 7.5). The issue is fixed in 4.4.1 (latest WordPress.org release is 4.4.3).",
+      "action": "Update the Elementor WordPress plugin to 4.4.1 or later (latest is 4.4.3).",
+      "steps": [
+        "Update Elementor on all WordPress sites to version 4.4.1 or later (4.4.3 is current)."
+      ],
+      "gaps": "No active exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-112220"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-112220",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "WPScan",
+          "source_ids": [
+            "cve-2026-112220"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-112220",
+          "probability": 0.00235,
+          "score_date": "2026-12-20",
+          "source_ids": [
+            "first-epss-cve-2026-112220"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-112220",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-112220",
+          "label": "CVE-2026-112220: Elementor < 4.4.1 unauthenticated stored XSS via lightbox action link in comments",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "first-epss-cve-2026-112220",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-112220",
+          "label": "FIRST EPSS score for CVE-2026-112220",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netlify-gotrue-155626",
+      "product": "Netlify GoTrue",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-155626 (CVSS 4.0 8.6 / 3.1 8.1) allows unauthenticated account pre-hijacking in GoTrue through 1.0.1 when users sign in via external OAuth/SAML providers, with no patched release listed.",
+      "cves": [
+        "CVE-2026-155626"
+      ],
+      "affected": "Netlify GoTrue versions through 1.0.1.",
+      "fixes": [],
+      "summary": "Netlify GoTrue through 1.0.1 contains an account pre-hijacking vulnerability (CVE-2026-155626, CVSS 4.0 8.6 / 3.1 8.1) in internalExternalProviderCallback: when a victim signs in via an external OAuth/SAML provider, GoTrue confirms a pre-created unconfirmed account without clearing the attacker-set encrypted_password, allowing the attacker to retain password access. No fixed version is listed.",
+      "action": "Audit self-hosted Netlify GoTrue deployments for unconfirmed pre-created accounts, disable password login where external SSO is authoritative, or migrate to a maintained fork that clears passwords on external provider confirmation.",
+      "steps": [
+        "Review GoTrue deployments using external OAuth/SAML providers alongside email/password signup.",
+        "Disable unverified password signups or clear existing password hashes upon external provider linking until a fix is applied."
+      ],
+      "gaps": "No upstream fix is listed; active exploitation is unknown.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155626"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155626",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-155626"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155626",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-155626"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-155626",
+          "probability": 0.00388,
+          "score_date": "2026-12-20",
+          "source_ids": [
+            "first-epss-cve-2026-155626"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-155626",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155626",
+          "label": "CVE-2026-155626: GoTrue through 1.0.1 account pre-hijacking via external provider login",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "first-epss-cve-2026-155626",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-155626",
+          "label": "FIRST EPSS score for CVE-2026-155626",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-contextforge-mcp-gateway-156321",
+      "product": "IBM ContextForge MCP Gateway (mcp-context-forge)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-156321 (published Dec 20) allows team-scoped API tokens to modify, disable, or delete other teams' A2A agents in IBM mcp-context-forge before 1.1.3.",
+      "cves": [
+        "CVE-2026-156321"
+      ],
+      "affected": "IBM mcp-context-forge versions before 1.1.3.",
+      "fixes": [
+        {
+          "component": "IBM mcp-context-forge",
+          "version": "1.1.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156321"
+          ],
+          "source_ids": [
+            "cve-2026-156321"
+          ]
+        }
+      ],
+      "summary": "IBM mcp-context-forge before 1.1.3 contains an incorrect authorization vulnerability (CVE-2026-156321, CVSS 3.1 5.4 / 4.0 5.3) in the A2A agent update, state, and delete routes that ignores API token team scope, allowing attackers holding a team-scoped API token to modify, disable, or delete other teams' agents. Fixed in v1.1.3.",
+      "action": "Update IBM mcp-context-forge to 1.1.3 or later.",
+      "steps": [
+        "Upgrade IBM mcp-context-forge to v1.1.3 or later."
+      ],
+      "gaps": "No active exploitation is reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156321"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156321",
+          "score": 5.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156321"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156321",
+          "score": 5.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156321"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156321",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156321",
+          "label": "CVE-2026-156321: IBM mcp-context-forge before 1.1.3 incorrect authorization via A2A agent mutation routes",
+          "checked_at": "2026-12-21T00:27:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
             "exploitation"
           ]
         }
