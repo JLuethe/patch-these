@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 6:20 PM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 8:22 PM PST.
 
 ### Early signals: not yet verified
 
@@ -44,12 +44,15 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 6:20 PM PST.
 - **[Linksys Velop LN1100](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-linksys-velop-ln1100-156241) — Act soon / Mitigate:** Disable remote management on Linksys Velop LN1100, restrict administrative access to trusted local devices, and watch for a Linksys firmware update.
 - **[Apple macOS](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-apple-macos-syslogd-113929) — Act soon / Update:** Install macOS Golden Gate 27.3, macOS Tahoe 26.7.4, or macOS Sequoia 15.8.4 via System Settings &gt; Software Update.
 - **[FreeRDP](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-freerdp-tsmf-uaf-156038) — Act soon / Update:** Upgrade FreeRDP clients to version 3.34.0 or later.
+- **[Wireshark](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wireshark) — Act soon / Update:** Update Wireshark to 5.0.1 (or 4.6.11 on the 4.6 branch) before opening untrusted packet captures.
 
 ### For app and server owners
 
 - **[GitHub Actions &amp; Vercel/Netlify Preview Builds (massimotest2028 fork-PR campaign)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-github-fork-pr-ci-secret-theft-massimotest2028) — Act now / Rotate credentials:** Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18–19, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.
 - **[SonicWall SMA 1000 Series](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-sonicwall-sma-1000-152654) — Act now / Update:** Update SonicWall SMA 1000 12.4.x appliances to 12.4.3-04052 or later immediately, block external access to management (TCP 8443) and SSH (TCP 22) at the upstream firewall, and check for compromise.
 - **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-xwiki-platform-hql-injection-52472) — Act now / Update:** Upgrade XWiki Platform to 16.10.9, 17.4.2, or 17.5.0 (or newer) immediately and review REST search logs for exploitation attempts.
+- **[Quantum CatDV Server (formerly Square Box CatDV)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-quantum-catdv-server) — Act now / Update:** Upgrade Quantum CatDV Server to 10.8.1 immediately, restrict network access to the server, and audit user accounts for unauthorized administrator accounts created in December 2026.
+- **[Keycloak (upstream), Red Hat build of Keycloak and Red Hat Single Sign-On 7](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-keycloak) — Act now / Update:** Patch Keycloak immediately (upstream 26.8.3, Red Hat build of Keycloak 26.4.19, or Red Hat Single Sign-On 7 18.0.22) and review realm admin accounts, identity-provider linking settings, and authentication events for suspicious brokered logins.
 - **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-canonical-lxd-restricted-project-153047-153051-153056) — Act soon / Update:** Upgrade Canonical LXD to 4.0.18, 5.0.14, 5.21.12, or 6.10.4 (or later) immediately, especially on multi-tenant hosts using restricted projects or OVN.
 - **[ZITADEL](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-zitadel-cross-org-impersonation-155597) — Act soon / Update:** Upgrade ZITADEL deployments to version 4.20.8 or later immediately; no configuration workaround is available.
 - **[Eclipse Vert.x (vertx-auth-ldap)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-eclipse-vertx-auth-ldap-153857) — Act soon / Update:** Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.
@@ -92,6 +95,12 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 6:20 PM PST.
 - **[Temporal Server](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-temporal-server-mtls-bypass-137003) — Act soon / Update:** Upgrade Temporal Server to a patched release containing PR #13567 and restrict network access to the internal frontend HTTP port.
 - **[qcadoo MES](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-qcadoo-mes-report-console-155808) — Act soon / Update:** Upgrade qcadoo MES to version 3.2.3 or later, and disable showReportDevelopment in production deployments.
 - **[ShortPixel Image Optimizer (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-shortpixel-xss-114411) — Act soon / Update:** Update the ShortPixel Image Optimizer WordPress plugin to version 6.6.2 or later.
+- **[SonicWall Email Security](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-sonicwall-email-security) — Act soon / Update:** Upgrade SonicWall Email Security appliances and virtual machines to version 10.0.37.8833 or later.
+- **[Wireshark](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wireshark) — Act soon / Update:** Update Wireshark to 5.0.1 (or 4.6.11 on the 4.6 branch) before opening untrusted packet captures.
+- **[OpenEMR](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-openemr) — Act soon / Update:** Upgrade OpenEMR to version 8.6.0 or later and review recent administrative account modifications.
+- **[BaaRai ARTEX](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-baarai-artex) — Act soon / Update:** Upgrade BaaRai ARTEX to version 0.7.1 or later immediately.
+- **[pypdf (Python PDF library)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-pypdf) — Act soon / Update:** Update pypdf to a release containing PR #4676 as soon as available, and enforce per-worker memory limits on services that parse untrusted PDFs.
+- **[Kirby CMS](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-kirby-cms) — Act soon / Update:** Update Kirby CMS to version 4.9.6 (4.x branch) or 5.6.0 (5.x branch).
 
 <!-- END GENERATED EDITION -->
 

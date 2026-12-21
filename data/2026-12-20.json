@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-20",
   "coverage_end": "2026-12-20",
   "published_at": "2026-12-20T08:22:53Z",
-  "updated_at": "2026-12-21T02:20:02Z",
+  "updated_at": "2026-12-21T04:22:52Z",
   "corrections": [
     {
       "at": "2026-12-20T08:22:53Z",
@@ -138,6 +138,21 @@
         "qcadoo-mes-report-console-155808",
         "wp-shortpixel-xss-114411"
       ]
+    },
+    {
+      "at": "2026-12-21T04:22:52Z",
+      "summary": "8 PM social scan: added 1 verified Act now item (Quantum CatDV Server CVE-2026-156441 CVSS 9.1 unauthenticated admin account creation and CVE-2026-156442 CVSS 7.7, both confirmed exploited in the wild in Dec 2026, fixed in 10.8.1), 1 early-signal Act now item (Keycloak CVE-2026-127227 CVSS 9.6 auth bypass with new suspected in-the-wild exploitation reported by BleepingComputer and public PoC, fixed in 26.8.3 / RH 26.4.19 / RH SSO 7 18.0.22), 6 verified Act soon items (SonicWall Email Security SNWLID-2026-0023 CVE-2026-149392/149391/149393 fixed in 10.0.37.8833; Wireshark 5.0.1/4.6.11 fixing 17 flaws incl. CVE-2026-152831 RCE and CVE-2026-153957 NTLM leak; OpenEMR CVE-2026-148869 CVSS 8.8 fixed in 8.6.0; BaaRai ARTEX CVE-2026-151911 CVSS 9.6 fixed in 0.7.1; pypdf CVE-2026-156183 CVSS 8.7; Kirby CMS CVE-2026-156186 fixed in 4.9.6/5.6.0), and updated Linksys Velop LN1100 (linksys-velop-ln1100-156241) to add CVE-2026-156256 (CVSS 10.0 BLE OS command injection) and CVE-2026-156255 (CVSS 9.4 path traversal).",
+      "item_ids": [
+        "linksys-velop-ln1100-156241",
+        "quantum-catdv-server",
+        "keycloak",
+        "sonicwall-email-security",
+        "wireshark",
+        "openemr",
+        "baarai-artex",
+        "pypdf",
+        "kirby-cms"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -155,14 +170,14 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unknown",
-      "priority_reason": "Actively exploited in the wild on December 18\u201319, 2026: GitHub account massimotest2028 opened 20 fork PRs across 11 open-source repositories (including Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi) to exfiltrate CI and preview-build secrets.",
+      "priority_reason": "Actively exploited in the wild on December 18–19, 2026: GitHub account massimotest2028 opened 20 fork PRs across 11 open-source repositories (including Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi) to exfiltrate CI and preview-build secrets.",
       "cves": [],
-      "affected": "Open-source repositories running unapproved fork pull-request code in secret-bearing GitHub Actions workflow_run / pull_request_target jobs or Vercel/Netlify preview builds (specifically observed targeting Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi on Dec 18\u201319, 2026).",
+      "affected": "Open-source repositories running unapproved fork pull-request code in secret-bearing GitHub Actions workflow_run / pull_request_target jobs or Vercel/Netlify preview builds (specifically observed targeting Gemini CLI, Genesis, Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, and Strapi on Dec 18–19, 2026).",
       "fixes": [],
       "summary": "Between December 18 and 19, 2026, GitHub account massimotest2028 opened 20 pull requests across 11 open-source projects, modifying build commands executed in secret-bearing GitHub Actions workflow_run jobs (Gemini CLI, Genesis) and Vercel/Netlify preview builds (Supabase, tRPC, MUI, Chakra UI, Excalidraw, nodejs.org, Strapi). The modified commands encrypted environment variables and exfiltrated them via public Actions artifacts or ntfy.sh; SafeDep and StepSecurity confirmed GEMINI_API_KEY was captured in an encrypted public artifact and seven preview builds uploaded their build environments.",
-      "action": "Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18\u201319, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.",
+      "action": "Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18–19, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.",
       "steps": [
-        "Audit repository PR history and CI/preview build logs from December 18\u201319 for activity by massimotest2028 or outbound requests to ntfy.sh.",
+        "Audit repository PR history and CI/preview build logs from December 18–19 for activity by massimotest2028 or outbound requests to ntfy.sh.",
         "Rotate every environment variable, API key (including GEMINI_API_KEY and repository tokens), Vercel/Netlify token, and cloud role accessible to affected jobs, and delete exposed public Actions artifacts.",
         "Enable fork build approval controls (such as Vercel Git Fork Protection) and never execute untrusted fork PR code or configuration files in workflow_run or pull_request_target jobs that have access to secrets."
       ],
@@ -409,7 +424,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical CVSS 9.6 privilege escalation in ZITADEL 4.15.2\u20134.20.7 (CVE-2026-155597) allows organization administrators to impersonate users in other organizations via Service User ID collision with no configuration workaround; fixed in 4.20.8.",
+      "priority_reason": "Critical CVSS 9.6 privilege escalation in ZITADEL 4.15.2–4.20.7 (CVE-2026-155597) allows organization administrators to impersonate users in other organizations via Service User ID collision with no configuration workaround; fixed in 4.20.8.",
       "cves": [
         "CVE-2026-155597"
       ],
@@ -527,7 +542,7 @@
           ]
         }
       ],
-      "summary": "In Eclipse Vert.x 4.0.0\u20134.5.37 and 5.0.0\u20135.2.4, LdapAuthentication.authenticate in vertx-auth-ldap does not reject empty passwords before binding to the LDAP server, allowing unauthenticated login bypass against LDAP directories that permit unauthenticated binds.",
+      "summary": "In Eclipse Vert.x 4.0.0–4.5.37 and 5.0.0–5.2.4, LdapAuthentication.authenticate in vertx-auth-ldap does not reject empty passwords before binding to the LDAP server, allowing unauthenticated login bypass against LDAP directories that permit unauthenticated binds.",
       "action": "Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.",
       "steps": [
         "Update io.vertx:vertx-auth-ldap dependencies to 4.5.38 or 5.2.5 and redeploy affected Java services.",
@@ -2337,7 +2352,7 @@
         "Audit OpenShift clusters for installed Kernel Module Management Operator instances and review who holds RBAC permissions on BootModuleConfig and Module resources.",
         "Remove tenant-level create/update permissions for BootModuleConfig and Module CRs and follow Red Hat KB 7151436 / RHSB-2026-022 for operator updates and hardening."
       ],
-      "gaps": "No in-the-wild exploitation is reported; the CVE record does not list a single fixed operator version string\u2014consult Red Hat KB 7151436 for channel-specific errata.",
+      "gaps": "No in-the-wild exploitation is reported; the CVE record does not list a single fixed operator version string—consult Red Hat KB 7151436 for channel-specific errata.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -2639,7 +2654,7 @@
       "summary": "Sonatype Nexus Repository 3 (3.91.0 through versions before 3.98.0) fails to enforce the 'Allow Anonymous Docker Pulls' setting on Docker proxy repositories configured with path-based routing (CVE-2026-150117, CVSS 4.0 8.2). When global anonymous access is enabled and the anonymous user has repository read permission, unauthenticated clients can still pull Docker images despite the repository setting being turned off.",
       "action": "Upgrade Sonatype Nexus Repository 3 to 3.98.0 or later, and review anonymous read permissions on Docker proxy repositories.",
       "steps": [
-        "Upgrade Nexus Repository 3 instances running 3.91.0\u20133.97.x to 3.98.0 or newer.",
+        "Upgrade Nexus Repository 3 instances running 3.91.0–3.97.x to 3.98.0 or newer.",
         "Until upgraded, remove anonymous read permissions from sensitive path-based Docker proxy repositories or disable global anonymous access."
       ],
       "gaps": "No in-the-wild exploitation is reported in the advisory.",
@@ -3064,7 +3079,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity improper access control in IBM ContextForge MCP Gateway v1.0.0\u2013v1.1.1 (CVE-2026-127068, CVSS 3.1 8.5) allows an authenticated user to inject elicitation requests into another user's session under their identity; fixed in v1.1.2.",
+      "priority_reason": "High-severity improper access control in IBM ContextForge MCP Gateway v1.0.0–v1.1.1 (CVE-2026-127068, CVSS 3.1 8.5) allows an authenticated user to inject elicitation requests into another user's session under their identity; fixed in v1.1.2.",
       "cves": [
         "CVE-2026-127068"
       ],
@@ -3087,7 +3102,7 @@
       "summary": "IBM ContextForge MCP Gateway v1.0.0 through v1.1.1 fails to verify session ownership on its elicitation creation endpoint (CVE-2026-127068, CVSS 3.1 8.5 High). Any authenticated user can queue elicitation messages into other users' sessions and trigger requests under another session's authenticated identity. IBM fixed the issue in v1.1.2.",
       "action": "Upgrade IBM ContextForge MCP Gateway to v1.1.2 immediately, or set MCPGATEWAY_ELICITATION_ENABLED=false as a temporary workaround.",
       "steps": [
-        "Upgrade IBM ContextForge MCP Gateway deployments from v1.0.0\u2013v1.1.1 to v1.1.2 or later.",
+        "Upgrade IBM ContextForge MCP Gateway deployments from v1.0.0–v1.1.1 to v1.1.2 or later.",
         "If immediate upgrade is not possible, disable elicitation by setting MCPGATEWAY_ELICITATION_ENABLED=false in the gateway environment."
       ],
       "gaps": "No in-the-wild exploitation is reported in IBM's bulletin.",
@@ -3501,21 +3516,21 @@
     },
     {
       "id": "wp-pvr-media-reviews-rce-128900",
-      "product": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews (WordPress plugin)",
+      "product": "Photo & Video Reviews for WooCommerce — PVR Media Reviews (WordPress plugin)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
       "verification": "verified",
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Unauthenticated arbitrary file upload RCE in Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews before 1.3.8 (CVE-2026-128900) lets attackers upload PHP files via product reviews; fixed in 1.3.8.",
+      "priority_reason": "Unauthenticated arbitrary file upload RCE in Photo & Video Reviews for WooCommerce — PVR Media Reviews before 1.3.8 (CVE-2026-128900) lets attackers upload PHP files via product reviews; fixed in 1.3.8.",
       "cves": [
         "CVE-2026-128900"
       ],
-      "affected": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews WordPress plugin versions before 1.3.8.",
+      "affected": "Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin versions before 1.3.8.",
       "fixes": [
         {
-          "component": "Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews",
+          "component": "Photo & Video Reviews for WooCommerce — PVR Media Reviews",
           "version": "1.3.8",
           "platform": "WordPress",
           "branch": "1.3.x",
@@ -3528,10 +3543,10 @@
           ]
         }
       ],
-      "summary": "The Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews WordPress plugin before 1.3.8 fails to properly validate file types uploaded with product reviews (CVE-2026-128900, published December 20, 2026 by WPScan CNA). Unauthenticated users can upload arbitrary files, including PHP scripts, to achieve remote code execution.",
-      "action": "Update Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews to version 1.3.8 or later and inspect upload directories for unexpected PHP files.",
+      "summary": "The Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin before 1.3.8 fails to properly validate file types uploaded with product reviews (CVE-2026-128900, published December 20, 2026 by WPScan CNA). Unauthenticated users can upload arbitrary files, including PHP scripts, to achieve remote code execution.",
+      "action": "Update Photo & Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or later and inspect upload directories for unexpected PHP files.",
       "steps": [
-        "Upgrade Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews to version 1.3.8 or newer.",
+        "Upgrade Photo & Video Reviews for WooCommerce — PVR Media Reviews to version 1.3.8 or newer.",
         "Inspect wp-content/uploads for unauthorized PHP files."
       ],
       "gaps": "No in-the-wild exploitation is reported in the CVE record.",
@@ -3654,7 +3669,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity missing authentication vulnerability in ComfyUI-Manager 2.48.1\u20133.43.1 and 4.0\u20134.4.1 (CVE-2026-156189 / GHSA-9jhg-2m86-wg34, CVSS 4.0 8.7 / 3.1 7.5) exposes saved Matrix passwords and YouML API tokens via unauthenticated GET routes on network-reachable ComfyUI servers; fixed in 3.43.2 and 4.4.2.",
+      "priority_reason": "High-severity missing authentication vulnerability in ComfyUI-Manager 2.48.1–3.43.1 and 4.0–4.4.1 (CVE-2026-156189 / GHSA-9jhg-2m86-wg34, CVSS 4.0 8.7 / 3.1 7.5) exposes saved Matrix passwords and YouML API tokens via unauthenticated GET routes on network-reachable ComfyUI servers; fixed in 3.43.2 and 4.4.2.",
       "cves": [
         "CVE-2026-156189"
       ],
@@ -4068,7 +4083,7 @@
       "summary": "Portkey AI Gateway versions 1.8.3 through 1.15.2 leave the /log/stream server-sent events route unauthenticated in default mode. Any caller able to reach the gateway port can stream live proxied traffic, including upstream LLM provider API keys, Authorization headers, prompts, and model responses. A fix was merged to main in commit 669825cbe89ee51569918b8f78a9db486fd69dd4, though v1.15.2 remains the latest tagged GitHub release.",
       "action": "Restrict network access to the Portkey AI Gateway port and /log/stream immediately, build from main with commit 669825cbe89ee51569918b8f78a9db486fd69dd4, and rotate any LLM provider API keys if the gateway port was exposed.",
       "steps": [
-        "Check whether Portkey AI Gateway 1.8.3\u20131.15.2 is reachable from untrusted networks and block /log/stream at the reverse proxy or firewall.",
+        "Check whether Portkey AI Gateway 1.8.3–1.15.2 is reachable from untrusted networks and block /log/stream at the reverse proxy or firewall.",
         "Deploy a build containing commit 669825cbe89ee51569918b8f78a9db486fd69dd4 (PR #1657) or wait for the next tagged release beyond v1.15.2.",
         "Rotate upstream LLM provider API keys and tokens if the gateway port was exposed to untrusted networks."
       ],
@@ -4153,7 +4168,7 @@
       "priority": "act_soon",
       "action_type": "investigate",
       "fix_status": "unknown",
-      "priority_reason": "Independent package diff by mySites.guru on Dec 20, 2026 revealed that Phoca Download 6.1.9 silently fixed three access-control flaws\u2014including unauthenticated listing of all published files in hidden/members-only categories\u2014with no CVE, no changelog details, and no fix for Joomla 3, 4, or 5.",
+      "priority_reason": "Independent package diff by mySites.guru on Dec 20, 2026 revealed that Phoca Download 6.1.9 silently fixed three access-control flaws—including unauthenticated listing of all published files in hidden/members-only categories—with no CVE, no changelog details, and no fix for Joomla 3, 4, or 5.",
       "cves": [],
       "affected": "Phoca Download for Joomla versions below 6.1.9 (including Joomla 3, 4, and 5 branches, which have no fixed release).",
       "fixes": [],
@@ -4698,14 +4713,16 @@
       "priority": "act_soon",
       "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "CVE-2026-156241 and CVE-2026-156254 (both CVSS 4.0 9.4) are remote OS command injection flaws in Linksys Velop LN1100 JNAP components on firmware 1.0.9.216616 with public exploits noted and no vendor fix listed.",
+      "priority_reason": "Four critical VulDB CNA CVEs on Linksys Velop LN1100 with public exploits noted and no vendor fix listed, led by CVE-2026-156256 (CVSS 10.0 unauthenticated OS command injection in BLE btsetup provisioning) and CVE-2026-156255 (CVSS 4.0 9.4 / 3.1 9.9 path traversal in container.cgi), alongside CVE-2026-156241 and CVE-2026-156254 (both CVSS 9.4 JNAP OS command injection).",
       "cves": [
         "CVE-2026-156241",
-        "CVE-2026-156254"
+        "CVE-2026-156254",
+        "CVE-2026-156256",
+        "CVE-2026-156255"
       ],
-      "affected": "Linksys Velop LN1100 firmware version 1.0.9.216616.",
+      "affected": "Linksys Velop LN1100 firmware versions 1.0.1.213146, 1.0.8.216033, and 1.0.9.216616.",
       "fixes": [],
-      "summary": "Two remote OS command injection vulnerabilities affect Linksys Velop LN1100 firmware 1.0.9.216616: CVE-2026-156241 (CVSS 4.0 9.4 / 3.1 9.1) in the JNAP Action Handler (BTRequestGetSmartConnectStatus) and CVE-2026-156254 (CVSS 4.0 9.4, high privileges required) in JNAP Diagnostics (ExecSysCommand). Public exploits are noted for both and no fixed firmware version is listed.",
+      "summary": "Four critical vulnerabilities affect Linksys Velop LN1100 routers with public exploits noted and no vendor patch listed: CVE-2026-156256 (CVSS 10.0) unauthenticated OS command injection in the BLE btsetup Provisioning GATT Service (/usr/bin/btsetup) on 1.0.1.213146, 1.0.8.216033, and 1.0.9.216616; CVE-2026-156255 (CVSS 4.0 9.4 / 3.1 9.9) path traversal in /cgi-bin/container.cgi?CMD=install on 1.0.9.216616; CVE-2026-156241 (CVSS 4.0 9.4 / 3.1 9.1) OS command injection in JNAP Action Handler on 1.0.9.216616; and CVE-2026-156254 (CVSS 4.0 9.4) OS command injection in JNAP Diagnostics on 1.0.9.216616.",
       "action": "Disable remote management on Linksys Velop LN1100, restrict administrative access to trusted local devices, and watch for a Linksys firmware update.",
       "steps": [
         "Ensure remote management is disabled and the router's JNAP interface is not exposed to the internet.",
@@ -4746,6 +4763,24 @@
           "source_ids": [
             "cve-2026-156254"
           ]
+        },
+        {
+          "cve": "CVE-2026-156256",
+          "score": 10.0,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156256"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156255",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156255"
+          ]
         }
       ],
       "epss": [],
@@ -4770,6 +4805,34 @@
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156254",
           "label": "CVE-2026-156254: Linksys Velop LN1100 JNAP Diagnostics ExecSysCommand OS command injection",
           "checked_at": "2026-12-21T02:20:02Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156256",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156256",
+          "label": "CVE-2026-156256: Linksys Velop LN1100 BLE btsetup OS command injection (CVSS 10.0)",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156255",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156255",
+          "label": "CVE-2026-156255: Linksys Velop LN1100 container.cgi path traversal (CVSS 9.4)",
+          "checked_at": "2026-12-21T04:22:52Z",
           "supports": [
             "summary",
             "affected",
@@ -5935,7 +5998,7 @@
       "cves": [
         "CVE-2026-137003"
       ],
-      "affected": "Temporal Server 1.29.0\u20131.29.7, 1.30.0\u20131.30.10, 1.31.0\u20131.31.7, and 1.32.0\u20131.32.4.",
+      "affected": "Temporal Server 1.29.0–1.29.7, 1.30.0–1.30.10, 1.31.0–1.31.7, and 1.32.0–1.32.4.",
       "fixes": [
         {
           "version": "Patched releases via Temporal PR #13567 (commit 20a637ed)",
@@ -6169,6 +6232,743 @@
             "summary",
             "affected",
             "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantum-catdv-server",
+      "product": "Quantum CatDV Server (formerly Square Box CatDV)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Actively exploited in the wild in December 2026 per MITRE CVE records: CVE-2026-156441 (CVSS 3.1 9.1) lets an unauthenticated remote attacker create an administrator account, and CVE-2026-156442 (CVSS 3.1 7.7) allows authenticated confidentiality/integrity degradation. Fixed in CatDV Server 10.8.1.",
+      "cves": [
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "affected": "Quantum CatDV Server versions before 10.8.1.",
+      "fixes": [
+        {
+          "component": "Quantum CatDV Server",
+          "version": "10.8.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156441",
+            "CVE-2026-156442"
+          ],
+          "source_ids": [
+            "cve-2026-156441",
+            "cve-2026-156442",
+            "quantum-catdv-downloads"
+          ]
+        }
+      ],
+      "summary": "Two vulnerabilities in Quantum CatDV Server before 10.8.1 are confirmed as exploited in the wild in December 2026: CVE-2026-156441 (CVSS 3.1 9.1 Critical) allows an unauthenticated remote attacker to create user accounts (including administrator accounts) and gain authenticated access, and CVE-2026-156442 (CVSS 3.1 7.7 High) allows authenticated users to degrade confidentiality and integrity over the network. Both are resolved in CatDV Server 10.8.1.",
+      "action": "Upgrade Quantum CatDV Server to 10.8.1 immediately, restrict network access to the server, and audit user accounts for unauthorized administrator accounts created in December 2026.",
+      "steps": [
+        "Upgrade all Quantum CatDV Server instances to version 10.8.1 or later from Quantum's CatDV downloads portal.",
+        "Audit CatDV Server user and administrator accounts and authentication logs for unauthorized accounts created prior to patching.",
+        "Restrict CatDV Server web and API ports so they are not exposed to untrusted networks."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cve-2026-156441",
+          "cve-2026-156442"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156441",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156441",
+          "label": "CVE-2026-156441: Quantum CatDV Server < 10.8.1 unauthenticated account creation (exploited in the wild)",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156442",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156442",
+          "label": "CVE-2026-156442: Quantum CatDV Server < 10.8.1 authenticated confidentiality/integrity flaw (exploited in the wild)",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "quantum-catdv-downloads",
+          "kind": "vendor_advisory",
+          "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/",
+          "label": "Quantum CatDV Downloads and Firmware",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ],
+      "kev": [],
+      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156441",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156441"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156442",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156442"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keycloak",
+      "product": "Keycloak (upstream), Red Hat build of Keycloak and Red Hat Single Sign-On 7",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "BleepingComputer reported on December 20, 2026 that incident responders are investigating cyberattacks where CVE-2026-127227 (CVSS 3.1 9.6 authentication bypass in identity provider brokering) is suspected as initial access, and a public PoC exploit is now available. Fixes are out.",
+      "cves": [
+        "CVE-2026-127227"
+      ],
+      "affected": "Keycloak deployments using external identity provider brokering: upstream Keycloak before 26.8.3, Red Hat build of Keycloak before 26.4.19, and Red Hat Single Sign-On 7 before 18.0.22.",
+      "fixes": [
+        {
+          "component": "Keycloak",
+          "version": "26.8.3",
+          "platform": null,
+          "branch": "26.8",
+          "cves": [
+            "CVE-2026-127227"
+          ],
+          "source_ids": [
+            "nvd-cve-2026-127227"
+          ]
+        },
+        {
+          "component": "Red Hat build of Keycloak",
+          "version": "26.4.19",
+          "platform": null,
+          "branch": "26.4",
+          "cves": [
+            "CVE-2026-127227"
+          ],
+          "source_ids": [
+            "nvd-cve-2026-127227"
+          ]
+        },
+        {
+          "component": "Red Hat Single Sign-On 7",
+          "version": "18.0.22",
+          "platform": null,
+          "branch": "7",
+          "cves": [
+            "CVE-2026-127227"
+          ],
+          "source_ids": [
+            "nvd-cve-2026-127227"
+          ]
+        }
+      ],
+      "summary": "Previously covered on December 15 without known exploitation, Keycloak authentication bypass CVE-2026-127227 (CVSS 3.1 9.6 Critical) now has a public proof-of-concept exploit and suspected in-the-wild exploitation: BleepingComputer reported on December 20, 2026 that incident responders are investigating intrusions where the flaw is suspected to have provided initial access, though Keycloak logging limitations have hindered conclusive attribution. The flaw allows an attacker with a valid account at an external identity provider accepted by Keycloak to take over local accounts, including realm administrators, without the victim's password or MFA.",
+      "action": "Patch Keycloak immediately (upstream 26.8.3, Red Hat build of Keycloak 26.4.19, or Red Hat Single Sign-On 7 18.0.22) and review realm admin accounts, identity-provider linking settings, and authentication events for suspicious brokered logins.",
+      "steps": [
+        "Upgrade upstream Keycloak to 26.8.3 or later, Red Hat build of Keycloak to 26.4.19 or later, or Red Hat Single Sign-On 7 to 18.0.22 or later.",
+        "Audit realms using external or social identity provider brokering for unexpected account links, role changes, or admin sessions.",
+        "Increase Keycloak authentication event logging verbosity where feasible to improve visibility into brokered sign-ins."
+      ],
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "bleepingcomputer-keycloak-127227"
+        ]
+      },
+      "sources": [
+        {
+          "id": "bleepingcomputer-keycloak-127227",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+          "label": "BleepingComputer: Critical Keycloak flaw reportedly exploited to hijack accounts",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-127227",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127227",
+          "label": "NVD record for CVE-2026-127227 (Keycloak authentication bypass)",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ],
+      "kev": [],
+      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-127227",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-127227"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sonicwall-email-security",
+      "product": "SonicWall Email Security",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two unauthenticated Missing Authentication flaws (CVE-2026-149392 and CVE-2026-149391, both CVSS 7.5) in the SonicWall Email Security Capture ATP console allow remote attackers to alter malware sample verdicts or read sensitive reports, with no workaround available. Fixed in 10.0.37.8833.",
+      "cves": [
+        "CVE-2026-149392",
+        "CVE-2026-149391",
+        "CVE-2026-149393"
+      ],
+      "affected": "SonicWall Email Security (ES Appliance 5000, 5050, 7000, 7050, 9000, VMware, and Hyper-V) versions 10.0.36.8557 and earlier.",
+      "fixes": [
+        {
+          "component": "SonicWall Email Security",
+          "version": "10.0.37.8833",
+          "platform": null,
+          "branch": "10.0",
+          "cves": [
+            "CVE-2026-149392",
+            "CVE-2026-149391",
+            "CVE-2026-149393"
+          ],
+          "source_ids": [
+            "sonicwall-snwlid-2026-0023"
+          ]
+        }
+      ],
+      "summary": "SonicWall advisory SNWLID-2026-0023 addresses three unauthenticated flaws in the Email Security Capture ATP console: CVE-2026-149392 (CVSS 7.5) allows a remote unauthenticated attacker to modify Capture ATP sample verdicts, CVE-2026-149391 (CVSS 7.5) allows unauthenticated access to sensitive Capture ATP report data, and CVE-2026-149393 (CVSS 5.3) discloses component version and backend error details. SonicWall reports no workaround and no evidence of in-the-wild exploitation; all three are fixed in 10.0.37.8833.",
+      "action": "Upgrade SonicWall Email Security appliances and virtual machines to version 10.0.37.8833 or later.",
+      "steps": [
+        "Check the running version on SonicWall Email Security hardware appliances (5000/5050/7000/7050/9000) and VMware/Hyper-V instances.",
+        "Upgrade to SonicWall Email Security 10.0.37.8833 or higher.",
+        "Ensure management and Capture ATP console interfaces are restricted to trusted administrative networks."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "sonicwall-snwlid-2026-0023"
+        ]
+      },
+      "sources": [
+        {
+          "id": "sonicwall-snwlid-2026-0023",
+          "kind": "vendor_advisory",
+          "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0023",
+          "label": "SonicWall PSIRT Advisory SNWLID-2026-0023",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ],
+      "kev": [],
+      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149392",
+          "score": 7.5,
+          "version": "3.0",
+          "authority": "CNA",
+          "source_ids": [
+            "sonicwall-snwlid-2026-0023"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149391",
+          "score": 7.5,
+          "version": "3.0",
+          "authority": "CNA",
+          "source_ids": [
+            "sonicwall-snwlid-2026-0023"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149393",
+          "score": 5.3,
+          "version": "3.0",
+          "authority": "CNA",
+          "source_ids": [
+            "sonicwall-snwlid-2026-0023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wireshark",
+      "product": "Wireshark",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Wireshark 5.0.1 and 4.6.11 fix 17 security vulnerabilities, including code execution in the Export Objects Preview feature (CVE-2026-152831) and Windows NTLM credential leakage in the Capture File Properties dialog (CVE-2026-153957).",
+      "cves": [
+        "CVE-2026-152831",
+        "CVE-2026-153957"
+      ],
+      "affected": "Wireshark 5.0.0 and 4.6.x versions before 4.6.11.",
+      "fixes": [
+        {
+          "component": "Wireshark",
+          "version": "5.0.1",
+          "platform": null,
+          "branch": "5.0",
+          "cves": [
+            "CVE-2026-152831",
+            "CVE-2026-153957"
+          ],
+          "source_ids": [
+            "wireshark-501-relnotes"
+          ]
+        },
+        {
+          "component": "Wireshark",
+          "version": "4.6.11",
+          "platform": null,
+          "branch": "4.6",
+          "cves": [
+            "CVE-2026-152831",
+            "CVE-2026-153957"
+          ],
+          "source_ids": [
+            "wireshark-20261216-news"
+          ]
+        }
+      ],
+      "summary": "Wireshark 5.0.1 and 4.6.11 patch 17 security vulnerabilities (wnpa-sec-2026-150 through wnpa-sec-2026-166), highlighted by CVE-2026-152831 (code execution via the Export Objects dialog Preview feature) and CVE-2026-153957 (Windows NTLM credential leak via the Capture File Properties dialog), along with 15 protocol dissector and parser crashes, hangs, and memory exhaustion bugs.",
+      "action": "Update Wireshark to 5.0.1 (or 4.6.11 on the 4.6 branch) before opening untrusted packet captures.",
+      "steps": [
+        "Upgrade Wireshark installations on Windows, macOS, and Linux to 5.0.1 or 4.6.11.",
+        "Avoid using Export Objects Preview or opening untrusted capture files on unpatched versions."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "wireshark-501-relnotes"
+        ]
+      },
+      "sources": [
+        {
+          "id": "wireshark-501-relnotes",
+          "kind": "vendor_advisory",
+          "url": "https://www.wireshark.org/docs/relnotes/wireshark-5.0.1.html",
+          "label": "Wireshark 5.0.1 Release Notes",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wireshark-20261216-news",
+          "kind": "vendor_advisory",
+          "url": "https://www.wireshark.org/news/20261216.html",
+          "label": "Wireshark 5.0.1 and 4.6.11 Release Announcement",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ],
+      "kev": [],
+      "epss": [],
+      "cvss": []
+    },
+    {
+      "id": "openemr",
+      "product": "OpenEMR",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-148869 (CVSS 3.1 8.8 / 4.0 8.7 High) allows restricted OpenEMR administrators with only user-management ACL to modify higher-privileged accounts. Fixed in OpenEMR 8.6.0.",
+      "cves": [
+        "CVE-2026-148869"
+      ],
+      "affected": "OpenEMR versions before 8.6.0.",
+      "fixes": [
+        {
+          "component": "OpenEMR",
+          "version": "8.6.0",
+          "platform": null,
+          "branch": "8.6",
+          "cves": [
+            "CVE-2026-148869"
+          ],
+          "source_ids": [
+            "cve-2026-148869",
+            "openemr-ghsa-5vhx"
+          ]
+        }
+      ],
+      "summary": "OpenEMR before 8.6.0 contains a missing authorization vulnerability (CVE-2026-148869, CVSS 3.1 8.8 High) in usergroup_admin.php that lets restricted administrators holding only the admin/users ACL modify higher-privileged non-superuser accounts via crafted POST requests. Fixed in OpenEMR 8.6.0.",
+      "action": "Upgrade OpenEMR to version 8.6.0 or later and review recent administrative account modifications.",
+      "steps": [
+        "Upgrade OpenEMR deployments to version 8.6.0 or later.",
+        "Review user-management audit logs for unexpected password resets or role changes on clinician and elevated accounts."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-148869"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cve-2026-148869",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-148869",
+          "label": "CVE-2026-148869: OpenEMR < 8.6.0 missing authorization in usergroup_admin.php",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "openemr-ghsa-5vhx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openemr/openemr/security/advisories/GHSA-5vhx-xhw4-2wqm",
+          "label": "OpenEMR Security Advisory GHSA-5vhx-xhw4-2wqm",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ],
+      "kev": [],
+      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-148869",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-148869"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baarai-artex",
+      "product": "BaaRai ARTEX",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-151911 (CVSS 3.1 9.6 / 4.0 9.4 Critical) allows malicious scanned websites to achieve remote code execution inside the BaaRai ARTEX panel container via indirect prompt injection in WebFetch. Fixed in 0.7.1.",
+      "cves": [
+        "CVE-2026-151911"
+      ],
+      "affected": "BaaRai ARTEX versions before 0.7.1.",
+      "fixes": [
+        {
+          "component": "BaaRai ARTEX",
+          "version": "0.7.1",
+          "platform": null,
+          "branch": "0.7",
+          "cves": [
+            "CVE-2026-151911"
+          ],
+          "source_ids": [
+            "cve-2026-151911",
+            "artex-ghsa-9fqx"
+          ]
+        }
+      ],
+      "summary": "BaaRai ARTEX before 0.7.1 contains an indirect prompt injection vulnerability (CVE-2026-151911, CVSS 3.1 9.6 Critical) in its WebFetch handling that allows malicious websites being scanned to execute arbitrary shell commands as uid 10001 inside the panel container. Fixed in ARTEX 0.7.1.",
+      "action": "Upgrade BaaRai ARTEX to version 0.7.1 or later immediately.",
+      "steps": [
+        "Update BaaRai ARTEX to version 0.7.1 or later.",
+        "Rotate any credentials or tokens accessible inside the ARTEX panel container if untrusted targets were scanned on older versions."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-151911"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cve-2026-151911",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151911",
+          "label": "CVE-2026-151911: BaaRai ARTEX < 0.7.1 RCE via indirect prompt injection in WebFetch",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "artex-ghsa-9fqx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9fqx-7xv3-gj58",
+          "label": "BaaRai ARTEX Security Advisory GHSA-9fqx-7xv3-gj58",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ],
+      "kev": [],
+      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151911",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-151911"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pypdf",
+      "product": "pypdf (Python PDF library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-156183 (CVSS 4.0 8.7 / 3.1 7.5 High) lets a small crafted PDF exhaust application memory via retained decoded object streams and font programs in pypdf through 7.4.2; fix merged in upstream PR #4676.",
+      "cves": [
+        "CVE-2026-156183"
+      ],
+      "affected": "pypdf versions through 7.4.2.",
+      "fixes": [
+        {
+          "component": "pypdf",
+          "version": "Upstream commit 2550097432a05e044155ddc3be1266c6b3e181a3 (PR #4676)",
+          "platform": "Python",
+          "branch": null,
+          "cves": [
+            "CVE-2026-156183"
+          ],
+          "source_ids": [
+            "cve-2026-156183",
+            "pypdf-ghsa-rvrg"
+          ]
+        }
+      ],
+      "summary": "pypdf through 7.4.2 contains an unbounded memory allocation vulnerability (CVE-2026-156183, CVSS 4.0 8.7 High) where decoded object streams, /ToUnicode CMaps, and Type1 font programs are cached in decoded_self without limits. A small crafted PDF can exhaust process memory and cause denial of service in services parsing untrusted PDFs. Fixed upstream via PR #4676.",
+      "action": "Update pypdf to a release containing PR #4676 as soon as available, and enforce per-worker memory limits on services that parse untrusted PDFs.",
+      "steps": [
+        "Identify Python services using pypdf <= 7.4.2 to parse user-supplied PDF files.",
+        "Upgrade to a patched pypdf release incorporating commit 2550097432a05e044155ddc3be1266c6b3e181a3 (PR #4676), or enforce strict memory caps on PDF parsing workers."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156183"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156183",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156183",
+          "label": "CVE-2026-156183: pypdf <= 7.4.2 memory exhaustion via retained decoded streams",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "pypdf-ghsa-rvrg",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/py-pdf/pypdf/security/advisories/GHSA-rvrg-hgq3-7xhv",
+          "label": "pypdf Security Advisory GHSA-rvrg-hgq3-7xhv",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ],
+      "kev": [],
+      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156183",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156183"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kirby-cms",
+      "product": "Kirby CMS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-156186 (CVSS 4.0 7.1 / 3.1 6.5) bypasses isListable() authorization checks in Kirby Panel files, pages, and users field resolvers, letting authenticated editors read restricted models. Fixed in 4.9.6 and 5.6.0.",
+      "cves": [
+        "CVE-2026-156186"
+      ],
+      "affected": "Kirby CMS versions before 4.9.6 and 5.x before 5.6.0.",
+      "fixes": [
+        {
+          "component": "Kirby CMS",
+          "version": "4.9.6",
+          "platform": "PHP",
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-156186"
+          ],
+          "source_ids": [
+            "cve-2026-156186",
+            "kirby-ghsa-8r9g"
+          ]
+        },
+        {
+          "component": "Kirby CMS",
+          "version": "5.6.0",
+          "platform": "PHP",
+          "branch": "5.x",
+          "cves": [
+            "CVE-2026-156186"
+          ],
+          "source_ids": [
+            "cve-2026-156186",
+            "kirby-ghsa-8r9g"
+          ]
+        }
+      ],
+      "summary": "Kirby CMS before 4.9.6 and 5.6.0 contains a missing authorization vulnerability (CVE-2026-156186, CVSS 4.0 7.1 High) in the files, pages, and users Panel field value resolvers, which omit isListable() access checks. Authenticated Panel users with update permission can reference arbitrary model IDs to access restricted records. Fixed in 4.9.6 and 5.6.0.",
+      "action": "Update Kirby CMS to version 4.9.6 (4.x branch) or 5.6.0 (5.x branch).",
+      "steps": [
+        "Check installed Kirby CMS versions across sites with multi-user Panel access.",
+        "Upgrade to Kirby 4.9.6 or 5.6.0 or later."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156186"
+        ]
+      },
+      "sources": [
+        {
+          "id": "cve-2026-156186",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156186",
+          "label": "CVE-2026-156186: Kirby CMS < 4.9.6 / 5.6.0 missing authorization in Panel field resolvers",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "kirby-ghsa-8r9g",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/getkirby/kirby/security/advisories/GHSA-8r9g-hhm3-5jfh",
+          "label": "Kirby CMS Security Advisory GHSA-8r9g-hhm3-5jfh",
+          "checked_at": "2026-12-21T04:22:52Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ],
+      "kev": [],
+      "epss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156186",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156186"
           ]
         }
       ]
