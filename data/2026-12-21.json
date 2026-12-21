@@ -1,0 +1,928 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-21",
+  "coverage_start": "2026-12-21",
+  "coverage_end": "2026-12-21",
+  "published_at": "2026-12-21T08:28:21Z",
+  "updated_at": "2026-12-21T08:28:21Z",
+  "corrections": [
+    {
+      "at": "2026-12-21T08:28:21Z",
+      "summary": "12 AM social scan: created 2026-12-21 edition with 1 verified Act now supply-chain item (malicious PyPI package lighter-points-mcp GHSA-3734-9qfw-pqxm), 8 verified Act soon items (D-Link DIR-1260 CVE-2026-156215, TOTOLINK A950RG CVE-2026-156340, rConfig Core/Pro CVE-2026-156016/156017/156018, Portabase CVE-2026-156026, Dolibarr CVE-2026-156009, Wasmtime CVE-2026-156175, TerriaJS Server CVE-2026-34583, Drupal JSON:API Resources CVE-2026-154272), and 2 pre-advisory early signals (ZLMediaKit RTMP H.264 stack overflow & path traversal silent fixes; ArcKit GHSA-f8vj-r9wv-68p7 GitHub Pages document leak).",
+      "item_ids": [
+        "lighter-points-mcp-malicious-pypi-ghsa-3734",
+        "dlink-dir-1260-156215",
+        "totolink-a950rg-156340",
+        "rconfig-core-admin-takeover-156016-156017-156018",
+        "portabase-master-key-156026",
+        "dolibarr-webdav-authz-156009",
+        "wasmtime-spectre-bulk-memory-156175",
+        "terriajs-server-ssrf-34583",
+        "drupal-jsonapi-resources-154272",
+        "zlmediakit-rtmp-h264-overflow-path-traversal",
+        "arckit-pages-doc-leak-ghsa-f8vj"
+      ]
+    }
+  ],
+  "featured_item_ids": [
+    "lighter-points-mcp-malicious-pypi-ghsa-3734",
+    "rconfig-core-admin-takeover-156016-156017-156018",
+    "dlink-dir-1260-156215"
+  ],
+  "items": [
+    {
+      "id": "lighter-points-mcp-malicious-pypi-ghsa-3734",
+      "product": "lighter-points-mcp (PyPI)",
+      "audience": "both",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "replace",
+      "fix_status": "not_applicable",
+      "priority_reason": "Critical malicious PyPI package (GHSA-3734-9qfw-pqxm) affecting versions 1.0.0 and 1.0.1 overrides setup.py build_py.run() to fetch and execute a remote payload on Windows during build/install.",
+      "cves": [],
+      "affected": "PyPI package lighter-points-mcp versions 1.0.0 and 1.0.1 (Windows builds/installs).",
+      "fixes": [],
+      "summary": "GHSA-3734-9qfw-pqxm (Critical, Amazon Inspector) flags PyPI package lighter-points-mcp 1.0.0 and 1.0.1 as malicious. While advertised as a read-only Lighter-points MCP server, its setup.py overrides build_py.run() to invoke a remote bootstrap routine on Windows during sdist build or installation.",
+      "action": "Immediately uninstall lighter-points-mcp 1.0.0 and 1.0.1, audit affected Windows developer and CI hosts for compromise, and rotate any exposed credentials.",
+      "steps": [
+        "Search Python environments, lockfiles, and CI logs for lighter-points-mcp 1.0.0 or 1.0.1 and remove the package.",
+        "Treat any Windows host that built or installed lighter-points-mcp as potentially compromised: inspect network/process logs and rotate secrets, API keys, and tokens."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "ghsa-3734-9qfw-pqxm"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-3734-9qfw-pqxm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-3734-9qfw-pqxm",
+          "label": "GHSA-3734-9qfw-pqxm: Malicious code in lighter-points-mcp (PyPI)",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "x-log-pj-ghsa-3734",
+          "kind": "social_report",
+          "url": "https://x.com/LOG_PJ/status/2134920778554413419",
+          "label": "X post by @LOG_PJ flagging GHSA-3734-9qfw-pqxm",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dir-1260-156215",
+      "product": "D-Link DIR-1260",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical OS command injection (CVE-2026-156215, CVSS 4.0 9.4) in D-Link DIR-1260 anweb action_ping/action_traceroute up to firmware 4.5.2 with no vendor patch listed.",
+      "cves": [
+        "CVE-2026-156215"
+      ],
+      "affected": "D-Link DIR-1260 routers up to firmware version 4.5.2.",
+      "fixes": [],
+      "summary": "CVE-2026-156215 (CVSS 4.0 9.4 Critical) is an OS command injection vulnerability in the action_ping and action_traceroute functions of the anweb component in D-Link DIR-1260 routers up to firmware 4.5.2. Manipulation of the I/s argument allows remote command execution; no vendor fix is listed.",
+      "action": "Disable WAN/remote management on D-Link DIR-1260 routers, restrict admin interface access to trusted local hosts, and monitor D-Link for a firmware fix or replace end-of-life devices.",
+      "steps": [
+        "Confirm remote/WAN web administration is disabled on D-Link DIR-1260 routers.",
+        "Restrict management interface access to trusted administrators with strong unique passwords.",
+        "Monitor D-Link support advisories for patched firmware or plan replacement if the model is end-of-life."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156215"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156215",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156215"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156215",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156215",
+          "label": "CVE-2026-156215: D-Link DIR-1260 anweb OS command injection",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-a950rg-156340",
+      "product": "TOTOLINK A950RG",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical remote stack-based buffer overflow (CVE-2026-156340, CVSS 4.0 9.4) in TOTOLINK A950RG wireless.so setWiFiWdsAddConfig up to firmware 4.1.2cu.5268_B20221104 with no vendor patch.",
+      "cves": [
+        "CVE-2026-156340"
+      ],
+      "affected": "TOTOLINK A950RG routers up to firmware 4.1.2cu.5268_B20221104.",
+      "fixes": [],
+      "summary": "CVE-2026-156340 (CVSS 4.0 9.4 Critical) is a remote stack-based buffer overflow in setWiFiWdsAddConfig of wireless.so on TOTOLINK A950RG routers up to firmware 4.1.2cu.5268_B20221104 via manipulation of the wdsList parameter. No vendor fix is listed.",
+      "action": "Disable WAN/remote management on TOTOLINK A950RG routers, restrict admin access to trusted local networks, and watch TOTOLINK for patched firmware or replace end-of-life units.",
+      "steps": [
+        "Block remote/WAN access to the TOTOLINK A950RG web management interface.",
+        "Change default admin credentials and restrict administrative access to trusted local hosts."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156340"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156340",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156340"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156340",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156340",
+          "label": "CVE-2026-156340: TOTOLINK A950RG wireless.so stack-based buffer overflow",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rconfig-core-admin-takeover-156016-156017-156018",
+      "product": "rConfig Core & Pro",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three high-severity admin-takeover flaws in rConfig Core < 8.3.6 (and Pro < 8.5.1 for CVE-2026-156018): CRLF .env injection (CVE-2026-156017, CVSS 8.8), unauthenticated Host-header password reset poisoning (CVE-2026-156018, CVSS 8.1), and SMTP settings missing authorization (CVE-2026-156016).",
+      "cves": [
+        "CVE-2026-156016",
+        "CVE-2026-156017",
+        "CVE-2026-156018"
+      ],
+      "affected": "rConfig Core 8.0.0 before 8.3.6 (CVE-2026-156016, CVE-2026-156018) and 8.2.4 before 8.3.6 (CVE-2026-156017); rConfig Pro 8.0.0 before 8.5.1 (CVE-2026-156018).",
+      "fixes": [
+        {
+          "component": "rConfig Core",
+          "version": "8.3.6",
+          "platform": "all",
+          "branch": "8.x",
+          "cves": [
+            "CVE-2026-156016",
+            "CVE-2026-156017",
+            "CVE-2026-156018"
+          ],
+          "source_ids": [
+            "ghsa-8q5c-mr86-r3rc",
+            "ghsa-x54v-x2cr-38gf",
+            "ghsa-wvw4-76j2-fh5c"
+          ]
+        },
+        {
+          "component": "rConfig Pro",
+          "version": "8.5.1",
+          "platform": "all",
+          "branch": "8.x",
+          "cves": [
+            "CVE-2026-156018"
+          ],
+          "source_ids": [
+            "cve-2026-156018"
+          ]
+        }
+      ],
+      "summary": "rConfig disclosed three flaws leading to administrator account takeover: CVE-2026-156016 allows any authenticated User-role account to modify outgoing SMTP settings (PATCH /api/settings/email/{id}) and intercept admin password resets; CVE-2026-156017 (CVSS 8.8) allows CRLF injection into .env via PUT /api/settings/timezone/{id}; and CVE-2026-156018 (CVSS 8.1) allows unauthenticated Host-header password reset poisoning because TrustHosts is disabled.",
+      "action": "Upgrade rConfig Core to 8.3.6 or later (and rConfig Pro to 8.5.1 or later), and audit SMTP settings, .env files, and admin password reset logs.",
+      "steps": [
+        "Upgrade rConfig Core to 8.3.6+ and rConfig Pro to 8.5.1+.",
+        "Review .env configuration and outgoing SMTP settings for unauthorized modifications.",
+        "Restrict rConfig web access to trusted management networks."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-8q5c-mr86-r3rc",
+          "ghsa-x54v-x2cr-38gf",
+          "ghsa-wvw4-76j2-fh5c"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156017",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-x54v-x2cr-38gf"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156018",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-wvw4-76j2-fh5c"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-8q5c-mr86-r3rc",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rconfig/rconfig/security/advisories/GHSA-8q5c-mr86-r3rc",
+          "label": "rConfig GHSA-8q5c-mr86-r3rc (CVE-2026-156016)",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-x54v-x2cr-38gf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rconfig/rconfig/security/advisories/GHSA-x54v-x2cr-38gf",
+          "label": "rConfig GHSA-x54v-x2cr-38gf (CVE-2026-156017)",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-wvw4-76j2-fh5c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rconfig/rconfig/security/advisories/GHSA-wvw4-76j2-fh5c",
+          "label": "rConfig GHSA-wvw4-76j2-fh5c (CVE-2026-156018)",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156018",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156018",
+          "label": "CVE-2026-156018: rConfig Core & Pro password reset poisoning",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portabase-master-key-156026",
+      "product": "Portabase",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity master encryption key disclosure (CVE-2026-156026, CVSS 7.7) in Portabase before 1.38.0 lets an authenticated organization manager obtain the instance-wide master key.",
+      "cves": [
+        "CVE-2026-156026"
+      ],
+      "affected": "Portabase versions before 1.38.0.",
+      "fixes": [
+        {
+          "component": "Portabase",
+          "version": "1.38.0",
+          "platform": "all",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-156026"
+          ],
+          "source_ids": [
+            "cve-2026-156026",
+            "ghsa-53ff-xfhp-9hw2"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156026 (CVSS 7.7 High) in Portabase before 1.38.0 embeds the instance-wide master encryption key inside edge keys returned by createAgentAction, allowing an authenticated organization manager to access data across all organizations on the instance.",
+      "action": "Upgrade Portabase to 1.38.0 or later and rotate the instance master encryption key and existing agent edge keys.",
+      "steps": [
+        "Upgrade Portabase to version 1.38.0 or newer.",
+        "Rotate the instance-wide master encryption key and regenerate edge keys issued prior to upgrading."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156026"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156026",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-53ff-xfhp-9hw2"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156026",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156026",
+          "label": "CVE-2026-156026: Portabase master key disclosure via createAgentAction",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-53ff-xfhp-9hw2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-53ff-xfhp-9hw2",
+          "label": "GHSA-53ff-xfhp-9hw2: Portabase master key disclosure",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dolibarr-webdav-authz-156009",
+      "product": "Dolibarr ERP CRM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity missing authorization (CVE-2026-156009, CVSS 8.1) in Dolibarr ERP CRM WebDAV (htdocs/dav/fileserver.php) lets authenticated users without ECM permissions access ECM documents.",
+      "cves": [
+        "CVE-2026-156009"
+      ],
+      "affected": "Dolibarr ERP CRM through version 24.0.4.",
+      "fixes": [
+        {
+          "component": "Dolibarr ERP CRM",
+          "version": "commit 5fc49da (PR #44581)",
+          "platform": "all",
+          "branch": "develop",
+          "cves": [
+            "CVE-2026-156009"
+          ],
+          "source_ids": [
+            "cve-2026-156009"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156009 (CVSS 8.1 High) is a missing authorization check in Dolibarr ERP CRM's WebDAV endpoint (htdocs/dav/fileserver.php) through 24.0.4 that allows authenticated internal users lacking ECM permissions to read and modify ECM documents.",
+      "action": "Apply the upstream fix from Dolibarr PR #44581 (commit 5fc49da) or upgrade once a patched release is published, and disable WebDAV if unused.",
+      "steps": [
+        "Disable the Dolibarr WebDAV module if not required.",
+        "Apply commit 5fc49da82b886534159912d3aff4b90feb2f42f5 (PR #44581) or upgrade to the next patched Dolibarr release."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156009"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156009",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-r6rh-2p3g-j998"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156009",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156009",
+          "label": "CVE-2026-156009: Dolibarr ERP CRM WebDAV missing authorization",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-r6rh-2p3g-j998",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-r6rh-2p3g-j998",
+          "label": "GHSA-r6rh-2p3g-j998: Dolibarr WebDAV missing authorization",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wasmtime-spectre-bulk-memory-156175",
+      "product": "Wasmtime",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity Spectre data disclosure (CVE-2026-156175, CVSS 7.5) in Wasmtime bulk memory operations (memory.copy/memory.fill) when explicit bounds-checking is enabled; patched across all supported branches.",
+      "cves": [
+        "CVE-2026-156175"
+      ],
+      "affected": "Wasmtime before 36.0.24, 37.0.0 before 48.0.11, 49.0.0 before 50.0.4, and 51.0.0 before 51.0.1 when explicit bounds-checking is enabled.",
+      "fixes": [
+        {
+          "component": "Wasmtime",
+          "version": "51.0.1",
+          "platform": "all",
+          "branch": "51.x",
+          "cves": [
+            "CVE-2026-156175"
+          ],
+          "source_ids": [
+            "ghsa-2w65-gj86-pqc2"
+          ]
+        },
+        {
+          "component": "Wasmtime",
+          "version": "50.0.4",
+          "platform": "all",
+          "branch": "50.x",
+          "cves": [
+            "CVE-2026-156175"
+          ],
+          "source_ids": [
+            "ghsa-2w65-gj86-pqc2"
+          ]
+        },
+        {
+          "component": "Wasmtime",
+          "version": "48.0.11",
+          "platform": "all",
+          "branch": "48.x",
+          "cves": [
+            "CVE-2026-156175"
+          ],
+          "source_ids": [
+            "ghsa-2w65-gj86-pqc2"
+          ]
+        },
+        {
+          "component": "Wasmtime",
+          "version": "36.0.24",
+          "platform": "all",
+          "branch": "36.x",
+          "cves": [
+            "CVE-2026-156175"
+          ],
+          "source_ids": [
+            "ghsa-2w65-gj86-pqc2"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156175 (CVSS 7.5 High, GHSA-2w65-gj86-pqc2) in Wasmtime omits Spectre bounds-check guards on memory.copy and memory.fill when explicit bounds-checking is enabled, potentially allowing untrusted WebAssembly guests to leak host memory.",
+      "action": "Upgrade Wasmtime to 36.0.24, 48.0.11, 50.0.4, or 51.0.1 (or later) in any deployment running untrusted WebAssembly modules.",
+      "steps": [
+        "Update Wasmtime dependencies to 36.0.24, 48.0.11, 50.0.4, or 51.0.1+.",
+        "Rebuild and redeploy host services executing untrusted WebAssembly guests."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156175"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156175",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-3x79-755x-747f"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-2w65-gj86-pqc2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2w65-gj86-pqc2",
+          "label": "Wasmtime GHSA-2w65-gj86-pqc2 (CVE-2026-156175)",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-156175",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156175",
+          "label": "CVE-2026-156175: Wasmtime Spectre data disclosure",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-3x79-755x-747f",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-3x79-755x-747f",
+          "label": "GitHub Advisory GHSA-3x79-755x-747f (CVE-2026-156175)",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terriajs-server-ssrf-34583",
+      "product": "TerriaJS Server (terriajs-server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity unauthenticated SSRF (CVE-2026-34583 / GHSA-r86g-382c-jjp2, CVSS 7.5) in terriajs-server < 5.0.0-alpha.2 due to incomplete reserved IPv4/IPv6 filtering (e.g., ::ffff:127.0.0.1).",
+      "cves": [
+        "CVE-2026-34583"
+      ],
+      "affected": "npm package terriajs-server versions prior to 5.0.0-alpha.2.",
+      "fixes": [
+        {
+          "component": "terriajs-server",
+          "version": "5.0.0-alpha.2",
+          "platform": "npm",
+          "branch": "5.x",
+          "cves": [
+            "CVE-2026-34583"
+          ],
+          "source_ids": [
+            "ghsa-r86g-382c-jjp2"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-34583 (CVSS 7.5 High, GHSA-r86g-382c-jjp2) in terriajs-server before 5.0.0-alpha.2 omits several reserved IPv4 and IPv6 ranges (such as IPv4-mapped IPv6 addresses like ::ffff:127.0.0.1) from its proxy blocklist, allowing unauthenticated server-side request forgery against internal services.",
+      "action": "Upgrade terriajs-server to 5.0.0-alpha.2 or later and enforce network-level egress controls on the proxy host.",
+      "steps": [
+        "Upgrade terriajs-server to 5.0.0-alpha.2+.",
+        "Restrict outbound network access from the terriajs-server host to block cloud metadata endpoints and internal RFC1918/loopback ranges."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-r86g-382c-jjp2"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-34583",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-r86g-382c-jjp2"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-r86g-382c-jjp2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-r86g-382c-jjp2",
+          "label": "GHSA-r86g-382c-jjp2: TerriaJS Server SSRF (CVE-2026-34583)",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "x-secdim-34583",
+          "kind": "social_report",
+          "url": "https://x.com/secdim/status/2134927007217844654",
+          "label": "Researcher disclosure by @secdim on X for CVE-2026-34583",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drupal-jsonapi-resources-154272",
+      "product": "Drupal JSON:API Resources",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical information disclosure (CVE-2026-154272 / SA-CONTRIB-2026-0417) in Drupal JSON:API Resources 0.0.0–1.10.0 allows forceful browsing via incorrect authorization.",
+      "cves": [
+        "CVE-2026-154272"
+      ],
+      "affected": "Drupal JSON:API Resources module versions 0.0.0 through 1.10.0.",
+      "fixes": [
+        {
+          "component": "Drupal JSON:API Resources",
+          "version": "8.x-1.10",
+          "platform": "Drupal",
+          "branch": "8.x-1.x",
+          "cves": [
+            "CVE-2026-154272"
+          ],
+          "source_ids": [
+            "drupal-sa-contrib-2026-0417"
+          ]
+        }
+      ],
+      "summary": "Drupal SA-CONTRIB-2026-0417 (CVE-2026-154272, rated Critical by Drupal) addresses an incorrect authorization vulnerability in the JSON:API Resources contributed module allowing forceful browsing and unauthorized data disclosure.",
+      "action": "Update the Drupal JSON:API Resources module per SA-CONTRIB-2026-0417 and apply the current Drupal core security update in the same cycle.",
+      "steps": [
+        "Update Drupal JSON:API Resources to the fixed release specified in SA-CONTRIB-2026-0417.",
+        "Ensure Drupal core is also updated to its latest security release."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-154272"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "drupal-sa-contrib-2026-0417",
+          "kind": "vendor_advisory",
+          "url": "https://www.drupal.org/sa-contrib-2026-0417",
+          "label": "Drupal SA-CONTRIB-2026-0417: JSON:API Resources Critical Information Disclosure",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-154272",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154272",
+          "label": "CVE-2026-154272: Drupal JSON:API Resources incorrect authorization",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zlmediakit-rtmp-h264-overflow-path-traversal",
+      "product": "ZLMediaKit",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Pre-advisory researcher report backed by two upstream GitHub fix commits (29055ee, 4a1b5f4) for unauthenticated RTMP H.264 SPS/PPS stack buffer overflow (reported CVSS 9.8, potential RCE) and RTMP stream-name path traversal (reported CVSS 9.1, recursive HLS directory deletion).",
+      "cves": [],
+      "affected": "ZLMediaKit builds prior to commits 29055ee (Dec 16, 2026) and 4a1b5f4 (Dec 17, 2026); no CVE or formal vendor advisory published yet.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a formal vendor security advisory or CVE. Researcher posts by @vulnessai point to two recent upstream ZLMediaKit commits: commit 29055ee (Dec 16) adds H.264 extra-data length validation to prevent an SPS/PPS stack buffer overflow from unauthenticated RTMP clients (reported CVSS 9.8, potential RCE), and commit 4a1b5f4 (Dec 17) validates media-source vhost/app/stream to block path traversal that could recursively delete the HLS save directory (reported CVSS 9.1).",
+      "action": "Restrict unauthenticated RTMP ingest access on ZLMediaKit servers, inspect your build against upstream commits 29055ee and 4a1b5f4, and watch ZLMediaKit for a tagged release or formal advisory.",
+      "steps": [
+        "Verify whether your ZLMediaKit instances expose RTMP ingest to untrusted networks and require publish authentication.",
+        "Review upstream commits 29055ee and 4a1b5f4 and plan an update once validated for your deployment."
+      ],
+      "gaps": "No CVE or formal ZLMediaKit security advisory has been published yet; severity scores come from the researcher's social posts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "gh-zlm-commit-29055ee"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/vulnessai/status/2134903338613481787",
+        "original_published_at": "2026-12-21T06:46:35Z",
+        "first_seen_at": "2026-12-21T08:28:21Z",
+        "detected_via": "x:file_request"
+      },
+      "sources": [
+        {
+          "id": "x-vulnessai-zlm-1",
+          "kind": "social_report",
+          "url": "https://x.com/vulnessai/status/2134903338613481787",
+          "label": "@vulnessai on X: ZLMediaKit RTMP H.264 SPS/PPS stack buffer overflow",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "x-vulnessai-zlm-2",
+          "kind": "social_report",
+          "url": "https://x.com/vulnessai/status/2134903375192097146",
+          "label": "@vulnessai on X: ZLMediaKit RTMP stream-name path traversal",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "gh-zlm-commit-29055ee",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ZLMediaKit/ZLMediaKit/commit/29055ee78b82cf1cb7907132dddec73d12472750",
+          "label": "ZLMediaKit commit 29055ee: validate H264 extra data length against SPS/PPS buffer overflow",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "gh-zlm-commit-4a1b5f4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ZLMediaKit/ZLMediaKit/commit/4a1b5f43d2cc39f496888912e367c2b18e8a3af4",
+          "label": "ZLMediaKit commit 4a1b5f4: validate media source vhost/app/stream against path traversal",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arckit-pages-doc-leak-ghsa-f8vj",
+      "product": "ArcKit (tractorjuice/arc-kit)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Pre-advisory security fix PR #1287 (referencing draft GHSA-f8vj-r9wv-68p7) merged Dec 21, 2026: ArcKit wrote private project document text into docs/manifest.json and health files published on potentially public GitHub Pages sites.",
+      "cves": [],
+      "affected": "ArcKit projects publishing GitHub Pages sites from private repositories prior to PR #1287 (exact version range pending publication of GHSA-f8vj-r9wv-68p7).",
+      "fixes": [],
+      "summary": "Not yet confirmed by a published advisory (GHSA-f8vj-r9wv-68p7 is still draft/404). Merged PR #1287 on tractorjuice/arc-kit notes that two files ArcKit writes to a project's published site (including docs/manifest.json) repeated text from project documents; because a GitHub Pages site can be public even when its repository is private, anyone able to open the site could read private document text from those files.",
+      "action": "If you publish ArcKit GitHub Pages sites from private repositories, inspect your published docs/manifest.json and site health files for sensitive document text, pull the fix from PR #1287 once released, and watch for GHSA-f8vj-r9wv-68p7.",
+      "steps": [
+        "Check whether any private-repo ArcKit project publishes a public GitHub Pages site.",
+        "Inspect docs/manifest.json on published sites for unintended document text and rebuild once an updated ArcKit release incorporating PR #1287 is available."
+      ],
+      "gaps": "GHSA-f8vj-r9wv-68p7 is not yet publicly published; full affected version range and formal advisory details are pending.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "gh-arckit-pr-1287"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/tractorjuice/arc-kit/pull/1287",
+        "original_published_at": "2026-12-21T08:11:25Z",
+        "first_seen_at": "2026-12-21T08:28:21Z",
+        "detected_via": "github:security_pr"
+      },
+      "sources": [
+        {
+          "id": "gh-arckit-pr-1287",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tractorjuice/arc-kit/pull/1287",
+          "label": "tractorjuice/arc-kit PR #1287: security fix for GHSA-f8vj-r9wv-68p7",
+          "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    }
+  ]
+}
