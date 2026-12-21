@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-21",
   "coverage_end": "2026-12-21",
   "published_at": "2026-12-21T08:28:21Z",
-  "updated_at": "2026-12-21T16:35:45Z",
+  "updated_at": "2026-12-21T17:59:25Z",
   "corrections": [
     {
       "at": "2026-12-21T08:28:21Z",
@@ -71,6 +71,13 @@
         "lobechat-checkauth-156250",
         "minecraft-bedrock-quickjs-escape-1-26-71",
         "google-messages-rcs-zeroclick-rce"
+      ]
+    },
+    {
+      "at": "2026-12-21T17:59:25Z",
+      "summary": "Feed wake (ubuntu-usn): added verified Act soon item for Ubuntu USN-9887-1 Kerberos (krb5) security update patching six MIT Kerberos 5 vulnerabilities (CVE-2026-137717, CVE-2026-144714, CVE-2026-144713, CVE-2026-144716, CVE-2026-131918, CVE-2026-138338).",
+      "item_ids": [
+        "ubuntu-krb5-usn-9887-1"
       ]
     }
   ],
@@ -3489,6 +3496,408 @@
             "exploitation",
             "priority_reason",
             "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ubuntu-krb5-usn-9887-1",
+      "product": "Ubuntu krb5 (MIT Kerberos 5)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Ubuntu Security Notice USN-9887-1 patches six MIT Kerberos 5 vulnerabilities across Ubuntu 26.10 through 14.04 LTS (ESM), including remote KDC denial of service (CVE-2026-137717, CVE-2026-144714; CVSS 8.6), cross-realm user impersonation (CVE-2026-144713; CVSS 8.2), unauthorized Kerberos database access (CVE-2026-144716; CVSS 6.3), TGS checksum bypass (CVE-2026-131918), and account lockout bypass (CVE-2026-138338); patches are available and no active exploitation is confirmed.",
+      "cves": [
+        "CVE-2026-131918",
+        "CVE-2026-137717",
+        "CVE-2026-138338",
+        "CVE-2026-144713",
+        "CVE-2026-144714",
+        "CVE-2026-144716"
+      ],
+      "affected": "Ubuntu krb5 packages (krb5-admin-server, krb5-kdc, libkdb5, libkrb5-3) on Ubuntu 26.10, 26.04 LTS, 24.04 LTS, 22.04 LTS, and Ubuntu Pro ESM releases 20.04 LTS, 18.04 LTS, 16.04 LTS, and 14.04 LTS prior to the USN-9887-1 package versions; upstream MIT Kerberos 5 prior to 1.22.4.",
+      "fixes": [
+        {
+          "component": "krb5 (Ubuntu 26.10)",
+          "version": "1.22.1-3ubuntu2.2",
+          "platform": "Ubuntu 26.10",
+          "branch": null,
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9887-1"
+          ]
+        },
+        {
+          "component": "krb5 (Ubuntu 26.04 LTS)",
+          "version": "1.22.1-2ubuntu4.4",
+          "platform": "Ubuntu 26.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9887-1"
+          ]
+        },
+        {
+          "component": "krb5 (Ubuntu 24.04 LTS)",
+          "version": "1.20.1-6ubuntu2.13",
+          "platform": "Ubuntu 24.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9887-1"
+          ]
+        },
+        {
+          "component": "krb5 (Ubuntu 22.04 LTS)",
+          "version": "1.19.2-2ubuntu0.13",
+          "platform": "Ubuntu 22.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9887-1"
+          ]
+        },
+        {
+          "component": "krb5 (Ubuntu 20.04 LTS ESM)",
+          "version": "1.17-6ubuntu4.11+esm2",
+          "platform": "Ubuntu 20.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9887-1"
+          ]
+        },
+        {
+          "component": "krb5 (Ubuntu 18.04 LTS ESM)",
+          "version": "1.16-2ubuntu0.4+esm7",
+          "platform": "Ubuntu 18.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9887-1"
+          ]
+        },
+        {
+          "component": "krb5 (Ubuntu 16.04 LTS ESM)",
+          "version": "1.13.2+dfsg-5ubuntu2.2+esm9",
+          "platform": "Ubuntu 16.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9887-1"
+          ]
+        },
+        {
+          "component": "krb5 (Ubuntu 14.04 LTS ESM)",
+          "version": "1.12+dfsg-2ubuntu5.4+esm9",
+          "platform": "Ubuntu 14.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9887-1"
+          ]
+        },
+        {
+          "component": "MIT krb5 (upstream)",
+          "version": "1.22.4",
+          "platform": null,
+          "branch": "1.22",
+          "cves": [
+            "CVE-2026-131918",
+            "CVE-2026-137717",
+            "CVE-2026-138338",
+            "CVE-2026-144713",
+            "CVE-2026-144714",
+            "CVE-2026-144716"
+          ],
+          "source_ids": [
+            "mit-krb5-1-22-4"
+          ]
+        }
+      ],
+      "summary": "Ubuntu published USN-9887-1 backporting fixes from MIT Kerberos 5 1.22.4 for six vulnerabilities in krb5: KDC stack exhaustion denial of service via excessive preauthentication data elements (CVE-2026-137717, CVSS 8.6), KDC memory exhaustion denial of service when traversing hierarchical realm trees (CVE-2026-144714, CVSS 8.6), cross-realm user impersonation via zero bytes in principal components during rule-based local authorization mapping (CVE-2026-144713, CVSS 8.2), unauthorized access to Kerberos database contents including encrypted key data via incremental propagation name-length handling in kadmind (CVE-2026-144716, CVSS 6.3), skipped TGS authenticator checksum validation allowing forged ticket parameters, falsified KDC logs, or false S4U2Proxy evidence tickets (CVE-2026-131918, CVSS 5.3), and account lockout bypass from continued preauthentication verification after failure (CVE-2026-138338, CVSS 5.3).",
+      "action": "Update krb5 packages on affected Ubuntu systems to the USN-9887-1 versions (or upgrade upstream MIT Kerberos 5 deployments to 1.22.5 or later) and restart Kerberos services.",
+      "steps": [
+        "Apply standard Ubuntu system updates to install the fixed krb5 packages (26.10: 1.22.1-3ubuntu2.2; 26.04 LTS: 1.22.1-2ubuntu4.4; 24.04 LTS: 1.20.1-6ubuntu2.13; 22.04 LTS: 1.19.2-2ubuntu0.13; Ubuntu Pro ESM for 20.04/18.04/16.04/14.04 LTS).",
+        "Restart Kerberos services (krb5-kdc and krb5-admin-server) so all package updates take effect.",
+        "If running upstream MIT Kerberos 5 directly, upgrade to 1.22.5 or later rather than 1.22.4, as 1.22.4 introduced a separate kadmind regression."
+      ],
+      "gaps": "No in-the-wild exploitation confirmed; none of the six CVEs are listed in CISA KEV as of 2026-12-21.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ubuntu-usn-9887-1"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-137717",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-137717"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144714",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-144714"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144713",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-144713"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144716",
+          "score": 6.3,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-144716"
+          ]
+        },
+        {
+          "cve": "CVE-2026-131918",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-131918"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138338",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-138338"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-137717",
+          "probability": 0.00776,
+          "score_date": "2026-12-21",
+          "source_ids": [
+            "first-epss-usn-9887-1"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144714",
+          "probability": 0.00743,
+          "score_date": "2026-12-21",
+          "source_ids": [
+            "first-epss-usn-9887-1"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144716",
+          "probability": 0.00476,
+          "score_date": "2026-12-21",
+          "source_ids": [
+            "first-epss-usn-9887-1"
+          ]
+        },
+        {
+          "cve": "CVE-2026-138338",
+          "probability": 0.00464,
+          "score_date": "2026-12-21",
+          "source_ids": [
+            "first-epss-usn-9887-1"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144713",
+          "probability": 0.00415,
+          "score_date": "2026-12-21",
+          "source_ids": [
+            "first-epss-usn-9887-1"
+          ]
+        },
+        {
+          "cve": "CVE-2026-131918",
+          "probability": 0.00338,
+          "score_date": "2026-12-21",
+          "source_ids": [
+            "first-epss-usn-9887-1"
+          ]
+        }
+      ],
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://ubuntu.com/security/notices/USN-9887-1",
+        "original_published_at": "2026-12-18T19:56:39Z",
+        "first_seen_at": "2026-12-21T17:55:08Z",
+        "detected_via": "ubuntu-usn"
+      },
+      "sources": [
+        {
+          "id": "ubuntu-usn-9887-1",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/notices/USN-9887-1",
+          "label": "USN-9887-1: Kerberos vulnerabilities",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "mit-krb5-1-22-4",
+          "kind": "vendor_advisory",
+          "url": "https://mailman.mit.edu/pipermail/kerberos-announce/2026q4/000214.html",
+          "label": "MIT Kerberos 5 Release 1.22.4 announcement",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-137717",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-137717",
+          "label": "CVE-2026-137717: MIT krb5 KDC preauthentication stack exhaustion DoS",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-144714",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144714",
+          "label": "CVE-2026-144714: MIT krb5 KDC realm-tree traversal memory exhaustion DoS",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-144713",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144713",
+          "label": "CVE-2026-144713: MIT krb5 auth_to_local cross-realm impersonation",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-144716",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144716",
+          "label": "CVE-2026-144716: MIT krb5 kadmind incremental propagation unauthorized DB access",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-131918",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-131918",
+          "label": "CVE-2026-131918: MIT krb5 KDC TGS authenticator checksum bypass",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-138338",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138338",
+          "label": "CVE-2026-138338: MIT krb5 KDC account lockout bypass",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "first-epss-usn-9887-1",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-131918,CVE-2026-137717,CVE-2026-138338,CVE-2026-144713,CVE-2026-144714,CVE-2026-144716",
+          "label": "FIRST EPSS scores for USN-9887-1 Kerberos CVEs",
+          "checked_at": "2026-12-21T17:59:25Z",
+          "supports": [
+            "epss"
           ]
         }
       ]

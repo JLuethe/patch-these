@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-21.md) · [Structured data](data/2026-12-21.json)
 
-Coverage: 21 December 2026. Updated: 21 Dec 2026 · 8:35 AM PST.
+Coverage: 21 December 2026. Updated: 21 Dec 2026 · 9:59 AM PST.
 
 ### Early signals: not yet verified
 
@@ -71,6 +71,7 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 8:35 AM PST.
 - **[Rapid7 Velociraptor](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-velociraptor-org-escalation-149145) — Act soon / Update:** Upgrade Velociraptor servers to version 0.77.5, especially in multi-org or MSSP deployments.
 - **[Guard Core (Python)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-guard-core-auth-bypass-156537) — Act soon / Update:** Upgrade guard-core to version 3.13.0 and redeploy affected Python services.
 - **[LobeHub LobeChat](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-lobechat-checkauth-156250) — Act soon / Mitigate:** Place self-hosted LobeChat instances behind an authenticated reverse proxy or restrict access to TTS/STT and OpenAI API routes immediately, and rotate OpenAI API keys if your instance was publicly exposed.
+- **[Ubuntu krb5 (MIT Kerberos 5)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-ubuntu-krb5-usn-9887-1) — Act soon / Update:** Update krb5 packages on affected Ubuntu systems to the USN-9887-1 versions (or upgrade upstream MIT Kerberos 5 deployments to 1.22.5 or later) and restart Kerberos services.
 
 <!-- END GENERATED EDITION -->
 
