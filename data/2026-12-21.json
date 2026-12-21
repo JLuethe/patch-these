@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-21",
   "coverage_end": "2026-12-21",
   "published_at": "2026-12-21T08:28:21Z",
-  "updated_at": "2026-12-21T20:25:38Z",
+  "updated_at": "2026-12-21T22:31:12Z",
   "corrections": [
     {
       "at": "2026-12-21T08:28:21Z",
@@ -111,6 +111,21 @@
         "hostapd-mld-reconf-156770",
         "symfony-ux-upload-152723",
         "cli-mcp-server-allowed-dir-bypass"
+      ]
+    },
+    {
+      "at": "2026-12-21T22:31:12Z",
+      "summary": "2 PM social scan: updated Ivanti ITSM Cloud incident with Microsoft Threat Intelligence attribution (Storm-3429 Entra ID service principal abuse); added 1 Act now early signal (ClickDimensions stolen Entra ID app secrets active exploitation across 18 tenants) and 7 verified Act soon items (Sitejet Builder for cPanel CVE-2026-152738, AWS Serverless MCP Server CVE-2026-155803, Anchore Enterprise CVE-2026-146849, HKUDS nanobot CVE-2026-156859, Tanium Dec 21 module advisories CVE-2026-140259+, PasswordFree CVE-2026-86704, WooCommerce Live Preview CVE-2026-87751).",
+      "item_ids": [
+        "ivanti-itsm-cloud-security-incident",
+        "clickdimensions-entra-app-secret-abuse",
+        "sitejet-builder-cpanel-rce-152738",
+        "aws-serverless-mcp-server-155803",
+        "anchore-enterprise-cmdi-146849",
+        "hkuds-nanobot-webui-rebinding-156859",
+        "tanium-dec21-modules-140259-155264-155931",
+        "wordpress-passwordfree-auth-bypass-86704",
+        "wordpress-woocommerce-live-preview-87751"
       ]
     }
   ],
@@ -813,7 +828,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical information disclosure (CVE-2026-154272 / SA-CONTRIB-2026-0417) in Drupal JSON:API Resources 0.0.0–1.10.0 allows forceful browsing via incorrect authorization.",
+      "priority_reason": "Critical information disclosure (CVE-2026-154272 / SA-CONTRIB-2026-0417) in Drupal JSON:API Resources 0.0.0\u20131.10.0 allows forceful browsing via incorrect authorization.",
       "cves": [
         "CVE-2026-154272"
       ],
@@ -1601,17 +1616,18 @@
       "priority": "act_now",
       "action_type": "investigate",
       "fix_status": "unknown",
-      "priority_reason": "Ivanti proactively suspended all Ivanti ITSM cloud environments on December 21, 2026 to contain an active security incident.",
+      "priority_reason": "Ivanti suspended all Ivanti ITSM cloud environments on December 21, 2026 to contain an active security incident; Microsoft Threat Intelligence (Storm-3429) confirmed active abuse of Ivanti Entra ID service principals and application credentials since December 19.",
       "cves": [],
       "affected": "Ivanti IT Service Management (ITSM) Cloud customer environments.",
       "fixes": [],
-      "summary": "Ivanti's official cloud status page confirms that Ivanti proactively suspended ITSM cloud service on December 21, 2026 to contain an active security incident, directing customers to a login-gated Ivanti Forums security incident advisory for updates.",
-      "action": "Check Ivanti's login-gated ITSM Security Incident advisory and status page, review integrations and credentials connected to Ivanti ITSM cloud, and prepare incident-response triage.",
+      "summary": "Ivanti proactively suspended all Ivanti IT Service Management (ITSM) cloud environments on December 21, 2026 to contain an active security incident. Later on December 21, Microsoft Threat Intelligence (@MsftSecIntel) reported that since December 19 a threat actor tracked as Storm-3429 has been targeting Ivanti's service principals and application integrations in Microsoft Entra ID tenants, using compromised application credentials and an agentic offensive framework (AOF) to access Microsoft Graph, conduct reconnaissance, search mailboxes, and establish persistent access without interactive user sign-ins.",
+      "action": "Review Microsoft Entra ID service principal sign-ins for Ivanti application integrations, check for unauthorized credential additions, rotate potentially exposed application secrets, and monitor Ivanti's security incident advisory.",
       "steps": [
-        "Log in to the Ivanti Forums security incident article (Ivanti-IT-Service-Management-Security-Incident) and monitor status.ivanticloud.com for containment and restoration updates.",
-        "Review API keys, SSO integrations, and service accounts linked to Ivanti ITSM cloud for suspicious activity and prepare credential rotation if advised by Ivanti."
+        "Audit Microsoft Entra ID service principal sign-in logs for Ivanti application integrations for unusual activity or unexpected source IP ranges (since December 19, 2026).",
+        "Investigate unauthorized credential or secret additions to Ivanti-linked Entra ID applications and rotate potentially exposed application secrets.",
+        "Log in to Ivanti's security incident advisory (Ivanti-IT-Service-Management-Security-Incident) and monitor status.ivanticloud.com for restoration updates."
       ],
-      "gaps": "Technical root cause and affected tenant scope are behind Ivanti's customer-login portal; social posts allege an ARTEX-related attack, which Ivanti has not publicly confirmed on its status page.",
+      "gaps": "Full root cause and affected tenant scope remain behind Ivanti's customer-login portal; Microsoft Defender customers can consult Microsoft's Threat Analytics report for hunting queries and indicators.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
@@ -1641,6 +1657,28 @@
           "url": "https://infosec.exchange/@Fringedcrow/117824378713327784",
           "label": "@Fringedcrow@infosec.exchange on Mastodon: Ivanti ITSM cloud suspension report",
           "checked_at": "2026-12-21T14:29:19Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "msft-sec-intel-storm-3429",
+          "kind": "vendor_advisory",
+          "url": "https://x.com/MsftSecIntel/status/2135135786915807389",
+          "label": "Microsoft Threat Intelligence (@MsftSecIntel): Storm-3429 campaign targeting Ivanti Entra ID service principals (Dec 21, 2026)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ivanti-itsm-incident-article",
+          "kind": "vendor_advisory",
+          "url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US",
+          "label": "Ivanti Forums: Ivanti IT Service Management Security Incident (login-gated)",
+          "checked_at": "2026-12-21T22:31:12Z",
           "supports": [
             "summary"
           ]
@@ -2105,7 +2143,7 @@
           "id": "cve-2026-156414",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156414",
-          "label": "CVE-2026-156414 record (FFmpeg 5.0–9.1 morpho filter heap OOB)",
+          "label": "CVE-2026-156414 record (FFmpeg 5.0\u20139.1 morpho filter heap OOB)",
           "checked_at": "2026-12-21T14:29:19Z",
           "supports": [
             "summary",
@@ -2211,7 +2249,7 @@
       "cves": [
         "CVE-2026-19236"
       ],
-      "affected": "Mysoft Dijital Dönüşüm A.Ş. Kargo CRM versions 03.045 through <04.0266.",
+      "affected": "Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM versions 03.045 through <04.0266.",
       "fixes": [
         {
           "component": "Kargo CRM",
@@ -2226,7 +2264,7 @@
           ]
         }
       ],
-      "summary": "Turkey's national CERT (USOM) published TR-26-1796 / CVE-2026-19236 (CVSS 8.8) for an authenticated SQL injection vulnerability in Mysoft Dijital Dönüşüm A.Ş. Kargo CRM (>=03.045, <04.0266) that can lead to operating system command execution.",
+      "summary": "Turkey's national CERT (USOM) published TR-26-1796 / CVE-2026-19236 (CVSS 8.8) for an authenticated SQL injection vulnerability in Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM (>=03.045, <04.0266) that can lead to operating system command execution.",
       "action": "Upgrade Mysoft Dijital Kargo CRM to version 04.0266 or later.",
       "steps": [
         "Upgrade Kargo CRM to version 04.0266 or newer.",
@@ -2361,7 +2399,7 @@
       ],
       "affected": "Apple Safari < 27.3, iOS < 27.3, iPadOS < 27.3 (and < 26.7.4), macOS Golden Gate < 27.3, visionOS < 27.3.",
       "fixes": [],
-      "summary": "Public PoC availability has not yet been independently confirmed by Apple or CISA, but security tracking (@ndayland) reported on December 21 that a public PoC repository for CVE-2026-145404 (CVSS 8.8)—a WebKit/Safari type confusion vulnerability patched on December 14 in Apple's 27.3 releases—has been published.",
+      "summary": "Public PoC availability has not yet been independently confirmed by Apple or CISA, but security tracking (@ndayland) reported on December 21 that a public PoC repository for CVE-2026-145404 (CVSS 8.8)\u2014a WebKit/Safari type confusion vulnerability patched on December 14 in Apple's 27.3 releases\u2014has been published.",
       "action": "Check whether your Apple devices (iOS, iPadOS, macOS, Safari, visionOS) are already running 27.3 (or iPadOS 26.7.4) while monitoring for independent confirmation of the reported public PoC.",
       "steps": [
         "Install iOS 27.3, iPadOS 27.3 (or 26.7.4), macOS 27.3, Safari 27.3, and visionOS 27.3 via System Settings / Software Update.",
@@ -2502,7 +2540,7 @@
           "id": "acn-carel-149358",
           "kind": "government_alert",
           "url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
-          "label": "CSIRT Italia (ACN): Rilevata vulnerabilità in prodotti CAREL (CVE-2026-149358)",
+          "label": "CSIRT Italia (ACN): Rilevata vulnerabilit\u00e0 in prodotti CAREL (CVE-2026-149358)",
           "checked_at": "2026-12-21T16:35:45Z",
           "supports": [
             "summary",
@@ -4026,7 +4064,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Three Critical unauthenticated flaws in JoomCCK 1.0–6.4.4 for Joomla (CVE-2026-154683 OS command injection, CVE-2026-154684 SQL injection, CVE-2026-154685 Super User privilege escalation; all CVSS 9.3), fixed in 6.4.5.",
+      "priority_reason": "Three Critical unauthenticated flaws in JoomCCK 1.0\u20136.4.4 for Joomla (CVE-2026-154683 OS command injection, CVE-2026-154684 SQL injection, CVE-2026-154685 Super User privilege escalation; all CVSS 9.3), fixed in 6.4.5.",
       "cves": [
         "CVE-2026-154683",
         "CVE-2026-154684",
@@ -4605,7 +4643,7 @@
           ]
         }
       ],
-      "summary": "Axios 0.14.0–0.34.0 and 1.0.0–1.21.0 read proxy environment variables via prototype-chain lookups on process.env in the Node.js HTTP adapter (CVE-2026-144328, High). In applications with a prototype pollution bug, an attacker can inject proxy settings to route outbound requests through an attacker-controlled server and intercept credentials or forge responses. Fixed in 1.22.0 and 0.36.0 alongside three Medium prototype-pollution/socketPath advisories.",
+      "summary": "Axios 0.14.0\u20130.34.0 and 1.0.0\u20131.21.0 read proxy environment variables via prototype-chain lookups on process.env in the Node.js HTTP adapter (CVE-2026-144328, High). In applications with a prototype pollution bug, an attacker can inject proxy settings to route outbound requests through an attacker-controlled server and intercept credentials or forge responses. Fixed in 1.22.0 and 0.36.0 alongside three Medium prototype-pollution/socketPath advisories.",
       "action": "Upgrade the axios npm package to 1.22.0 (or 0.36.0 on the 0.x branch).",
       "steps": [
         "Update axios to 1.22.0 (or 0.36.0 for 0.x projects) in Node.js services and rebuild.",
@@ -5318,7 +5356,7 @@
       "priority": "act_soon",
       "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Critical unauthenticated RCE (CVE-2026-155815, CVSS 9.3) in mcp-python-interpreter 1.2.4–1.2.5 when HTTP/SSE transport is enabled (default in the project Dockerfile on 0.0.0.0:8000 with DNS rebinding protection disabled).",
+      "priority_reason": "Critical unauthenticated RCE (CVE-2026-155815, CVSS 9.3) in mcp-python-interpreter 1.2.4\u20131.2.5 when HTTP/SSE transport is enabled (default in the project Dockerfile on 0.0.0.0:8000 with DNS rebinding protection disabled).",
       "cves": [
         "CVE-2026-155815"
       ],
@@ -5629,7 +5667,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity missing authorization in hostapd 2.12–2.12.2 (CVE-2026-156770, CVSS 7.1) allows unauthenticated associated stations to request AP MLD link reconfiguration.",
+      "priority_reason": "High-severity missing authorization in hostapd 2.12\u20132.12.2 (CVE-2026-156770, CVSS 7.1) allows unauthenticated associated stations to request AP MLD link reconfiguration.",
       "cves": [
         "CVE-2026-156770"
       ],
@@ -5710,7 +5748,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Signature bypass via NUL byte in signed upload tokens (CVE-2026-152723) in symfony/ux-upload 3.8.0–3.9.0 lets authenticated uploaders delete all users' uploads, bypass type/size restrictions, or read/delete arbitrary files on Flysystem storage.",
+      "priority_reason": "Signature bypass via NUL byte in signed upload tokens (CVE-2026-152723) in symfony/ux-upload 3.8.0\u20133.9.0 lets authenticated uploaders delete all users' uploads, bypass type/size restrictions, or read/delete arbitrary files on Flysystem storage.",
       "cves": [
         "CVE-2026-152723"
       ],
@@ -5729,7 +5767,7 @@
           ]
         }
       ],
-      "summary": "Symfony UX Upload versions >= 3.8.0 and < 3.9.1 suffer from a cryptographic signature bypass (CVE-2026-152723) caused by a NUL-byte parsing differential between parse_url() and parse_str() in signed upload tokens. A user permitted to upload files can modify upload, policy, or resume tokens without knowing APP_SECRET—deleting all users' completed uploads on local storage, bypassing file size/type restrictions, or reading/deleting arbitrary known paths when using Flysystem storage.",
+      "summary": "Symfony UX Upload versions >= 3.8.0 and < 3.9.1 suffer from a cryptographic signature bypass (CVE-2026-152723) caused by a NUL-byte parsing differential between parse_url() and parse_str() in signed upload tokens. A user permitted to upload files can modify upload, policy, or resume tokens without knowing APP_SECRET\u2014deleting all users' completed uploads on local storage, bypassing file size/type restrictions, or reading/deleting arbitrary known paths when using Flysystem storage.",
       "action": "Upgrade symfony/ux-upload to 3.9.1 or later, and rotate APP_SECRET if you suspect prior token tampering.",
       "steps": [
         "Run composer update symfony/ux-upload to version 3.9.1 or newer and redeploy.",
@@ -5817,6 +5855,794 @@
             "affected",
             "priority_reason",
             "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clickdimensions-entra-app-secret-abuse",
+      "product": "ClickDimensions (Microsoft Dynamics 365 / Entra ID integration)",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "early_signal",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Huntress reported active exploitation since December 18, 2026 across 18 protected tenants using stolen ClickDimensions Entra ID application secrets to access Dataverse, Azure Resource Manager, and Microsoft Graph.",
+      "cves": [],
+      "affected": "Organizations integrating ClickDimensions with Microsoft Dynamics 365 using a Microsoft Entra ID application client secret.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a public ClickDimensions vendor advisory. On December 21, 2026, Huntress (@HuntressLabs) reported observing unauthorized abuse of ClickDimensions customer Entra ID application secrets since December 18 across 18 Huntress-protected tenants. Attackers used the stolen secrets to obtain tokens for Dataverse, Azure Resource Manager, and Microsoft Graph, and in at least one tenant compromised a password-only app owner account to add six new secrets across three applications.",
+      "action": "Revoke the Entra ID client secret used for ClickDimensions, audit the affected app's sign-in logs and secrets, enforce MFA on the app owner account, and wait for ClickDimensions' guidance before creating a replacement secret.",
+      "steps": [
+        "Revoke the Microsoft Entra ID client secret configured for ClickDimensions integration with Dynamics 365.",
+        "Review sign-in and audit logs for the affected Entra ID application for unrecognized tokens, accounts, or newly added secrets (since December 18, 2026).",
+        "Secure the application owner account with phishing-resistant MFA and review its permissions; do not generate a replacement secret in ClickDimensions until ClickDimensions confirms it is safe."
+      ],
+      "gaps": "Reported by Huntress on X; no public ClickDimensions advisory URL or root-cause disclosure has been published yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://x.com/HuntressLabs/status/2135096055909773632",
+        "original_published_at": "2026-12-21T19:32:02Z",
+        "first_seen_at": "2026-12-21T22:31:12Z",
+        "detected_via": "x:exploitation"
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "x-huntress-clickdimensions-2",
+          "kind": "social_report",
+          "url": "https://x.com/HuntressLabs/status/2135096055909773632",
+          "label": "Huntress (@HuntressLabs) on X (2/6): Unauthorized abuse of ClickDimensions Entra ID app secrets across 18 tenants",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "discovery"
+          ]
+        },
+        {
+          "id": "x-huntress-clickdimensions-6",
+          "kind": "social_report",
+          "url": "https://x.com/HuntressLabs/status/2135096512036454419",
+          "label": "Huntress (@HuntressLabs) on X (6/6): Remediation guidance for ClickDimensions customers",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sitejet-builder-cpanel-rce-152738",
+      "product": "WebPros Sitejet Builder for cPanel",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical CVSS 9.8 unauthenticated remote code execution via argument injection (CVE-2026-152738) in Sitejet Builder for cPanel before 4.15.6-1.",
+      "cves": [
+        "CVE-2026-152738"
+      ],
+      "affected": "WebPros Sitejet Builder for cPanel versions prior to 4.15.6-1.",
+      "fixes": [
+        {
+          "component": "Sitejet Builder for cPanel",
+          "version": "4.15.6-1",
+          "platform": "linux",
+          "branch": "4.15.x",
+          "cves": [
+            "CVE-2026-152738"
+          ],
+          "source_ids": [
+            "cve-2026-152738",
+            "cpanel-advisory-152738"
+          ]
+        }
+      ],
+      "summary": "WebPros published CVE-2026-152738 (CVSS 9.8) on December 21, 2026 for an argument injection vulnerability in Sitejet Builder for cPanel prior to 4.15.6-1. An unauthenticated remote attacker can exploit the flaw to execute arbitrary commands as the hosting account user.",
+      "action": "Update Sitejet Builder for cPanel to version 4.15.6-1 or later immediately.",
+      "steps": [
+        "Check the installed Sitejet Builder for cPanel package version on all cPanel/WHM servers.",
+        "Update Sitejet Builder for cPanel to 4.15.6-1 or newer via WHM/cPanel package updates."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152738"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152738",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-152738"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-152738",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152738",
+          "label": "CVE.org: CVE-2026-152738 (Sitejet Builder for cPanel argument injection RCE)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cpanel-advisory-152738",
+          "kind": "vendor_advisory",
+          "url": "https://support.cpanel.net/hc/en-us/articles/45887408663063-Vulnerability-CVE-2026-152738-Unauthenticated-Remote-Code-Execution-in-Sitejet-Builder-for-cPanel",
+          "label": "cPanel Support: CVE-2026-152738 Unauthenticated RCE in Sitejet Builder for cPanel",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "x-blackrose-152738",
+          "kind": "social_report",
+          "url": "https://x.com/Blackrose_Fella/status/2135137986002006326",
+          "label": "@Blackrose_Fella on X announcing CVE-2026-152738",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aws-serverless-mcp-server-155803",
+      "product": "AWS Serverless MCP Server (aws-serverless-mcp-server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity template injection (CVE-2026-155803, CVSS 8.4 v4 / 7.8 v3.1) in AWS Serverless MCP Server before 0.2.5 lets tainted agent input create AWS IAM roles or modify CloudFront Functions when write access is enabled.",
+      "cves": [
+        "CVE-2026-155803"
+      ],
+      "affected": "awslabs.aws-serverless-mcp-server versions prior to 0.2.5 when started with write access enabled (--allow-write, the README default).",
+      "fixes": [
+        {
+          "component": "awslabs.aws-serverless-mcp-server",
+          "version": "0.2.5",
+          "platform": "cross_platform",
+          "branch": "0.2.x",
+          "cves": [
+            "CVE-2026-155803"
+          ],
+          "source_ids": [
+            "aws-bulletin-2026-237",
+            "ghsa-55vw-9v3p-3p7g"
+          ]
+        }
+      ],
+      "summary": "AWS published Security Bulletin 2026-237-AWS and CVE-2026-155803 (GHSA-55vw-9v3p-3p7g) on December 21, 2026 for a template injection flaw in the web application deployment tool of AWS Serverless MCP Server before 0.2.5. When run with write access enabled, an actor who controls content processed by the AI agent can inject crafted deployment values to create AWS resources including IAM roles or alter CloudFront Functions.",
+      "action": "Upgrade awslabs.aws-serverless-mcp-server to 0.2.5 or later, and audit existing CloudFormation stacks, IAM roles, and CloudFront Functions if the server was run with write access enabled.",
+      "steps": [
+        "Upgrade awslabs.aws-serverless-mcp-server to version 0.2.5 or later from PyPI.",
+        "If the server was previously run with --allow-write enabled, audit AWS CloudFormation stacks, IAM roles, and CloudFront Functions for unauthorized changes."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155803"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155803",
+          "score": 8.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155803"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "aws-bulletin-2026-237",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-237-aws/",
+          "label": "AWS Security Bulletin 2026-237-AWS: CVE-2026-155803 in AWS Serverless MCP Server",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "ghsa-55vw-9v3p-3p7g",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-55vw-9v3p-3p7g",
+          "label": "GitHub Security Advisory GHSA-55vw-9v3p-3p7g (awslabs/mcp)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-155803",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155803",
+          "label": "CVE.org: CVE-2026-155803",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anchore-enterprise-cmdi-146849",
+      "product": "Anchore Enterprise",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity OS command injection (CVE-2026-146849, CVSS 8.8 v3.1 / 8.7 v4) in Anchore Enterprise catalog service before 6.4.0 allows authenticated users to execute arbitrary commands via malicious container registry responses.",
+      "cves": [
+        "CVE-2026-146849"
+      ],
+      "affected": "Anchore Enterprise versions prior to 6.4.0.",
+      "fixes": [
+        {
+          "component": "Anchore Enterprise",
+          "version": "6.4.0",
+          "platform": "linux",
+          "branch": "6.4.x",
+          "cves": [
+            "CVE-2026-146849"
+          ],
+          "source_ids": [
+            "anchore-rn-640",
+            "cve-2026-146849"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-146849 (CVSS 8.8), published December 21, 2026, affects the Anchore Enterprise catalog service before 6.4.0, which fails to validate container registry response values. Authenticated users permitted to add images or create repository subscriptions can point Anchore at a malicious registry returning crafted manifest lists to execute OS commands as the catalog service user and access other accounts' data.",
+      "action": "Upgrade Anchore Enterprise to version 6.4.0 or later.",
+      "steps": [
+        "Upgrade Anchore Enterprise deployments to 6.4.0 or newer.",
+        "Restrict which users can add external container registries or create repository subscriptions until upgraded."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-146849"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146849",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-146849"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "anchore-rn-640",
+          "kind": "vendor_advisory",
+          "url": "https://docs.anchore.com/current/docs/release_notes/enterprise/6040/",
+          "label": "Anchore Enterprise 6.4.0 Release Notes",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-146849",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-146849",
+          "label": "CVE.org: CVE-2026-146849 (Anchore Enterprise OS command injection)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "vulncheck-anchore-146849",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/anchore-enterprise-before-6.4.0-os-command-injection-via-catalog-service",
+          "label": "VulnCheck Advisory: Anchore Enterprise before 6.4.0 OS Command Injection",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hkuds-nanobot-webui-rebinding-156859",
+      "product": "HKUDS nanobot (nanobot-ai)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity origin validation / DNS rebinding flaw (CVE-2026-156859, CVSS 8.8 v3.1 / 8.7 v4) in HKUDS nanobot before 0.3.0 lets a malicious webpage steal WebUI API tokens and execute shell commands on the user's machine.",
+      "cves": [
+        "CVE-2026-156859"
+      ],
+      "affected": "HKUDS nanobot (nanobot-ai) versions prior to 0.3.0.",
+      "fixes": [
+        {
+          "component": "nanobot-ai",
+          "version": "0.3.0",
+          "platform": "cross_platform",
+          "branch": "0.3.x",
+          "cves": [
+            "CVE-2026-156859"
+          ],
+          "source_ids": [
+            "nanobot-release-030",
+            "cve-2026-156859"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156859 (CVSS 8.8), published December 21, 2026, affects HKUDS nanobot before 0.3.0. The WebUI gateway's /webui/bootstrap route issues WebSocket and REST API tokens to loopback peers without validating Host or Origin headers, enabling a remote attacker to lure a user to a malicious webpage and use DNS rebinding to obtain API tokens and instruct the agent to run shell commands on the host.",
+      "action": "Upgrade HKUDS nanobot (nanobot-ai) to version 0.3.0 or later.",
+      "steps": [
+        "Upgrade nanobot-ai to v0.3.0 or later.",
+        "Restart any running nanobot WebUI gateway instances after updating."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156859"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156859",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156859"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nanobot-release-030",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/HKUDS/nanobot/releases/tag/v0.3.0",
+          "label": "HKUDS/nanobot GitHub Release v0.3.0",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-156859",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156859",
+          "label": "CVE.org: CVE-2026-156859 (HKUDS nanobot WebUI gateway DNS rebinding)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanium-dec21-modules-140259-155264-155931",
+      "product": "Tanium (Automate, Patch, Comply, Reveal, Cloud Workloads)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Tanium published five High-severity advisories (CVSS 8.1-8.8) on December 21 covering unauthorized code execution in Reveal (CVE-2026-155264), use-after-free in Cloud Workloads (CVE-2026-155931), input validation in Automate (CVE-2026-140259), improper access controls in Patch (CVE-2026-140307), and arbitrary file deletion in Comply (CVE-2026-155241).",
+      "cves": [
+        "CVE-2026-140259",
+        "CVE-2026-140307",
+        "CVE-2026-155241",
+        "CVE-2026-155264",
+        "CVE-2026-155931"
+      ],
+      "affected": "Unpatched Tanium Automate, Patch, Comply (Endpoint Configuration Toolset Solution), Reveal, and Cloud Workloads modules.",
+      "fixes": [
+        {
+          "component": "Tanium Automate, Patch, Comply, Reveal, Cloud Workloads",
+          "version": "Patched module releases per TAN-2026-228, TAN-2026-197, TAN-2026-154, TAN-2026-211, and TAN-2026-184",
+          "platform": "cross_platform",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-140259",
+            "CVE-2026-140307",
+            "CVE-2026-155241",
+            "CVE-2026-155264",
+            "CVE-2026-155931"
+          ],
+          "source_ids": [
+            "tanium-tan-2026-228",
+            "tanium-tan-2026-211",
+            "tanium-tan-2026-184",
+            "tanium-tan-2026-197",
+            "tanium-tan-2026-154"
+          ]
+        }
+      ],
+      "summary": "Tanium published five High-severity CVEs on December 21, 2026 across its platform modules: unauthorized code execution in Reveal (CVE-2026-155264, CVSS 8.8, TAN-2026-211), use-after-free in Cloud Workloads (CVE-2026-155931, CVSS 8.8, TAN-2026-184), improper input validation in Automate (CVE-2026-140259, CVSS 8.8, TAN-2026-228), improper access controls in Patch (CVE-2026-140307, CVSS 8.1, TAN-2026-197), and arbitrary file deletion in Comply / Endpoint Configuration Toolset Solution (CVE-2026-155241, CVSS 8.1, TAN-2026-154).",
+      "action": "Apply the patched Tanium module updates referenced in TAN-2026-228, TAN-2026-211, TAN-2026-184, TAN-2026-197, and TAN-2026-154.",
+      "steps": [
+        "Review Tanium security advisories TAN-2026-228, TAN-2026-211, TAN-2026-184, TAN-2026-197, and TAN-2026-154 for exact fixed module builds.",
+        "Upgrade Automate, Reveal, Cloud Workloads, Patch, and Comply modules to the patched versions."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155264"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155264",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155264"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155931",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155931"
+          ]
+        },
+        {
+          "cve": "CVE-2026-140259",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-140259"
+          ]
+        },
+        {
+          "cve": "CVE-2026-140307",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-140307"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155241",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155241"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tanium-tan-2026-211",
+          "kind": "vendor_advisory",
+          "url": "https://security.tanium.com/TAN-2026-211",
+          "label": "Tanium Advisory TAN-2026-211 (Reveal CVE-2026-155264)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "tanium-tan-2026-184",
+          "kind": "vendor_advisory",
+          "url": "https://security.tanium.com/TAN-2026-184",
+          "label": "Tanium Advisory TAN-2026-184 (Cloud Workloads CVE-2026-155931)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "tanium-tan-2026-228",
+          "kind": "vendor_advisory",
+          "url": "https://security.tanium.com/TAN-2026-228",
+          "label": "Tanium Advisory TAN-2026-228 (Automate CVE-2026-140259)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "tanium-tan-2026-197",
+          "kind": "vendor_advisory",
+          "url": "https://security.tanium.com/TAN-2026-197",
+          "label": "Tanium Advisory TAN-2026-197 (Patch CVE-2026-140307)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "tanium-tan-2026-154",
+          "kind": "vendor_advisory",
+          "url": "https://security.tanium.com/TAN-2026-154",
+          "label": "Tanium Advisory TAN-2026-154 (Comply CVE-2026-155241)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-155264",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155264",
+          "label": "CVE.org: CVE-2026-155264",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-155931",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155931",
+          "label": "CVE.org: CVE-2026-155931",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-140259",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-140259",
+          "label": "CVE.org: CVE-2026-140259",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-140307",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-140307",
+          "label": "CVE.org: CVE-2026-140307",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-155241",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155241",
+          "label": "CVE.org: CVE-2026-155241",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-passwordfree-auth-bypass-86704",
+      "product": "PasswordFree WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated authentication bypass (CVE-2026-86704) in PasswordFree WordPress plugin before 1.1.8 allows attackers to obtain a session for any user, including administrators.",
+      "cves": [
+        "CVE-2026-86704"
+      ],
+      "affected": "PasswordFree WordPress plugin versions prior to 1.1.8.",
+      "fixes": [
+        {
+          "component": "PasswordFree WordPress plugin",
+          "version": "1.1.8",
+          "platform": "cross_platform",
+          "branch": "1.1.x",
+          "cves": [
+            "CVE-2026-86704"
+          ],
+          "source_ids": [
+            "cve-2026-86704",
+            "wpscan-86704"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-86704, published December 21, 2026, affects the PasswordFree WordPress plugin prior to 1.1.8. One of the plugin's REST routes fails to verify the login code, allowing an unauthenticated remote attacker to obtain a valid session for any WordPress user, including site administrators.",
+      "action": "Update the PasswordFree WordPress plugin to version 1.1.8 or later, or disable it until updated.",
+      "steps": [
+        "Update PasswordFree to version 1.1.8 or later in WordPress.",
+        "Audit administrator accounts and active sessions if the site ran a vulnerable version."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-86704"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-86704",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-86704",
+          "label": "CVE.org: CVE-2026-86704 (PasswordFree authentication bypass)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wpscan-86704",
+          "kind": "researcher_report",
+          "url": "https://wpscan.com/vulnerability/ff9d3053-be3e-4cb9-903e-cea48be9eb15/",
+          "label": "WPScan Vulnerability Entry: PasswordFree < 1.1.8 Auth Bypass",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-woocommerce-live-preview-87751",
+      "product": "WooCommerce Live Preview WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated arbitrary file upload (CVE-2026-87751) in WooCommerce Live Preview WordPress plugin before 3.0.0 allows remote attackers to upload arbitrary files to a publicly accessible directory.",
+      "cves": [
+        "CVE-2026-87751"
+      ],
+      "affected": "WooCommerce Live Preview WordPress plugin versions prior to 3.0.0.",
+      "fixes": [
+        {
+          "component": "WooCommerce Live Preview WordPress plugin",
+          "version": "3.0.0",
+          "platform": "cross_platform",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-87751"
+          ],
+          "source_ids": [
+            "cve-2026-87751",
+            "wpscan-87751"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-87751, published December 21, 2026, affects the WooCommerce Live Preview WordPress plugin before 3.0.0. The plugin fails to validate the type or extension of uploaded files before writing them to a publicly accessible directory, allowing unauthenticated attackers to upload arbitrary files (potentially enabling remote code execution).",
+      "action": "Update WooCommerce Live Preview to version 3.0.0 or later, or deactivate the plugin until updated.",
+      "steps": [
+        "Update WooCommerce Live Preview to 3.0.0 or later.",
+        "Inspect public upload directories for unexpected PHP or script files if a vulnerable version was exposed."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-87751"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-87751",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-87751",
+          "label": "CVE.org: CVE-2026-87751 (WooCommerce Live Preview arbitrary file upload)",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wpscan-87751",
+          "kind": "researcher_report",
+          "url": "https://wpscan.com/vulnerability/e6ba031f-261a-4b16-9a66-d00a11a06a4a/",
+          "label": "WPScan Vulnerability Entry: WooCommerce Live Preview < 3.0.0 Arbitrary File Upload",
+          "checked_at": "2026-12-21T22:31:12Z",
+          "supports": [
+            "summary",
+            "fixes"
           ]
         }
       ]
