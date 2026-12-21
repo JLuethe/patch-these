@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-21.md) · [Structured data](data/2026-12-21.json)
 
-Coverage: 21 December 2026. Updated: 21 Dec 2026 · 9:59 AM PST.
+Coverage: 21 December 2026. Updated: 21 Dec 2026 · 10:34 AM PST.
 
 ### Early signals: not yet verified
 
@@ -35,6 +35,8 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 9:59 AM PST.
 - **[JupyterLab and Jupyter Notebook](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-jupyterlab-settings-import-156100) — Act soon / Update:** Upgrade JupyterLab to 4.6.7+ (or 4.7.0rc0+) and Jupyter Notebook to 7.6.6+ (or 7.7.0rc0+), and avoid importing untrusted settings files.
 - **[FFmpeg](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-ffmpeg-morpho-heap-oob-156414) — Act soon / Update:** Apply upstream FFmpeg fix commit c9d616f7de73bc318f705b845616e70b1ce4e2c1 or update FFmpeg packages once your OS or media pipeline ships the patched build.
 - **[Overwolf for Windows](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-overwolf-windows-updater-lpe-156319) — Act soon / Update:** Update Overwolf for Windows to version 0.314.1.1 or later.
+- **[Cursor](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-cursor-git-markdown-rce-156671) — Act soon / Update:** Update Cursor past version 3.35.11 to the latest release.
+- **[PDF24 Creator](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-pdf24-creator-webview-rce-144859-144860) — Act soon / Update:** Update PDF24 Creator for Windows to version 11.31.0 or later.
 
 ### For app and server owners
 
@@ -72,6 +74,13 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 9:59 AM PST.
 - **[Guard Core (Python)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-guard-core-auth-bypass-156537) — Act soon / Update:** Upgrade guard-core to version 3.13.0 and redeploy affected Python services.
 - **[LobeHub LobeChat](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-lobechat-checkauth-156250) — Act soon / Mitigate:** Place self-hosted LobeChat instances behind an authenticated reverse proxy or restrict access to TTS/STT and OpenAI API routes immediately, and rotate OpenAI API keys if your instance was publicly exposed.
 - **[Ubuntu krb5 (MIT Kerberos 5)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-ubuntu-krb5-usn-9887-1) — Act soon / Update:** Update krb5 packages on affected Ubuntu systems to the USN-9887-1 versions (or upgrade upstream MIT Kerberos 5 deployments to 1.22.5 or later) and restart Kerberos services.
+- **[Sonatype Nexus Repository 3](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-sonatype-nexus-repo3-154392) — Act soon / Update:** Upgrade Sonatype Nexus Repository 3 to 3.99.0 or later, and avoid reusing deleted local usernames until upgraded.
+- **[JoomCCK (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-joomcck-joomla-rce-sqli-privesc-154683) — Act soon / Update:** Update JoomCCK to version 6.4.5 immediately and audit Joomla user accounts for unauthorized Super Users.
+- **[Elysia](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-elysia-aot-false-bypasses-156669-156670) — Act soon / Update:** Upgrade Elysia to 1.4.31 or later, especially for services instantiated with aot:false.
+- **[TrendAI Vision One Service Gateway](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-trendai-vision-one-service-gateway-147596-147597) — Act soon / Update:** Upgrade TrendAI Vision One Service Gateway to 3.0.39 or later and disable optional support access when not actively needed.
+- **[Axios](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-axios-proxy-hijack-144328) — Act soon / Update:** Upgrade the axios npm package to 1.22.0 (or 0.36.0 on the 0.x branch).
+- **[Eclipse Ditto](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-eclipse-ditto-sandbox-authz-xss-155500) — Act soon / Update:** Upgrade Eclipse Ditto to 3.9.12 or 3.8.17.
+- **[yaronf/httpsign](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-httpsign-content-digest-bypass-156187) — Act soon / Update:** Update the github.com/yaronf/httpsign Go dependency to v0.7.1 or later and rebuild.
 
 <!-- END GENERATED EDITION -->
 

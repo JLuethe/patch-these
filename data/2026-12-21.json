@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-21",
   "coverage_end": "2026-12-21",
   "published_at": "2026-12-21T08:28:21Z",
-  "updated_at": "2026-12-21T17:59:25Z",
+  "updated_at": "2026-12-21T18:34:57Z",
   "corrections": [
     {
       "at": "2026-12-21T08:28:21Z",
@@ -78,6 +78,21 @@
       "summary": "Feed wake (ubuntu-usn): added verified Act soon item for Ubuntu USN-9887-1 Kerberos (krb5) security update patching six MIT Kerberos 5 vulnerabilities (CVE-2026-137717, CVE-2026-144714, CVE-2026-144713, CVE-2026-144716, CVE-2026-131918, CVE-2026-138338).",
       "item_ids": [
         "ubuntu-krb5-usn-9887-1"
+      ]
+    },
+    {
+      "at": "2026-12-21T18:34:57Z",
+      "summary": "10 AM social scan: added 9 verified Act soon items (Sonatype Nexus Repository 3 CVE-2026-154392, JoomCCK for Joomla CVE-2026-154683/154684/154685, Elysia CVE-2026-156669/156670, Cursor CVE-2026-156671, PDF24 Creator CVE-2026-144859/144860, TrendAI Vision One Service Gateway CVE-2026-147596/147597, Axios CVE-2026-144328, Eclipse Ditto CVE-2026-155500/151683/151685, yaronf/httpsign CVE-2026-156187).",
+      "item_ids": [
+        "sonatype-nexus-repo3-154392",
+        "joomcck-joomla-rce-sqli-privesc-154683",
+        "elysia-aot-false-bypasses-156669-156670",
+        "cursor-git-markdown-rce-156671",
+        "pdf24-creator-webview-rce-144859-144860",
+        "trendai-vision-one-service-gateway-147596-147597",
+        "axios-proxy-hijack-144328",
+        "eclipse-ditto-sandbox-authz-xss-155500",
+        "httpsign-content-digest-bypass-156187"
       ]
     }
   ],
@@ -780,7 +795,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical information disclosure (CVE-2026-154272 / SA-CONTRIB-2026-0417) in Drupal JSON:API Resources 0.0.0–1.10.0 allows forceful browsing via incorrect authorization.",
+      "priority_reason": "Critical information disclosure (CVE-2026-154272 / SA-CONTRIB-2026-0417) in Drupal JSON:API Resources 0.0.0\u20131.10.0 allows forceful browsing via incorrect authorization.",
       "cves": [
         "CVE-2026-154272"
       ],
@@ -2072,7 +2087,7 @@
           "id": "cve-2026-156414",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156414",
-          "label": "CVE-2026-156414 record (FFmpeg 5.0–9.1 morpho filter heap OOB)",
+          "label": "CVE-2026-156414 record (FFmpeg 5.0\u20139.1 morpho filter heap OOB)",
           "checked_at": "2026-12-21T14:29:19Z",
           "supports": [
             "summary",
@@ -2178,7 +2193,7 @@
       "cves": [
         "CVE-2026-19236"
       ],
-      "affected": "Mysoft Dijital Dönüşüm A.Ş. Kargo CRM versions 03.045 through <04.0266.",
+      "affected": "Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM versions 03.045 through <04.0266.",
       "fixes": [
         {
           "component": "Kargo CRM",
@@ -2193,7 +2208,7 @@
           ]
         }
       ],
-      "summary": "Turkey's national CERT (USOM) published TR-26-1796 / CVE-2026-19236 (CVSS 8.8) for an authenticated SQL injection vulnerability in Mysoft Dijital Dönüşüm A.Ş. Kargo CRM (>=03.045, <04.0266) that can lead to operating system command execution.",
+      "summary": "Turkey's national CERT (USOM) published TR-26-1796 / CVE-2026-19236 (CVSS 8.8) for an authenticated SQL injection vulnerability in Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM (>=03.045, <04.0266) that can lead to operating system command execution.",
       "action": "Upgrade Mysoft Dijital Kargo CRM to version 04.0266 or later.",
       "steps": [
         "Upgrade Kargo CRM to version 04.0266 or newer.",
@@ -2328,7 +2343,7 @@
       ],
       "affected": "Apple Safari < 27.3, iOS < 27.3, iPadOS < 27.3 (and < 26.7.4), macOS Golden Gate < 27.3, visionOS < 27.3.",
       "fixes": [],
-      "summary": "Public PoC availability has not yet been independently confirmed by Apple or CISA, but security tracking (@ndayland) reported on December 21 that a public PoC repository for CVE-2026-145404 (CVSS 8.8)—a WebKit/Safari type confusion vulnerability patched on December 14 in Apple's 27.3 releases—has been published.",
+      "summary": "Public PoC availability has not yet been independently confirmed by Apple or CISA, but security tracking (@ndayland) reported on December 21 that a public PoC repository for CVE-2026-145404 (CVSS 8.8)\u2014a WebKit/Safari type confusion vulnerability patched on December 14 in Apple's 27.3 releases\u2014has been published.",
       "action": "Check whether your Apple devices (iOS, iPadOS, macOS, Safari, visionOS) are already running 27.3 (or iPadOS 26.7.4) while monitoring for independent confirmation of the reported public PoC.",
       "steps": [
         "Install iOS 27.3, iPadOS 27.3 (or 26.7.4), macOS 27.3, Safari 27.3, and visionOS 27.3 via System Settings / Software Update.",
@@ -2469,7 +2484,7 @@
           "id": "acn-carel-149358",
           "kind": "government_alert",
           "url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
-          "label": "CSIRT Italia (ACN): Rilevata vulnerabilità in prodotti CAREL (CVE-2026-149358)",
+          "label": "CSIRT Italia (ACN): Rilevata vulnerabilit\u00e0 in prodotti CAREL (CVE-2026-149358)",
           "checked_at": "2026-12-21T16:35:45Z",
           "supports": [
             "summary",
@@ -3898,6 +3913,929 @@
           "checked_at": "2026-12-21T17:59:25Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sonatype-nexus-repo3-154392",
+      "product": "Sonatype Nexus Repository 3",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical improper bearer token invalidation in Sonatype Nexus Repository 3 before 3.99.0 (CVE-2026-154392, CVSS 9.1) allows a deleted user's token to authenticate as a later account with the same user ID.",
+      "cves": [
+        "CVE-2026-154392"
+      ],
+      "affected": "Sonatype Nexus Repository 3 versions 3.0.0 through 3.98.x (before 3.99.0).",
+      "fixes": [
+        {
+          "component": "Sonatype Nexus Repository 3",
+          "version": "3.99.0",
+          "platform": "cross_platform",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-154392"
+          ],
+          "source_ids": [
+            "cve-2026-154392",
+            "sonatype-advisory-154392"
+          ]
+        }
+      ],
+      "summary": "Sonatype Nexus Repository 3 before 3.99.0 fails to properly invalidate format-specific bearer tokens when a local user account is deleted (CVE-2026-154392, CVSS 9.1). If a new local account is later created with the same user ID, a bearer token issued for the deleted account can authenticate as the new user and inherit its privileges.",
+      "action": "Upgrade Sonatype Nexus Repository 3 to 3.99.0 or later, and avoid reusing deleted local usernames until upgraded.",
+      "steps": [
+        "Upgrade Sonatype Nexus Repository 3 to version 3.99.0 or later.",
+        "Audit recently deleted and recreated local user IDs and revoke any lingering format-specific bearer tokens."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-154392"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154392",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-154392"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-154392",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154392",
+          "label": "CVE-2026-154392 (Sonatype Nexus Repository 3 bearer token invalidation)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "sonatype-advisory-154392",
+          "kind": "vendor_advisory",
+          "url": "https://support.sonatype.com/hc/en-us/articles/58676340610963/",
+          "label": "Sonatype security advisory for CVE-2026-154392",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joomcck-joomla-rce-sqli-privesc-154683",
+      "product": "JoomCCK (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three Critical unauthenticated flaws in JoomCCK 1.0\u20136.4.4 for Joomla (CVE-2026-154683 OS command injection, CVE-2026-154684 SQL injection, CVE-2026-154685 Super User privilege escalation; all CVSS 9.3), fixed in 6.4.5.",
+      "cves": [
+        "CVE-2026-154683",
+        "CVE-2026-154684",
+        "CVE-2026-154685"
+      ],
+      "affected": "JoomCCK extension for Joomla versions 1.0 through 6.4.4.",
+      "fixes": [
+        {
+          "component": "JoomCCK for Joomla",
+          "version": "6.4.5",
+          "platform": "cross_platform",
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-154683",
+            "CVE-2026-154684",
+            "CVE-2026-154685"
+          ],
+          "source_ids": [
+            "joomcck-ghsa-9c5m",
+            "joomcck-rel-645"
+          ]
+        }
+      ],
+      "summary": "JoomCCK 1.0 through 6.4.4 for Joomla contains three Critical unauthenticated vulnerabilities (each CVSS 9.3): OS command injection in the Audio field AJAX endpoint (CVE-2026-154683), SQL injection in the Multi-level select and Geo fields (CVE-2026-154684), and Super User account registration via client-supplied group IDs in the Register field (CVE-2026-154685). All three are fixed in JoomCCK 6.4.5.",
+      "action": "Update JoomCCK to version 6.4.5 immediately and audit Joomla user accounts for unauthorized Super Users.",
+      "steps": [
+        "Upgrade the JoomCCK Joomla extension to version 6.4.5 or later.",
+        "Review Joomla administrator and Super User accounts for unexpected registrations.",
+        "Check web server logs for suspicious requests to JoomCCK field AJAX endpoints."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-154683"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154683",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-154683"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154684",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-154684"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154685",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-154685"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-154683",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154683",
+          "label": "CVE-2026-154683 (JoomCCK unauthenticated OS command injection)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-154684",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154684",
+          "label": "CVE-2026-154684 (JoomCCK unauthenticated SQL injection)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-154685",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-154685",
+          "label": "CVE-2026-154685 (JoomCCK Super User privilege escalation)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "joomcck-ghsa-9c5m",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/JoomCoder-com/JoomCCK/security/advisories/GHSA-9c5m-pmpw-rj9f",
+          "label": "JoomCCK GitHub Security Advisory GHSA-9c5m-pmpw-rj9f",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "joomcck-rel-645",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/JoomCoder-com/JoomCCK/releases/tag/6.4.5",
+          "label": "JoomCCK 6.4.5 release",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elysia-aot-false-bypasses-156669-156670",
+      "product": "Elysia",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High-severity dynamic-mode (aot:false) security bypasses in Elysia before 1.4.31: skipped onBeforeHandle guards on mount() routes (CVE-2026-156669, CVSS 8.8) and fail-open Standard Schema validation (CVE-2026-156670, CVSS 8.7).",
+      "cves": [
+        "CVE-2026-156669",
+        "CVE-2026-156670"
+      ],
+      "affected": "Elysia 1.4.22 through 1.4.30 (CVE-2026-156669) and before 1.4.30 (CVE-2026-156670) when instantiated with aot:false.",
+      "fixes": [
+        {
+          "component": "Elysia",
+          "version": "1.4.31",
+          "platform": "cross_platform",
+          "branch": "1.4.x",
+          "cves": [
+            "CVE-2026-156669",
+            "CVE-2026-156670"
+          ],
+          "source_ids": [
+            "elysia-ghsa-wc83",
+            "elysia-ghsa-2p5p"
+          ]
+        }
+      ],
+      "summary": "Elysia applications running in dynamic mode (aot:false) are affected by two High-severity bypasses: CVE-2026-156669 (CVSS 8.8, 1.4.22 before 1.4.31) skips onBeforeHandle and other lifecycle hooks for mount()-registered routes, bypassing authentication or authorization guards; CVE-2026-156670 (CVSS 8.7, before 1.4.30) fails open on Standard Schema validators (such as Zod and Valibot) because failure objects are compared against boolean false.",
+      "action": "Upgrade Elysia to 1.4.31 or later, especially for services instantiated with aot:false.",
+      "steps": [
+        "Update the elysia package to 1.4.31 or later and redeploy.",
+        "Review any routes registered via mount() or validated with Standard Schema libraries when aot:false is enabled."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156669"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156669",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156669"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156670",
+          "score": 8.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156670"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156669",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156669",
+          "label": "CVE-2026-156669 (Elysia mount() lifecycle hook bypass)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-156670",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156670",
+          "label": "CVE-2026-156670 (Elysia Standard Schema fail-open validation)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "elysia-ghsa-wc83",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/elysiajs/elysia/security/advisories/GHSA-wc83-j7p2-6rv9",
+          "label": "Elysia GHSA-wc83-j7p2-6rv9",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "elysia-ghsa-2p5p",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/elysiajs/elysia/security/advisories/GHSA-2p5p-r4r9-f9jm",
+          "label": "Elysia GHSA-2p5p-r4r9-f9jm",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cursor-git-markdown-rce-156671",
+      "product": "Cursor",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity 1-click remote code execution in Cursor through 3.35.11 (CVE-2026-156671, CVSS 8.6) via command: URIs injected in Git commit metadata rendered in trusted Markdown hovers.",
+      "cves": [
+        "CVE-2026-156671"
+      ],
+      "affected": "Cursor through 3.35.11.",
+      "fixes": [
+        {
+          "component": "Cursor",
+          "version": "versions after 3.35.11",
+          "platform": "cross_platform",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-156671"
+          ],
+          "source_ids": [
+            "cve-2026-156671",
+            "aisle-cursor-rce-blog"
+          ]
+        }
+      ],
+      "summary": "Cursor through 3.35.11 renders attacker-controlled Git commit metadata (author name, email, and commit message) into Markdown hovers for blame, timeline, and source-control graph views with isTrusted=true without neutralizing Markdown links (CVE-2026-156671, CVSS 8.6). Clicking a crafted link in an untrusted repository can execute arbitrary command: URIs without confirmation.",
+      "action": "Update Cursor past version 3.35.11 to the latest release.",
+      "steps": [
+        "Check your installed Cursor version and update to a release newer than 3.35.11.",
+        "Avoid clicking links inside Git blame, timeline, or graph hovers on untrusted repositories until updated."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156671"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156671",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156671"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156671",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156671",
+          "label": "CVE-2026-156671 (Cursor 1-click RCE via Git commit metadata Markdown hovers)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "aisle-cursor-rce-blog",
+          "kind": "researcher_report",
+          "url": "https://aisle.com/blog/aisle-discovers-1-click-rce-vulnerability-in-cursor-vs-code-and-google-antigravity",
+          "label": "AISLE disclosure blog on Cursor, VS Code, and Google Antigravity 1-click RCE",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf24-creator-webview-rce-144859-144860",
+      "product": "PDF24 Creator",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High-severity arbitrary code execution flaws in PDF24 Creator for Windows before 11.31.0 (CVE-2026-144859 and CVE-2026-144860, both CVSS 7.8) via crafted PDF bookmarks or invoice JSON files.",
+      "cves": [
+        "CVE-2026-144859",
+        "CVE-2026-144860"
+      ],
+      "affected": "PDF24 Creator for Windows 11.26.0 through 11.30.x (CVE-2026-144859) and 11.2.0 through 11.30.x (CVE-2026-144860).",
+      "fixes": [
+        {
+          "component": "PDF24 Creator for Windows",
+          "version": "11.31.0",
+          "platform": "windows",
+          "branch": "11.x",
+          "cves": [
+            "CVE-2026-144859",
+            "CVE-2026-144860"
+          ],
+          "source_ids": [
+            "cve-2026-144859",
+            "cve-2026-144860",
+            "pdf24-changelog"
+          ]
+        }
+      ],
+      "summary": "PDF24 Creator for Windows before 11.31.0 renders PDF bookmark titles (CVE-2026-144859, CVSS 7.8) and imported JSON invoice fields (CVE-2026-144860, CVSS 7.8) as HTML inside its embedded WebView in Toolbox features, letting crafted files execute JavaScript with access to native application functions for arbitrary code execution.",
+      "action": "Update PDF24 Creator for Windows to version 11.31.0 or later.",
+      "steps": [
+        "Download and install PDF24 Creator 11.31.0 or later on Windows endpoints.",
+        "Do not open untrusted PDFs in Edit PDF bookmarks or import untrusted JSON invoices until updated."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-144859"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144859",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-144859"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144860",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-144860"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-144859",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144859",
+          "label": "CVE-2026-144859 (PDF24 Creator RCE via crafted PDF bookmarks)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-144860",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144860",
+          "label": "CVE-2026-144860 (PDF24 Creator RCE via crafted invoice JSON)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "pdf24-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://creator.pdf24.org/changelog/en.html",
+          "label": "PDF24 Creator changelog",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendai-vision-one-service-gateway-147596-147597",
+      "product": "TrendAI Vision One Service Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High-severity privileged access flaws in Trend Micro TrendAI Vision One Service Gateway 3.0 before 3.0.39 (CVE-2026-147596 default credentials and CVE-2026-147597 shared support access key; both CVSS 7.5).",
+      "cves": [
+        "CVE-2026-147596",
+        "CVE-2026-147597"
+      ],
+      "affected": "Trend Micro TrendAI Vision One Service Gateway 3.0 before 3.0.39 when the optional support access feature is enabled.",
+      "fixes": [
+        {
+          "component": "TrendAI Vision One Service Gateway",
+          "version": "3.0.39",
+          "platform": "appliance",
+          "branch": "3.0",
+          "cves": [
+            "CVE-2026-147596",
+            "CVE-2026-147597"
+          ],
+          "source_ids": [
+            "cve-2026-147596",
+            "cve-2026-147597",
+            "trendmicro-ka-0025632"
+          ]
+        }
+      ],
+      "summary": "Trend Micro TrendAI Vision One Service Gateway 3.0 before 3.0.39 contains a default credential vulnerability (CVE-2026-147596, CVSS 7.5) and a shared pre-installed support access key vulnerability (CVE-2026-147597, CVSS 7.5) affecting appliances with the optional support access feature enabled, allowing privileged appliance access.",
+      "action": "Upgrade TrendAI Vision One Service Gateway to 3.0.39 or later and disable optional support access when not actively needed.",
+      "steps": [
+        "Upgrade TrendAI Vision One Service Gateway appliances to version 3.0.39 or later per KA-0025632.",
+        "Verify whether optional support access was enabled and disable it unless actively required for a support session."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-147596"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-147596",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-147596"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147597",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-147597"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-147596",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-147596",
+          "label": "CVE-2026-147596 (TrendAI Vision One Service Gateway default credentials)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-147597",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-147597",
+          "label": "CVE-2026-147597 (TrendAI Vision One Service Gateway shared support key)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "trendmicro-ka-0025632",
+          "kind": "vendor_advisory",
+          "url": "https://success.trendmicro.com/en-US/solution/KA-0025632",
+          "label": "Trend Micro advisory KA-0025632",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axios-proxy-hijack-144328",
+      "product": "Axios",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity proxy hijacking gadget in Axios Node.js HTTP adapter (CVE-2026-144328 / GHSA-vwp8-gcp6-rrjw) allows a polluted Object.prototype to inject HTTP_PROXY/HTTPS_PROXY and intercept outbound requests.",
+      "cves": [
+        "CVE-2026-144328"
+      ],
+      "affected": "Axios npm package versions 0.14.0 through 0.34.0 and 1.0.0 through 1.21.0 on Node.js.",
+      "fixes": [
+        {
+          "component": "axios (1.x)",
+          "version": "1.22.0",
+          "platform": "cross_platform",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-144328"
+          ],
+          "source_ids": [
+            "axios-ghsa-vwp8"
+          ]
+        },
+        {
+          "component": "axios (0.x)",
+          "version": "0.36.0",
+          "platform": "cross_platform",
+          "branch": "0.x",
+          "cves": [
+            "CVE-2026-144328"
+          ],
+          "source_ids": [
+            "axios-ghsa-vwp8"
+          ]
+        }
+      ],
+      "summary": "Axios 0.14.0\u20130.34.0 and 1.0.0\u20131.21.0 read proxy environment variables via prototype-chain lookups on process.env in the Node.js HTTP adapter (CVE-2026-144328, High). In applications with a prototype pollution bug, an attacker can inject proxy settings to route outbound requests through an attacker-controlled server and intercept credentials or forge responses. Fixed in 1.22.0 and 0.36.0 alongside three Medium prototype-pollution/socketPath advisories.",
+      "action": "Upgrade the axios npm package to 1.22.0 (or 0.36.0 on the 0.x branch).",
+      "steps": [
+        "Update axios to 1.22.0 (or 0.36.0 for 0.x projects) in Node.js services and rebuild.",
+        "Audit dependencies for prototype pollution vulnerabilities."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "axios-ghsa-vwp8"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "axios-ghsa-vwp8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/axios/axios/security/advisories/GHSA-vwp8-gcp6-rrjw",
+          "label": "Axios GHSA-vwp8-gcp6-rrjw (CVE-2026-144328)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eclipse-ditto-sandbox-authz-xss-155500",
+      "product": "Eclipse Ditto",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three High-severity flaws in Eclipse Ditto through 3.8.16 and 3.9.11: connectivity JS sandbox escape (CVE-2026-155500, CVSS 8.2), policy cache authorization bypass (CVE-2026-151683, CVSS 8.7), and Explorer UI XSS (CVE-2026-151685, CVSS 8.4).",
+      "cves": [
+        "CVE-2026-155500",
+        "CVE-2026-151683",
+        "CVE-2026-151685"
+      ],
+      "affected": "Eclipse Ditto versions through 3.8.16 and 3.9.0 through 3.9.11.",
+      "fixes": [
+        {
+          "component": "Eclipse Ditto (3.9.x)",
+          "version": "3.9.12",
+          "platform": "cross_platform",
+          "branch": "3.9.x",
+          "cves": [
+            "CVE-2026-155500",
+            "CVE-2026-151683",
+            "CVE-2026-151685"
+          ],
+          "source_ids": [
+            "ditto-ghsa-9vrp"
+          ]
+        },
+        {
+          "component": "Eclipse Ditto (3.8.x)",
+          "version": "3.8.17",
+          "platform": "cross_platform",
+          "branch": "3.8.x",
+          "cves": [
+            "CVE-2026-155500",
+            "CVE-2026-151683",
+            "CVE-2026-151685"
+          ],
+          "source_ids": [
+            "ditto-ghsa-9vrp"
+          ]
+        }
+      ],
+      "summary": "Eclipse Ditto through 3.8.16 and 3.9.11 has three High-severity flaws: CommonJS require() in connectivity JavaScript payload mapping loads modules before validating sandboxed paths (CVE-2026-155500, CVSS 8.2), cached policy IDs can authorize Thing commands against the wrong policy (CVE-2026-151683, CVSS 8.7), and Explorer UI renders untrusted Thing metadata unescaped leading to XSS (CVE-2026-151685, CVSS 8.4). Fixed in 3.8.17 and 3.9.12.",
+      "action": "Upgrade Eclipse Ditto to 3.9.12 or 3.8.17.",
+      "steps": [
+        "Upgrade Eclipse Ditto deployments to 3.9.12 (3.9 branch) or 3.8.17 (3.8 branch).",
+        "Review connectivity service JavaScript payload mappings and rotate connectivity secrets if untrusted scripts could be configured."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-155500"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155500",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155500"
+          ]
+        },
+        {
+          "cve": "CVE-2026-151683",
+          "score": 8.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-151683"
+          ]
+        },
+        {
+          "cve": "CVE-2026-151685",
+          "score": 8.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-151685"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-155500",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155500",
+          "label": "CVE-2026-155500 (Eclipse Ditto JS sandbox escape)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-151683",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151683",
+          "label": "CVE-2026-151683 (Eclipse Ditto policy authorization bypass)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-151685",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151685",
+          "label": "CVE-2026-151685 (Eclipse Ditto Explorer UI XSS)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ditto-ghsa-9vrp",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/eclipse-ditto/ditto/security/advisories/GHSA-9vrp-8pg4-7wmm",
+          "label": "Eclipse Ditto GHSA-9vrp-8pg4-7wmm",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "httpsign-content-digest-bypass-156187",
+      "product": "yaronf/httpsign",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity Content-Digest body integrity verification bypass in Go library yaronf/httpsign before 0.7.1 (CVE-2026-156187, CVSS 8.2) allows tampering with signed HTTP bodies.",
+      "cves": [
+        "CVE-2026-156187"
+      ],
+      "affected": "yaronf/httpsign Go module versions before 0.7.1.",
+      "fixes": [
+        {
+          "component": "yaronf/httpsign",
+          "version": "v0.7.1",
+          "platform": "cross_platform",
+          "branch": "0.7.x",
+          "cves": [
+            "CVE-2026-156187"
+          ],
+          "source_ids": [
+            "cve-2026-156187",
+            "httpsign-ghsa-hfxr"
+          ]
+        }
+      ],
+      "summary": "yaronf/httpsign before v0.7.1 skips Content-Digest HTTP message body verification in WrapHandler and Client when covered components carry key or tr parameters (CVE-2026-156187 / GHSA-hfxr-q854-77rg, CVSS 8.2). A network attacker can modify signed request or response bodies while the signature still passes verification.",
+      "action": "Update the github.com/yaronf/httpsign Go dependency to v0.7.1 or later and rebuild.",
+      "steps": [
+        "Upgrade github.com/yaronf/httpsign to v0.7.1 or later in go.mod and redeploy affected Go services."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156187"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156187",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156187"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156187",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156187",
+          "label": "CVE-2026-156187 (yaronf/httpsign Content-Digest validation bypass)",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "httpsign-ghsa-hfxr",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/yaronf/httpsign/security/advisories/GHSA-hfxr-q854-77rg",
+          "label": "yaronf/httpsign GHSA-hfxr-q854-77rg",
+          "checked_at": "2026-12-21T18:34:57Z",
+          "supports": [
+            "fixes"
           ]
         }
       ]
