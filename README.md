@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-20.md) · [Structured data](data/2026-12-20.json)
 
-Coverage: 20 December 2026. Updated: 20 Dec 2026 · 4:27 PM PST.
+Coverage: 20 December 2026. Updated: 20 Dec 2026 · 6:20 PM PST.
 
 ### Early signals: not yet verified
 
@@ -42,11 +42,14 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 4:27 PM PST.
 
 - **[ComfyUI-Manager](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-comfyui-manager-cred-leak-156189) — Act soon / Update:** Update ComfyUI-Manager to 3.43.2 or later (3.x custom node) or 4.4.2 or later (4.x package; current tag 4.7), rotate any Matrix, YouML, OpenArt, or ComfyWorkflows credentials previously saved on exposed instances, and keep ComfyUI bound to localhost or behind authentication.
 - **[Linksys Velop LN1100](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-linksys-velop-ln1100-156241) — Act soon / Mitigate:** Disable remote management on Linksys Velop LN1100, restrict administrative access to trusted local devices, and watch for a Linksys firmware update.
+- **[Apple macOS](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-apple-macos-syslogd-113929) — Act soon / Update:** Install macOS Golden Gate 27.3, macOS Tahoe 26.7.4, or macOS Sequoia 15.8.4 via System Settings &gt; Software Update.
+- **[FreeRDP](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-freerdp-tsmf-uaf-156038) — Act soon / Update:** Upgrade FreeRDP clients to version 3.34.0 or later.
 
 ### For app and server owners
 
 - **[GitHub Actions &amp; Vercel/Netlify Preview Builds (massimotest2028 fork-PR campaign)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-github-fork-pr-ci-secret-theft-massimotest2028) — Act now / Rotate credentials:** Immediately rotate any CI, preview-build, Vercel/Netlify, or cloud OIDC secrets visible to fork PR builds on December 18–19, delete leaked public Actions artifacts, and require maintainer approval before running fork PR builds.
 - **[SonicWall SMA 1000 Series](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-sonicwall-sma-1000-152654) — Act now / Update:** Update SonicWall SMA 1000 12.4.x appliances to 12.4.3-04052 or later immediately, block external access to management (TCP 8443) and SSH (TCP 22) at the upstream firewall, and check for compromise.
+- **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-xwiki-platform-hql-injection-52472) — Act now / Update:** Upgrade XWiki Platform to 16.10.9, 17.4.2, or 17.5.0 (or newer) immediately and review REST search logs for exploitation attempts.
 - **[Canonical LXD](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-canonical-lxd-restricted-project-153047-153051-153056) — Act soon / Update:** Upgrade Canonical LXD to 4.0.18, 5.0.14, 5.21.12, or 6.10.4 (or later) immediately, especially on multi-tenant hosts using restricted projects or OVN.
 - **[ZITADEL](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-zitadel-cross-org-impersonation-155597) — Act soon / Update:** Upgrade ZITADEL deployments to version 4.20.8 or later immediately; no configuration workaround is available.
 - **[Eclipse Vert.x (vertx-auth-ldap)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-eclipse-vertx-auth-ldap-153857) — Act soon / Update:** Upgrade io.vertx:vertx-auth-ldap to 4.5.38 (4.x) or 5.2.5 (5.x) and ensure LDAP directories disallow unauthenticated binds.
@@ -82,6 +85,13 @@ Coverage: 20 December 2026. Updated: 20 Dec 2026 · 4:27 PM PST.
 - **[Elementor Website Builder (WordPress)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-elementor-xss-112220) — Act soon / Update:** Update the Elementor WordPress plugin to 4.4.1 or later (latest is 4.4.3).
 - **[Netlify GoTrue](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-netlify-gotrue-155626) — Act soon / Mitigate:** Audit self-hosted Netlify GoTrue deployments for unconfirmed pre-created accounts, disable password login where external SSO is authoritative, or migrate to a maintained fork that clears passwords on external provider confirmation.
 - **[IBM ContextForge MCP Gateway (mcp-context-forge)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-ibm-contextforge-mcp-gateway-156321) — Act soon / Update:** Update IBM mcp-context-forge to 1.1.3 or later.
+- **[dcm4che](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-dcm4che-storescp-144471) — Act soon / Update:** Apply the upstream fix (commit 271b9050) or configure an explicit safe --filepath format and restrict network access to DICOM StoreSCP ports.
+- **[Red Hat Quay](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-redhat-quay-ssrf-85472) — Act soon / Update:** Apply the Red Hat Quay security errata (RHSA-2026:119309 through RHSA-2026:119315) for Quay 3.10, 3.12, or 3.14.
+- **[FreeRDP](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-freerdp-tsmf-uaf-156038) — Act soon / Update:** Upgrade FreeRDP clients to version 3.34.0 or later.
+- **[HPE Integrated Lights-Out 7 (iLO 7)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-hpe-ilo7-155709-155710) — Act soon / Update:** Apply the updated HPE iLO 7 firmware referenced in advisory HPESBHF05210 and keep management interfaces isolated on a dedicated out-of-band network.
+- **[Temporal Server](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-temporal-server-mtls-bypass-137003) — Act soon / Update:** Upgrade Temporal Server to a patched release containing PR #13567 and restrict network access to the internal frontend HTTP port.
+- **[qcadoo MES](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-qcadoo-mes-report-console-155808) — Act soon / Update:** Upgrade qcadoo MES to version 3.2.3 or later, and disable showReportDevelopment in production deployments.
+- **[ShortPixel Image Optimizer (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-20/#item-wp-shortpixel-xss-114411) — Act soon / Update:** Update the ShortPixel Image Optimizer WordPress plugin to version 6.6.2 or later.
 
 <!-- END GENERATED EDITION -->
 
