@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-21.md) · [Structured data](data/2026-12-21.json)
 
-Coverage: 21 December 2026. Updated: 21 Dec 2026 · 10:34 AM PST.
+Coverage: 21 December 2026. Updated: 21 Dec 2026 · 12:25 PM PST.
 
 ### Early signals: not yet verified
 
@@ -24,11 +24,13 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 10:34 AM PST.
 - **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Apple Safari, iOS, iPadOS, macOS, and visionOS](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-apple-safari-webkit-poc-145404):** Check whether your Apple devices (iOS, iPadOS, macOS, Safari, visionOS) are already running 27.3 (or iPadOS 26.7.4) while monitoring for independent confirmation of the reported public PoC. Source: [Apple Security Releases HT150141 (CVE-2026-145404)](https://support.apple.com/en-us/150141) · [Apple Security Releases HT150142 (CVE-2026-145404)](https://support.apple.com/en-us/150142).
 - **Not yet verified. Single source. New exploit or fix bypass. [Minecraft Bedrock Edition](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-minecraft-bedrock-quickjs-escape-1-26-71):** Update Minecraft Bedrock Edition to version 1.26.71 or later before loading third-party worlds, add-ons, or behavior packs. Source: [theaddonn: A QuickJS Sandbox Escape in Minecraft Bedrock (patched in 1.26.71)](https://theaddonn.dev/writing/mcbe-qjs2shell/).
 - **Not yet verified. Single source. New exploit or fix bypass. [Google Messages (Android)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-google-messages-rcs-zeroclick-rce):** Ensure Google Messages on Android is updated to the latest version via Google Play (build 329290063 or later). Source: [Tower of Hanoi: From RCS Path Traversal to Zero-Click RCE in Google Messages](https://towerofhanoi.it/writeups/google-messages-rcs-rce/).
+- **Not yet verified. Single source. New report. [cli-mcp-server (PyPI)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-cli-mcp-server-allowed-dir-bypass):** Point ALLOWED\_DIR at a dedicated directory whose name is not a prefix of any sibling directory, keep secrets and backups out of sibling paths, and isolate cli-mcp-server in a container. Source: [@infrastack\_ai on X reporting cli-mcp-server ALLOWED\_DIR prefix bypass](https://x.com/infrastack_ai/status/2135099656430621052).
 - **Not yet verified. Single source. New report. [VectorCraft](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-vectorcraft-windows-plugin-path-toctou):** If you run VectorCraft on Windows with automation read roots or script file gates, avoid loading untrusted plug-in directories until a release incorporating PR #13160 is published. Source: [storytold/vectorcraft PR #13160: Check opened plug-in file by real path on Windows](https://github.com/storytold/vectorcraft/pull/13160).
 
 ### For everyone
 
 - **[lighter-points-mcp (PyPI)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-lighter-points-mcp-malicious-pypi-ghsa-3734) — Act now / Replace:** Immediately uninstall lighter-points-mcp 1.0.0 and 1.0.1, audit affected Windows developer and CI hosts for compromise, and rotate any exposed credentials.
+- **[Apple iOS, iPadOS, macOS, watchOS, tvOS, visionOS, Safari, and HomePod (27.3.1)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-apple-ios-27-3-1-145459) — Act now / Update:** Install iOS 27.3.1, iPadOS 27.3.1, and the corresponding December 21 Apple OS updates on all supported Apple devices immediately.
 - **[D-Link DIR-1260](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dir-1260-156215) — Act soon / Mitigate:** Disable WAN/remote management on D-Link DIR-1260 routers, restrict admin interface access to trusted local hosts, and monitor D-Link for a firmware fix or replace end-of-life devices.
 - **[D-Link DCS-933L](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dcs-933l-156354) — Act soon / Mitigate:** Remove D-Link DCS-933L cameras from direct internet exposure, isolate them on a restricted local VLAN, and plan replacement if the hardware is end-of-life.
 - **[Linksys Velop LN1100](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-linksys-velop-ln1100-156238) — Act soon / Mitigate:** Disable remote management on Linksys Velop LN1100 nodes, restrict local network access to trusted devices, and monitor Linksys for a firmware update.
@@ -37,6 +39,9 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 10:34 AM PST.
 - **[Overwolf for Windows](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-overwolf-windows-updater-lpe-156319) — Act soon / Update:** Update Overwolf for Windows to version 0.314.1.1 or later.
 - **[Cursor](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-cursor-git-markdown-rce-156671) — Act soon / Update:** Update Cursor past version 3.35.11 to the latest release.
 - **[PDF24 Creator](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-pdf24-creator-webview-rce-144859-144860) — Act soon / Update:** Update PDF24 Creator for Windows to version 11.31.0 or later.
+- **[OpenWrt (uhttpd / LuCI)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-openwrt-25-12-7-uhttpd-rce) — Act soon / Update:** Upgrade OpenWrt routers and appliances to 25.12.7 and ensure LuCI/uhttpd is never exposed to untrusted networks or WAN interfaces.
+- **[Interceptor (Hacker Valley Media)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-interceptor-ws-origin-156789) — Act soon / Update:** Upgrade Interceptor to version 2.1.2 or later immediately.
+- **[FIT (File Sync Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-fit-encrypted-sync-traversal-156784) — Act soon / Update:** Update the FIT plugin to a release containing upstream commits c887a57d and 8301f258, and avoid syncing untrusted shared GitHub repositories in the meantime.
 
 ### For app and server owners
 
@@ -81,6 +86,15 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 10:34 AM PST.
 - **[Axios](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-axios-proxy-hijack-144328) — Act soon / Update:** Upgrade the axios npm package to 1.22.0 (or 0.36.0 on the 0.x branch).
 - **[Eclipse Ditto](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-eclipse-ditto-sandbox-authz-xss-155500) — Act soon / Update:** Upgrade Eclipse Ditto to 3.9.12 or 3.8.17.
 - **[yaronf/httpsign](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-httpsign-content-digest-bypass-156187) — Act soon / Update:** Update the github.com/yaronf/httpsign Go dependency to v0.7.1 or later and rebuild.
+- **[OpenWrt (uhttpd / LuCI)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-openwrt-25-12-7-uhttpd-rce) — Act soon / Update:** Upgrade OpenWrt routers and appliances to 25.12.7 and ensure LuCI/uhttpd is never exposed to untrusted networks or WAN interfaces.
+- **[Centreon Web, Open Tickets, and AWIE](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-centreon-awie-web-opentickets-111104) — Act soon / Update:** Apply the December 21, 2026 Centreon updates for centreon-awie, centreon-open-tickets, and centreon-web across all Centreon monitoring servers.
+- **[Google Cloud Dataproc / Dataproc Metastore](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-gcp-dataproc-metastore-85269) — Act soon / Update:** Upgrade self-managed Google Cloud Dataproc 2.3 clusters to image version 2.3.42 or later and restrict network access to Thrift metastore endpoints.
+- **[Authlib joserfc](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-authlib-joserfc-156781) — Act soon / Update:** Upgrade joserfc to version 1.8.0 or later in all Python services verifying JOSE/JWT tokens.
+- **[mcp-python-interpreter](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-mcp-python-interpreter-155815) — Act soon / Mitigate:** Do not expose mcp-python-interpreter HTTP/SSE port 8000 to untrusted networks; bind to localhost only, place strong authentication in front of it, or use stdio transport inside an isolated sandbox.
+- **[Interceptor (Hacker Valley Media)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-interceptor-ws-origin-156789) — Act soon / Update:** Upgrade Interceptor to version 2.1.2 or later immediately.
+- **[Plane](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-plane-account-prehijack-156785) — Act soon / Update:** Update Plane to a build containing PR #10533 (commit 7fe3e20e) and audit existing API tokens and recently registered accounts.
+- **[hostapd](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-hostapd-mld-reconf-156770) — Act soon / Update:** Apply upstream hostap fixes (commits f13d98a4 and 9bfffbeb) or install your OS/router vendor's updated hostapd package.
+- **[Symfony UX Upload (symfony/ux-upload)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-symfony-ux-upload-152723) — Act soon / Update:** Upgrade symfony/ux-upload to 3.9.1 or later, and rotate APP\_SECRET if you suspect prior token tampering.
 
 <!-- END GENERATED EDITION -->
 

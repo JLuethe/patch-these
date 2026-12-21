@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-21",
   "coverage_end": "2026-12-21",
   "published_at": "2026-12-21T08:28:21Z",
-  "updated_at": "2026-12-21T18:34:57Z",
+  "updated_at": "2026-12-21T20:25:38Z",
   "corrections": [
     {
       "at": "2026-12-21T08:28:21Z",
@@ -93,6 +93,24 @@
         "axios-proxy-hijack-144328",
         "eclipse-ditto-sandbox-authz-xss-155500",
         "httpsign-content-digest-bypass-156187"
+      ]
+    },
+    {
+      "at": "2026-12-21T20:25:38Z",
+      "summary": "12 PM social scan: added 1 verified Act now item (Apple iOS/iPadOS/macOS 27.3.1 actively exploited zero-day CVE-2026-145459, CVE-2026-114015, CVE-2026-145443), 10 verified Act soon items (OpenWrt 25.12.7 uhttpd pre-CVE root RCE GHSA-788h-w5m4-j5xv, Centreon AWIE/Web/Open Tickets CVE-2026-111104+, Google Cloud Dataproc CVE-2026-85269, Authlib joserfc CVE-2026-156781, mcp-python-interpreter CVE-2026-155815, Interceptor CVE-2026-156789, Plane CVE-2026-156785, FIT CVE-2026-156784, hostapd CVE-2026-156770, Symfony UX Upload CVE-2026-152723), and 1 Act soon early signal (cli-mcp-server ALLOWED_DIR prefix bypass).",
+      "item_ids": [
+        "apple-ios-27-3-1-145459",
+        "openwrt-25-12-7-uhttpd-rce",
+        "centreon-awie-web-opentickets-111104",
+        "gcp-dataproc-metastore-85269",
+        "authlib-joserfc-156781",
+        "mcp-python-interpreter-155815",
+        "interceptor-ws-origin-156789",
+        "plane-account-prehijack-156785",
+        "fit-encrypted-sync-traversal-156784",
+        "hostapd-mld-reconf-156770",
+        "symfony-ux-upload-152723",
+        "cli-mcp-server-allowed-dir-bypass"
       ]
     }
   ],
@@ -795,7 +813,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical information disclosure (CVE-2026-154272 / SA-CONTRIB-2026-0417) in Drupal JSON:API Resources 0.0.0\u20131.10.0 allows forceful browsing via incorrect authorization.",
+      "priority_reason": "Critical information disclosure (CVE-2026-154272 / SA-CONTRIB-2026-0417) in Drupal JSON:API Resources 0.0.0–1.10.0 allows forceful browsing via incorrect authorization.",
       "cves": [
         "CVE-2026-154272"
       ],
@@ -2087,7 +2105,7 @@
           "id": "cve-2026-156414",
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156414",
-          "label": "CVE-2026-156414 record (FFmpeg 5.0\u20139.1 morpho filter heap OOB)",
+          "label": "CVE-2026-156414 record (FFmpeg 5.0–9.1 morpho filter heap OOB)",
           "checked_at": "2026-12-21T14:29:19Z",
           "supports": [
             "summary",
@@ -2193,7 +2211,7 @@
       "cves": [
         "CVE-2026-19236"
       ],
-      "affected": "Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM versions 03.045 through <04.0266.",
+      "affected": "Mysoft Dijital Dönüşüm A.Ş. Kargo CRM versions 03.045 through <04.0266.",
       "fixes": [
         {
           "component": "Kargo CRM",
@@ -2208,7 +2226,7 @@
           ]
         }
       ],
-      "summary": "Turkey's national CERT (USOM) published TR-26-1796 / CVE-2026-19236 (CVSS 8.8) for an authenticated SQL injection vulnerability in Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM (>=03.045, <04.0266) that can lead to operating system command execution.",
+      "summary": "Turkey's national CERT (USOM) published TR-26-1796 / CVE-2026-19236 (CVSS 8.8) for an authenticated SQL injection vulnerability in Mysoft Dijital Dönüşüm A.Ş. Kargo CRM (>=03.045, <04.0266) that can lead to operating system command execution.",
       "action": "Upgrade Mysoft Dijital Kargo CRM to version 04.0266 or later.",
       "steps": [
         "Upgrade Kargo CRM to version 04.0266 or newer.",
@@ -2343,7 +2361,7 @@
       ],
       "affected": "Apple Safari < 27.3, iOS < 27.3, iPadOS < 27.3 (and < 26.7.4), macOS Golden Gate < 27.3, visionOS < 27.3.",
       "fixes": [],
-      "summary": "Public PoC availability has not yet been independently confirmed by Apple or CISA, but security tracking (@ndayland) reported on December 21 that a public PoC repository for CVE-2026-145404 (CVSS 8.8)\u2014a WebKit/Safari type confusion vulnerability patched on December 14 in Apple's 27.3 releases\u2014has been published.",
+      "summary": "Public PoC availability has not yet been independently confirmed by Apple or CISA, but security tracking (@ndayland) reported on December 21 that a public PoC repository for CVE-2026-145404 (CVSS 8.8)—a WebKit/Safari type confusion vulnerability patched on December 14 in Apple's 27.3 releases—has been published.",
       "action": "Check whether your Apple devices (iOS, iPadOS, macOS, Safari, visionOS) are already running 27.3 (or iPadOS 26.7.4) while monitoring for independent confirmation of the reported public PoC.",
       "steps": [
         "Install iOS 27.3, iPadOS 27.3 (or 26.7.4), macOS 27.3, Safari 27.3, and visionOS 27.3 via System Settings / Software Update.",
@@ -2484,7 +2502,7 @@
           "id": "acn-carel-149358",
           "kind": "government_alert",
           "url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
-          "label": "CSIRT Italia (ACN): Rilevata vulnerabilit\u00e0 in prodotti CAREL (CVE-2026-149358)",
+          "label": "CSIRT Italia (ACN): Rilevata vulnerabilità in prodotti CAREL (CVE-2026-149358)",
           "checked_at": "2026-12-21T16:35:45Z",
           "supports": [
             "summary",
@@ -4008,7 +4026,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Three Critical unauthenticated flaws in JoomCCK 1.0\u20136.4.4 for Joomla (CVE-2026-154683 OS command injection, CVE-2026-154684 SQL injection, CVE-2026-154685 Super User privilege escalation; all CVSS 9.3), fixed in 6.4.5.",
+      "priority_reason": "Three Critical unauthenticated flaws in JoomCCK 1.0–6.4.4 for Joomla (CVE-2026-154683 OS command injection, CVE-2026-154684 SQL injection, CVE-2026-154685 Super User privilege escalation; all CVSS 9.3), fixed in 6.4.5.",
       "cves": [
         "CVE-2026-154683",
         "CVE-2026-154684",
@@ -4587,7 +4605,7 @@
           ]
         }
       ],
-      "summary": "Axios 0.14.0\u20130.34.0 and 1.0.0\u20131.21.0 read proxy environment variables via prototype-chain lookups on process.env in the Node.js HTTP adapter (CVE-2026-144328, High). In applications with a prototype pollution bug, an attacker can inject proxy settings to route outbound requests through an attacker-controlled server and intercept credentials or forge responses. Fixed in 1.22.0 and 0.36.0 alongside three Medium prototype-pollution/socketPath advisories.",
+      "summary": "Axios 0.14.0–0.34.0 and 1.0.0–1.21.0 read proxy environment variables via prototype-chain lookups on process.env in the Node.js HTTP adapter (CVE-2026-144328, High). In applications with a prototype pollution bug, an attacker can inject proxy settings to route outbound requests through an attacker-controlled server and intercept credentials or forge responses. Fixed in 1.22.0 and 0.36.0 alongside three Medium prototype-pollution/socketPath advisories.",
       "action": "Upgrade the axios npm package to 1.22.0 (or 0.36.0 on the 0.x branch).",
       "steps": [
         "Update axios to 1.22.0 (or 0.36.0 for 0.x projects) in Node.js services and rebuild.",
@@ -4836,6 +4854,969 @@
           "checked_at": "2026-12-21T18:34:57Z",
           "supports": [
             "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-ios-27-3-1-145459",
+      "product": "Apple iOS, iPadOS, macOS, watchOS, tvOS, visionOS, Safari, and HomePod (27.3.1)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Apple patched an actively exploited MobileBackup SQLite arbitrary code execution zero-day (CVE-2026-145459) targeting iOS versions before 27.3, alongside a cross-platform boringssl certificate validation flaw (CVE-2026-114015) and WebKit Private Relay IP disclosure (CVE-2026-145443).",
+      "cves": [
+        "CVE-2026-145459",
+        "CVE-2026-114015",
+        "CVE-2026-145443"
+      ],
+      "affected": "iPhone 11 and later, supported iPads, Macs (macOS 27.3.1 / 26.7.5 / 15.8.5 / 14.8.10), Apple Watch, Apple TV, Apple Vision Pro, Safari, and HomePod running versions prior to the December 21, 2026 updates.",
+      "fixes": [
+        {
+          "component": "iOS and iPadOS",
+          "version": "27.3.1",
+          "platform": "ios",
+          "branch": "27.x",
+          "cves": [
+            "CVE-2026-145459",
+            "CVE-2026-114015",
+            "CVE-2026-145443"
+          ],
+          "source_ids": [
+            "apple-ht-150281"
+          ]
+        },
+        {
+          "component": "Apple OS security updates (macOS, watchOS, tvOS, visionOS, Safari, HomePod, legacy iOS/iPadOS)",
+          "version": "27.3.1 / 26.7.5 / 18.7.13 / 17.7.12 / 15.8.5 / 14.8.10 / 26.6.2",
+          "platform": "cross_platform",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-114015"
+          ],
+          "source_ids": [
+            "apple-ht-100100"
+          ]
+        }
+      ],
+      "summary": "Apple released iOS 27.3.1 and iPadOS 27.3.1 (alongside macOS 27.3.1, watchOS 27.3.1, tvOS 27.3.1, visionOS 27.3.1, Safari 27.3.1, HomePod 27.3.1, and older-branch updates) on December 21, 2026. The iOS/iPadOS release fixes CVE-2026-145459 in MobileBackup, where processing a maliciously crafted SQLite database may lead to arbitrary code execution; Apple states it is aware of a report that this flaw may have been exploited in an extremely sophisticated targeted attack on versions before iOS 27.3 (reported by Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab). The update wave also patches CVE-2026-114015 in boringssl (certificate validation flaw allowing privileged network interception) and CVE-2026-145443 in WebKit (Private Relay IP address disclosure).",
+      "action": "Install iOS 27.3.1, iPadOS 27.3.1, and the corresponding December 21 Apple OS updates on all supported Apple devices immediately.",
+      "steps": [
+        "On iPhone and iPad, open Settings > General > Software Update and install iOS/iPadOS 27.3.1 (or 26.7.5 / 18.7.13 / 17.7.12 on older supported models).",
+        "Update Macs, Apple Watch, Apple TV, Vision Pro, Safari, and HomePod to their December 21, 2026 security releases."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "apple-ht-150281"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apple-ht-150281",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/150281",
+          "label": "Apple Support: About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "apple-ht-100100",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/100100",
+          "label": "Apple Support: Apple security releases (Dec 21, 2026 update wave)",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "x-maddiestone-145459",
+          "kind": "social_report",
+          "url": "https://x.com/maddiestone/status/2135098405185900775",
+          "label": "@maddiestone on X confirming in-the-wild iOS 0-day fix with Citizen Lab",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openwrt-25-12-7-uhttpd-rce",
+      "product": "OpenWrt (uhttpd / LuCI)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "OpenWrt 25.12.7 patches a Critical pre-CVE unauthenticated root RCE (GHSA-788h-w5m4-j5xv, CVSS 9.8) in the default uhttpd web server's /ubus endpoint, plus a High DoS (GHSA-p2hf-3hpj-hfpc) and fixes in dnsmasq, odhcpd, busybox, hostapd, and procd.",
+      "cves": [],
+      "affected": "OpenWrt 25.12.6 and earlier releases running uhttpd (enabled by default with LuCI; WAN blocked by default firewall, reachable from LAN or any network permitted to access the web interface).",
+      "fixes": [
+        {
+          "component": "OpenWrt",
+          "version": "25.12.7",
+          "platform": "linux",
+          "branch": "25.12",
+          "cves": [],
+          "source_ids": [
+            "openwrt-25-12-7-forum"
+          ]
+        }
+      ],
+      "summary": "OpenWrt released service release 25.12.7 on December 21, 2026 fixing three unauthenticated vulnerabilities in uhttpd (enabled by default with LuCI), led by GHSA-788h-w5m4-j5xv (Critical, CVSS 9.8, CVE pending): heap corruption in the list method of the /ubus JSON-RPC endpoint demonstrated to execute commands as root on OpenWrt 25.12.6 without authentication. The release also patches a High-severity uhttpd script-slot exhaustion DoS (GHSA-p2hf-3hpj-hfpc, CVSS 7.5), a Low heap buffer over-read (GHSA-8m22-f4hp-hpp4, CVSS 3.7), and security bugs in dnsmasq, odhcpd, busybox, hostapd, and procd.",
+      "action": "Upgrade OpenWrt routers and appliances to 25.12.7 and ensure LuCI/uhttpd is never exposed to untrusted networks or WAN interfaces.",
+      "steps": [
+        "Upgrade OpenWrt devices to 25.12.7 via Attended Sysupgrade (owut/LuCI) or the OpenWrt Firmware Selector.",
+        "Verify firewall rules keep uhttpd/LuCI restricted to trusted management VLANs and blocked from WAN."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "openwrt-25-12-7-forum"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "openwrt-25-12-7-forum",
+          "kind": "vendor_advisory",
+          "url": "https://forum.openwrt.org/t/openwrt-25-12-7-service-release/256519",
+          "label": "OpenWrt 25.12.7 Service Release announcement and security fixes",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "openwrt-ghsa-788h",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv",
+          "label": "OpenWrt uhttpd GHSA-788h-w5m4-j5xv (Critical CVSS 9.8)",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bsky-skyfleet-openwrt",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/infosec.skyfleet.blue/post/cyewou7hqahub",
+          "label": "Bluesky post flagging OpenWrt 25.12.7 uhttpd pre-auth RCE",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "centreon-awie-web-opentickets-111104",
+      "product": "Centreon Web, Open Tickets, and AWIE",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Centreon published a High-severity security bulletin on Dec 21 covering an unauthenticated path traversal in centreon-awie (CVE-2026-111104, CVSS 7.3) allowing remote file read/write, plus multiple CVSS 8.8 SQL injections in centreon-web and centreon-open-tickets.",
+      "cves": [
+        "CVE-2026-111104",
+        "CVE-2026-127022",
+        "CVE-2026-110973",
+        "CVE-2026-126043",
+        "CVE-2026-128843",
+        "CVE-2026-128844",
+        "CVE-2026-129145"
+      ],
+      "affected": "Supported versions of centreon-awie, centreon-open-tickets, and centreon-web prior to the December 21, 2026 security updates.",
+      "fixes": [
+        {
+          "component": "centreon-awie, centreon-open-tickets, centreon-web",
+          "version": "Latest December 21, 2026 security updates for all supported branches",
+          "platform": "linux",
+          "branch": "supported",
+          "cves": [
+            "CVE-2026-111104",
+            "CVE-2026-127022",
+            "CVE-2026-110973",
+            "CVE-2026-126043",
+            "CVE-2026-128843",
+            "CVE-2026-128844",
+            "CVE-2026-129145"
+          ],
+          "source_ids": [
+            "centreon-bulletin-6144"
+          ]
+        }
+      ],
+      "summary": "Centreon's December 21, 2026 security bulletin patches CVE-2026-111104 (CVSS 7.3), an unauthenticated path traversal in centreon-awie allowing remote attackers to read and write files on the server, along with high-severity SQL injection flaws (CVSS 8.8) in centreon-open-tickets (CVE-2026-127022, CVE-2026-110973) and centreon-web (CVE-2026-126043, CVE-2026-128843, CVE-2026-128844, CVE-2026-129145).",
+      "action": "Apply the December 21, 2026 Centreon updates for centreon-awie, centreon-open-tickets, and centreon-web across all Centreon monitoring servers.",
+      "steps": [
+        "Update centreon-awie, centreon-open-tickets, and centreon-web packages to the latest patched releases on all supported Centreon branches.",
+        "Restrict network access to Centreon web interfaces to trusted administrative networks."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "centreon-bulletin-6144"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-111104",
+          "score": 7.3,
+          "version": "3.1",
+          "authority": "vendor",
+          "source_ids": [
+            "centreon-bulletin-6144"
+          ]
+        },
+        {
+          "cve": "CVE-2026-127022",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "vendor",
+          "source_ids": [
+            "centreon-bulletin-6144"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "centreon-bulletin-6144",
+          "kind": "vendor_advisory",
+          "url": "https://thewatch.centreon.com/latest-security-bulletins-64/cve-security-bulletin-centreon-web-open-tickets-awie-high-severity-6144",
+          "label": "Centreon CVE Security Bulletin: Centreon Web, Open Tickets, AWIE (Dec 21, 2026)",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-xlocolegend-centreon",
+          "kind": "social_report",
+          "url": "https://x.com/xlocolegend/status/2135087984961573001",
+          "label": "@xlocolegend on X flagging Centreon AWIE unauthenticated path traversal",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcp-dataproc-metastore-85269",
+      "product": "Google Cloud Dataproc / Dataproc Metastore",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical unauthenticated RCE via unsafe Kryo deserialization in Thrift metastore expression processing (CVE-2026-85269, CVSS 9.3). Managed Dataproc Metastore is already patched, but Cloud Dataproc 2.3 clusters on image versions before 2.3.42 require upgrading.",
+      "cves": [
+        "CVE-2026-85269"
+      ],
+      "affected": "Google Cloud Dataproc 2.3 image versions from 2.3.0 before 2.3.42 (managed Dataproc Metastore 2.3.6 and 3.1.2 instances were patched by Google on Nov 26, 2026).",
+      "fixes": [
+        {
+          "component": "Google Cloud Dataproc 2.3 image",
+          "version": "2.3.42",
+          "platform": "cross_platform",
+          "branch": "2.3",
+          "cves": [
+            "CVE-2026-85269"
+          ],
+          "source_ids": [
+            "gcp-dataproc-rn",
+            "cveday-85269"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-85269 (Critical, CVSS 4.0 9.3, published Dec 21, 2026 by Google Cloud) is an unsafe Kryo deserialization vulnerability in Thrift metastore expression processing that lets an unauthenticated attacker with network access to the Thrift endpoint execute arbitrary code via a crafted serialized partition filter expression. Google patched managed Dataproc Metastore on November 26, 2026 (no action required for managed instances), but Cloud Dataproc 2.3 clusters running images older than 2.3.42 remain affected until upgraded.",
+      "action": "Upgrade self-managed Google Cloud Dataproc 2.3 clusters to image version 2.3.42 or later and restrict network access to Thrift metastore endpoints.",
+      "steps": [
+        "Audit Cloud Dataproc 2.3 clusters for image versions prior to 2.3.42 and recreate or upgrade them to 2.3.42+.",
+        "Ensure Thrift metastore endpoints are not exposed to untrusted networks."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cveday-85269"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-85269",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cveday-85269"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "gcp-dataproc-rn",
+          "kind": "vendor_advisory",
+          "url": "https://docs.cloud.google.com/dataproc-metastore/docs/release-notes#December_19_2026",
+          "label": "Google Cloud Dataproc Metastore Release Notes (Dec 2026)",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        },
+        {
+          "id": "cveday-85269",
+          "kind": "cve_record",
+          "url": "https://cve.day/CVE-2026-85269",
+          "label": "CVE-2026-85269 record (GoogleCloud CNA)",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bsky-patchwire-85269",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/patchwire.bsky.social/post/3n57aauboor2e",
+          "label": "patchwire on Bluesky flagging Google Cloud Dataproc Metastore RCE",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "authlib-joserfc-156781",
+      "product": "Authlib joserfc",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical signature forgery vulnerability (CVE-2026-156781, CVSS 9.1) in Authlib joserfc 1.7.7 before 1.8.0 via incomplete denylist in OctBinding.import_from_bytes().",
+      "cves": [
+        "CVE-2026-156781"
+      ],
+      "affected": "Python package joserfc versions >= 1.7.7 and < 1.8.0.",
+      "fixes": [
+        {
+          "component": "joserfc",
+          "version": "1.8.0",
+          "platform": "cross_platform",
+          "branch": "1.8.x",
+          "cves": [
+            "CVE-2026-156781"
+          ],
+          "source_ids": [
+            "vulncheck-joserfc-156781",
+            "gh-joserfc-commit"
+          ]
+        }
+      ],
+      "summary": "Authlib joserfc versions 1.7.7 before 1.8.0 contain an incomplete denylist in OctBinding.import_from_bytes() (CVE-2026-156781, Critical, CVSS 4.0 9.1, published Dec 21, 2026) that accepts prefixed public keys as symmetric oct keys, enabling JWS/JWT signature forgery.",
+      "action": "Upgrade joserfc to version 1.8.0 or later in all Python services verifying JOSE/JWT tokens.",
+      "steps": [
+        "Update joserfc to >= 1.8.0 in Python dependencies and redeploy."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vulncheck-joserfc-156781"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156781",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "vulncheck-joserfc-156781"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vulncheck-joserfc-156781",
+          "kind": "cve_record",
+          "url": "https://www.vulncheck.com/advisories/authlib-joserfc-1.7.7-before-1.8.0-signature-forgery-via-prefixed-public-key-as-oct-key",
+          "label": "VulnCheck Advisory: Authlib joserfc CVE-2026-156781",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gh-joserfc-commit",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/authlib/joserfc/commit/bf664155d1d057779c0db93ac2e677dba75c86e5",
+          "label": "authlib/joserfc fix commit bf664155",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-python-interpreter-155815",
+      "product": "mcp-python-interpreter",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical unauthenticated RCE (CVE-2026-155815, CVSS 9.3) in mcp-python-interpreter 1.2.4–1.2.5 when HTTP/SSE transport is enabled (default in the project Dockerfile on 0.0.0.0:8000 with DNS rebinding protection disabled).",
+      "cves": [
+        "CVE-2026-155815"
+      ],
+      "affected": "mcp-python-interpreter versions 1.2.4 through 1.2.5 running streamable-http or SSE transport.",
+      "fixes": [],
+      "summary": "mcp-python-interpreter 1.2.4 through 1.2.5 exposes the run_python_code tool over unauthenticated streamable-http and SSE transports binding 0.0.0.0:8000 by default (including in the project's Dockerfile with DNS rebinding protection disabled). Any unauthenticated network client able to reach port 8000 can complete the MCP handshake and execute arbitrary Python via eval()/exec() with the server process's privileges (CVE-2026-155815, Critical, CVSS 4.0 9.3).",
+      "action": "Do not expose mcp-python-interpreter HTTP/SSE port 8000 to untrusted networks; bind to localhost only, place strong authentication in front of it, or use stdio transport inside an isolated sandbox.",
+      "steps": [
+        "Audit containers and developer hosts for mcp-python-interpreter listening on 0.0.0.0:8000.",
+        "Bind the service strictly to 127.0.0.1 with DNS rebinding protection enabled, or switch to stdio transport in an isolated container."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vulncheck-mcppy-155815"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155815",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "vulncheck-mcppy-155815"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vulncheck-mcppy-155815",
+          "kind": "cve_record",
+          "url": "https://www.vulncheck.com/advisories/mcp-python-interpreter-through-1.2.5-unauthenticated-remote-code-execution-via-http-transport",
+          "label": "VulnCheck Advisory: mcp-python-interpreter CVE-2026-155815",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-enclaveradar-155815",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2135098180588961987",
+          "label": "@EnclaveRadar on X flagging CVE-2026-155815",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interceptor-ws-origin-156789",
+      "product": "Interceptor (Hacker Valley Media)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical missing WebSocket Origin validation on daemon control port 19222 (CVE-2026-156789, CVSS 9.3) in Interceptor before 2.1.2 allows malicious webpages to hijack the browser extension, run scripts in tabs, and steal cookies.",
+      "cves": [
+        "CVE-2026-156789"
+      ],
+      "affected": "Interceptor versions prior to 2.1.2.",
+      "fixes": [
+        {
+          "component": "Interceptor",
+          "version": "2.1.2",
+          "platform": "cross_platform",
+          "branch": "2.1.x",
+          "cves": [
+            "CVE-2026-156789"
+          ],
+          "source_ids": [
+            "vulncheck-interceptor-156789",
+            "gh-interceptor-commit"
+          ]
+        }
+      ],
+      "summary": "Interceptor before 2.1.2 lacks WebSocket Origin validation and authentication in startWsServer on daemon port 19222 (CVE-2026-156789, Critical, CVSS 4.0 9.3, published Dec 21, 2026). A malicious webpage visited by the user (or a local network attacker prior to 1.0.3) can connect to port 19222 and issue evaluate, cookies_get, and screenshot actions to execute JavaScript in browser tabs and exfiltrate cookies and page contents.",
+      "action": "Upgrade Interceptor to version 2.1.2 or later immediately.",
+      "steps": [
+        "Update the Interceptor daemon and browser extension to v2.1.2 or newer."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vulncheck-interceptor-156789"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156789",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "vulncheck-interceptor-156789"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vulncheck-interceptor-156789",
+          "kind": "cve_record",
+          "url": "https://www.vulncheck.com/advisories/interceptor-before-2.1.2-missing-websocket-origin-validation-via-daemon-control-port",
+          "label": "VulnCheck Advisory: Interceptor CVE-2026-156789",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gh-interceptor-commit",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Hacker-Valley-Media/Interceptor/commit/d62b33a0894279a520fd998d20d046b7ac26da89",
+          "label": "Interceptor fix commit d62b33a0",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plane-account-prehijack-156785",
+      "product": "Plane",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity unauthenticated account pre-hijacking in Plane through 1.5.2 (CVE-2026-156785, CVSS 8.6) allows attackers to pre-register unowned email addresses and retain persistent access via non-expiring API tokens.",
+      "cves": [
+        "CVE-2026-156785"
+      ],
+      "affected": "Self-hosted and managed Plane versions through 1.5.2.",
+      "fixes": [
+        {
+          "component": "Plane",
+          "version": "PR #10533 / commit 7fe3e20e (releases after 1.5.2)",
+          "platform": "cross_platform",
+          "branch": "1.5.x",
+          "cves": [
+            "CVE-2026-156785"
+          ],
+          "source_ids": [
+            "vulncheck-plane-156785",
+            "gh-plane-pr-10533"
+          ]
+        }
+      ],
+      "summary": "Plane through 1.5.2 contains an improper authentication vulnerability in Adapter.complete_login_or_signup (CVE-2026-156785, High, CVSS 4.0 8.6, published Dec 21, 2026) that allows unauthenticated attackers to pre-hijack accounts for email addresses they do not own via POST /auth/sign-up/, mint a non-expiring API token, and keep access after the victim later signs in via magic link.",
+      "action": "Update Plane to a build containing PR #10533 (commit 7fe3e20e) and audit existing API tokens and recently registered accounts.",
+      "steps": [
+        "Upgrade Plane past 1.5.2 (including commit 7fe3e20e0036d71518c945c6527bdfd3d92219f3).",
+        "Review active user sessions and non-expiring API tokens for suspicious pre-registered accounts."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vulncheck-plane-156785"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156785",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "vulncheck-plane-156785"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vulncheck-plane-156785",
+          "kind": "cve_record",
+          "url": "https://www.vulncheck.com/advisories/plane-through-1.5.2-account-pre-hijacking-via-unverified-password-sign-up",
+          "label": "VulnCheck Advisory: Plane CVE-2026-156785",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gh-plane-pr-10533",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/makeplane/plane/pull/10533",
+          "label": "makeplane/plane PR #10533",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fit-encrypted-sync-traversal-156784",
+      "product": "FIT (File Sync Plugin)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity path traversal in FIT 1.5.0 through 1.6.0-beta.2 (CVE-2026-156784, CVSS 8.6) via encrypted sync remote paths.",
+      "cves": [
+        "CVE-2026-156784"
+      ],
+      "affected": "FIT (joshuakto/fit) versions 1.5.0 through 1.6.0-beta.2.",
+      "fixes": [
+        {
+          "component": "joshuakto/fit",
+          "version": "Commits c887a57d / 8301f258 (releases after 1.6.0-beta.2)",
+          "platform": "cross_platform",
+          "branch": "1.6.x",
+          "cves": [
+            "CVE-2026-156784"
+          ],
+          "source_ids": [
+            "vulncheck-fit-156784",
+            "gh-fit-issue-461"
+          ]
+        }
+      ],
+      "summary": "FIT versions 1.5.0 through 1.6.0-beta.2 contain a path traversal vulnerability in encrypted sync remote path handling (CVE-2026-156784, High, CVSS 4.0 8.6, published Dec 21, 2026) that can allow writing or accessing files outside the intended local vault directory during sync.",
+      "action": "Update the FIT plugin to a release containing upstream commits c887a57d and 8301f258, and avoid syncing untrusted shared GitHub repositories in the meantime.",
+      "steps": [
+        "Upgrade FIT past 1.6.0-beta.2 once the patched release is installed in your vault."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vulncheck-fit-156784"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156784",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "vulncheck-fit-156784"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vulncheck-fit-156784",
+          "kind": "cve_record",
+          "url": "https://www.vulncheck.com/advisories/fit-1.5.0-through-1.6.0-beta.2-path-traversal-via-encrypted-sync-remote-paths",
+          "label": "VulnCheck Advisory: FIT CVE-2026-156784",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gh-fit-issue-461",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/joshuakto/fit/issues/461",
+          "label": "joshuakto/fit issue #461",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hostapd-mld-reconf-156770",
+      "product": "hostapd",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity missing authorization in hostapd 2.12–2.12.2 (CVE-2026-156770, CVSS 7.1) allows unauthenticated associated stations to request AP MLD link reconfiguration.",
+      "cves": [
+        "CVE-2026-156770"
+      ],
+      "affected": "hostapd versions 2.12 through 2.12.2.",
+      "fixes": [
+        {
+          "component": "hostapd",
+          "version": "Upstream commits f13d98a4 and 9bfffbeb",
+          "platform": "linux",
+          "branch": "2.12.x",
+          "cves": [
+            "CVE-2026-156770"
+          ],
+          "source_ids": [
+            "vulncheck-hostapd-156770",
+            "w1fi-hostap-commit"
+          ]
+        }
+      ],
+      "summary": "hostapd versions 2.12 through 2.12.2 contain a missing authorization vulnerability in hostapd_handle_link_reconf_req() (CVE-2026-156770, High, CVSS 4.0 7.1, published Dec 21, 2026) that allows unauthenticated associated Wi-Fi 7 / EHT stations to request AP Multi-Link Device (MLD) link reconfiguration, impacting availability and confidentiality.",
+      "action": "Apply upstream hostap fixes (commits f13d98a4 and 9bfffbeb) or install your OS/router vendor's updated hostapd package.",
+      "steps": [
+        "Update hostapd on Linux access points and routers to a build incorporating upstream commits f13d98a4 and 9bfffbeb."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vulncheck-hostapd-156770"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156770",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "vulncheck-hostapd-156770"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vulncheck-hostapd-156770",
+          "kind": "cve_record",
+          "url": "https://www.vulncheck.com/advisories/hostapd-2.12-through-2.12.2-missing-authorization-via-ap-mld-link-reconfiguration-request",
+          "label": "VulnCheck Advisory: hostapd CVE-2026-156770",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "w1fi-hostap-commit",
+          "kind": "vendor_advisory",
+          "url": "https://git.w1.fi/cgit/hostap/commit/?id=f13d98a46592040c17256d5757dc69c4adcbf318",
+          "label": "w1.fi hostap fix commit f13d98a4",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symfony-ux-upload-152723",
+      "product": "Symfony UX Upload (symfony/ux-upload)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Signature bypass via NUL byte in signed upload tokens (CVE-2026-152723) in symfony/ux-upload 3.8.0–3.9.0 lets authenticated uploaders delete all users' uploads, bypass type/size restrictions, or read/delete arbitrary files on Flysystem storage.",
+      "cves": [
+        "CVE-2026-152723"
+      ],
+      "affected": "symfony/ux-upload versions >= 3.8.0 and < 3.9.1.",
+      "fixes": [
+        {
+          "component": "symfony/ux-upload",
+          "version": "3.9.1",
+          "platform": "cross_platform",
+          "branch": "3.9.x",
+          "cves": [
+            "CVE-2026-152723"
+          ],
+          "source_ids": [
+            "symfony-blog-152723"
+          ]
+        }
+      ],
+      "summary": "Symfony UX Upload versions >= 3.8.0 and < 3.9.1 suffer from a cryptographic signature bypass (CVE-2026-152723) caused by a NUL-byte parsing differential between parse_url() and parse_str() in signed upload tokens. A user permitted to upload files can modify upload, policy, or resume tokens without knowing APP_SECRET—deleting all users' completed uploads on local storage, bypassing file size/type restrictions, or reading/deleting arbitrary known paths when using Flysystem storage.",
+      "action": "Upgrade symfony/ux-upload to 3.9.1 or later, and rotate APP_SECRET if you suspect prior token tampering.",
+      "steps": [
+        "Run composer update symfony/ux-upload to version 3.9.1 or newer and redeploy.",
+        "Review upload logs for NUL-byte token anomalies and rotate APP_SECRET if abuse is suspected."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "symfony-blog-152723"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "symfony-blog-152723",
+          "kind": "vendor_advisory",
+          "url": "https://symfony.com/blog/cve-2026-152723-signature-bypass-in-symfony-ux-upload-via-a-nul-byte-in-upload-tokens",
+          "label": "Symfony Blog: CVE-2026-152723 Signature Bypass in symfony/ux-upload",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-phpmagnet-152723",
+          "kind": "social_report",
+          "url": "https://x.com/phpmagnet/status/2135104739809350018",
+          "label": "@phpmagnet on X highlighting CVE-2026-152723",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cli-mcp-server-allowed-dir-bypass",
+      "product": "cli-mcp-server (PyPI)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Public disclosure and exploit reported Dec 21 for an unpatched ALLOWED_DIR prefix-containment bypass in cli-mcp-server (no CVE or vendor response yet), letting prompt-injected MCP clients read or list sibling directories.",
+      "cves": [],
+      "affected": "cli-mcp-server from PyPI when run_command is enabled with ALLOWED_DIR set to a path that is a string prefix of sibling directories (e.g., /app vs /app2 or /app-backup).",
+      "fixes": [],
+      "summary": "Not yet confirmed by a vendor advisory or CVE. Security researcher Teycir Ben Soltane disclosed a prefix-containment bypass in cli-mcp-server (reported Dec 21, 2026) with a public exploit: because ALLOWED_DIR validation uses a plain string prefix check, a prompt-injected MCP client calling run_command (such as cat or ls) can read and list sibling directories whose names start with ALLOWED_DIR (for example /app2 or /app-backup when ALLOWED_DIR is /app). No maintainer fix is available yet.",
+      "action": "Point ALLOWED_DIR at a dedicated directory whose name is not a prefix of any sibling directory, keep secrets and backups out of sibling paths, and isolate cli-mcp-server in a container.",
+      "steps": [
+        "Check any cli-mcp-server deployment's ALLOWED_DIR setting and ensure no sibling directories share its name prefix.",
+        "Run cli-mcp-server inside a minimal container or chroot that only mounts the intended working directory."
+      ],
+      "gaps": "No CVE assigned and no maintainer response or patch yet; based on researcher disclosure and social reporting.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/infrastack_ai/status/2135099656430621052",
+        "original_published_at": "2026-12-21T19:46:40Z",
+        "first_seen_at": "2026-12-21T20:25:38Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "sources": [
+        {
+          "id": "x-infrastack-climcp",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2135099656430621052",
+          "label": "@infrastack_ai on X reporting cli-mcp-server ALLOWED_DIR prefix bypass",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "discovery"
           ]
         }
       ]
