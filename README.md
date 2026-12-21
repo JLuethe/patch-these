@@ -13,17 +13,22 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-21.md) · [Structured data](data/2026-12-21.json)
 
-Coverage: 21 December 2026. Updated: 21 Dec 2026 · 12:28 AM PST.
+Coverage: 21 December 2026. Updated: 21 Dec 2026 · 4:23 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. New report. [ZLMediaKit](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-zlmediakit-rtmp-h264-overflow-path-traversal):** Restrict unauthenticated RTMP ingest access on ZLMediaKit servers, inspect your build against upstream commits 29055ee and 4a1b5f4, and watch ZLMediaKit for a tagged release or formal advisory. Source: [@vulnessai on X: ZLMediaKit RTMP H.264 SPS/PPS stack buffer overflow](https://x.com/vulnessai/status/2134903338613481787) · [@vulnessai on X: ZLMediaKit RTMP stream-name path traversal](https://x.com/vulnessai/status/2134903375192097146).
 - **Not yet verified. Single source. New report. [ArcKit (tractorjuice/arc-kit)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-arckit-pages-doc-leak-ghsa-f8vj):** If you publish ArcKit GitHub Pages sites from private repositories, inspect your published docs/manifest.json and site health files for sensitive document text, pull the fix from PR #1287 once released, and watch for GHSA-f8vj-r9wv-68p7. Source: [tractorjuice/arc-kit PR #1287: security fix for GHSA-f8vj-r9wv-68p7](https://github.com/tractorjuice/arc-kit/pull/1287).
+- **Not yet verified. Independence unconfirmed. New report. [Pimcore](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-pimcore-twig-mail-sandbox-ghsa-934g-388r):** Watch for Pimcore's upcoming security release and published advisories (GHSA-934g-8qhj-739j, GHSA-388r-77x5-wxjw), restrict who can edit Twig templates or supply Email document params, and plan to upgrade as soon as patched releases ship. Source: [pimcore/pimcore PR #19875: Block rendering of document editables in sandboxed templates (GHSA-388r-77x5-wxjw)](https://github.com/pimcore/pimcore/pull/19875) · [pimcore/pimcore PR #19832: Render mail params as literal text in Email documents (GHSA-934g-8qhj-739j)](https://github.com/pimcore/pimcore/pull/19832).
+- **Not yet verified. Single source. New report. [VectorCraft](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-vectorcraft-windows-plugin-path-toctou):** If you run VectorCraft on Windows with automation read roots or script file gates, avoid loading untrusted plug-in directories until a release incorporating PR #13160 is published. Source: [storytold/vectorcraft PR #13160: Check opened plug-in file by real path on Windows](https://github.com/storytold/vectorcraft/pull/13160).
 
 ### For everyone
 
 - **[lighter-points-mcp (PyPI)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-lighter-points-mcp-malicious-pypi-ghsa-3734) — Act now / Replace:** Immediately uninstall lighter-points-mcp 1.0.0 and 1.0.1, audit affected Windows developer and CI hosts for compromise, and rotate any exposed credentials.
 - **[D-Link DIR-1260](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dir-1260-156215) — Act soon / Mitigate:** Disable WAN/remote management on D-Link DIR-1260 routers, restrict admin interface access to trusted local hosts, and monitor D-Link for a firmware fix or replace end-of-life devices.
+- **[D-Link DCS-933L](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dcs-933l-156354) — Act soon / Mitigate:** Remove D-Link DCS-933L cameras from direct internet exposure, isolate them on a restricted local VLAN, and plan replacement if the hardware is end-of-life.
+- **[Linksys Velop LN1100](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-linksys-velop-ln1100-156238) — Act soon / Mitigate:** Disable remote management on Linksys Velop LN1100 nodes, restrict local network access to trusted devices, and monitor Linksys for a firmware update.
+- **[JupyterLab and Jupyter Notebook](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-jupyterlab-settings-import-156100) — Act soon / Update:** Upgrade JupyterLab to 4.6.7+ (or 4.7.0rc0+) and Jupyter Notebook to 7.6.6+ (or 7.7.0rc0+), and avoid importing untrusted settings files.
 
 ### For app and server owners
 
@@ -36,6 +41,12 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 12:28 AM PST.
 - **[Wasmtime](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-wasmtime-spectre-bulk-memory-156175) — Act soon / Update:** Upgrade Wasmtime to 36.0.24, 48.0.11, 50.0.4, or 51.0.1 (or later) in any deployment running untrusted WebAssembly modules.
 - **[TerriaJS Server (terriajs-server)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-terriajs-server-ssrf-34583) — Act soon / Update:** Upgrade terriajs-server to 5.0.0-alpha.2 or later and enforce network-level egress controls on the proxy host.
 - **[Drupal JSON:API Resources](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-drupal-jsonapi-resources-154272) — Act soon / Update:** Update the Drupal JSON:API Resources module per SA-CONTRIB-2026-0417 and apply the current Drupal core security update in the same cycle.
+- **[Yealink MeetingBar A40 and CTP25](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-yealink-meetingbar-a40-ctp25-156447) — Act soon / Update:** Upgrade Yealink MeetingBar A40 units to firmware 289.320.0.106 or later and CTP25 touch panels to firmware 311.320.0.137 or later, and keep conferencing devices on an isolated management VLAN.
+- **[D-Link DCS-933L](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dcs-933l-156354) — Act soon / Mitigate:** Remove D-Link DCS-933L cameras from direct internet exposure, isolate them on a restricted local VLAN, and plan replacement if the hardware is end-of-life.
+- **[TOTOLINK A950RG](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-totolink-a950rg-156347) — Act soon / Mitigate:** Disable WAN/remote management and cloud-update features if configurable, restrict administrative access to trusted local hosts, and replace unsupported TOTOLINK A950RG units.
+- **[Linksys Velop LN1100](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-linksys-velop-ln1100-156238) — Act soon / Mitigate:** Disable remote management on Linksys Velop LN1100 nodes, restrict local network access to trusted devices, and monitor Linksys for a firmware update.
+- **[Hashview](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-hashview-command-injection-156325) — Act soon / Update:** Deploy the upstream fix (commit 7817ac7f4ff8af98a36ce21293cd1d9423ad9c16) on Hashview servers and agents, and restrict Hashview user accounts to trusted operators.
+- **[JupyterLab and Jupyter Notebook](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-jupyterlab-settings-import-156100) — Act soon / Update:** Upgrade JupyterLab to 4.6.7+ (or 4.7.0rc0+) and Jupyter Notebook to 7.6.6+ (or 7.7.0rc0+), and avoid importing untrusted settings files.
 
 <!-- END GENERATED EDITION -->
 

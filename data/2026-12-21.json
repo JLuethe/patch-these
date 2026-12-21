@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-21",
   "coverage_end": "2026-12-21",
   "published_at": "2026-12-21T08:28:21Z",
-  "updated_at": "2026-12-21T08:28:21Z",
+  "updated_at": "2026-12-21T12:23:03Z",
   "corrections": [
     {
       "at": "2026-12-21T08:28:21Z",
@@ -21,6 +21,20 @@
         "drupal-jsonapi-resources-154272",
         "zlmediakit-rtmp-h264-overflow-path-traversal",
         "arckit-pages-doc-leak-ghsa-f8vj"
+      ]
+    },
+    {
+      "at": "2026-12-21T12:23:03Z",
+      "summary": "4 AM social scan: added 6 verified Act soon items (Yealink MeetingBar A40/CTP25 CVE-2026-156447, D-Link DCS-933L CVE-2026-156354, TOTOLINK A950RG CVE-2026-156347, Linksys Velop LN1100 CVE-2026-156238, Hashview CVE-2026-156325, JupyterLab/Notebook CVE-2026-156100) and 2 pre-advisory early signals (Pimcore Twig mail-param SSTI & sandbox bypass PRs #19832/#19875; VectorCraft Windows plug-in file-gate bypass PR #13160).",
+      "item_ids": [
+        "yealink-meetingbar-a40-ctp25-156447",
+        "dlink-dcs-933l-156354",
+        "totolink-a950rg-156347",
+        "linksys-velop-ln1100-156238",
+        "hashview-command-injection-156325",
+        "jupyterlab-settings-import-156100",
+        "pimcore-twig-mail-sandbox-ghsa-934g-388r",
+        "vectorcraft-windows-plugin-path-toctou"
       ]
     }
   ],
@@ -914,6 +928,584 @@
           "url": "https://github.com/tractorjuice/arc-kit/pull/1287",
           "label": "tractorjuice/arc-kit PR #1287: security fix for GHSA-f8vj-r9wv-68p7",
           "checked_at": "2026-12-21T08:28:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yealink-meetingbar-a40-ctp25-156447",
+      "product": "Yealink MeetingBar A40 and CTP25",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical arbitrary file read and write (CVE-2026-156447, CVSS 3.1 9.6) in the file transfer service of Yealink MeetingBar A40 and CTP25; vendor firmware fixes are available.",
+      "cves": [
+        "CVE-2026-156447"
+      ],
+      "affected": "Yealink MeetingBar A40 firmware 289.320.0.5 before 289.320.0.106 and Yealink CTP25 firmware 311.320.0.5 before 311.320.0.137.",
+      "fixes": [
+        {
+          "component": "Yealink MeetingBar A40",
+          "version": "289.320.0.106",
+          "platform": "firmware",
+          "branch": "289.320.x",
+          "cves": [
+            "CVE-2026-156447"
+          ],
+          "source_ids": [
+            "yealink-156447",
+            "cve-2026-156447"
+          ]
+        },
+        {
+          "component": "Yealink CTP25",
+          "version": "311.320.0.137",
+          "platform": "firmware",
+          "branch": "311.320.x",
+          "cves": [
+            "CVE-2026-156447"
+          ],
+          "source_ids": [
+            "yealink-156447",
+            "cve-2026-156447"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156447 (CVSS 3.1 9.6 Critical) is an arbitrary file read and write vulnerability in the file transfer service of Yealink MeetingBar A40 and CTP25 conferencing devices because path scope restrictions are not enforced. An actor with valid credentials can read sensitive device files or overwrite files within the service process's privilege scope.",
+      "action": "Upgrade Yealink MeetingBar A40 units to firmware 289.320.0.106 or later and CTP25 touch panels to firmware 311.320.0.137 or later, and keep conferencing devices on an isolated management VLAN.",
+      "steps": [
+        "Inventory Yealink MeetingBar A40 and CTP25 devices and check current firmware versions.",
+        "Update MeetingBar A40 to 289.320.0.106+ and CTP25 to 311.320.0.137+.",
+        "Restrict management and file-transfer network access to trusted administrative subnets."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156447",
+          "yealink-156447"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156447",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156447"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "yealink-156447",
+          "kind": "vendor_advisory",
+          "url": "https://www.yealink.com/en/trust-center/security-bulletins/arbitrary-file-read-and-write-vulnerability-in-file-transfer-of-yealink-devices",
+          "label": "Yealink Security Bulletin: Arbitrary File Read and Write Vulnerability in File Transfer of Yealink Devices",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156447",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156447",
+          "label": "CVE-2026-156447: Yealink MeetingBar A40 / CTP25 file transfer arbitrary file read/write",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dcs-933l-156354",
+      "product": "D-Link DCS-933L",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical remote OS command injection (CVE-2026-156354, CVSS 4.0 10.0) in D-Link DCS-933L lanconfig on firmware 1.14.11 with a public exploit noted and no vendor patch listed.",
+      "cves": [
+        "CVE-2026-156354"
+      ],
+      "affected": "D-Link DCS-933L network cameras running firmware 1.14.11.",
+      "fixes": [],
+      "summary": "CVE-2026-156354 (CVSS 4.0 10.0 Critical) is a remote OS command injection vulnerability in the landap_change_idpassword function of the lanconfig component on D-Link DCS-933L cameras running firmware 1.14.11. A public exploit has been published and no vendor fix is listed.",
+      "action": "Remove D-Link DCS-933L cameras from direct internet exposure, isolate them on a restricted local VLAN, and plan replacement if the hardware is end-of-life.",
+      "steps": [
+        "Verify that no D-Link DCS-933L camera is reachable from the public internet or exposed via port forwarding.",
+        "Place remaining DCS-933L units on an isolated IoT/camera VLAN with no outbound internet access.",
+        "Watch D-Link support advisories or replace end-of-life cameras with supported hardware."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156354"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156354",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156354"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156354",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156354",
+          "label": "CVE-2026-156354: D-Link DCS-933L lanconfig OS command injection",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-a950rg-156347",
+      "product": "TOTOLINK A950RG",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical remote OS command injection (CVE-2026-156347, CVSS 4.0 9.4) in TOTOLINK A950RG cloudupdate_check on firmware 4.1.2cu.5268_B20221104 with a public exploit noted and no vendor fix.",
+      "cves": [
+        "CVE-2026-156347"
+      ],
+      "affected": "TOTOLINK A950RG routers running firmware 4.1.2cu.5268_B20221104.",
+      "fixes": [],
+      "summary": "CVE-2026-156347 (CVSS 4.0 9.4 Critical) is a remote OS command injection vulnerability in parse_upgserver_info of /bin/cloudupdate_check on TOTOLINK A950RG routers running firmware 4.1.2cu.5268_B20221104 via manipulation of the magicid or url arguments. A public exploit is noted and no vendor fix is listed.",
+      "action": "Disable WAN/remote management and cloud-update features if configurable, restrict administrative access to trusted local hosts, and replace unsupported TOTOLINK A950RG units.",
+      "steps": [
+        "Disable WAN/remote administration on TOTOLINK A950RG routers and block untrusted access to management ports.",
+        "Monitor TOTOLINK for patched firmware or retire end-of-life A950RG routers."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156347"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156347",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156347"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156347",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156347",
+          "label": "CVE-2026-156347: TOTOLINK A950RG cloudupdate_check OS command injection",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linksys-velop-ln1100-156238",
+      "product": "Linksys Velop LN1100",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical remote OS command injection (CVE-2026-156238, CVSS 4.0 9.4) in Linksys Velop LN1100 SmartConnect on firmware 1.0.9.216616 with a public exploit noted and no vendor fix listed.",
+      "cves": [
+        "CVE-2026-156238"
+      ],
+      "affected": "Linksys Velop LN1100 mesh routers running firmware 1.0.9.216616.",
+      "fixes": [],
+      "summary": "CVE-2026-156238 (CVSS 4.0 9.4 Critical) is a remote OS command injection vulnerability in Ol_SetSmartConnectServer inside libolympus_api.so of the SmartConnect component on Linksys Velop LN1100 routers running firmware 1.0.9.216616 via manipulation of the uuid argument. A public exploit has been published and no vendor fix is listed.",
+      "action": "Disable remote management on Linksys Velop LN1100 nodes, restrict local network access to trusted devices, and monitor Linksys for a firmware update.",
+      "steps": [
+        "Confirm remote/WAN administration is disabled on Linksys Velop LN1100 routers.",
+        "Segment untrusted IoT and guest devices onto a separate guest network.",
+        "Check Linksys firmware updates regularly and apply a patch as soon as one is released."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156238"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156238",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156238"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156238",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156238",
+          "label": "CVE-2026-156238: Linksys Velop LN1100 SmartConnect OS command injection",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hashview-command-injection-156325",
+      "product": "Hashview",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity OS command injection (CVE-2026-156325, CVSS 3.1 8.8) lets authenticated non-admin Hashview users execute OS commands; a fix commit is available upstream.",
+      "cves": [
+        "CVE-2026-156325"
+      ],
+      "affected": "Hashview through version 0.8.2.",
+      "fixes": [
+        {
+          "component": "Hashview",
+          "version": "commit 7817ac7f",
+          "platform": "all",
+          "branch": "main",
+          "cves": [
+            "CVE-2026-156325"
+          ],
+          "source_ids": [
+            "gh-hashview-fix",
+            "cve-2026-156325"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156325 (CVSS 3.1 8.8 High) is an OS command injection vulnerability in Hashview through 0.8.2 that allows authenticated non-administrative users to execute arbitrary OS commands by supplying unescaped shell metacharacters in task mask, j_rule, or k_rule fields via /tasks/add.",
+      "action": "Deploy the upstream fix (commit 7817ac7f4ff8af98a36ce21293cd1d9423ad9c16) on Hashview servers and agents, and restrict Hashview user accounts to trusted operators.",
+      "steps": [
+        "Check deployed Hashview server and agent versions.",
+        "Apply commit 7817ac7f4ff8af98a36ce21293cd1d9423ad9c16 (or upgrade to a patched release) and restart services.",
+        "Audit non-admin user accounts and recent task definitions."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156325"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156325",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156325"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156325",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156325",
+          "label": "CVE-2026-156325: Hashview OS command injection via task mask and rule fields",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation",
+            "fixes"
+          ]
+        },
+        {
+          "id": "gh-hashview-fix",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/hashview/hashview/commit/7817ac7f4ff8af98a36ce21293cd1d9423ad9c16",
+          "label": "hashview/hashview fix commit 7817ac7f",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jupyterlab-settings-import-156100",
+      "product": "JupyterLab and Jupyter Notebook",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity code-execution risk via Settings Editor import (CVE-2026-156100 / GHSA-7f3q-4xm7-hwc8, CVSS 4.0 8.5) in JupyterLab and Jupyter Notebook; patched releases are available.",
+      "cves": [
+        "CVE-2026-156100"
+      ],
+      "affected": "JupyterLab 4.4.0 through 4.6.6 and 4.7.0 pre-releases before 4.7.0rc0; Jupyter Notebook 7.4.0 through 7.6.5 and 7.7.0 pre-releases before 7.7.0rc0.",
+      "fixes": [
+        {
+          "component": "JupyterLab",
+          "version": "4.6.7",
+          "platform": "all",
+          "branch": "4.6.x",
+          "cves": [
+            "CVE-2026-156100"
+          ],
+          "source_ids": [
+            "ghsa-7f3q-4xm7-hwc8",
+            "cve-2026-156100"
+          ]
+        },
+        {
+          "component": "Jupyter Notebook",
+          "version": "7.6.6",
+          "platform": "all",
+          "branch": "7.6.x",
+          "cves": [
+            "CVE-2026-156100"
+          ],
+          "source_ids": [
+            "ghsa-7f3q-4xm7-hwc8",
+            "cve-2026-156100"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156100 (GHSA-7f3q-4xm7-hwc8, CVSS 4.0 8.5 High) affects the Settings Editor import flow in JupyterLab and Jupyter Notebook. The import dialog shows only section names, pre-selects every section, and imports unticked sections anyway, allowing a crafted shared settings file to bind ordinary keys to commands that run code in a server kernel.",
+      "action": "Upgrade JupyterLab to 4.6.7+ (or 4.7.0rc0+) and Jupyter Notebook to 7.6.6+ (or 7.7.0rc0+), and avoid importing untrusted settings files.",
+      "steps": [
+        "Check installed jupyterlab and notebook package versions in user environments and shared JupyterHub images.",
+        "Upgrade jupyterlab to >=4.6.7 and notebook to >=7.6.6.",
+        "Rebuild shared container images and instruct users not to import unreviewed settings JSON files."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-7f3q-4xm7-hwc8",
+          "cve-2026-156100"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156100",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156100"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-7f3q-4xm7-hwc8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/jupyterlab/jupyterlab/security/advisories/GHSA-7f3q-4xm7-hwc8",
+          "label": "JupyterLab GHSA-7f3q-4xm7-hwc8: Settings import hides code-running key bindings",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156100",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156100",
+          "label": "CVE-2026-156100: JupyterLab settings import hides code-running key bindings",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pimcore-twig-mail-sandbox-ghsa-934g-388r",
+      "product": "Pimcore",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Two pre-advisory Pimcore security PRs merged today fix Twig template evaluation of Email document parameters (draft GHSA-934g-8qhj-739j) and a Twig sandbox bypass via document editable/fragment rendering (draft GHSA-388r-77x5-wxjw).",
+      "cves": [],
+      "affected": "Pimcore deployments prior to releases incorporating PR #19832 and PR #19875 (exact affected version ranges pending published advisories).",
+      "fixes": [],
+      "summary": "Not yet confirmed by published advisories (GHSA-934g-8qhj-739j and GHSA-388r-77x5-wxjw are still draft/404). Two security PRs merged on pimcore/pimcore on Dec 21 stop Email document params from being evaluated as Twig templates (PR #19832) and block sandboxed Twig templates from invoking document editable render methods as well as fragment/controller rendering (PR #19875).",
+      "action": "Watch for Pimcore's upcoming security release and published advisories (GHSA-934g-8qhj-739j, GHSA-388r-77x5-wxjw), restrict who can edit Twig templates or supply Email document params, and plan to upgrade as soon as patched releases ship.",
+      "steps": [
+        "Audit which roles can edit sandboxed Twig templates or pass user-controlled values into Pimcore Email document params.",
+        "Monitor pimcore/pimcore releases and advisories GHSA-934g-8qhj-739j and GHSA-388r-77x5-wxjw and upgrade promptly once published."
+      ],
+      "gaps": "Both referenced GHSAs (GHSA-934g-8qhj-739j and GHSA-388r-77x5-wxjw) are not yet publicly published; CVSS scores, CVEs, and exact affected/fixed release versions are pending.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "gh-pimcore-pr-19832",
+          "gh-pimcore-pr-19875"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/pimcore/pimcore/pull/19875",
+        "original_published_at": "2026-12-21T11:58:57Z",
+        "first_seen_at": "2026-12-21T12:15:27Z",
+        "detected_via": "github:security_pr"
+      },
+      "sources": [
+        {
+          "id": "gh-pimcore-pr-19875",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pimcore/pimcore/pull/19875",
+          "label": "pimcore/pimcore PR #19875: Block rendering of document editables in sandboxed templates (GHSA-388r-77x5-wxjw)",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation",
+            "discovery"
+          ]
+        },
+        {
+          "id": "gh-pimcore-pr-19832",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pimcore/pimcore/pull/19832",
+          "label": "pimcore/pimcore PR #19832: Render mail params as literal text in Email documents (GHSA-934g-8qhj-739j)",
+          "checked_at": "2026-12-21T12:23:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vectorcraft-windows-plugin-path-toctou",
+      "product": "VectorCraft",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Pre-advisory merged PR #13160 on storytold/vectorcraft fixes a Windows plug-in file-gate bypass where opened-file real-path checks returned None and allowed symlink/junction swap races.",
+      "cves": [],
+      "affected": "VectorCraft on Windows prior to a release containing PR #13160 when using automation read roots or script file gates for plug-in loading.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a published security advisory. Merged PR #13160 on storytold/vectorcraft notes that on Windows, registry::opened_path returned None and the engine's opened_check passed every file, disabling the post-open real-path verification for .wasm, .vcplugin manifest, and script files and leaving Windows exposed to symlink or unprivileged directory-junction swap races.",
+      "action": "If you run VectorCraft on Windows with automation read roots or script file gates, avoid loading untrusted plug-in directories until a release incorporating PR #13160 is published.",
+      "steps": [
+        "Check whether VectorCraft automation read roots or script file gates are used on Windows hosts.",
+        "Restrict plug-in installation to trusted directories and update once a VectorCraft release includes PR #13160."
+      ],
+      "gaps": "No formal CVE or security advisory has been published; exact affected release versions and next patched release tag are pending.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "gh-vectorcraft-pr-13160"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/storytold/vectorcraft/pull/13160",
+        "original_published_at": "2026-12-21T12:04:01Z",
+        "first_seen_at": "2026-12-21T12:15:27Z",
+        "detected_via": "github:security_pr"
+      },
+      "sources": [
+        {
+          "id": "gh-vectorcraft-pr-13160",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/storytold/vectorcraft/pull/13160",
+          "label": "storytold/vectorcraft PR #13160: Check opened plug-in file by real path on Windows",
+          "checked_at": "2026-12-21T12:23:03Z",
           "supports": [
             "summary",
             "affected",
