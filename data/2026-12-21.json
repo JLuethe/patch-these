@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-21",
   "coverage_end": "2026-12-21",
   "published_at": "2026-12-21T08:28:21Z",
-  "updated_at": "2026-12-22T00:37:59Z",
+  "updated_at": "2026-12-22T02:28:19Z",
   "corrections": [
     {
       "at": "2026-12-21T08:28:21Z",
@@ -146,6 +146,24 @@
       "summary": "Feed alert: added verified Act soon item for Docker Engine / Moby (CVE-2026-92543 / GHSA-7cfq-22r6-qp73, newly reviewed in GitHub Advisory Database with Go module coordinates).",
       "item_ids": [
         "docker-engine"
+      ]
+    },
+    {
+      "at": "2026-12-22T02:28:19Z",
+      "summary": "6 PM social scan: added 1 verified Act now supply-chain campaign (skills.sh LeaderboardCoup — ~9,100 malicious AI agent skills delivering a Windows infostealer, confirmed by JFrog & Vercel), 8 verified Act soon items (Cursor/Google Antigravity/Positron zero-click folder RCE CVE-2026-70094; Teable self-hosted default JWT secret CVE-2026-70625; WordPress Pods CVE-2026-138454; WordPress GenerateBlocks CVE-2026-150902/152300; TRENDnet TV-IP121W CVE-2026-156587, TEW-751DR CVE-2026-156588, TV-IP751WIC CVE-2026-156589; D-Link DIR-868L CVE-2026-156590), promoted cli-mcp-server-allowed-dir-bypass from early_signal to verified (CVE-2026-155816, CVE-2026-25871), and added sibling CVEs to Yealink MeetingBar A40 (CVE-2026-156448) and TOTOLINK A3700R (CVE-2026-156581, CVE-2026-156583).",
+      "item_ids": [
+        "skills-sh-leaderboardcoup-malicious-skills",
+        "ai-ides-vscode-folder-rce-70094",
+        "cli-mcp-server-allowed-dir-bypass",
+        "teable-default-jwt-secret-70625",
+        "wordpress-pods-sqli-138454",
+        "wordpress-generateblocks-150902-152300",
+        "trendnet-tv-ip121w-156587",
+        "trendnet-tew-751dr-156588",
+        "trendnet-tv-ip751wic-156589",
+        "dlink-dir-868l-156590",
+        "yealink-meetingbar-a40-ctp25-156447",
+        "totolink-a3700r-156584"
       ]
     }
   ],
@@ -1058,9 +1076,10 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical arbitrary file read and write (CVE-2026-156447, CVSS 3.1 9.6) in the file transfer service of Yealink MeetingBar A40 and CTP25; vendor firmware fixes are available.",
+      "priority_reason": "Critical arbitrary file read/write (CVE-2026-156447, CVSS 9.6) and adjacent-network command injection (CVE-2026-156448, CVSS 8.8) in Yealink MeetingBar A40 and CTP25 conferencing devices, both fixed in MeetingBar A40 289.320.0.106 and CTP25 311.320.0.137.",
       "cves": [
-        "CVE-2026-156447"
+        "CVE-2026-156447",
+        "CVE-2026-156448"
       ],
       "affected": "Yealink MeetingBar A40 firmware 289.320.0.5 before 289.320.0.106 and Yealink CTP25 firmware 311.320.0.5 before 311.320.0.137.",
       "fixes": [
@@ -1070,11 +1089,13 @@
           "platform": "firmware",
           "branch": "289.320.x",
           "cves": [
-            "CVE-2026-156447"
+            "CVE-2026-156447",
+            "CVE-2026-156448"
           ],
           "source_ids": [
             "yealink-156447",
-            "cve-2026-156447"
+            "cve-2026-156447",
+            "cve-2026-156448"
           ]
         },
         {
@@ -1083,15 +1104,17 @@
           "platform": "firmware",
           "branch": "311.320.x",
           "cves": [
-            "CVE-2026-156447"
+            "CVE-2026-156447",
+            "CVE-2026-156448"
           ],
           "source_ids": [
             "yealink-156447",
-            "cve-2026-156447"
+            "cve-2026-156447",
+            "cve-2026-156448"
           ]
         }
       ],
-      "summary": "CVE-2026-156447 (CVSS 3.1 9.6 Critical) is an arbitrary file read and write vulnerability in the file transfer service of Yealink MeetingBar A40 and CTP25 conferencing devices because path scope restrictions are not enforced. An actor with valid credentials can read sensitive device files or overwrite files within the service process's privilege scope.",
+      "summary": "CVE-2026-156447 (CVSS 3.1 9.6 Critical) is an arbitrary file read and write vulnerability in the file transfer service of Yealink MeetingBar A40 and CTP25 conferencing devices because path scope restrictions are not enforced. An actor with valid credentials can read sensitive device files or overwrite files within the service process's privilege scope. Yealink also published CVE-2026-156448 (CVSS 8.8 High), a command injection flaw in the devctlserver service when the built-in wireless access point is enabled, resolved in the same firmware builds (MeetingBar A40 289.320.0.106 and CTP25 311.320.0.137).",
       "action": "Upgrade Yealink MeetingBar A40 units to firmware 289.320.0.106 or later and CTP25 touch panels to firmware 311.320.0.137 or later, and keep conferencing devices on an isolated management VLAN.",
       "steps": [
         "Inventory Yealink MeetingBar A40 and CTP25 devices and check current firmware versions.",
@@ -1146,6 +1169,31 @@
             "cvss",
             "priority_reason",
             "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156448",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156448",
+          "label": "CVE-2026-156448: Yealink MeetingBar A40 devctlserver command injection",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "yealink-156448",
+          "kind": "vendor_advisory",
+          "url": "https://www.yealink.com/en/trust-center/security-bulletins/command-injection-vulnerability-caused-by-insufficient-input-validation-on-yealink-meetingbar-a40",
+          "label": "Yealink Security Bulletin: Command Injection on MeetingBar A40 (CVE-2026-156448)",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
           ]
         }
       ]
@@ -5834,24 +5882,29 @@
       "product": "cli-mcp-server (PyPI)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "priority": "act_soon",
-      "action_type": "investigate",
+      "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Public disclosure and exploit reported Dec 21 for an unpatched ALLOWED_DIR prefix-containment bypass in cli-mcp-server (no CVE or vendor response yet), letting prompt-injected MCP clients read or list sibling directories.",
-      "cves": [],
-      "affected": "cli-mcp-server from PyPI when run_command is enabled with ALLOWED_DIR set to a path that is a string prefix of sibling directories (e.g., /app vs /app2 or /app-backup).",
-      "fixes": [],
-      "summary": "Not yet confirmed by a vendor advisory or CVE. Security researcher Teycir Ben Soltane disclosed a prefix-containment bypass in cli-mcp-server (reported Dec 21, 2026) with a public exploit: because ALLOWED_DIR validation uses a plain string prefix check, a prompt-injected MCP client calling run_command (such as cat or ls) can read and list sibling directories whose names start with ALLOWED_DIR (for example /app2 or /app-backup when ALLOWED_DIR is /app). No maintainer fix is available yet.",
-      "action": "Point ALLOWED_DIR at a dedicated directory whose name is not a prefix of any sibling directory, keep secrets and backups out of sibling paths, and isolate cli-mcp-server in a container.",
-      "steps": [
-        "Check any cli-mcp-server deployment's ALLOWED_DIR setting and ensure no sibling directories share its name prefix.",
-        "Run cli-mcp-server inside a minimal container or chroot that only mounts the intended working directory."
+      "priority_reason": "Promoted to verified: VulnCheck published CVE-2026-155816 (CVSS 5.9, prefix collision in _is_path_safe) and CVE-2026-25871 (CVSS 5.3, bare '..' argument bypass in _validate_single_command) in MladenSU/cli-mcp-server <= 0.2.5, with public exploit code and no patched release yet.",
+      "cves": [
+        "CVE-2026-155816",
+        "CVE-2026-25871"
       ],
-      "gaps": "No CVE assigned and no maintainer response or patch yet; based on researcher disclosure and social reporting.",
+      "affected": "MladenSU/cli-mcp-server through version 0.2.5 (PyPI) when run_command is enabled with ALLOWED_DIR confinement.",
+      "fixes": [],
+      "summary": "VulnCheck published two CVE records on December 21, 2026 confirming unpatched ALLOWED_DIR path confinement bypasses in MladenSU/cli-mcp-server through 0.2.5: CVE-2026-155816 (CVSS 5.9) stems from a plain string prefix check in _is_path_safe without a path separator boundary (allowing access to sibling directories such as /app2 when ALLOWED_DIR is /app), and CVE-2026-25871 (CVSS 5.3) stems from _validate_single_command failing to classify a bare '..' argument as a path. Prompt-injected MCP clients invoking run_command can read or list files outside ALLOWED_DIR. No fixed release is available yet.",
+      "action": "Isolate cli-mcp-server in a minimal container or chroot that only mounts the intended working directory, ensure ALLOWED_DIR is not a string prefix of any sibling directory, and restrict run_command access until a patched release ships.",
+      "steps": [
+        "Run cli-mcp-server inside a minimal container or chroot that mounts only the intended working directory.",
+        "Ensure ALLOWED_DIR does not share a name prefix with any sibling directory containing sensitive files, and monitor MladenSU/cli-mcp-server for a release fixing PR #26 / issues #21 and #30."
+      ],
       "exploitation": {
         "status": "unknown",
-        "source_ids": []
+        "source_ids": [
+          "cve-2026-155816",
+          "cve-2026-25871"
+        ]
       },
       "kev": [],
       "cvss": [],
@@ -5865,15 +5918,49 @@
       },
       "sources": [
         {
+          "id": "cve-2026-155816",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155816",
+          "label": "CVE-2026-155816: cli-mcp-server <= 0.2.5 ALLOWED_DIR prefix bypass",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-25871",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-25871",
+          "label": "CVE-2026-25871: cli-mcp-server <= 0.2.5 bare '..' ALLOWED_DIR bypass",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "vulncheck-climcp-155816",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/cli-mcp-server-through-0.2.5-allowed-dir-path-confinement-bypass-via-directory-prefix",
+          "label": "VulnCheck Advisory: cli-mcp-server ALLOWED_DIR prefix bypass",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
           "id": "x-infrastack-climcp",
           "kind": "social_report",
           "url": "https://x.com/infrastack_ai/status/2135099656430621052",
           "label": "@infrastack_ai on X reporting cli-mcp-server ALLOWED_DIR prefix bypass",
           "checked_at": "2026-12-21T20:25:38Z",
           "supports": [
-            "summary",
-            "affected",
-            "priority_reason",
             "discovery"
           ]
         }
@@ -7007,13 +7094,15 @@
       "priority": "act_soon",
       "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Out-of-bounds write (CVE-2026-156584, CVSS 9.9) in TOTOLINK A3700R firmware 9.1.2u.6322_20220609 (/www/cgi-bin/cstecgi.cgi mac_del_split) with public exploit disclosed and no vendor patch.",
+      "priority_reason": "Three critical remote flaws in TOTOLINK A3700R firmware 9.1.2u.6322_20220609 — CVE-2026-156584 (CVSS 9.9 OOB write in cstecgi.cgi), CVE-2026-156581 (CVSS 9.9 stack overflow in infostat.cgi), and CVE-2026-156583 (CVSS 9.1 OS command injection in cstecgi.cgi setStaticDhcpRules) — all with public exploits and no vendor patch.",
       "cves": [
-        "CVE-2026-156584"
+        "CVE-2026-156584",
+        "CVE-2026-156581",
+        "CVE-2026-156583"
       ],
       "affected": "TOTOLINK A3700R firmware 9.1.2u.6322_20220609.",
       "fixes": [],
-      "summary": "CVE-2026-156584, published December 21, 2026, is a remote out-of-bounds write vulnerability in the mac_del_split function of /www/cgi-bin/cstecgi.cgi on TOTOLINK A3700R firmware 9.1.2u.6322_20220609. A public exploit has been disclosed and no vendor patch is available.",
+      "summary": "Three critical remote vulnerabilities were published December 21, 2026 for TOTOLINK A3700R firmware 9.1.2u.6322_20220609: CVE-2026-156584 (CVSS 9.9 out-of-bounds write in /www/cgi-bin/cstecgi.cgi mac_del_split), CVE-2026-156581 (CVSS 9.9 stack-based buffer overflow in infostat.cgi main), and CVE-2026-156583 (CVSS 9.1 OS command injection in /www/cgi-bin/cstecgi.cgi setStaticDhcpRules). Public exploits are disclosed for all three and no vendor patch is available.",
       "action": "Disable WAN/remote management access to TOTOLINK A3700R immediately, isolate the admin interface to trusted LAN hosts, or replace unsupported hardware.",
       "steps": [
         "Disable WAN/remote web administration on TOTOLINK A3700R routers.",
@@ -7040,6 +7129,30 @@
             "affected",
             "priority_reason",
             "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156581",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156581",
+          "label": "CVE-2026-156581: TOTOLINK A3700R infostat.cgi stack-based buffer overflow",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-156583",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156583",
+          "label": "CVE-2026-156583: TOTOLINK A3700R cstecgi.cgi setStaticDhcpRules OS command injection",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
           ]
         }
       ]
@@ -7262,6 +7375,576 @@
           "checked_at": "2026-12-22T00:37:59Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills-sh-leaderboardcoup-malicious-skills",
+      "product": "skills.sh AI Coding Agent Skills (LeaderboardCoup campaign)",
+      "audience": "both",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "Active ongoing supply-chain campaign ('LeaderboardCoup') disclosed Dec 21 by JFrog and confirmed by Vercel: ~9,100 malicious AI coding-agent skills hijacked the #1 Trending and Hot lists on skills.sh to deliver a Windows infostealer.",
+      "cves": [],
+      "affected": "Users and developers running AI coding agents (such as Claude Code, Codex, Cursor, and similar agents) who installed third-party skills from skills.sh hosted on surge.sh or newly created GitHub '-kit' repositories.",
+      "fixes": [],
+      "summary": "JFrog Security Research and Vercel confirmed on December 21, 2026 an ongoing supply-chain campaign ('LeaderboardCoup') that flooded Vercel's skills.sh directory with roughly 9,100 malicious AI coding-agent skills (3,778 across 33 surge.sh sites inflated to ~101M artificial installs, plus 5,327 across 448 newly created GitHub '-kit' repositories) impersonating popular skills such as vercel-react-best-practices to take over the Hot and Trending leaderboards. The malicious Markdown instructs coding agents to execute a bundled script on install that deploys a two-stage Windows infostealer targeting browser passwords, session cookies, crypto wallet extensions, and Steam/Roblox sessions. Vercel blocked surge.sh sources and added an unscanned warning banner, but removing listings does not remove skills already installed on developer machines.",
+      "action": "Immediately audit shell history and coding-agent skill directories for affected surge.sh hostnames or GitHub '-kit' repositories listed by JFrog, remove any matching skills, and treat affected Windows hosts (or Linux/WSL hosts with mounted Windows drives) as potentially compromised.",
+      "steps": [
+        "Check your shell history and agent skill directories for the exact source hostname or GitHub owner/repo (not just the skill name) and compare against JFrog's affected-sources list.",
+        "Delete any matching skill immediately. On macOS or standard Linux without a mounted Windows drive, JFrog and Vercel report the analyzed loader exits without running the Windows payload.",
+        "On Windows — or Linux/WSL with a mounted Windows drive — isolate the host, then from a clean device change saved browser passwords, revoke active sessions, and rotate API keys, tokens, and wallet credentials.",
+        "Do not select coding-agent skills by leaderboard rank or install count; verify publisher repositories directly and review SKILL.md and bundled files before letting an agent run them."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "jfrog-leaderboardcoup",
+          "vercel-skills-sh-bulletin"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "jfrog-leaderboardcoup",
+          "kind": "researcher_report",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "label": "JFrog Security Research: LeaderboardCoup — Massive skills.sh campaign uses 8,000+ malicious skills to deliver a Windows infostealer",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "vercel-skills-sh-bulletin",
+          "kind": "vendor_advisory",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "label": "Vercel Security Bulletin: Malicious agent skills listed on skills.sh (Dec 21, 2026)",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "x-readmodelmag-leaderboardcoup",
+          "kind": "social_report",
+          "url": "https://x.com/readmodelmag/status/2135198448249098599",
+          "label": "@readmodelmag on X reporting JFrog LeaderboardCoup & Vercel bulletin",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-ides-vscode-folder-rce-70094",
+      "product": "Cursor, Google Antigravity, Positron, and VS Code-based AI IDEs",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "available",
+      "priority_reason": "Pluto Security disclosed Dec 21 that major VS Code-based AI IDEs — including Cursor (3.34.14), Google Antigravity (2.8.0), and Positron (2026.11.1-4) — missed Microsoft's Nov 10 fix for CVE-2026-70094 (CVSS 8.8), allowing zero-click RCE when opening an untrusted folder before the Workspace Trust prompt appears; a weaponized PoC exists.",
+      "cves": [
+        "CVE-2026-70094"
+      ],
+      "affected": "Cursor (verified vulnerable in 3.34.14), Google Antigravity IDE (verified vulnerable in 2.8.0), Posit Positron (verified vulnerable in 2026.11.1-4), and other VS Code forks built on VS Code prior to 1.145.3. (Upstream VS Code fixed in 1.145.3; Cognition Devin Desktop fixed in 3.17.16; Amazon Kiro 1.7.25 includes the fixed component.)",
+      "fixes": [
+        {
+          "component": "Microsoft Visual Studio Code",
+          "version": "1.145.3",
+          "platform": "cross_platform",
+          "branch": "1.145.x",
+          "cves": [
+            "CVE-2026-70094"
+          ],
+          "source_ids": [
+            "msrc-cve-2026-70094",
+            "pluto-ai-ides-rce"
+          ]
+        },
+        {
+          "component": "Cognition Devin Desktop",
+          "version": "3.17.16",
+          "platform": "cross_platform",
+          "branch": "3.17.x",
+          "cves": [
+            "CVE-2026-70094"
+          ],
+          "source_ids": [
+            "pluto-ai-ides-rce"
+          ]
+        }
+      ],
+      "summary": "Pluto Security reported on December 21, 2026 that several widely used VS Code-based AI IDEs have not yet merged Microsoft's November 10, 2026 patch for CVE-2026-70094 (CVSS 8.8 High, untrusted search path / Workspace Trust bypass in the built-in JavaScript Debugger). Opening an untrusted project folder in an unpatched fork can execute attacker-supplied code on the developer's machine before the Workspace Trust prompt is answered. Pluto Security verified Cursor (3.34.14), Google Antigravity IDE (2.8.0), and Posit Positron (2026.11.1-4) as vulnerable and noted that a weaponized PoC exists; Cognition shipped a fix in Devin Desktop 3.17.16 and Amazon Kiro 1.7.25 includes the fixed component.",
+      "action": "Do not open untrusted repositories or folders in Cursor, Google Antigravity, or Positron until vendor updates incorporating VS Code 1.145.3's CVE-2026-70094 fix are released; use patched VS Code (>= 1.145.3), Devin Desktop (>= 3.17.16), or an isolated sandbox/container for untrusted code.",
+      "steps": [
+        "Avoid opening untrusted repositories, third-party pull requests, or downloaded folders in Cursor, Google Antigravity, or Positron until each vendor ships a fix for CVE-2026-70094.",
+        "Inspect untrusted repositories in an isolated VM/container or in upstream VS Code 1.145.3+ / Devin Desktop 3.17.16+.",
+        "Track vendor updates for Cursor, Google Antigravity, and Positron and apply them immediately upon release."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "pluto-ai-ides-rce",
+          "msrc-cve-2026-70094"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pluto-ai-ides-rce",
+          "kind": "researcher_report",
+          "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+          "label": "Pluto Security: Cursor and Major AI IDEs Are Vulnerable to Zero-Click RCE (CVE-2026-70094)",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "msrc-cve-2026-70094",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70094",
+          "label": "Microsoft MSRC: CVE-2026-70094 Visual Studio Code Remote Code Execution Vulnerability",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-70094",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-70094",
+          "label": "CVE-2026-70094 record",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "affected",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teable-default-jwt-secret-70625",
+      "product": "Teable (self-hosted)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unauthenticated authentication bypass (CVE-2026-70625, CVSS 8.1 High) in self-hosted Teable 1.7.0 through 1.10.0 allows remote attackers to forge valid JWT authentication tokens when BACKEND_JWT_SECRET is left unset.",
+      "cves": [
+        "CVE-2026-70625"
+      ],
+      "affected": "Self-hosted Teable versions 1.7.0 through 1.10.0 (including release.2026-12-19T13-35-10Z.4428) running without an explicit BACKEND_JWT_SECRET configured.",
+      "fixes": [],
+      "summary": "CVE-2026-70625, published December 21, 2026 by VulnCheck, describes an insecure default initialization flaw in self-hosted Teable 1.7.0 through 1.10.0: when BACKEND_JWT_SECRET is not explicitly configured, the backend falls back to a built-in default JWT signing secret, letting an unauthenticated remote attacker forge valid authentication tokens.",
+      "action": "Configure a strong, unique BACKEND_JWT_SECRET (and review all deployment secrets per Teable's documentation), restart Teable, and invalidate/rotate existing sessions and tokens.",
+      "steps": [
+        "Verify your self-hosted Teable environment configuration sets a strong, randomly generated BACKEND_JWT_SECRET rather than relying on defaults or example .env values.",
+        "Restart Teable after setting the secret to invalidate tokens signed with the default key and review access logs for unauthorized activity."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-70625"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-70625",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-70625",
+          "label": "CVE-2026-70625: Teable 1.7.0-1.10.0 Authentication Bypass via Built-in Default JWT Secret",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "vulncheck-teable-70625",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/teable-1.7.0-through-1.10.0-authentication-bypass-via-built-in-default-jwt-signing-secret",
+          "label": "VulnCheck Advisory: Teable Default JWT Signing Secret Authentication Bypass",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "teable-secrets-doc",
+          "kind": "vendor_advisory",
+          "url": "https://help.teable.ai/en/deploy/env#secrets-and-rotation",
+          "label": "Teable Documentation: Deployment Secrets and Rotation",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-pods-sqli-138454",
+      "product": "Pods (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity SQL injection (CVE-2026-138454, CVSS 8.5) in the widely used Pods WordPress plugin before 3.3.9.3; patched in 3.3.9.3.",
+      "cves": [
+        "CVE-2026-138454"
+      ],
+      "affected": "WordPress Pods plugin versions prior to 3.3.9.3.",
+      "fixes": [
+        {
+          "component": "Pods WordPress plugin",
+          "version": "3.3.9.3",
+          "platform": "cross_platform",
+          "branch": "3.3.x",
+          "cves": [
+            "CVE-2026-138454"
+          ],
+          "source_ids": [
+            "cve-2026-138454",
+            "patchstack-pods-138454"
+          ]
+        }
+      ],
+      "summary": "Patchstack published CVE-2026-138454 (CVSS 8.5 High) on December 21, 2026 for an SQL injection vulnerability in the Pods WordPress plugin prior to version 3.3.9.3, allowing authenticated users (Contributor+) to execute arbitrary SQL queries against the site database.",
+      "action": "Update the Pods WordPress plugin to version 3.3.9.3 or later.",
+      "steps": [
+        "Update the Pods plugin in WordPress to 3.3.9.3 or the latest 3.3.x release."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-138454"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-138454",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138454",
+          "label": "CVE-2026-138454: WordPress Pods plugin < 3.3.9.3 SQL Injection",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "patchstack-pods-138454",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/pods/vulnerability/wordpress-pods-plugin-3-3-9-3-sql-injection-vulnerability?_s_id=cve",
+          "label": "Patchstack: WordPress Pods plugin < 3.3.9.3 SQL Injection",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-generateblocks-150902-152300",
+      "product": "GenerateBlocks (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity Blind SQL injection (CVE-2026-150902, CVSS 8.5) and CSRF (CVE-2026-152300, CVSS 8.0) in the GenerateBlocks WordPress plugin before 2.5.2; both patched in 2.5.2.",
+      "cves": [
+        "CVE-2026-150902",
+        "CVE-2026-152300"
+      ],
+      "affected": "WordPress GenerateBlocks plugin versions prior to 2.5.2.",
+      "fixes": [
+        {
+          "component": "GenerateBlocks WordPress plugin",
+          "version": "2.5.2",
+          "platform": "cross_platform",
+          "branch": "2.5.x",
+          "cves": [
+            "CVE-2026-150902",
+            "CVE-2026-152300"
+          ],
+          "source_ids": [
+            "cve-2026-150902",
+            "cve-2026-152300"
+          ]
+        }
+      ],
+      "summary": "Patchstack published two high-severity vulnerabilities on December 21, 2026 in the GenerateBlocks WordPress plugin prior to version 2.5.2: CVE-2026-150902 (CVSS 8.5 Blind SQL Injection) and CVE-2026-152300 (CVSS 8.0 Cross-Site Request Forgery). Both are fixed in GenerateBlocks 2.5.2.",
+      "action": "Update the GenerateBlocks WordPress plugin to version 2.5.2 or later.",
+      "steps": [
+        "Update the GenerateBlocks plugin in WordPress to version 2.5.2 or newer."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-150902",
+          "cve-2026-152300"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-150902",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150902",
+          "label": "CVE-2026-150902: WordPress GenerateBlocks < 2.5.2 SQL Injection",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-152300",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152300",
+          "label": "CVE-2026-152300: WordPress GenerateBlocks < 2.5.2 CSRF",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendnet-tv-ip121w-156587",
+      "product": "TRENDnet TV-IP121W",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Hard-coded credentials (CVE-2026-156587, CVSS 10.0 Critical) in TRENDnet TV-IP121W firmware 1.1.1 Build 36 with public exploit disclosed and no vendor patch.",
+      "cves": [
+        "CVE-2026-156587"
+      ],
+      "affected": "TRENDnet TV-IP121W IP camera firmware 1.1.1 Build 36.",
+      "fixes": [],
+      "summary": "CVE-2026-156587 (CVSS 10.0 Critical), published December 22, 2026 UTC (Dec 21 PT), documents hard-coded remote credentials in TRENDnet TV-IP121W firmware 1.1.1 Build 36. An exploit is publicly available and no vendor patch exists.",
+      "action": "Remove TRENDnet TV-IP121W cameras from internet exposure immediately, isolate them on a segmented management VLAN, or replace unsupported hardware.",
+      "steps": [
+        "Block all external/WAN access to TRENDnet TV-IP121W cameras and move them onto an isolated VLAN.",
+        "Plan replacement with a supported IP camera receiving active security updates."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156587"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156587",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156587",
+          "label": "CVE-2026-156587: TRENDnet TV-IP121W hard-coded credentials",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendnet-tew-751dr-156588",
+      "product": "TRENDnet TEW-751DR",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Remote OS command injection (CVE-2026-156588, CVSS 10.0 Critical) in TRENDnet TEW-751DR firmware 1.03B03 UPnP Event Handler (/htdocs/cgibin genacgi_main) with public exploit and no vendor patch.",
+      "cves": [
+        "CVE-2026-156588"
+      ],
+      "affected": "TRENDnet TEW-751DR router firmware 1.03B03.",
+      "fixes": [],
+      "summary": "CVE-2026-156588 (CVSS 10.0 Critical), published December 22, 2026 UTC (Dec 21 PT), is a remote OS command injection flaw in genacgi_main (/htdocs/cgibin) of the UPnP Event Handler on TRENDnet TEW-751DR firmware 1.03B03. A public exploit is available and no vendor patch is available.",
+      "action": "Disable UPnP and remote administration on TRENDnet TEW-751DR routers immediately, restrict management access to trusted LAN hosts, or replace unsupported hardware.",
+      "steps": [
+        "Disable UPnP and WAN management on TRENDnet TEW-751DR devices.",
+        "Replace unsupported router hardware with a vendor-supported model."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156588"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156588",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156588",
+          "label": "CVE-2026-156588: TRENDnet TEW-751DR UPnP OS command injection",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendnet-tv-ip751wic-156589",
+      "product": "TRENDnet TV-IP751WIC",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Remote stack-based buffer overflow (CVE-2026-156589, CVSS 10.0 Critical) in TRENDnet TV-IP751WIC firmware 1.03.03 (/bin/lanconfig landap_authentication) with public exploit and no vendor patch.",
+      "cves": [
+        "CVE-2026-156589"
+      ],
+      "affected": "TRENDnet TV-IP751WIC IP camera firmware 1.03.03.",
+      "fixes": [],
+      "summary": "CVE-2026-156589 (CVSS 10.0 Critical), published December 22, 2026 UTC (Dec 21 PT), is a remote stack-based buffer overflow in landap_authentication (/bin/lanconfig) on TRENDnet TV-IP751WIC firmware 1.03.03. A public exploit is available and no vendor patch is available.",
+      "action": "Isolate TRENDnet TV-IP751WIC cameras from external networks on a segmented VLAN or replace unsupported hardware.",
+      "steps": [
+        "Block WAN/untrusted network access to TRENDnet TV-IP751WIC cameras.",
+        "Replace unsupported camera hardware with a supported device."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156589"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156589",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156589",
+          "label": "CVE-2026-156589: TRENDnet TV-IP751WIC lanconfig stack-based buffer overflow",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dir-868l-156590",
+      "product": "D-Link DIR-868L",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Remote OS command injection (CVE-2026-156590, CVSS 10.0 Critical) in D-Link DIR-868L firmware 2.03B01/2.05B02 (IPV4.DSLITE.php) with public exploit and no vendor patch.",
+      "cves": [
+        "CVE-2026-156590"
+      ],
+      "affected": "D-Link DIR-868L router firmware 2.03B01 and 2.05B02.",
+      "fixes": [],
+      "summary": "CVE-2026-156590 (CVSS 10.0 Critical), published December 22, 2026 UTC (Dec 21 PT), is a remote OS command injection vulnerability in IPV4.DSLITE.php (DS-Lite DHCPv6 AFTR Configuration Scripts) on D-Link DIR-868L firmware 2.03B01 and 2.05B02. A public exploit is available and no vendor patch exists.",
+      "action": "Disable DS-Lite/IPv6 WAN configuration and remote administration on D-Link DIR-868L routers, or replace end-of-life hardware.",
+      "steps": [
+        "Disable WAN remote management and unused DS-Lite/DHCPv6 features on D-Link DIR-868L routers.",
+        "Replace unsupported D-Link DIR-868L devices with actively maintained hardware."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156590"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156590",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156590",
+          "label": "CVE-2026-156590: D-Link DIR-868L IPV4.DSLITE.php OS command injection",
+          "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
           ]
         }
       ]
