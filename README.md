@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-22.md) · [Structured data](data/2026-12-22.json)
 
-Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:20 AM PST.
+Coverage: 22 December 2026. Updated: 22 Dec 2026 · 2:22 AM PST.
 
 ### Early signals: not yet verified
 
@@ -21,11 +21,16 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:20 AM PST.
 
 ### For everyone
 
+- **[DNF5](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-dnf5-local-root-144748-144981) — Act soon / Update:** Update dnf5 and libdnf5 to version 5.4.10.0 or later via your distribution's security updates (Fedora 44 and 45 updates are available).
+- **[TP-Link M8200](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-tplink-m8200-unauth-config-155403) — Act soon / Mitigate:** Check TP-Link's M8200 support page for a firmware update newer than 1.0.2 Build 20261014 Rel.1016n, restrict who can connect to the router's Wi-Fi network, and rotate Wi-Fi and admin passwords after updating.
 - **[BlueZ](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-bluez-avrcp-heap-overflow-156494) — Act soon / Mitigate:** Watch your Linux distribution's security updates for patched bluez packages, disable Bluetooth on servers or systems that do not need it, and keep Bluetooth non-discoverable.
 - **[TP-Link Kasa EP25](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-tplink-kasa-ep25-150029-150028) — Act soon / Update:** Update TP-Link Kasa EP25 v2.6 smart plugs to firmware 1.4.1 Build 260924 or later via the Kasa app, and keep IoT devices on an isolated network segment.
 
 ### For app and server owners
 
+- **[pymilvus (Milvus Python SDK)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-pymilvus-3-0-6-supply-chain-2026-12) — Act now / Replace:** Check all Python environments, lockfiles, container images, internal package mirrors, and CI caches for pymilvus 3.0.6 (or 3.1.0rc122), remove it immediately, pin pymilvus==3.0.5 with hashes, block 131.162.125.176, and check network logs for any outbound traffic to it.
+- **[DNF5](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-dnf5-local-root-144748-144981) — Act soon / Update:** Update dnf5 and libdnf5 to version 5.4.10.0 or later via your distribution's security updates (Fedora 44 and 45 updates are available).
+- **[GeoServer](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-geoserver-wps-ssrf-file-read-120701-120706) — Act soon / Update:** Upgrade internet-facing and internal GeoServer instances immediately to 3.0.2, 2.28.6, or 2.27.7 (or disable WPS / WPS Download extensions if not required).
 - **[PrefectHQ FastMCP](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-prefecthq-fastmcp-dec2026-advisories) — Act soon / Update:** Upgrade fastmcp, fastmcp-slim, and fastmcp-tasks immediately to 3.4.17 (3.x line) or 4.2.11 (4.x line).
 - **[BlueZ](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-bluez-avrcp-heap-overflow-156494) — Act soon / Mitigate:** Watch your Linux distribution's security updates for patched bluez packages, disable Bluetooth on servers or systems that do not need it, and keep Bluetooth non-discoverable.
 - **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-xwiki-wikimanager-rce-152679) — Act soon / Update:** Upgrade XWiki Platform to 16.10.18, 17.10.9, or 18.4.0.
