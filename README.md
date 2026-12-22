@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-21.md) · [Structured data](data/2026-12-21.json)
 
-Coverage: 21 December 2026. Updated: 21 Dec 2026 · 8:28 PM PST.
+Coverage: 21 December 2026. Updated: 21 Dec 2026 · 10:29 PM PST.
 
 ### Early signals: not yet verified
 
@@ -48,6 +48,8 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 8:28 PM PST.
 - **[Cursor, Google Antigravity, Positron, and VS Code-based AI IDEs](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-ai-ides-vscode-folder-rce-70094) — Act soon / Mitigate:** Do not open untrusted repositories or folders in Cursor, Google Antigravity, or Positron until vendor updates incorporating VS Code 1.145.3's CVE-2026-70094 fix are released; use patched VS Code (&gt;= 1.145.3), Devin Desktop (&gt;= 3.17.16), or an isolated sandbox/container for untrusted code.
 - **[Google Messages (Android)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-google-messages-rcs-zero-click-rce) — Act soon / Update:** Update Google Messages on Android to the latest version available in the Google Play Store.
 - **[ZONE Wallet App](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-zone-wallet-157037-157039) — Act soon / Update:** Update ZONE Wallet App to version 6.4.0 or later immediately and review account binding and login activity.
+- **[DeepSeek-Reasonix](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-deepseek-reasonix-dns-rebinding-156855) — Act soon / Update:** Upgrade DeepSeek-Reasonix to version 1.34.0 or later and enable authentication when running reasonix serve.
+- **[TP-Link Archer AX12 V1](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-tplink-archer-ax12-cmdi-114172) — Act soon / Update:** Update TP-Link Archer AX12 V1 firmware to AX12(EU)\_V1\_1.5.4 Build 20261118 or later and restrict router administrative access.
 
 ### For app and server owners
 
@@ -133,6 +135,18 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 8:28 PM PST.
 - **[Convex Auth (@convex-dev/auth)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-convex-auth-ghsa-v5f6) — Act soon / Update:** Upgrade @convex-dev/auth to 0.0.99 or later if your application uses Convex Auth.
 - **[D-Link DCS-1100 / DCS-1130L](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dcs-1100-1130l-156591) — Act soon / Mitigate:** Block external/WAN access to D-Link DCS-1100 and DCS-1130L cameras immediately, isolate them on a restricted VLAN, or replace unsupported hardware.
 - **[TOTOLINK X6000R](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-totolink-x6000r-156603) — Act soon / Mitigate:** Disable WAN/remote management access to TOTOLINK X6000R routers immediately and restrict administrative interfaces to trusted LAN hosts.
+- **[JCTables extension for Joomla (joomcode.com)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-jctables-joomla-sqli-76570) — Act soon / Update:** Update JCTables for Joomla to version 1.21.1 or later immediately, or disable the extension until patched, and review web and database logs for suspicious front-end API requests.
+- **[SurrealDB](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-surrealdb-js-capability-bypass-134292) — Act soon / Update:** Upgrade SurrealDB deployments to version 4.0.0 or later immediately and restrict embedded JavaScript scripting access for untrusted authenticated users.
+- **[Vite (vitejs)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-vitejs-vite-dev-websocket-39363) — Act soon / Update:** Upgrade Vite to 6.4.2, 7.3.2, or 8.0.5 immediately and ensure Vite dev servers are not exposed to untrusted networks.
+- **[Bricksforge (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-bricksforge-wordpress-rce-147724) — Act soon / Mitigate:** Update Bricksforge immediately to a version newer than 4.1.0, or disable ZIP file uploads in Pro Forms and the 3D Model element until patched.
+- **[Hitachi Replication Manager](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-hitachi-replication-manager-140457) — Act soon / Update:** Upgrade Hitachi Replication Manager to version 9.0.3-00 or later promptly and isolate management interfaces from untrusted networks.
+- **[numcodecs (Python)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-numcodecs-pickle-rce-149205) — Act soon / Update:** Upgrade numcodecs to 0.15.2, 0.16.6, or 0.17.1 (or later) in Python data pipelines that process untrusted Zarr or numcodecs archives.
+- **[ReportLab (Python)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-reportlab-sandbox-bypass-157026) — Act soon / Update:** Upgrade ReportLab to version 5.1.0 or later in Python applications that render untrusted PDF templates or color/markup expressions.
+- **[Bowser (npm)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-bowser-npm-redos-156956) — Act soon / Update:** Upgrade the bowser npm package to version 2.15.0 or later in Node.js services that parse untrusted User-Agent headers.
+- **[DeepSeek-Reasonix](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-deepseek-reasonix-dns-rebinding-156855) — Act soon / Update:** Upgrade DeepSeek-Reasonix to version 1.34.0 or later and enable authentication when running reasonix serve.
+- **[OAuth 2.0 Server extension for Joomla (Jefferson49)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-joomla-oauth2-server-mfa-bypass-154652) — Act soon / Update:** Upgrade the OAuth 2.0 Server extension for Joomla to version 1.1.1 or later and revoke active OAuth tokens if MFA-protected accounts may have been accessed.
+- **[ZTNET](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-ztnet-ssrf-cred-leak-155957-156674) — Act soon / Update:** Upgrade ZTNET to version 0.8.6 or later and rotate organization secrets or 2FA credentials if untrusted READ\_ONLY users had access.
+- **[TP-Link Archer AX12 V1](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-tplink-archer-ax12-cmdi-114172) — Act soon / Update:** Update TP-Link Archer AX12 V1 firmware to AX12(EU)\_V1\_1.5.4 Build 20261118 or later and restrict router administrative access.
 
 <!-- END GENERATED EDITION -->
 
