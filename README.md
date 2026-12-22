@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-22.md) · [Structured data](data/2026-12-22.json)
 
-Coverage: 22 December 2026. Updated: 22 Dec 2026 · 2:22 AM PST.
+Coverage: 22 December 2026. Updated: 22 Dec 2026 · 4:25 AM PST.
 
 ### Early signals: not yet verified
 
@@ -28,7 +28,12 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 2:22 AM PST.
 
 ### For app and server owners
 
+- **[Microsoft .NET Framework / IIS (NemesIIS)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-microsoft-dotnet-nemesiis-142748) — Act now / Update:** Apply Microsoft's December 2026 .NET Framework security updates immediately on all IIS and Windows servers, hunt for webshells and post-exploitation artifacts, and rotate ASP.NET machine keys and reachable credentials on any internet-facing IIS host that was exposed unpatched.
 - **[pymilvus (Milvus Python SDK)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-pymilvus-3-0-6-supply-chain-2026-12) — Act now / Replace:** Check all Python environments, lockfiles, container images, internal package mirrors, and CI caches for pymilvus 3.0.6 (or 3.1.0rc122), remove it immediately, pin pymilvus==3.0.5 with hashes, block 131.162.125.176, and check network logs for any outbound traffic to it.
+- **[Red Hat OpenShift AI (RHOAI)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-redhat-openshift-ai-cluster-admin-134857-11599) — Act soon / Mitigate:** Restrict RBAC permissions for creating or editing LMEvalJob and InferenceService resources to trusted cluster administrators, constrain egress from odh-model-controller, audit OIDC display-name mutability in Models-as-a-Service tenants, and watch Red Hat errata for fixes.
+- **[Red Hat OpenShift API for Data Protection (OADP)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-redhat-oadp-non-admin-rce-155128) — Act soon / Mitigate:** Disable OADP non-admin backups for untrusted tenants until a fix is released, or require administrator approval for non-admin backup storage locations and reject credential\_process directives in tenant-supplied AWS credential Secrets.
+- **[kartik-v/yii2-grid (PHP Yii2 extension)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-yii2-grid-unauth-file-upload-151466-150101) — Act soon / Mitigate:** Disable or place authentication and access controls in front of the yii2-grid export download endpoint immediately, replace the default signing key, suppress verbose error output, and block PHP execution in writable web directories.
+- **[Apereo openEQUELLA](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-openequella-unauth-file-read-138610) — Act soon / Update:** Upgrade Apereo openEQUELLA to version 2026.2.0 or later, and rotate database credentials or other secrets accessible to the service account if internet-exposed instances ran unpatched versions.
 - **[DNF5](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-dnf5-local-root-144748-144981) — Act soon / Update:** Update dnf5 and libdnf5 to version 5.4.10.0 or later via your distribution's security updates (Fedora 44 and 45 updates are available).
 - **[GeoServer](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-geoserver-wps-ssrf-file-read-120701-120706) — Act soon / Update:** Upgrade internet-facing and internal GeoServer instances immediately to 3.0.2, 2.28.6, or 2.27.7 (or disable WPS / WPS Download extensions if not required).
 - **[PrefectHQ FastMCP](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-prefecthq-fastmcp-dec2026-advisories) — Act soon / Update:** Upgrade fastmcp, fastmcp-slim, and fastmcp-tasks immediately to 3.4.17 (3.x line) or 4.2.11 (4.x line).

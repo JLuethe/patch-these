@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-22T10:22:49Z",
+  "updated_at": "2026-12-22T12:25:21Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -15,14 +15,408 @@
         "tplink-m8200-unauth-config-155403",
         "geoserver-wps-ssrf-file-read-120701-120706"
       ]
+    },
+    {
+      "at": "2026-12-22T12:25:21Z",
+      "summary": "Added five verified items from the 4 AM social scan: Microsoft .NET Framework / IIS NemesIIS CVE-2026-142748 active ransomware exploitation (Act now), Red Hat OpenShift AI cluster-admin and OIDC flaws CVE-2026-134857/11599/126710, Red Hat OADP Velero RCE CVE-2026-155128, unpatched kartik-v/yii2-grid unauthenticated file upload/RCE CVE-2026-151466/150101, and Apereo openEQUELLA unauthenticated file read CVE-2026-138610.",
+      "item_ids": [
+        "microsoft-dotnet-nemesiis-142748",
+        "redhat-openshift-ai-cluster-admin-134857-11599",
+        "redhat-oadp-non-admin-rce-155128",
+        "yii2-grid-unauth-file-upload-151466-150101",
+        "openequella-unauth-file-read-138610"
+      ]
     }
   ],
   "featured_item_ids": [
+    "microsoft-dotnet-nemesiis-142748",
     "pymilvus-3-0-6-supply-chain-2026-12",
-    "prefecthq-fastmcp-dec2026-advisories",
-    "dnf5-local-root-144748-144981"
+    "redhat-openshift-ai-cluster-admin-134857-11599"
   ],
   "items": [
+    {
+      "id": "microsoft-dotnet-nemesiis-142748",
+      "product": "Microsoft .NET Framework / IIS (NemesIIS)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Actively exploited .NET Framework remote code execution vulnerability (NemesIIS, CVE-2026-142748) being used at scale against internet-facing IIS servers to steal ASP.NET machine keys and deploy Weaxor and Sorry ransomware, backdoors, and webshells.",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "affected": "Unpatched Microsoft .NET Framework 3.0, 3.5, 4.7, 4.8, and 4.8.1 installations on Windows Server / IIS prior to Microsoft's December 8, 2026 security updates; patched servers with previously stolen ASP.NET machine keys remain at risk until keys are rotated.",
+      "fixes": [
+        {
+          "component": "Microsoft .NET Framework",
+          "version": "December 2026 Security Updates (2026-Dec)",
+          "platform": "windows",
+          "branch": "supported .NET Framework",
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "source_ids": [
+            "msrc-cve-2026-142748"
+          ]
+        }
+      ],
+      "summary": "Microsoft patched CVE-2026-142748 (CWE-94 code injection RCE in .NET Framework, dubbed NemesIIS) in its December 8, 2026 security updates. Sophos X-Ops documented widespread exploitation starting December 9 against internet-facing IIS servers, including deployment of Weaxor ransomware, Sorry ransomware, backdoors, EDR killers, webshells, and credential stealers. Attackers specifically target ASP.NET machine keys and cloud credentials; Sophos warns that stolen machine keys allow attackers to execute code even after patching unless keys are rotated.",
+      "action": "Apply Microsoft's December 2026 .NET Framework security updates immediately on all IIS and Windows servers, hunt for webshells and post-exploitation artifacts, and rotate ASP.NET machine keys and reachable credentials on any internet-facing IIS host that was exposed unpatched.",
+      "steps": [
+        "Install Microsoft's December 2026 .NET Framework security updates across all Windows and IIS servers immediately.",
+        "Rotate ASP.NET machine keys and any cloud or application secrets accessible from internet-facing IIS servers that were unpatched after December 8, 2026.",
+        "Inspect IIS logs, application directories, and endpoint telemetry for webshells, unauthorized loaders, or ransomware staging activity."
+      ],
+      "gaps": "MSRC JSON metadata did not expose a numeric CVSS score in the API summary field; Sophos telemetry confirms active exploitation across multiple ransomware campaigns.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "sophos-nemesiis-142748"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "msrc-cve-2026-142748",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "label": "Microsoft MSRC: CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
+          "checked_at": "2026-12-22T12:25:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "sophos-nemesiis-142748",
+          "kind": "researcher_report",
+          "url": "https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys",
+          "label": "Sophos X-Ops: NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys",
+          "checked_at": "2026-12-22T12:25:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-openshift-ai-cluster-admin-134857-11599",
+      "product": "Red Hat OpenShift AI (RHOAI)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Two Critical (CVSS 9.9) cluster-admin privilege escalation flaws in trustyai-service-operator and odh-model-controller plus a High (CVSS 8.8) OIDC impersonation flaw in models-as-a-service disclosed by Red Hat on December 22, 2026, all currently unpatched.",
+      "cves": [
+        "CVE-2026-134857",
+        "CVE-2026-11599",
+        "CVE-2026-126710"
+      ],
+      "affected": "Red Hat OpenShift AI (RHOAI) packages rhoai/odh-trustyai-service-operator-rhel9, rhoai/odh-ta-lmes-driver-rhel9, rhoai/odh-model-controller-rhel9, rhoai/odh-maas-api-rhel9, and rhoai/odh-maas-controller-rhel9.",
+      "fixes": [],
+      "summary": "Red Hat disclosed three high-impact vulnerabilities in Red Hat OpenShift AI on December 22, 2026, all currently listed as Affected with no patch released yet. CVE-2026-134857 (CVSS 3.1 9.9) in trustyai-service-operator allows any authenticated user who can create an LMEvalJob to mount arbitrary cross-namespace Secrets and escalate to cluster-admin. CVE-2026-11599 (CVSS 3.1 9.9) in odh-model-controller processes an unvalidated URL annotation on InferenceService resources, sending its ServiceAccount bearer token to an attacker-controlled URL for cluster-admin escalation. CVE-2026-126710 (CVSS 3.1 8.8) in models-as-a-service trusts mutable OIDC preferred_username display names for authorization, enabling same-tenant user impersonation and API key takeover.",
+      "action": "Restrict RBAC permissions for creating or editing LMEvalJob and InferenceService resources to trusted cluster administrators, constrain egress from odh-model-controller, audit OIDC display-name mutability in Models-as-a-Service tenants, and watch Red Hat errata for fixes.",
+      "steps": [
+        "Audit and tighten Kubernetes RBAC so non-admin users cannot create LMEvalJob resources (trustyai-service-operator) or edit InferenceService annotations (odh-model-controller).",
+        "Restrict outbound network egress from the odh-model-controller pod to prevent ServiceAccount token exfiltration to untrusted hosts.",
+        "Prevent users from modifying OIDC preferred_username display names in Models-as-a-Service tenants until Red Hat releases patched RHOAI images."
+      ],
+      "gaps": "Red Hat lists all three CVEs as Affected with no fixed package versions or official mitigation published yet for CVE-2026-134857.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "rh-cve-2026-134857",
+          "rh-cve-2026-11599",
+          "rh-cve-2026-126710"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-134857",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "rh-cve-2026-134857"
+          ]
+        },
+        {
+          "cve": "CVE-2026-11599",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "rh-cve-2026-11599"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126710",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "rh-cve-2026-126710"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rh-cve-2026-134857",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-134857",
+          "label": "Red Hat CVE-2026-134857: trustyai-service-operator cluster-admin escalation",
+          "checked_at": "2026-12-22T12:25:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "rh-cve-2026-11599",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-11599",
+          "label": "Red Hat CVE-2026-11599: odh-model-controller cluster-admin escalation via URL validation",
+          "checked_at": "2026-12-22T12:25:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "rh-cve-2026-126710",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-126710",
+          "label": "Red Hat CVE-2026-126710: models-as-a-service OIDC preferred_username account confusion",
+          "checked_at": "2026-12-22T12:25:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-oadp-non-admin-rce-155128",
+      "product": "Red Hat OpenShift API for Data Protection (OADP)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "High-severity (CVSS 8.5) command execution inside the privileged Velero pod via tenant-controlled AWS credential_process config when OADP non-admin backups are enabled; disclosed December 22, 2026 with no patch yet.",
+      "cves": [
+        "CVE-2026-155128"
+      ],
+      "affected": "OpenShift API for Data Protection 1 (oadp/oadp-non-admin-rhel9 and oadp/oadp-velero-plugin-for-aws-rhel9) when OADP non-admin backups are enabled.",
+      "fixes": [],
+      "summary": "Red Hat disclosed CVE-2026-155128 (CVSS 3.1 8.5, CWE-78) on December 22, 2026 in OADP self-service. When non-admin backups are enabled, an authenticated namespace tenant can supply an AWS credential Secret containing a crafted credential_process directive. The controller copies that Secret into the openshift-adp namespace where Velero loads it as AWS shared configuration, resulting in arbitrary command execution inside the Velero pod with broad cluster privileges.",
+      "action": "Disable OADP non-admin backups for untrusted tenants until a fix is released, or require administrator approval for non-admin backup storage locations and reject credential_process directives in tenant-supplied AWS credential Secrets.",
+      "steps": [
+        "Disable OADP non-admin self-service backups in multi-tenant OpenShift clusters serving untrusted namespace users.",
+        "If non-admin backups are required, enforce administrator approval on non-admin BackupStorageLocation objects and validate Secrets to block credential_process before they are copied into openshift-adp.",
+        "Monitor Red Hat OADP errata for patched oadp-non-admin and velero-plugin-for-aws images."
+      ],
+      "gaps": "No fixed OADP package version has been published yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "rh-cve-2026-155128"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155128",
+          "score": 8.5,
+          "version": "3.1",
+          "authority": "Red Hat",
+          "source_ids": [
+            "rh-cve-2026-155128"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rh-cve-2026-155128",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-155128",
+          "label": "Red Hat CVE-2026-155128: OADP non-admin tenant AWS shared-config command execution in Velero",
+          "checked_at": "2026-12-22T12:25:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yii2-grid-unauth-file-upload-151466-150101",
+      "product": "kartik-v/yii2-grid (PHP Yii2 extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 4.0 9.3) unauthenticated arbitrary file write leading to remote code execution in yii2-grid's export download endpoint, disclosed by CERT Polska on December 22, 2026 with no upstream patch.",
+      "cves": [
+        "CVE-2026-151466",
+        "CVE-2026-150101"
+      ],
+      "affected": "kartik-v/yii2-grid versions 3.1.8, 3.3.5, and 3.5.3 confirmed vulnerable; other versions untested and potentially affected.",
+      "fixes": [],
+      "summary": "CERT Polska disclosed CVE-2026-151466 (CVSS 4.0 9.3, CWE-434) and CVE-2026-150101 (CVSS 4.0 6.0) on December 22, 2026 in the kartik-v/yii2-grid PHP extension. The export download endpoint has no access control and relies on an HMAC integrity check whose signing key defaults to a hard-coded library value, whose covered settings are attacker-controlled, and whose failed checks leak the valid HMAC token in error messages and logs (CVE-2026-150101). An unauthenticated remote attacker can submit a crafted export request causing the PDF renderer to write an arbitrary file (such as a PHP file in the web root) for remote code execution. CERT Polska noted maintainers did not respond with fix details.",
+      "action": "Disable or place authentication and access controls in front of the yii2-grid export download endpoint immediately, replace the default signing key, suppress verbose error output, and block PHP execution in writable web directories.",
+      "steps": [
+        "Disable the yii2-grid export download action if unused, or enforce strict server-side authentication and authorization on the export endpoint.",
+        "Override the default hard-coded export HMAC signing key with a strong application-specific secret and disable detailed error messages in production.",
+        "Ensure web server rules prevent executing PHP files from any directory writable by the application or PDF renderer."
+      ],
+      "gaps": "Maintainers did not respond to CERT Polska with a patched version or full affected version range.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "certpl-yii2-grid-150101"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151466",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CERT-PL",
+          "source_ids": [
+            "certpl-yii2-grid-150101"
+          ]
+        },
+        {
+          "cve": "CVE-2026-150101",
+          "score": 6.0,
+          "version": "4.0",
+          "authority": "CERT-PL",
+          "source_ids": [
+            "certpl-yii2-grid-150101"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "certpl-yii2-grid-150101",
+          "kind": "vendor_advisory",
+          "url": "https://cert.pl/posts/2026/12/CVE-2026-150101",
+          "label": "CERT Polska: Vulnerabilities in yii2-grid (CVE-2026-151466, CVE-2026-150101)",
+          "checked_at": "2026-12-22T12:25:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openequella-unauth-file-read-138610",
+      "product": "Apereo openEQUELLA",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.7) unauthenticated arbitrary file read in openEQUELLA resource-serving servlets exposing database credentials and filestore contents; patched in 2026.2.0.",
+      "cves": [
+        "CVE-2026-138610"
+      ],
+      "affected": "Apereo openEQUELLA versions prior to 2026.2.0 (including up to 2026.1.1).",
+      "fixes": [
+        {
+          "component": "openEQUELLA",
+          "version": "2026.2.0",
+          "platform": "all",
+          "branch": "2026.2",
+          "cves": [
+            "CVE-2026-138610"
+          ],
+          "source_ids": [
+            "ghsa-openequella-138610"
+          ]
+        }
+      ],
+      "summary": "Apereo openEQUELLA disclosed CVE-2026-138610 (CVSS 4.0 8.7, GHSA-rh4q-96rx-w55f) on December 22, 2026. An arbitrary file read vulnerability in AbstractResourcesServlet allows unauthenticated remote attackers to supply an absolute URL (such as a file: URL) to the /p/r/ or /icons/ endpoints and read any file accessible to the openEQUELLA service account, including database credentials and filestore contents.",
+      "action": "Upgrade Apereo openEQUELLA to version 2026.2.0 or later, and rotate database credentials or other secrets accessible to the service account if internet-exposed instances ran unpatched versions.",
+      "steps": [
+        "Upgrade openEQUELLA to 2026.2.0 or later.",
+        "Review web/application access logs for unusual requests containing URL schemes (such as file:) targeting /p/r/ or /icons/.",
+        "Rotate database credentials and other sensitive files readable by the openEQUELLA service account if unauthorized reads are suspected."
+      ],
+      "gaps": "No active exploitation has been reported.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-openequella-138610"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-138610",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "MON-CSIRT",
+          "source_ids": [
+            "ghsa-openequella-138610"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-openequella-138610",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openequella/openEQUELLA/security/advisories/GHSA-rh4q-96rx-w55f",
+          "label": "GitHub Advisory GHSA-rh4q-96rx-w55f: openEQUELLA unauthenticated arbitrary file read (CVE-2026-138610)",
+          "checked_at": "2026-12-22T12:25:21Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
     {
       "id": "pymilvus-3-0-6-supply-chain-2026-12",
       "product": "pymilvus (Milvus Python SDK)",
@@ -432,7 +826,7 @@
       "fix_status": "available",
       "priority_reason": "Three High-severity GitHub Security Advisories published Dec 22 for FastMCP, including client-side code execution (GHSA-c2xp-w798-5c6j, CVSS 8.8), cross-user session data access (GHSA-6hqr-xhrp-282v), and mounted-server middleware bypass (GHSA-rr78-9cpj-xghq).",
       "cves": [],
-      "affected": "fastmcp and fastmcp-slim 2.10.0–3.4.16 and 4.0.0a1–4.2.10; fastmcp-tasks 4.0.0a1–4.2.10.",
+      "affected": "fastmcp and fastmcp-slim 2.10.0\u20133.4.16 and 4.0.0a1\u20134.2.10; fastmcp-tasks 4.0.0a1\u20134.2.10.",
       "fixes": [
         {
           "component": "fastmcp / fastmcp-slim (3.x)",
@@ -956,7 +1350,7 @@
         "CVE-2026-156851",
         "CVE-2026-156852"
       ],
-      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6–3.5.9 / 3.6.0–3.6.1 for QUIC XDP; 3.4.0–3.5.9 / 3.6.0–3.6.1 for DoT).",
+      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6\u20133.5.9 / 3.6.0\u20133.6.1 for QUIC XDP; 3.4.0\u20133.5.9 / 3.6.0\u20133.6.1 for DoT).",
       "fixes": [
         {
           "component": "Knot DNS 3.5.x",
