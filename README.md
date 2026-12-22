@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-22.md) · [Structured data](data/2026-12-22.json)
 
-Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:25 PM PST.
+Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:56 PM PST.
 
 ### Early signals: not yet verified
 
@@ -24,6 +24,7 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:25 PM PST.
 
 ### For everyone
 
+- **[Apple iOS and iPadOS (27.3.1)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-apple-ios-27-3-1-145459) — Act now / Update:** Install iOS 27.3.1 and iPadOS 27.3.1 immediately on all supported iPhones and iPads, and complete CISA BOD 26-04 Forensics Triage Requirements by December 25, 2026.
 - **[D-Link DIR-882 router (firmware 4.0.1)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-dlink-dir-882-tr069-156833) — Act soon / Mitigate:** Disable TR-069 / remote management if possible, block WAN access to router management services, or replace unsupported DIR-882 hardware.
 - **[GL.iNet routers (GL-MT3000, GL-MT6000, GL-BE3600, GL-AX1800, GL-X3000 and 35+ models)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-glinet-routers-mqtt-authz-156898) — Act soon / Mitigate:** Check GL.iNet for firmware updates, disable remote/cloud management and MQTT services if not needed, and keep router management interfaces off untrusted networks.
 - **[Hamlib (rigctld, rotctld, ampctld)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-hamlib-stack-overflow-157251-157252-157253) — Act soon / Update:** Upgrade Hamlib to version 4.7.0 or later and restrict rigctld, rotctld and ampctld TCP ports to localhost or trusted networks.
@@ -45,6 +46,7 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:25 PM PST.
 - **[Nu HTML Checker (validator/validator, vnu-jar, Docker)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-nu-html-checker-rce-ghsa-h42g) — Act now / Update:** Upgrade Nu HTML Checker (nu.validator:validator, vnu-jar, vnu.war, or Docker image) to version 26.12.22 immediately. If you ran an exposed checker service prior to 26.12.22, audit logs and host credentials for signs of compromise.
 - **[Forgejo (Forgejo Actions)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-forgejo-actions-unpatched-dec2026) — Act now / Mitigate:** Disable Forgejo Actions immediately on public or multi-user Forgejo instances by setting ENABLED=false under the \[actions\] section in app.ini and restarting Forgejo, then watch for an official security release.
 - **[MongoDB Ops Manager](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-mongodb-ops-manager-155101) — Act now / Mitigate:** Disable self-registration on MongoDB Ops Manager immediately, restrict network access to trusted management networks, audit local and Global Owner account activity, and monitor MongoDB (CLOUDP-483114) for a patched release.
+- **[ServiceNow AI Platform](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-servicenow-ai-platform) — Act now / Update:** Patch self-hosted and partner-hosted ServiceNow AI Platform instances immediately to Yokohama Patch 13 Hot Fix 5a or later, Zurich Patch 10 Hot Fix 4b / Patch 12 / Patch 12a / Patch 13 or later, Australia Patch 5 / 5a / 6 / 7 / 8 or later, or Brazil Patch 1 / 2 or later (KB3241765). Confirm hosted instances received ServiceNow's update and complete CISA BOD 26-04 Forensics Triage Requirements by December 25, 2026.
 - **[ESnet iperf3](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-iperf3-oob-write-148288) — Act soon / Update:** Upgrade iperf3 to version 3.22.2 or apply distribution security updates, and avoid leaving iperf3 servers exposed to untrusted networks.
 - **[doobidoo mcp-memory-service](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-mcp-memory-service-auth-157279) — Act soon / Update:** Upgrade mcp-memory-service to version 11.15.0 or later, keep HTTP/SSE listeners bound to loopback unless protected behind authenticated network controls, and configure MCP\_DCR\_REGISTRATION\_KEY when using OAuth.
 - **[Axigen Mail Server](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-axigen-prng-157298) — Act soon / Update:** Upgrade Axigen Mail Server to version 10.6.43 (10.6 branch) or 10.7.6 (10.7 branch) or later.
@@ -82,6 +84,9 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:25 PM PST.
 - **[Amazon Deep Java Library (DJL)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-amazon-djl-bundled-classes-158040) — Act soon / Update:** Upgrade Amazon Deep Java Library (DJL) to version 0.39.0 or later and load model packages only from trusted sources.
 - **[BookStack](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-bookstack-saml2-mitm-149109) — Act soon / Update:** Upgrade BookStack to version 26.12.1 or later.
 - **[Red Hat OpenStack Platform 18.0 (openstack-operator)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-redhat-openstack-operator-156546) — Act soon / Update:** Apply the Red Hat OpenStack Platform 18.0 updates referenced in RHSB-2026-022 and restrict who can create OpenStack custom resources across cluster namespaces.
+- **[axios (npm)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-axios) — Act soon / Update:** Upgrade axios to version 1.21.0 or later in JavaScript and Node.js projects.
+- **[pypdf (Python PDF library)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-pypdf) — Act soon / Update:** Upgrade pypdf to version 7.2.0 or later in Python applications that parse untrusted PDFs.
+- **[chrome-devtools-axi (npm)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-chrome-devtools-axi) — Act soon / Update:** Upgrade chrome-devtools-axi to version 0.1.27 or later and restart any running local bridge instances.
 
 <!-- END GENERATED EDITION -->
 

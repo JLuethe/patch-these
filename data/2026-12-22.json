@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-22T20:25:54Z",
+  "updated_at": "2026-12-22T20:56:51Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -85,6 +85,17 @@
         "redhat-openstack-operator-156546",
         "deno-node-vm-cacheddata-2-9-10",
         "swoole-unauth-file-delete-silent-fix"
+      ]
+    },
+    {
+      "at": "2026-12-22T20:56:51Z",
+      "summary": "Added 5 verified items from the 12:51 PT feed alert: two new CISA KEV listings (ServiceNow AI Platform CVE-2026-138442 and Apple iOS/iPadOS CVE-2026-145459, both Act now with Dec 25 due date and BOD 26-04 Forensics Triage Requirements) plus three GitHub advisories (axios CVE-2026-139876 fixed in 1.21.0, pypdf CVE-2026-150312 fixed in 7.2.0, and chrome-devtools-axi CVE-2026-102343 fixed in 0.1.27, all Act soon).",
+      "item_ids": [
+        "servicenow-ai-platform",
+        "apple-ios-27-3-1-145459",
+        "axios",
+        "pypdf",
+        "chrome-devtools-axi"
       ]
     }
   ],
@@ -1138,7 +1149,7 @@
           ]
         }
       ],
-      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities—CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()—each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
+      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities\u2014CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()\u2014each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
       "action": "Upgrade Hamlib to version 4.7.0 or later and restrict rigctld, rotctld and ampctld TCP ports to localhost or trusted networks.",
       "exploitation": {
         "status": "unknown",
@@ -1302,7 +1313,7 @@
       "fix_status": "available",
       "priority_reason": "Two Critical (CVSS 9.1) authentication bypass advisories plus a new High (CVSS 7.4) follow-up bypass published Dec 22 in the widely used Ruby Grape API framework, allowing unauthenticated access to protected routes.",
       "cves": [],
-      "affected": "grape gem 1.0.2–3.3.7, 4.0.0–4.0.3, 4.1.0–4.1.2, and 4.2.0–4.2.3 (depending on configuration and mounting pattern).",
+      "affected": "grape gem 1.0.2\u20133.3.7, 4.0.0\u20134.0.3, 4.1.0\u20134.1.2, and 4.2.0\u20134.2.3 (depending on configuration and mounting pattern).",
       "fixes": [
         {
           "component": "grape 3.3.x",
@@ -1499,8 +1510,8 @@
       "cves": [],
       "affected": "CI runners, build hosts and developer machines that pip-installed or built from source ci-warden (MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci or related campaign packages. End users downloading prebuilt wheels from piwheels are unaffected (the built wheels contained no malicious code).",
       "fixes": [],
-      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages—including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages—executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
-      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21–22. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
+      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages\u2014including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages\u2014executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
+      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21\u201322. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
       "gaps": "Full list of all 14 package names in the campaign was not enumerated in the primary MAL-2026-22182 advisory.",
       "exploitation": {
         "status": "confirmed",
@@ -2331,7 +2342,7 @@
       "fix_status": "available",
       "priority_reason": "Three High-severity GitHub Security Advisories published Dec 22 for FastMCP, including client-side code execution (GHSA-c2xp-w798-5c6j, CVSS 8.8), cross-user session data access (GHSA-6hqr-xhrp-282v), and mounted-server middleware bypass (GHSA-rr78-9cpj-xghq).",
       "cves": [],
-      "affected": "fastmcp and fastmcp-slim 2.10.0–3.4.16 and 4.0.0a1–4.2.10; fastmcp-tasks 4.0.0a1–4.2.10.",
+      "affected": "fastmcp and fastmcp-slim 2.10.0\u20133.4.16 and 4.0.0a1\u20134.2.10; fastmcp-tasks 4.0.0a1\u20134.2.10.",
       "fixes": [
         {
           "component": "fastmcp / fastmcp-slim (3.x)",
@@ -2855,7 +2866,7 @@
         "CVE-2026-156851",
         "CVE-2026-156852"
       ],
-      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6–3.5.9 / 3.6.0–3.6.1 for QUIC XDP; 3.4.0–3.5.9 / 3.6.0–3.6.1 for DoT).",
+      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6\u20133.5.9 / 3.6.0\u20133.6.1 for QUIC XDP; 3.4.0\u20133.5.9 / 3.6.0\u20133.6.1 for DoT).",
       "fixes": [
         {
           "component": "Knot DNS 3.5.x",
@@ -3162,7 +3173,7 @@
       "priority": "act_soon",
       "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Two Critical CVSS 10.0 unpatched flaws in Edimax BR-6428nS V2 firmware 1.16—unauthenticated config overwrite (CVE-2026-156912) and unsigned firmware upload (CVE-2026-156911)—with public researcher proof-of-concept disclosures.",
+      "priority_reason": "Two Critical CVSS 10.0 unpatched flaws in Edimax BR-6428nS V2 firmware 1.16\u2014unauthenticated config overwrite (CVE-2026-156912) and unsigned firmware upload (CVE-2026-156911)\u2014with public researcher proof-of-concept disclosures.",
       "cves": [
         "CVE-2026-156911",
         "CVE-2026-156912"
@@ -3254,7 +3265,7 @@
         "CVE-2026-151214",
         "CVE-2026-144751"
       ],
-      "affected": "SyliusGridBundle <1.16.3 and 1.17.0-ALPHA.1–1.17.0-ALPHA.2; Sylius MCP Server Plugin 0.3.0–0.4.0 (<0.4.0); Sylius Admin MCP Server Plugin 0.1.0–0.2.2; Sylius Mollie Plugin <2.2.10, 3.0.0–3.3.7, 3.4.0–3.4.2, 3.5.0–3.5.2, 3.6.0–3.6.1; Sylius core 2.1.8–2.1.18 (EOL), 2.2.0–<2.2.15, and 2.3.0–<2.3.5.",
+      "affected": "SyliusGridBundle <1.16.3 and 1.17.0-ALPHA.1\u20131.17.0-ALPHA.2; Sylius MCP Server Plugin 0.3.0\u20130.4.0 (<0.4.0); Sylius Admin MCP Server Plugin 0.1.0\u20130.2.2; Sylius Mollie Plugin <2.2.10, 3.0.0\u20133.3.7, 3.4.0\u20133.4.2, 3.5.0\u20133.5.2, 3.6.0\u20133.6.1; Sylius core 2.1.8\u20132.1.18 (EOL), 2.2.0\u2013<2.2.15, and 2.3.0\u2013<2.3.5.",
       "fixes": [
         {
           "component": "SyliusGridBundle",
@@ -3338,7 +3349,7 @@
           "id": "certpl-sylius-2026",
           "kind": "government_alert",
           "url": "https://cert.pl/posts/2026/12/CVE-2026-144751",
-          "label": "CERT Polska: Podatności w oprogramowaniu Sylius (6 CVEs)",
+          "label": "CERT Polska: Podatno\u015bci w oprogramowaniu Sylius (6 CVEs)",
           "checked_at": "2026-12-22T18:31:28Z",
           "supports": [
             "summary",
@@ -3483,7 +3494,7 @@
       "action": "Upgrade PiGallery2 to version 4.0.0 or later if OpenID Connect authentication is enabled.",
       "steps": [
         "Upgrade PiGallery2 deployments to release 4.0.0 or later.",
-        "Review OIDC login logs for unexpected account mappings if OIDC was enabled on versions 3.5.2–3.x."
+        "Review OIDC login logs for unexpected account mappings if OIDC was enabled on versions 3.5.2\u20133.x."
       ],
       "exploitation": {
         "status": "unknown",
@@ -4345,6 +4356,572 @@
             "affected",
             "discovery",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicenow-ai-platform",
+      "product": "ServiceNow AI Platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added ServiceNow AI Platform unsafe reflection RCE (CVE-2026-138442, CVSS 4.0 9.3) to the KEV catalog on December 22, 2026 with a December 25 due date and BOD 26-04 Forensics Triage Requirements.",
+      "cves": [
+        "CVE-2026-138442"
+      ],
+      "affected": "ServiceNow AI Platform versions before Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13; Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8; and Brazil Patch 1 or Patch 2.",
+      "fixes": [
+        {
+          "component": "ServiceNow AI Platform (Yokohama)",
+          "version": "Yokohama Patch 13 Hot Fix 5a",
+          "platform": null,
+          "branch": "Yokohama",
+          "cves": [
+            "CVE-2026-138442"
+          ],
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        },
+        {
+          "component": "ServiceNow AI Platform (Zurich)",
+          "version": "Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13",
+          "platform": null,
+          "branch": "Zurich",
+          "cves": [
+            "CVE-2026-138442"
+          ],
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        },
+        {
+          "component": "ServiceNow AI Platform (Australia)",
+          "version": "Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8",
+          "platform": null,
+          "branch": "Australia",
+          "cves": [
+            "CVE-2026-138442"
+          ],
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        },
+        {
+          "component": "ServiceNow AI Platform (Brazil)",
+          "version": "Brazil Patch 1 or Patch 2",
+          "platform": null,
+          "branch": "Brazil",
+          "cves": [
+            "CVE-2026-138442"
+          ],
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        }
+      ],
+      "summary": "CISA added CVE-2026-138442 (CWE-470 unsafe reflection, CVSS 4.0 9.3) in the ServiceNow AI Platform to the Known Exploited Vulnerabilities catalog on December 22, 2026, with a December 25, 2026 remediation due date and mandatory Forensics Triage Requirements under BOD 26-04. The flaw lets an unauthenticated remote attacker bypass script sandbox restrictions and execute arbitrary code; ServiceNow previously confirmed limited exploitation prior to remediation.",
+      "action": "Patch self-hosted and partner-hosted ServiceNow AI Platform instances immediately to Yokohama Patch 13 Hot Fix 5a or later, Zurich Patch 10 Hot Fix 4b / Patch 12 / Patch 12a / Patch 13 or later, Australia Patch 5 / 5a / 6 / 7 / 8 or later, or Brazil Patch 1 / 2 or later (KB3241765). Confirm hosted instances received ServiceNow's update and complete CISA BOD 26-04 Forensics Triage Requirements by December 25, 2026.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cve-2026-138442-sn",
+          "cisa-kev-2026-138442"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138442",
+          "listed": true,
+          "date_added": "2026-12-22",
+          "source_ids": [
+            "cisa-kev-2026-138442"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-138442",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "ServiceNow",
+          "source_ids": [
+            "cve-2026-138442-sn"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-138442",
+          "probability": 0.01582,
+          "score_date": "2026-12-22",
+          "source_ids": [
+            "first-epss-2026-138442"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cisa-kev-2026-138442",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog: CVE-2026-138442 (added 2026-12-22, due 2026-12-25)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "summary",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-138442-sn",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+          "label": "CVE-2026-138442 (ServiceNow CNA): Unauthenticated Sandbox Escape in ServiceNow AI Platform (KB3241765)",
+          "checked_at": "2026-12-17T22:26:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "cvss"
+          ]
+        },
+        {
+          "id": "first-epss-2026-138442",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-138442",
+          "label": "FIRST EPSS score for CVE-2026-138442 (2026-12-22)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-ios-27-3-1-145459",
+      "product": "Apple iOS and iPadOS (27.3.1)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added Apple iOS and iPadOS MobileBackup SQL injection zero-day (CVE-2026-145459) to the KEV catalog on December 22, 2026 with a December 25 due date and BOD 26-04 Forensics Triage Requirements.",
+      "cves": [
+        "CVE-2026-145459"
+      ],
+      "affected": "Apple iOS and iPadOS versions prior to 27.3.1 (Apple noted exploitation targeting versions before iOS 27.3).",
+      "fixes": [
+        {
+          "component": "iOS and iPadOS",
+          "version": "27.3.1",
+          "platform": "ios",
+          "branch": "27.x",
+          "cves": [
+            "CVE-2026-145459"
+          ],
+          "source_ids": [
+            "apple-ht-150281"
+          ]
+        }
+      ],
+      "summary": "CISA added CVE-2026-145459 (CWE-89 SQL injection in MobileBackup) in Apple iOS and iPadOS to the Known Exploited Vulnerabilities catalog on December 22, 2026, setting a December 25, 2026 remediation due date and flagging Forensics Triage Requirements under BOD 26-04. Processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution; Apple patched the flaw in iOS 27.3.1 and iPadOS 27.3.1 on December 21 after reports of targeted in-the-wild exploitation.",
+      "action": "Install iOS 27.3.1 and iPadOS 27.3.1 immediately on all supported iPhones and iPads, and complete CISA BOD 26-04 Forensics Triage Requirements by December 25, 2026.",
+      "steps": [
+        "On iPhone and iPad, open Settings > General > Software Update and install iOS 27.3.1 or iPadOS 27.3.1.",
+        "For managed fleets subject to BOD 26-04, verify patch completion and follow CISA Forensics Triage Requirements before December 25, 2026."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "apple-ht-150281",
+          "cisa-kev-2026-145459"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145459",
+          "listed": true,
+          "date_added": "2026-12-22",
+          "source_ids": [
+            "cisa-kev-2026-145459"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-145459",
+          "probability": 0.00355,
+          "score_date": "2026-12-22",
+          "source_ids": [
+            "first-epss-2026-145459"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cisa-kev-2026-145459",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog: CVE-2026-145459 (added 2026-12-22, due 2026-12-25)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "summary",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "apple-ht-150281",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/150281",
+          "label": "Apple Support: About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+          "checked_at": "2026-12-21T20:25:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "first-epss-2026-145459",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-145459",
+          "label": "FIRST EPSS score for CVE-2026-145459 (2026-12-22)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axios",
+      "product": "axios (npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity denial of service in axios 1.7.6 through 1.20.0 (CVE-2026-139876, CVSS 4.0 8.2) can crash Node.js processes during fetch-adapter AbortSignal cleanup when Object.prototype.unsubscribe is polluted; fixed in 1.21.0.",
+      "cves": [
+        "CVE-2026-139876"
+      ],
+      "affected": "npm package axios versions 1.7.6 through 1.20.0 (when using the fetch adapter with an AbortSignal in an environment with prototype pollution of Object.prototype.unsubscribe).",
+      "fixes": [
+        {
+          "component": "axios",
+          "version": "1.21.0",
+          "platform": null,
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-139876"
+          ],
+          "source_ids": [
+            "ghsa-6746-99mh-37fc"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-139876 (GHSA-6746-99mh-37fc, CVSS 4.0 8.2) is an unsafe prototype-chain method lookup in axios fetch-adapter signal cleanup affecting versions 1.7.6 through 1.20.0. If a separate prototype pollution flaw sets Object.prototype.unsubscribe, axios treats the inherited value as a signal cleanup method when a request uses the fetch adapter with an AbortSignal, throwing an uncaught microtask TypeError that can terminate a Node.js process.",
+      "action": "Upgrade axios to version 1.21.0 or later in JavaScript and Node.js projects.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-6746-99mh-37fc"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-139876",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139876",
+          "score": 8.2,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-6746-99mh-37fc"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-139876",
+          "probability": 0.00533,
+          "score_date": "2026-12-22",
+          "source_ids": [
+            "first-epss-2026-139876"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-6746-99mh-37fc",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/axios/axios/security/advisories/GHSA-6746-99mh-37fc",
+          "label": "axios Security Advisory GHSA-6746-99mh-37fc (CVE-2026-139876)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-2026-139876",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-139876",
+          "label": "FIRST EPSS score for CVE-2026-139876 (2026-12-22)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pypdf",
+      "product": "pypdf (Python PDF library)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity memory exhaustion flaw in pypdf before 7.2.0 (CVE-2026-150312, CVSS 3.1 7.5 / 4.0 8.7) lets a crafted PDF trigger excessive memory use when loading CMap entries; fixed in pypdf 7.2.0.",
+      "cves": [
+        "CVE-2026-150312"
+      ],
+      "affected": "PyPI package pypdf versions prior to 7.2.0.",
+      "fixes": [
+        {
+          "component": "pypdf",
+          "version": "7.2.0",
+          "platform": null,
+          "branch": "7.x",
+          "cves": [
+            "CVE-2026-150312"
+          ],
+          "source_ids": [
+            "ghsa-vxwm-8m4v-3m2w"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-150312 (GHSA-vxwm-8m4v-3m2w, CVSS 3.1 7.5, CVSS 4.0 8.7) allows an attacker to craft a PDF that triggers excessive memory consumption in pypdf before 7.2.0 when loading CMap entries, because oversized entries were rejected only after splitting the input.",
+      "action": "Upgrade pypdf to version 7.2.0 or later in Python applications that parse untrusted PDFs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-vxwm-8m4v-3m2w"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-150312",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-pypdf"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150312",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-vxwm-8m4v-3m2w"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-150312",
+          "probability": 0.00839,
+          "score_date": "2026-12-22",
+          "source_ids": [
+            "first-epss-2026-150312"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-vxwm-8m4v-3m2w",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/py-pdf/pypdf/security/advisories/GHSA-vxwm-8m4v-3m2w",
+          "label": "pypdf Security Advisory GHSA-vxwm-8m4v-3m2w (CVE-2026-150312)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-pypdf",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-2026-150312",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-150312",
+          "label": "FIRST EPSS score for CVE-2026-150312 (2026-12-22)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chrome-devtools-axi",
+      "product": "chrome-devtools-axi (npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "DNS rebinding against chrome-devtools-axi's unauthenticated local bridge (CVE-2026-102343, CVSS 3.1 8.3) lets any visited webpage execute arbitrary Chrome DevTools Protocol commands against the user's Chrome session; fixed in 0.1.27.",
+      "cves": [
+        "CVE-2026-102343"
+      ],
+      "affected": "npm package chrome-devtools-axi versions 0.1.26 and earlier.",
+      "fixes": [
+        {
+          "component": "chrome-devtools-axi",
+          "version": "0.1.27",
+          "platform": null,
+          "branch": "0.1.x",
+          "cves": [
+            "CVE-2026-102343"
+          ],
+          "source_ids": [
+            "ghsa-x439-jhfh-v9x2"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-102343 (GHSA-x439-jhfh-v9x2, CVSS 3.1 8.3) affects the local HTTP bridge in chrome-devtools-axi through 0.1.26 (default 127.0.0.1:9224), which lacked Host/Origin validation and authentication. A malicious website visited while the bridge is running can use DNS rebinding to invoke arbitrary Chrome DevTools Protocol commands and take full control of the user's Chrome session.",
+      "action": "Upgrade chrome-devtools-axi to version 0.1.27 or later and restart any running local bridge instances.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-x439-jhfh-v9x2"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-102343",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-axi"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-102343",
+          "score": 8.3,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-x439-jhfh-v9x2"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-102343",
+          "probability": 0.00489,
+          "score_date": "2026-12-22",
+          "source_ids": [
+            "first-epss-2026-102343"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-x439-jhfh-v9x2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/kunchenguid/chrome-devtools-axi/security/advisories/GHSA-x439-jhfh-v9x2",
+          "label": "chrome-devtools-axi Security Advisory GHSA-x439-jhfh-v9x2 (CVE-2026-102343)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-axi",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-2026-102343",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-102343",
+          "label": "FIRST EPSS score for CVE-2026-102343 (2026-12-22)",
+          "checked_at": "2026-12-22T20:54:00Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
