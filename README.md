@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-21.md) · [Structured data](data/2026-12-21.json)
 
-Coverage: 21 December 2026. Updated: 21 Dec 2026 · 2:31 PM PST.
+Coverage: 21 December 2026. Updated: 21 Dec 2026 · 4:27 PM PST.
 
 ### Early signals: not yet verified
 
@@ -44,6 +44,7 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 2:31 PM PST.
 - **[Interceptor (Hacker Valley Media)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-interceptor-ws-origin-156789) — Act soon / Update:** Upgrade Interceptor to version 2.1.2 or later immediately.
 - **[FIT (File Sync Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-fit-encrypted-sync-traversal-156784) — Act soon / Update:** Update the FIT plugin to a release containing upstream commits c887a57d and 8301f258, and avoid syncing untrusted shared GitHub repositories in the meantime.
 - **[HKUDS nanobot (nanobot-ai)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-hkuds-nanobot-webui-rebinding-156859) — Act soon / Update:** Upgrade HKUDS nanobot (nanobot-ai) to version 0.3.0 or later.
+- **[Continue CLI](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-continue-cli-search-cmdi-156922) — Act soon / Mitigate:** Do not run Continue CLI against untrusted repositories or disable the Search tool until a patched release incorporating PR #13597 ships.
 
 ### For app and server owners
 
@@ -104,6 +105,12 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 2:31 PM PST.
 - **[Tanium (Automate, Patch, Comply, Reveal, Cloud Workloads)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-tanium-dec21-modules-140259-155264-155931) — Act soon / Update:** Apply the patched Tanium module updates referenced in TAN-2026-228, TAN-2026-211, TAN-2026-184, TAN-2026-197, and TAN-2026-154.
 - **[PasswordFree WordPress Plugin](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-wordpress-passwordfree-auth-bypass-86704) — Act soon / Update:** Update the PasswordFree WordPress plugin to version 1.1.8 or later, or disable it until updated.
 - **[WooCommerce Live Preview WordPress Plugin](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-wordpress-woocommerce-live-preview-87751) — Act soon / Update:** Update WooCommerce Live Preview to version 3.0.0 or later, or deactivate the plugin until updated.
+- **[Khoj (Self-Hosted)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-khoj-exposed-vnc-default-156964) — Act soon / Update:** Upgrade self-hosted Khoj to version 2.0.0 or later and immediately block external access to VNC port 5900.
+- **[SModelS](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-smodels-databaseserver-eval-rce-156935) — Act soon / Update:** Upgrade SModelS to version 3.3.0 or later and restrict network access to the optional databaseServer socket.
+- **[Ikaros](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-ikaros-actuator-unauth-156925) — Act soon / Update:** Upgrade Ikaros to version 1.2.7 or later, block public access to /actuator/\*\*, and rotate admin credentials if an affected instance was exposed.
+- **[Fireshare](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-fireshare-ldap-injection-155389) — Act soon / Update:** Upgrade Fireshare to version 1.7.8 or later.
+- **[TOTOLINK A3700R](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-totolink-a3700r-156584) — Act soon / Mitigate:** Disable WAN/remote management access to TOTOLINK A3700R immediately, isolate the admin interface to trusted LAN hosts, or replace unsupported hardware.
+- **[Hatena mackerel-agent (Linux)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-mackerel-agent-linux-154848) — Act soon / Update:** Upgrade mackerel-agent on Linux hosts to version 0.89.0 or later and restart the mackerel-agent service.
 
 <!-- END GENERATED EDITION -->
 
