@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-22T12:25:21Z",
+  "updated_at": "2026-12-22T14:27:24Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -26,14 +26,1005 @@
         "yii2-grid-unauth-file-upload-151466-150101",
         "openequella-unauth-file-read-138610"
       ]
+    },
+    {
+      "at": "2026-12-22T14:27:24Z",
+      "summary": "Added 13 items from the 6 AM full run: malicious PyPI CI/CD packages targeting piwheels (Act now), OpenEMR CVE-2026-148930 added to VulnCheck KEV (Act now), Ruby Grape auth bypasses, SkyPilot RCE, Hamlib critical overflows, QEMU vhost-net/virtio-gpu, Red Hat insights-core and OpenShift AI, GL.iNet and D-Link DIR-882 critical flaws, ResourceSpace CMS SQLi, Sysbox SyncJack root escape, and D-Link R15 hidden Telnet backdoor (early signal).",
+      "item_ids": [
+        "pypi-ci-warden-piwheels-supply-chain-2026-12",
+        "openemr-148930-vulncheck-kev",
+        "ruby-grape-auth-bypass-dec2026",
+        "skypilot-api-server-rce-ghsa-7867",
+        "hamlib-stack-overflow-157251-157252-157253",
+        "qemu-vhost-net-virtio-gpu-137688-157256",
+        "redhat-insights-core-lpe-85041",
+        "redhat-openshift-ai-3122-3123",
+        "glinet-routers-mqtt-authz-156898",
+        "dlink-dir-882-tr069-156833",
+        "resourcespace-cms-sqli-133931",
+        "dlink-r15-dns-telnet-backdoor",
+        "sysbox-syncjack-daytona-138002"
+      ]
     }
   ],
   "featured_item_ids": [
     "microsoft-dotnet-nemesiis-142748",
-    "pymilvus-3-0-6-supply-chain-2026-12",
-    "redhat-openshift-ai-cluster-admin-134857-11599"
+    "pypi-ci-warden-piwheels-supply-chain-2026-12",
+    "pymilvus-3-0-6-supply-chain-2026-12"
   ],
   "items": [
+    {
+      "id": "sysbox-syncjack-daytona-138002",
+      "product": "Docker Nestybox Sysbox container runtime (SyncJack, demonstrated on Daytona AI agent cloud)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two Sysbox container runtime vulnerabilities (CVE-2026-138002 and GHSA-29f3-v999-h2q5) chained for full sandbox-to-host root escape on multi-tenant AI agent runners; patches are available in Sysbox CE 0.7.2, EE 0.7.10 and Docker Desktop 4.101.0.",
+      "cves": [
+        "CVE-2026-138002"
+      ],
+      "affected": "Sysbox Community Edition prior to 0.7.2, Sysbox Enterprise Edition prior to 0.7.10, Docker Desktop prior to 4.101.0, and Daytona AI agent cloud sandboxes prior to October 5, 2026.",
+      "fixes": [
+        {
+          "component": "Sysbox Community Edition",
+          "version": "0.7.2",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-138002"
+          ],
+          "source_ids": [
+            "sa-sysbox-daytona"
+          ]
+        },
+        {
+          "component": "Sysbox Enterprise Edition",
+          "version": "0.7.10",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-138002"
+          ],
+          "source_ids": [
+            "sa-sysbox-daytona"
+          ]
+        },
+        {
+          "component": "Docker Desktop",
+          "version": "4.101.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-138002"
+          ],
+          "source_ids": [
+            "sa-sysbox-daytona"
+          ]
+        }
+      ],
+      "summary": "CodeAnt AI researchers disclosed 'SyncJack', a chain of two vulnerabilities in the open-source Sysbox container runtime (CVE-2026-138002 and GHSA-29f3-v999-h2q5) in sysbox-mgr that allowed an unprivileged sandbox user to escape to root on host runners at Daytona's AI agent cloud. Daytona deployed a hotfix in October and Docker patched both flaws in Sysbox CE 0.7.2, Sysbox EE 0.7.10 and Docker Desktop 4.101.0.",
+      "action": "Upgrade Sysbox to CE 0.7.2 / EE 0.7.10 and Docker Desktop to 4.101.0 or later. Daytona customers should rotate any secrets passed to sandboxes prior to October 5, 2026.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "sa-sysbox-daytona"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "sa-sysbox-daytona",
+          "kind": "researcher_report",
+          "url": "https://siliconangle.com/2026/12/21/sysbox-vulnerabilities-gave-codeant-ai-researchers-root-access-to-daytonas-ai-agent-cloud/",
+          "label": "SiliconANGLE: CodeAnt AI SyncJack Sysbox root escape on Daytona",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-r15-dns-telnet-backdoor",
+      "product": "D-Link R15 (AX1500) Wi-Fi 6 router (firmware v1.22)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Researcher report describes a hidden, vendor-injected DNS-triggered Telnet backdoor with factory root credentials inside official D-Link R15 firmware v1.22, with no vendor fix yet.",
+      "cves": [],
+      "affected": "D-Link R15 (AX1500) Wi-Fi 6 routers running firmware R15_REVA_FIRMWARE_v1.22.",
+      "fixes": [],
+      "summary": "Not yet verified. A researcher analysis circulating on December 22 reports that official D-Link R15 (AX1500) firmware v1.22 ships a modified dnsmasq binary containing a hidden trigger that starts a root Telnet daemon on all interfaces when specific DNS queries arrive shortly after boot, authenticated with a hardcoded factory root account.",
+      "action": "Do not expose D-Link R15 routers to untrusted networks, block inbound Telnet (TCP port 23) and DNS from untrusted interfaces, monitor D-Link for a firmware fix, or consider replacing the router.",
+      "gaps": "No D-Link vendor confirmation, CVE ID, or patched firmware is available yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://infosec.exchange/@thecybersecguru/117830091107145448",
+        "original_published_at": "2026-12-22T13:01:45Z",
+        "first_seen_at": "2026-12-22T14:15:00Z",
+        "detected_via": "mastodon:tag:exploit"
+      },
+      "sources": [
+        {
+          "id": "mastodon-dlink-r15",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@thecybersecguru/117830091107145448",
+          "label": "@thecybersecguru on Mastodon: D-Link R15 firmware v1.22 hidden DNS-triggered Telnet backdoor",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "discovery",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resourcespace-cms-sqli-133931",
+      "product": "ResourceSpace CMS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "CERT Polska disclosed a High-severity (CVSS 8.6) blind SQL injection vulnerability (CVE-2026-133931) along with three additional flaws in ResourceSpace CMS.",
+      "cves": [
+        "CVE-2026-133931",
+        "CVE-2026-133932",
+        "CVE-2026-133933",
+        "CVE-2026-137790"
+      ],
+      "affected": "ResourceSpace CMS installations prior to vendor fixes.",
+      "fixes": [],
+      "summary": "CERT Polska published advisories covering four vulnerabilities in ResourceSpace CMS, led by CVE-2026-133931 (CVSS 8.6), a blind SQL injection in /pages/team/team_report.php caused by unsanitized POST parameters.",
+      "action": "Review CERT Polska's ResourceSpace CMS advisory and update to the latest patched ResourceSpace release.",
+      "gaps": "Exact fixed build numbers were not listed in the MITRE CVE summary.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "certpl-133931"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-133931",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-133931"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "certpl-133931",
+          "kind": "researcher_report",
+          "url": "https://cert.pl/en/posts/2026/12/CVE-2026-133931/",
+          "label": "CERT Polska advisory for ResourceSpace CMS (CVE-2026-133931)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-133931",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133931",
+          "label": "MITRE CVE-2026-133931",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dir-882-tr069-156833",
+      "product": "D-Link DIR-882 router (firmware 4.0.1)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 10.0) vulnerability in D-Link DIR-882 /sbin/tr069 disclosed Dec 22 with no vendor patch.",
+      "cves": [
+        "CVE-2026-156833"
+      ],
+      "affected": "D-Link DIR-882 running firmware 4.0.1.",
+      "fixes": [],
+      "summary": "CVE-2026-156833 (CVSS 10.0) affects the stun_udp_conn_req_handle function in /sbin/tr069 on D-Link DIR-882 routers running firmware 4.0.1. No vendor fix is available.",
+      "action": "Disable TR-069 / remote management if possible, block WAN access to router management services, or replace unsupported DIR-882 hardware.",
+      "gaps": "No vendor patch available.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-156833"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156833",
+          "score": 10,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156833"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-156833",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156833",
+          "label": "MITRE CVE-2026-156833 (D-Link DIR-882)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glinet-routers-mqtt-authz-156898",
+      "product": "GL.iNet routers (GL-MT3000, GL-MT6000, GL-BE3600, GL-AX1800, GL-X3000 and 35+ models)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 9.0) EMQX MQTT message authorization vulnerability published Dec 22 affecting 40+ GL.iNet consumer and travel router models with no fixed firmware listed yet.",
+      "cves": [
+        "CVE-2026-156898"
+      ],
+      "affected": "40+ GL.iNet router models including GL-MT3000, GL-MT6000, GL-BE3600, GL-BE6500, GL-BE9300, GL-BE14000, GL-AX1800, GL-AXT1800, GL-X3000, GL-XE3000, GL-MT2500 and RM-series devices.",
+      "fixes": [],
+      "summary": "CVE-2026-156898 (CVSS 9.0) is a critical EMQX MQTT message authorization flaw affecting over 40 GL.iNet router models, exploitable over the network with low privileges. No fixed firmware version is listed yet.",
+      "action": "Check GL.iNet for firmware updates, disable remote/cloud management and MQTT services if not needed, and keep router management interfaces off untrusted networks.",
+      "gaps": "No vendor patch or fixed firmware version has been published yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-156898"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156898",
+          "score": 9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156898"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-156898",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156898",
+          "label": "MITRE CVE-2026-156898 (GL.iNet routers)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-openshift-ai-3122-3123",
+      "product": "Red Hat OpenShift AI (odh-model-controller and TrustyAI LMEvalJob)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Two High-severity flaws published Dec 22 in Red Hat OpenShift AI allowing Kubernetes ConfigMap injection (CVSS 8.1) and namespace security policy bypass (CVSS 7.7).",
+      "cves": [
+        "CVE-2026-3122",
+        "CVE-2026-3123"
+      ],
+      "affected": "Red Hat OpenShift AI (RHOAI) deployments using odh-model-controller or TrustyAI LMEvalJob.",
+      "fixes": [],
+      "summary": "Red Hat disclosed two High-severity OpenShift AI vulnerabilities on December 22: CVE-2026-3122 (CVSS 8.1) in odh-model-controller allowing remote injection of unexpected data into Kubernetes ConfigMaps, and CVE-2026-3123 (CVSS 7.7) in TrustyAI LMEvalJob allowing users with standard edit permissions in any namespace to bypass security policies.",
+      "action": "Check Red Hat OpenShift AI advisory pages for CVE-2026-3122 and CVE-2026-3123, apply updates as released, and restrict namespace edit permissions.",
+      "gaps": "Fixed RHOAI release versions were not yet specified in the initial CVE records.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "rh-cve-3122",
+          "rh-cve-3123"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-3122",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "rh-cve-3122"
+          ]
+        },
+        {
+          "cve": "CVE-2026-3123",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "rh-cve-3123"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rh-cve-3122",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-3122",
+          "label": "Red Hat CVE-2026-3122 (odh-model-controller)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "rh-cve-3123",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-3123",
+          "label": "Red Hat CVE-2026-3123 (TrustyAI LMEvalJob)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-insights-core-lpe-85041",
+      "product": "Red Hat insights-core",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.8) local privilege escalation in Red Hat insights-core with errata RHSA-2026:121418 available.",
+      "cves": [
+        "CVE-2026-85041"
+      ],
+      "affected": "Red Hat Enterprise Linux 9 and 10 systems running vulnerable insights-core packages.",
+      "fixes": [
+        {
+          "component": "insights-core (RHEL 9/10)",
+          "version": "RHSA-2026:121418",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-85041"
+          ],
+          "source_ids": [
+            "rhsa-121418"
+          ]
+        }
+      ],
+      "summary": "Red Hat insights-core contains a High-severity local privilege escalation vulnerability (CVE-2026-85041, CVSS 7.8) caused by insufficient validation of executable paths derived from running process information.",
+      "action": "Apply Red Hat security errata RHSA-2026:121418 to update insights-core on affected RHEL hosts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "rhsa-121418"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-85041",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-85041"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rhsa-121418",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/errata/RHSA-2026:121418",
+          "label": "Red Hat Security Advisory RHSA-2026:121418",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-85041",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-85041",
+          "label": "MITRE CVE-2026-85041",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qemu-vhost-net-virtio-gpu-137688-157256",
+      "product": "QEMU (vhost-net and virtio-gpu)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Two High-severity QEMU guest-to-host vulnerabilities disclosed Dec 22 by Red Hat affecting vhost-net (CVSS 8.2) and virtio-gpu (CVSS 7.8) virtualization hosts.",
+      "cves": [
+        "CVE-2026-137688",
+        "CVE-2026-157256"
+      ],
+      "affected": "QEMU builds with vhost-net or virtio-gpu enabled, including Red Hat Enterprise Linux virtualization packages.",
+      "fixes": [],
+      "summary": "Red Hat published two High-severity QEMU vulnerabilities on December 22: CVE-2026-137688 (CVSS 8.2) in QEMU's vhost-net implementation allowing a guest with a virtio-net device to re-arm a virtqueue improperly, and CVE-2026-157256 (CVSS 7.8) in QEMU's virtio-gpu device allowing a privileged guest to abuse device-writable response pointers.",
+      "action": "Track and apply QEMU security updates from your Linux distribution (Red Hat and upstream QEMU) for virtualization hosts running untrusted guests.",
+      "gaps": "Fixed package versions per Linux distribution were not yet listed in the initial CVE records.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "rh-cve-137688",
+          "rh-cve-157256"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-137688",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "rh-cve-137688"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157256",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "rh-cve-157256"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rh-cve-137688",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-137688",
+          "label": "Red Hat CVE-2026-137688 (QEMU vhost-net)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "rh-cve-157256",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-157256",
+          "label": "Red Hat CVE-2026-157256 (QEMU virtio-gpu)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hamlib-stack-overflow-157251-157252-157253",
+      "product": "Hamlib (rigctld, rotctld, ampctld)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three Critical (CVSS 9.3) unauthenticated remote stack-based buffer overflows in Hamlib network daemons allowing crash or remote code execution over TCP; fixed in Hamlib 4.7.0.",
+      "cves": [
+        "CVE-2026-157251",
+        "CVE-2026-157252",
+        "CVE-2026-157253"
+      ],
+      "affected": "Hamlib versions prior to 4.7.0.",
+      "fixes": [
+        {
+          "component": "Hamlib",
+          "version": "4.7.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-157251",
+            "CVE-2026-157252",
+            "CVE-2026-157253"
+          ],
+          "source_ids": [
+            "gh-hamlib-470"
+          ]
+        }
+      ],
+      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities—CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()—each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
+      "action": "Upgrade Hamlib to version 4.7.0 or later and restrict rigctld, rotctld and ampctld TCP ports to localhost or trusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "gh-hamlib-470"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157251",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157251"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157253",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157253"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "gh-hamlib-470",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Hamlib/Hamlib/releases/tag/4.7.0",
+          "label": "Hamlib 4.7.0 release",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "fixes",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-157251",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157251",
+          "label": "MITRE CVE-2026-157251 (Hamlib rigctl_parse)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-157252",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157252",
+          "label": "MITRE CVE-2026-157252 (Hamlib rotctl_parse)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-157253",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157253",
+          "label": "MITRE CVE-2026-157253 (Hamlib ampctl_parse)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skypilot-api-server-rce-ghsa-7867",
+      "product": "SkyPilot API Server (skypilot)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.8) remote code execution on SkyPilot API servers via git core.fsmonitor in user-supplied repositories, risking cross-tenant cloud and AI API key exposure on shared servers.",
+      "cves": [],
+      "affected": "skypilot >= 0.9.0, < 0.15.0; skypilot-nightly < 1.0.0.dev20261213.",
+      "fixes": [
+        {
+          "component": "skypilot",
+          "version": "0.15.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [],
+          "source_ids": [
+            "gh-skypilot-7867"
+          ]
+        },
+        {
+          "component": "skypilot-nightly",
+          "version": "1.0.0.dev20261213",
+          "platform": "all",
+          "branch": "current",
+          "cves": [],
+          "source_ids": [
+            "gh-skypilot-7867"
+          ]
+        }
+      ],
+      "summary": "SkyPilot versions 0.9.0 through 0.14.x contain a remote code execution vulnerability (GHSA-7867-83qq-c43c, CVSS 8.8) where an authenticated user supplying a repository containing a crafted .git configuration can trigger arbitrary code execution on the SkyPilot API server via git core.fsmonitor. On multi-tenant servers, this can expose other tenants' cloud credentials and AI provider API keys.",
+      "action": "Upgrade SkyPilot to 0.15.0 (or skypilot-nightly 1.0.0.dev20261213 or later) and review shared API server audit logs.",
+      "gaps": "No CVE ID assigned yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "gh-skypilot-7867"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "gh-skypilot-7867",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/skypilot-org/skypilot/security/advisories/GHSA-7867-83qq-c43c",
+          "label": "SkyPilot Advisory GHSA-7867-83qq-c43c (CVSS 8.8)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-teltia-skypilot",
+          "kind": "social_report",
+          "url": "https://x.com/TeltiaAditya/status/2135351538273202537",
+          "label": "@TeltiaAditya on X: Firsthand SkyPilot RCE disclosure",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruby-grape-auth-bypass-dec2026",
+      "product": "Ruby Grape API framework (grape gem)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two Critical (CVSS 9.1) authentication bypass advisories plus a new High (CVSS 7.4) follow-up bypass published Dec 22 in the widely used Ruby Grape API framework, allowing unauthenticated access to protected routes.",
+      "cves": [],
+      "affected": "grape gem 1.0.2–3.3.7, 4.0.0–4.0.3, 4.1.0–4.1.2, and 4.2.0–4.2.3 (depending on configuration and mounting pattern).",
+      "fixes": [
+        {
+          "component": "grape 3.3.x",
+          "version": "3.3.8",
+          "platform": "all",
+          "branch": "current",
+          "cves": [],
+          "source_ids": [
+            "gh-grape-65gq"
+          ]
+        },
+        {
+          "component": "grape 4.0.x",
+          "version": "4.0.4",
+          "platform": "all",
+          "branch": "current",
+          "cves": [],
+          "source_ids": [
+            "gh-grape-65gq"
+          ]
+        },
+        {
+          "component": "grape 4.1.x",
+          "version": "4.1.3",
+          "platform": "all",
+          "branch": "current",
+          "cves": [],
+          "source_ids": [
+            "gh-grape-65gq"
+          ]
+        },
+        {
+          "component": "grape 4.2.x",
+          "version": "4.2.4",
+          "platform": "all",
+          "branch": "current",
+          "cves": [],
+          "source_ids": [
+            "gh-grape-65gq"
+          ]
+        }
+      ],
+      "summary": "Three authentication bypass vulnerabilities affect the Ruby Grape API framework: GHSA-5xm8-8cc5-hhjg (CVSS 9.1, configuration-based authentication skipped when served directly or subclassed), GHSA-pq2j-qjjp-gqm4 (CVSS 9.1, mounted API loses superclass authentication), and GHSA-65gq-6f99-pp43 (CVSS 7.4, published December 22, authentication skipped when an API is mounted before configuration is written). Unauthenticated callers can reach protected endpoints without credentials.",
+      "action": "Upgrade the grape gem to 3.3.8, 4.0.4, 4.1.3, or 4.2.4 (or later) and verify authentication enforcement on mounted and subclassed API routes.",
+      "gaps": "No CVE IDs assigned yet on the GitHub Security Advisories.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "gh-grape-65gq"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "gh-grape-65gq",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ruby-grape/grape/security/advisories/GHSA-65gq-6f99-pp43",
+          "label": "Grape Advisory GHSA-65gq-6f99-pp43 (Dec 22, 2026)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "gh-grape-5xm8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ruby-grape/grape/security/advisories/GHSA-5xm8-8cc5-hhjg",
+          "label": "Grape Advisory GHSA-5xm8-8cc5-hhjg (CVSS 9.1)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gh-grape-pq2j",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ruby-grape/grape/security/advisories/GHSA-pq2j-qjjp-gqm4",
+          "label": "Grape Advisory GHSA-pq2j-qjjp-gqm4 (CVSS 9.1)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openemr-148930-vulncheck-kev",
+      "product": "OpenEMR",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Added to VulnCheck KEV on Dec 21 based on active exploitation / canary hits; allows authenticated staff to access squad-restricted patient records. Fixed in OpenEMR 8.6.0.",
+      "cves": [
+        "CVE-2026-148930"
+      ],
+      "affected": "OpenEMR versions prior to 8.6.0.",
+      "fixes": [
+        {
+          "component": "OpenEMR",
+          "version": "8.6.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-148930"
+          ],
+          "source_ids": [
+            "gh-openemr-advisory"
+          ]
+        }
+      ],
+      "summary": "OpenEMR prior to 8.6.0 contains a missing authorization vulnerability (CVE-2026-148930, CVSS 7.1) that allows authenticated staff users to view squad-restricted patient records. VulnCheck added CVE-2026-148930 to its KEV catalog on December 21 following canary exploitation activity (not yet in CISA KEV).",
+      "action": "Upgrade OpenEMR to version 8.6.0 or later and review access logs for unauthorized reads of restricted patient records.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "gh-openemr-advisory"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-148930",
+          "score": 7.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-148930"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "gh-openemr-advisory",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openemr/openemr/security/advisories/GHSA-vcpf-6w93-r33q",
+          "label": "OpenEMR GitHub Security Advisory GHSA-vcpf-6w93-r33q",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-148930",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-148930",
+          "label": "MITRE CVE record for CVE-2026-148930",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "x-grokint-openemr",
+          "kind": "social_report",
+          "url": "https://x.com/grokint/status/2135373470326473146",
+          "label": "@grokint on X: VulnCheck KEV addition for OpenEMR CVE-2026-148930 (Dec 21)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pypi-ci-warden-piwheels-supply-chain-2026-12",
+      "product": "PyPI malicious CI/CD helper packages (ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "Actively exploited supply-chain campaign: malicious PyPI packages ran a .pth backdoor and secret stealer on four piwheels Raspberry Pi wheel builders on Dec 21; any CI runner or developer machine that installed them from source is compromised.",
+      "cves": [],
+      "affected": "CI runners, build hosts and developer machines that pip-installed or built from source ci-warden (MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci or related campaign packages. End users downloading prebuilt wheels from piwheels are unaffected (the built wheels contained no malicious code).",
+      "fixes": [],
+      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages—including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages—executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
+      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21–22. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
+      "gaps": "Full list of all 14 package names in the campaign was not enumerated in the primary MAL-2026-22182 advisory.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "corgea-mal-2026-22182"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "corgea-mal-2026-22182",
+          "kind": "vendor_advisory",
+          "url": "https://corgea.com/advisories/malware/MAL-2026-22182",
+          "label": "MAL-2026-22182 (Amazon Inspector): Malicious code in ci-warden (PyPI)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-infrastack-piwheels",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2135369597352292549",
+          "label": "@infrastack_ai on X: Malicious PyPI packages targeting piwheels builders (Dec 21)",
+          "checked_at": "2026-12-22T14:27:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
     {
       "id": "microsoft-dotnet-nemesiis-142748",
       "product": "Microsoft .NET Framework / IIS (NemesIIS)",
@@ -318,7 +1309,7 @@
         },
         {
           "cve": "CVE-2026-150101",
-          "score": 6.0,
+          "score": 6,
           "version": "4.0",
           "authority": "CERT-PL",
           "source_ids": [
@@ -403,7 +1394,7 @@
         {
           "id": "ghsa-openequella-138610",
           "kind": "vendor_advisory",
-          "url": "https://github.com/openequella/openEQUELLA/security/advisories/GHSA-rh4q-96rx-w55f",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138610",
           "label": "GitHub Advisory GHSA-rh4q-96rx-w55f: openEQUELLA unauthenticated arbitrary file read (CVE-2026-138610)",
           "checked_at": "2026-12-22T12:25:21Z",
           "supports": [
@@ -826,7 +1817,7 @@
       "fix_status": "available",
       "priority_reason": "Three High-severity GitHub Security Advisories published Dec 22 for FastMCP, including client-side code execution (GHSA-c2xp-w798-5c6j, CVSS 8.8), cross-user session data access (GHSA-6hqr-xhrp-282v), and mounted-server middleware bypass (GHSA-rr78-9cpj-xghq).",
       "cves": [],
-      "affected": "fastmcp and fastmcp-slim 2.10.0\u20133.4.16 and 4.0.0a1\u20134.2.10; fastmcp-tasks 4.0.0a1\u20134.2.10.",
+      "affected": "fastmcp and fastmcp-slim 2.10.0–3.4.16 and 4.0.0a1–4.2.10; fastmcp-tasks 4.0.0a1–4.2.10.",
       "fixes": [
         {
           "component": "fastmcp / fastmcp-slim (3.x)",
@@ -1350,7 +2341,7 @@
         "CVE-2026-156851",
         "CVE-2026-156852"
       ],
-      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6\u20133.5.9 / 3.6.0\u20133.6.1 for QUIC XDP; 3.4.0\u20133.5.9 / 3.6.0\u20133.6.1 for DoT).",
+      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6–3.5.9 / 3.6.0–3.6.1 for QUIC XDP; 3.4.0–3.5.9 / 3.6.0–3.6.1 for DoT).",
       "fixes": [
         {
           "component": "Knot DNS 3.5.x",
