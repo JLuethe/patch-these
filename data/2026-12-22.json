@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-22T16:24:41Z",
+  "updated_at": "2026-12-22T18:31:28Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -55,6 +55,19 @@
         "axigen-prng-157298",
         "mcp-memory-service-auth-157279",
         "iperf3-oob-write-148288"
+      ]
+    },
+    {
+      "at": "2026-12-22T18:31:28Z",
+      "summary": "Added seven verified items from the 10 AM social scan: NextGen Mirth Connect / BridgeLink CVE-2026-128050 confirmed in-the-wild exploitation by Unit 42 (Act now); GL.iNet AstroWarp SD-WAN root command injection CVE-2026-156901 (CVSS 10.0, Act soon); Edimax BR-6428nS V2 unauthenticated config overwrite and unsigned firmware flash CVE-2026-156911/156912 (CVSS 10.0, Act soon); six Sylius flaws via CERT.PL including SyliusGridBundle SQLi CVE-2026-151215 and MCP Server SSRF CVE-2026-151211 (Act soon); Pheditor forced password-change auth bypass CVE-2026-102659 (CVSS 10.0, Act soon); PiGallery2 OIDC auth bypass CVE-2026-157907 (Act soon); and Apache NimBLE Bluetooth LE pairing auth bypass CVE-2026-125417 (Act soon).",
+      "item_ids": [
+        "mirth-connect-128050",
+        "glinet-astrowarp-156901",
+        "edimax-br6428ns-156911-156912",
+        "sylius-certpl-six-flaws-dec2026",
+        "pheditor-auth-bypass-102659",
+        "pigallery2-oidc-157907",
+        "apache-nimble-ble-125417"
       ]
     }
   ],
@@ -1108,7 +1121,7 @@
           ]
         }
       ],
-      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities\u2014CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()\u2014each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
+      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities—CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()—each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
       "action": "Upgrade Hamlib to version 4.7.0 or later and restrict rigctld, rotctld and ampctld TCP ports to localhost or trusted networks.",
       "exploitation": {
         "status": "unknown",
@@ -1272,7 +1285,7 @@
       "fix_status": "available",
       "priority_reason": "Two Critical (CVSS 9.1) authentication bypass advisories plus a new High (CVSS 7.4) follow-up bypass published Dec 22 in the widely used Ruby Grape API framework, allowing unauthenticated access to protected routes.",
       "cves": [],
-      "affected": "grape gem 1.0.2\u20133.3.7, 4.0.0\u20134.0.3, 4.1.0\u20134.1.2, and 4.2.0\u20134.2.3 (depending on configuration and mounting pattern).",
+      "affected": "grape gem 1.0.2–3.3.7, 4.0.0–4.0.3, 4.1.0–4.1.2, and 4.2.0–4.2.3 (depending on configuration and mounting pattern).",
       "fixes": [
         {
           "component": "grape 3.3.x",
@@ -1469,8 +1482,8 @@
       "cves": [],
       "affected": "CI runners, build hosts and developer machines that pip-installed or built from source ci-warden (MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci or related campaign packages. End users downloading prebuilt wheels from piwheels are unaffected (the built wheels contained no malicious code).",
       "fixes": [],
-      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages\u2014including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages\u2014executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
-      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21\u201322. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
+      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages—including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages—executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
+      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21–22. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
       "gaps": "Full list of all 14 package names in the campaign was not enumerated in the primary MAL-2026-22182 advisory.",
       "exploitation": {
         "status": "confirmed",
@@ -2301,7 +2314,7 @@
       "fix_status": "available",
       "priority_reason": "Three High-severity GitHub Security Advisories published Dec 22 for FastMCP, including client-side code execution (GHSA-c2xp-w798-5c6j, CVSS 8.8), cross-user session data access (GHSA-6hqr-xhrp-282v), and mounted-server middleware bypass (GHSA-rr78-9cpj-xghq).",
       "cves": [],
-      "affected": "fastmcp and fastmcp-slim 2.10.0\u20133.4.16 and 4.0.0a1\u20134.2.10; fastmcp-tasks 4.0.0a1\u20134.2.10.",
+      "affected": "fastmcp and fastmcp-slim 2.10.0–3.4.16 and 4.0.0a1–4.2.10; fastmcp-tasks 4.0.0a1–4.2.10.",
       "fixes": [
         {
           "component": "fastmcp / fastmcp-slim (3.x)",
@@ -2825,7 +2838,7 @@
         "CVE-2026-156851",
         "CVE-2026-156852"
       ],
-      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6\u20133.5.9 / 3.6.0\u20133.6.1 for QUIC XDP; 3.4.0\u20133.5.9 / 3.6.0\u20133.6.1 for DoT).",
+      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6–3.5.9 / 3.6.0–3.6.1 for QUIC XDP; 3.4.0–3.5.9 / 3.6.0–3.6.1 for DoT).",
       "fixes": [
         {
           "component": "Knot DNS 3.5.x",
@@ -2948,6 +2961,616 @@
             "summary",
             "affected",
             "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mirth-connect-128050",
+      "product": "NextGen Healthcare Mirth Connect, Innovar BridgeLink, and Open Integration Engine",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Palo Alto Networks Unit 42 confirmed active in-the-wild exploitation of CVE-2026-128050 (CVSS 9.8, CISA ICSMA-26-335-01) less than 13 hours after disclosure to run remote commands via mcservice.exe and harvest cloud and AI API keys.",
+      "cves": [
+        "CVE-2026-128050"
+      ],
+      "affected": "NextGen Healthcare Mirth Connect <4.7.0, Innovar BridgeLink <26.3.1, and Open Integration Engine <=4.6.0 when default admin credentials remain unchanged and the API port is exposed.",
+      "fixes": [
+        {
+          "component": "NextGen Healthcare Mirth Connect",
+          "version": "4.7.0",
+          "platform": "all",
+          "branch": "4.7.x",
+          "cves": [
+            "CVE-2026-128050"
+          ],
+          "source_ids": [
+            "unit42-mirth-128050",
+            "nvd-128050"
+          ]
+        },
+        {
+          "component": "Innovar BridgeLink",
+          "version": "26.3.1",
+          "platform": "all",
+          "branch": "26.3.x",
+          "cves": [
+            "CVE-2026-128050"
+          ],
+          "source_ids": [
+            "unit42-mirth-128050"
+          ]
+        }
+      ],
+      "summary": "Palo Alto Networks Unit 42 reported on December 22, 2026 that it observed in-the-wild exploitation of CVE-2026-128050 (CVSS 9.8, CISA ICSMA-26-335-01) beginning less than 13 hours after the flaw's December 1 disclosure. Attackers abused default administrator credentials on exposed integration engine API ports to execute shell commands via mcservice.exe, read mirth.properties, harvest SSH keys, AWS credentials (AKIA), PowerShell history and LLM API keys, and connect to auto.c3pool.org and 177.4.12.11:8943.",
+      "action": "Upgrade Mirth Connect to 4.7.0+ or BridgeLink to 26.3.1+ (and update Open Integration Engine past 4.6.0), rotate default admin credentials, remove API ports from public internet exposure, and hunt for compromise indicators.",
+      "steps": [
+        "Upgrade Mirth Connect (<4.7.0) to 4.7.0+, BridgeLink (<26.3.1) to 26.3.1+, and Open Integration Engine (<=4.6.0) to a patched release.",
+        "Immediately change any default administrator credentials and restrict API ports off the public internet.",
+        "Hunt host telemetry for cmd.exe, powershell.exe or sh spawned by mcservice.exe or integration-engine Java runtimes, reads of mirth.properties, and outbound connections to 177.4.12.11:8943 or auto.c3pool.org.",
+        "If any indicator matches, assume compromise and rotate all SSH keys, AWS credentials, and AI/LLM API keys stored on the host."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "unit42-mirth-128050"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-128050",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-128050",
+            "unit42-mirth-128050"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "unit42-mirth-128050",
+          "kind": "researcher_report",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt",
+          "label": "Palo Alto Networks Unit 42: First Observed In-the-Wild Exploitation of CVE-2026-128050",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nvd-128050",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128050",
+          "label": "NVD: CVE-2026-128050",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glinet-astrowarp-156901",
+      "product": "GL.iNet Routers (AstroWarp SD-WAN module)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical CVSS 10.0 root command injection (CVE-2026-156901) in 18 GL.iNet router models via the AstroWarp SD-WAN API even when AstroWarp is disabled; vendor firmware fixes are still pending.",
+      "cves": [
+        "CVE-2026-156901"
+      ],
+      "affected": "18 GL.iNet router models including GL-MT6000 (4.11.0), GL-MT3000 (4.11.0), GL-AXT1800 (4.8.3), GL-MG1300 (4.10.1), GL-E5800 (4.10.2), GL-BE3600 (4.10.1), GL-BE9300 (4.10.1), GL-BE6500 (4.9.0), GL-BE10000 (4.8.6), GL-BE14000 (4.9.2), GL-MT3600BE (4.9.0), GL-MT5000 (4.9.0), GL-SFT1200 (4.8.3), GL-X3000 (4.8.3), GL-XE3000 (4.8.3), GL-AX1800 (4.8.3), GL-MT2500 (4.7.4), and GL-X2000 (4.7.13).",
+      "fixes": [],
+      "summary": "GL.iNet disclosed CVE-2026-156901 (CVSS 10.0), a shell command injection vulnerability in the AstroWarp (SD-WAN) module's virtual_ip_info API across 18 router models. The API fails to validate the incoming IP parameter and does not check whether AstroWarp is enabled, allowing arbitrary root command execution even when the feature is turned off. GL.iNet lists expected firmware fixes (such as 4.11.1, 4.10.2, 4.9.1 and 4.8.4) that are not yet released.",
+      "action": "Restrict GL.iNet router management and API interfaces strictly to trusted LAN networks (disable WAN/remote admin access) and install the vendor firmware update as soon as GL.iNet publishes the listed fix release for your model.",
+      "steps": [
+        "Verify whether your GL.iNet router model and firmware version are on the affected list.",
+        "Disable WAN/remote access to the router admin interface and isolate management traffic to trusted LAN devices.",
+        "Monitor GL.iNet firmware releases and upgrade immediately once the expected fix version (e.g., 4.11.1 for MT6000/MT3000, 4.8.4 for AXT1800/AX1800/X3000/XE3000/SFT1200) ships."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "glinet-adv-156901",
+          "nvd-156901"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156901",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-156901"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "glinet-adv-156901",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/AstroWarp(SDWAN)%20API%20Command%20Injection%20via%20thevirtual_ip_info%20Field%20Allows%20Arbitrary%20Command%20Execution%20as%20Root.md",
+          "label": "GL.iNet Advisory: AstroWarp (SD-WAN) API Command Injection as Root",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nvd-156901",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156901",
+          "label": "NVD: CVE-2026-156901",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edimax-br6428ns-156911-156912",
+      "product": "Edimax BR-6428nS V2 Router",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Two Critical CVSS 10.0 unpatched flaws in Edimax BR-6428nS V2 firmware 1.16—unauthenticated config overwrite (CVE-2026-156912) and unsigned firmware upload (CVE-2026-156911)—with public researcher proof-of-concept disclosures.",
+      "cves": [
+        "CVE-2026-156911",
+        "CVE-2026-156912"
+      ],
+      "affected": "Edimax BR-6428nS V2 running firmware 1.16.",
+      "fixes": [],
+      "summary": "Two Critical (CVSS 10.0) vulnerabilities were published on December 22, 2026 for Edimax BR-6428nS V2 firmware 1.16: CVE-2026-156912 allows unauthenticated configuration restoration via /goform/formUploadConfig (enabling full configuration and admin password overwrite), and CVE-2026-156911 allows flashing arbitrary modified firmware via /goform/formUpload because the router checks only a trivial checksum rather than a cryptographic signature. No vendor patch is available.",
+      "action": "Disable WAN/remote management immediately, change default credentials, isolate the router's management interface from untrusted LAN clients, or replace the device with a supported router.",
+      "steps": [
+        "Disable any WAN or remote management access on Edimax BR-6428nS V2 devices immediately.",
+        "Ensure default administrator credentials have been changed and restrict access to the web interface to trusted hosts only.",
+        "Plan hardware replacement with a vendor-supported router since no firmware fix is available."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-156911",
+          "nvd-156912"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156911",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-156911"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156912",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-156912"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-156911",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156911",
+          "label": "NVD: CVE-2026-156911 (Edimax BR-6428nS firmware signature verification)",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nvd-156912",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156912",
+          "label": "NVD: CVE-2026-156912 (Edimax BR-6428nS missing authentication on config upload)",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sylius-certpl-six-flaws-dec2026",
+      "product": "Sylius (Core, SyliusGridBundle, MCP Server Plugins, and Mollie Plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CERT Polska disclosed six vulnerabilities across Sylius packages on Dec 22, led by SQL injection in SyliusGridBundle (CVE-2026-151215, CVSS 7.7) and unauthenticated SSRF in Sylius MCP Server Plugin (CVE-2026-151211).",
+      "cves": [
+        "CVE-2026-151215",
+        "CVE-2026-151211",
+        "CVE-2026-151212",
+        "CVE-2026-151213",
+        "CVE-2026-151214",
+        "CVE-2026-144751"
+      ],
+      "affected": "SyliusGridBundle <1.16.3 and 1.17.0-ALPHA.1–1.17.0-ALPHA.2; Sylius MCP Server Plugin 0.3.0–0.4.0 (<0.4.0); Sylius Admin MCP Server Plugin 0.1.0–0.2.2; Sylius Mollie Plugin <2.2.10, 3.0.0–3.3.7, 3.4.0–3.4.2, 3.5.0–3.5.2, 3.6.0–3.6.1; Sylius core 2.1.8–2.1.18 (EOL), 2.2.0–<2.2.15, and 2.3.0–<2.3.5.",
+      "fixes": [
+        {
+          "component": "SyliusGridBundle",
+          "version": "1.16.3",
+          "platform": "all",
+          "branch": "1.16.x",
+          "cves": [
+            "CVE-2026-151215"
+          ],
+          "source_ids": [
+            "certpl-sylius-2026",
+            "nvd-151215"
+          ]
+        },
+        {
+          "component": "Sylius MCP Server Plugin",
+          "version": "0.4.0",
+          "platform": "all",
+          "branch": "0.4.x",
+          "cves": [
+            "CVE-2026-151211"
+          ],
+          "source_ids": [
+            "certpl-sylius-2026"
+          ]
+        },
+        {
+          "component": "Sylius Core 2.2.x",
+          "version": "2.2.15",
+          "platform": "all",
+          "branch": "2.2.x",
+          "cves": [
+            "CVE-2026-144751"
+          ],
+          "source_ids": [
+            "certpl-sylius-2026"
+          ]
+        },
+        {
+          "component": "Sylius Core 2.3.x",
+          "version": "2.3.5",
+          "platform": "all",
+          "branch": "2.3.x",
+          "cves": [
+            "CVE-2026-144751"
+          ],
+          "source_ids": [
+            "certpl-sylius-2026"
+          ]
+        }
+      ],
+      "summary": "CERT Polska coordinated the December 22, 2026 disclosure of six vulnerabilities across the Sylius e-commerce ecosystem: SQL injection in SyliusGridBundle's Doctrine DBAL grid driver (CVE-2026-151215, CVSS 7.7 / GHSA-f4h6-ggp5-gfm4), unauthenticated SSRF in Sylius MCP Server Plugin (CVE-2026-151211), stored XSS and open redirect in Sylius Admin MCP Server Plugin (CVE-2026-151212, CVE-2026-151213), authorization bypass in Sylius Mollie Plugin (CVE-2026-151214), and stored XSS in Sylius core (CVE-2026-144751).",
+      "action": "Audit all installed Sylius core and plugin packages (especially SyliusGridBundle, MCP Server plugins, and Mollie Plugin) and update to the patched releases listed in CERT Polska's advisory.",
+      "steps": [
+        "Upgrade SyliusGridBundle to 1.16.3+ (or 1.17.0-ALPHA.2+).",
+        "Upgrade Sylius MCP Server Plugin to 0.4.0+ and update Sylius Admin MCP Server Plugin and Sylius Mollie Plugin to their patched releases.",
+        "Upgrade Sylius core to 2.2.15 or 2.3.5+ (2.1.x is EOL and will not receive a fix)."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "certpl-sylius-2026",
+          "nvd-151215"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151215",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-151215"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "certpl-sylius-2026",
+          "kind": "government_alert",
+          "url": "https://cert.pl/posts/2026/12/CVE-2026-144751",
+          "label": "CERT Polska: Podatności w oprogramowaniu Sylius (6 CVEs)",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nvd-151215",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151215",
+          "label": "NVD: CVE-2026-151215 (SyliusGridBundle SQL injection)",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pheditor-auth-bypass-102659",
+      "product": "Pheditor (pheditor/pheditor)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical CVSS 10.0 unauthenticated admin takeover in Pheditor <=2.0.1 (CVE-2026-102659 / GHSA-f25v-x6vr-962g) when the default password has not yet been changed.",
+      "cves": [
+        "CVE-2026-102659"
+      ],
+      "affected": "pheditor/pheditor versions 2.0.1 and earlier.",
+      "fixes": [
+        {
+          "component": "pheditor/pheditor",
+          "version": "2.0.8",
+          "platform": "all",
+          "branch": "2.0.x",
+          "cves": [
+            "CVE-2026-102659"
+          ],
+          "source_ids": [
+            "pheditor-ghsa-f25v",
+            "nvd-102659"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-102659 (CVSS 10.0, GHSA-f25v-x6vr-962g) was published to NVD on December 22, 2026 for Pheditor 2.0.1 and earlier. In the forced password-change flow triggered when the stored password is still the default, Pheditor fails to verify the submitted current password, allowing an unauthenticated remote attacker to set an arbitrary administrator password and gain full file-editor access. Fixed in Pheditor 2.0.8.",
+      "action": "Upgrade Pheditor to version 2.0.8 or later, ensure the default administrator password is changed, and restrict web access to trusted administrators.",
+      "steps": [
+        "Upgrade pheditor/pheditor to 2.0.8 or later.",
+        "Verify that no deployment is using the default password and rotate credentials if exposed."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "pheditor-ghsa-f25v",
+          "nvd-102659"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-102659",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-102659"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pheditor-ghsa-f25v",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pheditor/pheditor/security/advisories/GHSA-f25v-x6vr-962g",
+          "label": "GitHub Security Advisory: GHSA-f25v-x6vr-962g (pheditor)",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nvd-102659",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102659",
+          "label": "NVD: CVE-2026-102659",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pigallery2-oidc-157907",
+      "product": "PiGallery2",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity OIDC authentication bypass (CVE-2026-157907, CVSS 8.1) in PiGallery2 3.5.2 before 4.0.0 with public exploit reports, allowing account takeover via matching email local-parts.",
+      "cves": [
+        "CVE-2026-157907"
+      ],
+      "affected": "PiGallery2 versions 3.5.2 through versions prior to 4.0.0 with OpenID Connect (OIDC) authentication enabled.",
+      "fixes": [
+        {
+          "component": "PiGallery2",
+          "version": "4.0.0",
+          "platform": "all",
+          "branch": "4.0.x",
+          "cves": [
+            "CVE-2026-157907"
+          ],
+          "source_ids": [
+            "nvd-157907",
+            "pigallery2-400"
+          ]
+        }
+      ],
+      "summary": "PiGallery2 versions 3.5.2 before 4.0.0 contain an improper authentication vulnerability (CVE-2026-157907, CVSS 8.1) in OIDCAuthService that maps OpenID Connect logins to local users solely by the email address local-part. An attacker with an account at the configured OIDC provider whose email local-part matches a local administrator or user can hijack that account. Fixed in PiGallery2 4.0.0.",
+      "action": "Upgrade PiGallery2 to version 4.0.0 or later if OpenID Connect authentication is enabled.",
+      "steps": [
+        "Upgrade PiGallery2 deployments to release 4.0.0 or later.",
+        "Review OIDC login logs for unexpected account mappings if OIDC was enabled on versions 3.5.2–3.x."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-157907"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157907",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-157907"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-157907",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157907",
+          "label": "NVD: CVE-2026-157907 (PiGallery2 OIDC authentication bypass)",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "pigallery2-400",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/bpatrik/pigallery2/releases/tag/4.0.0",
+          "label": "PiGallery2 4.0.0 release",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-nimble-ble-125417",
+      "product": "Apache NimBLE",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Bluetooth LE pairing authentication bypass and trusted bond/encryption-key overwrite in Apache NimBLE through 1.10.0 (CVE-2026-125417), affecting embedded and IoT devices.",
+      "cves": [
+        "CVE-2026-125417"
+      ],
+      "affected": "Apache NimBLE through 1.10.0 (legacy pairing is enabled by default; bond overwrite requires bonding enabled).",
+      "fixes": [
+        {
+          "component": "Apache NimBLE",
+          "version": "1.11.0",
+          "platform": "all",
+          "branch": "1.11.x",
+          "cves": [
+            "CVE-2026-125417"
+          ],
+          "source_ids": [
+            "nvd-125417"
+          ]
+        }
+      ],
+      "summary": "Apache NimBLE through 1.10.0 contains an improper authentication vulnerability (CVE-2026-125417) in its Bluetooth LE host security manager. A nearby malicious peer can complete LE legacy pairing without knowing the passkey or OOB data, overwrite stored bonds or Secure Connections keys of trusted devices, or cause the application to treat an unencrypted link as encrypted. Fixed in Apache NimBLE 1.11.0.",
+      "action": "Firmware and device maintainers using Apache NimBLE should upgrade to 1.11.0 and ship updated device firmware; end users should install firmware updates from device vendors as they become available.",
+      "steps": [
+        "Upgrade Apache NimBLE to version 1.11.0 or later in affected firmware builds.",
+        "Disable Bluetooth LE legacy pairing where Secure Connections Only mode is feasible."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-125417"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-125417",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125417",
+          "label": "NVD: CVE-2026-125417 (Apache NimBLE Bluetooth LE authentication bypass)",
+          "checked_at": "2026-12-22T18:31:28Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
           ]
         }
       ]
