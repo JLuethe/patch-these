@@ -1,0 +1,742 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-22",
+  "coverage_start": "2026-12-22",
+  "coverage_end": "2026-12-22",
+  "published_at": "2026-12-22T08:20:25Z",
+  "updated_at": "2026-12-22T08:20:25Z",
+  "corrections": [],
+  "featured_item_ids": [
+    "prefecthq-fastmcp-dec2026-advisories",
+    "xwiki-wikimanager-rce-152679",
+    "bluez-avrcp-heap-overflow-156494"
+  ],
+  "items": [
+    {
+      "id": "moodle-url-downloader-ssrf-2026-12",
+      "product": "Moodle",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Firsthand researcher disclosure of an unpatched authenticated full-read SSRF (reported CVSS 3.1 9.6) in Moodle's default-enabled URL Downloader repository, affecting Moodle 5.3.2 and 4.5 LTS.",
+      "cves": [],
+      "affected": "Moodle 5.3.2 and 4.5 LTS (and supported releases with the URL Downloader repository enabled); reported to Moodle on 2026-12-16 with no vendor patch published yet.",
+      "fixes": [],
+      "summary": "Not yet confirmed by a Moodle security advisory or CVE. Researcher Vinicius Vieira (@sc4ll0p, Unidade 37 Security Research) published a write-up detailing an authenticated full-read SSRF in Moodle's URL Downloader repository (/repository/repository_ajax.php file parameter), which is enabled by default on new installs. Any logged-in student account can reportedly bypass Moodle's SSRF blocklist to fetch internal HTTP responses into their draft area; no vendor fix is available yet.",
+      "action": "Disable the URL Downloader repository plugin in Moodle site administration if not required, enforce network-layer egress filtering blocking loopback, RFC 1918, and cloud metadata endpoints, and monitor Moodle security advisories for an official fix.",
+      "steps": [
+        "Open Site administration -> Plugins -> Repositories -> Manage repositories and disable the URL downloader repository unless explicitly required.",
+        "Restrict outbound HTTP/HTTPS egress from Moodle application servers to block private networks, loopback addresses, and cloud metadata IPs.",
+        "Monitor Moodle security advisories for a patch and CVE assignment."
+      ],
+      "gaps": "No CVE or official Moodle security advisory has been published yet; affected version scope and CVSS 9.6 score come from the researcher's write-up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "blog-scallop-moodle-ssrf"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://scall0p.github.io/2026/12/22/moodle-ssrf.html",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-22T08:14:48Z",
+        "detected_via": "x:file_request"
+      },
+      "sources": [
+        {
+          "id": "blog-scallop-moodle-ssrf",
+          "kind": "researcher_report",
+          "url": "https://scall0p.github.io/2026/12/22/moodle-ssrf.html",
+          "label": "Unidade 37 Security Research (scallop): Moodle 5.3.2 authenticated SSRF via file parameter",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "discovery",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "x-sc4ll0p-moodle-ssrf",
+          "kind": "social_report",
+          "url": "https://x.com/sc4ll0p/status/2135279966879141971",
+          "label": "@sc4ll0p on X: Full-read SSRF in Moodle's URL Downloader file parameter",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prefecthq-fastmcp-dec2026-advisories",
+      "product": "PrefectHQ FastMCP",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three High-severity GitHub Security Advisories published Dec 22 for FastMCP, including client-side code execution (GHSA-c2xp-w798-5c6j, CVSS 8.8), cross-user session data access (GHSA-6hqr-xhrp-282v), and mounted-server middleware bypass (GHSA-rr78-9cpj-xghq).",
+      "cves": [],
+      "affected": "fastmcp and fastmcp-slim 2.10.0–3.4.16 and 4.0.0a1–4.2.10; fastmcp-tasks 4.0.0a1–4.2.10.",
+      "fixes": [
+        {
+          "component": "fastmcp / fastmcp-slim (3.x)",
+          "version": "3.4.17",
+          "platform": "all",
+          "branch": "3.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-fastmcp-rce",
+            "ghsa-fastmcp-mw"
+          ]
+        },
+        {
+          "component": "fastmcp / fastmcp-slim / fastmcp-tasks (4.x)",
+          "version": "4.2.11",
+          "platform": "all",
+          "branch": "4.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-fastmcp-rce",
+            "ghsa-fastmcp-sess",
+            "ghsa-fastmcp-mw"
+          ]
+        }
+      ],
+      "summary": "PrefectHQ published three High-severity advisories for FastMCP on December 22, 2026 (no CVEs assigned yet): GHSA-c2xp-w798-5c6j (CVSS 8.8) allows a malicious or compromised MCP server to make a FastMCP client invoke internal Python functions and achieve client-side code execution (bypassing prior fix GHSA-gpgx-58w2-xwwf); GHSA-6hqr-xhrp-282v lets an authenticated user supply a chosen Mcp-Session-Id header on stateless HTTP/SSE servers to access another user's session data and FileUpload files; and GHSA-rr78-9cpj-xghq allows background tasks to bypass a mounted server's middleware or run the wrong tool.",
+      "action": "Upgrade fastmcp, fastmcp-slim, and fastmcp-tasks immediately to 3.4.17 (3.x line) or 4.2.11 (4.x line).",
+      "steps": [
+        "Update Python dependencies for fastmcp, fastmcp-slim, and fastmcp-tasks to >= 3.4.17 or >= 4.2.11.",
+        "Restart FastMCP servers and clients after upgrading, and audit stateless HTTP/SSE deployments using FileUpload or mounted servers."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-fastmcp-rce"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-fastmcp-rce",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c2xp-w798-5c6j",
+          "label": "PrefectHQ/fastmcp GHSA-c2xp-w798-5c6j: Client-side code execution via malicious MCP server",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-fastmcp-sess",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-6hqr-xhrp-282v",
+          "label": "PrefectHQ/fastmcp GHSA-6hqr-xhrp-282v: Mcp-Session-Id cross-user session data access",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "ghsa-fastmcp-mw",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-rr78-9cpj-xghq",
+          "label": "PrefectHQ/fastmcp GHSA-rr78-9cpj-xghq: Background tasks middleware bypass",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bluez-avrcp-heap-overflow-156494",
+      "product": "BlueZ",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity adjacent-network heap buffer overflow (CVE-2026-156494, CVSS 3.1 8.1) in Linux BlueZ AVRCP browsing response processing, exploitable within Bluetooth range.",
+      "cves": [
+        "CVE-2026-156494"
+      ],
+      "affected": "Linux systems running affected BlueZ packages (including Red Hat Enterprise Linux 6 through 10 and other distributions shipping BlueZ).",
+      "fixes": [],
+      "summary": "CVE-2026-156494 (CVSS 3.1 8.1 High, published December 22, 2026 by Red Hat) is a heap-based out-of-bounds write / buffer overflow in BlueZ during Audio/Video Remote Control Profile (AVRCP) browsing response processing caused by missing buffer size validation. An attacker within Bluetooth range can trigger heap memory corruption.",
+      "action": "Watch your Linux distribution's security updates for patched bluez packages, disable Bluetooth on servers or systems that do not need it, and keep Bluetooth non-discoverable.",
+      "steps": [
+        "Disable the bluetooth service on Linux servers and workstations where Bluetooth is not required.",
+        "Track your Linux distribution's advisories for CVE-2026-156494 and apply patched bluez packages once released."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156494"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156494",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156494"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156494",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156494",
+          "label": "CVE-2026-156494: BlueZ heap-based out-of-bounds write in AVRCP browsing response",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "rh-cve-2026-156494",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-156494",
+          "label": "Red Hat Security Advisory page for CVE-2026-156494",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xwiki-wikimanager-rce-152679",
+      "product": "XWiki Platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical unauthenticated (guest) remote code execution (CVE-2026-152679, CVSS 4.0 9.3) in XWiki Platform WikiManager pages.",
+      "cves": [
+        "CVE-2026-152679"
+      ],
+      "affected": "XWiki Platform (org.xwiki.platform:xwiki-platform-wiki-ui-mainwiki) >= 5.3-milestone-2 prior to 16.10.18, 17.10.9, and 18.4.0.",
+      "fixes": [
+        {
+          "component": "XWiki Platform 16.10 LTS",
+          "version": "16.10.18",
+          "platform": "all",
+          "branch": "16.10 LTS",
+          "cves": [
+            "CVE-2026-152679"
+          ],
+          "source_ids": [
+            "ghsa-xwiki-152679"
+          ]
+        },
+        {
+          "component": "XWiki Platform 17.10 LTS",
+          "version": "17.10.9",
+          "platform": "all",
+          "branch": "17.10 LTS",
+          "cves": [
+            "CVE-2026-152679"
+          ],
+          "source_ids": [
+            "ghsa-xwiki-152679"
+          ]
+        },
+        {
+          "component": "XWiki Platform 18.x",
+          "version": "18.4.0",
+          "platform": "all",
+          "branch": "18.x",
+          "cves": [
+            "CVE-2026-152679"
+          ],
+          "source_ids": [
+            "ghsa-xwiki-152679"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-152679 (GHSA-p7gw-pf6q-2q8x, CVSS 4.0 9.3 Critical) affects three XWiki Platform WikiManager pages (JoinWiki, LeaveWiki, and WikiActivityServiceCode), allowing a guest user to achieve remote code execution. The issue has been present since XWiki 5.3-milestone-2 and is patched in 16.10.18, 17.10.9, and 18.4.0.",
+      "action": "Upgrade XWiki Platform to 16.10.18, 17.10.9, or 18.4.0.",
+      "steps": [
+        "Check your XWiki Platform version and upgrade to 16.10.18, 17.10.9, or 18.4.0.",
+        "If an immediate upgrade is not possible, restrict guest access to WikiManager pages until patched."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-xwiki-152679"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152679",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-152679"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-xwiki-152679",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-p7gw-pf6q-2q8x",
+          "label": "XWiki Platform GHSA-p7gw-pf6q-2q8x: RCE via WikiManager pages",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-152679",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152679",
+          "label": "CVE-2026-152679 record",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-bp-profile-search-sqli-6436",
+      "product": "WordPress BP Profile Search",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity unauthenticated SQL injection (CVE-2026-6436, CVSS 3.1 8.6) in the BP Profile Search WordPress plugin prior to 5.9.",
+      "cves": [
+        "CVE-2026-6436"
+      ],
+      "affected": "BP Profile Search WordPress plugin versions prior to 5.9.",
+      "fixes": [
+        {
+          "component": "BP Profile Search",
+          "version": "5.9",
+          "platform": "all",
+          "branch": "5.x",
+          "cves": [
+            "CVE-2026-6436"
+          ],
+          "source_ids": [
+            "cve-2026-6436"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-6436 (CVSS 3.1 8.6 High) is an unauthenticated SQL injection vulnerability in the BP Profile Search WordPress plugin before version 5.9 caused by failing to properly sanitize and escape a parameter before including it in a SQL query.",
+      "action": "Update the BP Profile Search WordPress plugin to version 5.9 or later.",
+      "steps": [
+        "Update BP Profile Search to version 5.9 or newer via the WordPress admin dashboard or WP-CLI."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-6436"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-6436",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "CISA-ADP",
+          "source_ids": [
+            "cve-2026-6436"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-6436",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-6436",
+          "label": "CVE-2026-6436: BP Profile Search < 5.9 unauthenticated SQL injection",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "wpscan-bp-profile-search-6436",
+          "kind": "researcher_report",
+          "url": "https://wpscan.com/vulnerability/290799f8-447b-4545-a379-51c1ac5e229e/",
+          "label": "WPScan advisory for CVE-2026-6436",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tplink-kasa-ep25-150029-150028",
+      "product": "TP-Link Kasa EP25",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity arbitrary memory write / transient RCE (CVE-2026-150029, CVSS 4.0 8.5) and unsigned local OTA firmware installation (CVE-2026-150028) in TP-Link Kasa EP25 v2.6 smart plugs.",
+      "cves": [
+        "CVE-2026-150029",
+        "CVE-2026-150028"
+      ],
+      "affected": "TP-Link Kasa EP25 v2.6 firmware versions prior to 1.4.1 Build 260924.",
+      "fixes": [
+        {
+          "component": "TP-Link Kasa EP25 v2.6",
+          "version": "1.4.1 Build 260924",
+          "platform": "all",
+          "branch": "v2.6",
+          "cves": [
+            "CVE-2026-150029",
+            "CVE-2026-150028"
+          ],
+          "source_ids": [
+            "tplink-faq-5443",
+            "cve-2026-150029"
+          ]
+        }
+      ],
+      "summary": "TP-Link disclosed two vulnerabilities in Kasa EP25 v2.6 smart plugs: CVE-2026-150029 (CVSS 4.0 8.5 High) is an unrestricted memory access flaw in the ATSE factory command enabling transient remote code execution, and CVE-2026-150028 is missing vendor signature verification on the local OTA installation path (ATWO), allowing an authenticated network attacker with KLAP credentials to install persistent modified firmware.",
+      "action": "Update TP-Link Kasa EP25 v2.6 smart plugs to firmware 1.4.1 Build 260924 or later via the Kasa app, and keep IoT devices on an isolated network segment.",
+      "steps": [
+        "Open the Kasa Smart app and install firmware 1.4.1 Build 260924 or later on all Kasa EP25 v2.6 plugs.",
+        "Keep smart home devices on a separate IoT VLAN or guest Wi-Fi network."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-150029"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150029",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-150029"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tplink-faq-5443",
+          "kind": "vendor_advisory",
+          "url": "https://www.tp-link.com/us/support/faq/5443/",
+          "label": "TP-Link Security Advisory: Multiple Vulnerabilities in Kasa EP25 (CVE-2026-150028, CVE-2026-150029)",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-150029",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150029",
+          "label": "CVE-2026-150029: Kasa EP25 ATSE unrestricted memory write",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-150028",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150028",
+          "label": "CVE-2026-150028: Kasa EP25 missing firmware signature verification",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twig-sandbox-bypass-156287",
+      "product": "Twig",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity template sandbox bypass (CVE-2026-156287, CVSS 4.0 7.7) in Twig < 3.32.1 when interleaved renders use the sandbox tag or sandboxed include().",
+      "cves": [
+        "CVE-2026-156287"
+      ],
+      "affected": "twig/twig versions prior to 3.32.1 using the deprecated sandbox tag or sandboxed include().",
+      "fixes": [
+        {
+          "component": "twig/twig",
+          "version": "3.32.1",
+          "platform": "all",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-156287"
+          ],
+          "source_ids": [
+            "ghsa-twig-156287"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156287 (GHSA-v723-v5xg-mfw4, CVSS 4.0 7.7 High) is a sandbox bypass in Twig prior to 3.32.1. The deprecated sandbox tag and sandboxed include() argument controlled sandboxing via a single environment-wide flag, allowing interleaved renders to clear the flag and execute templates outside the sandbox.",
+      "action": "Upgrade twig/twig to 3.32.1 or later via Composer.",
+      "steps": [
+        "Update twig/twig to >= 3.32.1 in Composer and redeploy PHP applications relying on Twig sandboxing."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-twig-156287"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156287",
+          "score": 7.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156287"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-twig-156287",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-v723-v5xg-mfw4",
+          "label": "Twig GHSA-v723-v5xg-mfw4: Sandbox bypass on interleaved renders",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156287",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156287",
+          "label": "CVE-2026-156287 record",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knot-dns-dos-156850-156851-156852",
+      "product": "Knot DNS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three High-severity unauthenticated remote denial-of-service flaws (CVE-2026-156850, CVE-2026-156851, CVE-2026-156852; CVSS 4.0 8.7 / 3.1 7.5) in authoritative DNS server Knot DNS.",
+      "cves": [
+        "CVE-2026-156850",
+        "CVE-2026-156851",
+        "CVE-2026-156852"
+      ],
+      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6–3.5.9 / 3.6.0–3.6.1 for QUIC XDP; 3.4.0–3.5.9 / 3.6.0–3.6.1 for DoT).",
+      "fixes": [
+        {
+          "component": "Knot DNS 3.5.x",
+          "version": "3.5.10",
+          "platform": "all",
+          "branch": "3.5.x",
+          "cves": [
+            "CVE-2026-156850",
+            "CVE-2026-156851",
+            "CVE-2026-156852"
+          ],
+          "source_ids": [
+            "cve-2026-156850",
+            "knot-362"
+          ]
+        },
+        {
+          "component": "Knot DNS 3.6.x",
+          "version": "3.6.2",
+          "platform": "all",
+          "branch": "3.6.x",
+          "cves": [
+            "CVE-2026-156850",
+            "CVE-2026-156851",
+            "CVE-2026-156852"
+          ],
+          "source_ids": [
+            "cve-2026-156850",
+            "knot-362"
+          ]
+        }
+      ],
+      "summary": "Three unauthenticated remote denial-of-service CVEs were published on December 21, 2026 for Knot DNS: CVE-2026-156850 (CPU exhaustion via chained DNS compression pointers in knot_dname_wire_check()), CVE-2026-156851 (QUIC connection-table exhaustion on the XDP path), and CVE-2026-156852 (busy-spin infinite loop in knot_tls_send() over DNS-over-TLS). All three are fixed in Knot DNS 3.5.10 and 3.6.2.",
+      "action": "Upgrade Knot DNS servers to 3.5.10 or 3.6.2 or later.",
+      "steps": [
+        "Upgrade authoritative Knot DNS deployments to 3.5.10 or 3.6.2+ and restart knotd."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156850"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156850",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156850"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156851",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156851"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156852",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-156852"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "knot-362",
+          "kind": "vendor_advisory",
+          "url": "https://www.knot-dns.cz/2026-10-21-version-362.html",
+          "label": "Knot DNS 3.6.2 release notes",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-156850",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156850",
+          "label": "CVE-2026-156850: Knot DNS chained compression pointers DoS",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156851",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156851",
+          "label": "CVE-2026-156851: Knot DNS QUIC XDP DoS",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-156852",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156852",
+          "label": "CVE-2026-156852: Knot DNS knot_tls_send() DoT DoS",
+          "checked_at": "2026-12-22T08:20:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    }
+  ]
+}
