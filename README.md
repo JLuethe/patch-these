@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-22.md) · [Structured data](data/2026-12-22.json)
 
-Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:56 PM PST.
+Coverage: 22 December 2026. Updated: 22 Dec 2026 · 2:32 PM PST.
 
 ### Early signals: not yet verified
 
@@ -47,6 +47,10 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:56 PM PST.
 - **[Forgejo (Forgejo Actions)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-forgejo-actions-unpatched-dec2026) — Act now / Mitigate:** Disable Forgejo Actions immediately on public or multi-user Forgejo instances by setting ENABLED=false under the \[actions\] section in app.ini and restarting Forgejo, then watch for an official security release.
 - **[MongoDB Ops Manager](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-mongodb-ops-manager-155101) — Act now / Mitigate:** Disable self-registration on MongoDB Ops Manager immediately, restrict network access to trusted management networks, audit local and Global Owner account activity, and monitor MongoDB (CLOUDP-483114) for a patched release.
 - **[ServiceNow AI Platform](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-servicenow-ai-platform) — Act now / Update:** Patch self-hosted and partner-hosted ServiceNow AI Platform instances immediately to Yokohama Patch 13 Hot Fix 5a or later, Zurich Patch 10 Hot Fix 4b / Patch 12 / Patch 12a / Patch 13 or later, Australia Patch 5 / 5a / 6 / 7 / 8 or later, or Brazil Patch 1 / 2 or later (KB3241765). Confirm hosted instances received ServiceNow's update and complete CISA BOD 26-04 Forensics Triage Requirements by December 25, 2026.
+- **[Grafana OSS and Grafana Enterprise](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-grafana-sql-expressions-142621) — Act now / Update:** Upgrade Grafana OSS or Enterprise to 13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16, or 12.4.18 immediately. If you cannot upgrade right away, disable the sqlExpressions feature toggle.
+- **[NPMplus](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-npmplus-avatar-cache-102738) — Act now / Update:** Upgrade NPMplus to 2026-07-23-r1 or later and rotate exposed JWT signing keys and DNS provider credentials if an affected version was internet-facing.
+- **[Lucee](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-lucee-admin-cfc-rce-157914) — Act now / Update:** Upgrade Lucee to 5.4.4.22 or 6.0.1.1 (or later) immediately, and restrict external access to the Lucee administrator endpoints.
+- **[Nextworld ScanWorkX (Cloud Inventory)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-nextworld-scanworkx-113805-113806) — Act now / Update:** Apply the vendor patch released by ScanWorkX in coordination with Rapid7's Dec 22 disclosure, and restrict network access to TCP port 20001 to trusted warehouse clients.
 - **[ESnet iperf3](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-iperf3-oob-write-148288) — Act soon / Update:** Upgrade iperf3 to version 3.22.2 or apply distribution security updates, and avoid leaving iperf3 servers exposed to untrusted networks.
 - **[doobidoo mcp-memory-service](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-mcp-memory-service-auth-157279) — Act soon / Update:** Upgrade mcp-memory-service to version 11.15.0 or later, keep HTTP/SSE listeners bound to loopback unless protected behind authenticated network controls, and configure MCP\_DCR\_REGISTRATION\_KEY when using OAuth.
 - **[Axigen Mail Server](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-axigen-prng-157298) — Act soon / Update:** Upgrade Axigen Mail Server to version 10.6.43 (10.6 branch) or 10.7.6 (10.7 branch) or later.
@@ -87,6 +91,12 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 12:56 PM PST.
 - **[axios (npm)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-axios) — Act soon / Update:** Upgrade axios to version 1.21.0 or later in JavaScript and Node.js projects.
 - **[pypdf (Python PDF library)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-pypdf) — Act soon / Update:** Upgrade pypdf to version 7.2.0 or later in Python applications that parse untrusted PDFs.
 - **[chrome-devtools-axi (npm)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-chrome-devtools-axi) — Act soon / Update:** Upgrade chrome-devtools-axi to version 0.1.27 or later and restart any running local bridge instances.
+- **[Hanko](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-hanko-oauth-account-takeover-157933) — Act soon / Update:** Upgrade Hanko to version 3.1.0 or later.
+- **[Proxmox VE (vncterm and spiceterm)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-proxmox-vncterm-spiceterm-157310-157311) — Act soon / Update:** Update Proxmox VE host packages to vncterm 1.9.3 or later and spiceterm 3.4.3 or later.
+- **[@fastify/jwt (npm)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-fastify-jwt-verify-bypass-157213) — Act soon / Update:** Upgrade @fastify/jwt to version 10.2.10 or later.
+- **[Vercel eve (self-hosted, npm)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-vercel-eve-workflow-rce) — Act soon / Update:** Upgrade self-hosted eve deployments to version 0.83.0 or later, restrict external access to /.well-known/workflow/v1/flow, and audit recent workflow runs for unexpected activity.
+- **[NixOS services.writefreely module](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-nixos-writefreely-static-admin-pw) — Act soon / Update:** Change the WriteFreely admin password immediately on existing NixOS deployments, update to the patched NixOS Unstable or 26.11 channel, and configure initialPasswordFile for new deployments.
+- **[Apache NimBLE](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-apache-nimble-le-audio-125428) — Act soon / Update:** Upgrade Apache NimBLE to version 1.11.0 or later in affected firmware builds.
 
 <!-- END GENERATED EDITION -->
 

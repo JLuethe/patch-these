@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-22T20:56:51Z",
+  "updated_at": "2026-12-22T22:32:29Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -96,6 +96,22 @@
         "axios",
         "pypdf",
         "chrome-devtools-axi"
+      ]
+    },
+    {
+      "at": "2026-12-22T22:32:29Z",
+      "summary": "Added 10 verified items from the 2 PM social scan: Grafana SQL Expressions RCE CVE-2026-142621 (Act now), NPMplus unauthenticated path traversal CVE-2026-102738 (Act now), Lucee Admin.cfc unauthenticated RCE CVE-2026-157914 (Act now), Nextworld ScanWorkX unauthenticated RCE/file-write CVE-2026-113805/113806/113807 with public PoCs (Act now), Hanko OAuth account takeover CVE-2026-157933, Proxmox VE vncterm/spiceterm CVE-2026-157310/157311, @fastify/jwt auth bypass CVE-2026-157213, self-hosted Vercel eve unauthenticated workflow RCE (AIKIDO-2026-77675), NixOS services.writefreely static default admin password, and Apache NimBLE LE Audio OOB access CVE-2026-125428.",
+      "item_ids": [
+        "grafana-sql-expressions-142621",
+        "npmplus-avatar-cache-102738",
+        "lucee-admin-cfc-rce-157914",
+        "nextworld-scanworkx-113805-113806",
+        "hanko-oauth-account-takeover-157933",
+        "proxmox-vncterm-spiceterm-157310-157311",
+        "fastify-jwt-verify-bypass-157213",
+        "vercel-eve-workflow-rce",
+        "nixos-writefreely-static-admin-pw",
+        "apache-nimble-le-audio-125428"
       ]
     }
   ],
@@ -4922,6 +4938,1084 @@
           "checked_at": "2026-12-22T20:54:00Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grafana-sql-expressions-142621",
+      "product": "Grafana OSS and Grafana Enterprise",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical RCE (CVSS 4.0 9.2) in Grafana SQL Expressions (enabled by default from 13.1.0); any Viewer or anonymous Viewer can trigger memory corruption and code execution as the Grafana server process.",
+      "cves": [
+        "CVE-2026-142621"
+      ],
+      "affected": "Grafana OSS and Enterprise 12.1.10, 12.2.8, 12.3.6, 12.4.2 through 12.4.17, 13.0.0 through 13.0.15, 13.1.x through 13.1.12, 13.2.x through 13.2.8, 13.3.x through 13.3.3, and 13.4.0 (SQL expressions enabled by default since 13.1.0; earlier branches affected when sqlExpressions feature toggle is enabled).",
+      "fixes": [
+        {
+          "component": "Grafana OSS / Enterprise",
+          "version": "13.4.1",
+          "platform": null,
+          "branch": "13.4.x",
+          "cves": [
+            "CVE-2026-142621"
+          ],
+          "source_ids": [
+            "grafana-rel-13-4-1"
+          ]
+        },
+        {
+          "component": "Grafana OSS / Enterprise",
+          "version": "13.3.4",
+          "platform": null,
+          "branch": "13.3.x",
+          "cves": [
+            "CVE-2026-142621"
+          ],
+          "source_ids": [
+            "grafana-rel-13-3-4"
+          ]
+        },
+        {
+          "component": "Grafana OSS / Enterprise",
+          "version": "13.2.9",
+          "platform": null,
+          "branch": "13.2.x",
+          "cves": [
+            "CVE-2026-142621"
+          ],
+          "source_ids": [
+            "grafana-rel-13-2-9"
+          ]
+        },
+        {
+          "component": "Grafana OSS / Enterprise",
+          "version": "13.1.13",
+          "platform": null,
+          "branch": "13.1.x",
+          "cves": [
+            "CVE-2026-142621"
+          ],
+          "source_ids": [
+            "grafana-rel-13-1-13"
+          ]
+        },
+        {
+          "component": "Grafana OSS / Enterprise",
+          "version": "13.0.16",
+          "platform": null,
+          "branch": "13.0.x",
+          "cves": [
+            "CVE-2026-142621"
+          ],
+          "source_ids": [
+            "grafana-rel-13-0-16"
+          ]
+        },
+        {
+          "component": "Grafana OSS / Enterprise",
+          "version": "12.4.18",
+          "platform": null,
+          "branch": "12.4.x",
+          "cves": [
+            "CVE-2026-142621"
+          ],
+          "source_ids": [
+            "grafana-rel-12-4-18"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-142621 (CVSS 4.0 9.2) is a race condition in Grafana's SQL Expressions feature that can corrupt server memory when processing a crafted grouped query with a recursive common table expression. Users with the Viewer role\u2014or unauthenticated visitors when anonymous Viewer access is enabled\u2014can crash the server or execute arbitrary code as the Grafana process.",
+      "action": "Upgrade Grafana OSS or Enterprise to 13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16, or 12.4.18 immediately. If you cannot upgrade right away, disable the sqlExpressions feature toggle.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-142621"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-142621",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142621",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-142621"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-142621",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-142621",
+          "label": "CVE-2026-142621 CNA record (Grafana)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "grafana-rel-13-4-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.4.1",
+          "label": "Grafana v13.4.1 release",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "grafana-rel-13-3-4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.3.4",
+          "label": "Grafana v13.3.4 release",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "grafana-rel-13-2-9",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.2.9",
+          "label": "Grafana v13.2.9 release",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "grafana-rel-13-1-13",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.1.13",
+          "label": "Grafana v13.1.13 release",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "grafana-rel-13-0-16",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.0.16",
+          "label": "Grafana v13.0.16 release",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "grafana-rel-12-4-18",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/grafana/grafana/releases/tag/v12.4.18",
+          "label": "Grafana v12.4.18 release",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-14pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npmplus-avatar-cache-102738",
+      "product": "NPMplus",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 10.0 unauthenticated path traversal in NPMplus's avatar cache exposes JWT signing keys, the user database, and DNS provider credentials; fixed in 2026-07-23-r1.",
+      "cves": [
+        "CVE-2026-102738"
+      ],
+      "affected": "NPMplus versions 2025-12-29-b1 up to (not including) 2026-07-23-r1.",
+      "fixes": [
+        {
+          "component": "NPMplus",
+          "version": "2026-07-23-r1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-102738"
+          ],
+          "source_ids": [
+            "ghsa-wj85-328x-ww6r"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-102738 (GHSA-wj85-328x-ww6r, CVSS 3.1 10.0) is caused by inconsistent trailing slashes in the nginx alias for NPMplus's local avatar cache. An unauthenticated remote attacker can read arbitrary files in the parent directory tree, including JWT signing keys, the user database, and DNS provider credentials.",
+      "action": "Upgrade NPMplus to 2026-07-23-r1 or later and rotate exposed JWT signing keys and DNS provider credentials if an affected version was internet-facing.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-wj85-328x-ww6r"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-102738",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-102738",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-wj85-328x-ww6r"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-wj85-328x-ww6r",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ZoeyVid/NPMplus/security/advisories/GHSA-wj85-328x-ww6r",
+          "label": "NPMplus Security Advisory GHSA-wj85-328x-ww6r (CVE-2026-102738)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-14pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lucee-admin-cfc-rce-157914",
+      "product": "Lucee",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated remote code execution (CVSS 3.1 9.8 / 4.0 9.3) in Lucee's Admin.cfc invoke() method lets remote attackers write and execute .cfm files under the web root.",
+      "cves": [
+        "CVE-2026-157914"
+      ],
+      "affected": "Lucee before 5.4.4.22 and Lucee 6.0 before 6.0.1.1.",
+      "fixes": [
+        {
+          "component": "Lucee",
+          "version": "5.4.4.22",
+          "platform": null,
+          "branch": "5.4.x",
+          "cves": [
+            "CVE-2026-157914"
+          ],
+          "source_ids": [
+            "cve-2026-157914"
+          ]
+        },
+        {
+          "component": "Lucee",
+          "version": "6.0.1.1",
+          "platform": null,
+          "branch": "6.0.x",
+          "cves": [
+            "CVE-2026-157914"
+          ],
+          "source_ids": [
+            "cve-2026-157914"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-157914 (CVSS 3.1 9.8 / 4.0 9.3) is a missing authentication check in Lucee's Admin.cfc invoke() method that allows unauthenticated remote attackers to reach the cfadmin schedule action before password verification, write arbitrary .cfm files under the web root, and execute code.",
+      "action": "Upgrade Lucee to 5.4.4.22 or 6.0.1.1 (or later) immediately, and restrict external access to the Lucee administrator endpoints.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157914"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157914",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157914",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-157914"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157914",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157914",
+          "label": "CVE-2026-157914 CNA record (Lucee)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "lucee-fix-commit",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/lucee/Lucee/commit/57dac7c08f9db024f5dd4be28be388b9db517a90",
+          "label": "Lucee fix commit 57dac7c0",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-14pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nextworld-scanworkx-113805-113806",
+      "product": "Nextworld ScanWorkX (Cloud Inventory)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated BinaryFormatter deserialization RCE (CVSS 4.0 9.3), arbitrary file write (CVSS 4.0 8.7), and directory listing on TCP port 20001 with public proof-of-concept code released by Rapid7.",
+      "cves": [
+        "CVE-2026-113805",
+        "CVE-2026-113806",
+        "CVE-2026-113807"
+      ],
+      "affected": "Nextworld ScanWorkX 7.13.0.1 on Windows.",
+      "fixes": [
+        {
+          "component": "Nextworld ScanWorkX",
+          "version": "Vendor-coordinated patch (Dec 2026)",
+          "platform": "Windows",
+          "branch": null,
+          "cves": [
+            "CVE-2026-113805",
+            "CVE-2026-113806",
+            "CVE-2026-113807"
+          ],
+          "source_ids": [
+            "rapid7-scanworkx-blog"
+          ]
+        }
+      ],
+      "summary": "Rapid7 disclosed three unauthenticated network vulnerabilities in Nextworld ScanWorkX 7.13.0.1 on Windows listening on port 20001: unsafe BinaryFormatter deserialization in GetLabelArchive leading to RCE as the service account (CVE-2026-113805, CVSS 4.0 9.3), arbitrary text file write in DropLabel (CVE-2026-113806, CVSS 4.0 8.7), and directory listing in GetIconFiles (CVE-2026-113807, CVSS 4.0 6.9).",
+      "action": "Apply the vendor patch released by ScanWorkX in coordination with Rapid7's Dec 22 disclosure, and restrict network access to TCP port 20001 to trusted warehouse clients.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "rapid7-scanworkx-blog"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-113805",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        },
+        {
+          "cve": "CVE-2026-113806",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        },
+        {
+          "cve": "CVE-2026-113807",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-113805",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-113805"
+          ]
+        },
+        {
+          "cve": "CVE-2026-113806",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-113806"
+          ]
+        },
+        {
+          "cve": "CVE-2026-113807",
+          "score": 6.9,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-113807"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rapid7-scanworkx-blog",
+          "kind": "researcher_report",
+          "url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx/",
+          "label": "Rapid7 disclosure for Cloud Inventory / ScanWorkX",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-113805",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-113805",
+          "label": "CVE-2026-113805 CNA record",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "cve-2026-113806",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-113806",
+          "label": "CVE-2026-113806 CNA record",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "cve-2026-113807",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-113807",
+          "label": "CVE-2026-113807 CNA record",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-14pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hanko-oauth-account-takeover-157933",
+      "product": "Hanko",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical account takeover (CVSS 4.0 9.3 / 3.1 9.1) in Hanko Flow API OAuth/OIDC account linking when an unverified third-party email matches a victim's account; fixed in 3.1.0.",
+      "cves": [
+        "CVE-2026-157933"
+      ],
+      "affected": "Hanko versions before 3.1.0.",
+      "fixes": [
+        {
+          "component": "Hanko",
+          "version": "3.1.0",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-157933"
+          ],
+          "source_ids": [
+            "hanko-rel-3-1-0"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-157933 (CVSS 4.0 9.3 / 3.1 9.1) in Hanko before 3.1.0 skips the email verification check inside LinkAccount() during Flow API OAuth/OIDC logins. An unauthenticated attacker can sign in through a configured identity provider with an unverified victim email address to link their identity and obtain a login token for the victim's account.",
+      "action": "Upgrade Hanko to version 3.1.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157933"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157933",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157933",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-157933"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157933",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157933",
+          "label": "CVE-2026-157933 CNA record (Hanko)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "hanko-rel-3-1-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/teamhanko/hanko/releases/tag/backend/v3.1.0",
+          "label": "Hanko backend v3.1.0 release",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-14pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proxmox-vncterm-spiceterm-157310-157311",
+      "product": "Proxmox VE (vncterm and spiceterm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two Critical (CVSS 3.1 9.1 / 4.0 8.5) out-of-bounds heap write flaws in Proxmox VE vncterm and spiceterm CSI escape sequence parsers allow guest or console users to corrupt host console process memory.",
+      "cves": [
+        "CVE-2026-157310",
+        "CVE-2026-157311"
+      ],
+      "affected": "Proxmox VE vncterm before 1.9.3 and spiceterm before 3.4.3.",
+      "fixes": [
+        {
+          "component": "vncterm",
+          "version": "1.9.3",
+          "platform": "Proxmox VE",
+          "branch": null,
+          "cves": [
+            "CVE-2026-157310"
+          ],
+          "source_ids": [
+            "cve-2026-157310"
+          ]
+        },
+        {
+          "component": "spiceterm",
+          "version": "3.4.3",
+          "platform": "Proxmox VE",
+          "branch": null,
+          "cves": [
+            "CVE-2026-157311"
+          ],
+          "source_ids": [
+            "cve-2026-157311"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-157310 (vncterm before 1.9.3) and CVE-2026-157311 (spiceterm before 3.4.3) are out-of-bounds heap write vulnerabilities (CVSS 3.1 9.1 / 4.0 8.5) in the CSI escape sequence parser. A guest or console user can emit crafted DCH or ICH escape sequences with unbounded parameters to corrupt heap memory in the host console proxy process.",
+      "action": "Update Proxmox VE host packages to vncterm 1.9.3 or later and spiceterm 3.4.3 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157310",
+          "cve-2026-157311"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157310",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157311",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157310",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-157310"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157311",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-157311"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157310",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157310",
+          "label": "CVE-2026-157310 CNA record (Proxmox vncterm)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-157311",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157311",
+          "label": "CVE-2026-157311 CNA record (Proxmox spiceterm)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-14pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fastify-jwt-verify-bypass-157213",
+      "product": "@fastify/jwt (npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Authentication bypass (CVSS 3.1 8.1) in @fastify/jwt before 10.2.10 causes callback-based fastify.jwt.verify() with a function key (common for JWKS/kid lookups) to accept forged, unsigned, or expired tokens.",
+      "cves": [
+        "CVE-2026-157213"
+      ],
+      "affected": "npm package @fastify/jwt versions before 10.2.10.",
+      "fixes": [
+        {
+          "component": "@fastify/jwt",
+          "version": "10.2.10",
+          "platform": null,
+          "branch": "10.x",
+          "cves": [
+            "CVE-2026-157213"
+          ],
+          "source_ids": [
+            "ghsa-c76c-2mq5-6g7m"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-157213 (GHSA-c76c-2mq5-6g7m, CVSS 3.1 8.1) affects @fastify/jwt before 10.2.10 when a dynamic verification key function (such as a JWKS or kid lookup) is used with the callback form of fastify.jwt.verify(). The plugin invokes the callback immediately with a null error and a pending Promise, accepting forged, unsigned, expired, or malformed JWTs.",
+      "action": "Upgrade @fastify/jwt to version 10.2.10 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-c76c-2mq5-6g7m"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157213",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157213",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-157213"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-c76c-2mq5-6g7m",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/fastify/fastify-jwt/security/advisories/GHSA-c76c-2mq5-6g7m",
+          "label": "@fastify/jwt Security Advisory GHSA-c76c-2mq5-6g7m (CVE-2026-157213)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-157213",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157213",
+          "label": "CVE-2026-157213 CNA record",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-14pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vercel-eve-workflow-rce",
+      "product": "Vercel eve (self-hosted, npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated forged workflow delivery in self-hosted Vercel eve 0.7.0\u20130.82.0 allows remote attackers to start arbitrary registered workflows and can reach RCE if an attacker-controlled file is on disk; fixed in 0.83.0.",
+      "cves": [],
+      "affected": "Self-hosted Vercel eve (npm) versions 0.7.0 through 0.82.0 running eve start with the default local Workflow world when /.well-known/workflow/v1/flow is network-reachable (Vercel-hosted deployments and eve dev are unaffected).",
+      "fixes": [
+        {
+          "component": "eve",
+          "version": "0.83.0",
+          "platform": null,
+          "branch": "0.x",
+          "cves": [],
+          "source_ids": [
+            "aikido-vercel-eve"
+          ]
+        }
+      ],
+      "summary": "Aikido Security (AIKIDO-2026-77675) reported that self-hosted Vercel eve servers from 0.7.0 through 0.82.0 accepted unauthenticated internal workflow messages at /.well-known/workflow/v1/flow. Remote attackers who can reach the endpoint can trigger any registered workflow with controlled input and achieve code execution in the main process if an attacker-controlled code file is present on disk.",
+      "action": "Upgrade self-hosted eve deployments to version 0.83.0 or later, restrict external access to /.well-known/workflow/v1/flow, and audit recent workflow runs for unexpected activity.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "aikido-vercel-eve"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "aikido-vercel-eve",
+          "kind": "researcher_report",
+          "url": "https://www.aikido.dev/blog/vercel-eve-rce-vulnerability",
+          "label": "Aikido Security disclosure on self-hosted Vercel eve (AIKIDO-2026-77675)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nixos-writefreely-static-admin-pw",
+      "product": "NixOS services.writefreely module",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "NixOS services.writefreely created the default admin account with a static, well-known password, allowing unauthorized admin login until manually changed.",
+      "cves": [],
+      "affected": "NixOS installations with services.writefreely.enable set without overriding services.writefreely.admin.initialPassword and without a manual password change.",
+      "fixes": [
+        {
+          "component": "NixOS services.writefreely",
+          "version": "NixOS Unstable (PR #606097) / NixOS 26.11 backport",
+          "platform": "NixOS",
+          "branch": "unstable / 26.11",
+          "cves": [],
+          "source_ids": [
+            "nixos-writefreely-adv"
+          ]
+        }
+      ],
+      "summary": "A Dec 22 NixOS Security Advisory warns that the services.writefreely module created the WriteFreely admin user with a static well-known default password. Anyone who knew the admin username could log in as administrator unless the operator changed the password manually.",
+      "action": "Change the WriteFreely admin password immediately on existing NixOS deployments, update to the patched NixOS Unstable or 26.11 channel, and configure initialPasswordFile for new deployments.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nixos-writefreely-adv"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nixos-writefreely-adv",
+          "kind": "vendor_advisory",
+          "url": "https://discourse.nixos.org/t/security-advisory-services-writefreely-creates-admin-user-with-static-password/81935",
+          "label": "NixOS Security Advisory for services.writefreely (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-nimble-le-audio-125428",
+      "product": "Apache NimBLE",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Out-of-bounds memory access (CVSS 3.1 9.1) in Apache NimBLE LE Audio broadcast sink and Broadcast Audio Scan Service (BASS) can cause memory corruption or function-pointer hijacking from nearby BLE devices; fixed in 1.11.0.",
+      "cves": [
+        "CVE-2026-125428"
+      ],
+      "affected": "Apache NimBLE through 1.10.0 with BLE_AUDIO_BROADCAST_SINK or BLE_SVC_AUDIO_BASS enabled.",
+      "fixes": [
+        {
+          "component": "Apache NimBLE",
+          "version": "1.11.0",
+          "platform": null,
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-125428"
+          ],
+          "source_ids": [
+            "cve-2026-125428"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-125428 (CVSS 3.1 9.1) affects Apache NimBLE through 1.10.0 in its LE Audio broadcast sink and Broadcast Audio Scan Service (BASS). A nearby unauthenticated broadcaster can trigger an out-of-bounds write via subgroup counts in BASE, and a paired peer can trigger an out-of-bounds function-pointer call or memory disclosure in BASS.",
+      "action": "Upgrade Apache NimBLE to version 1.11.0 or later in affected firmware builds.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-125428"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-125428",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-14pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-125428",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "cve-2026-125428"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-125428",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-125428",
+          "label": "CVE-2026-125428 CNA record (Apache NimBLE)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-14pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
