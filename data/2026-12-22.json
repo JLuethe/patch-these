@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-22T18:31:28Z",
+  "updated_at": "2026-12-22T20:25:54Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -68,6 +68,23 @@
         "pheditor-auth-bypass-102659",
         "pigallery2-oidc-157907",
         "apache-nimble-ble-125417"
+      ]
+    },
+    {
+      "at": "2026-12-22T20:25:54Z",
+      "summary": "Added 9 verified items and 2 early signals from the 12 PM social scan: Nu HTML Checker GHSA-h42g-x9f9-rgvr actively exploited against W3C (Act now), Forgejo Actions unpatched exploit mitigation (Act now), MongoDB Ops Manager CVE-2026-155101 unauthenticated Global Owner takeover (Act now), NVIDIA Dynamo CVE-2026-67467, pnpm v12 CVE-2026-145650, Apache CouchDB CVE-2026-147198, Amazon DJL CVE-2026-158040, BookStack CVE-2026-149109, Red Hat OpenStack meta-operator CVE-2026-156546, plus early signals for Deno 2.9.10 node:vm cachedData silent fix and Swoole unauthenticated arbitrary file deletion silent fix.",
+      "item_ids": [
+        "nu-html-checker-rce-ghsa-h42g",
+        "forgejo-actions-unpatched-dec2026",
+        "mongodb-ops-manager-155101",
+        "nvidia-dynamo-rce-67467",
+        "pnpm-global-virtual-store-145650",
+        "apache-couchdb-rce-147198",
+        "amazon-djl-bundled-classes-158040",
+        "bookstack-saml2-mitm-149109",
+        "redhat-openstack-operator-156546",
+        "deno-node-vm-cacheddata-2-9-10",
+        "swoole-unauth-file-delete-silent-fix"
       ]
     }
   ],
@@ -3571,6 +3588,763 @@
             "fixes",
             "priority_reason",
             "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nu-html-checker-rce-ghsa-h42g",
+      "product": "Nu HTML Checker (validator/validator, vnu-jar, Docker)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Actively exploited in the wild on December 19-20, 2026 against W3C's public HTML validator (GHSA-h42g-x9f9-rgvr, Critical). Unauthenticated remote code execution and arbitrary file read when run as a web service; fixed in 26.12.22.",
+      "cves": [],
+      "affected": "Nu HTML Checker (nu.validator:validator Maven artifact, vnu-jar npm package, vnu.war, and Docker image) versions before 26.12.22 when run as a web service.",
+      "fixes": [
+        {
+          "component": "Nu HTML Checker (nu.validator:validator / vnu-jar / Docker)",
+          "version": "26.12.22",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "ghsa-h42g-x9f9-rgvr"
+          ]
+        }
+      ],
+      "summary": "GHSA-h42g-x9f9-rgvr is a critical unauthenticated remote code execution and arbitrary file read vulnerability in the Nu HTML Checker web service (nu.validator.servlet.Main, vnu.war, vnu-jar, and Docker image). Request-supplied schema and preset parameters were fetched and compiled to XSLT and executed by bundled Saxon 9.1 with reflexive Java extension functions enabled. W3C confirmed the flaw was exploited on December 19-20, 2026 to compromise its HTML validator servers and move into internal systems.",
+      "action": "Upgrade Nu HTML Checker (nu.validator:validator, vnu-jar, vnu.war, or Docker image) to version 26.12.22 immediately. If you ran an exposed checker service prior to 26.12.22, audit logs and host credentials for signs of compromise.",
+      "gaps": "No CVE ID assigned yet; tracked as GHSA-h42g-x9f9-rgvr.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "w3c-incident-2026-12-21"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-h42g-x9f9-rgvr",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+          "label": "GitHub Security Advisory GHSA-h42g-x9f9-rgvr (validator/validator)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "w3c-incident-2026-12-21",
+          "kind": "vendor_advisory",
+          "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+          "label": "W3C Blog: Security incident of 19-20 December 2026",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgejo-actions-unpatched-dec2026",
+      "product": "Forgejo (Forgejo Actions)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unpatched vulnerability in Forgejo Actions actively exploited against the Forgejo organization on Codeberg on December 22, 2026. Both Forgejo and Codeberg advise public Forgejo instances to disable Forgejo Actions immediately until a fix is released.",
+      "cves": [],
+      "affected": "Forgejo instances with Forgejo Actions enabled (exploitation requires signing in).",
+      "fixes": [],
+      "summary": "Forgejo and Codeberg disclosed on December 22, 2026 that an unpatched vulnerability in Forgejo Actions was exploited against the Forgejo organization on Codeberg. Exploitation requires an authenticated account. No patched Forgejo release is available yet.",
+      "action": "Disable Forgejo Actions immediately on public or multi-user Forgejo instances by setting ENABLED=false under the [actions] section in app.ini and restarting Forgejo, then watch for an official security release.",
+      "gaps": "No CVE ID, technical root cause, or patched release is available yet.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "codeberg-mastodon-2026-12-22"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "forgejo-mastodon-2026-12-22",
+          "kind": "vendor_advisory",
+          "url": "https://floss.social/@forgejo/117831604053194879",
+          "label": "Forgejo (@forgejo@floss.social): Unpatched Forgejo Actions vulnerability mitigation",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "codeberg-mastodon-2026-12-22",
+          "kind": "vendor_advisory",
+          "url": "https://social.anoxinon.de/@Codeberg/117831508891479730",
+          "label": "Codeberg (@Codeberg@social.anoxinon.de): Forgejo Actions exploit statement",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-ops-manager-155101",
+      "product": "MongoDB Ops Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unauthenticated account takeover of any local user including Global Owner in MongoDB Ops Manager (CVE-2026-155101) when default self-registration is enabled, with no patched version named yet.",
+      "cves": [
+        "CVE-2026-155101"
+      ],
+      "affected": "MongoDB Ops Manager 8.0.0 through 8.0.29 and 9.0.0 through 9.0.3 where self-registration is enabled (the default).",
+      "fixes": [],
+      "summary": "CVE-2026-155101 is a Unicode case-handling mismatch in MongoDB Ops Manager's password reset flow that allows an unauthenticated attacker to set the password of any local user account, including the Global Owner, on installations where self-registration is enabled (the default configuration).",
+      "action": "Disable self-registration on MongoDB Ops Manager immediately, restrict network access to trusted management networks, audit local and Global Owner account activity, and monitor MongoDB (CLOUDP-483114) for a patched release.",
+      "gaps": "No fixed version is listed in the CVE record yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-155101"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155101",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155101"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-155101",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155101",
+          "label": "MITRE CVE-2026-155101 (MongoDB Ops Manager)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mongodb-cloudp-483114",
+          "kind": "vendor_advisory",
+          "url": "https://jira.mongodb.org/browse/CLOUDP-483114",
+          "label": "MongoDB JIRA CLOUDP-483114",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nvidia-dynamo-rce-67467",
+      "product": "NVIDIA Dynamo for Linux",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated network deserialization RCE in NVIDIA Dynamo for Linux (CVE-2026-67467) affecting versions through 1.5.9; fixed in 1.6.0.",
+      "cves": [
+        "CVE-2026-67467"
+      ],
+      "affected": "NVIDIA Dynamo for Linux versions through 1.5.9.",
+      "fixes": [
+        {
+          "component": "NVIDIA Dynamo for Linux",
+          "version": "1.6.0",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [
+            "CVE-2026-67467"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-67467"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-67467 is an untrusted deserialization vulnerability in NVIDIA Dynamo for Linux that allows an unauthenticated network attacker to trigger remote code execution, data tampering, denial of service, or information disclosure.",
+      "action": "Upgrade NVIDIA Dynamo for Linux to version 1.6.0 or later and restrict network exposure of Dynamo endpoints.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-67467"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-67467",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-67467"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-67467",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-67467",
+          "label": "MITRE CVE-2026-67467 (NVIDIA Dynamo for Linux)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "nvidia-bulletin-5916",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/NVIDIA/product-security/tree/main/2026/5916",
+          "label": "NVIDIA Product Security Advisory 2026/5916",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pnpm-global-virtual-store-145650",
+      "product": "pnpm (v12)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Path traversal in pnpm v12 Global Virtual Store (CVE-2026-145650) lets a malicious dependency write files outside the store during install; fixed in pnpm 12.10.0.",
+      "cves": [
+        "CVE-2026-145650"
+      ],
+      "affected": "pnpm 12.0.0 through 12.9.x when enable-global-virtual-store is enabled.",
+      "fixes": [
+        {
+          "component": "pnpm",
+          "version": "12.10.0",
+          "platform": null,
+          "branch": "12.x",
+          "cves": [
+            "CVE-2026-145650"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-145650"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-145650 (GHSA-jg5c-8mvg-5wph) is a path traversal flaw in pnpm 12.0.0 before 12.10.0 when enable-global-virtual-store is enabled, allowing a malicious dependency manifest version string to write files outside the virtual store.",
+      "action": "Upgrade pnpm to version 12.10.0 or later on developer workstations and CI/CD runners.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-145650"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145650",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-145650"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-145650",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145650",
+          "label": "MITRE CVE-2026-145650 (pnpm)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-jg5c-8mvg-5wph",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pnpm/pnpm/security/advisories/GHSA-jg5c-8mvg-5wph",
+          "label": "pnpm Advisory GHSA-jg5c-8mvg-5wph",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-couchdb-rce-147198",
+      "product": "Apache CouchDB",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Authenticated configuration denylist bypass in Apache CouchDB (CVE-2026-147198) allows a server admin to execute arbitrary OS commands as the CouchDB user; fixed in 3.5.4.",
+      "cves": [
+        "CVE-2026-147198"
+      ],
+      "affected": "Apache CouchDB 3.5.3 and earlier on all platforms.",
+      "fixes": [
+        {
+          "component": "Apache CouchDB",
+          "version": "3.5.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-147198"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-147198"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-147198 is an improper input validation flaw in Apache CouchDB's HTTP layer (3.5.3 and earlier) that lets an authenticated server administrator bypass the configuration denylist via log file settings and run arbitrary OS commands as the CouchDB user.",
+      "action": "Upgrade Apache CouchDB to version 3.5.4 or later and restrict admin interface access.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-147198"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-147198",
+          "score": 6.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-147198"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-147198",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-147198",
+          "label": "MITRE CVE-2026-147198 (Apache CouchDB)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "apache-couchdb-list-147198",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread/lplpx8w9nrjw5hsn4bqk349qt584xxv4",
+          "label": "Apache CouchDB Advisory Mailing List",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amazon-djl-bundled-classes-158040",
+      "product": "Amazon Deep Java Library (DJL)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Arbitrary code execution in Amazon Deep Java Library (CVE-2026-158040) when loading model packages containing bundled precompiled Java classes or JARs; fixed in 0.39.0.",
+      "cves": [
+        "CVE-2026-158040"
+      ],
+      "affected": "Amazon Deep Java Library (DJL) versions 0.7.0 through 0.38.0.",
+      "fixes": [
+        {
+          "component": "Amazon Deep Java Library (DJL)",
+          "version": "0.39.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-158040"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158040"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158040 (GHSA-22vv-96cp-pw5j, AWS-2026-238) allows arbitrary code execution in the process loading a model in Amazon Deep Java Library 0.7.0 before 0.39.0 if the model package bundles precompiled Java classes or JAR files.",
+      "action": "Upgrade Amazon Deep Java Library (DJL) to version 0.39.0 or later and load model packages only from trusted sources.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158040"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158040",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158040"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158040",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158040",
+          "label": "MITRE CVE-2026-158040 (Amazon DJL)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "aws-bulletin-2026-238",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/",
+          "label": "AWS Security Bulletin 2026-238-aws",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bookstack-saml2-mitm-149109",
+      "product": "BookStack",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Improper TLS certificate validation in BookStack SAML2 IdP metadata autoloading (CVE-2026-149109) allows MitM attackers to inject a signing certificate and impersonate users; fixed in 26.12.1.",
+      "cves": [
+        "CVE-2026-149109"
+      ],
+      "affected": "BookStack 0.28.0 before 26.12.1 using SAML2 metadata autoloading.",
+      "fixes": [
+        {
+          "component": "BookStack",
+          "version": "26.12.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-149109"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-149109"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-149109 is an improper certificate validation flaw in BookStack 0.28.0 before 26.12.1 where Saml2Service::getToolkit() fetches SAML2 IdP metadata without verifying TLS peer certificates, enabling a man-in-the-middle attacker to inject a rogue X.509 signing certificate.",
+      "action": "Upgrade BookStack to version 26.12.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-149109"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149109",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-149109"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-149109",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149109",
+          "label": "MITRE CVE-2026-149109 (BookStack)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bookstack-v26-12-1",
+          "kind": "vendor_advisory",
+          "url": "https://www.bookstackapp.com/blog/bookstack-release-v26-12-1/",
+          "label": "BookStack Release v26.12.1",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-openstack-operator-156546",
+      "product": "Red Hat OpenStack Platform 18.0 (openstack-operator)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical privilege escalation in Red Hat OpenStack Platform 18.0 meta-operator (CVE-2026-156546, RHSB-2026-022) via cross-namespace CR reconciliation and OLMv0 RBAC role aggregation.",
+      "cves": [
+        "CVE-2026-156546"
+      ],
+      "affected": "Red Hat OpenStack Platform 18.0 (openstack-rhel9-operator / OpenStack meta-operator).",
+      "fixes": [
+        {
+          "component": "Red Hat OpenStack Platform 18.0 openstack-operator",
+          "version": "See Red Hat RHSB-2026-022 errata",
+          "platform": "RHEL 9 / OpenShift",
+          "branch": "18.0",
+          "cves": [
+            "CVE-2026-156546"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-156546"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156546 affects the Red Hat OpenStack meta-operator, which reconciles its namespaced OpenStack custom resource from any namespace on the cluster by resource name alone without validating the namespace, leading to critical privilege escalation (RHSB-2026-022).",
+      "action": "Apply the Red Hat OpenStack Platform 18.0 updates referenced in RHSB-2026-022 and restrict who can create OpenStack custom resources across cluster namespaces.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-156546"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156546",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156546"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-156546",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156546",
+          "label": "MITRE CVE-2026-156546 (Red Hat OpenStack meta-operator)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "redhat-cve-2026-156546",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-156546",
+          "label": "Red Hat Security Page: CVE-2026-156546",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deno-node-vm-cacheddata-2-9-10",
+      "product": "Deno",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Deno 2.9.10 shipped a silent fix (#37410) ignoring user-supplied cachedData in node:vm; Revere Intelligence flagged it as a potential sandbox escape via crafted cachedData with no security advisory published yet.",
+      "cves": [],
+      "affected": "Deno versions before 2.9.10 running untrusted or restricted code with node:vm.",
+      "fixes": [],
+      "summary": "Not yet verified as a formal CVE. Deno 2.9.10 (released December 22, 2026) includes commit #37410 ('fix(ext/node): ignore user-supplied cachedData in node:vm'). Revere Intelligence flagged the fix as addressing a possible memory corruption and permission sandbox escape via crafted cachedData, with no formal Deno security advisory yet.",
+      "action": "Upgrade Deno to version 2.9.10 or later, especially on deployments executing untrusted code or using node:vm.",
+      "gaps": "No formal Deno security advisory or CVE ID has been published yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/revereintel/status/2135456649523634630",
+        "original_published_at": "2026-12-22T19:25:14Z",
+        "first_seen_at": "2026-12-22T20:24:49Z",
+        "detected_via": "x:privilege"
+      },
+      "sources": [
+        {
+          "id": "deno-v2-9-10-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/denoland/deno/releases/tag/v2.9.10",
+          "label": "Deno v2.9.10 Release Notes (#37410)",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "x-revereintel-deno-2-9-10",
+          "kind": "social_report",
+          "url": "https://x.com/revereintel/status/2135456649523634630",
+          "label": "@revereintel on X: Deno 2.9.10 node:vm cachedData sandbox escape notice",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "discovery",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swoole-unauth-file-delete-silent-fix",
+      "product": "Swoole (PHP extension, including Laravel Octane)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Researcher disclosed on December 22 an unauthenticated arbitrary file deletion vulnerability in Swoole (potentially escalatable to RCE in some setups) that was silently patched on November 7 in 6.3.2, 6.2.7, and 6.1.14 without a CVE or security advisory.",
+      "cves": [],
+      "affected": "Swoole versions prior to 6.3.2, 6.2.7, and 6.1.14 (including Laravel Octane deployments).",
+      "fixes": [],
+      "summary": "Not yet verified by a vendor advisory. A security researcher (@kikomanasijev) disclosed on December 22, 2026 that Swoole contained an unauthenticated arbitrary file deletion vulnerability reachable via a POST request to any route (escalatable to RCE in some configurations) that was silently patched on November 7 in versions 6.3.2, 6.2.7, and 6.1.14 without a CVE or public security advisory.",
+      "action": "Upgrade Swoole (including Laravel Octane deployments) to 6.3.2, 6.2.7, or 6.1.14 or later, since composer audit will not flag this unannounced fix.",
+      "gaps": "No CVE ID or official Swoole security advisory has been published.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/kikomanasijev/status/2135467895673303079",
+        "original_published_at": "2026-12-22T20:09:56Z",
+        "first_seen_at": "2026-12-22T20:24:49Z",
+        "detected_via": "x:early_disclosure"
+      },
+      "sources": [
+        {
+          "id": "x-kikomanasijev-swoole",
+          "kind": "social_report",
+          "url": "https://x.com/kikomanasijev/status/2135467895673303079",
+          "label": "@kikomanasijev on X: Swoole silent arbitrary file deletion fix disclosure",
+          "checked_at": "2026-12-22T20:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "discovery",
+            "priority_reason"
           ]
         }
       ]
