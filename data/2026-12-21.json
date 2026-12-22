@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-21",
   "coverage_end": "2026-12-21",
   "published_at": "2026-12-21T08:28:21Z",
-  "updated_at": "2026-12-22T02:28:19Z",
+  "updated_at": "2026-12-22T04:28:14Z",
   "corrections": [
     {
       "at": "2026-12-21T08:28:21Z",
@@ -163,6 +163,24 @@
         "trendnet-tv-ip751wic-156589",
         "dlink-dir-868l-156590",
         "yealink-meetingbar-a40-ctp25-156447",
+        "totolink-a3700r-156584"
+      ]
+    },
+    {
+      "at": "2026-12-22T04:28:14Z",
+      "summary": "8 PM social scan: added 1 verified Act now item (Six Apart Movable Type CVE-2026-144980 actively exploited + CVE-2026-139968 RCE), 10 verified Act soon items (Google Messages Android zero-click RCS RCE, Redis Commander CVE-2026-157031, ZONE Wallet App CVE-2026-157037/157039, phpseclib Dec 2026 advisories incl. GHSA-h5jj-mmf9-4f37/GHSA-r4vx-8c4x-f5m8, LiteLLM GHSA-6g5v-v6mm-qqfv/GHSA-pr9m-xfj5-j534, OpenSign CVE-2026-157032/157033, MailEnable CVE-2026-157034, Convex Auth GHSA-v5f6-vr9p-5pr6, D-Link DCS-1100/DCS-1130L CVE-2026-156591, TOTOLINK X6000R CVE-2026-156603), and expanded TOTOLINK A3700R with CVE-2026-156605 and CVE-2026-156586.",
+      "item_ids": [
+        "movable-type-144980-139968",
+        "google-messages-rcs-zero-click-rce",
+        "redis-commander-157031",
+        "zone-wallet-157037-157039",
+        "phpseclib-dec2026-advisories",
+        "litellm-ghsa-6g5v-pr9m",
+        "opensign-157032-157033",
+        "mailenable-157034",
+        "convex-auth-ghsa-v5f6",
+        "dlink-dcs-1100-1130l-156591",
+        "totolink-x6000r-156603",
         "totolink-a3700r-156584"
       ]
     }
@@ -7094,15 +7112,17 @@
       "priority": "act_soon",
       "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Three critical remote flaws in TOTOLINK A3700R firmware 9.1.2u.6322_20220609 — CVE-2026-156584 (CVSS 9.9 OOB write in cstecgi.cgi), CVE-2026-156581 (CVSS 9.9 stack overflow in infostat.cgi), and CVE-2026-156583 (CVSS 9.1 OS command injection in cstecgi.cgi setStaticDhcpRules) — all with public exploits and no vendor patch.",
+      "priority_reason": "Five critical remote flaws in TOTOLINK A3700R firmware 9.1.2u.6322_20220609 — including newly disclosed CVE-2026-156605 (CVSS 10.0 cstecgi.cgi backdoor) and CVE-2026-156586 (CVSS 9.9 setWiFiScheduleCfg stack overflow) alongside CVE-2026-156584, CVE-2026-156581, and CVE-2026-156583 — with no vendor patch.",
       "cves": [
         "CVE-2026-156584",
         "CVE-2026-156581",
-        "CVE-2026-156583"
+        "CVE-2026-156583",
+        "CVE-2026-156605",
+        "CVE-2026-156586"
       ],
       "affected": "TOTOLINK A3700R firmware 9.1.2u.6322_20220609.",
       "fixes": [],
-      "summary": "Three critical remote vulnerabilities were published December 21, 2026 for TOTOLINK A3700R firmware 9.1.2u.6322_20220609: CVE-2026-156584 (CVSS 9.9 out-of-bounds write in /www/cgi-bin/cstecgi.cgi mac_del_split), CVE-2026-156581 (CVSS 9.9 stack-based buffer overflow in infostat.cgi main), and CVE-2026-156583 (CVSS 9.1 OS command injection in /www/cgi-bin/cstecgi.cgi setStaticDhcpRules). Public exploits are disclosed for all three and no vendor patch is available.",
+      "summary": "Five critical remote vulnerabilities affect TOTOLINK A3700R firmware 9.1.2u.6322_20220609: CVE-2026-156605 (CVSS 10.0 backdoor in /cgi-bin/cstecgi.cgi), CVE-2026-156586 (CVSS 9.9 stack-based buffer overflow in cstecgi.cgi setWiFiScheduleCfg), CVE-2026-156584 (CVSS 9.9 out-of-bounds write in cstecgi.cgi mac_del_split), CVE-2026-156581 (CVSS 9.9 stack-based buffer overflow in infostat.cgi main), and CVE-2026-156583 (CVSS 9.1 OS command injection in cstecgi.cgi setStaticDhcpRules). No vendor patch is available.",
       "action": "Disable WAN/remote management access to TOTOLINK A3700R immediately, isolate the admin interface to trusted LAN hosts, or replace unsupported hardware.",
       "steps": [
         "Disable WAN/remote web administration on TOTOLINK A3700R routers.",
@@ -7149,6 +7169,30 @@
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156583",
           "label": "CVE-2026-156583: TOTOLINK A3700R cstecgi.cgi setStaticDhcpRules OS command injection",
           "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-156605",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156605",
+          "label": "CVE.org: CVE-2026-156605 (TOTOLINK A3700R cstecgi.cgi backdoor)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-156586",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156586",
+          "label": "CVE.org: CVE-2026-156586 (TOTOLINK A3700R setWiFiScheduleCfg stack overflow)",
+          "checked_at": "2026-12-22T04:28:14Z",
           "supports": [
             "summary",
             "affected",
@@ -7940,6 +7984,849 @@
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-156590",
           "label": "CVE-2026-156590: D-Link DIR-868L IPV4.DSLITE.php OS command injection",
           "checked_at": "2026-12-22T02:28:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "movable-type-144980-139968",
+      "product": "Six Apart Movable Type",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Six Apart confirmed active exploitation in the wild of CVE-2026-144980 (Data API information disclosure) and simultaneously patched a listing-framework remote code execution flaw (CVE-2026-139968) affecting all versions since Movable Type 5.1, including EOL releases.",
+      "cves": [
+        "CVE-2026-144980",
+        "CVE-2026-139968",
+        "CVE-2026-154040",
+        "CVE-2026-150519"
+      ],
+      "affected": "Movable Type 5.1 and later (including EOL versions) prior to 9.3.3, 9.0.13, and 8.8.9; Movable Type Premium prior to 9.3.3, 9.0.13, and 2.21.",
+      "fixes": [
+        {
+          "component": "Movable Type",
+          "version": "9.3.3",
+          "platform": "all",
+          "branch": "9.3.x",
+          "cves": [
+            "CVE-2026-144980",
+            "CVE-2026-139968",
+            "CVE-2026-154040",
+            "CVE-2026-150519"
+          ],
+          "source_ids": [
+            "sixapart-mt-2026-12-22"
+          ]
+        },
+        {
+          "component": "Movable Type",
+          "version": "9.0.13",
+          "platform": "all",
+          "branch": "9.0.x",
+          "cves": [
+            "CVE-2026-144980",
+            "CVE-2026-139968",
+            "CVE-2026-154040",
+            "CVE-2026-150519"
+          ],
+          "source_ids": [
+            "sixapart-mt-2026-12-22"
+          ]
+        },
+        {
+          "component": "Movable Type",
+          "version": "8.8.9",
+          "platform": "all",
+          "branch": "8.8.x",
+          "cves": [
+            "CVE-2026-144980",
+            "CVE-2026-139968",
+            "CVE-2026-154040",
+            "CVE-2026-150519"
+          ],
+          "source_ids": [
+            "sixapart-mt-2026-12-22"
+          ]
+        },
+        {
+          "component": "Movable Type Premium",
+          "version": "9.3.3",
+          "platform": "all",
+          "branch": "9.3.x",
+          "cves": [
+            "CVE-2026-144980",
+            "CVE-2026-139968",
+            "CVE-2026-154040",
+            "CVE-2026-150519"
+          ],
+          "source_ids": [
+            "sixapart-mt-2026-12-22"
+          ]
+        },
+        {
+          "component": "Movable Type Premium",
+          "version": "9.0.13",
+          "platform": "all",
+          "branch": "9.0.x",
+          "cves": [
+            "CVE-2026-144980",
+            "CVE-2026-139968",
+            "CVE-2026-154040",
+            "CVE-2026-150519"
+          ],
+          "source_ids": [
+            "sixapart-mt-2026-12-22"
+          ]
+        },
+        {
+          "component": "Movable Type Premium",
+          "version": "2.21",
+          "platform": "all",
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-144980",
+            "CVE-2026-139968",
+            "CVE-2026-154040",
+            "CVE-2026-150519"
+          ],
+          "source_ids": [
+            "sixapart-mt-2026-12-22"
+          ]
+        }
+      ],
+      "summary": "Six Apart released urgent security updates on December 22, 2026 (JST) for Movable Type and Movable Type Premium addressing four vulnerabilities: CVE-2026-144980 (Data API list-endpoint information disclosure, with active attacks already observed by Six Apart), CVE-2026-139968 (remote code execution in the listing framework), CVE-2026-154040 (SQL injection in content-field listing), and CVE-2026-150519 (arbitrary string injection in password-reset emails). All versions from 5.1 onward, including EOL branches, are affected.",
+      "action": "Upgrade immediately to Movable Type 9.3.3, 9.0.13, or 8.8.9 (or Movable Type Premium 9.3.3, 9.0.13, or 2.21), restrict access to mt-data-api.cgi if patching is delayed, and check web access logs for suspicious requests to mt-data-api.cgi.",
+      "steps": [
+        "Upgrade Movable Type to 9.3.3, 9.0.13, or 8.8.9 (or Movable Type Premium to 9.3.3, 9.0.13, or 2.21).",
+        "Inspect server access logs for suspicious requests targeting mt-data-api.cgi.",
+        "If running an EOL version or unable to patch immediately, restrict or disable access to mt-data-api.cgi."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "sixapart-mt-2026-12-22"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "sixapart-mt-2026-12-22",
+          "kind": "vendor_advisory",
+          "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+          "label": "Six Apart: Movable Type 9.3.3 / 9.0.13 / 8.8.9 and Movable Type Premium security updates",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google-messages-rcs-zero-click-rce",
+      "product": "Google Messages (Android)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Public technical disclosure on December 21, 2026 detailed a zero-click native remote code execution chain in Google Messages triggered by an incoming RCS attachment before the user opens the message; Google has patched the entry point and internal chain in updated app releases.",
+      "cves": [],
+      "affected": "Older unpatched Google Messages Android builds with RCS enabled prior to Google's recent Play Store fixes.",
+      "fixes": [
+        {
+          "component": "Google Messages",
+          "version": "latest Play Store release",
+          "platform": "Android",
+          "branch": "current",
+          "cves": [],
+          "source_ids": [
+            "towerofhanoi-google-messages-rcs"
+          ]
+        }
+      ],
+      "summary": "Security researcher Gabriele Digregorio (Tower of Hanoi) published a technical writeup on December 21, 2026 detailing a zero-click remote code execution chain in Google Messages on Android. An RCS attachment filename path traversal allowed placing attacker-controlled files outside the attachment directory and chaining internal classification and heap corruption flaws into native code execution inside the Messages process without user interaction. Google patched the entry point and hardened internal handling in recent releases.",
+      "action": "Update Google Messages on Android to the latest version available in the Google Play Store.",
+      "steps": [
+        "Open the Google Play Store on your Android device, search for Google Messages, and install any pending update.",
+        "Ensure automatic app updates are enabled in Google Play."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "towerofhanoi-google-messages-rcs"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "towerofhanoi-google-messages-rcs",
+          "kind": "researcher_report",
+          "url": "https://towerofhanoi.it/writeups/google-messages-rcs-rce/",
+          "label": "Tower of Hanoi: From RCS Path Traversal to Zero-Click RCE in Google Messages",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redis-commander-157031",
+      "product": "Redis Commander",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-157031 (CVSS 9.8) completely disables authentication in Redis Commander 0.7.0 through 1.0.1 when SSO JWT sign-in is enabled without static HTTP Basic Auth credentials.",
+      "cves": [
+        "CVE-2026-157031"
+      ],
+      "affected": "redis-commander 0.7.0 through 1.0.1.",
+      "fixes": [
+        {
+          "component": "redis-commander",
+          "version": "1.0.2",
+          "platform": "all",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-157031"
+          ],
+          "source_ids": [
+            "cve-2026-157031",
+            "ghsa-ffqj-cp2f-gx9w"
+          ]
+        }
+      ],
+      "summary": "Redis Commander 0.7.0 before 1.0.2 contains a critical missing authentication vulnerability (CVE-2026-157031, GHSA-ffqj-cp2f-gx9w, CVSS 9.8) in createApp() that disables authentication when only SSO JWT sign-in is configured without static HTTP Basic credentials, allowing unauthenticated attackers to call API routes directly and read or modify Redis data.",
+      "action": "Upgrade redis-commander to 1.0.2 or later immediately, and ensure the instance is not exposed to untrusted networks.",
+      "steps": [
+        "Upgrade redis-commander to version 1.0.2 or later.",
+        "Restrict network access to Redis Commander to trusted administrative networks."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157031"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157031",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157031",
+          "label": "CVE.org: CVE-2026-157031 (Redis Commander missing authentication)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-ffqj-cp2f-gx9w",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w",
+          "label": "GitHub Advisory GHSA-ffqj-cp2f-gx9w (joeferner/redis-commander)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zone-wallet-157037-157039",
+      "product": "ZONE Wallet App",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two CVSS 9.8 unauthenticated account takeover flaws (CVE-2026-157037 and CVE-2026-157039) among five vulnerabilities disclosed by TWCERT/CC allow remote attackers to forge credentials, replace biometric data, and take over ZONE Wallet accounts.",
+      "cves": [
+        "CVE-2026-157037",
+        "CVE-2026-157039",
+        "CVE-2026-157035",
+        "CVE-2026-157036",
+        "CVE-2026-157038"
+      ],
+      "affected": "ZONE Wallet App versions 5.19.0 and earlier.",
+      "fixes": [
+        {
+          "component": "ZONE Wallet App",
+          "version": "6.4.0",
+          "platform": "mobile",
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-157037",
+            "CVE-2026-157039",
+            "CVE-2026-157035",
+            "CVE-2026-157036",
+            "CVE-2026-157038"
+          ],
+          "source_ids": [
+            "twcert-tvn-202612013"
+          ]
+        }
+      ],
+      "summary": "TWCERT/CC (TVN-202612013) disclosed five vulnerabilities in the ZONE Wallet App (<= 5.19.0), led by two CVSS 9.8 unauthenticated account takeover flaws: CVE-2026-157037 (missing authorization allowing forged credentials to alter account binding) and CVE-2026-157039 (weak credentials allowing attackers to replace a victim's biometric verification data and obtain a valid access token). TWCERT/CC advises updating to version 6.4.0 or later.",
+      "action": "Update ZONE Wallet App to version 6.4.0 or later immediately and review account binding and login activity.",
+      "steps": [
+        "Update ZONE Wallet App to version 6.4.0 or later from the official app store.",
+        "Review recent account activity and linked devices/bindings for unauthorized changes."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "twcert-tvn-202612013"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "twcert-tvn-202612013",
+          "kind": "government_alert",
+          "url": "https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html",
+          "label": "TWCERT/CC TVN-202612013: ZONE Wallet App - 5 Vulnerabilities",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-157037",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157037",
+          "label": "CVE.org: CVE-2026-157037 (ZONE Wallet App missing authorization)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cve-2026-157039",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157039",
+          "label": "CVE.org: CVE-2026-157039 (ZONE Wallet App biometric credential bypass)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phpseclib-dec2026-advisories",
+      "product": "phpseclib",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Sixteen security advisories published December 21, 2026 for phpseclib include a Critical X.509 trust bypass (GHSA-h5jj-mmf9-4f37, CVSS 9.1) and a High SFTP client-side code execution flaw (GHSA-r4vx-8c4x-f5m8, CVSS 8.1) across branches 1.0 through 4.0.",
+      "cves": [],
+      "affected": "phpseclib/phpseclib <= 1.0.32, <= 2.0.57, <= 3.0.59, and <= 4.0.4.",
+      "fixes": [
+        {
+          "component": "phpseclib/phpseclib",
+          "version": "1.0.33",
+          "platform": "PHP",
+          "branch": "1.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-r4vx-8c4x-f5m8"
+          ]
+        },
+        {
+          "component": "phpseclib/phpseclib",
+          "version": "2.0.58",
+          "platform": "PHP",
+          "branch": "2.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-r4vx-8c4x-f5m8"
+          ]
+        },
+        {
+          "component": "phpseclib/phpseclib",
+          "version": "3.0.60",
+          "platform": "PHP",
+          "branch": "3.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-h5jj-mmf9-4f37",
+            "ghsa-r4vx-8c4x-f5m8"
+          ]
+        },
+        {
+          "component": "phpseclib/phpseclib",
+          "version": "4.0.5",
+          "platform": "PHP",
+          "branch": "4.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-r4vx-8c4x-f5m8"
+          ]
+        }
+      ],
+      "summary": "phpseclib published 16 GitHub security advisories on December 21, 2026 across all four major branches. Highlights include Critical GHSA-h5jj-mmf9-4f37 (CVSS 9.1, 3.0.0–3.0.59: certificates fetched via X.509 AIA caIssuers are added to the trusted CA set without CA or validity checks) and High GHSA-r4vx-8c4x-f5m8 (CVSS 8.1, 1.0–4.0: SFTP::get() can invoke a PHP function matching a server-chosen filename string), plus four High SSH-agent and cryptographic DoS flaws.",
+      "action": "Upgrade phpseclib/phpseclib via Composer to 1.0.33, 2.0.58, 3.0.60, or 4.0.5.",
+      "steps": [
+        "Run composer update phpseclib/phpseclib to install 1.0.33, 2.0.58, 3.0.60, or 4.0.5.",
+        "Redeploy PHP applications that validate X.509 certificates or use SFTP/SSH2 via phpseclib."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-h5jj-mmf9-4f37"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-h5jj-mmf9-4f37",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/phpseclib/phpseclib/security/advisories/GHSA-h5jj-mmf9-4f37",
+          "label": "phpseclib GHSA-h5jj-mmf9-4f37: X.509 AIA caIssuers trust bypass",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-r4vx-8c4x-f5m8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/phpseclib/phpseclib/security/advisories/GHSA-r4vx-8c4x-f5m8",
+          "label": "phpseclib GHSA-r4vx-8c4x-f5m8: SFTP::get() callable execution",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "litellm-ghsa-6g5v-pr9m",
+      "product": "LiteLLM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Five newly disclosed LiteLLM advisories include two Critical flaws — GHSA-6g5v-v6mm-qqfv (CVSS 9.9, virtual-key proxy credential theft) and GHSA-pr9m-xfj5-j534 (CVSS 9.8, unauthenticated proxy_admin takeover) — with patched releases available.",
+      "cves": [],
+      "affected": "litellm < 1.108.33, 1.109.0–1.112.8, 1.113.0–1.113.6, and 1.114.0.",
+      "fixes": [
+        {
+          "component": "litellm",
+          "version": "1.108.33",
+          "platform": "Python",
+          "branch": "1.108.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-6g5v-v6mm-qqfv",
+            "ghsa-pr9m-xfj5-j534"
+          ]
+        },
+        {
+          "component": "litellm",
+          "version": "1.112.9",
+          "platform": "Python",
+          "branch": "1.112.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-6g5v-v6mm-qqfv",
+            "ghsa-pr9m-xfj5-j534"
+          ]
+        },
+        {
+          "component": "litellm",
+          "version": "1.113.7",
+          "platform": "Python",
+          "branch": "1.113.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-6g5v-v6mm-qqfv",
+            "ghsa-pr9m-xfj5-j534"
+          ]
+        },
+        {
+          "component": "litellm",
+          "version": "1.114.1",
+          "platform": "Python",
+          "branch": "1.114.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-6g5v-v6mm-qqfv",
+            "ghsa-pr9m-xfj5-j534"
+          ]
+        }
+      ],
+      "summary": "LiteLLM disclosed five security advisories on December 18, 2026 (no CVEs assigned yet), led by Critical GHSA-6g5v-v6mm-qqfv (CVSS 9.9, where a mixed-case form Content-Type header lets any virtual key bypass request body checks and read proxy provider credentials) and Critical GHSA-pr9m-xfj5-j534 (CVSS 9.8, unauthenticated proxy_admin takeover via failed-authentication spend-log handling), alongside three High-severity flaws (GHSA-w3rf-r5cc-8jcg, GHSA-9wxp-g93x-vmcv, GHSA-p8hg-wgxh-3m7x).",
+      "action": "Upgrade LiteLLM immediately to 1.108.33, 1.112.9, 1.113.7, or 1.114.1 and rotate exposed provider API keys if untrusted users held virtual keys.",
+      "steps": [
+        "Upgrade LiteLLM to 1.108.33, 1.112.9, 1.113.7, or 1.114.1.",
+        "Audit proxy_admin accounts and rotate LLM provider credentials if the proxy was reachable by untrusted callers or virtual keys."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-6g5v-v6mm-qqfv"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-6g5v-v6mm-qqfv",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+          "label": "LiteLLM GHSA-6g5v-v6mm-qqfv: Virtual key proxy credential read (CVSS 9.9)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-pr9m-xfj5-j534",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+          "label": "LiteLLM GHSA-pr9m-xfj5-j534: Unauthenticated proxy_admin takeover (CVSS 9.8)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opensign-157032-157033",
+      "product": "OpenSign",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two unauthenticated account/admin takeover vulnerabilities in OpenSign — CVE-2026-157032 (CVSS 9.3, brute-forceable OTP in AuthLoginAsMail) and CVE-2026-157033 (CVSS 8.8, missing auth in addadmin) — are fixed in OpenSign 3.3.1.",
+      "cves": [
+        "CVE-2026-157032",
+        "CVE-2026-157033"
+      ],
+      "affected": "OpenSign versions before 3.3.1 (CVE-2026-157032) and before 3.3.0 (CVE-2026-157033).",
+      "fixes": [
+        {
+          "component": "OpenSign",
+          "version": "3.3.1",
+          "platform": "all",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-157032",
+            "CVE-2026-157033"
+          ],
+          "source_ids": [
+            "cve-2026-157032",
+            "cve-2026-157033"
+          ]
+        }
+      ],
+      "summary": "Two critical/high authentication vulnerabilities were published December 22, 2026 (UTC) for OpenSign: CVE-2026-157032 (CVSS 9.3, improper attempt limits on OTP in AuthLoginAsMail allowing unauthenticated account takeover before 3.3.1) and CVE-2026-157033 (CVSS 8.8, missing authentication in the addadmin cloud function allowing unauthenticated administrator account creation before 3.3.0).",
+      "action": "Upgrade OpenSign to 3.3.1 or later and audit administrator accounts for unauthorized additions.",
+      "steps": [
+        "Upgrade OpenSign to version 3.3.1 or later.",
+        "Review OpenSign admin user lists and active sessions for unauthorized accounts."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157032"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157032",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157032",
+          "label": "CVE.org: CVE-2026-157032 (OpenSign AuthLoginAsMail OTP brute-force)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-157033",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157033",
+          "label": "CVE.org: CVE-2026-157033 (OpenSign addadmin missing authentication)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mailenable-157034",
+      "product": "MailEnable",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-157034 (CVSS 8.8) allows authenticated mailbox users to write arbitrary files via path traversal in MailEnable Mondo WebMail prior to 10.63.",
+      "cves": [
+        "CVE-2026-157034"
+      ],
+      "affected": "MailEnable Standard, Professional, Enterprise, and Enterprise Premium before 10.63.",
+      "fixes": [
+        {
+          "component": "MailEnable",
+          "version": "10.63",
+          "platform": "Windows",
+          "branch": "10.x",
+          "cves": [
+            "CVE-2026-157034"
+          ],
+          "source_ids": [
+            "cve-2026-157034"
+          ]
+        }
+      ],
+      "summary": "MailEnable Standard, Professional, Enterprise, and Enterprise Premium before 10.63 contain a high-severity path traversal vulnerability (CVE-2026-157034, CVSS 8.8) in the Mondo WebMail interface that allows authenticated mailbox users to perform arbitrary file writes.",
+      "action": "Upgrade MailEnable to version 10.63 or later.",
+      "steps": [
+        "Upgrade MailEnable Standard, Professional, Enterprise, or Enterprise Premium to version 10.63 or later."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157034"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157034",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157034",
+          "label": "CVE.org: CVE-2026-157034 (MailEnable Mondo WebMail path traversal)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "convex-auth-ghsa-v5f6",
+      "product": "Convex Auth (@convex-dev/auth)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical GitHub Security Advisory GHSA-v5f6-vr9p-5pr6 allows account takeover with phone sign-in in @convex-dev/auth versions prior to 0.0.99.",
+      "cves": [],
+      "affected": "npm package @convex-dev/auth < 0.0.99.",
+      "fixes": [
+        {
+          "component": "@convex-dev/auth",
+          "version": "0.0.99",
+          "platform": "Node.js",
+          "branch": "0.0.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-v5f6-vr9p-5pr6"
+          ]
+        }
+      ],
+      "summary": "Convex Auth (@convex-dev/auth) versions before 0.0.99 have a critical account takeover vulnerability in phone sign-in (GHSA-v5f6-vr9p-5pr6), fixed in version 0.0.99.",
+      "action": "Upgrade @convex-dev/auth to 0.0.99 or later if your application uses Convex Auth.",
+      "steps": [
+        "Update @convex-dev/auth to version 0.0.99 or later and redeploy."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-v5f6-vr9p-5pr6"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-v5f6-vr9p-5pr6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6",
+          "label": "GitHub Advisory GHSA-v5f6-vr9p-5pr6: Convex Auth v1 account takeover with phone sign-in",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dcs-1100-1130l-156591",
+      "product": "D-Link DCS-1100 / DCS-1130L",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-156591 (CVSS 9.9) is a remote OS command injection flaw in the web interface (/var/www/infMain.sh doIt) of D-Link DCS-1100 and DCS-1130L cameras on firmware 1.08.8707 with no vendor patch.",
+      "cves": [
+        "CVE-2026-156591"
+      ],
+      "affected": "D-Link DCS-1100 and DCS-1130L IP cameras running firmware 1.08.8707.",
+      "fixes": [],
+      "summary": "A critical remote OS command injection vulnerability (CVE-2026-156591, CVSS 9.9) was published December 22, 2026 (UTC) for D-Link DCS-1100 and DCS-1130L cameras running firmware 1.08.8707 in /var/www/infMain.sh (doIt via QUERY_STRING). No vendor patch is available.",
+      "action": "Block external/WAN access to D-Link DCS-1100 and DCS-1130L cameras immediately, isolate them on a restricted VLAN, or replace unsupported hardware.",
+      "steps": [
+        "Disable internet-facing access and port forwarding to DCS-1100 and DCS-1130L cameras.",
+        "Isolate camera management interfaces to a trusted internal VLAN or replace EOL devices."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156591"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156591",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156591",
+          "label": "CVE.org: CVE-2026-156591 (D-Link DCS-1100/DCS-1130L infMain.sh OS command injection)",
+          "checked_at": "2026-12-22T04:28:14Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-x6000r-156603",
+      "product": "TOTOLINK X6000R",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-156603 (CVSS 10.0) is a remote OS command injection flaw in /usr/sbin/cloudupdate_check on TOTOLINK X6000R firmware 9.4.0cu.1360_B20241207 with no vendor patch.",
+      "cves": [
+        "CVE-2026-156603"
+      ],
+      "affected": "TOTOLINK X6000R firmware 9.4.0cu.1360_B20241207.",
+      "fixes": [],
+      "summary": "A critical remote OS command injection vulnerability (CVE-2026-156603, CVSS 10.0) was published December 22, 2026 (UTC) in /usr/sbin/cloudupdate_check on TOTOLINK X6000R firmware 9.4.0cu.1360_B20241207. No vendor patch is available.",
+      "action": "Disable WAN/remote management access to TOTOLINK X6000R routers immediately and restrict administrative interfaces to trusted LAN hosts.",
+      "steps": [
+        "Disable WAN/remote administration on TOTOLINK X6000R.",
+        "Restrict management access to trusted internal hosts and monitor for vendor firmware updates."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156603"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156603",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156603",
+          "label": "CVE.org: CVE-2026-156603 (TOTOLINK X6000R cloudupdate_check OS command injection)",
+          "checked_at": "2026-12-22T04:28:14Z",
           "supports": [
             "summary",
             "affected",

@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-21.md) · [Structured data](data/2026-12-21.json)
 
-Coverage: 21 December 2026. Updated: 21 Dec 2026 · 6:28 PM PST.
+Coverage: 21 December 2026. Updated: 21 Dec 2026 · 8:28 PM PST.
 
 ### Early signals: not yet verified
 
@@ -46,6 +46,8 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 6:28 PM PST.
 - **[HKUDS nanobot (nanobot-ai)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-hkuds-nanobot-webui-rebinding-156859) — Act soon / Update:** Upgrade HKUDS nanobot (nanobot-ai) to version 0.3.0 or later.
 - **[Continue CLI](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-continue-cli-search-cmdi-156922) — Act soon / Mitigate:** Do not run Continue CLI against untrusted repositories or disable the Search tool until a patched release incorporating PR #13597 ships.
 - **[Cursor, Google Antigravity, Positron, and VS Code-based AI IDEs](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-ai-ides-vscode-folder-rce-70094) — Act soon / Mitigate:** Do not open untrusted repositories or folders in Cursor, Google Antigravity, or Positron until vendor updates incorporating VS Code 1.145.3's CVE-2026-70094 fix are released; use patched VS Code (&gt;= 1.145.3), Devin Desktop (&gt;= 3.17.16), or an isolated sandbox/container for untrusted code.
+- **[Google Messages (Android)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-google-messages-rcs-zero-click-rce) — Act soon / Update:** Update Google Messages on Android to the latest version available in the Google Play Store.
+- **[ZONE Wallet App](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-zone-wallet-157037-157039) — Act soon / Update:** Update ZONE Wallet App to version 6.4.0 or later immediately and review account binding and login activity.
 
 ### For app and server owners
 
@@ -54,6 +56,7 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 6:28 PM PST.
 - **[CAREL boss, boss one, boss micro, and boss mini](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-carel-boss-149358) — Act now / Update:** Update CAREL boss, boss one, and boss micro to Service Pack 1.15.0 (and boss mini to Service Pack 1.15.0 hotfix 20260501) immediately, and isolate web management interfaces from untrusted networks.
 - **[Drupal Core (JSON:API / GraphQL)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-drupal-core-sa-core-2026-020-psa-1221) — Act now / Update:** Update Drupal Core to 12.0.1, 11.5.1, 11.4.15, or 10.6.24 immediately (or disable JSON:API if you cannot patch right away), inspect logs for exposed config entities, and rotate any potentially exposed secrets or API keys.
 - **[skills.sh AI Coding Agent Skills (LeaderboardCoup campaign)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-skills-sh-leaderboardcoup-malicious-skills) — Act now / Check applicability:** Immediately audit shell history and coding-agent skill directories for affected surge.sh hostnames or GitHub '-kit' repositories listed by JFrog, remove any matching skills, and treat affected Windows hosts (or Linux/WSL hosts with mounted Windows drives) as potentially compromised.
+- **[Six Apart Movable Type](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-movable-type-144980-139968) — Act now / Update:** Upgrade immediately to Movable Type 9.3.3, 9.0.13, or 8.8.9 (or Movable Type Premium 9.3.3, 9.0.13, or 2.21), restrict access to mt-data-api.cgi if patching is delayed, and check web access logs for suspicious requests to mt-data-api.cgi.
 - **[D-Link DIR-1260](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dir-1260-156215) — Act soon / Mitigate:** Disable WAN/remote management on D-Link DIR-1260 routers, restrict admin interface access to trusted local hosts, and monitor D-Link for a firmware fix or replace end-of-life devices.
 - **[TOTOLINK A950RG](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-totolink-a950rg-156340) — Act soon / Mitigate:** Disable WAN/remote management on TOTOLINK A950RG routers, restrict admin access to trusted local networks, and watch TOTOLINK for patched firmware or replace end-of-life units.
 - **[rConfig Core &amp; Pro](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-rconfig-core-admin-takeover-156016-156017-156018) — Act soon / Update:** Upgrade rConfig Core to 8.3.6 or later (and rConfig Pro to 8.5.1 or later), and audit SMTP settings, .env files, and admin password reset logs.
@@ -122,6 +125,14 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 6:28 PM PST.
 - **[TRENDnet TEW-751DR](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-trendnet-tew-751dr-156588) — Act soon / Mitigate:** Disable UPnP and remote administration on TRENDnet TEW-751DR routers immediately, restrict management access to trusted LAN hosts, or replace unsupported hardware.
 - **[TRENDnet TV-IP751WIC](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-trendnet-tv-ip751wic-156589) — Act soon / Mitigate:** Isolate TRENDnet TV-IP751WIC cameras from external networks on a segmented VLAN or replace unsupported hardware.
 - **[D-Link DIR-868L](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dir-868l-156590) — Act soon / Mitigate:** Disable DS-Lite/IPv6 WAN configuration and remote administration on D-Link DIR-868L routers, or replace end-of-life hardware.
+- **[Redis Commander](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-redis-commander-157031) — Act soon / Update:** Upgrade redis-commander to 1.0.2 or later immediately, and ensure the instance is not exposed to untrusted networks.
+- **[phpseclib](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-phpseclib-dec2026-advisories) — Act soon / Update:** Upgrade phpseclib/phpseclib via Composer to 1.0.33, 2.0.58, 3.0.60, or 4.0.5.
+- **[LiteLLM](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-litellm-ghsa-6g5v-pr9m) — Act soon / Update:** Upgrade LiteLLM immediately to 1.108.33, 1.112.9, 1.113.7, or 1.114.1 and rotate exposed provider API keys if untrusted users held virtual keys.
+- **[OpenSign](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-opensign-157032-157033) — Act soon / Update:** Upgrade OpenSign to 3.3.1 or later and audit administrator accounts for unauthorized additions.
+- **[MailEnable](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-mailenable-157034) — Act soon / Update:** Upgrade MailEnable to version 10.63 or later.
+- **[Convex Auth (@convex-dev/auth)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-convex-auth-ghsa-v5f6) — Act soon / Update:** Upgrade @convex-dev/auth to 0.0.99 or later if your application uses Convex Auth.
+- **[D-Link DCS-1100 / DCS-1130L](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-dlink-dcs-1100-1130l-156591) — Act soon / Mitigate:** Block external/WAN access to D-Link DCS-1100 and DCS-1130L cameras immediately, isolate them on a restricted VLAN, or replace unsupported hardware.
+- **[TOTOLINK X6000R](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-totolink-x6000r-156603) — Act soon / Mitigate:** Disable WAN/remote management access to TOTOLINK X6000R routers immediately and restrict administrative interfaces to trusted LAN hosts.
 
 <!-- END GENERATED EDITION -->
 
