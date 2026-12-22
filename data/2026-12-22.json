@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-22T14:27:24Z",
+  "updated_at": "2026-12-22T16:24:41Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -45,6 +45,17 @@
         "dlink-r15-dns-telnet-backdoor",
         "sysbox-syncjack-daytona-138002"
       ]
+    },
+    {
+      "at": "2026-12-22T16:24:41Z",
+      "summary": "Added five verified Act soon items from the 8 AM social scan: Proxmox VE spiceterm heap overflow to host root (CVE-2026-157312, CVSS 9.9), LibVNCServer Tight encoder heap overflow (CVE-2026-157866 / GHSA-h6cx-vwvv-2xf4, CVSS 9.8), Axigen Mail Server predictable recovery tokens (CVE-2026-157298), mcp-memory-service missing authentication and OAuth bypasses (CVE-2026-157275/157276/157277/157279, CVSS 9.4), and ESnet iperf3 unauthenticated remote OOB write (CVE-2026-148288, CVSS 8.2).",
+      "item_ids": [
+        "proxmox-spiceterm-157312",
+        "libvncserver-tight-157866",
+        "axigen-prng-157298",
+        "mcp-memory-service-auth-157279",
+        "iperf3-oob-write-148288"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -53,6 +64,479 @@
     "pymilvus-3-0-6-supply-chain-2026-12"
   ],
   "items": [
+    {
+      "id": "iperf3-oob-write-148288",
+      "product": "ESnet iperf3",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 3.1 8.2 High unauthenticated remote out-of-bounds write in iperf3 before 3.22.2 via 64-to-32-bit JSON parameter truncation on reachable iperf3 servers; patched in iperf3 3.22.2.",
+      "cves": [
+        "CVE-2026-148288"
+      ],
+      "affected": "ESnet iperf3 versions prior to 3.22.2 (including Red Hat Enterprise Linux 10 packages).",
+      "fixes": [
+        {
+          "component": "iperf3",
+          "version": "3.22.2",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-148288"
+          ],
+          "source_ids": [
+            "iperf-3-22-2",
+            "redhat-cve-2026-148288"
+          ]
+        }
+      ],
+      "summary": "iperf3 prior to 3.22.2 validates certain peer-supplied JSON numeric parameters as 64-bit integers before storing them into 32-bit settings fields such as blksize and GRO/GSO buffer sizes (CVE-2026-148288, CVSS 3.1 8.2). A remote unauthenticated client can send a crafted UDP parameter exchange to truncate these values and trigger an out-of-bounds write or server crash.",
+      "action": "Upgrade iperf3 to version 3.22.2 or apply distribution security updates, and avoid leaving iperf3 servers exposed to untrusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-148288"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-148288",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-148288"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "iperf-3-22-2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/esnet/iperf/releases/tag/3.22.2",
+          "label": "ESnet iperf 3.22.2 release",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "redhat-cve-2026-148288",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-148288",
+          "label": "Red Hat CVE-2026-148288",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-148288",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-148288",
+          "label": "MITRE CVE-2026-148288",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-memory-service-auth-157279",
+      "product": "doobidoo mcp-memory-service",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Four CVSS 3.1 9.4 Critical missing-authentication and OAuth authorization bypass flaws in mcp-memory-service (CVE-2026-157275, CVE-2026-157276, CVE-2026-157277, CVE-2026-157279) allow unauthenticated network attackers to read, plant, or delete all stored MCP memories when bound off loopback; fully fixed in v11.15.0.",
+      "cves": [
+        "CVE-2026-157279",
+        "CVE-2026-157277",
+        "CVE-2026-157276",
+        "CVE-2026-157275"
+      ],
+      "affected": "doobidoo mcp-memory-service prior to 11.15.0 (earlier SSE and OAuth flaws affect versions prior to 11.11.0 and 11.8.2).",
+      "fixes": [
+        {
+          "component": "mcp-memory-service",
+          "version": "11.15.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-157279",
+            "CVE-2026-157277",
+            "CVE-2026-157276",
+            "CVE-2026-157275"
+          ],
+          "source_ids": [
+            "mcp-mem-ghsa-26rx",
+            "mcp-mem-v11-15-0"
+          ]
+        }
+      ],
+      "summary": "Four critical authentication and authorization bypass vulnerabilities (all CVSS 3.1 9.4) affect doobidoo mcp-memory-service: the Streamable HTTP entry point ignored configured API key and OAuth settings before 11.15.0 (CVE-2026-157279), the SSE transport served /sse and /messages/ without authentication before 11.11.0 (CVE-2026-157276), and OAuth client_credentials / Dynamic Client Registration issued read-write tokens to unauthenticated registrants before 11.11.0 and 11.8.2 (CVE-2026-157277, CVE-2026-157275). Any deployment bound off loopback exposes all stored memories and MCP tools.",
+      "action": "Upgrade mcp-memory-service to version 11.15.0 or later, keep HTTP/SSE listeners bound to loopback unless protected behind authenticated network controls, and configure MCP_DCR_REGISTRATION_KEY when using OAuth.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157279"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157279",
+          "score": 9.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157279"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mcp-mem-ghsa-26rx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-26rx-6fvr-qjqg",
+          "label": "mcp-memory-service GHSA-26rx-6fvr-qjqg",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mcp-mem-v11-15-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/doobidoo/mcp-memory-service/releases/tag/v11.15.0",
+          "label": "mcp-memory-service v11.15.0 release",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-157279",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157279",
+          "label": "MITRE CVE-2026-157279",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axigen-prng-157298",
+      "product": "Axigen Mail Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated remote account takeover in Axigen Mail Server (CVE-2026-157298, CVSS 4.0 9.1 / CVSS 3.1 7.4) via predictable password recovery tokens; patched in 10.6.43 and 10.7.6.",
+      "cves": [
+        "CVE-2026-157298"
+      ],
+      "affected": "Axigen Mail Server 10.4.0 before 10.6.43 and 10.7.0 before 10.7.6.",
+      "fixes": [
+        {
+          "component": "Axigen Mail Server 10.6",
+          "version": "10.6.43",
+          "platform": "all",
+          "branch": "10.6",
+          "cves": [
+            "CVE-2026-157298"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-157298",
+            "axigen-kb-422"
+          ]
+        },
+        {
+          "component": "Axigen Mail Server 10.7",
+          "version": "10.7.6",
+          "platform": "all",
+          "branch": "10.7",
+          "cves": [
+            "CVE-2026-157298"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-157298",
+            "axigen-10-7-6"
+          ]
+        }
+      ],
+      "summary": "Axigen Mail Server prior to 10.6.43 and 10.7.6 uses a weak pseudo-random number generator whose output is exposed to unauthenticated clients (CVE-2026-157298, CVSS 4.0 9.1 / CVSS 3.1 7.4). Remote unauthenticated attackers can observe that output to predict password recovery tokens and take over any mail account with a recovery method enabled.",
+      "action": "Upgrade Axigen Mail Server to version 10.6.43 (10.6 branch) or 10.7.6 (10.7 branch) or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157298"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157298",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157298"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "axigen-kb-422",
+          "kind": "vendor_advisory",
+          "url": "https://www.axigen.com/kb/show/422",
+          "label": "Axigen KB 422 security advisory",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "axigen-10-7-6",
+          "kind": "vendor_advisory",
+          "url": "https://www.axigen.com/updates/axigen-10.7.6",
+          "label": "Axigen 10.7.6 release notes",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-157298",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157298",
+          "label": "MITRE CVE-2026-157298",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libvncserver-tight-157866",
+      "product": "LibVNCServer",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 3.1 9.8 Critical heap buffer overflow in LibVNCServer's Tight encoder through 0.9.15 lets connected VNC clients leak heap memory, crash servers, or achieve remote code execution via mismatched bits-per-pixel and depth values; upstream fix commits are available.",
+      "cves": [
+        "CVE-2026-157866"
+      ],
+      "affected": "LibVNCServer through 0.9.15 and downstream products embedding it.",
+      "fixes": [
+        {
+          "component": "LibVNCServer",
+          "version": "upstream commit 1183e8a6 (post-0.9.15)",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-157866"
+          ],
+          "source_ids": [
+            "libvnc-ghsa-h6cx",
+            "libvnc-fix-commit"
+          ]
+        }
+      ],
+      "summary": "LibVNCServer through 0.9.15 has a heap-based buffer overflow in its Tight encoder (CVE-2026-157866 / GHSA-h6cx-vwvv-2xf4, CVSS 3.1 9.8). The server accepts client-controlled bits-per-pixel and depth values without checking consistency, allowing a connected VNC client that requests 8- or 16-bit pixels with depth 24 and Tight/TightPNG encoding to read or write past heap buffer bounds, leak memory, crash the server, or execute code.",
+      "action": "Apply upstream LibVNCServer fix commits 1183e8a628afaaf74ff9cb8f613352b6e3584f15 and ee369da52afde00b65ec71ba605f65a872190dbe (or install patched distribution packages as they ship), and avoid exposing VNC servers to untrusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157866"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157866",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157866"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "libvnc-ghsa-h6cx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/LibVNC/libvncserver/security/advisories/GHSA-h6cx-vwvv-2xf4",
+          "label": "LibVNCServer GHSA-h6cx-vwvv-2xf4",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "libvnc-fix-commit",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/LibVNC/libvncserver/commit/1183e8a628afaaf74ff9cb8f613352b6e3584f15",
+          "label": "LibVNCServer fix commit 1183e8a6",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-157866",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157866",
+          "label": "MITRE CVE-2026-157866",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proxmox-spiceterm-157312",
+      "product": "Proxmox VE spiceterm",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 3.1 9.9 Critical integer overflow in Proxmox VE spiceterm before 3.4.3 lets users with VM.Console permission overflow the heap via SPICE console resize messages and execute commands as root on the hypervisor host; fixed in spiceterm 3.4.3.",
+      "cves": [
+        "CVE-2026-157312"
+      ],
+      "affected": "Proxmox VE spiceterm versions prior to 3.4.3.",
+      "fixes": [
+        {
+          "component": "Proxmox VE spiceterm",
+          "version": "3.4.3",
+          "platform": "linux",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-157312"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-157312",
+            "proxmox-spiceterm-commit"
+          ]
+        }
+      ],
+      "summary": "Proxmox VE spiceterm prior to 3.4.3 contains an integer overflow in init_spiceterm() (CVE-2026-157312, CVSS 3.1 9.9) where unclamped terminal dimensions sent in a SPICE VD_AGENT_MONITORS_CONFIG message wrap the cell buffer allocation size. A user with VM.Console permission can trigger a heap overflow and execute arbitrary commands as root on the Proxmox VE host.",
+      "action": "Upgrade the spiceterm package on all Proxmox VE hosts to version 3.4.3 or later, and restrict VM.Console permissions to trusted administrators until patched.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157312"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157312",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157312"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157312",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157312",
+          "label": "MITRE CVE-2026-157312",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "proxmox-spiceterm-commit",
+          "kind": "vendor_advisory",
+          "url": "https://git.proxmox.com/?p=spiceterm.git;a=commit;h=1a4035ceb72160e2fe305219873e62e66bad511f",
+          "label": "Proxmox spiceterm fix commit 1a4035ce",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "johnjean-proxmox-advisory",
+          "kind": "researcher_report",
+          "url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/",
+          "label": "Researcher advisory: Proxmox VE hypervisor takeover from console",
+          "checked_at": "2026-12-22T16:24:41Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
     {
       "id": "sysbox-syncjack-daytona-138002",
       "product": "Docker Nestybox Sysbox container runtime (SyncJack, demonstrated on Daytona AI agent cloud)",
@@ -624,7 +1108,7 @@
           ]
         }
       ],
-      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities—CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()—each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
+      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities\u2014CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()\u2014each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
       "action": "Upgrade Hamlib to version 4.7.0 or later and restrict rigctld, rotctld and ampctld TCP ports to localhost or trusted networks.",
       "exploitation": {
         "status": "unknown",
@@ -788,7 +1272,7 @@
       "fix_status": "available",
       "priority_reason": "Two Critical (CVSS 9.1) authentication bypass advisories plus a new High (CVSS 7.4) follow-up bypass published Dec 22 in the widely used Ruby Grape API framework, allowing unauthenticated access to protected routes.",
       "cves": [],
-      "affected": "grape gem 1.0.2–3.3.7, 4.0.0–4.0.3, 4.1.0–4.1.2, and 4.2.0–4.2.3 (depending on configuration and mounting pattern).",
+      "affected": "grape gem 1.0.2\u20133.3.7, 4.0.0\u20134.0.3, 4.1.0\u20134.1.2, and 4.2.0\u20134.2.3 (depending on configuration and mounting pattern).",
       "fixes": [
         {
           "component": "grape 3.3.x",
@@ -985,8 +1469,8 @@
       "cves": [],
       "affected": "CI runners, build hosts and developer machines that pip-installed or built from source ci-warden (MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci or related campaign packages. End users downloading prebuilt wheels from piwheels are unaffected (the built wheels contained no malicious code).",
       "fixes": [],
-      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages—including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages—executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
-      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21–22. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
+      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages\u2014including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages\u2014executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
+      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21\u201322. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
       "gaps": "Full list of all 14 package names in the campaign was not enumerated in the primary MAL-2026-22182 advisory.",
       "exploitation": {
         "status": "confirmed",
@@ -1817,7 +2301,7 @@
       "fix_status": "available",
       "priority_reason": "Three High-severity GitHub Security Advisories published Dec 22 for FastMCP, including client-side code execution (GHSA-c2xp-w798-5c6j, CVSS 8.8), cross-user session data access (GHSA-6hqr-xhrp-282v), and mounted-server middleware bypass (GHSA-rr78-9cpj-xghq).",
       "cves": [],
-      "affected": "fastmcp and fastmcp-slim 2.10.0–3.4.16 and 4.0.0a1–4.2.10; fastmcp-tasks 4.0.0a1–4.2.10.",
+      "affected": "fastmcp and fastmcp-slim 2.10.0\u20133.4.16 and 4.0.0a1\u20134.2.10; fastmcp-tasks 4.0.0a1\u20134.2.10.",
       "fixes": [
         {
           "component": "fastmcp / fastmcp-slim (3.x)",
@@ -2341,7 +2825,7 @@
         "CVE-2026-156851",
         "CVE-2026-156852"
       ],
-      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6–3.5.9 / 3.6.0–3.6.1 for QUIC XDP; 3.4.0–3.5.9 / 3.6.0–3.6.1 for DoT).",
+      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6\u20133.5.9 / 3.6.0\u20133.6.1 for QUIC XDP; 3.4.0\u20133.5.9 / 3.6.0\u20133.6.1 for DoT).",
       "fixes": [
         {
           "component": "Knot DNS 3.5.x",
