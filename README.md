@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-21.md) · [Structured data](data/2026-12-21.json)
 
-Coverage: 21 December 2026. Updated: 21 Dec 2026 · 4:27 PM PST.
+Coverage: 21 December 2026. Updated: 21 Dec 2026 · 4:37 PM PST.
 
 ### Early signals: not yet verified
 
@@ -111,6 +111,7 @@ Coverage: 21 December 2026. Updated: 21 Dec 2026 · 4:27 PM PST.
 - **[Fireshare](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-fireshare-ldap-injection-155389) — Act soon / Update:** Upgrade Fireshare to version 1.7.8 or later.
 - **[TOTOLINK A3700R](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-totolink-a3700r-156584) — Act soon / Mitigate:** Disable WAN/remote management access to TOTOLINK A3700R immediately, isolate the admin interface to trusted LAN hosts, or replace unsupported hardware.
 - **[Hatena mackerel-agent (Linux)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-mackerel-agent-linux-154848) — Act soon / Update:** Upgrade mackerel-agent on Linux hosts to version 0.89.0 or later and restart the mackerel-agent service.
+- **[Docker Engine (Moby)](https://jluethe.github.io/patch-these/digests/2026-12-21/#item-docker-engine) — Act soon / Update:** Upgrade Docker Engine to 29.8.2 or later (newest release 29.10.2). Go projects using github.com/moby/moby/v2 should upgrade to v2.0.0-beta.25 or later, and projects using github.com/docker/docker &lt;= 28.5.2 should migrate to patched github.com/moby/moby/v2.
 
 <!-- END GENERATED EDITION -->
 
