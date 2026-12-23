@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T16:25:33Z",
+  "updated_at": "2026-12-23T18:31:29Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -81,6 +81,25 @@
         "valkey-search-recursion-dos-158720",
         "runc-tmpcopyup-symlink-151720",
         "joplin-jex-master-key-overwrite-pr17432"
+      ]
+    },
+    {
+      "at": "2026-12-23T18:31:29Z",
+      "summary": "10 AM PT social scan: updated Mitel MiCollab (MISA-2026-0005) with sibling CVSS 10.0 CVEs CVE-2026-158912 and CVE-2026-158921 and updated IBM Verify Identity Access with CVSS 9.8 unauthenticated RCE CVE-2026-125351 (bulletin 7301976); added 10 verified items (Mitel MiCollab AWV MISA-2026-0006 CVE-2026-158924, Xona SRA Manager CVE-2026-19180, InsForge CVE-2026-158879, D-Link DIR-823X CVE-2026-158539, Tenda FH1201 CVE-2026-158537, TOTOLINK N300RT CVE-2026-158536, TanStack devtools-vite CVE-2026-158825, Gitolite CVE-2026-158803, CocoIndex CVE-2026-158947, Keras CVE-2026-13123) and 1 early signal (Joplin Desktop & CLI PR #17430 ENEX objID path traversal).",
+      "item_ids": [
+        "mitel-micollab-cmdi-158923",
+        "ibm-verify-identity-access-17205",
+        "mitel-micollab-awv-cmdi-158924",
+        "xona-sra-manager-19180",
+        "insforge-oauth-ato-158879",
+        "dlink-dir-823x-auth-bypass-158539",
+        "tenda-fh1201-auth-bypass-158537",
+        "totolink-n300rt-cmdi-158536",
+        "tanstack-devtools-vite-csrf-158825",
+        "gitolite-deny-bypass-158803",
+        "cocoindex-sqli-158947",
+        "keras-extract-symlink-13123",
+        "joplin-enex-objid-traversal-pr17430"
       ]
     }
   ],
@@ -3874,8 +3893,9 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 9.8) remote authentication bypass (CVE-2026-17205) and CVSS 9.1 missing authorization flaw (CVE-2026-13261) in IBM Verify Identity Access and Security Verify Access appliances, with fixes available.",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated remote command execution via template engine (CVE-2026-125351, bulletin 7301976), CVSS 9.8 remote authentication bypass (CVE-2026-17205), and CVSS 9.1 missing authorization flaw (CVE-2026-13261) in IBM Verify Identity Access and Security Verify Access appliances, with fixes available.",
       "cves": [
+        "CVE-2026-125351",
         "CVE-2026-17205",
         "CVE-2026-13261"
       ],
@@ -3887,11 +3907,13 @@
           "platform": "all",
           "branch": "11.0",
           "cves": [
+            "CVE-2026-125351",
             "CVE-2026-17205",
             "CVE-2026-13261"
           ],
           "source_ids": [
-            "ibm-7301977"
+            "ibm-7301977",
+            "ibm-7301976"
           ]
         },
         {
@@ -3900,15 +3922,17 @@
           "platform": "all",
           "branch": "10.0",
           "cves": [
+            "CVE-2026-125351",
             "CVE-2026-17205",
             "CVE-2026-13261"
           ],
           "source_ids": [
-            "ibm-7301977"
+            "ibm-7301977",
+            "ibm-7301976"
           ]
         }
       ],
-      "summary": "IBM published a security bulletin addressing 27 vulnerabilities in IBM Verify Identity Access and IBM Security Verify Access, led by CVE-2026-17205 (CVSS 9.8), an improper authentication and certificate validation flaw that allows remote attackers to bypass authentication, and CVE-2026-13261 (CVSS 9.1), a missing authorization weakness in cryptographic validation.",
+      "summary": "IBM published security bulletins 7301976 and 7301977 addressing critical flaws in IBM Verify Identity Access and IBM Security Verify Access, led by CVE-2026-125351 (CVSS 9.8, CWE-1336 template engine injection allowing remote unauthenticated arbitrary system command execution), CVE-2026-17205 (CVSS 9.8 remote authentication bypass), and CVE-2026-13261 (CVSS 9.1 missing authorization).",
       "action": "Upgrade IBM Verify Identity Access appliances and containers to v11.0.4 and IBM Security Verify Access to v10.0.9.5 promptly.",
       "exploitation": {
         "status": "unknown",
@@ -3918,6 +3942,15 @@
       },
       "kev": [],
       "cvss": [
+        {
+          "cve": "CVE-2026-125351",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-125351"
+          ]
+        },
         {
           "cve": "CVE-2026-17205",
           "score": 9.8,
@@ -3954,6 +3987,34 @@
             "exploitation",
             "priority_reason"
           ]
+        },
+        {
+          "id": "ibm-7301976",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7301976",
+          "label": "IBM Security Bulletin 7301976 (CVE-2026-125351)",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-125351",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-125351",
+          "label": "MITRE CVE-2026-125351",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
         }
       ]
     },
@@ -3966,11 +4027,13 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 10.0) unauthenticated command injection in Mitel MiCollab Client Service (CVE-2026-158923, CVE published Dec 23, 2026 for MISA-2026-0005), allowing arbitrary system command execution.",
+      "priority_reason": "Three critical (CVSS 10.0) unauthenticated command injection flaws in Mitel MiCollab and MiVB SVI (CVE-2026-158923, CVE-2026-158912, CVE-2026-158921; published Dec 23, 2026 for MISA-2026-0005), allowing arbitrary system command execution.",
       "cves": [
-        "CVE-2026-158923"
+        "CVE-2026-158923",
+        "CVE-2026-158912",
+        "CVE-2026-158921"
       ],
-      "affected": "Mitel MiCollab prior to 9.8 SP3 FP2 (9.8.3.203) and prior to 10.2 SP1 FP2 (10.2.1.205), and affected MiVoice Business Solution Virtual Instance (MiVB SVI) releases.",
+      "affected": "Mitel MiCollab prior to 9.8 SP3 FP2 (9.8.3.203) and prior to 10.2 SP1 FP2 (10.2.1.205), and MiVoice Business Solution Virtual Instance (MiVB SVI) prior to 2.1.0.9-4.",
       "fixes": [
         {
           "component": "Mitel MiCollab",
@@ -3978,7 +4041,9 @@
           "platform": "all",
           "branch": "9.8",
           "cves": [
-            "CVE-2026-158923"
+            "CVE-2026-158923",
+            "CVE-2026-158912",
+            "CVE-2026-158921"
           ],
           "source_ids": [
             "mitel-misa-2026-0005"
@@ -3990,15 +4055,29 @@
           "platform": "all",
           "branch": "10.2",
           "cves": [
-            "CVE-2026-158923"
+            "CVE-2026-158923",
+            "CVE-2026-158912",
+            "CVE-2026-158921"
           ],
           "source_ids": [
             "mitel-misa-2026-0005"
           ]
+        },
+        {
+          "component": "Mitel MiVB SVI",
+          "version": "2.1.0.9-4",
+          "platform": "all",
+          "branch": "2.1",
+          "cves": [
+            "CVE-2026-158921"
+          ],
+          "source_ids": [
+            "mitel-cve-2026-158921"
+          ]
         }
       ],
-      "summary": "CVE-2026-158923 (CVSS 10.0, newly published Dec 23, 2026 for Mitel advisory MISA-2026-0005) tracks an unauthenticated command injection vulnerability (MTLVULN-1667) in the MiCollab Client Service component of Mitel MiCollab and MiVB SVI caused by improper certificate validation, allowing arbitrary command execution as the system.",
-      "action": "Verify MiCollab and MiVB SVI deployments are updated to 9.8 SP3 FP2 (9.8.3.203) or 10.2 SP1 FP2 (10.2.1.205) or newer per MISA-2026-0005.",
+      "summary": "Mitel advisory MISA-2026-0005 now has three CVSS 10.0 unauthenticated command injection CVEs published Dec 23, 2026: CVE-2026-158923 (MTLVULN-1667, MiCollab Client Service certificate validation), CVE-2026-158912 (MTLVULN-1631, NuPoint Unified Messaging parameter sanitization), and CVE-2026-158921 (MTLVULN-1666, MiCollab Client Service Feedback Module and MiVB SVI). All three allow unauthenticated arbitrary command execution.",
+      "action": "Upgrade MiCollab to 9.8 SP3 FP2 (9.8.3.203) or 10.2 SP1 FP2 (10.2.1.205) or newer (and see MISA-2026-0006 for the separate 10.3/AWV update) and MiVB SVI to 2.1.0.9-4 or newer.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -4014,6 +4093,24 @@
           "authority": "CNA",
           "source_ids": [
             "mitel-cve-2026-158923"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158912",
+          "score": 10,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitel-cve-2026-158912"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158921",
+          "score": 10,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitel-cve-2026-158921"
           ]
         }
       ],
@@ -4041,6 +4138,33 @@
           "checked_at": "2026-12-23T16:25:33Z",
           "supports": [
             "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitel-cve-2026-158912",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158912",
+          "label": "MITRE CVE-2026-158912",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitel-cve-2026-158921",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158921",
+          "label": "MITRE CVE-2026-158921",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
             "cvss",
             "priority_reason"
           ]
@@ -4765,6 +4889,705 @@
         }
       ],
       "gaps": "No CVE, CVSS score, or official release advisory has been published yet; the fix was merged in PR #17432 and awaits a packaged Desktop/CLI release."
+    },
+    {
+      "id": "mitel-micollab-awv-cmdi-158924",
+      "product": "Mitel MiCollab (AWV)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated command injection in Mitel MiCollab Audio, Web, and Video Conferencing (AWV) (CVE-2026-158924, MISA-2026-0006), affecting even releases patched for MISA-2026-0005.",
+      "cves": [
+        "CVE-2026-158924"
+      ],
+      "affected": "Mitel MiCollab 10.0 (10.0.0.26) through 10.2 SP1 FP2 (10.2.1.205) and 9.8 SP3 FP2 (9.8.3.203) and earlier.",
+      "fixes": [
+        {
+          "component": "Mitel MiCollab",
+          "version": "10.3 (10.3.0.18)",
+          "platform": "all",
+          "branch": "10.3",
+          "cves": [
+            "CVE-2026-158924"
+          ],
+          "source_ids": [
+            "mitel-misa-2026-0006"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158924 (CVSS 9.8, newly published Dec 23, 2026 for Mitel advisory MISA-2026-0006) tracks an unauthenticated command injection flaw (MTLVULN-1694) in MiCollab's Audio, Web, and Video Conferencing (AWV) component. Unlike MISA-2026-0005, releases 10.2 SP1 FP2 and 9.8 SP3 FP2 remain affected without upgrading to 10.3 or applying the separate MISA-2026-0006 patches.",
+      "action": "Upgrade Mitel MiCollab to version 10.3 (10.3.0.18) or later, or apply Mitel's MISA-2026-0006 patches for 10.2 SP1 FP2 / 9.8 SP3 FP2 per KB000128275.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitel-misa-2026-0006"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158924",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitel-cve-2026-158924"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitel-misa-2026-0006",
+          "kind": "vendor_advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0006",
+          "label": "Mitel Product Security Advisory MISA-2026-0006",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mitel-cve-2026-158924",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158924",
+          "label": "MITRE CVE-2026-158924",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xona-sra-manager-19180",
+      "product": "Xona SRA Manager (CSG)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0: 9.4 / CVSS 3.1: 9.0) missing authentication in Xona SRA Manager (CVE-2026-19180, XSA-2026-002), with fix v5.7.0 released Dec 22, 2026.",
+      "cves": [
+        "CVE-2026-19180"
+      ],
+      "affected": "Xona SRA Manager (Manager-connected deployments) v5.3.0 through versions prior to v5.7.0.",
+      "fixes": [
+        {
+          "component": "Xona SRA Manager",
+          "version": "5.7.0",
+          "platform": "all",
+          "branch": "5.x",
+          "cves": [
+            "CVE-2026-19180"
+          ],
+          "source_ids": [
+            "xona-xsa-2026-002"
+          ]
+        }
+      ],
+      "summary": "Xona advisory XSA-2026-002 (CVE-2026-19180, CVSS 4.0: 9.4 / 3.1: 9.0) describes missing authentication for a critical function in Xona SRA Manager that lets an attacker with a foothold inside the Gateway-to-Manager Fabric access and modify sensitive Manager data. Xona notes that v5.5.4 addresses the known web-session path into the Fabric, while v5.7.0 (released Dec 22, 2026) fixes the underlying Manager flaw.",
+      "action": "Upgrade Manager-connected Xona SRA Manager deployments to v5.7.0 promptly (ensure at least v5.5.4 is in place immediately if upgrading to v5.7.0 requires scheduling).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "xona-xsa-2026-002"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-19180",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "xona-xsa-2026-002"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "xona-xsa-2026-002",
+          "kind": "vendor_advisory",
+          "url": "https://www.xonasystems.com/advisories/xsa-2026-002",
+          "label": "Xona Security Advisory XSA-2026-002 (CVE-2026-19180)",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insforge-oauth-ato-158879",
+      "product": "InsForge",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 9.1) unauthenticated remote account takeover in InsForge OAuth login (CVE-2026-158879), affecting the latest release v2.3.5 with no patch released yet.",
+      "cves": [
+        "CVE-2026-158879"
+      ],
+      "affected": "InsForge through v2.3.5 (latest release as of Dec 23, 2026).",
+      "fixes": [],
+      "summary": "CVE-2026-158879 (CVSS 9.1, published Dec 23, 2026) tracks an authentication bypass in InsForge's findOrCreateThirdPartyUser() that links OAuth identities to existing accounts using an unverified email address from Discord or GitHub, enabling unauthenticated remote account takeover. Upstream GitHub issue #2175 remains open.",
+      "action": "Disable Discord and GitHub OAuth sign-in or enforce provider email_verified checks in auth.service.ts until an official patched InsForge release ships.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-158879"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158879",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-158879"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-158879",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158879",
+          "label": "NVD CVE-2026-158879",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "insforge-issue-2175",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/InsForge/InsForge/issues/2175",
+          "label": "InsForge GitHub Issue #2175",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dir-823x-auth-bypass-158539",
+      "product": "D-Link DIR-823X",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 10.0) remote authentication bypass in D-Link DIR-823X router web server (/usr/sbin/goahead) with public exploit disclosed and no vendor patch available.",
+      "cves": [
+        "CVE-2026-158539"
+      ],
+      "affected": "D-Link DIR-823X firmware 250416.",
+      "fixes": [],
+      "summary": "CVE-2026-158539 (CVSS 10.0, published Dec 23, 2026) tracks missing authentication in D-Link DIR-823X's /usr/sbin/goahead web server via sessionid manipulation, granting unauthenticated remote access to privileged CGI endpoints. A public exploit has been disclosed and no vendor fix is listed.",
+      "action": "Disable WAN/remote management immediately, restrict the router admin interface to trusted local networks, and monitor D-Link for firmware updates or replace unsupported hardware.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-158539"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158539",
+          "score": 10,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-158539"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-158539",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158539",
+          "label": "NVD CVE-2026-158539",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-fh1201-auth-bypass-158537",
+      "product": "Tenda FH1201",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 10.0) remote authentication flaw in Tenda FH1201 router web server (/bin/httpd) with public exploit disclosed and no vendor patch available.",
+      "cves": [
+        "CVE-2026-158537"
+      ],
+      "affected": "Tenda FH1201 firmware 1.2.0.19(946).",
+      "fixes": [],
+      "summary": "CVE-2026-158537 (CVSS 10.0, published Dec 23, 2026) tracks improper authentication in the getwebuserpwd function of /bin/httpd on Tenda FH1201 routers (firmware 1.2.0.19(946)). The flaw can be triggered remotely and a public exploit has been disclosed.",
+      "action": "Disable remote/WAN administration on Tenda FH1201 routers, isolate management access to trusted LAN hosts, and plan replacement if the device is end-of-life.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-158537"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158537",
+          "score": 10,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-158537"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-158537",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158537",
+          "label": "NVD CVE-2026-158537",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-n300rt-cmdi-158536",
+      "product": "TOTOLINK N300RT",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 9.9) remote OS command injection in TOTOLINK N300RT Boa Web Server (CVE-2026-158536) with public exploit disclosed.",
+      "cves": [
+        "CVE-2026-158536"
+      ],
+      "affected": "TOTOLINK N300RT firmware V3.4.0-B20201026.2033 and V3.4.0-B20250430.1049.",
+      "fixes": [],
+      "summary": "CVE-2026-158536 (CVSS 9.9, published Dec 23, 2026) tracks a remote OS command injection flaw in the formSiteSurveyProfile function (ssid0 parameter) of TOTOLINK N300RT's Boa Web Server. A public exploit is disclosed and no vendor fix is listed.",
+      "action": "Disable WAN management on TOTOLINK N300RT routers, restrict admin access to trusted LAN clients, and replace unsupported hardware.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-158536"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158536",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-158536"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-158536",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158536",
+          "label": "NVD CVE-2026-158536",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanstack-devtools-vite-csrf-158825",
+      "product": "TanStack devtools-vite",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "High (CVSS 8.8) CSRF in @tanstack/devtools-vite allows a malicious website visited by a developer to install arbitrary npm packages via the local Vite dev server (CVE-2026-158825).",
+      "cves": [
+        "CVE-2026-158825"
+      ],
+      "affected": "@tanstack/devtools-vite through 0.8.8.",
+      "fixes": [],
+      "summary": "CVE-2026-158825 (CVSS 3.1: 8.8 / CVSS 4.0: 8.7, published Dec 23, 2026) tracks a CSRF flaw in TanStack devtools-vite's ServerEventBus, which accepts unauthenticated cross-origin POST requests to /__devtools/send without Host or Origin validation, enabling a malicious webpage to trigger install-devtools and install attacker-chosen npm packages on a developer's machine.",
+      "action": "Update @tanstack/devtools-vite past 0.8.8 once a release with Origin/Host checks is available, avoid running devtools-vite while browsing untrusted websites, and keep the dev server bound strictly to localhost.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-158825"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158825",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-158825"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-158825",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158825",
+          "label": "NVD CVE-2026-158825",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "tanstack-pr-545",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/TanStack/devtools/pull/545",
+          "label": "TanStack/devtools PR #545",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gitolite-deny-bypass-158803",
+      "product": "Gitolite",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 4.0: 8.6 / 3.1: 8.1) authorization bypass in Gitolite 3.0 before 3.6.16 allows authenticated users to bypass repository deny rules via '//' or '/./' paths (CVE-2026-158803).",
+      "cves": [
+        "CVE-2026-158803"
+      ],
+      "affected": "Gitolite 3.0 prior to 3.6.16.",
+      "fixes": [
+        {
+          "component": "Gitolite",
+          "version": "3.6.16",
+          "platform": "all",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-158803"
+          ],
+          "source_ids": [
+            "gitolite-commit-ee4590cb",
+            "mitre-cve-2026-158803"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158803 (CVSS 4.0: 8.6 / 3.1: 8.1, published Dec 23, 2026) tracks an improper path equivalence flaw in Gitolite's access() and sanity() functions (src/lib/Gitolite/Conf/Load.pm) that lets authenticated users bypass deny rules by requesting a denied repository with '//' or '/./' sequences.",
+      "action": "Upgrade Gitolite servers to v3.6.16 (or apply commit ee4590cb88939b80e5da90f8a7bda1f1cbe4cf73) promptly.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158803"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158803",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158803"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158803",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158803",
+          "label": "MITRE CVE-2026-158803",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gitolite-commit-ee4590cb",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sitaramc/gitolite/commit/ee4590cb88939b80e5da90f8a7bda1f1cbe4cf73",
+          "label": "Gitolite fix commit ee4590cb",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cocoindex-sqli-158947",
+      "product": "CocoIndex",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical/High (CVSS 4.0: 9.2 / 3.1: 8.1) SQL injection in CocoIndex Postgres and SQLite target connectors (CVE-2026-158947), fixed in v1.0.4.",
+      "cves": [
+        "CVE-2026-158947"
+      ],
+      "affected": "CocoIndex 1.0.0-alpha.7 through versions prior to 1.0.4.",
+      "fixes": [
+        {
+          "component": "cocoindex",
+          "version": "1.0.4",
+          "platform": "all",
+          "branch": "1.0",
+          "cves": [
+            "CVE-2026-158947"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158947"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158947 (CVSS 4.0: 9.2 / 3.1: 8.1, published Dec 23, 2026) tracks SQL injection in CocoIndex's Postgres and SQLite target connectors where table, schema, and column identifiers were quoted without escaping embedded double quotes.",
+      "action": "Upgrade cocoindex to version 1.0.4 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158947"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158947",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158947"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158947",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158947",
+          "label": "MITRE CVE-2026-158947",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keras-extract-symlink-13123",
+      "product": "Keras",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Symlink directory traversal in Keras archive extraction utilities (keras.utils.get_file / extract_archive, CVE-2026-13123) when extracting untrusted TAR archives.",
+      "cves": [
+        "CVE-2026-13123"
+      ],
+      "affected": "Keras 3.15.0 (prior to commit 9867df45c456dd1077a6243bb56219f66e288150).",
+      "fixes": [
+        {
+          "component": "keras",
+          "version": "commit 9867df45 (PR #23015)",
+          "platform": "all",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-13123"
+          ],
+          "source_ids": [
+            "keras-commit-9867df45"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-13123 (published Dec 23, 2026) tracks a symlink directory traversal flaw in keras.utils.get_file(extract=True) and keras.utils.extract_archive in Keras 3.15.0 that allowed a crafted TAR archive containing a symlink to write files outside the extraction directory. Fixed upstream via realpath containment checks in commit 9867df45.",
+      "action": "Update Keras to a release including commit 9867df45 (PR #23015) and avoid extracting untrusted TAR archives with keras.utils.get_file(extract=True).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-13123"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-13123",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13123",
+          "label": "NVD CVE-2026-13123",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "keras-commit-9867df45",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/keras-team/keras/commit/9867df45c456dd1077a6243bb56219f66e288150",
+          "label": "Keras fix commit 9867df45 (PR #23015)",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joplin-enex-objid-traversal-pr17430",
+      "product": "Joplin Desktop & CLI",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/laurent22/joplin/pull/17430",
+        "original_published_at": "2026-12-23T11:55:30Z",
+        "first_seen_at": "2026-12-23T18:24:09Z",
+        "detected_via": "github:security_pr"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Pre-CVE security fix merged in Joplin Desktop & CLI (PR #17430): unvalidated <recognition> objID in ENEX import could create empty files outside the temporary directory.",
+      "cves": [],
+      "affected": "Joplin Desktop and CLI releases prior to the fix merged in PR #17430 (Dec 23, 2026).",
+      "fixes": [],
+      "summary": "Early signal: Joplin merged security PR #17430 fixing path validation in the ENEX importer, where an unvalidated <recognition> objID attribute was used to construct temporary file paths, allowing a crafted ENEX file to create empty files outside the temporary directory. No CVE or release advisory has been published yet.",
+      "action": "Avoid importing untrusted ENEX files in Joplin Desktop or CLI until a release containing PR #17430 is published, then update.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "joplin-pr-17430"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "joplin-pr-17430",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/laurent22/joplin/pull/17430",
+          "label": "Joplin PR #17430: Validate recognition objID when importing ENEX files",
+          "checked_at": "2026-12-23T18:31:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ],
+      "gaps": "No CVE, CVSS score, or packaged release advisory has been published yet; the fix was merged in PR #17430."
     }
   ]
 }
