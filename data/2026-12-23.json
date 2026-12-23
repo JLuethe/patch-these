@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T12:27:37Z",
+  "updated_at": "2026-12-23T14:34:03Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -36,6 +36,26 @@
         "acymailing-xss-subscriber-takeover-148758",
         "quentn-wp-unauth-privesc-126719",
         "libcurl-schannel-uaf-124335"
+      ]
+    },
+    {
+      "at": "2026-12-23T14:34:03Z",
+      "summary": "6 AM PT full morning run: added Act soon early signal for YOOtheme Pro critical update (CVE-2026-154967, fixed in 4.5.37/5.0.60, MITRE record pending) and 13 verified items (vm2 CVE-2026-93603/93606, OpenAM CVE-2026-62261/63468, Keras CVE-2026-14284, Apache APISIX Ingress Controller CVE-2026-156462/156463, Linux kernel TUN/TAP UAF CVE-2026-146388/146391, suricata-update CVE-2026-63347, OpenClaw CVE-2026-100570, D-Link DIR-819 CVE-2026-158716, TOTOLINK N350RT CVE-2026-158533, Smart Gateways CVE-2026-158779, Hugging Face Transformers CVE-2026-12498, NLTK CVE-2026-12641, and EFence MDM CVE-2026-157120).",
+      "item_ids": [
+        "yootheme-pro-unauth-rce-154967",
+        "vm2-sandbox-escape-rce-93603-93606",
+        "openam-rce-62261-63468",
+        "keras-deserialization-rce-14284",
+        "apache-apisix-ingress-156462-156463",
+        "linux-kernel-tun-tap-uaf-146388-146391",
+        "suricata-update-path-traversal-63347",
+        "openclaw-gmail-setup-rce-100570",
+        "dlink-dir-819-cmdi-158716",
+        "totolink-n350rt-overflow-158533",
+        "smart-gateways-default-creds-158779",
+        "huggingface-transformers-path-traversal-12498",
+        "nltk-maltparser-rce-12641",
+        "efence-mdm-missing-auth-157120"
       ]
     }
   ],
@@ -283,7 +303,7 @@
       "cves": [
         "CVE-2026-146285"
       ],
-      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19–7.3.x branches prior to stable fix commits.",
+      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19\u20137.3.x branches prior to stable fix commits.",
       "fixes": [
         {
           "component": "Linux kernel",
@@ -1015,7 +1035,7 @@
         "CVE-2026-97217",
         "CVE-2026-97221"
       ],
-      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3–4.22.0).",
+      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3\u20134.22.0).",
       "fixes": [
         {
           "component": "MStore API",
@@ -2372,7 +2392,7 @@
       "priority": "monitor",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0–8.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
+      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0\u20138.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
       "cves": [
         "CVE-2026-124335"
       ],
@@ -2440,6 +2460,1044 @@
             "affected",
             "cvss",
             "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yootheme-pro-unauth-rce-154967",
+      "product": "YOOtheme Pro (WordPress and Joomla)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://bsky.app/profile/yootheme.bsky.social/post/3n5dnf6kqgk2t",
+        "original_published_at": "2026-12-23T13:12:04Z",
+        "first_seen_at": "2026-12-23T14:21:00Z",
+        "detected_via": "bluesky:watch:yootheme.bsky.social"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Vendor announced a critical security update for YOOtheme Pro 4 and 5 fixing CVE-2026-154967, and independent lab testing reported unauthenticated PHP function execution on 5.0.59; MITRE CVE record is not yet published.",
+      "cves": [
+        "CVE-2026-154967"
+      ],
+      "affected": "YOOtheme Pro 4 prior to 4.5.37 and YOOtheme Pro 5 prior to 5.0.60 (including 5.0.59) on WordPress and Joomla.",
+      "fixes": [],
+      "summary": "Early signal: YOOtheme announced a critical security update on its official Bluesky account fixing several vulnerabilities including CVE-2026-154967 in YOOtheme Pro 4.5.37, 5.0.60, and 5.1.0 Beta 4. Security service mySites.guru reported reproducing unauthenticated PHP function execution against 5.0.59 in its lab. The official MITRE CVE record and full vendor advisory text are not yet published.",
+      "action": "Update YOOtheme Pro on WordPress and Joomla sites immediately to 4.5.37, 5.0.60, or 5.1.0 Beta 4, and review web server logs for suspicious unauthenticated requests.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "bsky-yootheme-154967",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/yootheme.bsky.social/post/3n5dnf6kqgk2t",
+          "label": "YOOtheme official Bluesky announcement of critical update (CVE-2026-154967)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bsky-mysitesguru-154967",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/mysites.guru/post/3n5dphslvnn2v",
+          "label": "mySites.guru lab report on CVE-2026-154967 unauthenticated PHP execution in YOOtheme Pro 5.0.59",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        }
+      ],
+      "gaps": "MITRE CVE-2026-154967 record and full written vendor advisory are not yet published."
+    },
+    {
+      "id": "vm2-sandbox-escape-rce-93603-93606",
+      "product": "vm2 (Node.js sandbox)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two CVSS 10.0 critical sandbox escape vulnerabilities (CVE-2026-93603 and CVE-2026-93606) in vm2 <= 3.12.0 allow untrusted sandboxed JavaScript to achieve host remote code execution; fixed in 3.12.1.",
+      "cves": [
+        "CVE-2026-93603",
+        "CVE-2026-93606"
+      ],
+      "affected": "vm2 npm package versions <= 3.12.0.",
+      "fixes": [
+        {
+          "component": "vm2",
+          "version": "3.12.1",
+          "platform": "Node.js",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-93603",
+            "CVE-2026-93606"
+          ],
+          "source_ids": [
+            "ghsa-j89j-5m6r-cr2q",
+            "ghsa-6454-5x88-m6jw"
+          ]
+        }
+      ],
+      "summary": "vm2 <= 3.12.0 contains two CVSS 10.0 critical sandbox escape flaws: nullish this-receiver handling on non-strict host functions (CVE-2026-93603, GHSA-j89j-5m6r-cr2q) and host Promise species handling (CVE-2026-93606, GHSA-6454-5x88-m6jw) both allow untrusted code inside the sandbox to escape and execute arbitrary code on the host.",
+      "action": "Upgrade vm2 to 3.12.1 immediately in any Node.js service that executes untrusted JavaScript, or isolate untrusted execution in an OS/container boundary.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-j89j-5m6r-cr2q",
+          "ghsa-6454-5x88-m6jw"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-93603",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-j89j-5m6r-cr2q"
+          ]
+        },
+        {
+          "cve": "CVE-2026-93606",
+          "score": 10.0,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-6454-5x88-m6jw"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-j89j-5m6r-cr2q",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-j89j-5m6r-cr2q",
+          "label": "GitHub Advisory GHSA-j89j-5m6r-cr2q (vm2 CVE-2026-93603, CVSS 10.0)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-6454-5x88-m6jw",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-6454-5x88-m6jw",
+          "label": "GitHub Advisory GHSA-6454-5x88-m6jw (vm2 CVE-2026-93606, CVSS 10.0)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openam-rce-62261-63468",
+      "product": "OpenIdentityPlatform OpenAM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical RCE vulnerabilities in OpenAM <= 16.1.1 \u2014 Groovy script sandbox escape (CVE-2026-62261, CVSS 9.9) and XACML policy import RCE (CVE-2026-63468, CVSS 9.1) \u2014 alongside pre-auth LDAP injection, SSRF, and federation bypasses; fixed in 16.1.2.",
+      "cves": [
+        "CVE-2026-62261",
+        "CVE-2026-63468",
+        "CVE-2026-104878",
+        "CVE-2026-63463",
+        "CVE-2026-63488"
+      ],
+      "affected": "OpenIdentityPlatform OpenAM versions <= 16.1.1.",
+      "fixes": [
+        {
+          "component": "OpenAM",
+          "version": "16.1.2",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-62261",
+            "CVE-2026-63468",
+            "CVE-2026-104878",
+            "CVE-2026-63463",
+            "CVE-2026-63488"
+          ],
+          "source_ids": [
+            "ghsa-5hgj-6j53-p729",
+            "ghsa-f4gj-9m66-8rcx"
+          ]
+        }
+      ],
+      "summary": "OpenIdentityPlatform OpenAM <= 16.1.1 is affected by multiple critical and high-severity vulnerabilities fixed in 16.1.2, led by a Groovy script sandbox escape causing authenticated RCE (CVE-2026-62261, CVSS 9.9) and RCE via XACML policy import (CVE-2026-63468, CVSS 9.1), plus unauthenticated federation-management access (CVE-2026-104878), unauthenticated stored SSRF (CVE-2026-63463), and pre-authentication LDAP injection (CVE-2026-63488).",
+      "action": "Upgrade OpenAM deployments to 16.1.2 and restrict administrative scripting, XACML import, and Liberty ID-FF endpoints.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-5hgj-6j53-p729",
+          "ghsa-f4gj-9m66-8rcx"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-62261",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-5hgj-6j53-p729"
+          ]
+        },
+        {
+          "cve": "CVE-2026-63468",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-f4gj-9m66-8rcx"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-5hgj-6j53-p729",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-5hgj-6j53-p729",
+          "label": "GitHub Advisory GHSA-5hgj-6j53-p729 (OpenAM CVE-2026-62261, CVSS 9.9)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-f4gj-9m66-8rcx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-f4gj-9m66-8rcx",
+          "label": "GitHub Advisory GHSA-f4gj-9m66-8rcx (OpenAM CVE-2026-63468, CVSS 9.1)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keras-deserialization-rce-14284",
+      "product": "Keras (keras-team/keras)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) arbitrary code execution in keras-team/keras when deserializing attacker-controlled model or configuration files; fixed in 3.12.3 and 3.15.0.",
+      "cves": [
+        "CVE-2026-14284"
+      ],
+      "affected": "keras-team/keras versions prior to 3.12.3 (3.12.x branch) and prior to 3.15.0.",
+      "fixes": [
+        {
+          "component": "keras",
+          "version": "3.12.3",
+          "platform": "Python",
+          "branch": "3.12.x",
+          "cves": [
+            "CVE-2026-14284"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-14284",
+            "keras-commit-55888d3"
+          ]
+        },
+        {
+          "component": "keras",
+          "version": "3.15.0",
+          "platform": "Python",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-14284"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-14284",
+            "keras-commit-55888d3"
+          ]
+        }
+      ],
+      "summary": "Keras (keras-team/keras) versions prior to 3.12.3 and 3.15.0 contain a critical arbitrary code execution vulnerability (CVE-2026-14284, CVSS 9.8) triggered when deserializing attacker-controlled configuration data.",
+      "action": "Upgrade Keras to 3.12.3 or 3.15.0 (or later) and avoid loading untrusted model archives or configuration files.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-14284"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-14284",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-14284"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-14284",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-14284",
+          "label": "MITRE CVE-2026-14284 (keras-team/keras Arbitrary Code Execution)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "keras-commit-55888d3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/keras-team/keras/commit/55888d3becbdbb45dc16a55b489900f911e2dde5",
+          "label": "Keras upstream fix commit 55888d3 for CVE-2026-14284",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-apisix-ingress-156462-156463",
+      "product": "Apache APISIX Ingress Controller",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High (CVSS 8.5) flaws in Apache APISIX Ingress Controller 2.0.0-2.1.x allow unauthenticated admission webhook access (CVE-2026-156462) and Kubernetes secret disclosure via Ingress/Gateway API resources (CVE-2026-156463); fixed in 2.2.0.",
+      "cves": [
+        "CVE-2026-156462",
+        "CVE-2026-156463"
+      ],
+      "affected": "Apache APISIX Ingress Controller 2.1.0 before 2.2.0 (CVE-2026-156462) and 2.0.0 before 2.2.0 (CVE-2026-156463).",
+      "fixes": [
+        {
+          "component": "Apache APISIX Ingress Controller",
+          "version": "2.2.0",
+          "platform": "Kubernetes",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-156462",
+            "CVE-2026-156463"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-156462",
+            "mitre-cve-2026-156463"
+          ]
+        }
+      ],
+      "summary": "Apache APISIX Ingress Controller versions prior to 2.2.0 suffer from two CVSS 8.5 vulnerabilities: missing authentication on the admission validation webhook allowing any cluster workload to invoke it (CVE-2026-156462), and an injection flaw via Ingress and Gateway API resources enabling secret disclosure (CVE-2026-156463).",
+      "action": "Upgrade Apache APISIX Ingress Controller to 2.2.0 and enforce Kubernetes NetworkPolicies restricting access to the admission webhook.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-156462",
+          "mitre-cve-2026-156463"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156462",
+          "score": 8.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156462"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156463",
+          "score": 8.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156463"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-156462",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156462",
+          "label": "MITRE CVE-2026-156462 (Apache APISIX Ingress Controller unauthenticated webhook)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-156463",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156463",
+          "label": "MITRE CVE-2026-156463 (Apache APISIX Ingress Controller secret disclosure)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-tun-tap-uaf-146388-146391",
+      "product": "Linux kernel (TUN and TAP networking drivers)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Long-standing struct file use-after-free flaws in Linux kernel TUN (CVE-2026-146388) and TAP (CVE-2026-146391) drivers disclosed in a 548-CVE Linux kernel batch; fixes are merged in stable kernel trees.",
+      "cves": [
+        "CVE-2026-146388",
+        "CVE-2026-146391"
+      ],
+      "affected": "Linux kernel releases with the vulnerable tun_chr_open / tap_open socket file-pointer handling prior to the December 2026 stable kernel fixes.",
+      "fixes": [
+        {
+          "component": "Linux kernel TUN/TAP",
+          "version": "stable commits c4631acc0eb7 / 63bbe3d741d5",
+          "platform": "Linux",
+          "branch": "stable",
+          "cves": [
+            "CVE-2026-146388",
+            "CVE-2026-146391"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-146388",
+            "mitre-cve-2026-146391"
+          ]
+        }
+      ],
+      "summary": "Part of a large 548-CVE Linux kernel disclosure wave, CVE-2026-146388 (TUN) and CVE-2026-146391 (TAP) fix long-standing struct file use-after-free vulnerabilities where the socket file pointer was not cleared on release, risking local kernel memory disclosure or corruption on multi-tenant and container hosts.",
+      "action": "Apply your Linux distribution's latest kernel security updates containing the December 2026 TUN/TAP stable fixes and reboot affected hosts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-146388",
+          "mitre-cve-2026-146391"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-146388",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-146388",
+          "label": "MITRE CVE-2026-146388 (Linux kernel tun struct file UAF)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-146391",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-146391",
+          "label": "MITRE CVE-2026-146391 (Linux kernel tap struct file UAF)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suricata-update-path-traversal-63347",
+      "product": "suricata-update",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.1) path traversal in suricata-update < 1.3.8 allows a malicious or compromised rule archive to write arbitrary files on IDS/IPS sensors; fixed in 1.3.8.",
+      "cves": [
+        "CVE-2026-63347"
+      ],
+      "affected": "suricata-update versions prior to 1.3.8.",
+      "fixes": [
+        {
+          "component": "suricata-update",
+          "version": "1.3.8",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-63347"
+          ],
+          "source_ids": [
+            "ghsa-6v4p-4w5x-9fp2"
+          ]
+        }
+      ],
+      "summary": "suricata-update versions prior to 1.3.8 contain a path traversal vulnerability (CVE-2026-63347, GHSA-6v4p-4w5x-9fp2, CVSS 8.1) when extracting rule archives, allowing arbitrary file write on Suricata hosts that pull untrusted or compromised rule feeds.",
+      "action": "Upgrade suricata-update to 1.3.8 or later on all Suricata IDS/IPS sensors.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-6v4p-4w5x-9fp2"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-63347",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-6v4p-4w5x-9fp2"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-6v4p-4w5x-9fp2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-6v4p-4w5x-9fp2",
+          "label": "GitHub Advisory GHSA-6v4p-4w5x-9fp2 (suricata-update CVE-2026-63347)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openclaw-gmail-setup-rce-100570",
+      "product": "OpenClaw",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 7.8) code execution via Workspace Cloud SDK arguments during Gmail setup (CVE-2026-100570), published alongside four companion OpenClaw advisories; fixed in 2026.8.1.",
+      "cves": [
+        "CVE-2026-100570",
+        "CVE-2026-59261",
+        "CVE-2026-100597",
+        "CVE-2026-100580",
+        "CVE-2026-100579"
+      ],
+      "affected": "OpenClaw versions >= 2026.3.28 and < 2026.8.1.",
+      "fixes": [
+        {
+          "component": "OpenClaw",
+          "version": "2026.8.1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-100570",
+            "CVE-2026-59261",
+            "CVE-2026-100597",
+            "CVE-2026-100580",
+            "CVE-2026-100579"
+          ],
+          "source_ids": [
+            "ghsa-5mrc-77hj-xjxv"
+          ]
+        }
+      ],
+      "summary": "OpenClaw released five security advisories led by CVE-2026-100570 (GHSA-5mrc-77hj-xjxv, CVSS 7.8), where workspace Cloud SDK arguments could trigger code execution during Gmail setup, alongside companion flaws covering workspace dotenv credential overrides (CVE-2026-59261), OpenShell path validation races (CVE-2026-100597), cron command payload handling (CVE-2026-100580), and spoofed requester provenance in message.action (CVE-2026-100579).",
+      "action": "Update OpenClaw installations to 2026.8.1 or later and avoid running untrusted workspaces before patching.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-5mrc-77hj-xjxv"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-100570",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-5mrc-77hj-xjxv"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-5mrc-77hj-xjxv",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv",
+          "label": "GitHub Advisory GHSA-5mrc-77hj-xjxv (OpenClaw CVE-2026-100570)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dir-819-cmdi-158716",
+      "product": "D-Link DIR-819 router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "High (CVSS 8.8) OS command injection in D-Link DIR-819 firmware 1.06B05-1.06B06 via /cgi-bin/webupg (D-Link SAP10489); router is end-of-life with no firmware fix.",
+      "cves": [
+        "CVE-2026-158716"
+      ],
+      "affected": "D-Link DIR-819 firmware versions 1.06B05 through 1.06B06.",
+      "fixes": [],
+      "summary": "D-Link DIR-819 firmware 1.06B05 through 1.06B06 contains an OS command injection vulnerability (CVE-2026-158716, CVSS 8.8, D-Link SAP10489) in /cgi-bin/webupg where the cmd parameter is passed directly to popen().",
+      "action": "Replace end-of-life D-Link DIR-819 routers with a currently supported model; if immediate replacement is impossible, disable WAN management and isolate the management interface.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158716"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158716",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158716"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158716",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158716",
+          "label": "MITRE CVE-2026-158716 (D-Link DIR-819 OS command injection)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "dlink-sap10489",
+          "kind": "vendor_advisory",
+          "url": "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10489",
+          "label": "D-Link Security Announcement SAP10489",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-n350rt-overflow-158533",
+      "product": "TOTOLINK N350RT router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical (CVSS 9.9) stack-based buffer overflow in TOTOLINK N350RT firmware 9.3.5u.6466_B20250825 via cstecgi.cgi setPasswordCfg with no confirmed vendor fix.",
+      "cves": [
+        "CVE-2026-158533"
+      ],
+      "affected": "TOTOLINK N350RT firmware version 9.3.5u.6466_B20250825.",
+      "fixes": [],
+      "summary": "TOTOLINK N350RT firmware 9.3.5u.6466_B20250825 contains a critical stack-based buffer overflow (CVE-2026-158533, CVSS 9.9) in the setPasswordCfg function of cstecgi.cgi.",
+      "action": "Disable remote/WAN web administration on TOTOLINK N350RT routers, restrict LAN management access, and replace the device if no patched firmware is released.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158533"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158533",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158533"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158533",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158533",
+          "label": "MITRE CVE-2026-158533 (TOTOLINK N350RT cstecgi.cgi stack overflow)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smart-gateways-default-creds-158779",
+      "product": "Smart Gateways Smart Meter Gateway",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical (CVSS 9.8) default administrative credentials in Smart Gateways Smart Meter Gateway firmware through 2026120201 allow unauthenticated remote administrative takeover.",
+      "cves": [
+        "CVE-2026-158779"
+      ],
+      "affected": "Smart Gateways Smart Meter Gateway firmware versions through 2026120201.",
+      "fixes": [],
+      "summary": "Smart Gateways Smart Meter Gateway firmware through 2026120201 ships with default administrative credentials (CVE-2026-158779, CVSS 9.8), enabling unauthenticated remote attackers with network reachability to take administrative control of the device.",
+      "action": "Change default administrative credentials immediately if supported, keep Smart Meter Gateway devices off the public internet on an isolated IoT VLAN, and check Smart Gateways for updated firmware.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158779"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158779",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158779"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158779",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158779",
+          "label": "MITRE CVE-2026-158779 (Smart Gateways Smart Meter Gateway default credentials)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huggingface-transformers-path-traversal-12498",
+      "product": "Hugging Face Transformers",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 7.1) path traversal in huggingface/transformers < 5.10.1 via BarkProcessor.from_pretrained; fixed in 5.10.1.",
+      "cves": [
+        "CVE-2026-12498"
+      ],
+      "affected": "huggingface/transformers versions prior to 5.10.1.",
+      "fixes": [
+        {
+          "component": "transformers",
+          "version": "5.10.1",
+          "platform": "Python",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-12498"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-12498",
+            "transformers-commit-1b8ec34"
+          ]
+        }
+      ],
+      "summary": "Hugging Face Transformers prior to 5.10.1 contains a path traversal vulnerability (CVE-2026-12498, CVSS 7.1) in BarkProcessor.from_pretrained when loading untrusted model repositories or paths.",
+      "action": "Upgrade huggingface/transformers to 5.10.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-12498"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-12498",
+          "score": 7.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-12498"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-12498",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-12498",
+          "label": "MITRE CVE-2026-12498 (huggingface/transformers path traversal)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "transformers-commit-1b8ec34",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/huggingface/transformers/commit/1b8ec344fb6c277235fc76c37e7a5c156a1f0ddc",
+          "label": "Hugging Face Transformers fix commit 1b8ec34",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nltk-maltparser-rce-12641",
+      "product": "NLTK (Natural Language Toolkit)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High (CVSS 7.0) remote code execution via current-working-directory search path in NLTK 3.10.0 MaltParser, disclosed alongside additional NLTK 3.9.4/3.10.0-rc1 path traversal and code execution CVEs.",
+      "cves": [
+        "CVE-2026-12641"
+      ],
+      "affected": "NLTK 3.10.0 (with companion disclosures affecting 3.9.4 and 3.10.0-rc1).",
+      "fixes": [],
+      "summary": "NLTK 3.10.0 contains a remote code execution vulnerability (CVE-2026-12641, CVSS 7.0) in its MaltParser component due to unsafe current-working-directory search path handling, published alongside multiple path traversal and code execution CVEs affecting NLTK 3.9.4 and 3.10.0-rc1.",
+      "action": "Avoid running NLTK MaltParser in untrusted or shared working directories, restrict untrusted corpus/downloader inputs, and watch upstream NLTK for patched releases.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-12641"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-12641",
+          "score": 7.0,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-12641"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-12641",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-12641",
+          "label": "MITRE CVE-2026-12641 (NLTK MaltParser RCE)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efence-mdm-missing-auth-157120",
+      "product": "Thinking Software Technology EFence",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High (CVSS 7.5) missing authentication in EFence <= 1.2.66 DB 55 lets unauthenticated remote attackers remove mobile device management controls (TWCERT).",
+      "cves": [
+        "CVE-2026-157120"
+      ],
+      "affected": "Thinking Software Technology EFence versions through 1.2.66 DB 55.",
+      "fixes": [],
+      "summary": "Thinking Software Technology EFence through 1.2.66 DB 55 lacks authentication on an MDM control endpoint (CVE-2026-157120, CVSS 7.5), allowing unauthenticated remote attackers to strip mobile device management controls from enrolled devices.",
+      "action": "Restrict network access to EFence management interfaces to trusted internal networks and contact Thinking Software Technology for patched builds above 1.2.66 DB 55.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157120"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157120",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157120"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157120",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157120",
+          "label": "MITRE CVE-2026-157120 (EFence missing authentication)",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "twcert-efence-157120",
+          "kind": "vendor_advisory",
+          "url": "https://www.twcert.org.tw/en/cp-139-11616-dfbe3-2.html",
+          "label": "TWCERT/CC advisory for Thinking Software Technology EFence CVE-2026-157120",
+          "checked_at": "2026-12-23T14:34:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
           ]
         }
       ]
