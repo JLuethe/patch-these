@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-22.md) · [Structured data](data/2026-12-22.json)
 
-Coverage: 22 December 2026. Updated: 22 Dec 2026 · 2:32 PM PST.
+Coverage: 22 December 2026. Updated: 22 Dec 2026 · 4:23 PM PST.
 
 ### Early signals: not yet verified
 
@@ -21,6 +21,7 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 2:32 PM PST.
 - **Not yet verified. Independence unconfirmed. New report. [Moodle](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-moodle-url-downloader-ssrf-2026-12):** Disable the URL Downloader repository plugin in Moodle site administration if not required, enforce network-layer egress filtering blocking loopback, RFC 1918, and cloud metadata endpoints, and monitor Moodle security advisories for an official fix. Source: [Unidade 37 Security Research (scallop): Moodle 5.3.2 authenticated SSRF via file parameter](https://scall0p.github.io/2026/12/22/moodle-ssrf.html) · [@sc4ll0p on X: Full-read SSRF in Moodle's URL Downloader file parameter](https://x.com/sc4ll0p/status/2135279966879141971).
 - **Not yet verified. Independence unconfirmed. New report. [Deno](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-deno-node-vm-cacheddata-2-9-10):** Upgrade Deno to version 2.9.10 or later, especially on deployments executing untrusted code or using node:vm. Source: [Deno v2.9.10 Release Notes (#37410)](https://github.com/denoland/deno/releases/tag/v2.9.10) · [@revereintel on X: Deno 2.9.10 node:vm cachedData sandbox escape notice](https://x.com/revereintel/status/2135456649523634630).
 - **Not yet verified. Single source. New report. [Swoole (PHP extension, including Laravel Octane)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-swoole-unauth-file-delete-silent-fix):** Upgrade Swoole (including Laravel Octane deployments) to 6.3.2, 6.2.7, or 6.1.14 or later, since composer audit will not flag this unannounced fix. Source: [@kikomanasijev on X: Swoole silent arbitrary file deletion fix disclosure](https://x.com/kikomanasijev/status/2135467895673303079).
+- **Not yet verified. Independence unconfirmed. New report. [CyberPanel](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-cyberpanel-leaveswarm-cmdi-157164):** Restrict network access to the CyberPanel management panel and Cloud API immediately to trusted administrative IPs, audit privileged accounts, and monitor CyberPanel for an official patch. Source: [CVE-2026-157164 CNA record (CyberPanel Cloud API leaveSwarm)](https://www.cve.org/CVERecord?id=CVE-2026-157164) · [CISA Known Exploited Vulnerabilities catalog check (2026-12-22)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
 
 ### For everyone
 
@@ -35,6 +36,7 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 2:32 PM PST.
 - **[GL.iNet Routers (AstroWarp SD-WAN module)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-glinet-astrowarp-156901) — Act soon / Mitigate:** Restrict GL.iNet router management and API interfaces strictly to trusted LAN networks (disable WAN/remote admin access) and install the vendor firmware update as soon as GL.iNet publishes the listed fix release for your model.
 - **[Edimax BR-6428nS V2 Router](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-edimax-br6428ns-156911-156912) — Act soon / Mitigate:** Disable WAN/remote management immediately, change default credentials, isolate the router's management interface from untrusted LAN clients, or replace the device with a supported router.
 - **[Apache NimBLE](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-apache-nimble-ble-125417) — Act soon / Update:** Firmware and device maintainers using Apache NimBLE should upgrade to 1.11.0 and ship updated device firmware; end users should install firmware updates from device vendors as they become available.
+- **[MSI Center](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-msi-center-centralserver-lpe-157961) — Act soon / Mitigate:** Uninstall MSI Center if it is not required on multi-user Windows PCs, or watch for an updated MSI Center release from MSI and apply it as soon as available.
 
 ### For app and server owners
 
@@ -97,6 +99,16 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 2:32 PM PST.
 - **[Vercel eve (self-hosted, npm)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-vercel-eve-workflow-rce) — Act soon / Update:** Upgrade self-hosted eve deployments to version 0.83.0 or later, restrict external access to /.well-known/workflow/v1/flow, and audit recent workflow runs for unexpected activity.
 - **[NixOS services.writefreely module](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-nixos-writefreely-static-admin-pw) — Act soon / Update:** Change the WriteFreely admin password immediately on existing NixOS deployments, update to the patched NixOS Unstable or 26.11 channel, and configure initialPasswordFile for new deployments.
 - **[Apache NimBLE](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-apache-nimble-le-audio-125428) — Act soon / Update:** Upgrade Apache NimBLE to version 1.11.0 or later in affected firmware builds.
+- **[Proxmox VE (libpve-network-api-perl)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-proxmox-libpve-network-cmdi-158251) — Act soon / Update:** Update libpve-network-api-perl to version 1.6.16 or later on all Proxmox VE nodes and review which accounts hold the PVESDNAdmin role.
+- **[Evidian Web Access Manager (WAM)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-evidian-wam-webauthn-auth-bypass-146670) — Act soon / Update:** Apply the Evidian WAM security update referenced in advisory q009697 immediately on on-premise deployments, confirm SaaS tenants are updated, and audit recently registered WebAuthn/FIDO2 authenticators for unauthorized devices.
+- **[Adobe Experience Manager &amp; AEM Forms](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-adobe-aem-forms-rce-119015-119016-121278) — Act soon / Update:** Upgrade AEM Forms to 6.5.26.0 or apply 6.5 LTS SP3 Cumulative Security Hotfix 6.1.298 (APSB26-240), and install the GRANITE-77606 hotfix on AEM 6.5 and 6.5 LTS deployments (APSB26-199).
+- **[Red Hat Agent Sandbox &amp; Multicluster Global Hub Operators](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-redhat-agent-sandbox-globalhub-158192-158189) — Act soon / Mitigate:** Follow Red Hat guidance in RHSB-2026-022 and KB articles 7151687 and 7151620 to restrict network reachability to the Agent Sandbox router, audit OLMv0 RBAC role aggregation, and apply Red Hat operator updates as they release.
+- **[Apache Tomcat](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-apache-tomcat-webdav-bypass-138046) — Act soon / Update:** Upgrade Apache Tomcat to 11.0.30, 10.1.63, or 9.0.125 immediately, and disable WebDAV write methods where not required.
+- **[rConfig Core &amp; Pro](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-rconfig-saml-tls-vue-xss-158270-158271) — Act soon / Update:** Upgrade rConfig Core to 8.3.10 or later and rConfig Pro to 8.5.1 or later.
+- **[Kodbox](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-kodbox-kodsso-host-header-bypass-158243) — Act soon / Update:** Upgrade Kodbox to version 1.71.04 or later and enforce strict Host header validation at the reverse proxy.
+- **[Outstatic](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-outstatic-media-xss-158278) — Act soon / Update:** Upgrade Outstatic to version 2.2.6 or later.
+- **[Arize Phoenix](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-arize-phoenix-reset-poisoning-157865) — Act soon / Update:** Update Arize Phoenix to a release incorporating commit 77675c9a80533bc7d995b4facdba56986c6e363a and configure an explicit trusted base URL.
+- **[Grafana OSS &amp; Enterprise](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-grafana-explore-node-graph-xss-130389) — Act soon / Update:** Update Grafana OSS and Enterprise to the patched releases listed in Grafana's CVE-2026-130389 security advisory.
 
 <!-- END GENERATED EDITION -->
 

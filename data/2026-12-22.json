@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-22T22:32:29Z",
+  "updated_at": "2026-12-23T00:23:00Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -112,6 +112,24 @@
         "vercel-eve-workflow-rce",
         "nixos-writefreely-static-admin-pw",
         "apache-nimble-le-audio-125428"
+      ]
+    },
+    {
+      "at": "2026-12-23T00:23:00Z",
+      "summary": "Added 12 items from the 4 PM social scan (11 verified Act soon, 1 early signal Act soon): Proxmox VE libpve-network-api-perl OS command injection CVE-2026-158251, Evidian WAM WebAuthn missing auth CVE-2026-146670, Adobe AEM & AEM Forms critical RCEs CVE-2026-119015/119016/121278, Red Hat Agent Sandbox & Multicluster Global Hub critical flaws CVE-2026-158192/158189, Apache Tomcat WebDAV bypass CVE-2026-138046 (public exploit), rConfig Core/Pro CVE-2026-158270/158271, Kodbox Host header bypass CVE-2026-158243, Outstatic media XSS CVE-2026-158278, Arize Phoenix reset poisoning CVE-2026-157865, Grafana Explore XSS CVE-2026-130389, MSI Center LPE CVE-2026-157961, and CyberPanel Cloud API command injection CVE-2026-157164 (early signal).",
+      "item_ids": [
+        "proxmox-libpve-network-cmdi-158251",
+        "evidian-wam-webauthn-auth-bypass-146670",
+        "adobe-aem-forms-rce-119015-119016-121278",
+        "redhat-agent-sandbox-globalhub-158192-158189",
+        "apache-tomcat-webdav-bypass-138046",
+        "rconfig-saml-tls-vue-xss-158270-158271",
+        "kodbox-kodsso-host-header-bypass-158243",
+        "outstatic-media-xss-158278",
+        "arize-phoenix-reset-poisoning-157865",
+        "grafana-explore-node-graph-xss-130389",
+        "msi-center-centralserver-lpe-157961",
+        "cyberpanel-leaveswarm-cmdi-157164"
       ]
     }
   ],
@@ -6014,6 +6032,1253 @@
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
           "checked_at": "2026-12-22T22:32:29Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proxmox-libpve-network-cmdi-158251",
+      "product": "Proxmox VE (libpve-network-api-perl)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "OS command injection (CVSS 3.1 9.4) in Proxmox VE libpve-network-api-perl before 1.6.16 allows users with the PVESDNAdmin role to execute root commands via SDN subnet identifier parsing.",
+      "cves": [
+        "CVE-2026-158251"
+      ],
+      "affected": "Proxmox VE installations running libpve-network-api-perl versions prior to 1.6.16.",
+      "fixes": [
+        {
+          "component": "libpve-network-api-perl",
+          "version": "1.6.16",
+          "platform": "Proxmox VE",
+          "branch": "1.6.x",
+          "cves": [
+            "CVE-2026-158251"
+          ],
+          "source_ids": [
+            "cve-2026-158251",
+            "proxmox-sdn-adv-158251"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158251 (CVSS 3.1 9.4) is an OS command injection vulnerability in Proxmox VE libpve-network-api-perl before 1.6.16. Inconsistent SDN subnet identifier parsing allows an authenticated user with the PVESDNAdmin role to execute arbitrary commands as root on the host.",
+      "action": "Update libpve-network-api-perl to version 1.6.16 or later on all Proxmox VE nodes and review which accounts hold the PVESDNAdmin role.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-158251"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-158251",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158251",
+          "score": 9.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-158251"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-158251",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158251",
+          "label": "CVE-2026-158251 CNA record (Proxmox VE libpve-network-api-perl)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "proxmox-sdn-adv-158251",
+          "kind": "vendor_advisory",
+          "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878811",
+          "label": "Proxmox VE security advisory for libpve-network-api-perl",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidian-wam-webauthn-auth-bypass-146670",
+      "product": "Evidian Web Access Manager (WAM)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Missing authentication (CVSS 3.1 9.8) in Evidian Web Access Manager's WebAuthn/FIDO2 REST API lets a remote unauthenticated attacker register a rogue authenticator on any existing account and take over the account.",
+      "cves": [
+        "CVE-2026-146670"
+      ],
+      "affected": "Evidian Web Access Manager on-premise versions 9.0.7.5 through 9.0.9.10 and WAM SaaS deployments through 2026-12-14.",
+      "fixes": [
+        {
+          "component": "Evidian Web Access Manager",
+          "version": "Versions newer than 9.0.9.10 (per Evidian advisory q009697); SaaS patched after 2026-12-14",
+          "platform": null,
+          "branch": "9.0.x / SaaS",
+          "cves": [
+            "CVE-2026-146670"
+          ],
+          "source_ids": [
+            "cve-2026-146670",
+            "evidian-wam-q009697"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-146670 (CVSS 3.1 9.8) is a missing authentication vulnerability in the WebAuthn/FIDO2 REST API of Evidian Web Access Manager (WAM) affecting on-premise 9.0.7.5 through 9.0.9.10 and SaaS deployments through December 14, 2026. An unauthenticated remote attacker can register an attacker-controlled FIDO2 authenticator on any existing account and sign in as that user.",
+      "action": "Apply the Evidian WAM security update referenced in advisory q009697 immediately on on-premise deployments, confirm SaaS tenants are updated, and audit recently registered WebAuthn/FIDO2 authenticators for unauthorized devices.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-146670"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-146670",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146670",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-146670"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-146670",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-146670",
+          "label": "CVE-2026-146670 CNA record (Evidian Web Access Manager)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "evidian-wam-q009697",
+          "kind": "vendor_advisory",
+          "url": "https://customercare.evidian.com/page/q009697",
+          "label": "Evidian Web Access Manager security advisory q009697",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adobe-aem-forms-rce-119015-119016-121278",
+      "product": "Adobe Experience Manager & AEM Forms",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three critical CVSS 3.1 9.9 vulnerabilities in Adobe Experience Manager and AEM Forms (code injection, deserialization, and path traversal) allow low-privileged attackers to achieve arbitrary code execution.",
+      "cves": [
+        "CVE-2026-119015",
+        "CVE-2026-119016",
+        "CVE-2026-121278"
+      ],
+      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) through 6.5.25.0 and 6.5 LTS through SP3; Adobe Experience Manager 6.5 through 6.5.26 and 6.5 LTS SP1\u2013SP3 without the GRANITE-77606 hotfix.",
+      "fixes": [
+        {
+          "component": "Adobe Experience Manager Forms",
+          "version": "6.5.26.0 / 6.5 LTS SP3 Cumulative Security Hotfix (6.1.298)",
+          "platform": null,
+          "branch": "6.5 / 6.5 LTS",
+          "cves": [
+            "CVE-2026-119015",
+            "CVE-2026-119016"
+          ],
+          "source_ids": [
+            "adobe-apsb26-240",
+            "cve-2026-119015",
+            "cve-2026-119016"
+          ]
+        },
+        {
+          "component": "Adobe Experience Manager",
+          "version": "6.5.26 Hotfix for GRANITE-77606 / 6.5 LTS SP1\u2013SP3 Hotfix for GRANITE-77606",
+          "platform": null,
+          "branch": "6.5 / 6.5 LTS",
+          "cves": [
+            "CVE-2026-121278"
+          ],
+          "source_ids": [
+            "adobe-apsb26-199",
+            "cve-2026-121278"
+          ]
+        }
+      ],
+      "summary": "Adobe published critical December 22 advisories APSB26-240 and APSB26-199 addressing three CVSS 3.1 9.9 vulnerabilities in Adobe Experience Manager and AEM Forms: code injection (CVE-2026-119015), untrusted deserialization (CVE-2026-119016), and path traversal (CVE-2026-121278). Each can allow a low-privileged attacker to execute arbitrary code.",
+      "action": "Upgrade AEM Forms to 6.5.26.0 or apply 6.5 LTS SP3 Cumulative Security Hotfix 6.1.298 (APSB26-240), and install the GRANITE-77606 hotfix on AEM 6.5 and 6.5 LTS deployments (APSB26-199).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-119015",
+          "cve-2026-119016",
+          "cve-2026-121278"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-119015",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        },
+        {
+          "cve": "CVE-2026-119016",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        },
+        {
+          "cve": "CVE-2026-121278",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-119015",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-119015"
+          ]
+        },
+        {
+          "cve": "CVE-2026-119016",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-119016"
+          ]
+        },
+        {
+          "cve": "CVE-2026-121278",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-121278"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "adobe-apsb26-240",
+          "kind": "vendor_advisory",
+          "url": "https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html",
+          "label": "Adobe Security Bulletin APSB26-240 (AEM Forms)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "adobe-apsb26-199",
+          "kind": "vendor_advisory",
+          "url": "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html",
+          "label": "Adobe Security Bulletin APSB26-199 (Adobe Experience Manager)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-119015",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-119015",
+          "label": "CVE-2026-119015 CNA record (Adobe AEM Forms)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-119016",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-119016",
+          "label": "CVE-2026-119016 CNA record (Adobe AEM Forms)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-121278",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-121278",
+          "label": "CVE-2026-121278 CNA record (Adobe Experience Manager)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redhat-agent-sandbox-globalhub-158192-158189",
+      "product": "Red Hat Agent Sandbox & Multicluster Global Hub Operators",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Two critical CVSS 3.1 9.9 Red Hat operator flaws (RHSB-2026-022) allow unauthenticated cross-namespace sandbox proxying in Agent Sandbox and cluster privilege escalation via OLMv0 RBAC aggregation in Multicluster Global Hub.",
+      "cves": [
+        "CVE-2026-158192",
+        "CVE-2026-158189"
+      ],
+      "affected": "Red Hat Agent Sandbox operator (kubernetes-sigs-agent-sandbox) in allow-all router configurations and Red Hat Multicluster Global Hub / Multicluster Global Hub 5 operators.",
+      "fixes": [],
+      "summary": "Red Hat disclosed two CVSS 3.1 9.9 flaws under RHSB-2026-022 on December 22. CVE-2026-158192 allows an unauthenticated caller able to reach the Agent Sandbox router to proxy requests, including process execution, into another tenant's sandbox across namespaces. CVE-2026-158189 allows a tenant-created MulticlusterGlobalHub resource during initialization to grant broad cluster permissions to ServiceAccounts in the tenant's namespace.",
+      "action": "Follow Red Hat guidance in RHSB-2026-022 and KB articles 7151687 and 7151620 to restrict network reachability to the Agent Sandbox router, audit OLMv0 RBAC role aggregation, and apply Red Hat operator updates as they release.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-158192",
+          "cve-2026-158189"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-158192",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158189",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158192",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-158192"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158189",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-158189"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "redhat-rhsb-2026-022",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+          "label": "Red Hat Security Bulletin RHSB-2026-022",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-158192",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158192",
+          "label": "CVE-2026-158192 CNA record (Red Hat Agent Sandbox)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-158189",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158189",
+          "label": "CVE-2026-158189 CNA record (Red Hat Multicluster Global Hub)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-tomcat-webdav-bypass-138046",
+      "product": "Apache Tomcat",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical CVSS 3.1 9.8 WebDAV trailing-slash authentication bypass in Apache Tomcat now has public exploit code circulating; patched in 11.0.30, 10.1.63, and 9.0.125.",
+      "cves": [
+        "CVE-2026-138046"
+      ],
+      "affected": "Apache Tomcat 11.0.1 through 11.0.29, 10.1.32 through 10.1.62, and 9.0.97 through 9.0.124 (with WebDAV enabled).",
+      "fixes": [
+        {
+          "component": "Apache Tomcat",
+          "version": "11.0.30 / 10.1.63 / 9.0.125",
+          "platform": null,
+          "branch": "11.0.x / 10.1.x / 9.0.x",
+          "cves": [
+            "CVE-2026-138046"
+          ],
+          "source_ids": [
+            "cve-2026-138046"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-138046 (CVSS 3.1 9.8) is an authentication bypass in Apache Tomcat where trailing slashes on WebDAV PUT, DELETE, or PROPPATCH requests bypass exact-path and extension security constraints. Public exploit code began circulating on December 22, increasing urgency to patch.",
+      "action": "Upgrade Apache Tomcat to 11.0.30, 10.1.63, or 9.0.125 immediately, and disable WebDAV write methods where not required.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-138046"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-138046",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-138046",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-138046"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-138046",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138046",
+          "label": "CVE-2026-138046 CNA record (Apache Tomcat)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rconfig-saml-tls-vue-xss-158270-158271",
+      "product": "rConfig Core & Pro",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two critical flaws in rConfig Core and Pro (CVSS 3.1 9.1 and 9.3) allow SAML2 metadata spoofing via disabled TLS verification and sign-in page XSS via Vue template injection.",
+      "cves": [
+        "CVE-2026-158270",
+        "CVE-2026-158271"
+      ],
+      "affected": "rConfig Core 8.0.0 before 8.3.10 (SAML2 TLS flaw before 8.3.9) and rConfig Pro 8.0.0 before 8.5.1.",
+      "fixes": [
+        {
+          "component": "rConfig Core",
+          "version": "8.3.10",
+          "platform": null,
+          "branch": "8.x",
+          "cves": [
+            "CVE-2026-158270",
+            "CVE-2026-158271"
+          ],
+          "source_ids": [
+            "cve-2026-158270",
+            "cve-2026-158271"
+          ]
+        },
+        {
+          "component": "rConfig Pro",
+          "version": "8.5.1",
+          "platform": null,
+          "branch": "8.x",
+          "cves": [
+            "CVE-2026-158271"
+          ],
+          "source_ids": [
+            "cve-2026-158271"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158270 (CVSS 3.1 9.1) disables TLS certificate validation when rConfig Core fetches SAML2 identity provider metadata, allowing a network-positioned attacker to forge SSO sign-ins. CVE-2026-158271 (CVSS 3.1 9.3, GHSA-57fp-gf7r-fv4m) enables client-side Vue template injection XSS on rConfig Core and Pro sign-in pages.",
+      "action": "Upgrade rConfig Core to 8.3.10 or later and rConfig Pro to 8.5.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-158270",
+          "cve-2026-158271"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-158270",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158271",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158270",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-158270"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158271",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-158271"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-158270",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158270",
+          "label": "CVE-2026-158270 CNA record (rConfig Core SAML2 TLS validation)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-158271",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158271",
+          "label": "CVE-2026-158271 CNA record (rConfig Core/Pro Vue template injection XSS)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kodbox-kodsso-host-header-bypass-158243",
+      "product": "Kodbox",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated authentication bypass (CVSS 3.1 9.3) in Kodbox before 1.71.04 allows attackers to forge admin identities by spoofing the Host header in KodSSO::checkToken().",
+      "cves": [
+        "CVE-2026-158243"
+      ],
+      "affected": "Kodbox versions prior to 1.71.04.",
+      "fixes": [
+        {
+          "component": "Kodbox",
+          "version": "1.71.04",
+          "platform": null,
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-158243"
+          ],
+          "source_ids": [
+            "cve-2026-158243"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158243 (CVSS 3.1 9.3) is an unauthenticated authentication bypass in Kodbox before 1.71.04. By spoofing Host, X-Forwarded-Host, or X-Forwarded-Server headers, an attacker can redirect KodSSO::checkToken() to an attacker-controlled server and forge administrative identities.",
+      "action": "Upgrade Kodbox to version 1.71.04 or later and enforce strict Host header validation at the reverse proxy.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-158243"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-158243",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158243",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-158243"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-158243",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158243",
+          "label": "CVE-2026-158243 CNA record (Kodbox KodSSO Host header bypass)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outstatic-media-xss-158278",
+      "product": "Outstatic",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical XSS (CVSS 3.1 9.3) in Outstatic before 2.2.6 serves fetched GitHub files on /api/outstatic/media/* without Content-Type or CSP headers, enabling GitHub session theft from signed-in editors.",
+      "cves": [
+        "CVE-2026-158278"
+      ],
+      "affected": "Outstatic versions 1.5.0-canary.0 through 2.2.5.",
+      "fixes": [
+        {
+          "component": "Outstatic",
+          "version": "2.2.6",
+          "platform": null,
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-158278"
+          ],
+          "source_ids": [
+            "cve-2026-158278",
+            "ghsa-m5mx-r6vf-843p"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158278 (CVSS 3.1 9.3, GHSA-m5mx-r6vf-843p) affects Outstatic 1.5.0-canary.0 before 2.2.6. Its /api/outstatic/media/* route serves fetched GitHub files without Content-Type or CSP headers, allowing an attacker to steal an editor's GitHub session via a crafted link.",
+      "action": "Upgrade Outstatic to version 2.2.6 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-158278"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-158278",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158278",
+          "score": 9.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-158278"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-158278",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158278",
+          "label": "CVE-2026-158278 CNA record (Outstatic media route XSS)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-m5mx-r6vf-843p",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/avitorio/outstatic/security/advisories/GHSA-m5mx-r6vf-843p",
+          "label": "GitHub Security Advisory GHSA-m5mx-r6vf-843p (Outstatic)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arize-phoenix-reset-poisoning-157865",
+      "product": "Arize Phoenix",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Password reset poisoning (CVSS 3.1 8.7) in Arize Phoenix 5.0.0\u201323.2.0 builds reset links from the client-supplied Referer header, allowing unauthenticated account takeover.",
+      "cves": [
+        "CVE-2026-157865"
+      ],
+      "affected": "Arize Phoenix versions 5.0.0 through 23.2.0.",
+      "fixes": [
+        {
+          "component": "Arize Phoenix",
+          "version": "Versions after 23.2.0 containing commit 77675c9a",
+          "platform": null,
+          "branch": "23.x",
+          "cves": [
+            "CVE-2026-157865"
+          ],
+          "source_ids": [
+            "cve-2026-157865"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-157865 (CVSS 3.1 8.7) affects Arize Phoenix 5.0.0 through 23.2.0. The password reset endpoint constructs reset links using the untrusted Referer header, letting an unauthenticated attacker redirect reset tokens to an attacker-controlled host and take over accounts.",
+      "action": "Update Arize Phoenix to a release incorporating commit 77675c9a80533bc7d995b4facdba56986c6e363a and configure an explicit trusted base URL.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157865"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157865",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157865",
+          "score": 8.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-157865"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157865",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157865",
+          "label": "CVE-2026-157865 CNA record (Arize Phoenix password reset poisoning)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grafana-explore-node-graph-xss-130389",
+      "product": "Grafana OSS & Enterprise",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity XSS (CVSS 3.1 7.6) in Grafana OSS and Enterprise lets an unauthenticated attacker run JavaScript in a signed-in user's session via a crafted Explore link with a Node Graph icon.",
+      "cves": [
+        "CVE-2026-130389"
+      ],
+      "affected": "Grafana OSS and Enterprise 9.5.0 through 11.6.16, and affected 12.x / 13.x releases prior to Grafana's December 22 security patches.",
+      "fixes": [
+        {
+          "component": "Grafana OSS / Enterprise",
+          "version": "Patched releases per Grafana CVE-2026-130389 advisory",
+          "platform": null,
+          "branch": "11.6.x / 12.x / 13.x",
+          "cves": [
+            "CVE-2026-130389"
+          ],
+          "source_ids": [
+            "cve-2026-130389",
+            "grafana-adv-130389"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-130389 (CVSS 3.1 7.6) affects Grafana OSS and Enterprise across 9.5.0 through 11.6.16 and 12.x/13.x lines. An unauthenticated attacker can craft a Grafana Explore URL that executes arbitrary JavaScript in the browser of any signed-in user with Explore access via markup in a Node Graph node icon.",
+      "action": "Update Grafana OSS and Enterprise to the patched releases listed in Grafana's CVE-2026-130389 security advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-130389"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-130389",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-130389",
+          "score": 7.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-130389"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-130389",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-130389",
+          "label": "CVE-2026-130389 CNA record (Grafana Explore XSS)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "grafana-adv-130389",
+          "kind": "vendor_advisory",
+          "url": "https://grafana.com/security/security-advisories/cve-2026-130389",
+          "label": "Grafana Security Advisory for CVE-2026-130389",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "msi-center-centralserver-lpe-157961",
+      "product": "MSI Center",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Local privilege escalation (CVSS 3.1 8.4) in MSI Center through 2.0.74.0 allows local users to elevate privileges to SYSTEM via an unauthenticated localhost TCP service, with no confirmed vendor fix yet.",
+      "cves": [
+        "CVE-2026-157961"
+      ],
+      "affected": "MSI Center for Windows versions through 2.0.74.0.",
+      "fixes": [],
+      "summary": "CVE-2026-157961 (CVSS 3.1 8.4) affects MSI Center through 2.0.74.0 on Windows. Its MSI.CentralServer.exe system service listens on a localhost TCP port without authentication and permits path traversal in commands, enabling local privilege escalation to SYSTEM.",
+      "action": "Uninstall MSI Center if it is not required on multi-user Windows PCs, or watch for an updated MSI Center release from MSI and apply it as soon as available.",
+      "gaps": "No patched MSI Center version has been confirmed by MSI yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157961"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157961",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157961",
+          "score": 8.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-157961"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157961",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157961",
+          "label": "CVE-2026-157961 CNA record (MSI Center LPE)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyberpanel-leaveswarm-cmdi-157164",
+      "product": "CyberPanel",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Early disclosure (CVSS 3.1 9.4, VulDB CNA) reports an OS command injection in CyberPanel through 1.9.1 Cloud API leaveSwarm with public exploit claims and no confirmed vendor patch yet.",
+      "cves": [
+        "CVE-2026-157164"
+      ],
+      "affected": "CyberPanel versions through 1.9.1 (Cloud API highAvailability/haManager.py leaveSwarm).",
+      "fixes": [],
+      "summary": "Not yet verified with vendor confirmation. CVE-2026-157164 (CVSS 3.1 9.4, published December 22 via VulDB) describes an OS command injection vulnerability in CyberPanel up to 1.9.1 within the Cloud API leaveSwarm function, with reports of a public exploit and no confirmed upstream fix yet.",
+      "action": "Restrict network access to the CyberPanel management panel and Cloud API immediately to trusted administrative IPs, audit privileged accounts, and monitor CyberPanel for an official patch.",
+      "gaps": "No official CyberPanel vendor advisory or patched release has been confirmed yet; currently backed by VulDB CNA record and social reports.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157164"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157164",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-check-2026-12-22-16pt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157164",
+          "score": 9.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-157164"
+          ]
+        }
+      ],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-157164",
+        "original_published_at": "2026-12-22T22:45:13Z",
+        "first_seen_at": "2026-12-23T00:23:00Z",
+        "detected_via": "x:execution"
+      },
+      "sources": [
+        {
+          "id": "cve-2026-157164",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157164",
+          "label": "CVE-2026-157164 CNA record (CyberPanel Cloud API leaveSwarm)",
+          "checked_at": "2026-12-23T00:23:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "discovery",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-check-2026-12-22-16pt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog check (2026-12-22)",
+          "checked_at": "2026-12-23T00:23:00Z",
           "supports": [
             "kev"
           ]
