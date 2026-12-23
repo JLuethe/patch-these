@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T10:24:31Z",
+  "updated_at": "2026-12-23T12:27:37Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -23,6 +23,19 @@
         "glibc-cp1255-overflow-146838",
         "openssl-ipaddrblocks-dos-120664",
         "snappy-java-bitshuffle-oob-158501"
+      ]
+    },
+    {
+      "at": "2026-12-23T12:27:37Z",
+      "summary": "4 AM PT social scan: added Act now early signal for active Evernode Sashimono command-injection exploitation (2,066 hosts drained, no CVE/patch yet), Act soon early signal for OrchardCore Windows TUS path traversal (CVE pending), and 5 verified items (Logux Server GHSA-cv63-v27j-fjm7, DRIMO CMS CVE-2026-123821/123822, AcyMailing 11.3.0 CVE-2026-148758/136335, Quentn WP CVE-2026-126719, and libcurl Windows Schannel CVE-2026-124335).",
+      "item_ids": [
+        "evernode-sashimono-cmdi-exploit-dec2026",
+        "orchardcore-tus-path-traversal-dec2026",
+        "logux-server-auth-impersonation-ghsa-cv63",
+        "drimo-cms-backdoor-sqli-123821-123822",
+        "acymailing-xss-subscriber-takeover-148758",
+        "quentn-wp-unauth-privesc-126719",
+        "libcurl-schannel-uaf-124335"
       ]
     }
   ],
@@ -270,7 +283,7 @@
       "cves": [
         "CVE-2026-146285"
       ],
-      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19\u20137.3.x branches prior to stable fix commits.",
+      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19–7.3.x branches prior to stable fix commits.",
       "fixes": [
         {
           "component": "Linux kernel",
@@ -1002,7 +1015,7 @@
         "CVE-2026-97217",
         "CVE-2026-97221"
       ],
-      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3\u20134.22.0).",
+      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3–4.22.0).",
       "fixes": [
         {
           "component": "MStore API",
@@ -1948,6 +1961,485 @@
             "affected",
             "action",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evernode-sashimono-cmdi-exploit-dec2026",
+      "product": "Evernode Sashimono",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://xrpl.to/insights/evernode-host-exploit-two-waves",
+        "original_published_at": "2026-12-23T04:30:00Z",
+        "first_seen_at": "2026-12-23T12:20:54Z",
+        "detected_via": "x:execution"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Active in-the-wild exploitation of command-injection flaws in Evernode's Sashimono host software between Dec 21 and Dec 23, 2026, draining 2,066 host wallets on Xahau with no patched release on main yet.",
+      "cves": [],
+      "affected": "Evernode hosts running EvernodeXRPL/sashimono (including current main branch commit 2d346cee / ES2025.8.1).",
+      "fixes": [],
+      "summary": "Early signal: On-chain forensics by XRPL.to report active exploitation between December 21 and 23, 2026 targeting command-injection flaws in Evernode's Sashimono host software. Untrusted container image names supplied in tenant lease transactions reach shell execution paths before container isolation, allowing attackers to extract host hot-wallet keys from disk; 2,066 hosts were drained across two waves. No CVE or patched Sashimono release is published on the main repository yet.",
+      "action": "Immediately suspend lease acceptance or take Evernode Sashimono hosts offline until Evernode publishes a patched release. Assume hot-wallet keys stored on exposed hosts are compromised: rotate all host wallet keys, transfer any remaining funds to fresh wallets, and audit host systems for unauthorized access.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "xrplto-evernode-exploit"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "xrplto-evernode-exploit",
+          "kind": "researcher_report",
+          "url": "https://xrpl.to/insights/evernode-host-exploit-two-waves",
+          "label": "XRPL.to forensic analysis: Evernode Host Exploit (Two Waves, 2,066 Hosts Drained)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-pnmcnabb-evernode",
+          "kind": "social_report",
+          "url": "https://x.com/pnmcnabb/status/2135709501613338635",
+          "label": "X post flagging Evernode Sashimono command-injection exploitation",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "gaps": "No CVE identifier or official Evernode security advisory/patched Sashimono release has been published on GitHub yet."
+    },
+    {
+      "id": "orchardcore-tus-path-traversal-dec2026",
+      "product": "OrchardCore",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/ParsaMahmoudiI/status/2135704783281651867",
+        "original_published_at": "2026-12-23T11:51:14Z",
+        "first_seen_at": "2026-12-23T12:20:58Z",
+        "detected_via": "x:early_disclosure"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Researcher disclosed a CVE-pending path traversal vulnerability (reported CVSS 7.1, CWE-22) in OrchardCore's TUS upload handling on Windows allowing authenticated media managers to delete arbitrary files.",
+      "cves": [],
+      "affected": "OrchardCore instances hosted on Windows with TUS media uploads enabled; exact affected versions and fix release not yet published by maintainers.",
+      "fixes": [],
+      "summary": "Early signal: Security researcher Parsa Mahmoudi publicly disclosed a responsibly reported path traversal flaw (CWE-22, reported CVSS 7.1, CVE pending) in OrchardCore's TUS upload-ID handling on Windows. An authenticated user with ManageMedia privileges can delete arbitrary files outside the temporary upload directory, potentially impacting configuration files, other tenants, or binaries. No official OrchardCore security advisory or CVE record is published yet.",
+      "action": "On Windows-hosted OrchardCore deployments, restrict ManageMedia permissions to strictly trusted administrators, enforce least-privilege filesystem ACLs on application and tenant directories, and monitor OrchardCore security advisories for an official patch.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "x-parsamahmoudii-orchardcore",
+          "kind": "social_report",
+          "url": "https://x.com/ParsaMahmoudiI/status/2135704783281651867",
+          "label": "Researcher disclosure on X: OrchardCore TUS upload-ID path traversal (Windows arbitrary file deletion)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason"
+          ]
+        }
+      ],
+      "gaps": "No official OrchardCore GitHub security advisory, CVE identifier, or patched version has been published yet."
+    },
+    {
+      "id": "logux-server-auth-impersonation-ghsa-cv63",
+      "product": "Logux Server (@logux/server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical GitHub Security Advisory (GHSA-cv63-v27j-fjm7) allows an authenticated client to impersonate the server or another user in @logux/server <= 0.17.2; fixed in 0.17.3.",
+      "cves": [],
+      "affected": "@logux/server npm package versions 0.17.2 and earlier.",
+      "fixes": [
+        {
+          "component": "@logux/server",
+          "version": "0.17.3",
+          "platform": "all",
+          "branch": "current",
+          "cves": [],
+          "source_ids": [
+            "ghsa-logux-cv63"
+          ]
+        }
+      ],
+      "summary": "Logux Server (@logux/server) versions up to 0.17.2 contain a critical authentication flaw (GHSA-cv63-v27j-fjm7) in ServerClient#auth(), which records nodeId, clientId, and userId from a connect message before verifying the token and permits multiple connect/connected messages per connection. An authenticated client can abuse this to have actions processed as another user or as the server itself.",
+      "action": "Upgrade @logux/server to version 0.17.3 or later immediately and restart running Logux Server instances.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-logux-cv63"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-logux-cv63",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/logux/server/security/advisories/GHSA-cv63-v27j-fjm7",
+          "label": "Logux Server Security Advisory GHSA-cv63-v27j-fjm7 (Critical)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bsky-sitnik-logux",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/en.sitnik.es/post/3n5dg4rvvl22t",
+          "label": "Andrey Sitnik Bluesky post urging Logux Server users to update ASAP",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drimo-cms-backdoor-sqli-123821-123822",
+      "product": "DRIMO CMS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical unauthenticated hard-coded backdoor authentication bypass (CVE-2026-123821, CVSS 9.2) and unauthenticated SQL injection (CVE-2026-123822, CVSS 8.7) in end-of-life DRIMO CMS 2.0 with no patch coming.",
+      "cves": [
+        "CVE-2026-123821",
+        "CVE-2026-123822"
+      ],
+      "affected": "DRIMO CMS 2.0 (product is end-of-life; no patched version will be released).",
+      "fixes": [],
+      "summary": "CERT.PL disclosed two critical unauthenticated vulnerabilities in end-of-life DRIMO CMS 2.0: CVE-2026-123821 (CVSS 9.2), where failed login attempts fall through to hard-coded credentials that always grant access, and CVE-2026-123822 (CVSS 8.7), an unauthenticated error-based SQL injection in the admin panel endpoint.",
+      "action": "Take any internet-exposed DRIMO CMS 2.0 installation offline immediately or migrate to a supported CMS, as the product is end-of-life and will not receive security patches.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-123821",
+          "certpl-drimo-123821"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-123821",
+          "score": 9.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-123821"
+          ]
+        },
+        {
+          "cve": "CVE-2026-123822",
+          "score": 8.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-123822"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-123821",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123821",
+          "label": "MITRE CVE-2026-123821 (DRIMO CMS hard-coded authentication bypass)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-123822",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123822",
+          "label": "MITRE CVE-2026-123822 (DRIMO CMS admin panel SQL injection)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "certpl-drimo-123821",
+          "kind": "government_alert",
+          "url": "https://cert.pl/posts/2026/12/CVE-2026-123821/",
+          "label": "CERT.PL advisory on DRIMO CMS vulnerabilities (CVE-2026-123821 / CVE-2026-123822)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acymailing-xss-subscriber-takeover-148758",
+      "product": "AcyMailing (Joomla & WordPress)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "AcyMailing 11.3.0 fixes a stored XSS flaw (CVE-2026-148758) and completes the incomplete 11.2.0 fix for subscriber takeover (CVE-2026-136335), affecting all versions up to 11.2.0.",
+      "cves": [
+        "CVE-2026-148758",
+        "CVE-2026-136335"
+      ],
+      "affected": "AcyMailing for Joomla (com_acym) and WordPress versions 11.2.0 and earlier.",
+      "fixes": [
+        {
+          "component": "AcyMailing",
+          "version": "11.3.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-148758",
+            "CVE-2026-136335"
+          ],
+          "source_ids": [
+            "acymailing-security",
+            "mysitesguru-acy-1130"
+          ]
+        }
+      ],
+      "summary": "Acyba released AcyMailing 11.3.0 on December 22, 2026 addressing four security issues across Joomla and WordPress, including a stored XSS vulnerability (CVE-2026-148758) in the Joomla extension and a follow-up fix completing the remediation of subscriber takeover (CVE-2026-136335) that version 11.2.0 only partially addressed.",
+      "action": "Update all AcyMailing installations on Joomla and WordPress to version 11.3.0 or later, including sites that recently updated to 11.2.0.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mysitesguru-acy-1130"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "acymailing-security",
+          "kind": "vendor_advisory",
+          "url": "https://www.acymailing.com/security/",
+          "label": "AcyMailing official security advisories page",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mysitesguru-acy-1130",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/acymailing-11-3-0-security-release/",
+          "label": "mySites.guru analysis of AcyMailing 11.3.0 security release (CVE-2026-148758 / CVE-2026-136335)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quentn-wp-unauth-privesc-126719",
+      "product": "Quentn WP WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "High-severity (CVSS 8.1) unauthenticated privilege escalation via administrator account takeover in Quentn WP <= 1.2.16 with no fixed version listed and the plugin unavailable on WordPress.org.",
+      "cves": [
+        "CVE-2026-126719"
+      ],
+      "affected": "Quentn WP WordPress plugin versions up to and including 1.2.16.",
+      "fixes": [],
+      "summary": "Quentn WP plugin for WordPress versions <= 1.2.16 is vulnerable to unauthenticated privilege escalation and administrator account takeover (CVE-2026-126719, CVSS 8.1). The unauthenticated quentn_reset_password() handler on login_init suffers from an autologin token signature boundary ambiguity. No patched version is listed in the CVE record and the plugin is no longer available via the WordPress.org directory API.",
+      "action": "Deactivate and remove the Quentn WP plugin from WordPress sites immediately, audit WordPress administrator accounts and recent login logs for unauthorized access, and rotate administrator credentials.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-126719",
+          "wordfence-quentn-126719"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-126719",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-126719"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-126719",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-126719",
+          "label": "MITRE CVE-2026-126719 (Quentn WP unauthenticated privilege escalation)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wordfence-quentn-126719",
+          "kind": "researcher_report",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/131166c7-0d0d-4c83-aeec-c821d2fe90dd?source=cve",
+          "label": "Wordfence Threat Intelligence advisory for Quentn WP CVE-2026-126719",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libcurl-schannel-uaf-124335",
+      "product": "curl / libcurl (Windows Schannel builds)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0–8.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
+      "cves": [
+        "CVE-2026-124335"
+      ],
+      "affected": "libcurl versions 8.13.0 through 8.23.0 built with the Schannel TLS backend on Windows in multi-threaded applications sharing the TLS session cache.",
+      "fixes": [
+        {
+          "component": "curl / libcurl",
+          "version": "8.24.0 (or 8.20.3 / 8.16.3 / 8.14.4)",
+          "platform": "windows",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-124335"
+          ],
+          "source_ids": [
+            "curl-adv-124335"
+          ]
+        }
+      ],
+      "summary": "In Windows Schannel builds of libcurl 8.13.0 through 8.23.0, multi-threaded applications that share the TLS session cache across threads can trigger a reference-counting heap use-after-free and subsequent double free (CVE-2026-124335). Although scored 7.5 by the CNA, the curl project rates the issue Low severity due to the narrow configuration requirements.",
+      "action": "Upgrade Windows applications linking Schannel-backed libcurl (especially multi-threaded apps sharing TLS session caches) to curl 8.24.0 or the patched maintenance releases (8.20.3, 8.16.3, or 8.14.4) during normal maintenance.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "curl-adv-124335",
+          "mitre-cve-2026-124335"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-124335",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-124335"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "curl-adv-124335",
+          "kind": "vendor_advisory",
+          "url": "https://curl.se/docs/CVE-2026-124335.html",
+          "label": "curl Security Advisory: schannel refcount UAF (CVE-2026-124335)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-124335",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-124335",
+          "label": "MITRE CVE-2026-124335 (libcurl Schannel refcount UAF)",
+          "checked_at": "2026-12-23T12:27:37Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
           ]
         }
       ]
