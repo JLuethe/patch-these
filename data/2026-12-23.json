@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T15:49:51Z",
+  "updated_at": "2026-12-23T16:25:33Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -63,6 +63,24 @@
       "summary": "Feed alert wake: added Act now verified item for Ubuntu USN-9847-3 (Ubuntu 20.04 LTS Azure FIPS kernel) fixing CISA KEV-listed CVE-2026-53266, critical NVMe-oF flaw CVE-2026-64320, and three other Linux kernel CVEs.",
       "item_ids": [
         "ubuntu-linux-azure-fips"
+      ]
+    },
+    {
+      "at": "2026-12-23T16:25:33Z",
+      "summary": "8 AM PT social scan: added 1 Act soon pre-CVE early signal for Joplin Desktop & CLI (PR #17432 JEX/RAW archive master-key overwrite) and 11 Act soon verified items (IBM Verify Identity Access CVE-2026-17205/13261, Mitel MiCollab CVE-2026-158923, Incus 7.8 security release, Milvus CVE-2026-158813, Komodo CVE-2026-158827, Plesk for Linux CVE-2026-152743, Mysoft Kargo CRM CVE-2026-19235, TOTOLINK N350RT CVE-2026-158534/158535, Magic CVE-2026-158714, valkey-search CVE-2026-158720, and runc CVE-2026-151720).",
+      "item_ids": [
+        "ibm-verify-identity-access-17205",
+        "mitel-micollab-cmdi-158923",
+        "incus-7-8-security-release",
+        "milvus-alter-config-unauth-158813",
+        "komodo-auth-bypass-158827",
+        "plesk-linux-db-pass-152743",
+        "kargo-crm-sqli-19235",
+        "totolink-n350rt-auth-oob-158534-158535",
+        "magic-scheduler-sandbox-158714",
+        "valkey-search-recursion-dos-158720",
+        "runc-tmpcopyup-symlink-151720",
+        "joplin-jex-master-key-overwrite-pr17432"
       ]
     }
   ],
@@ -3846,6 +3864,907 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ibm-verify-identity-access-17205",
+      "product": "IBM Verify Identity Access / IBM Security Verify Access",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) remote authentication bypass (CVE-2026-17205) and CVSS 9.1 missing authorization flaw (CVE-2026-13261) in IBM Verify Identity Access and Security Verify Access appliances, with fixes available.",
+      "cves": [
+        "CVE-2026-17205",
+        "CVE-2026-13261"
+      ],
+      "affected": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001.",
+      "fixes": [
+        {
+          "component": "IBM Verify Identity Access",
+          "version": "11.0.4",
+          "platform": "all",
+          "branch": "11.0",
+          "cves": [
+            "CVE-2026-17205",
+            "CVE-2026-13261"
+          ],
+          "source_ids": [
+            "ibm-7301977"
+          ]
+        },
+        {
+          "component": "IBM Security Verify Access",
+          "version": "10.0.9.5",
+          "platform": "all",
+          "branch": "10.0",
+          "cves": [
+            "CVE-2026-17205",
+            "CVE-2026-13261"
+          ],
+          "source_ids": [
+            "ibm-7301977"
+          ]
+        }
+      ],
+      "summary": "IBM published a security bulletin addressing 27 vulnerabilities in IBM Verify Identity Access and IBM Security Verify Access, led by CVE-2026-17205 (CVSS 9.8), an improper authentication and certificate validation flaw that allows remote attackers to bypass authentication, and CVE-2026-13261 (CVSS 9.1), a missing authorization weakness in cryptographic validation.",
+      "action": "Upgrade IBM Verify Identity Access appliances and containers to v11.0.4 and IBM Security Verify Access to v10.0.9.5 promptly.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ibm-7301977"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-17205",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-7301977"
+          ]
+        },
+        {
+          "cve": "CVE-2026-13261",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-7301977"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ibm-7301977",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7301977",
+          "label": "IBM Security Bulletin 7301977 (IBM Verify Identity Access / Security Verify Access)",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitel-micollab-cmdi-158923",
+      "product": "Mitel MiCollab / MiVoice Business SVI",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 10.0) unauthenticated command injection in Mitel MiCollab Client Service (CVE-2026-158923, CVE published Dec 23, 2026 for MISA-2026-0005), allowing arbitrary system command execution.",
+      "cves": [
+        "CVE-2026-158923"
+      ],
+      "affected": "Mitel MiCollab prior to 9.8 SP3 FP2 (9.8.3.203) and prior to 10.2 SP1 FP2 (10.2.1.205), and affected MiVoice Business Solution Virtual Instance (MiVB SVI) releases.",
+      "fixes": [
+        {
+          "component": "Mitel MiCollab",
+          "version": "9.8 SP3 FP2 (9.8.3.203)",
+          "platform": "all",
+          "branch": "9.8",
+          "cves": [
+            "CVE-2026-158923"
+          ],
+          "source_ids": [
+            "mitel-misa-2026-0005"
+          ]
+        },
+        {
+          "component": "Mitel MiCollab",
+          "version": "10.2 SP1 FP2 (10.2.1.205)",
+          "platform": "all",
+          "branch": "10.2",
+          "cves": [
+            "CVE-2026-158923"
+          ],
+          "source_ids": [
+            "mitel-misa-2026-0005"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158923 (CVSS 10.0, newly published Dec 23, 2026 for Mitel advisory MISA-2026-0005) tracks an unauthenticated command injection vulnerability (MTLVULN-1667) in the MiCollab Client Service component of Mitel MiCollab and MiVB SVI caused by improper certificate validation, allowing arbitrary command execution as the system.",
+      "action": "Verify MiCollab and MiVB SVI deployments are updated to 9.8 SP3 FP2 (9.8.3.203) or 10.2 SP1 FP2 (10.2.1.205) or newer per MISA-2026-0005.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitel-misa-2026-0005"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158923",
+          "score": 10,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitel-cve-2026-158923"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitel-misa-2026-0005",
+          "kind": "vendor_advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005",
+          "label": "Mitel Product Security Advisory MISA-2026-0005",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mitel-cve-2026-158923",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158923",
+          "label": "MITRE CVE-2026-158923",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incus-7-8-security-release",
+      "product": "Incus",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Incus 7.8 security release fixes seven critical advisories (including host root/file access and authentication/project restriction bypasses) alongside seven high-severity CVEs.",
+      "cves": [
+        "CVE-2026-135362",
+        "CVE-2026-135364",
+        "CVE-2026-135366",
+        "CVE-2026-135371",
+        "CVE-2026-153038",
+        "CVE-2026-153037",
+        "CVE-2026-153036"
+      ],
+      "affected": "Incus releases prior to 7.8.",
+      "fixes": [
+        {
+          "component": "Incus",
+          "version": "7.8",
+          "platform": "Linux",
+          "branch": "7.x",
+          "cves": [
+            "CVE-2026-135362",
+            "CVE-2026-135364",
+            "CVE-2026-135366",
+            "CVE-2026-135371",
+            "CVE-2026-153038",
+            "CVE-2026-153037",
+            "CVE-2026-153036"
+          ],
+          "source_ids": [
+            "incus-7-8-blog"
+          ]
+        }
+      ],
+      "summary": "The Incus team released Incus 7.8 with a major batch of security fixes, including seven critical advisories (covering host root/file access through disk devices and storage operations, authentication/certificate bypasses, and OVN/NIC/project restriction bypasses) plus high-severity issues including shell completion command injection, fingerprint mismatch bypass, expired CRL trust, and syscall interception flaws.",
+      "action": "Upgrade Incus hosts and clusters to version 7.8 as soon as possible, especially multi-tenant or restricted-project deployments.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "incus-7-8-blog"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "incus-7-8-blog",
+          "kind": "vendor_advisory",
+          "url": "https://stgraber.org/2026/12/23/announcing-incus-7-8/",
+          "label": "Announcing Incus 7.8 (Stéphane Graber)",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milvus-alter-config-unauth-158813",
+      "product": "Milvus",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.3) missing authentication in Milvus /management/config/alter (CVE-2026-158813) lets unauthenticated attackers overwrite etcd configuration keys and disable authorization.",
+      "cves": [
+        "CVE-2026-158813"
+      ],
+      "affected": "Milvus 2.6.16 before 2.6.25 and 3.0.0 before 3.0.3.",
+      "fixes": [
+        {
+          "component": "Milvus",
+          "version": "2.6.25",
+          "platform": "all",
+          "branch": "2.6",
+          "cves": [
+            "CVE-2026-158813"
+          ],
+          "source_ids": [
+            "milvus-ghsa-v48h"
+          ]
+        },
+        {
+          "component": "Milvus",
+          "version": "3.0.3",
+          "platform": "all",
+          "branch": "3.0",
+          "cves": [
+            "CVE-2026-158813"
+          ],
+          "source_ids": [
+            "milvus-ghsa-v48h"
+          ]
+        }
+      ],
+      "summary": "Milvus 2.6.16–2.6.24 and 3.0.0–3.0.2 contain a critical missing authentication vulnerability (CVE-2026-158813, CVSS 9.3) in HandleAlterConfig(), allowing unauthenticated attackers who can reach the management endpoint (/management/config/alter) to write arbitrary etcd configuration keys such as disabling authorization.",
+      "action": "Upgrade Milvus to 2.6.25 or 3.0.3 and ensure management ports are not exposed to untrusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "milvus-ghsa-v48h"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158813",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158813"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "milvus-ghsa-v48h",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/milvus-io/milvus/security/advisories/GHSA-v48h-wg8v-4qxq",
+          "label": "Milvus GitHub Security Advisory GHSA-v48h-wg8v-4qxq",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158813",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158813",
+          "label": "MITRE CVE-2026-158813",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komodo-auth-bypass-158827",
+      "product": "Komodo",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.1) authentication bypass in Komodo 2.0.0–2.3.x (CVE-2026-158827) allows unauthenticated account takeover using any X-API-SECRET for a known API key ID.",
+      "cves": [
+        "CVE-2026-158827"
+      ],
+      "affected": "Komodo (moghtech/komodo) versions 2.0.0 before 2.4.0.",
+      "fixes": [
+        {
+          "component": "Komodo",
+          "version": "2.4.0",
+          "platform": "all",
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-158827"
+          ],
+          "source_ids": [
+            "komodo-v2-4-0"
+          ]
+        }
+      ],
+      "summary": "Komodo 2.0.0 before 2.4.0 contains an authentication bypass (CVE-2026-158827, CVSS 9.1) on /auth/manage: supplying a known API key ID with any X-API-SECRET value lets an unauthenticated attacker invoke UpdatePassword or CreateApiKey as that key's owner.",
+      "action": "Upgrade Komodo to v2.4.0 and audit API keys and user passwords if the instance was reachable from untrusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158827"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158827",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158827"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "komodo-v2-4-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/moghtech/komodo/releases/tag/v2.4.0",
+          "label": "Komodo v2.4.0 release notes",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158827",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158827",
+          "label": "MITRE CVE-2026-158827",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plesk-linux-db-pass-152743",
+      "product": "Plesk for Linux",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Plesk for Linux vulnerability (CVE-2026-152743) allows remote authenticated users to read the Plesk database admin password and escalate to full server control.",
+      "cves": [
+        "CVE-2026-152743"
+      ],
+      "affected": "Plesk for Linux 18.0.83.1–18.0.83.2 and 18.0.82.7–18.0.82.8 (Plesk for Windows is not affected).",
+      "fixes": [
+        {
+          "component": "Plesk for Linux",
+          "version": "18.0.83.3",
+          "platform": "Linux",
+          "branch": "18.0.83",
+          "cves": [
+            "CVE-2026-152743"
+          ],
+          "source_ids": [
+            "plesk-152743"
+          ]
+        },
+        {
+          "component": "Plesk for Linux",
+          "version": "18.0.82.9",
+          "platform": "Linux",
+          "branch": "18.0.82",
+          "cves": [
+            "CVE-2026-152743"
+          ],
+          "source_ids": [
+            "plesk-152743"
+          ]
+        }
+      ],
+      "summary": "Plesk disclosed CVE-2026-152743 in Plesk for Linux 18.0.83.1–18.0.83.2 and 18.0.82.7–18.0.82.8, allowing remote authenticated users to read the Plesk database admin password and achieve local privilege escalation to full server control.",
+      "action": "Update affected Plesk for Linux servers to 18.0.83.3 or 18.0.82.9 via SSH or the Plesk updater.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "plesk-152743"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "plesk-152743",
+          "kind": "vendor_advisory",
+          "url": "https://support.plesk.com/hc/en-us/articles/46016629009687-Vulnerability-CVE-2026-152743-in-Plesk-for-Linux",
+          "label": "Plesk Support Advisory: Vulnerability CVE-2026-152743 in Plesk for Linux",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kargo-crm-sqli-19235",
+      "product": "Mysoft Kargo CRM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated SQL injection in Mysoft Kargo CRM 03.045–04.0267 (CVE-2026-19235), fixed in 04.0268.",
+      "cves": [
+        "CVE-2026-19235"
+      ],
+      "affected": "Mysoft Dijital Dönüşüm A.Ş. Kargo CRM versions 03.045 before 04.0268.",
+      "fixes": [
+        {
+          "component": "Mysoft Kargo CRM",
+          "version": "04.0268",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-19235"
+          ],
+          "source_ids": [
+            "trcert-tr-26-1808"
+          ]
+        }
+      ],
+      "summary": "TR-CERT published CVE-2026-19235 (CVSS 9.8), an improper neutralization of SQL elements (SQL injection) vulnerability in Mysoft Kargo CRM versions 03.045 through before 04.0268.",
+      "action": "Upgrade Kargo CRM to version 04.0268 or newer and restrict network access to the application where possible.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "trcert-tr-26-1808"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-19235",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-19235"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "trcert-tr-26-1808",
+          "kind": "vendor_advisory",
+          "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1808",
+          "label": "TR-CERT Advisory TR-26-1808 (CVE-2026-19235)",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-19235",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-19235",
+          "label": "MITRE CVE-2026-19235",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-n350rt-auth-oob-158534-158535",
+      "product": "TOTOLINK N350RT",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Two critical flaws in TOTOLINK N350RT routers: CVSS 10.0 missing authentication (CVE-2026-158535) and CVSS 9.4 out-of-bounds write (CVE-2026-158534) in cstecgi.cgi, with no confirmed vendor fix.",
+      "cves": [
+        "CVE-2026-158534",
+        "CVE-2026-158535"
+      ],
+      "affected": "TOTOLINK N350RT firmware 9.3.5u.6466_B20250825 and 9.3.5u.6468_84ad6c0_B20250827.",
+      "fixes": [],
+      "summary": "Two critical vulnerabilities were published for TOTOLINK N350RT routers: CVE-2026-158535 (CVSS 10.0), missing authentication in /cgi-bin/cstecgi.cgi via the topicurl parameter, and CVE-2026-158534 (CVSS 9.4), an out-of-bounds write in getNtpCfg via the server parameter. No vendor patch has been confirmed.",
+      "action": "Disable WAN/remote management on TOTOLINK N350RT routers immediately, isolate the management interface to trusted LAN hosts, and check TOTOLINK for firmware updates or plan replacement.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158535"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158535",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158535"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158534",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158534"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158535",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158535",
+          "label": "MITRE CVE-2026-158535 (TOTOLINK N350RT missing authentication)",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158534",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158534",
+          "label": "MITRE CVE-2026-158534 (TOTOLINK N350RT getNtpCfg out-of-bounds write)",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magic-scheduler-sandbox-158714",
+      "product": "Magic (Hyperlambda)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.7) sandbox escape in Magic before 24.5.15 (CVE-2026-158714) lets authenticated users rewrite scheduler tasks via the magic system database.",
+      "cves": [
+        "CVE-2026-158714"
+      ],
+      "affected": "polterguy/magic versions before 24.5.15.",
+      "fixes": [
+        {
+          "component": "Magic",
+          "version": "24.5.15",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158714"
+          ],
+          "source_ids": [
+            "magic-v24-5-15"
+          ]
+        }
+      ],
+      "summary": "Magic before 24.5.15 contains an incorrect authorization flaw (CVE-2026-158714, CVSS 8.7) in the Hyperlambda sandbox whitelist that allows authenticated users to reach the magic system database via database connect slots and rewrite scheduler task rows to escape the sandbox.",
+      "action": "Upgrade Magic deployments to v24.5.15 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158714"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158714",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158714"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "magic-v24-5-15",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/polterguy/magic/releases/tag/v24.5.15",
+          "label": "Magic v24.5.15 release",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158714",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158714",
+          "label": "MITRE CVE-2026-158714",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valkey-search-recursion-dos-158720",
+      "product": "valkey-search",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.7) uncontrolled recursion DoS in valkey-search 1.1.0–1.3.0 (CVE-2026-158720) allows clients to crash valkey-server with long expression operator chains.",
+      "cves": [
+        "CVE-2026-158720"
+      ],
+      "affected": "valkey-io/valkey-search versions 1.1.0 through 1.3.0.",
+      "fixes": [
+        {
+          "component": "valkey-search",
+          "version": "PR #1833 (post-1.3.0)",
+          "platform": "all",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-158720"
+          ],
+          "source_ids": [
+            "valkey-pr-1833"
+          ]
+        }
+      ],
+      "summary": "valkey-search 1.1.0 through 1.3.0 contains an uncontrolled recursion vulnerability (CVE-2026-158720, CVSS 8.7) in src/expr/expr.cc: clients can crash valkey-server by submitting FT.AGGREGATE APPLY or FILTER expressions with deeply chained operators.",
+      "action": "Apply the upstream fix from valkey-io/valkey-search PR #1833 (or upgrade to a patched release) and restrict untrusted client access to Valkey instances.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158720"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158720",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158720"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "valkey-pr-1833",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/valkey-io/valkey-search/pull/1833",
+          "label": "valkey-search PR #1833",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158720",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158720",
+          "label": "MITRE CVE-2026-158720",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runc-tmpcopyup-symlink-151720",
+      "product": "runc",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity symlink traversal during tmpcopyup in runc prior to v1.5.4 (CVE-2026-151720) affects Podman, CRI-O, and Buildah hosts using shared volumes.",
+      "cves": [
+        "CVE-2026-151720"
+      ],
+      "affected": "opencontainers/runc versions prior to v1.5.4 when used with tmpcopyup (such as Podman, CRI-O, and Buildah).",
+      "fixes": [
+        {
+          "component": "runc",
+          "version": "1.5.4",
+          "platform": "Linux",
+          "branch": "1.5",
+          "cves": [
+            "CVE-2026-151720"
+          ],
+          "source_ids": [
+            "runc-v1-5-4"
+          ]
+        }
+      ],
+      "summary": "runc v1.5.4 fixes a high-severity vulnerability (CVE-2026-151720) in handling of the tmpcopyup mount option used by Podman, CRI-O, and Buildah, where following symlinks during tmpcopyup can expose host files across shared volumes. Docker and containerd do not use tmpcopyup.",
+      "action": "Update runc to v1.5.4 (or your distribution's patched package) on hosts running Podman, CRI-O, or Buildah.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "runc-v1-5-4"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "runc-v1-5-4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/opencontainers/runc/releases/tag/v1.5.4",
+          "label": "opencontainers/runc v1.5.4 release notes",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joplin-jex-master-key-overwrite-pr17432",
+      "product": "Joplin Desktop & CLI",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/laurent22/joplin/pull/17432",
+        "original_published_at": "2026-12-23T12:05:54Z",
+        "first_seen_at": "2026-12-23T16:19:03Z",
+        "detected_via": "github:security_pr"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Pre-CVE security fix merged in Joplin Desktop & CLI (PR #17432): importing a crafted JEX or RAW archive could overwrite an existing encryption master key or inject note revisions and sync them to every device.",
+      "cves": [],
+      "affected": "Joplin Desktop and CLI releases prior to the fix merged in PR #17432 (Dec 23, 2026).",
+      "fixes": [],
+      "summary": "Early signal: Joplin merged security PR #17432 fixing a flaw in the JEX/RAW archive importer where item types other than notes, folders, resources, and tags were saved with their original IDs. A crafted archive could replace an existing encryption master key or add revisions to an existing note, and those changes would sync to all connected devices. No CVE or release advisory has been published yet.",
+      "action": "Avoid importing untrusted JEX or RAW archives in Joplin Desktop or CLI until a release containing PR #17432 is available, then update promptly.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "joplin-pr-17432"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "joplin-pr-17432",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/laurent22/joplin/pull/17432",
+          "label": "Joplin PR #17432: Do not import master keys or revisions from JEX/RAW archives",
+          "checked_at": "2026-12-23T16:25:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ],
+      "gaps": "No CVE, CVSS score, or official release advisory has been published yet; the fix was merged in PR #17432 and awaits a packaged Desktop/CLI release."
     }
   ]
 }
