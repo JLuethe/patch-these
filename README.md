@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-22.md) · [Structured data](data/2026-12-22.json)
 
-Coverage: 22 December 2026. Updated: 22 Dec 2026 · 4:23 PM PST.
+Coverage: 22 December 2026. Updated: 22 Dec 2026 · 6:21 PM PST.
 
 ### Early signals: not yet verified
 
@@ -22,6 +22,7 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 4:23 PM PST.
 - **Not yet verified. Independence unconfirmed. New report. [Deno](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-deno-node-vm-cacheddata-2-9-10):** Upgrade Deno to version 2.9.10 or later, especially on deployments executing untrusted code or using node:vm. Source: [Deno v2.9.10 Release Notes (#37410)](https://github.com/denoland/deno/releases/tag/v2.9.10) · [@revereintel on X: Deno 2.9.10 node:vm cachedData sandbox escape notice](https://x.com/revereintel/status/2135456649523634630).
 - **Not yet verified. Single source. New report. [Swoole (PHP extension, including Laravel Octane)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-swoole-unauth-file-delete-silent-fix):** Upgrade Swoole (including Laravel Octane deployments) to 6.3.2, 6.2.7, or 6.1.14 or later, since composer audit will not flag this unannounced fix. Source: [@kikomanasijev on X: Swoole silent arbitrary file deletion fix disclosure](https://x.com/kikomanasijev/status/2135467895673303079).
 - **Not yet verified. Independence unconfirmed. New report. [CyberPanel](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-cyberpanel-leaveswarm-cmdi-157164):** Restrict network access to the CyberPanel management panel and Cloud API immediately to trusted administrative IPs, audit privileged accounts, and monitor CyberPanel for an official patch. Source: [CVE-2026-157164 CNA record (CyberPanel Cloud API leaveSwarm)](https://www.cve.org/CVERecord?id=CVE-2026-157164) · [CISA Known Exploited Vulnerabilities catalog check (2026-12-22)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
+- **Not yet verified. Single source. New report. [SparkyFitness](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-sparkyfitness-security-hardening-pr4419):** Track SparkyFitness releases incorporating PR #4419, restrict backup restore and demo mode on exposed instances, and rotate any reset links or tokens that may have been logged. Source: [CodeWithCJ/SparkyFitness PR #4419: security harden restore, OAuth state, sync limits and demo admin](https://github.com/CodeWithCJ/SparkyFitness/pull/4419).
 
 ### For everyone
 
@@ -109,6 +110,15 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 4:23 PM PST.
 - **[Outstatic](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-outstatic-media-xss-158278) — Act soon / Update:** Upgrade Outstatic to version 2.2.6 or later.
 - **[Arize Phoenix](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-arize-phoenix-reset-poisoning-157865) — Act soon / Update:** Update Arize Phoenix to a release incorporating commit 77675c9a80533bc7d995b4facdba56986c6e363a and configure an explicit trusted base URL.
 - **[Grafana OSS &amp; Enterprise](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-grafana-explore-node-graph-xss-130389) — Act soon / Update:** Update Grafana OSS and Enterprise to the patched releases listed in Grafana's CVE-2026-130389 security advisory.
+- **[Perforce Helix Authentication Service (HAS)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-perforce-has-saml-149110) — Act soon / Update:** Upgrade Perforce Helix Authentication Service to version 2026.2 and ensure SAML\_CERT\_FILE and CERT\_FILE use organization-generated private keys rather than the bundled sample certificate.
+- **[Apache Syncope](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-apache-syncope-flowable-neo4j-127107-135104) — Act soon / Mitigate:** Upgrade Apache Syncope past 4.0.9 following the Apache security advisories and restrict BPMN process import entitlements to trusted administrators.
+- **[NASA F Prime](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-nasa-fprime-cfdp-traversal-158339) — Act soon / Mitigate:** Restrict and authenticate CFDP uplink access, validate or sandbox CfdpManager destination paths, and monitor NASA F Prime issues #5583 and #5510 for a patched release.
+- **[Camunda 8 (Zeebe)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-camunda-zeebe-kryo-deser-77229) — Act soon / Update:** Upgrade Camunda 8 to version 8.9.18 or later and ensure Zeebe cluster transport ports are strictly isolated from untrusted networks.
+- **[Gravitee API Management](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-gravitee-apim-spel-rce-158335) — Act soon / Update:** Upgrade Gravitee API Management to 4.10.35, 4.11.32, 4.12.26, or 4.13.2 depending on your release branch.
+- **[Flowable](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-flowable-rest-rce-sqli-77208-77209) — Act soon / Mitigate:** Apply upstream fix commits 1c9e84d3 and 6c72a380 (or upgrade as soon as the next packaged Flowable release ships) and restrict access-rest-api privileges.
+- **[Cube](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-cube-sql-injection-dos-158315-158314) — Act soon / Update:** Upgrade Cube to version 1.4.5, 1.6.73, or 1.7.24 (or later) depending on your release branch.
+- **[Poweradmin](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-poweradmin-oidc-ato-77319) — Act soon / Update:** Upgrade Poweradmin to version 4.2.5 or 4.3.4 (or later).
+- **[iCagenda extension for Joomla](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-joomla-icagenda-auth-bypass-154499) — Act soon / Mitigate:** Disable the iCagenda Autologin system plugin immediately, update past 4.0.18 once a fixed iCagenda release is confirmed, and rotate passwords for affected accounts.
 
 <!-- END GENERATED EDITION -->
 

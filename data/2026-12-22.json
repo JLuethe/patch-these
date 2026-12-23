@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-23T00:23:00Z",
+  "updated_at": "2026-12-23T02:21:42Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -130,6 +130,22 @@
         "grafana-explore-node-graph-xss-130389",
         "msi-center-centralserver-lpe-157961",
         "cyberpanel-leaveswarm-cmdi-157164"
+      ]
+    },
+    {
+      "at": "2026-12-23T02:21:42Z",
+      "summary": "Added 10 items from the 6 PM social scan: 9 verified Act soon advisories (Perforce HAS CVE-2026-149110, Apache Syncope CVE-2026-127107/135104, NASA F Prime CVE-2026-158339, Camunda 8 CVE-2026-77229, Gravitee APIM CVE-2026-158335, Flowable CVE-2026-77208/77209, Cube CVE-2026-158315/158314, Poweradmin CVE-2026-77319, Joomla iCagenda CVE-2026-154499) and 1 early signal (SparkyFitness security PR #4419).",
+      "item_ids": [
+        "perforce-has-saml-149110",
+        "apache-syncope-flowable-neo4j-127107-135104",
+        "nasa-fprime-cfdp-traversal-158339",
+        "camunda-zeebe-kryo-deser-77229",
+        "gravitee-apim-spel-rce-158335",
+        "flowable-rest-rce-sqli-77208-77209",
+        "cube-sql-injection-dos-158315-158314",
+        "poweradmin-oidc-ato-77319",
+        "joomla-icagenda-auth-bypass-154499",
+        "sparkyfitness-security-hardening-pr4419"
       ]
     }
   ],
@@ -1183,7 +1199,7 @@
           ]
         }
       ],
-      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities\u2014CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()\u2014each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
+      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities—CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()—each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
       "action": "Upgrade Hamlib to version 4.7.0 or later and restrict rigctld, rotctld and ampctld TCP ports to localhost or trusted networks.",
       "exploitation": {
         "status": "unknown",
@@ -1347,7 +1363,7 @@
       "fix_status": "available",
       "priority_reason": "Two Critical (CVSS 9.1) authentication bypass advisories plus a new High (CVSS 7.4) follow-up bypass published Dec 22 in the widely used Ruby Grape API framework, allowing unauthenticated access to protected routes.",
       "cves": [],
-      "affected": "grape gem 1.0.2\u20133.3.7, 4.0.0\u20134.0.3, 4.1.0\u20134.1.2, and 4.2.0\u20134.2.3 (depending on configuration and mounting pattern).",
+      "affected": "grape gem 1.0.2–3.3.7, 4.0.0–4.0.3, 4.1.0–4.1.2, and 4.2.0–4.2.3 (depending on configuration and mounting pattern).",
       "fixes": [
         {
           "component": "grape 3.3.x",
@@ -1544,8 +1560,8 @@
       "cves": [],
       "affected": "CI runners, build hosts and developer machines that pip-installed or built from source ci-warden (MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci or related campaign packages. End users downloading prebuilt wheels from piwheels are unaffected (the built wheels contained no malicious code).",
       "fixes": [],
-      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages\u2014including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages\u2014executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
-      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21\u201322. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
+      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages—including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages—executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
+      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21–22. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
       "gaps": "Full list of all 14 package names in the campaign was not enumerated in the primary MAL-2026-22182 advisory.",
       "exploitation": {
         "status": "confirmed",
@@ -2376,7 +2392,7 @@
       "fix_status": "available",
       "priority_reason": "Three High-severity GitHub Security Advisories published Dec 22 for FastMCP, including client-side code execution (GHSA-c2xp-w798-5c6j, CVSS 8.8), cross-user session data access (GHSA-6hqr-xhrp-282v), and mounted-server middleware bypass (GHSA-rr78-9cpj-xghq).",
       "cves": [],
-      "affected": "fastmcp and fastmcp-slim 2.10.0\u20133.4.16 and 4.0.0a1\u20134.2.10; fastmcp-tasks 4.0.0a1\u20134.2.10.",
+      "affected": "fastmcp and fastmcp-slim 2.10.0–3.4.16 and 4.0.0a1–4.2.10; fastmcp-tasks 4.0.0a1–4.2.10.",
       "fixes": [
         {
           "component": "fastmcp / fastmcp-slim (3.x)",
@@ -2900,7 +2916,7 @@
         "CVE-2026-156851",
         "CVE-2026-156852"
       ],
-      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6\u20133.5.9 / 3.6.0\u20133.6.1 for QUIC XDP; 3.4.0\u20133.5.9 / 3.6.0\u20133.6.1 for DoT).",
+      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6–3.5.9 / 3.6.0–3.6.1 for QUIC XDP; 3.4.0–3.5.9 / 3.6.0–3.6.1 for DoT).",
       "fixes": [
         {
           "component": "Knot DNS 3.5.x",
@@ -3207,7 +3223,7 @@
       "priority": "act_soon",
       "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Two Critical CVSS 10.0 unpatched flaws in Edimax BR-6428nS V2 firmware 1.16\u2014unauthenticated config overwrite (CVE-2026-156912) and unsigned firmware upload (CVE-2026-156911)\u2014with public researcher proof-of-concept disclosures.",
+      "priority_reason": "Two Critical CVSS 10.0 unpatched flaws in Edimax BR-6428nS V2 firmware 1.16—unauthenticated config overwrite (CVE-2026-156912) and unsigned firmware upload (CVE-2026-156911)—with public researcher proof-of-concept disclosures.",
       "cves": [
         "CVE-2026-156911",
         "CVE-2026-156912"
@@ -3299,7 +3315,7 @@
         "CVE-2026-151214",
         "CVE-2026-144751"
       ],
-      "affected": "SyliusGridBundle <1.16.3 and 1.17.0-ALPHA.1\u20131.17.0-ALPHA.2; Sylius MCP Server Plugin 0.3.0\u20130.4.0 (<0.4.0); Sylius Admin MCP Server Plugin 0.1.0\u20130.2.2; Sylius Mollie Plugin <2.2.10, 3.0.0\u20133.3.7, 3.4.0\u20133.4.2, 3.5.0\u20133.5.2, 3.6.0\u20133.6.1; Sylius core 2.1.8\u20132.1.18 (EOL), 2.2.0\u2013<2.2.15, and 2.3.0\u2013<2.3.5.",
+      "affected": "SyliusGridBundle <1.16.3 and 1.17.0-ALPHA.1–1.17.0-ALPHA.2; Sylius MCP Server Plugin 0.3.0–0.4.0 (<0.4.0); Sylius Admin MCP Server Plugin 0.1.0–0.2.2; Sylius Mollie Plugin <2.2.10, 3.0.0–3.3.7, 3.4.0–3.4.2, 3.5.0–3.5.2, 3.6.0–3.6.1; Sylius core 2.1.8–2.1.18 (EOL), 2.2.0–<2.2.15, and 2.3.0–<2.3.5.",
       "fixes": [
         {
           "component": "SyliusGridBundle",
@@ -3383,7 +3399,7 @@
           "id": "certpl-sylius-2026",
           "kind": "government_alert",
           "url": "https://cert.pl/posts/2026/12/CVE-2026-144751",
-          "label": "CERT Polska: Podatno\u015bci w oprogramowaniu Sylius (6 CVEs)",
+          "label": "CERT Polska: Podatności w oprogramowaniu Sylius (6 CVEs)",
           "checked_at": "2026-12-22T18:31:28Z",
           "supports": [
             "summary",
@@ -3528,7 +3544,7 @@
       "action": "Upgrade PiGallery2 to version 4.0.0 or later if OpenID Connect authentication is enabled.",
       "steps": [
         "Upgrade PiGallery2 deployments to release 4.0.0 or later.",
-        "Review OIDC login logs for unexpected account mappings if OIDC was enabled on versions 3.5.2\u20133.x."
+        "Review OIDC login logs for unexpected account mappings if OIDC was enabled on versions 3.5.2–3.x."
       ],
       "exploitation": {
         "status": "unknown",
@@ -5048,7 +5064,7 @@
           ]
         }
       ],
-      "summary": "CVE-2026-142621 (CVSS 4.0 9.2) is a race condition in Grafana's SQL Expressions feature that can corrupt server memory when processing a crafted grouped query with a recursive common table expression. Users with the Viewer role\u2014or unauthenticated visitors when anonymous Viewer access is enabled\u2014can crash the server or execute arbitrary code as the Grafana process.",
+      "summary": "CVE-2026-142621 (CVSS 4.0 9.2) is a race condition in Grafana's SQL Expressions feature that can corrupt server memory when processing a crafted grouped query with a recursive common table expression. Users with the Viewer role—or unauthenticated visitors when anonymous Viewer access is enabled—can crash the server or execute arbitrary code as the Grafana process.",
       "action": "Upgrade Grafana OSS or Enterprise to 13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16, or 12.4.18 immediately. If you cannot upgrade right away, disable the sqlExpressions feature toggle.",
       "exploitation": {
         "status": "unknown",
@@ -5215,7 +5231,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-102738",
-          "score": 10.0,
+          "score": 10,
           "version": "3.1",
           "authority": "GitHub",
           "source_ids": [
@@ -5854,7 +5870,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Unauthenticated forged workflow delivery in self-hosted Vercel eve 0.7.0\u20130.82.0 allows remote attackers to start arbitrary registered workflows and can reach RCE if an attacker-controlled file is on disk; fixed in 0.83.0.",
+      "priority_reason": "Unauthenticated forged workflow delivery in self-hosted Vercel eve 0.7.0–0.82.0 allows remote attackers to start arbitrary registered workflows and can reach RCE if an attacker-controlled file is on disk; fixed in 0.83.0.",
       "cves": [],
       "affected": "Self-hosted Vercel eve (npm) versions 0.7.0 through 0.82.0 running eve start with the default local Workflow world when /.well-known/workflow/v1/flow is network-reachable (Vercel-hosted deployments and eve dev are unaffected).",
       "fixes": [
@@ -6249,7 +6265,7 @@
         "CVE-2026-119016",
         "CVE-2026-121278"
       ],
-      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) through 6.5.25.0 and 6.5 LTS through SP3; Adobe Experience Manager 6.5 through 6.5.26 and 6.5 LTS SP1\u2013SP3 without the GRANITE-77606 hotfix.",
+      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) through 6.5.25.0 and 6.5 LTS through SP3; Adobe Experience Manager 6.5 through 6.5.26 and 6.5 LTS SP1–SP3 without the GRANITE-77606 hotfix.",
       "fixes": [
         {
           "component": "Adobe Experience Manager Forms",
@@ -6268,7 +6284,7 @@
         },
         {
           "component": "Adobe Experience Manager",
-          "version": "6.5.26 Hotfix for GRANITE-77606 / 6.5 LTS SP1\u2013SP3 Hotfix for GRANITE-77606",
+          "version": "6.5.26 Hotfix for GRANITE-77606 / 6.5 LTS SP1–SP3 Hotfix for GRANITE-77606",
           "platform": null,
           "branch": "6.5 / 6.5 LTS",
           "cves": [
@@ -6953,7 +6969,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Password reset poisoning (CVSS 3.1 8.7) in Arize Phoenix 5.0.0\u201323.2.0 builds reset links from the client-supplied Referer header, allowing unauthenticated account takeover.",
+      "priority_reason": "Password reset poisoning (CVSS 3.1 8.7) in Arize Phoenix 5.0.0–23.2.0 builds reset links from the client-supplied Referer header, allowing unauthenticated account takeover.",
       "cves": [
         "CVE-2026-157865"
       ],
@@ -7281,6 +7297,864 @@
           "checked_at": "2026-12-23T00:23:00Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perforce-has-saml-149110",
+      "product": "Perforce Helix Authentication Service (HAS)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 4.0 9.3 Critical unauthenticated SAML assertion forgery in Perforce Helix Authentication Service 2021.2 through 2026.1 when using the bundled sample private key; fixed in 2026.2.",
+      "cves": [
+        "CVE-2026-149110"
+      ],
+      "affected": "Perforce Helix Authentication Service (HAS) 2021.2 through 2026.1 when SAML_CERT_FILE is unset and CERT_FILE points to the bundled sample certificate.",
+      "fixes": [
+        {
+          "component": "Perforce Helix Authentication Service",
+          "version": "2026.2",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-149110"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-149110",
+            "perforce-has-149110"
+          ]
+        }
+      ],
+      "summary": "Perforce Helix Authentication Service (HAS) 2021.2 through 2026.1 uses a publicly available sample private key that ships with the product as its default SAML identity provider signing key when SAML_CERT_FILE is not set and CERT_FILE still references the bundled sample certificate (CVE-2026-149110, CVSS 4.0 9.3). An unauthenticated remote attacker can forge signed SAML assertions for connected applications.",
+      "action": "Upgrade Perforce Helix Authentication Service to version 2026.2 and ensure SAML_CERT_FILE and CERT_FILE use organization-generated private keys rather than the bundled sample certificate.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-149110"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149110",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-149110"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-149110",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149110",
+          "label": "MITRE CVE-2026-149110",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "perforce-has-149110",
+          "kind": "vendor_advisory",
+          "url": "https://portal.perforce.com/s/cve/a91Qi000003N8mLIAS/has-saml-assertion-forgery-through-default-certificate",
+          "label": "Perforce HAS SAML assertion forgery advisory (CVE-2026-149110)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-syncope-flowable-neo4j-127107-135104",
+      "product": "Apache Syncope",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Two CVSS 3.1 9.8 Critical vulnerabilities in Apache Syncope 4.0.x: expression language RCE via Flowable BPMN delegate expressions (CVE-2026-127107) and Cypher injection in Neo4j persistence (CVE-2026-135104).",
+      "cves": [
+        "CVE-2026-127107",
+        "CVE-2026-135104"
+      ],
+      "affected": "Apache Syncope 4.0.0-M0 through 4.0.9 (Flowable BPMN extension, CVE-2026-127107) and 4.0.8 through 4.0.9 (Neo4j persistence, CVE-2026-135104).",
+      "fixes": [],
+      "summary": "Apache Syncope disclosed two Critical flaws in the 4.0.x line: CVE-2026-127107 (CVSS 3.1 9.8) allows an entitled administrator to import BPMN process definitions containing malicious Flowable delegate expressions that execute code, and CVE-2026-135104 (CVSS 3.1 9.8) allows Cypher injection in Neo4j-backed persistence when a search value ends with a backslash.",
+      "action": "Upgrade Apache Syncope past 4.0.9 following the Apache security advisories and restrict BPMN process import entitlements to trusted administrators.",
+      "gaps": "Exact fixed version number was not listed in the MITRE summary excerpt; verify the latest patched 4.0.x release in the linked Apache mailing list advisories.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-127107",
+          "mitre-cve-2026-135104"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-127107",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CISA-ADP",
+          "source_ids": [
+            "mitre-cve-2026-127107"
+          ]
+        },
+        {
+          "cve": "CVE-2026-135104",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CISA-ADP",
+          "source_ids": [
+            "mitre-cve-2026-135104"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-127107",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-127107",
+          "label": "MITRE CVE-2026-127107 (Apache Syncope Flowable RCE)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-135104",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-135104",
+          "label": "MITRE CVE-2026-135104 (Apache Syncope Neo4j Cypher injection)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "apache-syncope-127107",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread.html/2spjtdbx3otgx0cnf2hc160c55509f5b",
+          "label": "Apache Syncope advisory for CVE-2026-127107",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "apache-syncope-135104",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread.html/mxwxw5pl1tmskq1x5wpt5jt6yr8q70od",
+          "label": "Apache Syncope advisory for CVE-2026-135104",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nasa-fprime-cfdp-traversal-158339",
+      "product": "NASA F Prime",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVSS 3.1 9.1 Critical path traversal in NASA F Prime 4.3.0 through 4.4.2 Svc::Ccsds::CfdpManager allowing arbitrary file creation or overwrite via crafted CFDP Metadata PDU destination filenames; no patched release listed yet.",
+      "cves": [
+        "CVE-2026-158339"
+      ],
+      "affected": "NASA F Prime versions 4.3.0 through 4.4.2 using Svc::Ccsds::CfdpManager.",
+      "fixes": [],
+      "summary": "NASA F Prime 4.3.0 through 4.4.2 contains a path traversal vulnerability in the Svc::Ccsds::CfdpManager receive path (CVE-2026-158339, CVSS 3.1 9.1 / 4.0 8.8). Attackers able to send CFDP PDUs on the uplink can supply relative traversal sequences or absolute paths in Metadata PDU destination filenames to create or overwrite files outside intended directories.",
+      "action": "Restrict and authenticate CFDP uplink access, validate or sandbox CfdpManager destination paths, and monitor NASA F Prime issues #5583 and #5510 for a patched release.",
+      "gaps": "No patched NASA F Prime release version is listed in the CVE record yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158339"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158339",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158339"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158339",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158339",
+          "label": "MITRE CVE-2026-158339 (NASA F Prime CfdpManager path traversal)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "fprime-issue-5583",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/nasa/fprime/issues/5583",
+          "label": "NASA F Prime issue #5583",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camunda-zeebe-kryo-deser-77229",
+      "product": "Camunda 8 (Zeebe)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 4.0 9.2 Critical insecure Java deserialization in Camunda 8 Zeebe cluster transport bypassing Kryo's class allowlist; fixed in Camunda 8.9.18.",
+      "cves": [
+        "CVE-2026-77229"
+      ],
+      "affected": "Camunda 8.9.0 prior to 8.9.18 and 8.10.0-alpha4 through 8.10.0-alpha5.",
+      "fixes": [
+        {
+          "component": "Camunda 8",
+          "version": "8.9.18",
+          "platform": "all",
+          "branch": "8.9.x",
+          "cves": [
+            "CVE-2026-77229"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-77229",
+            "camunda-pr-61280"
+          ]
+        }
+      ],
+      "summary": "Camunda 8.9.0 before 8.9.18 and 8.10.0-alpha4 through 8.10.0-alpha5 contain an insecure deserialization flaw in the Zeebe cluster transport (CVE-2026-77229, CVSS 4.0 9.2 / 3.1 8.1). Namespaces.BASIC registers Kryo's JavaSerializer for Guava Maps.immutableEntry, delegating to java.io.ObjectInputStream and bypassing Kryo's registration allowlist.",
+      "action": "Upgrade Camunda 8 to version 8.9.18 or later and ensure Zeebe cluster transport ports are strictly isolated from untrusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-77229"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-77229",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-77229"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-77229",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-77229",
+          "label": "MITRE CVE-2026-77229 (Camunda 8 Zeebe deserialization)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "camunda-pr-61280",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/camunda/camunda/pull/61280",
+          "label": "Camunda PR #61280 fix",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravitee-apim-spel-rce-158335",
+      "product": "Gravitee API Management",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 3.1 8.8 High SpEL expression language injection RCE in Gravitee API Management plan selection rules; patched in 4.10.35, 4.11.32, 4.12.26, and 4.13.2.",
+      "cves": [
+        "CVE-2026-158335"
+      ],
+      "affected": "Gravitee API Management prior to 4.10.35, 4.11.x prior to 4.11.32, 4.12.x prior to 4.12.26, and 4.13.x prior to 4.13.2.",
+      "fixes": [
+        {
+          "component": "Gravitee API Management",
+          "version": "4.10.35",
+          "platform": "all",
+          "branch": "4.10.x",
+          "cves": [
+            "CVE-2026-158335"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158335"
+          ]
+        },
+        {
+          "component": "Gravitee API Management",
+          "version": "4.11.32",
+          "platform": "all",
+          "branch": "4.11.x",
+          "cves": [
+            "CVE-2026-158335"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158335"
+          ]
+        },
+        {
+          "component": "Gravitee API Management",
+          "version": "4.12.26",
+          "platform": "all",
+          "branch": "4.12.x",
+          "cves": [
+            "CVE-2026-158335"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158335"
+          ]
+        },
+        {
+          "component": "Gravitee API Management",
+          "version": "4.13.2",
+          "platform": "all",
+          "branch": "4.13.x",
+          "cves": [
+            "CVE-2026-158335"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158335"
+          ]
+        }
+      ],
+      "summary": "Gravitee API Management contains a Spring Expression Language (SpEL) injection vulnerability in PlanBasedAuthenticationHandler.canHandleSelectionRule() (CVE-2026-158335, CVSS 3.1 8.8 / 4.0 8.7). Authenticated users with API OWNER plan management rights can store malicious selection rules that execute arbitrary code on the gateway.",
+      "action": "Upgrade Gravitee API Management to 4.10.35, 4.11.32, 4.12.26, or 4.13.2 depending on your release branch.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158335"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158335",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158335"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158335",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158335",
+          "label": "MITRE CVE-2026-158335 (Gravitee APIM SpEL RCE)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "gravitee-pr-21997",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/gravitee-io/gravitee-api-management/pull/21997",
+          "label": "Gravitee API Management PR #21997",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flowable-rest-rce-sqli-77208-77209",
+      "product": "Flowable",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Two CVSS 3.1 8.8 High authenticated RCE vulnerabilities in Flowable through 8.0.0 via REST variable Java deserialization (CVE-2026-77208) and management table sort SQL injection (CVE-2026-77209); upstream fix commits are merged.",
+      "cves": [
+        "CVE-2026-77208",
+        "CVE-2026-77209"
+      ],
+      "affected": "Flowable through version 8.0.0.",
+      "fixes": [],
+      "summary": "Flowable through 8.0.0 contains two High-severity authenticated remote code execution flaws for users with the access-rest-api privilege: CVE-2026-77208 (CVSS 3.1 8.8) deserializes uploaded serializable REST variables with ObjectInputStream without a class allowlist, and CVE-2026-77209 (CVSS 3.1 8.8) allows SQL injection via unvalidated ORDER BY column parameters in the management table data REST endpoint.",
+      "action": "Apply upstream fix commits 1c9e84d3 and 6c72a380 (or upgrade as soon as the next packaged Flowable release ships) and restrict access-rest-api privileges.",
+      "gaps": "Fixes are available as upstream commits on flowable/flowable-engine; no tagged release version beyond 8.0.0 is listed in the CVE records yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-77208",
+          "mitre-cve-2026-77209"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-77208",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-77208"
+          ]
+        },
+        {
+          "cve": "CVE-2026-77209",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-77209"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-77208",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-77208",
+          "label": "MITRE CVE-2026-77208 (Flowable REST deserialization)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-77209",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-77209",
+          "label": "MITRE CVE-2026-77209 (Flowable REST SQL injection)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "flowable-commit-77208",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/flowable/flowable-engine/commit/1c9e84d311f9c542faf8560462d1cc87f207e8e8",
+          "label": "Flowable fix commit 1c9e84d3 (CVE-2026-77208)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "flowable-commit-77209",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/flowable/flowable-engine/commit/6c72a380a248d33fa6c69af7c15830b07782dd27",
+          "label": "Flowable fix commit 6c72a380 (CVE-2026-77209)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cube-sql-injection-dos-158315-158314",
+      "product": "Cube",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High-severity Cube semantic layer vulnerabilities: legacy SQL planner time-zone SQL injection (CVE-2026-158315, CVSS 8.1) and unauthenticated PostgreSQL-compatible SQL API memory exhaustion DoS (CVE-2026-158314, CVSS 7.5); both fixed in 1.4.5, 1.6.73, and 1.7.24.",
+      "cves": [
+        "CVE-2026-158315",
+        "CVE-2026-158314"
+      ],
+      "affected": "Cube prior to 1.4.5, 1.5.0–1.6.72, and 1.7.0–1.7.23 (CVE-2026-158315); prior to 1.4.4, 1.5.0–1.6.69, and 1.7.0–1.7.10 (CVE-2026-158314).",
+      "fixes": [
+        {
+          "component": "Cube",
+          "version": "1.4.5",
+          "platform": "all",
+          "branch": "1.4.x",
+          "cves": [
+            "CVE-2026-158315",
+            "CVE-2026-158314"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158315",
+            "mitre-cve-2026-158314"
+          ]
+        },
+        {
+          "component": "Cube",
+          "version": "1.6.73",
+          "platform": "all",
+          "branch": "1.6.x",
+          "cves": [
+            "CVE-2026-158315",
+            "CVE-2026-158314"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158315",
+            "mitre-cve-2026-158314"
+          ]
+        },
+        {
+          "component": "Cube",
+          "version": "1.7.24",
+          "platform": "all",
+          "branch": "1.7.x",
+          "cves": [
+            "CVE-2026-158315",
+            "CVE-2026-158314"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158315",
+            "mitre-cve-2026-158314"
+          ]
+        }
+      ],
+      "summary": "Cube disclosed two High-severity flaws: CVE-2026-158315 (CVSS 3.1 8.1) allows authenticated users to inject SQL via insufficiently validated time-zone values in the legacy SQL planner, and CVE-2026-158314 (CVSS 3.1 7.5) allows unauthenticated remote clients to trigger excessive memory allocation over the PostgreSQL-compatible SQL API.",
+      "action": "Upgrade Cube to version 1.4.5, 1.6.73, or 1.7.24 (or later) depending on your release branch.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158315",
+          "mitre-cve-2026-158314"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158315",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158315"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158314",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158314"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158315",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158315",
+          "label": "MITRE CVE-2026-158315 (Cube legacy SQL planner SQLi)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158314",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158314",
+          "label": "MITRE CVE-2026-158314 (Cube SQL API memory DoS)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cube-ghsa-cfx6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/cube-js/cube/security/advisories/GHSA-cfx6-94gc-h774",
+          "label": "Cube GHSA-cfx6-94gc-h774",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poweradmin-oidc-ato-77319",
+      "product": "Poweradmin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVSS 3.1 8.1 High account takeover in Poweradmin MySQL-backed OIDC account linking via case- and accent-insensitive collation matching; fixed in 4.2.5 and 4.3.4.",
+      "cves": [
+        "CVE-2026-77319"
+      ],
+      "affected": "Poweradmin 4.1.0 prior to 4.2.5 and 4.3.0 prior to 4.3.4 using MySQL-backed OIDC account linking.",
+      "fixes": [
+        {
+          "component": "Poweradmin",
+          "version": "4.2.5",
+          "platform": "all",
+          "branch": "4.2.x",
+          "cves": [
+            "CVE-2026-77319"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-77319",
+            "poweradmin-ghsa-cmwh"
+          ]
+        },
+        {
+          "component": "Poweradmin",
+          "version": "4.3.4",
+          "platform": "all",
+          "branch": "4.3.x",
+          "cves": [
+            "CVE-2026-77319"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-77319",
+            "poweradmin-ghsa-cmwh"
+          ]
+        }
+      ],
+      "summary": "Poweradmin 4.1.0 before 4.2.5 and 4.3.0 before 4.3.4 compare OIDC subject identifiers using a case- and accent-insensitive MySQL collation during account linking (CVE-2026-77319, CVSS 3.1 8.1). A user authenticating with a distinct but collation-equivalent subject identifier can be matched to another user's linked account.",
+      "action": "Upgrade Poweradmin to version 4.2.5 or 4.3.4 (or later).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-77319"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-77319",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-77319"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-77319",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-77319",
+          "label": "MITRE CVE-2026-77319 (Poweradmin OIDC collation ATO)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "poweradmin-ghsa-cmwh",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/poweradmin/poweradmin/security/advisories/GHSA-cmwh-g2h8-c222",
+          "label": "Poweradmin GHSA-cmwh-g2h8-c222",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joomla-icagenda-auth-bypass-154499",
+      "product": "iCagenda extension for Joomla",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVSS 4.0 9.2 Critical authentication bypass in Joomla iCagenda 3.2.0 through 4.0.18 via reusable password-hash login links in the Autologin system plugin.",
+      "cves": [
+        "CVE-2026-154499"
+      ],
+      "affected": "iCagenda extension for Joomla versions 3.2.0 through 4.0.18.",
+      "fixes": [],
+      "summary": "The iCagenda extension for Joomla (3.2.0 through 4.0.18) embeds the recipient's username and stored password hash in event-approval emails, and its Autologin system plugin logs in any request supplying a matching username and hash without expiry or single-use checks (CVE-2026-154499, CVSS 4.0 9.2).",
+      "action": "Disable the iCagenda Autologin system plugin immediately, update past 4.0.18 once a fixed iCagenda release is confirmed, and rotate passwords for affected accounts.",
+      "gaps": "No specific patched version beyond 4.0.18 is named in the MITRE CVE record yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-154499"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154499",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-154499"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-154499",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154499",
+          "label": "MITRE CVE-2026-154499 (Joomla iCagenda Autologin bypass)",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sparkyfitness-security-hardening-pr4419",
+      "product": "SparkyFitness",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Merged security-hardening PR #4419 in SparkyFitness (no CVE or advisory yet) fixes unsafe psql backup restores, linkable OAuth callbacks, demo-account admin escalation, and credential/data leakage in logs.",
+      "cves": [],
+      "affected": "Self-hosted SparkyFitness deployments prior to merged PR #4419 (2026-12-22).",
+      "fixes": [],
+      "summary": "Not yet verified. SparkyFitness merged PR #4419 on December 22, 2026 without an accompanying CVE or security advisory. The PR hardens database restore (running psql in restricted mode with \\restrict and rejecting symlinks/special files in archives), enforces single-use OAuth state for Strava/Oura/Fitbit/Google Health, prevents the demo account from becoming first admin, stops API keys from managing API keys, and removes reset/magic-link URLs from logs.",
+      "action": "Track SparkyFitness releases incorporating PR #4419, restrict backup restore and demo mode on exposed instances, and rotate any reset links or tokens that may have been logged.",
+      "gaps": "No CVE ID, CVSS score, or formal security advisory has been published yet; release version containing PR #4419 is not yet confirmed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/CodeWithCJ/SparkyFitness/pull/4419",
+        "original_published_at": "2026-12-22T22:01:28Z",
+        "first_seen_at": "2026-12-23T02:16:37Z",
+        "detected_via": "github:security_pr"
+      },
+      "sources": [
+        {
+          "id": "sparkyfitness-pr-4419",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/CodeWithCJ/SparkyFitness/pull/4419",
+          "label": "CodeWithCJ/SparkyFitness PR #4419: security harden restore, OAuth state, sync limits and demo admin",
+          "checked_at": "2026-12-23T02:21:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "discovery",
+            "priority_reason"
           ]
         }
       ]
