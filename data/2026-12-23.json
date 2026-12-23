@@ -1,0 +1,1059 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-23",
+  "coverage_start": "2026-12-23",
+  "coverage_end": "2026-12-23",
+  "published_at": "2026-12-23T08:29:58Z",
+  "updated_at": "2026-12-23T08:29:58Z",
+  "corrections": [],
+  "featured_item_ids": [
+    "barn2-woocommerce-multiple-email-144413",
+    "essential-addons-elementor-sqli-151988",
+    "linux-kernel-smbdirect-uaf-146269"
+  ],
+  "items": [
+    {
+      "id": "barn2-woocommerce-multiple-email-144413",
+      "product": "Barn2 WooCommerce Multiple Email Recipients",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical (CVSS 9.1) unauthenticated privilege escalation to WordPress administrator in Barn2 WooCommerce Multiple Email Recipients <= 1.2.16 with no listed fixed version yet.",
+      "cves": [
+        "CVE-2026-144413"
+      ],
+      "affected": "Barn2 WooCommerce Multiple Email Recipients plugin for WordPress versions <= 1.2.16.",
+      "fixes": [],
+      "summary": "Barn2 WooCommerce Multiple Email Recipients <= 1.2.16 contains a critical unauthenticated privilege escalation flaw (CVE-2026-144413, CVSS 9.1): improper fallback handling in add_multiple_email_recipients() lets an unauthenticated attacker hijack an administrator account via password-reset email injection.",
+      "action": "Temporarily disable or restrict the Barn2 WooCommerce Multiple Email Recipients plugin until Barn2 releases a patched version above 1.2.16, and audit WordPress administrator accounts and password-reset logs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-144413"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144413",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-144413"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-144413",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144413",
+          "label": "MITRE CVE-2026-144413 (WooCommerce Multiple Email Recipients <= 1.2.16)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wordfence-144413",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d8f6237d-8542-48c1-9ba7-cdaf68d051f0?source=cve",
+          "label": "Wordfence Threat Intelligence advisory for CVE-2026-144413",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essential-addons-elementor-sqli-151988",
+      "product": "Essential Addons for Elementor",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.5) unauthenticated SQL injection in Essential Addons for Elementor <= 6.8.12, deployed across more than 1 million WordPress sites.",
+      "cves": [
+        "CVE-2026-151988"
+      ],
+      "affected": "Essential Addons for Elementor WordPress plugin versions <= 6.8.12.",
+      "fixes": [
+        {
+          "component": "Essential Addons for Elementor",
+          "version": "6.8.13",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-151988"
+          ],
+          "source_ids": [
+            "wordfence-151988",
+            "mitre-cve-2026-151988"
+          ]
+        }
+      ],
+      "summary": "Essential Addons for Elementor <= 6.8.12 is vulnerable to unauthenticated time-based SQL injection via the 'args' parameter (CVE-2026-151988, CVSS 7.5); because the plugin exposes a valid nonce to unauthenticated visitors, remote attackers can extract sensitive WordPress database contents without credentials.",
+      "action": "Update Essential Addons for Elementor to version 6.8.13 or later immediately.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-151988"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151988",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-151988"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-151988",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151988",
+          "label": "MITRE CVE-2026-151988 (Essential Addons for Elementor SQLi)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "wordfence-151988",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/essential-addons-for-elementor-lite/essential-addons-for-elementor-6812-unauthenticated-sql-injection-via-args-parameter",
+          "label": "Wordfence advisory for Essential Addons for Elementor CVE-2026-151988",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-smbdirect-uaf-146269",
+      "product": "Linux kernel",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) kernel use-after-free in the Linux SMB Direct (RDMA) client path (CVE-2026-146269) affecting Linux 7.1+ systems using SMB Direct RDMA mounts.",
+      "cves": [
+        "CVE-2026-146269"
+      ],
+      "affected": "Linux kernel versions 7.1 and later on systems using SMB Direct (RDMA) client mounts.",
+      "fixes": [
+        {
+          "component": "Linux kernel",
+          "version": "stable commits 715fc832e425 / 34e616231b29",
+          "platform": "linux",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-146269"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-146269",
+            "kernel-smbdirect-fix"
+          ]
+        }
+      ],
+      "summary": "The Linux kernel SMB Direct client path (versions 7.1+) accesses server->smbd_conn without holding a reference or lock (CVE-2026-146269, CVSS 9.8), creating a use-after-free condition when an RDMA link reconnects on SMB Direct mounts.",
+      "action": "Apply the Linux kernel stable update containing commit 715fc832e42553716b16b8564f9128cf50a797cf or 34e616231b295ba71371d4dfcf47f677639e7597 on hosts using SMB Direct (RDMA) mounts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-146269"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146269",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-146269"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-146269",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-146269",
+          "label": "MITRE CVE-2026-146269 (Linux kernel SMB Direct UAF)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "kernel-smbdirect-fix",
+          "kind": "vendor_advisory",
+          "url": "https://git.kernel.org/stable/c/715fc832e42553716b16b8564f9128cf50a797cf",
+          "label": "Linux kernel stable commit 715fc832e425",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-mptcp-dos-146285",
+      "product": "Linux kernel",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.5) unauthenticated remote DoS in Linux kernel MPTCP allowing host-wide TCP stalls or OOM kills.",
+      "cves": [
+        "CVE-2026-146285"
+      ],
+      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19–7.3.x branches prior to stable fix commits.",
+      "fixes": [
+        {
+          "component": "Linux kernel",
+          "version": "stable commits f66e0822dbf3 / a3d758b6791d",
+          "platform": "linux",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-146285"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-146285",
+            "kernel-mptcp-fix"
+          ]
+        }
+      ],
+      "summary": "Linux kernel MPTCP fails to reclaim forward memory after coalescing skbs (CVE-2026-146285, CVSS 7.5), allowing an unauthenticated remote attacker sending small queued segments to stall TCP host-wide or trigger an OOM kill.",
+      "action": "Update Linux kernels running MPTCP to a stable release containing commit f66e0822dbf347ae5801cbc01b73200230ce97cf or a3d758b6791d1cb4d955fb7ac814860831d42b30.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-146285"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146285",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-146285"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-146285",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-146285",
+          "label": "MITRE CVE-2026-146285 (Linux kernel MPTCP DoS)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "kernel-mptcp-fix",
+          "kind": "vendor_advisory",
+          "url": "https://git.kernel.org/stable/c/f66e0822dbf347ae5801cbc01b73200230ce97cf",
+          "label": "Linux kernel stable commit f66e0822dbf3",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ec-cube-3-auth-bypass-154041",
+      "product": "EC-CUBE",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.3) unauthenticated remote administrative authentication bypass in EC-CUBE 3 series e-commerce deployments.",
+      "cves": [
+        "CVE-2026-154041"
+      ],
+      "affected": "EC-CUBE 3 series versions 3.0.2 through 3.0.18-p7.",
+      "fixes": [
+        {
+          "component": "EC-CUBE",
+          "version": "vendor security patch / supported EC-CUBE release",
+          "platform": "all",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-154041"
+          ],
+          "source_ids": [
+            "ec-cube-advisory",
+            "jvn-03446866"
+          ]
+        }
+      ],
+      "summary": "EC-CUBE 3.0.2 through 3.0.18-p7 contains an alternate-path authentication bypass (CVE-2026-154041, CVSS 4.0 8.3) that allows an unauthenticated remote attacker to perform administrative page operations.",
+      "action": "Apply the vendor security guidance from EC-CUBE and JVN03446866 or migrate off the legacy EC-CUBE 3 series to a supported release.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-154041"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154041",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-154041"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-154041",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154041",
+          "label": "MITRE CVE-2026-154041 (EC-CUBE 3 auth bypass)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ec-cube-advisory",
+          "kind": "vendor_advisory",
+          "url": "https://www.ec-cube.net/info/weakness/20261130/index.php",
+          "label": "EC-CUBE security advisory",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "jvn-03446866",
+          "kind": "vendor_advisory",
+          "url": "https://jvn.jp/en/jp/JVN03446866/",
+          "label": "JVN03446866 EC-CUBE 3 authentication bypass",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efence-unauth-sqli-157121-157122",
+      "product": "Thinking Software Technology EFence",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Two critical (CVSS 3.1 9.8 / 4.0 9.3) unauthenticated remote SQL injection vulnerabilities in Thinking Software Technology EFence <= 1.2.66 DB 55.",
+      "cves": [
+        "CVE-2026-157121",
+        "CVE-2026-157122"
+      ],
+      "affected": "Thinking Software Technology EFence versions <= 1.2.66 DB 55.",
+      "fixes": [],
+      "summary": "Thinking Software Technology EFence <= 1.2.66 DB 55 contains two critical unauthenticated remote SQL injection flaws (CVE-2026-157121, CVE-2026-157122; CVSS 3.1 9.8) allowing remote attackers to read, modify, and delete arbitrary database contents.",
+      "action": "Contact Thinking Software Technology for an updated EFence build and restrict network access to EFence management interfaces until patched.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157121",
+          "mitre-cve-2026-157122"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157121",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157121"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157122",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157122"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157121",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157121",
+          "label": "MITRE CVE-2026-157121 (EFence SQLi)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-157122",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157122",
+          "label": "MITRE CVE-2026-157122 (EFence SQLi)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "twcert-efence",
+          "kind": "vendor_advisory",
+          "url": "https://www.twcert.org.tw/en/cp-139-11616-dfbe3-2.html",
+          "label": "TWCERT/CC advisory for Thinking Software Technology EFence",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snappy-java-bitshuffle-oob-158501",
+      "product": "xerial snappy-java",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.4) out-of-bounds write in the widely embedded Java compression library xerial snappy-java prior to 1.1.10.13.",
+      "cves": [
+        "CVE-2026-158501"
+      ],
+      "affected": "xerial snappy-java versions prior to 1.1.10.13.",
+      "fixes": [
+        {
+          "component": "snappy-java",
+          "version": "1.1.10.13",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158501"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158501",
+            "snappy-java-release"
+          ]
+        }
+      ],
+      "summary": "xerial snappy-java prior to 1.1.10.13 validates available space at the output ByteBuffer's position in BitShuffle.unshuffle() but writes output at the input buffer's position (CVE-2026-158501, CVSS 7.4), causing an out-of-bounds write that can corrupt memory or crash JVM services.",
+      "action": "Upgrade xerial snappy-java dependencies to version 1.1.10.13 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158501"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158501",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158501"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158501",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158501",
+          "label": "MITRE CVE-2026-158501 (snappy-java OOB write)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "snappy-java-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xerial/snappy-java/releases/tag/1.1.10.13",
+          "label": "xerial/snappy-java 1.1.10.13 release",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teamviewer-linux-lpe-154959",
+      "product": "TeamViewer Clients for Linux",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.8) local privilege escalation to root in TeamViewer Remote, Tensor, and ONE Full Client and Host for Linux prior to 15.85.6.",
+      "cves": [
+        "CVE-2026-154959"
+      ],
+      "affected": "TeamViewer Full Client and Host for Linux versions 15.0 prior to 15.85.6.",
+      "fixes": [
+        {
+          "component": "TeamViewer Full Client and Host for Linux",
+          "version": "15.85.6",
+          "platform": "linux",
+          "branch": "15.x",
+          "cves": [
+            "CVE-2026-154959"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-154959",
+            "teamviewer-tv-2026-1020"
+          ]
+        }
+      ],
+      "summary": "TeamViewer Full Client and Host for Linux prior to 15.85.6 fail to completely drop privileges in the teamviewerd service (CVE-2026-154959, CVSS 7.8), allowing a local unprivileged user to escalate privileges to root.",
+      "action": "Update TeamViewer Full Client and Host on Linux machines to version 15.85.6 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-154959"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154959",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-154959"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-154959",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154959",
+          "label": "MITRE CVE-2026-154959 (TeamViewer Linux LPE)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "teamviewer-tv-2026-1020",
+          "kind": "vendor_advisory",
+          "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1020/",
+          "label": "TeamViewer Security Bulletin TV-2026-1020",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-memory-service-xss-157280",
+      "product": "mcp-memory-service",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.3 / 3.1 8.7) stored XSS in the mcp-memory-service web dashboard affecting versions 7.2.1 through 12.0.x.",
+      "cves": [
+        "CVE-2026-157280"
+      ],
+      "affected": "doobidoo/mcp-memory-service versions 7.2.1 before 12.1.0.",
+      "fixes": [
+        {
+          "component": "mcp-memory-service",
+          "version": "12.1.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-157280"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-157280",
+            "ghsa-j664-v823-6p9f"
+          ]
+        }
+      ],
+      "summary": "mcp-memory-service 7.2.1 before 12.1.0 has a stored cross-site scripting flaw in web dashboard app.js because escapeHtml() does not encode quote characters (CVE-2026-157280, CVSS 4.0 9.3), letting attackers with memory-store write access run arbitrary JavaScript in dashboard viewers' browsers.",
+      "action": "Upgrade mcp-memory-service to version 12.1.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157280"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157280",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157280"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157280",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157280",
+          "label": "MITRE CVE-2026-157280 (mcp-memory-service stored XSS)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "ghsa-j664-v823-6p9f",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-j664-v823-6p9f",
+          "label": "GitHub Advisory GHSA-j664-v823-6p9f",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-shell-server-git-rce-85735",
+      "product": "mcp-shell-server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 7.7) allowlist bypass in mcp-shell-server <= 1.1.1 permitting arbitrary command execution when git is allowlisted.",
+      "cves": [
+        "CVE-2026-85735"
+      ],
+      "affected": "tumf/mcp-shell-server versions <= 1.1.1.",
+      "fixes": [
+        {
+          "component": "mcp-shell-server",
+          "version": "1.1.2",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-85735"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-85735",
+            "ghsa-56qh-7rgp-wfgr"
+          ]
+        }
+      ],
+      "summary": "mcp-shell-server <= 1.1.1 permits arbitrary command execution when git is on the command allowlist (CVE-2026-85735 / GHSA-56qh-7rgp-wfgr, CVSS 4.0 7.7) because argument validation does not block git -c configuration keys such as core.fsmonitor or diff.external.",
+      "action": "Upgrade mcp-shell-server to version 1.1.2 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-85735"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-85735",
+          "score": 7.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-85735"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-85735",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-85735",
+          "label": "MITRE CVE-2026-85735 (mcp-shell-server git allowlist bypass)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "ghsa-56qh-7rgp-wfgr",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tumf/mcp-shell-server/security/advisories/GHSA-56qh-7rgp-wfgr",
+          "label": "GitHub Advisory GHSA-56qh-7rgp-wfgr",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openam-preauth-ssrf-63485",
+      "product": "OpenIdentityPlatform OpenAM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Pre-authentication SSRF (CVSS 6.5) in OpenAM <= 16.1.1 via CRL Distribution Point fetching, newly published in GitHub Reviewed Advisories.",
+      "cves": [
+        "CVE-2026-63485"
+      ],
+      "affected": "OpenIdentityPlatform OpenAM (openam-certs) versions <= 16.1.1.",
+      "fixes": [
+        {
+          "component": "OpenAM",
+          "version": "16.1.2",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-63485"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-63485",
+            "ghsa-4cw7-9wf6-5536"
+          ]
+        }
+      ],
+      "summary": "OpenIdentityPlatform OpenAM <= 16.1.1 has a pre-authentication SSRF vulnerability (CVE-2026-63485 / GHSA-4cw7-9wf6-5536, CVSS 6.5) when fetching CRL Distribution Point URLs from client-supplied certificates, allowing requests to internal services or cloud metadata endpoints.",
+      "action": "Upgrade OpenIdentityPlatform OpenAM to version 16.1.2 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-63485"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-63485",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-63485"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-63485",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-63485",
+          "label": "MITRE CVE-2026-63485 (OpenAM pre-auth SSRF)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "ghsa-4cw7-9wf6-5536",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-4cw7-9wf6-5536",
+          "label": "GitHub Advisory GHSA-4cw7-9wf6-5536",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dell-idrac-ism-overflow-138756",
+      "product": "Dell iDRAC Service Module (iSM)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated remote integer overflow to buffer overflow (CVE-2026-138756) in Dell iDRAC Service Module < 6.2.0.0 across Windows, Linux, and ESXi.",
+      "cves": [
+        "CVE-2026-138756"
+      ],
+      "affected": "Dell iDRAC Service Module (iSM) for Windows, Linux, and ESXi versions prior to 6.2.0.0.",
+      "fixes": [
+        {
+          "component": "Dell iDRAC Service Module (iSM)",
+          "version": "6.2.0.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-138756"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-138756",
+            "dell-dsa-2026-535"
+          ]
+        }
+      ],
+      "summary": "Dell iDRAC Service Module (iSM) versions prior to 6.2.0.0 contain an integer overflow to buffer overflow vulnerability (CVE-2026-138756, CVSS 5.9) that an unauthenticated remote attacker can trigger to cause denial of service.",
+      "action": "Update Dell iDRAC Service Module (iSM) on Windows, Linux, and ESXi hosts to version 6.2.0.0 or later per DSA-2026-535.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-138756"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-138756",
+          "score": 5.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-138756"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-138756",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138756",
+          "label": "MITRE CVE-2026-138756 (Dell iSM integer overflow)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "dell-dsa-2026-535",
+          "kind": "vendor_advisory",
+          "url": "https://www.dell.com/support/kbdoc/en-us/000540878/dsa-2026-535-security-update-for-dell-idrac-service-module-vulnerabilities",
+          "label": "Dell DSA-2026-535 Security Update for iDRAC Service Module",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mstore-api-wp-booking-order-97217-97221",
+      "product": "MStore API",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated booking cancellation/deletion (CVE-2026-97217) and vendor order-status IDOR (CVE-2026-97221) in the MStore API WordPress plugin before 4.22.1.",
+      "cves": [
+        "CVE-2026-97217",
+        "CVE-2026-97221"
+      ],
+      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3–4.22.0).",
+      "fixes": [
+        {
+          "component": "MStore API",
+          "version": "4.22.1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-97217",
+            "CVE-2026-97221"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-97217",
+            "mitre-cve-2026-97221"
+          ]
+        }
+      ],
+      "summary": "The MStore API WordPress plugin before 4.22.1 lacks authorization checks on booking-management REST routes (CVE-2026-97217), allowing unauthenticated users to cancel or delete arbitrary bookings, and fails to verify WooCommerce order ownership before status changes (CVE-2026-97221, CVSS 6.5).",
+      "action": "Update the MStore API WordPress plugin to version 4.22.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-97217",
+          "mitre-cve-2026-97221"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-97221",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-97221"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-97217",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97217",
+          "label": "MITRE CVE-2026-97217 (MStore API unauth booking deletion)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-97221",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97221",
+          "label": "MITRE CVE-2026-97221 (MStore API order status IDOR)",
+          "checked_at": "2026-12-23T08:29:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    }
+  ]
+}
