@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T20:24:06Z",
+  "updated_at": "2026-12-23T22:24:23Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -119,6 +119,21 @@
         "totolink-a950rg-x6000r-158545-158544-158543",
         "anqicms-password-reset-ato-158985",
         "pinry-stored-xss-158960-158961"
+      ]
+    },
+    {
+      "at": "2026-12-23T22:24:23Z",
+      "summary": "2 PM PT social scan: added 9 verified Act soon items — systemd-cron v2.8.3 (CVE pending, SHELL= ExecStart= injection fix), Apache Artemis 2.58.0 (11 High/Important CVEs), NocoBase CVE-2026-155832, Red Hat OpenShift Sandboxed Containers CVE-2026-158191, IBM ContextForge MCP Gateway CVE-2026-128880/CVE-2026-133123, GLPI GenericObject CVE-2026-52728, IBM API Connect CVE-2026-17127, MongoDB Compass CVE-2026-158119, and Cypht CVE-2026-157894.",
+      "item_ids": [
+        "systemd-cron-shell-execstart-injection-2-8-3",
+        "apache-artemis-2-58-0-security-release",
+        "nocobase-block-template-privesc-155832",
+        "openshift-sandboxed-containers-158191",
+        "ibm-contextforge-mcp-gateway-128880-133123",
+        "glpi-genericobject-rce-52728",
+        "ibm-api-connect-ssrf-17127",
+        "mongodb-compass-query-code-inj-158119",
+        "cypht-tls-cert-validation-157894"
       ]
     }
   ],
@@ -6761,6 +6776,743 @@
             "fixes",
             "cvss",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systemd-cron-shell-execstart-injection-2-8-3",
+      "product": "systemd-cron",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Newly released security fix (CVE pending) in systemd-cron v2.8.3 blocking systemd ExecStart= special-prefix (!+-:@) and ';' command injection via crontab SHELL=.",
+      "cves": [],
+      "affected": "systemd-cron versions prior to v2.8.3.",
+      "fixes": [
+        {
+          "component": "systemd-cron",
+          "platform": "Linux",
+          "branch": "2.8.x",
+          "version": "2.8.3",
+          "cves": [],
+          "source_ids": [
+            "github-systemd-cron-v2-8-3"
+          ]
+        }
+      ],
+      "summary": "systemd-cron released v2.8.3 on December 23, 2026 with a security fix (CVE pending) refusing crontab SHELL= values that start with systemd special executable prefixes (!+-:@) or contain ';' (which could inject a second ExecStart= command). Maintainers cut the release publicly after receiving no CVE assignment response from the Debian Security Team since December 3.",
+      "action": "Upgrade systemd-cron to v2.8.3 (or apply commit 437969f) on Linux hosts that allow untrusted or non-root users to install crontabs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "github-systemd-cron-v2-8-3"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "github-systemd-cron-v2-8-3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/systemd-cron/systemd-cron/releases/tag/v2.8.3",
+          "label": "systemd-cron v2.8.3 GitHub release notes (security fix, CVE pending)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mastodon-nabijaczleweli-systemd-cron",
+          "kind": "social_report",
+          "url": "https://101010.pl/@nabijaczleweli/117837882575465557",
+          "label": "Maintainer Mastodon post announcing systemd-cron security release without CVE",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "gaps": "No CVE identifier or CVSS score has been assigned yet; Debian Security Team had not responded since December 3, 2026."
+    },
+    {
+      "id": "apache-artemis-2-58-0-security-release",
+      "product": "Apache Artemis",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "11 newly published High/Important vulnerabilities in Apache Artemis (2.50.0-2.57.0) and ActiveMQ Artemis (2.28.0-2.44.0), including XPATH XXE SSRF/local file disclosure, cluster-channel privilege escalation, JMX RBAC bypass, password disclosure, and multiple broker DoS flaws, all fixed in 2.58.0.",
+      "cves": [
+        "CVE-2026-115500",
+        "CVE-2026-111599",
+        "CVE-2026-119815",
+        "CVE-2026-119698",
+        "CVE-2026-96811",
+        "CVE-2026-118033",
+        "CVE-2026-97153",
+        "CVE-2026-120748",
+        "CVE-2026-125305",
+        "CVE-2026-120750",
+        "CVE-2026-93392"
+      ],
+      "affected": "Apache Artemis 2.50.0 through 2.57.0 and Apache ActiveMQ Artemis 2.28.0 through 2.44.0.",
+      "fixes": [
+        {
+          "component": "Apache Artemis",
+          "platform": "Cross-platform",
+          "branch": "2.x",
+          "version": "2.58.0",
+          "cves": [
+            "CVE-2026-115500",
+            "CVE-2026-111599",
+            "CVE-2026-119815",
+            "CVE-2026-119698",
+            "CVE-2026-96811",
+            "CVE-2026-118033",
+            "CVE-2026-97153",
+            "CVE-2026-120748",
+            "CVE-2026-125305",
+            "CVE-2026-120750",
+            "CVE-2026-93392"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-115500",
+            "apache-artemis-115500"
+          ]
+        }
+      ],
+      "summary": "Apache disclosed 11 High/Important vulnerabilities in Apache Artemis and ActiveMQ Artemis on December 23, 2026: XPATH selector XXE enabling SSRF and local file disclosure (CVE-2026-115500), privilege escalation via the cluster channel (CVE-2026-111599), JMX RBAC bypass for MBeanServer lifecycle operations (CVE-2026-119815), unredacted password fields in management operation results (CVE-2026-119698), unauthorized MQTT subscription queue deletion (CVE-2026-96811), and six broker denial-of-service flaws across OpenWire, MQTT, STOMP, wire/property decoders, and wildcard matching (CVE-2026-93392, CVE-2026-97153, CVE-2026-118033, CVE-2026-120748, CVE-2026-120750, CVE-2026-125305).",
+      "action": "Upgrade Apache Artemis / Apache ActiveMQ Artemis brokers to version 2.58.0.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-115500",
+          "mitre-cve-2026-111599"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-115500",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-115500",
+          "label": "MITRE CVE-2026-115500 (Apache Artemis XPATH XXE SSRF/LFD)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-111599",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111599",
+          "label": "MITRE CVE-2026-111599 (Apache Artemis cluster channel privilege escalation)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "apache-artemis-115500",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread.html/d2lfbbynthk3bfsb61pzto3ky7nbbj81",
+          "label": "Apache Artemis security advisory mailing list thread (2.58.0)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nocobase-block-template-privesc-155832",
+      "product": "NocoBase",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) privilege escalation in NocoBase @nocobase/plugin-block-template 1.7.0 < 2.2.59 reachable by any signed-in user; patched in v2.2.59.",
+      "cves": [
+        "CVE-2026-155832"
+      ],
+      "affected": "NocoBase @nocobase/plugin-block-template versions 1.7.0 prior to 2.2.59.",
+      "fixes": [
+        {
+          "component": "@nocobase/plugin-block-template",
+          "platform": "Cross-platform",
+          "branch": "2.2.x",
+          "version": "2.2.59",
+          "cves": [
+            "CVE-2026-155832"
+          ],
+          "source_ids": [
+            "github-nocobase-v2-2-59"
+          ]
+        }
+      ],
+      "summary": "NocoBase @nocobase/plugin-block-template (1.7.0 through 2.2.58) contains a critical privilege escalation vulnerability (CVE-2026-155832, CVSS 9.8): every blockTemplates action is granted to the loggedIn role and blockTemplates:link passes request values unfiltered to repository.create(), allowing any authenticated user to escalate privileges.",
+      "action": "Upgrade NocoBase to v2.2.59 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-155832"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155832",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155832"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-155832",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155832",
+          "label": "MITRE CVE-2026-155832 (NocoBase plugin-block-template privilege escalation)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "github-nocobase-v2-2-59",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59",
+          "label": "NocoBase v2.2.59 release fixing CVE-2026-155832",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openshift-sandboxed-containers-158191",
+      "product": "Red Hat OpenShift Sandboxed Containers",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical (CVSS 9.9 CNA / Important Red Hat) RBAC privilege escalation via OLMv0 role aggregation letting a namespace-scoped edit tenant terminate arbitrary cloud VMs using cluster cloud credentials.",
+      "cves": [
+        "CVE-2026-158191"
+      ],
+      "affected": "Red Hat OpenShift Sandboxed Containers Operator (osc-rhel9-operator) running under OLMv0.",
+      "fixes": [],
+      "summary": "Red Hat disclosed CVE-2026-158191 (CVSS 9.9, Red Hat Important) in the OpenShift Sandboxed Containers Operator, stemming from the OLMv0 RBAC role-aggregation flaw (RHSB-2026-022). A tenant with only namespace-scoped edit permissions can create, modify, or delete PeerPod custom resources naming an arbitrary cloud instance ID, causing the operator to terminate that VM using the cluster's cloud credentials regardless of VM ownership.",
+      "action": "Apply the RBAC mitigation procedure in Red Hat Security Bulletin RHSB-2026-022 and track Red Hat's expedited OLMv0 / Sandboxed Containers Operator fix.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "redhat-cve-2026-158191"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158191",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158191"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158191",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158191",
+          "label": "MITRE CVE-2026-158191 (OpenShift Sandboxed Containers Operator PeerPod RBAC)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "redhat-cve-2026-158191",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-158191",
+          "label": "Red Hat CVE-2026-158191 advisory page",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "redhat-rhsb-2026-022",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+          "label": "Red Hat Security Bulletin RHSB-2026-022 (OLMv0 role aggregation)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-contextforge-mcp-gateway-128880-133123",
+      "product": "IBM ContextForge MCP Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.2 / 8.1) cross-tenant authorization bypass and credential misuse on A2A agent routes in IBM ContextForge MCP Gateway 1.0.0-1.1.2; fixed in v1.1.3.",
+      "cves": [
+        "CVE-2026-128880",
+        "CVE-2026-133123"
+      ],
+      "affected": "IBM ContextForge MCP Gateway versions 1.0.0 through 1.1.2.",
+      "fixes": [
+        {
+          "component": "IBM ContextForge MCP Gateway",
+          "platform": "Cross-platform",
+          "branch": "1.1.x",
+          "version": "1.1.3",
+          "cves": [
+            "CVE-2026-128880",
+            "CVE-2026-133123"
+          ],
+          "source_ids": [
+            "ibm-7302156"
+          ]
+        }
+      ],
+      "summary": "IBM disclosed two cross-tenant authorization bypass flaws in ContextForge MCP Gateway 1.0.0 through 1.1.2: CVE-2026-128880 (CVSS 8.1) lets a team-scoped API token modify, disable, delete, or redirect another team's A2A agent to steal its stored upstream credentials, and CVE-2026-133123 (CVSS 8.2) lets an authenticated user invoke another tenant's private A2A agent using that tenant's stored credentials.",
+      "action": "Upgrade IBM ContextForge MCP Gateway to v1.1.3. If unable to upgrade immediately, restrict a2a.update and a2a.delete permissions to trusted identities and revoke unnecessary team-restricted tokens.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-128880",
+          "mitre-cve-2026-133123"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-128880",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-128880"
+          ]
+        },
+        {
+          "cve": "CVE-2026-133123",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-133123"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-128880",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128880",
+          "label": "MITRE CVE-2026-128880 (IBM ContextForge MCP Gateway team-token A2A bypass)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-133123",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133123",
+          "label": "MITRE CVE-2026-133123 (IBM ContextForge MCP Gateway cross-tenant A2A invocation)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-7302156",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7302156",
+          "label": "IBM Security Bulletin 7302156 (ContextForge MCP Gateway v1.1.3)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glpi-genericobject-rce-52728",
+      "product": "GLPI GenericObject",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.9) authenticated remote code execution in GLPI GenericObject plugin 2.12.0-2.14.14 via PHP injection during locale file generation; fixed in 2.14.15.",
+      "cves": [
+        "CVE-2026-52728"
+      ],
+      "affected": "GLPI GenericObject plugin versions 2.12.0 through 2.14.14.",
+      "fixes": [
+        {
+          "component": "GLPI GenericObject",
+          "platform": "Cross-platform",
+          "branch": "2.14.x",
+          "version": "2.14.15",
+          "cves": [
+            "CVE-2026-52728"
+          ],
+          "source_ids": [
+            "ghsa-glpi-genericobject-52728"
+          ]
+        }
+      ],
+      "summary": "The GLPI GenericObject plugin (2.12.0 through 2.14.14) contains an authenticated remote code execution vulnerability (CVE-2026-52728, CVSS 8.9): a custom object type's name is inserted into generated PHP locale code without proper escaping, allowing an authenticated user with permission to update object types to execute arbitrary PHP on the server.",
+      "action": "Upgrade the GLPI GenericObject plugin to version 2.14.15 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-52728"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-52728",
+          "score": 8.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-52728"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-52728",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52728",
+          "label": "MITRE CVE-2026-52728 (GLPI GenericObject authenticated RCE)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-glpi-genericobject-52728",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+          "label": "GLPI GenericObject advisory GHSA-6r3j-74pf-v7q5",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-api-connect-ssrf-17127",
+      "product": "IBM API Connect",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.5) authenticated SSRF in IBM API Connect 12.1.0.0-12.1.1.4 exposing internal network services; fixed in v12.1.1.5.",
+      "cves": [
+        "CVE-2026-17127"
+      ],
+      "affected": "IBM API Connect versions 12.1.0.0 through 12.1.1.4.",
+      "fixes": [
+        {
+          "component": "IBM API Connect",
+          "platform": "Cross-platform",
+          "branch": "12.1.x",
+          "version": "12.1.1.5",
+          "cves": [
+            "CVE-2026-17127"
+          ],
+          "source_ids": [
+            "ibm-7302243"
+          ]
+        }
+      ],
+      "summary": "IBM API Connect 12.1.0.0 through 12.1.1.4 contains a server-side request forgery vulnerability (CVE-2026-17127, CVSS 8.5) due to improper validation of user-supplied URLs, allowing an authenticated remote attacker to read sensitive data from internal network services.",
+      "action": "Upgrade IBM API Connect to version 12.1.1.5.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-17127"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-17127",
+          "score": 8.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-17127"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-17127",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-17127",
+          "label": "MITRE CVE-2026-17127 (IBM API Connect SSRF)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-7302243",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7302243",
+          "label": "IBM Security Bulletin 7302243 (API Connect v12.1.1.5)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-compass-query-code-inj-158119",
+      "product": "MongoDB Compass",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 7.8 v3.1 / 8.4 v4.0) code injection in MongoDB Compass 1.21.0 < 1.55.0 via crafted query text or AI-assisted query generation on untrusted collection data; fixed in 1.55.0.",
+      "cves": [
+        "CVE-2026-158119"
+      ],
+      "affected": "MongoDB Compass versions 1.21.0 prior to 1.55.0.",
+      "fixes": [
+        {
+          "component": "MongoDB Compass",
+          "platform": "Desktop",
+          "branch": "1.x",
+          "version": "1.55.0",
+          "cves": [
+            "CVE-2026-158119"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158119",
+            "mongodb-compass-11512"
+          ]
+        }
+      ],
+      "summary": "MongoDB Compass 1.21.0 through 1.54.x contains a code injection flaw in query parsing (CVE-2026-158119, CVSS 7.8 v3.1 / 8.4 v4.0). Inducing a user to paste crafted query text, or writing malicious content into a collection for which the user runs AI-assisted query generation, can execute arbitrary code on the user's workstation.",
+      "action": "Upgrade MongoDB Compass to version 1.55.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158119"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158119",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158119"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158119",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158119",
+          "label": "MITRE CVE-2026-158119 (MongoDB Compass query parsing code injection)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mongodb-compass-11512",
+          "kind": "vendor_advisory",
+          "url": "https://jira.mongodb.org/browse/COMPASS-11512",
+          "label": "MongoDB JIRA COMPASS-11512",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cypht-tls-cert-validation-157894",
+      "product": "Cypht",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High/Critical (CVSS 7.4 v3.1 / 9.1 v4.0) disabled TLS certificate verification in Cypht < 2.15.0 for IMAP, SMTP, and autodiscovery, enabling MITM credential and email capture; fixed in 2.15.0.",
+      "cves": [
+        "CVE-2026-157894"
+      ],
+      "affected": "Cypht webmail versions prior to 2.15.0.",
+      "fixes": [
+        {
+          "component": "Cypht",
+          "platform": "Web",
+          "branch": "2.x",
+          "version": "2.15.0",
+          "cves": [
+            "CVE-2026-157894"
+          ],
+          "source_ids": [
+            "github-cypht-v2-15-0"
+          ]
+        }
+      ],
+      "summary": "Cypht versions before 2.15.0 disable TLS certificate verification (verify_peer and verify_peer_name) in Hm_SMTP, Hm_IMAP, and Hm_Discover_Services (CVE-2026-157894, CVSS 7.4 v3.1 / 9.1 v4.0). A network attacker between Cypht and an upstream mail server can present an arbitrary certificate to intercept credentials and email traffic.",
+      "action": "Upgrade Cypht to version 2.15.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157894"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157894",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157894"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157894",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157894",
+          "label": "MITRE CVE-2026-157894 (Cypht disabled TLS certificate validation)",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "github-cypht-v2-15-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/cypht-org/cypht/releases/tag/v2.15.0",
+          "label": "Cypht v2.15.0 release fixing CVE-2026-157894",
+          "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "fixes",
+            "action"
           ]
         }
       ]

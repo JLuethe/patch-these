@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-23.md) · [Structured data](data/2026-12-23.json)
 
-Coverage: 23 December 2026. Updated: 23 Dec 2026 · 12:24 PM PST.
+Coverage: 23 December 2026. Updated: 23 Dec 2026 · 2:24 PM PST.
 
 ### Early signals: not yet verified
 
@@ -39,6 +39,7 @@ Coverage: 23 December 2026. Updated: 23 Dec 2026 · 12:24 PM PST.
 - **[GNU Emacs (Gnus)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-emacs-gnus-lisp-injection-158908) — Act soon / Mitigate:** Watch for and apply GNU Emacs security updates from your Linux distribution or upstream Emacs, and avoid sending Gnus drafts created from untrusted NNTP or IMAP servers until patched.
 - **[Zbtlink WG3526 / Z8103AX](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-zbtlink-wg3526-z8103ax-cmdi-155818) — Act soon / Mitigate:** Block external WAN access to the router web management interface (/cgi-bin/webapi), isolate management access to a trusted LAN segment, and check Zbtlink for updated firmware.
 - **[TOTOLINK A950RG / X6000R](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-totolink-a950rg-x6000r-158545-158544-158543) — Act soon / Mitigate:** Disable WAN/remote management and cloud-update exposure on TOTOLINK A950RG and X6000R routers, restrict management interfaces to trusted local networks, and replace unsupported firmware or hardware if TOTOLINK does not issue patches.
+- **[MongoDB Compass](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-mongodb-compass-query-code-inj-158119) — Act soon / Update:** Upgrade MongoDB Compass to version 1.55.0 or later.
 
 ### For app and server owners
 
@@ -110,6 +111,15 @@ Coverage: 23 December 2026. Updated: 23 Dec 2026 · 12:24 PM PST.
 - **[TOTOLINK A950RG / X6000R](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-totolink-a950rg-x6000r-158545-158544-158543) — Act soon / Mitigate:** Disable WAN/remote management and cloud-update exposure on TOTOLINK A950RG and X6000R routers, restrict management interfaces to trusted local networks, and replace unsupported firmware or hardware if TOTOLINK does not issue patches.
 - **[AnQiCMS](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-anqicms-password-reset-ato-158985) — Act soon / Update:** Upgrade AnQiCMS to v3.8.1 or later and audit recent password-reset events and administrator sessions.
 - **[Pinry](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-pinry-stored-xss-158960-158961) — Act soon / Update:** Upgrade Pinry to 2.1.17 or later.
+- **[systemd-cron](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-systemd-cron-shell-execstart-injection-2-8-3) — Act soon / Update:** Upgrade systemd-cron to v2.8.3 (or apply commit 437969f) on Linux hosts that allow untrusted or non-root users to install crontabs.
+- **[Apache Artemis](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-apache-artemis-2-58-0-security-release) — Act soon / Update:** Upgrade Apache Artemis / Apache ActiveMQ Artemis brokers to version 2.58.0.
+- **[NocoBase](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-nocobase-block-template-privesc-155832) — Act soon / Update:** Upgrade NocoBase to v2.2.59 or later.
+- **[Red Hat OpenShift Sandboxed Containers](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-openshift-sandboxed-containers-158191) — Act soon / Mitigate:** Apply the RBAC mitigation procedure in Red Hat Security Bulletin RHSB-2026-022 and track Red Hat's expedited OLMv0 / Sandboxed Containers Operator fix.
+- **[IBM ContextForge MCP Gateway](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-ibm-contextforge-mcp-gateway-128880-133123) — Act soon / Update:** Upgrade IBM ContextForge MCP Gateway to v1.1.3. If unable to upgrade immediately, restrict a2a.update and a2a.delete permissions to trusted identities and revoke unnecessary team-restricted tokens.
+- **[GLPI GenericObject](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-glpi-genericobject-rce-52728) — Act soon / Update:** Upgrade the GLPI GenericObject plugin to version 2.14.15 or later.
+- **[IBM API Connect](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-ibm-api-connect-ssrf-17127) — Act soon / Update:** Upgrade IBM API Connect to version 12.1.1.5.
+- **[MongoDB Compass](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-mongodb-compass-query-code-inj-158119) — Act soon / Update:** Upgrade MongoDB Compass to version 1.55.0 or later.
+- **[Cypht](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-cypht-tls-cert-validation-157894) — Act soon / Update:** Upgrade Cypht to version 2.15.0 or later.
 - **[GNU C Library (glibc)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-glibc-cp1255-overflow-146838) — Monitor / Update:** Apply your Linux distribution's glibc security update for CVE-2026-146838 during scheduled maintenance and restart affected services.
 - **[OpenSSL](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-openssl-ipaddrblocks-dos-120664) — Monitor / Mitigate:** Ensure production TLS applications do not configure X.509 verify callbacks to ignore verification errors, and plan to upgrade when OpenSSL 4.1.2, 4.0.5, and 3.5.11 ship on January 26, 2027.
 - **[curl / libcurl (Windows Schannel builds)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-libcurl-schannel-uaf-124335) — Monitor / Update:** Upgrade Windows applications linking Schannel-backed libcurl (especially multi-threaded apps sharing TLS session caches) to curl 8.24.0 or the patched maintenance releases (8.20.3, 8.16.3, or 8.14.4) during normal maintenance.
