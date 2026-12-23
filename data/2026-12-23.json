@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T14:34:03Z",
+  "updated_at": "2026-12-23T15:49:51Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -56,6 +56,13 @@
         "huggingface-transformers-path-traversal-12498",
         "nltk-maltparser-rce-12641",
         "efence-mdm-missing-auth-157120"
+      ]
+    },
+    {
+      "at": "2026-12-23T15:49:51Z",
+      "summary": "Feed alert wake: added Act now verified item for Ubuntu USN-9847-3 (Ubuntu 20.04 LTS Azure FIPS kernel) fixing CISA KEV-listed CVE-2026-53266, critical NVMe-oF flaw CVE-2026-64320, and three other Linux kernel CVEs.",
+      "item_ids": [
+        "ubuntu-linux-azure-fips"
       ]
     }
   ],
@@ -303,7 +310,7 @@
       "cves": [
         "CVE-2026-146285"
       ],
-      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19\u20137.3.x branches prior to stable fix commits.",
+      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19–7.3.x branches prior to stable fix commits.",
       "fixes": [
         {
           "component": "Linux kernel",
@@ -1035,7 +1042,7 @@
         "CVE-2026-97217",
         "CVE-2026-97221"
       ],
-      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3\u20134.22.0).",
+      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3–4.22.0).",
       "fixes": [
         {
           "component": "MStore API",
@@ -2392,7 +2399,7 @@
       "priority": "monitor",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0\u20138.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
+      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0–8.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
       "cves": [
         "CVE-2026-124335"
       ],
@@ -2568,7 +2575,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-93603",
-          "score": 10.0,
+          "score": 10,
           "version": "3.1",
           "authority": "CNA",
           "source_ids": [
@@ -2577,7 +2584,7 @@
         },
         {
           "cve": "CVE-2026-93606",
-          "score": 10.0,
+          "score": 10,
           "version": "3.1",
           "authority": "CNA",
           "source_ids": [
@@ -2629,7 +2636,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical RCE vulnerabilities in OpenAM <= 16.1.1 \u2014 Groovy script sandbox escape (CVE-2026-62261, CVSS 9.9) and XACML policy import RCE (CVE-2026-63468, CVSS 9.1) \u2014 alongside pre-auth LDAP injection, SSRF, and federation bypasses; fixed in 16.1.2.",
+      "priority_reason": "Critical RCE vulnerabilities in OpenAM <= 16.1.1 — Groovy script sandbox escape (CVE-2026-62261, CVSS 9.9) and XACML policy import RCE (CVE-2026-63468, CVSS 9.1) — alongside pre-auth LDAP injection, SSRF, and federation bypasses; fixed in 16.1.2.",
       "cves": [
         "CVE-2026-62261",
         "CVE-2026-63468",
@@ -3409,7 +3416,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-12641",
-          "score": 7.0,
+          "score": 7,
           "version": "3.1",
           "authority": "CNA",
           "source_ids": [
@@ -3498,6 +3505,344 @@
             "summary",
             "affected",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ubuntu-linux-azure-fips",
+      "product": "Ubuntu Linux kernel (Azure FIPS)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Ubuntu published USN-9847-3 for Ubuntu 20.04 LTS Azure FIPS kernels fixing CISA KEV-listed actively exploited Linux kernel flaw CVE-2026-53266 (CVSS 8.8) alongside critical pre-auth NVMe-oF heap read CVE-2026-64320 (CVSS 9.1).",
+      "cves": [
+        "CVE-2026-53266",
+        "CVE-2026-64320",
+        "CVE-2025-38676",
+        "CVE-2022-50300",
+        "CVE-2022-0480"
+      ],
+      "affected": "Ubuntu 20.04 LTS (focal) systems running the linux-azure-fips kernel (Microsoft Azure Cloud systems with FIPS under Ubuntu Pro).",
+      "fixes": [
+        {
+          "component": "linux-image-5.4.0-1176-azure-fips",
+          "version": "5.4.0-1176.182+fips1",
+          "platform": "linux",
+          "branch": "Ubuntu 20.04 LTS (focal) FIPS Updates",
+          "cves": [
+            "CVE-2026-53266",
+            "CVE-2026-64320",
+            "CVE-2025-38676",
+            "CVE-2022-50300",
+            "CVE-2022-0480"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9847-3"
+          ]
+        },
+        {
+          "component": "linux-image-azure-fips",
+          "version": "5.4.0.1176.111",
+          "platform": "linux",
+          "branch": "Ubuntu 20.04 LTS (focal) FIPS Updates",
+          "cves": [
+            "CVE-2026-53266",
+            "CVE-2026-64320",
+            "CVE-2025-38676",
+            "CVE-2022-50300",
+            "CVE-2022-0480"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9847-3"
+          ]
+        },
+        {
+          "component": "linux-image-azure-fips-5.4",
+          "version": "5.4.0.1176.111",
+          "platform": "linux",
+          "branch": "Ubuntu 20.04 LTS (focal) FIPS Updates",
+          "cves": [
+            "CVE-2026-53266",
+            "CVE-2026-64320",
+            "CVE-2025-38676",
+            "CVE-2022-50300",
+            "CVE-2022-0480"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9847-3"
+          ]
+        }
+      ],
+      "summary": "Ubuntu published USN-9847-3 on December 23, 2026 for Ubuntu 20.04 LTS (focal) Azure FIPS kernels (linux-azure-fips, Ubuntu Pro FIPS Updates), resolving five Linux kernel vulnerabilities including CISA KEV-listed CVE-2026-53266 (CVSS 8.8, out-of-bounds write in the netfilter bridge ebtables SNAT ARP rewrite path with confirmed active exploitation) and CVE-2026-64320 (CVSS 9.1, pre-authentication network out-of-bounds heap read in the NVMe-oF target Discovery Get Log Page handler). The update also fixes AMD IOMMU kernel command-line stack buffer overflow CVE-2025-38676 (CVSS 7.8), btrfs extent map use-after-free CVE-2022-50300 (CVSS 7.8), and POSIX file-lock memory exhaustion CVE-2022-0480 (CVSS 5.5).",
+      "action": "Update Ubuntu 20.04 LTS Azure FIPS hosts via Ubuntu Pro FIPS Updates to linux-image-5.4.0-1176-azure-fips 5.4.0-1176.182+fips1 (metapackages linux-image-azure-fips / linux-image-azure-fips-5.4 5.4.0.1176.111) or later, reboot, and recompile third-party kernel modules.",
+      "steps": [
+        "Run a standard system update on Ubuntu 20.04 LTS Azure FIPS hosts (with Ubuntu Pro FIPS Updates enabled) to install linux-image-5.4.0-1176-azure-fips 5.4.0-1176.182+fips1 (metapackages linux-image-azure-fips and linux-image-azure-fips-5.4 5.4.0.1176.111) or later.",
+        "Reboot the system to activate the updated kernel.",
+        "Recompile and reinstall any third-party kernel modules due to the kernel ABI change.",
+        "For CVE-2026-53266, complete applicable CISA BOD 26-04 Forensics Triage Requirements on affected hosts."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-usn-9847-3"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-53266",
+            "status": "confirmed",
+            "source_ids": [
+              "cisa-kev-usn-9847-3"
+            ]
+          },
+          {
+            "cve": "CVE-2026-64320",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2025-38676",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2022-50300",
+            "status": "unknown",
+            "source_ids": []
+          },
+          {
+            "cve": "CVE-2022-0480",
+            "status": "unknown",
+            "source_ids": []
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-53266",
+          "listed": true,
+          "date_added": "2026-09-18",
+          "source_ids": [
+            "cisa-kev-usn-9847-3"
+          ]
+        },
+        {
+          "cve": "CVE-2026-64320",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-usn-9847-3"
+          ]
+        },
+        {
+          "cve": "CVE-2025-38676",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-usn-9847-3"
+          ]
+        },
+        {
+          "cve": "CVE-2022-50300",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-usn-9847-3"
+          ]
+        },
+        {
+          "cve": "CVE-2022-0480",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-usn-9847-3"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-53266",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-53266"
+          ]
+        },
+        {
+          "cve": "CVE-2026-64320",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-64320"
+          ]
+        },
+        {
+          "cve": "CVE-2025-38676",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-cve-2025-38676"
+          ]
+        },
+        {
+          "cve": "CVE-2022-50300",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-cve-2022-50300"
+          ]
+        },
+        {
+          "cve": "CVE-2022-0480",
+          "score": 5.5,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-cve-2022-0480"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-53266",
+          "probability": 0.00934,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss-usn-9847-3"
+          ]
+        },
+        {
+          "cve": "CVE-2026-64320",
+          "probability": 0.0083,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss-usn-9847-3"
+          ]
+        },
+        {
+          "cve": "CVE-2025-38676",
+          "probability": 0.00546,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss-usn-9847-3"
+          ]
+        },
+        {
+          "cve": "CVE-2022-50300",
+          "probability": 0.00194,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss-usn-9847-3"
+          ]
+        },
+        {
+          "cve": "CVE-2022-0480",
+          "probability": 0.0029,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss-usn-9847-3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ubuntu-usn-9847-3",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/notices/USN-9847-3",
+          "label": "Ubuntu Security Notice USN-9847-3: Linux kernel (Azure FIPS) vulnerabilities",
+          "checked_at": "2026-12-23T15:49:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-usn-9847-3",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog (CVE-2026-53266)",
+          "checked_at": "2026-12-23T15:49:51Z",
+          "supports": [
+            "kev",
+            "exploitation",
+            "priority_reason",
+            "steps"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-53266",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53266",
+          "label": "NVD CVE-2026-53266 (Linux kernel netfilter bridge ebt_snat OOB write)",
+          "checked_at": "2026-12-23T15:49:51Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-64320",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64320",
+          "label": "NVD CVE-2026-64320 (Linux kernel nvmet pre-auth OOB heap read)",
+          "checked_at": "2026-12-23T15:49:51Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nvd-cve-2025-38676",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-38676",
+          "label": "NVD CVE-2025-38676 (Linux kernel AMD IOMMU stack buffer overflow)",
+          "checked_at": "2026-12-23T15:49:51Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nvd-cve-2022-50300",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-50300",
+          "label": "NVD CVE-2022-50300 (Linux kernel btrfs extent map UAF)",
+          "checked_at": "2026-12-23T15:49:51Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nvd-cve-2022-0480",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0480",
+          "label": "NVD CVE-2022-0480 (Linux kernel POSIX file locks memory exhaustion)",
+          "checked_at": "2026-12-23T15:49:51Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "first-epss-usn-9847-3",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2022-0480,CVE-2022-50300,CVE-2025-38676,CVE-2026-53266,CVE-2026-64320",
+          "label": "FIRST EPSS scores for USN-9847-3 CVEs (2026-12-23)",
+          "checked_at": "2026-12-23T15:49:51Z",
+          "supports": [
+            "epss"
           ]
         }
       ]

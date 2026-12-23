@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-23.md) · [Structured data](data/2026-12-23.json)
 
-Coverage: 23 December 2026. Updated: 23 Dec 2026 · 6:34 AM PST.
+Coverage: 23 December 2026. Updated: 23 Dec 2026 · 7:49 AM PST.
 
 ### Early signals: not yet verified
 
@@ -33,6 +33,7 @@ Coverage: 23 December 2026. Updated: 23 Dec 2026 · 6:34 AM PST.
 
 ### For app and server owners
 
+- **[Ubuntu Linux kernel (Azure FIPS)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-ubuntu-linux-azure-fips) — Act now / Update:** Update Ubuntu 20.04 LTS Azure FIPS hosts via Ubuntu Pro FIPS Updates to linux-image-5.4.0-1176-azure-fips 5.4.0-1176.182+fips1 (metapackages linux-image-azure-fips / linux-image-azure-fips-5.4 5.4.0.1176.111) or later, reboot, and recompile third-party kernel modules.
 - **[Barn2 WooCommerce Multiple Email Recipients](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-barn2-woocommerce-multiple-email-144413) — Act soon / Mitigate:** Temporarily disable or restrict the Barn2 WooCommerce Multiple Email Recipients plugin until Barn2 releases a patched version above 1.2.16, and audit WordPress administrator accounts and password-reset logs.
 - **[Essential Addons for Elementor](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-essential-addons-elementor-sqli-151988) — Act soon / Update:** Update Essential Addons for Elementor to version 6.8.13 or later immediately.
 - **[Linux kernel](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-linux-kernel-smbdirect-uaf-146269) — Act soon / Update:** Apply the Linux kernel stable update containing commit 715fc832e42553716b16b8564f9128cf50a797cf or 34e616231b295ba71371d4dfcf47f677639e7597 on hosts using SMB Direct (RDMA) mounts.
