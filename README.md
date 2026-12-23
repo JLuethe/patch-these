@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-22.md) · [Structured data](data/2026-12-22.json)
 
-Coverage: 22 December 2026. Updated: 22 Dec 2026 · 6:21 PM PST.
+Coverage: 22 December 2026. Updated: 22 Dec 2026 · 8:25 PM PST.
 
 ### Early signals: not yet verified
 
@@ -119,6 +119,17 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 6:21 PM PST.
 - **[Cube](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-cube-sql-injection-dos-158315-158314) — Act soon / Update:** Upgrade Cube to version 1.4.5, 1.6.73, or 1.7.24 (or later) depending on your release branch.
 - **[Poweradmin](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-poweradmin-oidc-ato-77319) — Act soon / Update:** Upgrade Poweradmin to version 4.2.5 or 4.3.4 (or later).
 - **[iCagenda extension for Joomla](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-joomla-icagenda-auth-bypass-154499) — Act soon / Mitigate:** Disable the iCagenda Autologin system plugin immediately, update past 4.0.18 once a fixed iCagenda release is confirmed, and rotate passwords for affected accounts.
+- **[llama.cpp (ggml-rpc server)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-llama-cpp-rpc-stride-158483) — Act soon / Mitigate:** Do not expose llama.cpp rpc-server to untrusted networks; firewall or bind it strictly to loopback or a trusted private link to your coordinator host, and update once PR #35110 or #34105 lands in a release.
+- **[Twenty CRM](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-twenty-invite-takeover-158336) — Act soon / Update:** Upgrade Twenty to v2.74.0 or later, require email verification for sign-ups, and audit recent workspace members against pending invitations.
+- **[Apache NimBLE](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-apache-nimble-ext-adv-107760) — Act soon / Update:** Apply upstream commit c01acb720986ebc71b7336e40d6b96768d742fad to Apache NimBLE builds and rebuild affected firmware.
+- **[Flowise](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-flowise-public-chatflow-secrets-158234) — Act soon / Mitigate:** Audit all public chatflows immediately, remove embedded tokens or sensitive headers from public chatflow definitions, disable public access where not required, rotate exposed credentials, and watch for a release after 3.1.4.
+- **[Dify](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-dify-bedrock-retrieval-auth-158233) — Act soon / Update:** Upgrade Dify to 1.17.0 or later, and review access logs for unexpected POST requests to /console/api/test/retrieval.
+- **[Tidewave for Rails (tidewave\_rails)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-tidewave-rails-remote-rce-158256) — Act soon / Update:** Upgrade the tidewave gem to 0.9.2 or later and ensure Rails development servers are bound to 127.0.0.1.
+- **[OpenDeepWiki](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-opendeepwiki-private-repo-authz-158247) — Act soon / Update:** Upgrade OpenDeepWiki to v2.0.7 or later and restrict public access to instances hosting private repositories.
+- **[Dawarich](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-dawarich-oj-deser-158232) — Act soon / Update:** Upgrade Dawarich to 1.26.0 or later.
+- **[Dolibarr ERP/CRM](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-dolibarr-dol-eval-rce-155827) — Act soon / Update:** Upgrade Dolibarr ERP/CRM to 24.0.5 or later.
+- **[Navidrome](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-navidrome-v0-66-security-release) — Act soon / Update:** Upgrade self-hosted Navidrome instances to v0.66.0 promptly before public advisory details are disclosed.
+- **[MediaWiki ExternalData Extension](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-mediawiki-externaldata-rce-100382) — Act soon / Update:** Verify any MediaWiki instance running the ExternalData extension is on version 3.7 or later, or disable the extension until upgraded.
 
 <!-- END GENERATED EDITION -->
 
