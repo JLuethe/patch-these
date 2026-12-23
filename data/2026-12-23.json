@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T18:31:29Z",
+  "updated_at": "2026-12-23T20:24:06Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -100,6 +100,25 @@
         "cocoindex-sqli-158947",
         "keras-extract-symlink-13123",
         "joplin-enex-objid-traversal-pr17430"
+      ]
+    },
+    {
+      "at": "2026-12-23T20:24:06Z",
+      "summary": "12 PM PT social scan: added 2 Act now CISA KEV items (Six Apart Movable Type CVE-2026-125615/CVE-2026-144980; Quantum CatDV Server CVE-2026-156441/CVE-2026-156442, due Dec 26), updated IBM Verify Identity Access with 3 newly published CVEs (CVE-2026-16820, CVE-2026-19495, CVE-2026-18820), and added 10 verified Act soon items (goshs, Webmin, Uptime Kuma, Gravitee API Management, GNU Emacs Gnus, protoc-gen-validate, Zbtlink WG3526/Z8103AX, TOTOLINK A950RG/X6000R, AnQiCMS, Pinry).",
+      "item_ids": [
+        "movable-type-kev-125615-144980",
+        "quantum-catdv-kev-156441-156442",
+        "ibm-verify-identity-access-17205",
+        "goshs-auth-bypass-158987-158986",
+        "webmin-miniserv-sudo-bypass-158983",
+        "uptime-kuma-apprise-cli-159003",
+        "gravitee-apim-portal-xss-158933",
+        "emacs-gnus-lisp-injection-158908",
+        "protoc-gen-validate-code-inj-158952-158953",
+        "zbtlink-wg3526-z8103ax-cmdi-155818",
+        "totolink-a950rg-x6000r-158545-158544-158543",
+        "anqicms-password-reset-ato-158985",
+        "pinry-stored-xss-158960-158961"
       ]
     }
   ],
@@ -3893,11 +3912,14 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 9.8) unauthenticated remote command execution via template engine (CVE-2026-125351, bulletin 7301976), CVSS 9.8 remote authentication bypass (CVE-2026-17205), and CVSS 9.1 missing authorization flaw (CVE-2026-13261) in IBM Verify Identity Access and Security Verify Access appliances, with fixes available.",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated remote command execution (CVE-2026-125351), CVSS 9.8 remote auth bypass (CVE-2026-17205), CVSS 9.1 auth bypass (CVE-2026-16820), token forgery (CVE-2026-19495), missing authorization (CVE-2026-13261), and CVSS 8.1 CSRF (CVE-2026-18820) in IBM Verify Identity Access and Security Verify Access appliances, with fixes available.",
       "cves": [
         "CVE-2026-125351",
         "CVE-2026-17205",
-        "CVE-2026-13261"
+        "CVE-2026-13261",
+        "CVE-2026-16820",
+        "CVE-2026-19495",
+        "CVE-2026-18820"
       ],
       "affected": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001.",
       "fixes": [
@@ -3909,7 +3931,10 @@
           "cves": [
             "CVE-2026-125351",
             "CVE-2026-17205",
-            "CVE-2026-13261"
+            "CVE-2026-13261",
+            "CVE-2026-16820",
+            "CVE-2026-19495",
+            "CVE-2026-18820"
           ],
           "source_ids": [
             "ibm-7301977",
@@ -3924,7 +3949,10 @@
           "cves": [
             "CVE-2026-125351",
             "CVE-2026-17205",
-            "CVE-2026-13261"
+            "CVE-2026-13261",
+            "CVE-2026-16820",
+            "CVE-2026-19495",
+            "CVE-2026-18820"
           ],
           "source_ids": [
             "ibm-7301977",
@@ -3932,7 +3960,7 @@
           ]
         }
       ],
-      "summary": "IBM published security bulletins 7301976 and 7301977 addressing critical flaws in IBM Verify Identity Access and IBM Security Verify Access, led by CVE-2026-125351 (CVSS 9.8, CWE-1336 template engine injection allowing remote unauthenticated arbitrary system command execution), CVE-2026-17205 (CVSS 9.8 remote authentication bypass), and CVE-2026-13261 (CVSS 9.1 missing authorization).",
+      "summary": "IBM published security bulletins 7301976 and 7301977 addressing critical flaws in IBM Verify Identity Access and IBM Security Verify Access, including CVE-2026-125351 (CVSS 9.8 template engine RCE), CVE-2026-17205 (CVSS 9.8 remote auth bypass), CVE-2026-16820 (CVSS 9.1 auth bypass/impersonation), CVE-2026-19495 (CVSS 9.1 security token forgery), CVE-2026-13261 (CVSS 9.1 missing authorization), and CVE-2026-18820 (CVSS 8.1 CSRF).",
       "action": "Upgrade IBM Verify Identity Access appliances and containers to v11.0.4 and IBM Security Verify Access to v10.0.9.5 promptly.",
       "exploitation": {
         "status": "unknown",
@@ -3967,6 +3995,33 @@
           "authority": "CNA",
           "source_ids": [
             "ibm-7301977"
+          ]
+        },
+        {
+          "cve": "CVE-2026-16820",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-16820"
+          ]
+        },
+        {
+          "cve": "CVE-2026-19495",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-19495"
+          ]
+        },
+        {
+          "cve": "CVE-2026-18820",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-18820"
           ]
         }
       ],
@@ -4012,6 +4067,45 @@
             "summary",
             "affected",
             "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-16820",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-16820",
+          "label": "MITRE CVE-2026-16820 (IBM Verify Identity Access auth bypass)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-19495",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-19495",
+          "label": "MITRE CVE-2026-19495 (IBM Verify Identity Access token forgery)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-18820",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-18820",
+          "label": "MITRE CVE-2026-18820 (IBM Verify Identity Access CSRF)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
             "cvss",
             "priority_reason"
           ]
@@ -5588,6 +5682,1088 @@
         }
       ],
       "gaps": "No CVE, CVSS score, or packaged release advisory has been published yet; the fix was merged in PR #17430."
+    },
+    {
+      "id": "movable-type-kev-125615-144980",
+      "product": "Six Apart Movable Type",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added two actively exploited Six Apart Movable Type flaws to KEV on Dec 23, 2026 (patch due Dec 26, forensic triage required for CVE-2026-125615): unauthenticated OS command injection in mt-wizard.cgi (CVSS 9.8) and Data API information disclosure.",
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ],
+      "affected": "Six Apart Movable Type and Movable Type Advanced versions before 9.3.3, 9.0.13, and 8.8.9 (CVE-2026-125615 fixed in 9.3.2/9.0.12/8.8.8; CVE-2026-144980 fixed in 9.3.3/9.0.13/8.8.9).",
+      "fixes": [
+        {
+          "component": "Movable Type",
+          "version": "9.3.3",
+          "platform": "all",
+          "branch": "9.3",
+          "cves": [
+            "CVE-2026-125615",
+            "CVE-2026-144980"
+          ],
+          "source_ids": [
+            "sixapart-mt-1222",
+            "mitre-cve-2026-144980"
+          ]
+        },
+        {
+          "component": "Movable Type",
+          "version": "9.0.13",
+          "platform": "all",
+          "branch": "9.0",
+          "cves": [
+            "CVE-2026-125615",
+            "CVE-2026-144980"
+          ],
+          "source_ids": [
+            "sixapart-mt-1222",
+            "mitre-cve-2026-144980"
+          ]
+        },
+        {
+          "component": "Movable Type",
+          "version": "8.8.9",
+          "platform": "all",
+          "branch": "8.8",
+          "cves": [
+            "CVE-2026-125615",
+            "CVE-2026-144980"
+          ],
+          "source_ids": [
+            "sixapart-mt-1222",
+            "mitre-cve-2026-144980"
+          ]
+        }
+      ],
+      "summary": "CISA added Six Apart Movable Type CVE-2026-125615 (CVSS 9.8, unauthenticated OS command injection via mt-wizard.cgi) and CVE-2026-144980 (CVSS 8.7 v4.0 / 7.5 v3.0, Data API observable discrepancy exposing sensitive information) to the Known Exploited Vulnerabilities catalog on December 23, 2026 with a December 26 due date.",
+      "action": "Upgrade Movable Type immediately to 9.3.3, 9.0.13, or 8.8.9 (or corresponding Movable Type Advanced releases), remove mt-wizard.cgi if still present, and perform forensic triage on internet-exposed instances for signs of prior exploitation.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-dec23-mt"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-125615",
+          "listed": true,
+          "date_added": "2026-12-23",
+          "source_ids": [
+            "cisa-kev-dec23-mt"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144980",
+          "listed": true,
+          "date_added": "2026-12-23",
+          "source_ids": [
+            "cisa-kev-dec23-mt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-125615",
+          "score": 9.8,
+          "version": "3.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-125615"
+          ]
+        },
+        {
+          "cve": "CVE-2026-144980",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-144980"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cisa-kev-dec23-mt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV Catalog (CVE-2026-125615 & CVE-2026-144980 added 2026-12-23)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "kev",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-125615",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-125615",
+          "label": "MITRE CVE-2026-125615 (Movable Type mt-wizard.cgi OS command injection)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-144980",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144980",
+          "label": "MITRE CVE-2026-144980 (Movable Type Data API observable discrepancy)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "sixapart-mt-1222",
+          "kind": "vendor_advisory",
+          "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+          "label": "Six Apart Movable Type security release notice (Dec 22, 2026)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantum-catdv-kev-156441-156442",
+      "product": "Quantum CatDV Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added two actively exploited Quantum CatDV Server flaws to KEV on Dec 23, 2026 (patch due Dec 26, forensic triage required): unauthenticated administrator account creation (CVE-2026-156441, CVSS 9.1) and SQL injection (CVE-2026-156442, CVSS 7.7).",
+      "cves": [
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "affected": "Quantum CatDV Server versions before 10.8.1.",
+      "fixes": [
+        {
+          "component": "Quantum CatDV Server",
+          "version": "10.8.1",
+          "platform": "all",
+          "branch": "10.8",
+          "cves": [
+            "CVE-2026-156441",
+            "CVE-2026-156442"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-156441",
+            "mitre-cve-2026-156442"
+          ]
+        }
+      ],
+      "summary": "CISA added Quantum CatDV Server CVE-2026-156441 (CVSS 9.1, missing authentication allowing remote unauthenticated attackers to create administrator accounts) and CVE-2026-156442 (CVSS 7.7, SQL injection) to the Known Exploited Vulnerabilities catalog on December 23, 2026 with a December 26 due date and mandatory forensic triage.",
+      "action": "Upgrade Quantum CatDV Server immediately to 10.8.1 or later, audit all user and administrator accounts for unauthorized additions, restrict network access, and perform forensic triage on exposed instances.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-dec23-catdv"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-156441",
+          "listed": true,
+          "date_added": "2026-12-23",
+          "source_ids": [
+            "cisa-kev-dec23-catdv"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156442",
+          "listed": true,
+          "date_added": "2026-12-23",
+          "source_ids": [
+            "cisa-kev-dec23-catdv"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156441",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156441"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156442",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156442"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cisa-kev-dec23-catdv",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA KEV Catalog (CVE-2026-156441 & CVE-2026-156442 added 2026-12-23)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "kev",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-156441",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156441",
+          "label": "MITRE CVE-2026-156441 (Quantum CatDV Server unauth admin creation)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-156442",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156442",
+          "label": "MITRE CVE-2026-156442 (Quantum CatDV Server SQL injection)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goshs-auth-bypass-158987-158986",
+      "product": "goshs",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two critical authentication flaws in goshs 2.0.0 before 2.1.9: missing auth via empty Basic Auth enabling unauthenticated command execution (CVSS 9.8 v3.1 / 9.3 v4.0) and bcrypt-hash login bypass on FTP/SFTP/SMB (CVSS 9.1 v4.0).",
+      "cves": [
+        "CVE-2026-158987",
+        "CVE-2026-158986"
+      ],
+      "affected": "goshs versions 2.0.0 through 2.1.8.",
+      "fixes": [
+        {
+          "component": "goshs",
+          "version": "2.1.9",
+          "platform": "all",
+          "branch": "2.1",
+          "cves": [
+            "CVE-2026-158987",
+            "CVE-2026-158986"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158987",
+            "mitre-cve-2026-158986"
+          ]
+        }
+      ],
+      "summary": "goshs 2.0.0 before 2.1.9 has two critical flaws: CVE-2026-158987 (CVSS 9.8 v3.1 / 9.3 v4.0) bypasses the Check() startup guard when Basic Auth credentials are empty, exposing command execution and catcher modes to unauthenticated attackers; CVE-2026-158986 (CVSS 9.1 v4.0) allows authentication over FTP, SFTP, or SMB by supplying the stored bcrypt hash directly as the password.",
+      "action": "Upgrade goshs to 2.1.9 or later and rotate any credentials whose bcrypt hashes may have been exposed in logs, process listings, or config files.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158987"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158987",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158987"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158986",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158986"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158987",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158987",
+          "label": "MITRE CVE-2026-158987 (goshs missing auth via empty Basic Auth)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158986",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158986",
+          "label": "MITRE CVE-2026-158986 (goshs bcrypt hash auth bypass)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webmin-miniserv-sudo-bypass-158983",
+      "product": "Webmin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.8 v3.1 / 8.7 v4.0) privilege escalation in Webmin <= 2.680 lets local Unix users without sudo rights obtain a root Webmin session.",
+      "cves": [
+        "CVE-2026-158983"
+      ],
+      "affected": "Webmin versions through 2.680.",
+      "fixes": [
+        {
+          "component": "Webmin",
+          "version": "upstream commits dfa148b / cef8607",
+          "platform": "all",
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-158983"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158983"
+          ]
+        }
+      ],
+      "summary": "Webmin through 2.680 contains an incorrect authorization vulnerability in miniserv (CVE-2026-158983, CVSS 8.8 v3.1 / 8.7 v4.0) that allows local Unix users without sudo rights to bypass the sudo-rights check and obtain a root Webmin session.",
+      "action": "Apply the upstream Webmin fixes (commits dfa148b864 and cef86072a9) or upgrade to the next Webmin release above 2.680, and restrict Webmin login access to trusted administrator accounts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158983"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158983",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158983"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158983",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158983",
+          "label": "MITRE CVE-2026-158983 (Webmin <= 2.680 miniserv sudo bypass)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uptime-kuma-apprise-cli-159003",
+      "product": "Uptime Kuma",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.7 v4.0) authenticated CLI argument injection in Uptime Kuma 1.0.6–2.5.7 via the Apprise notification provider.",
+      "cves": [
+        "CVE-2026-159003"
+      ],
+      "affected": "Uptime Kuma versions 1.0.6 through 2.5.7.",
+      "fixes": [
+        {
+          "component": "Uptime Kuma",
+          "version": "upstream commit 74610bd",
+          "platform": "all",
+          "branch": "2.5",
+          "cves": [
+            "CVE-2026-159003"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159003"
+          ]
+        }
+      ],
+      "summary": "Uptime Kuma 1.0.6 through 2.5.7 contains an authenticated CLI argument injection vulnerability (CVE-2026-159003, CVSS 8.7 v4.0, GHSA-v2p3-6f5h-6hhf): the Apprise notification provider fails to separate user-supplied appriseURL values from command-line options.",
+      "action": "Apply the upstream Uptime Kuma fix (commit 74610bd5d8) or update to the next patched release above 2.5.7, and limit notification configuration privileges to trusted administrators.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159003"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159003",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159003"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159003",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159003",
+          "label": "MITRE CVE-2026-159003 (Uptime Kuma Apprise CLI argument injection)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravitee-apim-portal-xss-158933",
+      "product": "Gravitee API Management",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.3 v4.0 / 8.7 v3.1) stored XSS in Gravitee API Management Next Developer Portal AsciiDoc and Markdown pages enabling administrator takeover, with patches released across all supported branches.",
+      "cves": [
+        "CVE-2026-158933"
+      ],
+      "affected": "Gravitee API Management 4.4.0 before 4.10.44, 4.11.0 before 4.11.41, 4.12.0 before 4.12.35, 4.13.0 before 4.13.13, and 4.14.0 before 4.14.3.",
+      "fixes": [
+        {
+          "component": "Gravitee API Management",
+          "version": "4.14.3",
+          "platform": "all",
+          "branch": "4.14",
+          "cves": [
+            "CVE-2026-158933"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158933"
+          ]
+        },
+        {
+          "component": "Gravitee API Management",
+          "version": "4.13.13",
+          "platform": "all",
+          "branch": "4.13",
+          "cves": [
+            "CVE-2026-158933"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158933"
+          ]
+        },
+        {
+          "component": "Gravitee API Management",
+          "version": "4.12.35",
+          "platform": "all",
+          "branch": "4.12",
+          "cves": [
+            "CVE-2026-158933"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158933"
+          ]
+        },
+        {
+          "component": "Gravitee API Management",
+          "version": "4.11.41",
+          "platform": "all",
+          "branch": "4.11",
+          "cves": [
+            "CVE-2026-158933"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158933"
+          ]
+        },
+        {
+          "component": "Gravitee API Management",
+          "version": "4.10.44",
+          "platform": "all",
+          "branch": "4.10",
+          "cves": [
+            "CVE-2026-158933"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158933"
+          ]
+        }
+      ],
+      "summary": "Gravitee API Management contains a critical stored cross-site scripting vulnerability (CVE-2026-158933, CVSS 9.3 v4.0 / 8.7 v3.1) in Next Developer Portal AsciiDoc and Markdown pages, allowing attackers to execute scripts in administrator contexts.",
+      "action": "Upgrade Gravitee API Management to 4.10.44, 4.11.41, 4.12.35, 4.13.13, or 4.14.3 depending on your release branch.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158933"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158933",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158933"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158933",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158933",
+          "label": "MITRE CVE-2026-158933 (Gravitee API Management stored XSS)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emacs-gnus-lisp-injection-158908",
+      "product": "GNU Emacs (Gnus)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.8) Lisp code injection in GNU Emacs Gnus via unescaped NNTP/IMAP group names in the X-Draft-From header when sending drafts.",
+      "cves": [
+        "CVE-2026-158908"
+      ],
+      "affected": "GNU Emacs Gnus (tracked by Red Hat Enterprise Linux 6–10 and upstream GNU Emacs).",
+      "fixes": [],
+      "summary": "GNU Emacs Gnus contains a Lisp injection vulnerability (CVE-2026-158908, CVSS 8.8): the X-Draft-From header stores group names without escaping, and sending a draft parses and evaluates that header, enabling arbitrary Lisp execution from a malicious NNTP or IMAP server group name.",
+      "action": "Watch for and apply GNU Emacs security updates from your Linux distribution or upstream Emacs, and avoid sending Gnus drafts created from untrusted NNTP or IMAP servers until patched.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158908"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158908",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158908"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158908",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158908",
+          "label": "MITRE CVE-2026-158908 (GNU Emacs Gnus Lisp injection)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protoc-gen-validate-code-inj-158952-158953",
+      "product": "Bufbuild protoc-gen-validate",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two high-severity (CVSS 8.5 v4.0) code injection vulnerabilities in protoc-gen-validate < 1.3.4 affecting both the Java code generator and Python runtime validator, fixed in 1.3.4.",
+      "cves": [
+        "CVE-2026-158952",
+        "CVE-2026-158953"
+      ],
+      "affected": "Bufbuild protoc-gen-validate versions before 1.3.4.",
+      "fixes": [
+        {
+          "component": "protoc-gen-validate",
+          "version": "1.3.4",
+          "platform": "all",
+          "branch": "1.3",
+          "cves": [
+            "CVE-2026-158952",
+            "CVE-2026-158953"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158952",
+            "mitre-cve-2026-158953"
+          ]
+        }
+      ],
+      "summary": "Bufbuild protoc-gen-validate before 1.3.4 has two code injection flaws (GHSA-qv5c-686g-cpjg): CVE-2026-158952 (CVSS 8.5 v4.0) fails to safely quote string rule values and Any type URLs in the Java code generator, and CVE-2026-158953 (CVSS 8.5 v4.0) passes unquoted schema rule values to exec() in the Python runtime validator.",
+      "action": "Upgrade protoc-gen-validate to 1.3.4 or later and regenerate affected Java/Python validators.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158952"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158952",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158952"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158953",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158953"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158952",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158952",
+          "label": "MITRE CVE-2026-158952 (protoc-gen-validate Java code injection)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158953",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158953",
+          "label": "MITRE CVE-2026-158953 (protoc-gen-validate Python code injection)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zbtlink-wg3526-z8103ax-cmdi-155818",
+      "product": "Zbtlink WG3526 / Z8103AX",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical (CVSS 9.8 v3.1 / 9.3 v4.0) unauthenticated OS command injection yielding root execution on Zbtlink WG3526 and Z8103AX routers with no vendor patch listed yet.",
+      "cves": [
+        "CVE-2026-155818"
+      ],
+      "affected": "Zbtlink WG3526 firmware 26.08.08 and Zbtlink Z8103AX firmware 26.08.06.",
+      "fixes": [],
+      "summary": "Zbtlink WG3526 (firmware 26.08.08) and Z8103AX (firmware 26.08.06) contain an unauthenticated OS command injection vulnerability (CVE-2026-155818, CVSS 9.8 v3.1 / 9.3 v4.0) in the set_wifi_client handler of /cgi-bin/webapi, allowing remote attackers to execute commands as root.",
+      "action": "Block external WAN access to the router web management interface (/cgi-bin/webapi), isolate management access to a trusted LAN segment, and check Zbtlink for updated firmware.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-155818"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155818",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155818"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-155818",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155818",
+          "label": "MITRE CVE-2026-155818 (Zbtlink WG3526 / Z8103AX unauth command injection)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totolink-a950rg-x6000r-158545-158544-158543",
+      "product": "TOTOLINK A950RG / X6000R",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical (CVSS 9.6 v3.1 / 9.4 v4.0) OS command injection and stack-based buffer overflows in TOTOLINK A950RG and X6000R router firmware with no vendor fix published.",
+      "cves": [
+        "CVE-2026-158545",
+        "CVE-2026-158544",
+        "CVE-2026-158543"
+      ],
+      "affected": "TOTOLINK A950RG firmware up to 4.1.2cu.5268_B20221104 and TOTOLINK X6000R firmware 9.4.0cu.1360_B20241207.",
+      "fixes": [],
+      "summary": "Three critical/high flaws were disclosed in TOTOLINK routers: CVE-2026-158545 (CVSS 9.6 v3.1, Cloud Updater parse_upgserver_info OS command injection on A950RG), CVE-2026-158544 (CVSS 9.4 v4.0, setWiFiWdsAddConfig stack buffer overflow on A950RG), and CVE-2026-158543 (CVSS 8.7 v4.0, shttpd setLanguageCfg stack buffer overflow on X6000R).",
+      "action": "Disable WAN/remote management and cloud-update exposure on TOTOLINK A950RG and X6000R routers, restrict management interfaces to trusted local networks, and replace unsupported firmware or hardware if TOTOLINK does not issue patches.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158545"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158545",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158545"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158544",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158544"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158543",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158543"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158545",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158545",
+          "label": "MITRE CVE-2026-158545 (TOTOLINK A950RG Cloud Updater OS command injection)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158544",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158544",
+          "label": "MITRE CVE-2026-158544 (TOTOLINK A950RG stack overflow)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158543",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158543",
+          "label": "MITRE CVE-2026-158543 (TOTOLINK X6000R stack overflow)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anqicms-password-reset-ato-158985",
+      "product": "AnQiCMS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.8 v4.0 / 8.2 v3.1) unauthenticated account takeover in AnQiCMS 3.5.2 before 3.8.1 via weak password-reset token forgery, fixed in 3.8.1.",
+      "cves": [
+        "CVE-2026-158985"
+      ],
+      "affected": "AnQiCMS versions 3.5.2 before 3.8.1.",
+      "fixes": [
+        {
+          "component": "AnQiCMS",
+          "version": "3.8.1",
+          "platform": "all",
+          "branch": "3.8",
+          "cves": [
+            "CVE-2026-158985"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158985"
+          ]
+        }
+      ],
+      "summary": "AnQiCMS 3.5.2 before 3.8.1 contains a weak password-recovery vulnerability (CVE-2026-158985, CVSS 8.8 v4.0) in ApiResetUserPassword that lets unauthenticated attackers forge password-reset tokens and take over user or admin accounts.",
+      "action": "Upgrade AnQiCMS to v3.8.1 or later and audit recent password-reset events and administrator sessions.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158985"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158985",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158985"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158985",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158985",
+          "label": "MITRE CVE-2026-158985 (AnQiCMS ApiResetUserPassword account takeover)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pinry-stored-xss-158960-158961",
+      "product": "Pinry",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two high-severity (CVSS 8.5 v4.0) stored XSS vulnerabilities in Pinry before 2.1.17 enabling account takeover via pin description links and image/HTML polyglots, fixed in 2.1.17.",
+      "cves": [
+        "CVE-2026-158960",
+        "CVE-2026-158961"
+      ],
+      "affected": "Pinry versions before 2.1.17.",
+      "fixes": [
+        {
+          "component": "Pinry",
+          "version": "2.1.17",
+          "platform": "all",
+          "branch": "2.1",
+          "cves": [
+            "CVE-2026-158960",
+            "CVE-2026-158961"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158960",
+            "mitre-cve-2026-158961"
+          ]
+        }
+      ],
+      "summary": "Pinry before 2.1.17 contains two stored XSS flaws: CVE-2026-158960 (CVSS 8.5 v4.0) fails to escape double quotes in pin description URLs rendered with v-html in niceLinks(), and CVE-2026-158961 (CVSS 8.5 v4.0) allows authenticated users to store HTML files via ImageManager.create_for_url() image/HTML polyglots.",
+      "action": "Upgrade Pinry to 2.1.17 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158960"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158960",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158960"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158961",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158961"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158960",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158960",
+          "label": "MITRE CVE-2026-158960 (Pinry < 2.1.17 stored XSS in niceLinks)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158961",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158961",
+          "label": "MITRE CVE-2026-158961 (Pinry < 2.1.17 stored XSS in create_for_url)",
+          "checked_at": "2026-12-23T20:24:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
     }
   ]
 }
