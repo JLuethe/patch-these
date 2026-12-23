@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-23T04:25:19Z",
+  "updated_at": "2026-12-23T06:22:45Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -163,6 +163,24 @@
         "dolibarr-dol-eval-rce-155827",
         "navidrome-v0-66-security-release",
         "mediawiki-externaldata-rce-100382"
+      ]
+    },
+    {
+      "at": "2026-12-23T06:22:45Z",
+      "summary": "Added 12 verified Act soon items from the 10 PM full scan: Elastic Cloud Enterprise (CVE-2026-156609), Panabit Smart Application Gateway (CVE-2026-158145), Google MCP Toolbox (CVE-2026-115487), Tracecat (CVE-2026-155386..155388), OverblogGraphQLBundle (CVE-2026-158282), SGLang (CVE-2026-158327..158328), Tunarr (CVE-2026-158276), zip-a-folder (CVE-2026-158338), graphql-docs (CVE-2026-158288), pydantic-avro (CVE-2026-158291), Four-Faith F-NR100/F2A16 (CVE-2026-157089/157088), and @metaharness/darwin (CVE-2026-158286).",
+      "item_ids": [
+        "elastic-cloud-enterprise-156609",
+        "panabit-sag-cmdi-158145",
+        "google-mcp-toolbox-auth-bypass-115487",
+        "tracecat-authz-secrets-155386-155388",
+        "overblog-graphqlbundle-authz-158282",
+        "sglang-dos-158327-158328",
+        "tunarr-icon-path-traversal-158276",
+        "zip-a-folder-traversal-158338",
+        "graphql-docs-traversal-158288",
+        "pydantic-avro-code-injection-158291",
+        "four-faith-fnr100-f2a16-157089-157088",
+        "metaharness-darwin-sandbox-158286"
       ]
     }
   ],
@@ -1216,7 +1234,7 @@
           ]
         }
       ],
-      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities\u2014CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()\u2014each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
+      "summary": "Hamlib before 4.7.0 contains three critical remote unauthenticated stack-based buffer overflow vulnerabilities—CVE-2026-157251 in rigctl_parse(), CVE-2026-157252 in rotctl_parse(), and CVE-2026-157253 in ampctl_parse()—each rated CVSS 9.3. Remote attackers able to reach the TCP control ports can overwrite stack buffers via unbounded scanf reads.",
       "action": "Upgrade Hamlib to version 4.7.0 or later and restrict rigctld, rotctld and ampctld TCP ports to localhost or trusted networks.",
       "exploitation": {
         "status": "unknown",
@@ -1380,7 +1398,7 @@
       "fix_status": "available",
       "priority_reason": "Two Critical (CVSS 9.1) authentication bypass advisories plus a new High (CVSS 7.4) follow-up bypass published Dec 22 in the widely used Ruby Grape API framework, allowing unauthenticated access to protected routes.",
       "cves": [],
-      "affected": "grape gem 1.0.2\u20133.3.7, 4.0.0\u20134.0.3, 4.1.0\u20134.1.2, and 4.2.0\u20134.2.3 (depending on configuration and mounting pattern).",
+      "affected": "grape gem 1.0.2–3.3.7, 4.0.0–4.0.3, 4.1.0–4.1.2, and 4.2.0–4.2.3 (depending on configuration and mounting pattern).",
       "fixes": [
         {
           "component": "grape 3.3.x",
@@ -1577,8 +1595,8 @@
       "cves": [],
       "affected": "CI runners, build hosts and developer machines that pip-installed or built from source ci-warden (MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci or related campaign packages. End users downloading prebuilt wheels from piwheels are unaffected (the built wheels contained no malicious code).",
       "fixes": [],
-      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages\u2014including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages\u2014executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
-      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21\u201322. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
+      "summary": "A PyPI supply-chain campaign using typosquatted CI/CD helper packages—including ci-warden (tracked as MAL-2026-22182), deploykite, qorin-ui, buildforge-cli, stagecraft-ci and related packages—executed its payload on four piwheels Raspberry Pi wheel builders on December 21. The packages ship a Python .pth file that runs automatically whenever Python starts, exfiltrating host identifiers and enabling remote command execution and credential theft.",
+      "action": "Audit pip install logs, lockfiles and CI runner histories for ci-warden, deploykite, qorin-ui, buildforge-cli, stagecraft-ci and unfamiliar CI helper packages installed around Dec 21–22. If any host installed or built them from source, rebuild the host and rotate all tokens, SSH keys and cloud credentials it had access to.",
       "gaps": "Full list of all 14 package names in the campaign was not enumerated in the primary MAL-2026-22182 advisory.",
       "exploitation": {
         "status": "confirmed",
@@ -2409,7 +2427,7 @@
       "fix_status": "available",
       "priority_reason": "Three High-severity GitHub Security Advisories published Dec 22 for FastMCP, including client-side code execution (GHSA-c2xp-w798-5c6j, CVSS 8.8), cross-user session data access (GHSA-6hqr-xhrp-282v), and mounted-server middleware bypass (GHSA-rr78-9cpj-xghq).",
       "cves": [],
-      "affected": "fastmcp and fastmcp-slim 2.10.0\u20133.4.16 and 4.0.0a1\u20134.2.10; fastmcp-tasks 4.0.0a1\u20134.2.10.",
+      "affected": "fastmcp and fastmcp-slim 2.10.0–3.4.16 and 4.0.0a1–4.2.10; fastmcp-tasks 4.0.0a1–4.2.10.",
       "fixes": [
         {
           "component": "fastmcp / fastmcp-slim (3.x)",
@@ -2933,7 +2951,7 @@
         "CVE-2026-156851",
         "CVE-2026-156852"
       ],
-      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6\u20133.5.9 / 3.6.0\u20133.6.1 for QUIC XDP; 3.4.0\u20133.5.9 / 3.6.0\u20133.6.1 for DoT).",
+      "affected": "Knot DNS versions prior to 3.5.10 and 3.6.0 prior to 3.6.2 (3.5.6–3.5.9 / 3.6.0–3.6.1 for QUIC XDP; 3.4.0–3.5.9 / 3.6.0–3.6.1 for DoT).",
       "fixes": [
         {
           "component": "Knot DNS 3.5.x",
@@ -3240,7 +3258,7 @@
       "priority": "act_soon",
       "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Two Critical CVSS 10.0 unpatched flaws in Edimax BR-6428nS V2 firmware 1.16\u2014unauthenticated config overwrite (CVE-2026-156912) and unsigned firmware upload (CVE-2026-156911)\u2014with public researcher proof-of-concept disclosures.",
+      "priority_reason": "Two Critical CVSS 10.0 unpatched flaws in Edimax BR-6428nS V2 firmware 1.16—unauthenticated config overwrite (CVE-2026-156912) and unsigned firmware upload (CVE-2026-156911)—with public researcher proof-of-concept disclosures.",
       "cves": [
         "CVE-2026-156911",
         "CVE-2026-156912"
@@ -3332,7 +3350,7 @@
         "CVE-2026-151214",
         "CVE-2026-144751"
       ],
-      "affected": "SyliusGridBundle <1.16.3 and 1.17.0-ALPHA.1\u20131.17.0-ALPHA.2; Sylius MCP Server Plugin 0.3.0\u20130.4.0 (<0.4.0); Sylius Admin MCP Server Plugin 0.1.0\u20130.2.2; Sylius Mollie Plugin <2.2.10, 3.0.0\u20133.3.7, 3.4.0\u20133.4.2, 3.5.0\u20133.5.2, 3.6.0\u20133.6.1; Sylius core 2.1.8\u20132.1.18 (EOL), 2.2.0\u2013<2.2.15, and 2.3.0\u2013<2.3.5.",
+      "affected": "SyliusGridBundle <1.16.3 and 1.17.0-ALPHA.1–1.17.0-ALPHA.2; Sylius MCP Server Plugin 0.3.0–0.4.0 (<0.4.0); Sylius Admin MCP Server Plugin 0.1.0–0.2.2; Sylius Mollie Plugin <2.2.10, 3.0.0–3.3.7, 3.4.0–3.4.2, 3.5.0–3.5.2, 3.6.0–3.6.1; Sylius core 2.1.8–2.1.18 (EOL), 2.2.0–<2.2.15, and 2.3.0–<2.3.5.",
       "fixes": [
         {
           "component": "SyliusGridBundle",
@@ -3416,7 +3434,7 @@
           "id": "certpl-sylius-2026",
           "kind": "government_alert",
           "url": "https://cert.pl/posts/2026/12/CVE-2026-144751",
-          "label": "CERT Polska: Podatno\u015bci w oprogramowaniu Sylius (6 CVEs)",
+          "label": "CERT Polska: Podatności w oprogramowaniu Sylius (6 CVEs)",
           "checked_at": "2026-12-22T18:31:28Z",
           "supports": [
             "summary",
@@ -3561,7 +3579,7 @@
       "action": "Upgrade PiGallery2 to version 4.0.0 or later if OpenID Connect authentication is enabled.",
       "steps": [
         "Upgrade PiGallery2 deployments to release 4.0.0 or later.",
-        "Review OIDC login logs for unexpected account mappings if OIDC was enabled on versions 3.5.2\u20133.x."
+        "Review OIDC login logs for unexpected account mappings if OIDC was enabled on versions 3.5.2–3.x."
       ],
       "exploitation": {
         "status": "unknown",
@@ -5081,7 +5099,7 @@
           ]
         }
       ],
-      "summary": "CVE-2026-142621 (CVSS 4.0 9.2) is a race condition in Grafana's SQL Expressions feature that can corrupt server memory when processing a crafted grouped query with a recursive common table expression. Users with the Viewer role\u2014or unauthenticated visitors when anonymous Viewer access is enabled\u2014can crash the server or execute arbitrary code as the Grafana process.",
+      "summary": "CVE-2026-142621 (CVSS 4.0 9.2) is a race condition in Grafana's SQL Expressions feature that can corrupt server memory when processing a crafted grouped query with a recursive common table expression. Users with the Viewer role—or unauthenticated visitors when anonymous Viewer access is enabled—can crash the server or execute arbitrary code as the Grafana process.",
       "action": "Upgrade Grafana OSS or Enterprise to 13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16, or 12.4.18 immediately. If you cannot upgrade right away, disable the sqlExpressions feature toggle.",
       "exploitation": {
         "status": "unknown",
@@ -5887,7 +5905,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Unauthenticated forged workflow delivery in self-hosted Vercel eve 0.7.0\u20130.82.0 allows remote attackers to start arbitrary registered workflows and can reach RCE if an attacker-controlled file is on disk; fixed in 0.83.0.",
+      "priority_reason": "Unauthenticated forged workflow delivery in self-hosted Vercel eve 0.7.0–0.82.0 allows remote attackers to start arbitrary registered workflows and can reach RCE if an attacker-controlled file is on disk; fixed in 0.83.0.",
       "cves": [],
       "affected": "Self-hosted Vercel eve (npm) versions 0.7.0 through 0.82.0 running eve start with the default local Workflow world when /.well-known/workflow/v1/flow is network-reachable (Vercel-hosted deployments and eve dev are unaffected).",
       "fixes": [
@@ -6282,7 +6300,7 @@
         "CVE-2026-119016",
         "CVE-2026-121278"
       ],
-      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) through 6.5.25.0 and 6.5 LTS through SP3; Adobe Experience Manager 6.5 through 6.5.26 and 6.5 LTS SP1\u2013SP3 without the GRANITE-77606 hotfix.",
+      "affected": "Adobe Experience Manager Forms 6.5 (OSGi) through 6.5.25.0 and 6.5 LTS through SP3; Adobe Experience Manager 6.5 through 6.5.26 and 6.5 LTS SP1–SP3 without the GRANITE-77606 hotfix.",
       "fixes": [
         {
           "component": "Adobe Experience Manager Forms",
@@ -6301,7 +6319,7 @@
         },
         {
           "component": "Adobe Experience Manager",
-          "version": "6.5.26 Hotfix for GRANITE-77606 / 6.5 LTS SP1\u2013SP3 Hotfix for GRANITE-77606",
+          "version": "6.5.26 Hotfix for GRANITE-77606 / 6.5 LTS SP1–SP3 Hotfix for GRANITE-77606",
           "platform": null,
           "branch": "6.5 / 6.5 LTS",
           "cves": [
@@ -6986,7 +7004,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Password reset poisoning (CVSS 3.1 8.7) in Arize Phoenix 5.0.0\u201323.2.0 builds reset links from the client-supplied Referer header, allowing unauthenticated account takeover.",
+      "priority_reason": "Password reset poisoning (CVSS 3.1 8.7) in Arize Phoenix 5.0.0–23.2.0 builds reset links from the client-supplied Referer header, allowing unauthenticated account takeover.",
       "cves": [
         "CVE-2026-157865"
       ],
@@ -7865,7 +7883,7 @@
         "CVE-2026-158315",
         "CVE-2026-158314"
       ],
-      "affected": "Cube prior to 1.4.5, 1.5.0\u20131.6.72, and 1.7.0\u20131.7.23 (CVE-2026-158315); prior to 1.4.4, 1.5.0\u20131.6.69, and 1.7.0\u20131.7.10 (CVE-2026-158314).",
+      "affected": "Cube prior to 1.4.5, 1.5.0–1.6.72, and 1.7.0–1.7.23 (CVE-2026-158315); prior to 1.4.4, 1.5.0–1.6.69, and 1.7.0–1.7.10 (CVE-2026-158314).",
       "fixes": [
         {
           "component": "Cube",
@@ -8944,7 +8962,7 @@
       "cvss": [
         {
           "cve": "CVE-2026-100382",
-          "score": 10.0,
+          "score": 10,
           "version": "4.0",
           "authority": "CNA",
           "source_ids": [
@@ -8977,6 +8995,1039 @@
           "checked_at": "2026-12-23T04:25:19Z",
           "supports": [
             "summary",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elastic-cloud-enterprise-156609",
+      "product": "Elastic Cloud Enterprise",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 3.1 8.8) missing authorization vulnerability in Elastic Cloud Enterprise allowing any valid ECE API key to escalate privileges up to the creating user's level, with no workarounds.",
+      "cves": [
+        "CVE-2026-156609"
+      ],
+      "affected": "Elastic Cloud Enterprise 2.4.0 through 2.13.4, 3.0.0 through 3.8.4, and 4.0.0 through 4.1.1. Elastic Cloud Hosted and Elastic Cloud Serverless were remediated prior to disclosure.",
+      "fixes": [
+        {
+          "component": "Elastic Cloud Enterprise 3.x",
+          "version": "3.8.5",
+          "platform": "all",
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-156609"
+          ],
+          "source_ids": [
+            "elastic-esa-2026-28vw-gwp8"
+          ]
+        },
+        {
+          "component": "Elastic Cloud Enterprise 4.x",
+          "version": "4.2.0",
+          "platform": "all",
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-156609"
+          ],
+          "source_ids": [
+            "elastic-esa-2026-28vw-gwp8"
+          ]
+        }
+      ],
+      "summary": "Elastic Cloud Enterprise suffers from a missing authorization flaw (CVE-2026-156609 / ESA-2026-28vw-gwp8, CVSS 3.1 8.8) that lets an attacker holding a valid ECE API key escalate privileges beyond the key's intended scope, up to the privileges of the user who created the key. No workarounds are available.",
+      "action": "Upgrade self-managed Elastic Cloud Enterprise deployments to 3.8.5 (3.x) or 4.2.0 (4.x) promptly, and audit ECE API keys with broad creator privileges.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "elastic-esa-2026-28vw-gwp8"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156609",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "elastic-esa-2026-28vw-gwp8",
+            "mitre-cve-2026-156609"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "elastic-esa-2026-28vw-gwp8",
+          "kind": "vendor_advisory",
+          "url": "https://discuss.elastic.co/t/392679",
+          "label": "Elastic Cloud Enterprise 3.8.5, 4.2.0 Security Update (ESA-2026-28vw-gwp8)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-156609",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156609",
+          "label": "MITRE CVE-2026-156609",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "panabit-sag-cmdi-158145",
+      "product": "Panabit Smart Application Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 3.1 9.9 / 4.0 9.4) remote OS command injection in Panabit Smart Application Gateway TANGr7p10 with public exploit details and no vendor patch.",
+      "cves": [
+        "CVE-2026-158145"
+      ],
+      "affected": "Panabit Smart Application Gateway TANGr7p10.",
+      "fixes": [],
+      "summary": "Panabit Smart Application Gateway TANGr7p10 contains a critical OS command injection vulnerability in admin/cgi-bin/system/ajax_terminal (CVE-2026-158145, CVSS 3.1 9.9 / 4.0 9.4). Remote attackers can execute arbitrary OS commands, exploit details are public, and no vendor fix is available.",
+      "action": "Remove Panabit Smart Application Gateway management interfaces from the public internet immediately, restrict admin/cgi-bin access to trusted management networks, and monitor for vendor firmware updates.",
+      "gaps": "No vendor patch or advisory has been released as of publication.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158145"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158145",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158145"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158145",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158145",
+          "label": "MITRE CVE-2026-158145 (Panabit Smart Application Gateway ajax_terminal OS command injection)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "vuldb-463926",
+          "kind": "cve_record",
+          "url": "https://vuldb.com/cve/CVE-2026-158145",
+          "label": "VulDB CVE-2026-158145 advisory",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google-mcp-toolbox-auth-bypass-115487",
+      "product": "Google MCP Toolbox for Databases (genai-toolbox)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.5) authentication bypass in Google MCP Toolbox for Databases 0.26.0–1.14.0 allowing unauthenticated remote attackers to execute privileged tools and modify downstream Google Cloud resources.",
+      "cves": [
+        "CVE-2026-115487"
+      ],
+      "affected": "Google MCP Toolbox (genai-toolbox) versions 0.26.0 through 1.14.0.",
+      "fixes": [
+        {
+          "component": "Google MCP Toolbox (genai-toolbox)",
+          "version": "1.15.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-115487"
+          ],
+          "source_ids": [
+            "mcp-toolbox-pr4254",
+            "mitre-cve-2026-115487"
+          ]
+        }
+      ],
+      "summary": "Google MCP Toolbox for Databases (genai-toolbox) versions 0.26.0 through 1.14.0 contain a critical missing authentication vulnerability (CVE-2026-115487, CVSS 4.0 9.5) caused by tool-level Authorized() overrides bypassing centralized authRequired checks, allowing unauthenticated remote attackers to invoke privileged tools and modify downstream Google Cloud resources.",
+      "action": "Upgrade Google MCP Toolbox (genai-toolbox) to version 1.15.0 or later (v1.21.0 is the latest release) and review access logs for unauthorized tool invocations.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-115487"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-115487",
+          "score": 9.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-115487"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-115487",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-115487",
+          "label": "MITRE CVE-2026-115487 (Google MCP Toolbox authentication bypass)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "mcp-toolbox-pr4254",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/googleapis/mcp-toolbox/pull/4254",
+          "label": "googleapis/mcp-toolbox PR #4254 (remove tool-level Authorized() override)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tracecat-authz-secrets-155386-155388",
+      "product": "Tracecat",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three security advisories in open-source security automation platform Tracecat, led by High-severity (CVSS 3.1 7.2) org-admin privilege escalation to owner plus secret exposure in workflow errors and self-registration org access.",
+      "cves": [
+        "CVE-2026-155386",
+        "CVE-2026-155387",
+        "CVE-2026-155388"
+      ],
+      "affected": "Tracecat 1.0.0-beta.5 through 1.0.0-beta.52-rc.23 (CVE-2026-155386 affects 1.0.0-beta.14 before 1.0.0-beta.51-rc.14; CVE-2026-155387 before 1.0.0-beta.52-rc.24; CVE-2026-155388 1.0.0-beta.48-rc.1 before 1.0.0-beta.52-rc.11).",
+      "fixes": [
+        {
+          "component": "Tracecat",
+          "version": "1.0.0-beta.52-rc.24",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-155386",
+            "CVE-2026-155387",
+            "CVE-2026-155388"
+          ],
+          "source_ids": [
+            "tracecat-ghsa-gcp8",
+            "tracecat-ghsa-676v",
+            "tracecat-ghsa-wfw2"
+          ]
+        }
+      ],
+      "summary": "Tracecat published three GitHub Security Advisories covering organization admins escalating themselves to owner permissions (CVE-2026-155386, CVSS 3.1 7.2), workflow execution errors leaking referenced secret values to workspace viewers (CVE-2026-155387, CVSS 3.1 5.3), and single-tenant BASIC-auth self-registration granting read-only organization access (CVE-2026-155388, CVSS 3.1 5.3).",
+      "action": "Upgrade self-hosted Tracecat deployments to 1.0.0-beta.52-rc.24 or later and audit organization owner role assignments and recently exposed workflow secrets.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "tracecat-ghsa-gcp8"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155386",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "tracecat-ghsa-gcp8",
+            "mitre-cve-2026-155386"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155387",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "tracecat-ghsa-676v"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155388",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "tracecat-ghsa-wfw2"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tracecat-ghsa-gcp8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/TracecatHQ/tracecat/security/advisories/GHSA-gcp8-xp59-qqvp",
+          "label": "Tracecat GHSA-gcp8-xp59-qqvp (CVE-2026-155386 org admin privilege escalation)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "tracecat-ghsa-676v",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/TracecatHQ/tracecat/security/advisories/GHSA-676v-q2v4-gm7w",
+          "label": "Tracecat GHSA-676v-q2v4-gm7w (CVE-2026-155387 workflow secret exposure)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "tracecat-ghsa-wfw2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/TracecatHQ/tracecat/security/advisories/GHSA-wfw2-32fr-rc64",
+          "label": "Tracecat GHSA-wfw2-32fr-rc64 (CVE-2026-155388 self-registration org access)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-155386",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155386",
+          "label": "MITRE CVE-2026-155386",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overblog-graphqlbundle-authz-158282",
+      "product": "OverblogGraphQLBundle",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.7) authorization bypass in OverblogGraphQLBundle before 1.11.0 where promise-returning access checks evaluate as truthy.",
+      "cves": [
+        "CVE-2026-158282"
+      ],
+      "affected": "overblog/GraphQLBundle versions prior to 1.11.0.",
+      "fixes": [
+        {
+          "component": "overblog/GraphQLBundle",
+          "version": "1.11.0",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158282"
+          ],
+          "source_ids": [
+            "overblog-v1-11-0",
+            "mitre-cve-2026-158282"
+          ]
+        }
+      ],
+      "summary": "OverblogGraphQLBundle before 1.11.0 contains an authorization bypass (CVE-2026-158282, CVSS 4.0 8.7) in AccessResolver::processFilter(), which treats promise-returning hasAccess() results as truthy in non-strict mode, allowing callers to bypass access checks on GraphQL fields.",
+      "action": "Upgrade overblog/GraphQLBundle to version 1.11.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158282"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158282",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158282"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158282",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158282",
+          "label": "MITRE CVE-2026-158282 (OverblogGraphQLBundle authorization bypass)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "overblog-v1-11-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/overblog/GraphQLBundle/releases/tag/v1.11.0",
+          "label": "overblog/GraphQLBundle v1.11.0 release",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sglang-dos-158327-158328",
+      "product": "SGLang",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High-severity (CVSS 4.0 8.7) unauthenticated remote denial-of-service flaws in the SGLang LLM inference server; CVE-2026-158327 is fixed in 1.0.1 while CVE-2026-158328 still affects 1.0.1 with an upstream PR.",
+      "cves": [
+        "CVE-2026-158327",
+        "CVE-2026-158328"
+      ],
+      "affected": "SGLang prior to 1.0.1 (CVE-2026-158327, LoRA lm_head) and through 1.0.1 (CVE-2026-158328, Qwen3-VL input_embeds).",
+      "fixes": [
+        {
+          "component": "SGLang (CVE-2026-158327)",
+          "version": "1.0.1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158327"
+          ],
+          "source_ids": [
+            "sglang-v1-0-1",
+            "mitre-cve-2026-158327"
+          ]
+        }
+      ],
+      "summary": "Two unauthenticated remote denial-of-service vulnerabilities were disclosed in SGLang (both CVSS 4.0 8.7): CVE-2026-158327 crashes servers before 1.0.1 via prefill-only token_indices_to_pool with LoRA lm_head, and CVE-2026-158328 crashes Qwen3-VL deployments through 1.0.1 when input_embeds is passed to ModelRunner._extend_forward_kwargs().",
+      "action": "Upgrade SGLang to 1.0.1 to fix CVE-2026-158327, apply upstream PR #57478 or restrict untrusted input_embeds on Qwen3-VL deployments until a release containing the fix ships, and avoid exposing SGLang inference endpoints directly to untrusted networks.",
+      "gaps": "CVE-2026-158328 has an upstream pull request (#57478) but no tagged release beyond 1.0.1 yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158327",
+          "mitre-cve-2026-158328"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158327",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158327"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158328",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158328"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158327",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158327",
+          "label": "MITRE CVE-2026-158327 (SGLang LoRA lm_head DoS)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158328",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158328",
+          "label": "MITRE CVE-2026-158328 (SGLang Qwen3-VL input_embeds DoS)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "sglang-v1-0-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+          "label": "sgl-project/sglang v1.0.1 release",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tunarr-icon-path-traversal-158276",
+      "product": "Tunarr",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.7) unauthenticated arbitrary file deletion via path traversal in Tunarr before v2026.12.1.",
+      "cves": [
+        "CVE-2026-158276"
+      ],
+      "affected": "Tunarr versions prior to v2026.12.1.",
+      "fixes": [
+        {
+          "component": "Tunarr",
+          "version": "2026.12.1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158276"
+          ],
+          "source_ids": [
+            "tunarr-v2026-12-1",
+            "mitre-cve-2026-158276"
+          ]
+        }
+      ],
+      "summary": "Tunarr versions prior to v2026.12.1 contain a path traversal vulnerability (CVE-2026-158276, CVSS 4.0 8.7) in extractLocalUploadFilename() and deleteIfLocalAndCleared() in iconUtil.ts that allows unauthenticated attackers to delete arbitrary files on the server.",
+      "action": "Upgrade self-hosted Tunarr instances to v2026.12.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158276"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158276",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158276"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158276",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158276",
+          "label": "MITRE CVE-2026-158276 (Tunarr arbitrary file deletion)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "tunarr-v2026-12-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/chrisbenincasa/tunarr/releases/tag/v2026.12.1",
+          "label": "chrisbenincasa/tunarr v2026.12.1 release",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zip-a-folder-traversal-158338",
+      "product": "zip-a-folder",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.7) path traversal in the widely used zip-a-folder npm package (2.0.0 before 7.0.1) allowing attackers controlling the source argument to archive files outside the working directory.",
+      "cves": [
+        "CVE-2026-158338"
+      ],
+      "affected": "zip-a-folder npm package versions 2.0.0 through 7.0.0 (prior to 7.0.1).",
+      "fixes": [
+        {
+          "component": "zip-a-folder",
+          "version": "7.0.1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158338"
+          ],
+          "source_ids": [
+            "zip-a-folder-ghsa",
+            "mitre-cve-2026-158338"
+          ]
+        }
+      ],
+      "summary": "zip-a-folder 2.0.0 before 7.0.1 contains a path traversal vulnerability (CVE-2026-158338 / GHSA-68qf-qhjq-cqqv, CVSS 4.0 8.7) in collectGlobEntries() that allows attackers controlling the source glob argument to include files outside the intended working directory in generated zip archives.",
+      "action": "Upgrade zip-a-folder to version 7.0.1 or later in Node.js applications.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158338"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158338",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158338"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158338",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158338",
+          "label": "MITRE CVE-2026-158338 (zip-a-folder path traversal)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "zip-a-folder-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/maugenst/zip-a-folder/security/advisories/GHSA-68qf-qhjq-cqqv",
+          "label": "maugenst/zip-a-folder GHSA-68qf-qhjq-cqqv",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graphql-docs-traversal-158288",
+      "product": "graphql-docs",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.7) unauthenticated arbitrary file read via path traversal on the /assets/ route in graphql-docs 6.0.0.",
+      "cves": [
+        "CVE-2026-158288"
+      ],
+      "affected": "graphql-docs version 6.0.0 (prior to 6.0.1).",
+      "fixes": [
+        {
+          "component": "graphql-docs",
+          "version": "6.0.1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158288"
+          ],
+          "source_ids": [
+            "graphql-docs-ghsa",
+            "mitre-cve-2026-158288"
+          ]
+        }
+      ],
+      "summary": "graphql-docs 6.0.0 before 6.0.1 contains a path traversal vulnerability (CVE-2026-158288 / GHSA-756g-6v8q-6gj7, CVSS 4.0 8.7) in GraphQLDocs::App#serve_asset allowing unauthenticated attackers to read arbitrary files outside the layouts/assets directory via /assets/ requests.",
+      "action": "Upgrade graphql-docs to version 6.0.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158288"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158288",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158288"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158288",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158288",
+          "label": "MITRE CVE-2026-158288 (graphql-docs path traversal)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "graphql-docs-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/brettchalupa/graphql-docs/security/advisories/GHSA-756g-6v8q-6gj7",
+          "label": "brettchalupa/graphql-docs GHSA-756g-6v8q-6gj7",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pydantic-avro-code-injection-158291",
+      "product": "pydantic-avro",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.5) Python code injection in pydantic-avro before 0.13.1 via unvalidated Avro schema names in avro_to_pydantic.",
+      "cves": [
+        "CVE-2026-158291"
+      ],
+      "affected": "pydantic-avro versions prior to 0.13.1.",
+      "fixes": [
+        {
+          "component": "pydantic-avro",
+          "version": "0.13.1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158291"
+          ],
+          "source_ids": [
+            "pydantic-avro-ghsa",
+            "mitre-cve-2026-158291"
+          ]
+        }
+      ],
+      "summary": "pydantic-avro before 0.13.1 contains a code injection vulnerability (CVE-2026-158291 / GHSA-gpjf-jfv4-p3qc, CVSS 4.0 8.5) in the avro_to_pydantic code generator that allows attackers supplying untrusted Avro schemas to inject arbitrary Python code via record, enum, symbol, and field names.",
+      "action": "Upgrade pydantic-avro to version 0.13.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158291"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158291",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158291"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158291",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158291",
+          "label": "MITRE CVE-2026-158291 (pydantic-avro code injection)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "pydantic-avro-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/godatadriven/pydantic-avro/security/advisories/GHSA-gpjf-jfv4-p3qc",
+          "label": "godatadriven/pydantic-avro GHSA-gpjf-jfv4-p3qc",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-faith-fnr100-f2a16-157089-157088",
+      "product": "Four-Faith F-NR100 and F2A16 Industrial Routers",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Two Critical unpatched vulnerabilities in Four-Faith industrial routers: CVSS 10.0 hard-coded credentials in F-NR100 2.0 and CVSS 4.0 9.3 missing authentication on F2A16 V4, with public exploit details.",
+      "cves": [
+        "CVE-2026-157089",
+        "CVE-2026-157088"
+      ],
+      "affected": "Four-Faith F-NR100 2.0 (CVE-2026-157089) and Four-Faith F2A16 V4 (CVE-2026-157088).",
+      "fixes": [],
+      "summary": "Two unpatched Critical vulnerabilities affect Four-Faith industrial routers: F-NR100 2.0 contains remotely reachable hard-coded credentials (CVE-2026-157089, CVSS 4.0 10.0) and F2A16 V4 lacks authentication on its Serial AT Command Configuration Interface (CVE-2026-157088, CVSS 4.0 9.3). Public exploit details exist and the vendor has not released patches.",
+      "action": "Isolate Four-Faith F-NR100 and F2A16 devices from untrusted networks, block remote management and serial-AT configuration interfaces with upstream firewalls, and contact Four-Faith for firmware remediation.",
+      "gaps": "No vendor patches or advisories have been published.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157089",
+          "mitre-cve-2026-157088"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157089",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157089"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157088",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157088"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157089",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157089",
+          "label": "MITRE CVE-2026-157089 (Four-Faith F-NR100 hard-coded credentials)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-157088",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157088",
+          "label": "MITRE CVE-2026-157088 (Four-Faith F2A16 missing authentication)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metaharness-darwin-sandbox-158286",
+      "product": "@metaharness/darwin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.9) Tier-2 AI agent sandbox network isolation bypass in @metaharness/darwin 0.13.0–0.16.0.",
+      "cves": [
+        "CVE-2026-158286"
+      ],
+      "affected": "@metaharness/darwin versions 0.13.0 before 0.16.1.",
+      "fixes": [
+        {
+          "component": "@metaharness/darwin",
+          "version": "0.16.1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158286"
+          ],
+          "source_ids": [
+            "metaharness-v0-16-1",
+            "mitre-cve-2026-158286"
+          ]
+        }
+      ],
+      "summary": "@metaharness/darwin 0.13.0 before 0.16.1 fails to fully isolate the Tier-2 agent sandbox (CVE-2026-158286, CVSS 4.0 8.9): removeAmbientCapabilities() strips fetch and WebSocket but leaves console in scope, enabling sandboxed code to bypass network isolation.",
+      "action": "Upgrade @metaharness/darwin to version 0.16.1 (darwin-v0.16.1) or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158286"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158286",
+          "score": 8.9,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158286"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158286",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158286",
+          "label": "MITRE CVE-2026-158286 (@metaharness/darwin Tier-2 sandbox bypass)",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "fixes"
+          ]
+        },
+        {
+          "id": "metaharness-v0-16-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ruvnet/metaharness/releases/tag/darwin-v0.16.1",
+          "label": "ruvnet/metaharness darwin-v0.16.1 release",
+          "checked_at": "2026-12-23T06:22:45Z",
+          "supports": [
             "fixes",
             "action"
           ]

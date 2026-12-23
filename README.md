@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-22.md) · [Structured data](data/2026-12-22.json)
 
-Coverage: 22 December 2026. Updated: 22 Dec 2026 · 8:25 PM PST.
+Coverage: 22 December 2026. Updated: 22 Dec 2026 · 10:22 PM PST.
 
 ### Early signals: not yet verified
 
@@ -130,6 +130,18 @@ Coverage: 22 December 2026. Updated: 22 Dec 2026 · 8:25 PM PST.
 - **[Dolibarr ERP/CRM](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-dolibarr-dol-eval-rce-155827) — Act soon / Update:** Upgrade Dolibarr ERP/CRM to 24.0.5 or later.
 - **[Navidrome](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-navidrome-v0-66-security-release) — Act soon / Update:** Upgrade self-hosted Navidrome instances to v0.66.0 promptly before public advisory details are disclosed.
 - **[MediaWiki ExternalData Extension](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-mediawiki-externaldata-rce-100382) — Act soon / Update:** Verify any MediaWiki instance running the ExternalData extension is on version 3.7 or later, or disable the extension until upgraded.
+- **[Elastic Cloud Enterprise](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-elastic-cloud-enterprise-156609) — Act soon / Update:** Upgrade self-managed Elastic Cloud Enterprise deployments to 3.8.5 (3.x) or 4.2.0 (4.x) promptly, and audit ECE API keys with broad creator privileges.
+- **[Panabit Smart Application Gateway](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-panabit-sag-cmdi-158145) — Act soon / Mitigate:** Remove Panabit Smart Application Gateway management interfaces from the public internet immediately, restrict admin/cgi-bin access to trusted management networks, and monitor for vendor firmware updates.
+- **[Google MCP Toolbox for Databases (genai-toolbox)](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-google-mcp-toolbox-auth-bypass-115487) — Act soon / Update:** Upgrade Google MCP Toolbox (genai-toolbox) to version 1.15.0 or later (v1.21.0 is the latest release) and review access logs for unauthorized tool invocations.
+- **[Tracecat](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-tracecat-authz-secrets-155386-155388) — Act soon / Update:** Upgrade self-hosted Tracecat deployments to 1.0.0-beta.52-rc.24 or later and audit organization owner role assignments and recently exposed workflow secrets.
+- **[OverblogGraphQLBundle](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-overblog-graphqlbundle-authz-158282) — Act soon / Update:** Upgrade overblog/GraphQLBundle to version 1.11.0 or later.
+- **[SGLang](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-sglang-dos-158327-158328) — Act soon / Update:** Upgrade SGLang to 1.0.1 to fix CVE-2026-158327, apply upstream PR #57478 or restrict untrusted input\_embeds on Qwen3-VL deployments until a release containing the fix ships, and avoid exposing SGLang inference endpoints directly to untrusted networks.
+- **[Tunarr](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-tunarr-icon-path-traversal-158276) — Act soon / Update:** Upgrade self-hosted Tunarr instances to v2026.12.1 or later.
+- **[zip-a-folder](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-zip-a-folder-traversal-158338) — Act soon / Update:** Upgrade zip-a-folder to version 7.0.1 or later in Node.js applications.
+- **[graphql-docs](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-graphql-docs-traversal-158288) — Act soon / Update:** Upgrade graphql-docs to version 6.0.1 or later.
+- **[pydantic-avro](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-pydantic-avro-code-injection-158291) — Act soon / Update:** Upgrade pydantic-avro to version 0.13.1 or later.
+- **[Four-Faith F-NR100 and F2A16 Industrial Routers](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-four-faith-fnr100-f2a16-157089-157088) — Act soon / Mitigate:** Isolate Four-Faith F-NR100 and F2A16 devices from untrusted networks, block remote management and serial-AT configuration interfaces with upstream firewalls, and contact Four-Faith for firmware remediation.
+- **[@metaharness/darwin](https://jluethe.github.io/patch-these/digests/2026-12-22/#item-metaharness-darwin-sandbox-158286) — Act soon / Update:** Upgrade @metaharness/darwin to version 0.16.1 (darwin-v0.16.1) or later.
 
 <!-- END GENERATED EDITION -->
 
