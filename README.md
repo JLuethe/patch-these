@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-23.md) · [Structured data](data/2026-12-23.json)
 
-Coverage: 23 December 2026. Updated: 23 Dec 2026 · 12:29 AM PST.
+Coverage: 23 December 2026. Updated: 23 Dec 2026 · 2:24 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Exploitation report. [STARFACE PBX](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-starface-pbx-zero-day-attacks-dec2026):** Immediately disconnect the STARFACE web interface from the public internet. Deploy Fluxpunkt Shield (free 21-day license for STARFACE &gt;= 10) to block exploitation and clean known malicious modules/backdoors, inspect the module list, call logs (unusual 0800 calls since Dec 20), and Asterisk configs ('sf-cp-' SIP peers or '-pre-clip' backups), and rotate all credentials on any compromised appliance. Source: [Fluxpunkt incident response advisory on STARFACE PBX attack wave (Dec 2026)](https://www.fluxpunkt.de/blog/fluxpunkt-blog-1/angriffswelle-auf-starface-anlagen-29) · [heise Security report on active STARFACE PBX attacks and vendor patch timeline](https://www.heise.de/news/Jetzt-handeln-Angriffe-auf-Starface-Telefonanlagen-11570389.html).
 
 ### For everyone
 
@@ -34,6 +38,17 @@ Coverage: 23 December 2026. Updated: 23 Dec 2026 · 12:29 AM PST.
 - **[OpenIdentityPlatform OpenAM](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-openam-preauth-ssrf-63485) — Act soon / Update:** Upgrade OpenIdentityPlatform OpenAM to version 16.1.2 or later.
 - **[Dell iDRAC Service Module (iSM)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-dell-idrac-ism-overflow-138756) — Act soon / Update:** Update Dell iDRAC Service Module (iSM) on Windows, Linux, and ESXi hosts to version 6.2.0.0 or later per DSA-2026-535.
 - **[MStore API](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-mstore-api-wp-booking-order-97217-97221) — Act soon / Update:** Update the MStore API WordPress plugin to version 4.22.1 or later.
+- **[Yordam Media Archive Management Automation](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-yordam-media-archive-rce-133008) — Act soon / Update:** Upgrade Yordam Media Archive Management Automation to V.2.1.3 or later, and restrict internet exposure of the web application if immediate patching is not possible.
+- **[OpenVoiceOS ovos-tts-plugin-cotovia](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-ovos-tts-plugin-cotovia-cmdi-158298) — Act soon / Update:** Upgrade ovos-tts-plugin-cotovia to version 0.5.1a1 or later, and ensure ovos-tts-server endpoints are not exposed to untrusted networks.
+- **[GiveWP WordPress Plugin](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-givewp-admin-takeover-147763) — Act soon / Mitigate:** Update GiveWP as soon as a version above 4.21.1 is released; until then, restrict custom non-admin roles with GiveWP email preview access and monitor WordPress administrator accounts.
+- **[WP EasyCart WordPress Plugin](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-wp-easycart-privesc-109451) — Act soon / Mitigate:** Update WP EasyCart once a release above 6.0.9 is available; until then, limit accounts granted the wpec\_users capability and audit WordPress user role changes.
+- **[Tablesome Table WordPress Plugin](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-tablesome-unauth-privesc-126718) — Act soon / Mitigate:** Disable WP\_User\_Creation workflows in Tablesome Table or deactivate the plugin until a patched version above 1.3.0 is released, and audit recently created WordPress administrator accounts.
+- **[Shortlinks by Pretty Links WordPress Plugin](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-pretty-links-csrf-150158) — Act soon / Update:** Upgrade Shortlinks by Pretty Links to version 4.0.19 or later.
+- **[Modula Image Gallery WordPress Plugin](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-modula-image-gallery-file-delete-147727) — Act soon / Mitigate:** Update Modula Image Gallery once a release above 3.0.22 is available; until then, restrict untrusted Author accounts and maintain regular media backups.
+- **[Post to Google My Business WordPress Plugin](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-post-to-google-my-business-authz-147759) — Act soon / Mitigate:** Update Post to Google My Business once a release above 3.6.4 is available; until then, limit Contributor+ account creation and audit content deletions.
+- **[AWS HealthOmics MCP Server](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-aws-healthomics-mcp-rce-142134) — Act soon / Update:** Upgrade awslabs.aws-healthomics-mcp-server to version 0.1.10 or later; if unable to upgrade immediately, set PYTHONSAFEPATH=1 on Python 3.11+ and restrict linting to trusted workflow bundles.
+- **[GNU C Library (glibc)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-glibc-cp1255-overflow-146838) — Monitor / Update:** Apply your Linux distribution's glibc security update for CVE-2026-146838 during scheduled maintenance and restart affected services.
+- **[OpenSSL](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-openssl-ipaddrblocks-dos-120664) — Monitor / Mitigate:** Ensure production TLS applications do not configure X.509 verify callbacks to ignore verification errors, and plan to upgrade when OpenSSL 4.1.2, 4.0.5, and 3.5.11 ship on January 26, 2027.
 
 <!-- END GENERATED EDITION -->
 

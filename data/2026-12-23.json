@@ -4,8 +4,28 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T08:29:58Z",
-  "corrections": [],
+  "updated_at": "2026-12-23T10:24:31Z",
+  "corrections": [
+    {
+      "at": "2026-12-23T10:24:31Z",
+      "summary": "2 AM PT social scan: added Act now early signal for active STARFACE PBX zero-day attacks (no CVE/patch yet) and 11 verified items (Yordam Media Archive CVE-2026-133008, ovos-tts-plugin-cotovia CVE-2026-158298, GiveWP CVE-2026-147763, WP EasyCart CVE-2026-109451, Tablesome CVE-2026-126718, Pretty Links CVE-2026-150158, Modula Image Gallery CVE-2026-147727, Post to Google My Business CVE-2026-147759, AWS HealthOmics MCP Server CVE-2026-142134, glibc CVE-2026-146838, and OpenSSL CVE-2026-120664). Also fixed snappy-java release tag URL to v1.1.10.13.",
+      "item_ids": [
+        "starface-pbx-zero-day-attacks-dec2026",
+        "yordam-media-archive-rce-133008",
+        "ovos-tts-plugin-cotovia-cmdi-158298",
+        "givewp-admin-takeover-147763",
+        "wp-easycart-privesc-109451",
+        "tablesome-unauth-privesc-126718",
+        "pretty-links-csrf-150158",
+        "modula-image-gallery-file-delete-147727",
+        "post-to-google-my-business-authz-147759",
+        "aws-healthomics-mcp-rce-142134",
+        "glibc-cp1255-overflow-146838",
+        "openssl-ipaddrblocks-dos-120664",
+        "snappy-java-bitshuffle-oob-158501"
+      ]
+    }
+  ],
   "featured_item_ids": [
     "barn2-woocommerce-multiple-email-144413",
     "essential-addons-elementor-sqli-151988",
@@ -250,7 +270,7 @@
       "cves": [
         "CVE-2026-146285"
       ],
-      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19–7.3.x branches prior to stable fix commits.",
+      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19\u20137.3.x branches prior to stable fix commits.",
       "fixes": [
         {
           "component": "Linux kernel",
@@ -563,7 +583,7 @@
         {
           "id": "snappy-java-release",
           "kind": "vendor_advisory",
-          "url": "https://github.com/xerial/snappy-java/releases/tag/1.1.10.13",
+          "url": "https://github.com/xerial/snappy-java/releases/tag/v1.1.10.13",
           "label": "xerial/snappy-java 1.1.10.13 release",
           "checked_at": "2026-12-23T08:29:58Z",
           "supports": [
@@ -982,7 +1002,7 @@
         "CVE-2026-97217",
         "CVE-2026-97221"
       ],
-      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3–4.22.0).",
+      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3\u20134.22.0).",
       "fixes": [
         {
           "component": "MStore API",
@@ -1051,6 +1071,883 @@
             "priority_reason",
             "fixes",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starface-pbx-zero-day-attacks-dec2026",
+      "product": "STARFACE PBX",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.fluxpunkt.de/blog/fluxpunkt-blog-1/angriffswelle-auf-starface-anlagen-29",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-23T10:11:51Z",
+        "detected_via": "mastodon:heisec@social.heise.de"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Active unauthenticated exploitation wave targeting internet-exposed STARFACE PBX appliances since Dec 20, 2026, yielding root access and persistent backdoors with no official vendor patch yet.",
+      "cves": [],
+      "affected": "Internet-exposed STARFACE PBX (Telefonanlagen) instances; exact version range not yet published by STARFACE.",
+      "fixes": [],
+      "summary": "Early signal: Security responder Fluxpunkt and heise Security report active zero-day exploitation since December 20, 2026 against internet-exposed STARFACE PBX appliances. Unauthenticated attackers gain root access and deploy malicious modules (including PoC18, PoC19, SysMetrics, or modules by vendor 'test'/'system') and a persistent backdoor. STARFACE told heise a patch is expected Dec 23 evening or Dec 24 morning, but no CVE or vendor advisory is published yet.",
+      "action": "Immediately disconnect the STARFACE web interface from the public internet. Deploy Fluxpunkt Shield (free 21-day license for STARFACE >= 10) to block exploitation and clean known malicious modules/backdoors, inspect the module list, call logs (unusual 0800 calls since Dec 20), and Asterisk configs ('sf-cp-' SIP peers or '-pre-clip' backups), and rotate all credentials on any compromised appliance.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "fluxpunkt-starface",
+          "heise-starface"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "fluxpunkt-starface",
+          "kind": "researcher_report",
+          "url": "https://www.fluxpunkt.de/blog/fluxpunkt-blog-1/angriffswelle-auf-starface-anlagen-29",
+          "label": "Fluxpunkt incident response advisory on STARFACE PBX attack wave (Dec 2026)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "heise-starface",
+          "kind": "researcher_report",
+          "url": "https://www.heise.de/news/Jetzt-handeln-Angriffe-auf-Starface-Telefonanlagen-11570389.html",
+          "label": "heise Security report on active STARFACE PBX attacks and vendor patch timeline",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mastodon-heisec-starface",
+          "kind": "social_report",
+          "url": "https://social.heise.de/@heisec/117834972113169688",
+          "label": "heise Security Mastodon post alerting admins to STARFACE PBX attacks",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "gaps": "No official STARFACE security advisory, CVE identifier, exact affected version range, or vendor patch has been published yet."
+    },
+    {
+      "id": "yordam-media-archive-rce-133008",
+      "product": "Yordam Media Archive Management Automation",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated file upload allowing web shell upload and remote code execution in versions before V.2.1.3.",
+      "cves": [
+        "CVE-2026-133008"
+      ],
+      "affected": "Yordam Medya Arsiv Yonetim Otomasyonu versions before V.2.1.3.",
+      "fixes": [
+        {
+          "component": "Yordam Media Archive Management Automation",
+          "version": "V.2.1.3",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-133008"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-133008",
+            "usom-tr-26-1807"
+          ]
+        }
+      ],
+      "summary": "Yordam Media Archive Management Automation before V.2.1.3 contains an unrestricted file upload vulnerability (CVE-2026-133008, CVSS 9.8) allowing unauthenticated remote attackers to upload a web shell and execute arbitrary commands on the server.",
+      "action": "Upgrade Yordam Media Archive Management Automation to V.2.1.3 or later, and restrict internet exposure of the web application if immediate patching is not possible.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-133008"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-133008",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-133008"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-133008",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133008",
+          "label": "MITRE CVE-2026-133008 (Yordam Media Archive Management Automation)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "usom-tr-26-1807",
+          "kind": "government_alert",
+          "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1807",
+          "label": "USOM / Turkish NCSC security advisory TR-26-1807",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ovos-tts-plugin-cotovia-cmdi-158298",
+      "product": "OpenVoiceOS ovos-tts-plugin-cotovia",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.3) unauthenticated OS command injection in CotoviaTTSPlugin.get_tts() before 0.5.1a1.",
+      "cves": [
+        "CVE-2026-158298"
+      ],
+      "affected": "OpenVoiceOS ovos-tts-plugin-cotovia versions before 0.5.1a1.",
+      "fixes": [
+        {
+          "component": "ovos-tts-plugin-cotovia",
+          "version": "0.5.1a1",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-158298"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158298",
+            "ovos-cotovia-fix"
+          ]
+        }
+      ],
+      "summary": "OpenVoiceOS ovos-tts-plugin-cotovia before 0.5.1a1 passes user-controlled speech text into subprocess.call(shell=True) in CotoviaTTSPlugin.get_tts() (CVE-2026-158298, CVSS 4.0 9.3), allowing remote attackers such as unauthenticated ovos-tts-server clients to execute arbitrary OS commands.",
+      "action": "Upgrade ovos-tts-plugin-cotovia to version 0.5.1a1 or later, and ensure ovos-tts-server endpoints are not exposed to untrusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158298"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158298",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158298"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158298",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158298",
+          "label": "MITRE CVE-2026-158298 (ovos-tts-plugin-cotovia OS command injection)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ovos-cotovia-fix",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/OpenVoiceOS/ovos-tts-plugin-cotovia/commit/eb0416a4e51eea9f70ada052fe7c44cafcb612d5",
+          "label": "OpenVoiceOS fix commit for CVE-2026-158298",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "givewp-admin-takeover-147763",
+      "product": "GiveWP WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.8) authenticated privilege escalation allowing administrator account takeover in GiveWP <= 4.21.1 with no fixed version listed yet.",
+      "cves": [
+        "CVE-2026-147763"
+      ],
+      "affected": "GiveWP Donation Plugin and Fundraising Platform for WordPress versions <= 4.21.1.",
+      "fixes": [],
+      "summary": "GiveWP <= 4.21.1 for WordPress is vulnerable to privilege escalation via administrator account takeover (CVE-2026-147763, CVSS 8.8): the give_action=preview_email endpoint reads an arbitrary target user_id from the GET parameter.",
+      "action": "Update GiveWP as soon as a version above 4.21.1 is released; until then, restrict custom non-admin roles with GiveWP email preview access and monitor WordPress administrator accounts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-147763"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-147763",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-147763"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-147763",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-147763",
+          "label": "MITRE CVE-2026-147763 (GiveWP <= 4.21.1 admin account takeover)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wordfence-147763",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d90ef173-ec92-49bf-82a1-f4627f42984a?source=cve",
+          "label": "Wordfence Threat Intelligence advisory for CVE-2026-147763",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wp-easycart-privesc-109451",
+      "product": "WP EasyCart WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.8) authenticated privilege escalation via role-editor AJAX endpoints in WP EasyCart <= 6.0.9.",
+      "cves": [
+        "CVE-2026-109451"
+      ],
+      "affected": "WP EasyCart: Shopping Cart and eCommerce Store for WordPress versions <= 6.0.9.",
+      "fixes": [],
+      "summary": "WP EasyCart <= 6.0.9 for WordPress contains an authenticated privilege escalation flaw (CVE-2026-109451, CVSS 8.8): the ecv2_role_assign, ecv2_role_toggle_access, and ecv2_role_save AJAX endpoints authorize solely on the plugin-defined wpec_users capability, enabling store managers to escalate to administrator.",
+      "action": "Update WP EasyCart once a release above 6.0.9 is available; until then, limit accounts granted the wpec_users capability and audit WordPress user role changes.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-109451"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-109451",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-109451"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-109451",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-109451",
+          "label": "MITRE CVE-2026-109451 (WP EasyCart <= 6.0.9 privilege escalation)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wordfence-109451",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e5f66027-d0f9-4d3a-b43f-aa9e1b82be6d?source=cve",
+          "label": "Wordfence Threat Intelligence advisory for CVE-2026-109451",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tablesome-unauth-privesc-126718",
+      "product": "Tablesome Table WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.1) unauthenticated privilege escalation in Tablesome Table <= 1.3.0 via user-creation workflow role parameter.",
+      "cves": [
+        "CVE-2026-126718"
+      ],
+      "affected": "Tablesome Table WordPress plugin versions <= 1.3.0.",
+      "fixes": [],
+      "summary": "Tablesome Table <= 1.3.0 for WordPress is vulnerable to unauthenticated privilege escalation (CVE-2026-126718, CVSS 8.1): the WP_User_Creation workflow action reads the assigned user role directly from the attacker-controlled wpforms[fields][<role_field_id>] POST parameter.",
+      "action": "Disable WP_User_Creation workflows in Tablesome Table or deactivate the plugin until a patched version above 1.3.0 is released, and audit recently created WordPress administrator accounts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-126718"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-126718",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-126718"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-126718",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-126718",
+          "label": "MITRE CVE-2026-126718 (Tablesome Table <= 1.3.0 privilege escalation)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wordfence-126718",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/bdb22172-108b-4277-b87e-444fce322361?source=cve",
+          "label": "Wordfence Threat Intelligence advisory for CVE-2026-126718",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pretty-links-csrf-150158",
+      "product": "Shortlinks by Pretty Links WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.8) Cross-Site Request Forgery in Shortlinks by Pretty Links < 4.0.19 with patch available in 4.0.19.",
+      "cves": [
+        "CVE-2026-150158"
+      ],
+      "affected": "WordPress Shortlinks by Pretty Links (pretty-link) plugin versions before 4.0.19.",
+      "fixes": [
+        {
+          "component": "Shortlinks by Pretty Links",
+          "version": "4.0.19",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-150158"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-150158",
+            "patchstack-150158"
+          ]
+        }
+      ],
+      "summary": "Shortlinks by Pretty Links before 4.0.19 contains a high-severity Cross-Site Request Forgery vulnerability (CVE-2026-150158, CVSS 8.8) that allows an attacker to trick a logged-in privileged WordPress user into performing unauthorized actions.",
+      "action": "Upgrade Shortlinks by Pretty Links to version 4.0.19 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-150158"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150158",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-150158"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-150158",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150158",
+          "label": "MITRE CVE-2026-150158 (Shortlinks by Pretty Links < 4.0.19 CSRF)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "patchstack-150158",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/pretty-link/vulnerability/wordpress-shortlinks-by-pretty-links-plugin-4-0-19-cross-site-request-forgery-csrf-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory for CVE-2026-150158",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modula-image-gallery-file-delete-147727",
+      "product": "Modula Image Gallery WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.1) authenticated (Author+) arbitrary image file deletion in Modula Image Gallery <= 3.0.22.",
+      "cves": [
+        "CVE-2026-147727"
+      ],
+      "affected": "Modula Image Gallery WordPress plugin versions <= 3.0.22.",
+      "fixes": [],
+      "summary": "Modula Image Gallery <= 3.0.22 for WordPress allows authenticated users with Author-level or higher permissions to delete arbitrary image files on the server via the file parameter in maybe_delete_folder_import_source() (CVE-2026-147727, CVSS 8.1).",
+      "action": "Update Modula Image Gallery once a release above 3.0.22 is available; until then, restrict untrusted Author accounts and maintain regular media backups.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-147727"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-147727",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-147727"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-147727",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-147727",
+          "label": "MITRE CVE-2026-147727 (Modula Image Gallery <= 3.0.22 file deletion)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wordfence-147727",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/00864706-c4f8-4b17-b027-726a39b235d4?source=cve",
+          "label": "Wordfence Threat Intelligence advisory for CVE-2026-147727",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-to-google-my-business-authz-147759",
+      "product": "Post to Google My Business WordPress Plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.1) missing authorization allowing Contributor+ arbitrary subpost deletion in Post to Google My Business <= 3.6.4.",
+      "cves": [
+        "CVE-2026-147759"
+      ],
+      "affected": "Post to Google My Business WordPress plugin versions <= 3.6.4.",
+      "fixes": [],
+      "summary": "Post to Google My Business <= 3.6.4 for WordPress lacks authorization checks in SubPostListAjaxSubscriber::process_bulk_action() (CVE-2026-147759, CVSS 8.1), allowing authenticated Contributor-level users to delete arbitrary subposts via the pgmb_subpost_bulk_action AJAX action.",
+      "action": "Update Post to Google My Business once a release above 3.6.4 is available; until then, limit Contributor+ account creation and audit content deletions.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-147759"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-147759",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-147759"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-147759",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-147759",
+          "label": "MITRE CVE-2026-147759 (Post to Google My Business <= 3.6.4)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wordfence-147759",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/1121ffaa-9623-4a7e-a90a-6ca1750ee7c5?source=cve",
+          "label": "Wordfence Threat Intelligence advisory for CVE-2026-147759",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aws-healthomics-mcp-rce-142134",
+      "product": "AWS HealthOmics MCP Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.8) arbitrary code execution via uncontrolled Python module search path in workflow linting tools before 0.1.10.",
+      "cves": [
+        "CVE-2026-142134"
+      ],
+      "affected": "awslabs.aws-healthomics-mcp-server versions 0.0.9 through 0.1.9.",
+      "fixes": [
+        {
+          "component": "awslabs.aws-healthomics-mcp-server",
+          "version": "0.1.10",
+          "platform": "all",
+          "branch": "current",
+          "cves": [
+            "CVE-2026-142134"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-142134",
+            "aws-bulletin-2026-208",
+            "ghsa-4h8f-6284-fpxp"
+          ]
+        }
+      ],
+      "summary": "AWS HealthOmics MCP Server (aws-healthomics-mcp-server) 0.0.9 through 0.1.9 invokes workflow linting with an uncontrolled search path (CVE-2026-142134 / GHSA-4h8f-6284-fpxp, CVSS 7.8), allowing a crafted workflow bundle containing a malicious WDL.py to execute arbitrary code with the server's permissions.",
+      "action": "Upgrade awslabs.aws-healthomics-mcp-server to version 0.1.10 or later; if unable to upgrade immediately, set PYTHONSAFEPATH=1 on Python 3.11+ and restrict linting to trusted workflow bundles.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-142134"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-142134",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-142134"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-142134",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142134",
+          "label": "MITRE CVE-2026-142134 (AWS HealthOmics MCP Server)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "aws-bulletin-2026-208",
+          "kind": "vendor_advisory",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-208-aws/",
+          "label": "AWS Security Bulletin 2026-208-AWS",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-4h8f-6284-fpxp",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-4h8f-6284-fpxp",
+          "label": "GitHub Security Advisory GHSA-4h8f-6284-fpxp",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glibc-cp1255-overflow-146838",
+      "product": "GNU C Library (glibc)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Local high-complexity buffer overflow (CVSS 7.4) in wcrtomb/wcsrtombs limited to the rare CP1255 (yi_US) locale; distro security updates are rolling out.",
+      "cves": [
+        "CVE-2026-146838"
+      ],
+      "affected": "GNU C Library (glibc) versions 2.0 through 2.44 when using the CP1255 character set (yi_US locale).",
+      "fixes": [
+        {
+          "component": "glibc",
+          "version": "GLIBC-SA-2026-0036",
+          "platform": "linux",
+          "branch": "distro-maintained",
+          "cves": [
+            "CVE-2026-146838"
+          ],
+          "source_ids": [
+            "glibc-sa-2026-0036"
+          ]
+        }
+      ],
+      "summary": "GNU C Library (glibc) 2.0 through 2.44 incorrectly sets MB_CUR_MAX to 1 for the CP1255 character set (yi_US locale), causing a potential buffer overflow in wcrtomb and wcsrtombs (CVE-2026-146838, CVSS 7.4). Linux distribution patches (including AlmaLinux, Oracle Linux, and SUSE) are rolling out.",
+      "action": "Apply your Linux distribution's glibc security update for CVE-2026-146838 during scheduled maintenance and restart affected services.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-146838"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146838",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-146838"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-146838",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-146838",
+          "label": "MITRE CVE-2026-146838 (glibc CP1255 buffer overflow)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "glibc-sa-2026-0036",
+          "kind": "vendor_advisory",
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD",
+          "label": "GNU C Library advisory GLIBC-SA-2026-0036",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openssl-ipaddrblocks-dos-120664",
+      "product": "OpenSSL",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "OpenSSL Low-severity (CVSS 7.5) X.509 CPU DoS requiring a non-recommended verify callback that ignores verification errors; fixes scheduled for Jan 26, 2027.",
+      "cves": [
+        "CVE-2026-120664"
+      ],
+      "affected": "OpenSSL 4.1 (< 4.1.2), 4.0 (< 4.0.5), and 3.5 (< 3.5.11) when an application's verify callback accepts X.509 verification errors.",
+      "fixes": [],
+      "summary": "OpenSSL X.509 path validation suffers quadratic CPU cost when verifying a leaf certificate with a non-canonical RFC 3779 IPAddrBlocks extension if the application's verify callback accepts verification errors (CVE-2026-120664, OpenSSL severity Low, CVSS 7.5). Fixes are committed upstream and scheduled for release on January 26, 2027.",
+      "action": "Ensure production TLS applications do not configure X.509 verify callbacks to ignore verification errors, and plan to upgrade when OpenSSL 4.1.2, 4.0.5, and 3.5.11 ship on January 26, 2027.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-120664"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-120664",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-120664"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-120664",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-120664",
+          "label": "MITRE CVE-2026-120664 (OpenSSL RFC 3779 IPAddrBlocks DoS)",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "openssl-secadv-20261222",
+          "kind": "vendor_advisory",
+          "url": "https://openssl-library.org/news/secadv/20261222.txt",
+          "label": "OpenSSL Security Advisory [22nd December 2026]",
+          "checked_at": "2026-12-23T10:24:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason"
           ]
         }
       ]
