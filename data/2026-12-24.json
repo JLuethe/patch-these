@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-24T12:22:34Z",
+  "updated_at": "2026-12-24T14:28:27Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -30,12 +30,21 @@
         "uptime-kuma-rss-cache-poisoning-158808",
         "u-boot-btrfs-subvolume-bof-158994"
       ]
+    },
+    {
+      "at": "2026-12-24T14:28:27Z",
+      "summary": "6 AM full run: added 3 verified items (PaperCut NG/MF actively exploited AI-assisted zero-day attacks ahead of Dec 28/29 26.0.8/25.0.15 release, Dell System Update DSA-2026-553 unauthenticated RCE/path traversal CVEs led by CVE-2026-128955 CVSS 9.8, and n8n LangChain node OPENAI_CUSTOM_HEADERS disclosure CVE-2026-159204).",
+      "item_ids": [
+        "papercut-ng-mf-zero-day-2026-12",
+        "dell-system-update-dsa-2026-553",
+        "n8n-langchain-nodes-header-leak-159204"
+      ]
     }
   ],
   "featured_item_ids": [
-    "dlink-dap1160l-cmdi-52356",
-    "vmware-workstation-fusion-vmrc-149568",
-    "adobe-photoshop-apsb26-200-140227-140228"
+    "papercut-ng-mf-zero-day-2026-12",
+    "dell-system-update-dsa-2026-553",
+    "dlink-dap1160l-cmdi-52356"
   ],
   "items": [
     {
@@ -62,7 +71,7 @@
       ],
       "affected": "Dell PowerProtect Data Manager Server, Backup Agents (NAS, Filesystem, Oracle, MSSQL, SAP HANA), and VMware vProxy versions prior to 20.4.0.0 (per report citing DSA-2026-545).",
       "fixes": [],
-      "summary": "All About Security reported on December 24, 2026 that Dell's PowerProtect Data Manager 20.4.0.0 release (citing DSA-2026-545) fixes 60 vulnerabilities in Dell code—1 Critical, 34 High, and 25 Medium—led by CVE-2026-151372 (reported CVSS 9.8), a hardcoded cryptographic key allowing unauthenticated remote access, along with NAS agent flaws CVE-2026-152028 (unauthenticated file read) and CVE-2026-131109 (command execution). Public MITRE CVE records and the Dell KB page are not yet indexed.",
+      "summary": "All About Security reported on December 24, 2026 that Dell's PowerProtect Data Manager 20.4.0.0 release (citing DSA-2026-545) fixes 60 vulnerabilities in Dell code\u20141 Critical, 34 High, and 25 Medium\u2014led by CVE-2026-151372 (reported CVSS 9.8), a hardcoded cryptographic key allowing unauthenticated remote access, along with NAS agent flaws CVE-2026-152028 (unauthenticated file read) and CVE-2026-131109 (command execution). Public MITRE CVE records and the Dell KB page are not yet indexed.",
       "action": "Check your Dell Support portal for DSA-2026-545 and upgrade PowerProtect Data Manager servers, backup agents, and vProxy appliances to 20.4.0.0; restrict network access to backup servers and agents to trusted admin hosts in the meantime.",
       "exploitation": {
         "status": "unknown",
@@ -770,7 +779,7 @@
           "component": "LemonLDAP::NG",
           "version": "2.21.7",
           "platform": "Linux/Perl",
-          "branch": "2.17–2.21",
+          "branch": "2.17\u20132.21",
           "cves": [
             "CVE-2026-156972"
           ],
@@ -782,7 +791,7 @@
           "component": "LemonLDAP::NG",
           "version": "2.16.11",
           "platform": "Linux/Perl",
-          "branch": "2.0–2.16",
+          "branch": "2.0\u20132.16",
           "cves": [
             "CVE-2026-156972"
           ],
@@ -1116,7 +1125,7 @@
           "id": "mysites-gdpr-2-31-5",
           "kind": "researcher_report",
           "url": "https://mysites.guru/blog/gdpr-joomla-extension-2-31-2-session-id/",
-          "label": "mySites.guru: CVE-2026-154966 — Update GDPR for Joomla to 2.31.5",
+          "label": "mySites.guru: CVE-2026-154966 \u2014 Update GDPR for Joomla to 2.31.5",
           "checked_at": "2026-12-24T10:29:19Z",
           "supports": [
             "summary",
@@ -1890,6 +1899,311 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "papercut-ng-mf-zero-day-2026-12",
+      "product": "PaperCut NG and PaperCut MF",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "PaperCut confirmed on December 24, 2026 that internet-facing PaperCut NG/MF servers are under active targeted exploitation via AI-assisted multi-step zero-day chains, and patches (26.0.8 and 25.0.15) will not ship until December 28 at 23:00 UTC.",
+      "cves": [],
+      "affected": "PaperCut NG and PaperCut MF, including versions 26.0.7 and 25.0.14; version 24 and earlier will not receive backported fixes.",
+      "fixes": [],
+      "summary": "On December 24, 2026, PaperCut issued an advance security notice warning that attackers are actively targeting internet-facing PaperCut NG and MF servers with AI-generated multi-step exploit chains, following confidential briefings from security intelligence groups and Anthropic's security research lab. PaperCut confirmed that recent releases 26.0.7 and 25.0.14 are affected and that fixes will ship in versions 26.0.8 and 25.0.15 on Monday, December 28, 2026 at 23:00 UTC (Tuesday, December 29 at 10:00 AM AEDT); version 24 and earlier will not get backports. No CVE identifiers or technical flaw details have been published yet.",
+      "action": "Immediately take internet-facing PaperCut NG/MF servers off the internet by blocking all inbound internet access at your firewall or reverse proxy, inspect servers for signs of compromise using PaperCut's IoC list (such as rogue admin accounts or unexpected configuration changes), and reserve a maintenance window to upgrade to 26.0.8 or 25.0.15 as soon as released on December 28 at 23:00 UTC (3:00 PM PST).",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "papercut-kb-advance-notice-2026-12-24"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "papercut-kb-advance-notice-2026-12-24",
+          "kind": "vendor_advisory",
+          "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+          "label": "PaperCut Advance Notice: NG/MF security update scheduled for Tuesday, 29 December 2026",
+          "checked_at": "2026-12-24T14:28:27Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "bleepingcomputer-papercut-2026-12-24",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+          "label": "BleepingComputer: PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+          "checked_at": "2026-12-24T14:28:27Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ],
+      "gaps": "PaperCut has withheld CVE identifiers, exact full affected version ranges, and technical vulnerability details until versions 26.0.8 and 25.0.15 ship on December 28, 2026 at 23:00 UTC."
+    },
+    {
+      "id": "dell-system-update-dsa-2026-553",
+      "product": "Dell System Update (DSU)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Multiple critical and high-severity unauthenticated remote code execution and path-traversal vulnerabilities in Dell System Update prior to 2.3.0.2, led by CVSS 9.8 stack-based buffer overflow CVE-2026-128955 and CVSS 9.0 path traversal CVE-2026-128953.",
+      "cves": [
+        "CVE-2026-128955",
+        "CVE-2026-128953",
+        "CVE-2026-128949",
+        "CVE-2026-128940",
+        "CVE-2026-128946"
+      ],
+      "affected": "Dell System Update versions prior to 2.3.0.2.",
+      "fixes": [
+        {
+          "component": "Dell System Update",
+          "platform": "Windows and Linux",
+          "branch": "2.x",
+          "version": "2.3.0.2",
+          "cves": [
+            "CVE-2026-128955",
+            "CVE-2026-128953",
+            "CVE-2026-128949",
+            "CVE-2026-128940",
+            "CVE-2026-128946"
+          ],
+          "source_ids": [
+            "cve-2026-128955",
+            "cve-2026-128953",
+            "cve-2026-128949",
+            "cve-2026-128940",
+            "cve-2026-128946"
+          ]
+        }
+      ],
+      "summary": "Dell published MITRE CVE records on December 24, 2026 for Dell System Update (DSU) advisory DSA-2026-553, fixing multiple unauthenticated remote vulnerabilities in versions prior to 2.3.0.2. Verified records include a critical stack-based buffer overflow enabling remote code execution (CVE-2026-128955, CVSS 9.8), a critical path traversal flaw (CVE-2026-128953, CVSS 9.0), an off-by-one error (CVE-2026-128949, CVSS 8.2), an integer overflow RCE (CVE-2026-128940, CVSS 8.1), and a heap-based buffer overflow RCE (CVE-2026-128946, CVSS 7.7).",
+      "action": "Update Dell System Update to version 2.3.0.2 or later on all servers and systems where DSU is installed; until updated, restrict network access to systems running DSU to trusted administrative networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-128955",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-128955"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128953",
+          "score": 9.0,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-128953"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128949",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-128949"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128940",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-128940"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128946",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-128946"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-128955",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128955",
+          "label": "MITRE CVE-2026-128955 (Dell System Update stack-based buffer overflow, CVSS 9.8)",
+          "checked_at": "2026-12-24T14:28:27Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-128953",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128953",
+          "label": "MITRE CVE-2026-128953 (Dell System Update path traversal, CVSS 9.0)",
+          "checked_at": "2026-12-24T14:28:27Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-128949",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128949",
+          "label": "MITRE CVE-2026-128949 (Dell System Update off-by-one error, CVSS 8.2)",
+          "checked_at": "2026-12-24T14:28:27Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-128940",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128940",
+          "label": "MITRE CVE-2026-128940 (Dell System Update integer overflow RCE, CVSS 8.1)",
+          "checked_at": "2026-12-24T14:28:27Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-128946",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128946",
+          "label": "MITRE CVE-2026-128946 (Dell System Update heap-based buffer overflow RCE, CVSS 7.7)",
+          "checked_at": "2026-12-24T14:28:27Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "fixes"
+          ]
+        }
+      ],
+      "gaps": "Dell's KB page for DSA-2026-553 returned HTTP 403 to direct fetch, so this entry covers the five CVEs verified directly from Dell's MITRE CVE records; secondary reports indicate DSA-2026-553 covers nine total flaws in DSU prior to 2.3.0.2."
+    },
+    {
+      "id": "n8n-langchain-nodes-header-leak-159204",
+      "product": "n8n",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 7.1) information disclosure in four n8n AI/LangChain nodes lets authenticated workflow users exfiltrate host OPENAI_CUSTOM_HEADERS secrets to an attacker-controlled base URL.",
+      "cves": [
+        "CVE-2026-159204"
+      ],
+      "affected": "n8n 2.22.0 before 2.50.19, 3.0.0 before 3.7.5, and 3.8.0 before 3.8.1.",
+      "fixes": [
+        {
+          "component": "n8n",
+          "platform": "Cross-platform",
+          "branch": "2.x",
+          "version": "2.50.19",
+          "cves": [
+            "CVE-2026-159204"
+          ],
+          "source_ids": [
+            "cve-2026-159204"
+          ]
+        },
+        {
+          "component": "n8n",
+          "platform": "Cross-platform",
+          "branch": "3.7.x",
+          "version": "3.7.5",
+          "cves": [
+            "CVE-2026-159204"
+          ],
+          "source_ids": [
+            "cve-2026-159204"
+          ]
+        },
+        {
+          "component": "n8n",
+          "platform": "Cross-platform",
+          "branch": "3.8.x",
+          "version": "3.8.1",
+          "cves": [
+            "CVE-2026-159204"
+          ],
+          "source_ids": [
+            "cve-2026-159204"
+          ]
+        }
+      ],
+      "summary": "n8n versions 2.22.0 before 2.50.19, 3.0.0 before 3.7.5, and 3.8.0 before 3.8.1 contain an information disclosure flaw (CVE-2026-159204, CVSS 4.0 7.1 / CVSS 3.1 6.5) in four LangChain AI nodes (NVIDIA, Azure AI Foundry, Custom Endpoint, and Custom Model Endpoint). Those nodes skip the withoutHostEnvHeaders and getOpenAiClientIdentity guards, allowing authenticated users who can create credentials and run workflows to direct requests to an attacker-chosen base URL and capture host OPENAI_CUSTOM_HEADERS secrets.",
+      "action": "Upgrade n8n to 2.50.19, 3.7.5, or 3.8.1 and rotate any API keys or secrets configured in the host OPENAI_CUSTOM_HEADERS environment variable.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159204",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159204"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-159204",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159204",
+          "label": "MITRE CVE-2026-159204 (n8n LangChain node host header disclosure)",
+          "checked_at": "2026-12-24T14:28:27Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
           ]
         }
       ]

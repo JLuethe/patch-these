@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-24.md) · [Structured data](data/2026-12-24.json)
 
-Coverage: 24 December 2026. Updated: 24 Dec 2026 · 4:22 AM PST.
+Coverage: 24 December 2026. Updated: 24 Dec 2026 · 6:28 AM PST.
 
 ### Early signals: not yet verified
 
@@ -30,6 +30,7 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 4:22 AM PST.
 ### For app and server owners
 
 - **[D-Link DAP-1160L](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-dlink-dap1160l-cmdi-52356) — Act now / Replace:** Replace or decommission affected D-Link DAP-1160L devices; if immediate replacement is not possible, isolate the management interface from untrusted networks and restrict access to trusted administrators.
+- **[PaperCut NG and PaperCut MF](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-papercut-ng-mf-zero-day-2026-12) — Act now / Mitigate:** Immediately take internet-facing PaperCut NG/MF servers off the internet by blocking all inbound internet access at your firewall or reverse proxy, inspect servers for signs of compromise using PaperCut's IoC list (such as rogue admin accounts or unexpected configuration changes), and reserve a maintenance window to upgrade to 26.0.8 or 25.0.15 as soon as released on December 28 at 23:00 UTC (3:00 PM PST).
 - **[Osmocom libosmo-sigtran](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-osmocom-libosmo-sigtran-159231) — Act soon / Update:** Upgrade Osmocom libosmo-sigtran to version 2.3.0 or later and restart dependent SS7/SIGTRAN services.
 - **[Ninja Forms (WordPress Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-wordpress-ninja-forms-154833-154834) — Act soon / Update:** Update the Ninja Forms WordPress plugin to version 3.15.7 or later.
 - **[Lookyloo PlaywrightCapture](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-lookyloo-playwrightcapture-lfi-159278) — Act soon / Update:** Upgrade PlaywrightCapture to 1.43.12 or later in all Lookyloo deployments; disable anonymous or untrusted page captures until updated.
@@ -42,6 +43,8 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 4:22 AM PST.
 - **[NVIDIA Dynamo (NIXL)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-nvidia-nixl-dynamo-dos-67468) — Act soon / Update:** Update NVIDIA Dynamo for Linux to 1.6.0 or later from the ai-dynamo/dynamo repository.
 - **[Uptime Kuma](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-uptime-kuma-rss-cache-poisoning-158808) — Act soon / Update:** Update Uptime Kuma to 2.5.9 or later.
 - **[U-Boot](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-u-boot-btrfs-subvolume-bof-158994) — Act soon / Update:** Apply upstream U-Boot commit 26a0364619c09f984c602caac627c3511c731b46 or update to a U-Boot release containing it.
+- **[Dell System Update (DSU)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-dell-system-update-dsa-2026-553) — Act soon / Update:** Update Dell System Update to version 2.3.0.2 or later on all servers and systems where DSU is installed; until updated, restrict network access to systems running DSU to trusted administrative networks.
+- **[n8n](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-n8n-langchain-nodes-header-leak-159204) — Act soon / Update:** Upgrade n8n to 2.50.19, 3.7.5, or 3.8.1 and rotate any API keys or secrets configured in the host OPENAI\_CUSTOM\_HEADERS environment variable.
 - **[Quarkus MCP Server (quarkus-mcp-server-core)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-quarkus-mcp-server-response-forgery-157949) — Monitor / Mitigate:** Monitor Red Hat and Quarkus MCP Server releases for a patch to CVE-2026-157949, and restrict MCP server access to trusted clients.
 - **[BusyBox (wget)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-busybox-wget-redirect-creds-157325) — Monitor / Mitigate:** Avoid passing credentials inside URLs to BusyBox wget when fetching untrusted or redirectable endpoints, and monitor upstream BusyBox for a fix.
 - **[GDPR extension for Joomla (storejextensions.org)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-joomla-gdpr-extension-session-id-154966) — Monitor / Update:** Update the storejextensions.org GDPR extension for Joomla to 2.31.5, even if you previously installed 2.31.2, and purge page caches.
