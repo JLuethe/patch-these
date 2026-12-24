@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-24T02:00:08Z",
+  "updated_at": "2026-12-24T02:21:29Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -165,6 +165,28 @@
         "microsoft-windows-smb-gmac-nonce-reuse-126983",
         "wsgidav-symlink-escape-55560",
         "glibc-cp1255-overflow-146838"
+      ]
+    },
+    {
+      "at": "2026-12-24T02:21:29Z",
+      "summary": "6 PM PT social scan: added 3 Act now verified items (Forgejo 17.0.5/15.0.15 patching actively exploited Actions flaw CVE-2026-159194 and CVE-2026-159195; Drupal core SA-CORE-2026-017 CVE-2026-132165 and Qlik Sense CVE-2023-41266 added to Shadowserver KEV), 12 Act soon verified items (Open WebUI CVE-2026-154786, facileManager CVE-2026-159152, esm.sh CVE-2026-102883, libopenapi-validator CVE-2026-159159/159160, Webmin CVE-2026-159154, Heimdall CVE-2026-159182, FileGator CVE-2026-159141, Filestash CVE-2026-159184, Platypush CVE-2026-159153, Dagu CVE-2026-159139, Netmaker CVE-2026-159155, local-content-share CVE-2026-159174), and updated Google Agent Mesh (google-agent-mesh-158226-158229) to recommend v0.4.0 for caller header stripping.",
+      "item_ids": [
+        "forgejo-actions-159194-159195",
+        "drupal-core-sa-core-2026-017-132165",
+        "qlik-sense-41266",
+        "open-webui-terminal-proxy-154786",
+        "facilemanager-ssh-key-159152",
+        "esm-sh-path-traversal-102883",
+        "libopenapi-validator-auth-bypass-159159-159160",
+        "webmin-uid-privesc-159154",
+        "heimdall-roles-authz-bypass-159182",
+        "filegator-auth-bypass-159141",
+        "filestash-onlyoffice-ssrf-159184",
+        "platypush-path-traversal-159153",
+        "dagu-cmdi-159139",
+        "netmaker-authz-bypass-159155",
+        "local-content-share-path-traversal-159174",
+        "google-agent-mesh-158226-158229"
       ]
     }
   ],
@@ -8303,10 +8325,23 @@
             "ghsa-agentmesh-158226",
             "ghsa-agentmesh-158229"
           ]
+        },
+        {
+          "component": "Google Agent Mesh",
+          "platform": "all",
+          "branch": "0.4.x",
+          "version": "v0.4.0",
+          "cves": [
+            "CVE-2026-158226",
+            "CVE-2026-158229"
+          ],
+          "source_ids": [
+            "agentmesh-release-v0-4-0"
+          ]
         }
       ],
       "summary": "Google disclosed two High-severity policy bypasses in Agent Mesh v0.1.0-rc.9 through v0.2.x: CVE-2026-158226 (CVSS 8.6 v4.0) trusts a client-supplied X-Mesh-Mcp-Tool HTTP header in Envoy ext_authz/ext_proc to bypass allowed_tools restrictions, and CVE-2026-158229 (CVSS 8.6 v4.0) lets callers control the egress border JWT audience in POST /sts/token.",
-      "action": "Upgrade Google Agent Mesh to version v0.3.0 or later.",
+      "action": "Upgrade Google Agent Mesh to v0.4.0 (while CVE records cite v0.3.0 as the fix, v0.4.0 adds gateway proxy hardening that strips caller X-Mesh-* and X-Peer-Id headers).",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -8382,6 +8417,17 @@
           "url": "https://github.com/google/agentmesh/security/advisories/GHSA-gwq9-733j-cg85",
           "label": "GitHub Security Advisory GHSA-gwq9-733j-cg85 (Agent Mesh v0.3.0)",
           "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "agentmesh-release-v0-4-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/google/agentmesh/releases/tag/v0.4.0",
+          "label": "Google Agent Mesh v0.4.0 release notes (strips caller X-Mesh-* and X-Peer-Id headers)",
+          "checked_at": "2026-12-24T02:21:29Z",
           "supports": [
             "fixes",
             "action"
@@ -9330,6 +9376,1360 @@
           "checked_at": "2026-12-24T02:00:08Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgejo-actions-159194-159195",
+      "product": "Forgejo (Forgejo Actions)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.9) Forgejo Actions workflow execution flaw (CVE-2026-159194) actively exploited against Codeberg on December 22, 2026, now patched alongside symlink initialization flaw CVE-2026-159195 in Forgejo 17.0.5 and 15.0.15.",
+      "cves": [
+        "CVE-2026-159194",
+        "CVE-2026-159195"
+      ],
+      "affected": "Forgejo versions before 15.0.15 and 16.x / 17.x versions before 17.0.5 (Forgejo Actions).",
+      "fixes": [
+        {
+          "component": "Forgejo 17.x / 16.x",
+          "platform": "all",
+          "branch": "current",
+          "version": "17.0.5",
+          "cves": [
+            "CVE-2026-159194",
+            "CVE-2026-159195"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159194",
+            "mitre-cve-2026-159195",
+            "forgejo-release-17-0-5"
+          ]
+        },
+        {
+          "component": "Forgejo 15.x",
+          "platform": "all",
+          "branch": "current",
+          "version": "15.0.15",
+          "cves": [
+            "CVE-2026-159194",
+            "CVE-2026-159195"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159194",
+            "mitre-cve-2026-159195",
+            "forgejo-release-17-0-5"
+          ]
+        }
+      ],
+      "summary": "Forgejo released security updates 17.0.5 and 15.0.15 fixing CVE-2026-159194 (CVSS 9.9), an actively exploited Forgejo Actions vulnerability that allows execution of an attacker-supplied workflow with pull_request_target and access to repository secrets via an unintended Git reference base branch, as well as CVE-2026-159195 (CVSS 6.3), a temporary-directory symlink flaw during repository initialization. This supersedes the December 22 unpatched mitigation notice.",
+      "action": "Upgrade Forgejo to 17.0.5 or 15.0.15 immediately before re-enabling Forgejo Actions, and rotate repository/organization Actions secrets on instances where Actions was exposed.",
+      "steps": [
+        "Upgrade Forgejo to 17.0.5 (or 15.0.15 on the 15.x branch) and restart the service.",
+        "Review pull_request_target workflow runs and rotate Actions secrets on public or multi-user instances that had Forgejo Actions enabled before patching.",
+        "Re-enable Forgejo Actions only after confirming the patched version is running."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "mitre-cve-2026-159194",
+          "codeberg-statement-2026-12-22"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159194",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159194"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159195",
+          "score": 6.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159195"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159194",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159194",
+          "label": "MITRE CVE-2026-159194 (Forgejo Actions pull_request_target secret exposure, CVSS 9.9)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159195",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159195",
+          "label": "MITRE CVE-2026-159195 (Forgejo repository initialization symlink attack, CVSS 6.3)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "forgejo-release-17-0-5",
+          "kind": "vendor_advisory",
+          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md",
+          "label": "Forgejo 17.0.5 release notes",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "codeberg-statement-2026-12-22",
+          "kind": "vendor_advisory",
+          "url": "https://social.anoxinon.de/@Codeberg/117831508891479730",
+          "label": "Codeberg statement on Forgejo Actions exploitation",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drupal-core-sa-core-2026-017-132165",
+      "product": "Drupal core",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Shadowserver added Drupal core SA-CORE-2026-017 (CVE-2026-132165, Highly critical RCE, CVSS 8.1) to its Known Exploited Vulnerabilities catalog with confirmed exploitation.",
+      "cves": [
+        "CVE-2026-132165"
+      ],
+      "affected": "Drupal core versions before 10.6.22, 11.0.0 before 11.3.22, and 11.4.0 before 11.4.13.",
+      "fixes": [
+        {
+          "component": "Drupal core 10.x",
+          "platform": "all",
+          "branch": "current",
+          "version": "10.6.22",
+          "cves": [
+            "CVE-2026-132165"
+          ],
+          "source_ids": [
+            "drupal-sa-core-2026-017"
+          ]
+        },
+        {
+          "component": "Drupal core 11.3.x",
+          "platform": "all",
+          "branch": "current",
+          "version": "11.3.22",
+          "cves": [
+            "CVE-2026-132165"
+          ],
+          "source_ids": [
+            "drupal-sa-core-2026-017"
+          ]
+        },
+        {
+          "component": "Drupal core 11.4.x",
+          "platform": "all",
+          "branch": "current",
+          "version": "11.4.13",
+          "cves": [
+            "CVE-2026-132165"
+          ],
+          "source_ids": [
+            "drupal-sa-core-2026-017"
+          ]
+        }
+      ],
+      "summary": "Drupal core contains a missing authentication / access control vulnerability (SA-CORE-2026-017, CVE-2026-132165) rated Highly critical for remote code execution. Shadowserver added CVE-2026-132165 to its KEV catalog on December 23, 2026 citing confirmed exploitation.",
+      "action": "Upgrade Drupal core to 10.6.22, 11.3.22, or 11.4.13 (or later) immediately and check internet-facing Drupal sites for unauthorized changes.",
+      "steps": [
+        "Upgrade Drupal core to 10.6.22, 11.3.22, or 11.4.13 or later.",
+        "Review web server and Drupal audit logs for signs of exploitation on exposed instances."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "circl-shadowserver-kev-132165"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-132165",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-132165"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "drupal-sa-core-2026-017",
+          "kind": "vendor_advisory",
+          "url": "https://www.drupal.org/sa-core-2026-017",
+          "label": "Drupal Security Advisory SA-CORE-2026-017 (Highly critical RCE)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-132165",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-132165",
+          "label": "MITRE CVE-2026-132165 (Drupal core missing authentication)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "circl-shadowserver-kev-132165",
+          "kind": "researcher_report",
+          "url": "https://vulnerability.circl.lu/vuln/CVE-2026-132165",
+          "label": "CIRCL Vulnerability-Lookup / Shadowserver KEV entry for CVE-2026-132165",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qlik-sense-41266",
+      "product": "Qlik Sense Enterprise for Windows",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Shadowserver added Qlik Sense Enterprise for Windows path traversal vulnerability CVE-2023-41266 (CVSS 8.2) to its Known Exploited Vulnerabilities catalog with confirmed exploitation.",
+      "cves": [
+        "CVE-2023-41266"
+      ],
+      "affected": "Qlik Sense Enterprise for Windows May 2023 Patch 3 and earlier, February 2023 Patch 7 and earlier, November 2022 Patch 10 and earlier, and August 2022 Patch 12 and earlier.",
+      "fixes": [
+        {
+          "component": "Qlik Sense Enterprise for Windows",
+          "platform": "all",
+          "branch": "current",
+          "version": "August 2023 / May 2023 Patch 4 or later",
+          "cves": [
+            "CVE-2023-41266"
+          ],
+          "source_ids": [
+            "qlik-advisory-41266"
+          ]
+        }
+      ],
+      "summary": "Qlik Sense Enterprise for Windows contains a path traversal vulnerability (CVE-2023-41266, CVSS 8.2) allowing anonymous sessions to access restricted endpoints. Shadowserver added CVE-2023-41266 to its KEV catalog on December 23, 2026 citing confirmed exploitation.",
+      "action": "Confirm Qlik Sense Enterprise for Windows is running a patched release (August 2023, May 2023 Patch 4, or newer) and restrict public exposure.",
+      "steps": [
+        "Verify Qlik Sense Enterprise for Windows is updated past May 2023 Patch 4 (or a supported current release).",
+        "Inspect logs on internet-facing Qlik Sense servers for suspicious anonymous requests."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "circl-shadowserver-kev-41266"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2023-41266",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2023-41266"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "qlik-advisory-41266",
+          "kind": "vendor_advisory",
+          "url": "https://community.qlik.com/t5/Official-Support-Articles/Critical-Security-fixes-for-Qlik-Sense-Enterprise-for-Windows/ta-p/2110801",
+          "label": "Qlik Official Support Article: Critical Security fixes for Qlik Sense Enterprise for Windows",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2023-41266",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2023-41266",
+          "label": "MITRE CVE-2023-41266 (Qlik Sense path traversal)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "circl-shadowserver-kev-41266",
+          "kind": "researcher_report",
+          "url": "https://vulnerability.circl.lu/vuln/CVE-2023-41266",
+          "label": "CIRCL Vulnerability-Lookup / Shadowserver KEV entry for CVE-2023-41266",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-webui-terminal-proxy-154786",
+      "product": "Open WebUI",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.6) path traversal in Open WebUI Browser tab terminal preview proxy allowing previewed pages to reach the terminal server API; fixed in v0.13.5.",
+      "cves": [
+        "CVE-2026-154786"
+      ],
+      "affected": "Open WebUI versions >= 0.13.0 and < 0.13.5.",
+      "fixes": [
+        {
+          "component": "Open WebUI",
+          "platform": "all",
+          "branch": "current",
+          "version": "0.13.5",
+          "cves": [
+            "CVE-2026-154786"
+          ],
+          "source_ids": [
+            "ghsa-p369-m483-pcw7",
+            "mitre-cve-2026-154786"
+          ]
+        }
+      ],
+      "summary": "In Open WebUI 0.13.0 before 0.13.5, the Browser tab's terminal preview proxy normalizes the page path only after adding the preview-session prefix, allowing parent path segments from a previewed page to reach the terminal server API (GHSA-p369-m483-pcw7, CVSS 9.6).",
+      "action": "Upgrade Open WebUI to v0.13.5 or later.",
+      "steps": [
+        "Update Open WebUI to release v0.13.5 or later and restart the deployment."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-p369-m483-pcw7"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154786",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-154786"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-p369-m483-pcw7",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7",
+          "label": "Open WebUI GitHub Security Advisory GHSA-p369-m483-pcw7",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-154786",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154786",
+          "label": "MITRE CVE-2026-154786 (Open WebUI terminal preview proxy path traversal, CVSS 9.6)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facilemanager-ssh-key-159152",
+      "product": "facileManager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 10.0) missing authentication in facileManager admin-servers.php allowing unauthenticated retrieval of stored SSH private keys; fixed in v6.0.11.",
+      "cves": [
+        "CVE-2026-159152"
+      ],
+      "affected": "facileManager versions before 6.0.11.",
+      "fixes": [
+        {
+          "component": "facileManager",
+          "platform": "all",
+          "branch": "current",
+          "version": "6.0.11",
+          "cves": [
+            "CVE-2026-159152"
+          ],
+          "source_ids": [
+            "ghsa-5v84-fh5m-7446",
+            "mitre-cve-2026-159152"
+          ]
+        }
+      ],
+      "summary": "facileManager before 6.0.11 lacks authentication in the client-installer branch of admin-servers.php, allowing unauthenticated remote attackers to retrieve stored SSH options including private keys (GHSA-5v84-fh5m-7446, CVSS 10.0).",
+      "action": "Upgrade facileManager to v6.0.11 immediately and rotate any SSH keys managed or stored by facileManager.",
+      "steps": [
+        "Upgrade facileManager to v6.0.11-complete or later.",
+        "Rotate all SSH keys stored in facileManager if the web interface was reachable by untrusted networks."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159152"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159152",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159152"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-5v84-fh5m-7446",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446",
+          "label": "facileManager Security Advisory GHSA-5v84-fh5m-7446",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159152",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159152",
+          "label": "MITRE CVE-2026-159152 (facileManager missing authentication, CVSS 10.0)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esm-sh-path-traversal-102883",
+      "product": "esm.sh",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.2) path traversal in esm.sh JSON-module resolver allowing a malicious npm package to read host files outside the package directory; fixed in v138.",
+      "cves": [
+        "CVE-2026-102883"
+      ],
+      "affected": "esm.sh versions 137_4 and earlier (< 138).",
+      "fixes": [
+        {
+          "component": "esm.sh",
+          "platform": "all",
+          "branch": "current",
+          "version": "138",
+          "cves": [
+            "CVE-2026-102883"
+          ],
+          "source_ids": [
+            "ghsa-qcj6-wfc2-w359",
+            "mitre-cve-2026-102883"
+          ]
+        }
+      ],
+      "summary": "In esm.sh versions 137_4 and earlier, the JSON-module resolver can follow an unchecked package entry path when building a malicious npm package, reading files outside the package directory and exposing host configuration or secrets (GHSA-qcj6-wfc2-w359, CVSS 9.2).",
+      "action": "Upgrade self-hosted esm.sh servers to v138 or later.",
+      "steps": [
+        "Upgrade esm.sh to release v138 or later and rebuild/restart the server."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-102883"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-102883",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-102883"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-qcj6-wfc2-w359",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-qcj6-wfc2-w359",
+          "label": "esm.sh Security Advisory GHSA-qcj6-wfc2-w359",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-102883",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-102883",
+          "label": "MITRE CVE-2026-102883 (esm.sh JSON-module resolver path traversal, CVSS 9.2)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libopenapi-validator-auth-bypass-159159-159160",
+      "product": "pb33f libopenapi-validator",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two critical (CVSS 9.3 v4.0 / 9.1 v3.1) authentication bypasses in libopenapi-validator path matching and base-path prefix stripping; fixed in v0.16.3.",
+      "cves": [
+        "CVE-2026-159159",
+        "CVE-2026-159160"
+      ],
+      "affected": "pb33f libopenapi-validator versions before 0.16.3.",
+      "fixes": [
+        {
+          "component": "pb33f libopenapi-validator",
+          "platform": "all",
+          "branch": "current",
+          "version": "0.16.3",
+          "cves": [
+            "CVE-2026-159159",
+            "CVE-2026-159160"
+          ],
+          "source_ids": [
+            "ghsa-jqw8-43g9-626f",
+            "mitre-cve-2026-159159",
+            "mitre-cve-2026-159160"
+          ]
+        }
+      ],
+      "summary": "pb33f libopenapi-validator before 0.16.3 has two authentication bypass flaws in request path matching: CVE-2026-159159 compares escaped path segments without percent-decoding in radix tree lookup, and CVE-2026-159160 performs segment-unaware server base-path prefix stripping, allowing unauthenticated requests to evade OpenAPI security requirements (GHSA-jqw8-43g9-626f).",
+      "action": "Upgrade libopenapi-validator to v0.16.3 or later and rebuild Go services relying on it for request validation.",
+      "steps": [
+        "Update github.com/pb33f/libopenapi-validator to v0.16.3 or later and redeploy affected API gateways/services."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159159"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159159",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159159"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159160",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159160"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-jqw8-43g9-626f",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pb33f/libopenapi-validator/security/advisories/GHSA-jqw8-43g9-626f",
+          "label": "libopenapi-validator Security Advisory GHSA-jqw8-43g9-626f",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159159",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159159",
+          "label": "MITRE CVE-2026-159159 (libopenapi-validator percent-encoding auth bypass)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159160",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159160",
+          "label": "MITRE CVE-2026-159160 (libopenapi-validator base-path prefix stripping auth bypass)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webmin-uid-privesc-159154",
+      "product": "Webmin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.6 v4.0) privilege escalation to root in Webmin useradmin/save_user.cgi via UID range bypass; fixed in Webmin 2.680.",
+      "cves": [
+        "CVE-2026-159154"
+      ],
+      "affected": "Webmin versions before 2.680.",
+      "fixes": [
+        {
+          "component": "Webmin",
+          "platform": "all",
+          "branch": "current",
+          "version": "2.680",
+          "cves": [
+            "CVE-2026-159154"
+          ],
+          "source_ids": [
+            "webmin-release-2-680",
+            "mitre-cve-2026-159154"
+          ]
+        }
+      ],
+      "summary": "Webmin before 2.680 contains an incorrect authorization flaw in useradmin/save_user.cgi allowing delegated Webmin users restricted to an allowed UID range to assign UID 0 to an edited account and escalate privileges to root.",
+      "action": "Upgrade Webmin to 2.680 or later.",
+      "steps": [
+        "Upgrade Webmin to version 2.680 or later and restart Webmin.",
+        "Audit /etc/passwd for unexpected UID 0 accounts if delegated useradmin access was enabled."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159154"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159154",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159154"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "webmin-release-2-680",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/webmin/webmin/releases/tag/2.680",
+          "label": "Webmin 2.680 release",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159154",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159154",
+          "label": "MITRE CVE-2026-159154 (Webmin useradmin UID 0 privilege escalation)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heimdall-roles-authz-bypass-159182",
+      "product": "Heimdall",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.8) missing authorization in Heimdall roles mode allowing non-admin users to access admin routes; fixed in v2.8.8.",
+      "cves": [
+        "CVE-2026-159182"
+      ],
+      "affected": "Heimdall versions 2.7.0 before 2.8.8.",
+      "fixes": [
+        {
+          "component": "Heimdall",
+          "platform": "all",
+          "branch": "current",
+          "version": "2.8.8",
+          "cves": [
+            "CVE-2026-159182"
+          ],
+          "source_ids": [
+            "heimdall-release-2-8-8",
+            "mitre-cve-2026-159182"
+          ]
+        }
+      ],
+      "summary": "Heimdall 2.7.0 before 2.8.8 has a missing authorization check in roles mode in routes/web.php, allowing non-admin users to directly access administrative routes (item, tag, user, and settings management).",
+      "action": "Upgrade Heimdall to v2.8.8 or later.",
+      "steps": [
+        "Upgrade Heimdall to release v2.8.8 or later."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159182"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159182",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159182"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "heimdall-release-2-8-8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/linuxserver/Heimdall/releases/tag/v2.8.8",
+          "label": "Heimdall v2.8.8 release",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159182",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159182",
+          "label": "MITRE CVE-2026-159182 (Heimdall roles mode missing authorization)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filegator-auth-bypass-159141",
+      "product": "FileGator",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.7) authentication bypass in FileGator SQL user lookup cache on case-sensitive databases; fixed in v8.1.3.",
+      "cves": [
+        "CVE-2026-159141"
+      ],
+      "affected": "FileGator versions 8.0.0-rc1 before 8.1.3.",
+      "fixes": [
+        {
+          "component": "FileGator",
+          "platform": "all",
+          "branch": "current",
+          "version": "8.1.3",
+          "cves": [
+            "CVE-2026-159141"
+          ],
+          "source_ids": [
+            "ghsa-xjx4-99g9-phcf",
+            "mitre-cve-2026-159141"
+          ]
+        }
+      ],
+      "summary": "FileGator 8.0.0-rc1 before 8.1.3 caches SQL user lookups under lowercased usernames in Provider.fetch() without verifying the requested username, enabling authentication bypass on case-sensitive databases (GHSA-xjx4-99g9-phcf).",
+      "action": "Upgrade FileGator to v8.1.3 or later.",
+      "steps": [
+        "Upgrade FileGator to v8.1.3 or later."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159141"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159141",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159141"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-xjx4-99g9-phcf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/filegator/filegator/security/advisories/GHSA-xjx4-99g9-phcf",
+          "label": "FileGator Security Advisory GHSA-xjx4-99g9-phcf",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159141",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159141",
+          "label": "MITRE CVE-2026-159141 (FileGator SQL user cache auth bypass)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filestash-onlyoffice-ssrf-159184",
+      "product": "Filestash",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.3) SSRF in Filestash OnlyOffice callback handler (/onlyoffice/event); fixed in commit efb6752.",
+      "cves": [
+        "CVE-2026-159184"
+      ],
+      "affected": "Filestash versions before commit efb675213c74d250f2f444b7b57e548ca6ca7f24.",
+      "fixes": [
+        {
+          "component": "Filestash",
+          "platform": "all",
+          "branch": "current",
+          "version": "commit efb675213c74d250f2f444b7b57e548ca6ca7f24 or later",
+          "cves": [
+            "CVE-2026-159184"
+          ],
+          "source_ids": [
+            "filestash-commit-efb6752",
+            "mitre-cve-2026-159184"
+          ]
+        }
+      ],
+      "summary": "Filestash before commit efb6752 contains an SSRF vulnerability in OnlyOfficeEventHandler() that allows attackers holding a document key to send a status 6 callback to the unauthenticated /onlyoffice/event route and force the server to fetch arbitrary URLs.",
+      "action": "Update Filestash to a build including commit efb6752 or later and restrict outbound requests from the Filestash host.",
+      "steps": [
+        "Pull and deploy a Filestash build containing commit efb675213c74d250f2f444b7b57e548ca6ca7f24 or later."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159184"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159184",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159184"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "filestash-commit-efb6752",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mickael-kerjean/filestash/commit/efb675213c74d250f2f444b7b57e548ca6ca7f24",
+          "label": "Filestash fix commit efb6752",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159184",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159184",
+          "label": "MITRE CVE-2026-159184 (Filestash OnlyOffice SSRF)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platypush-path-traversal-159153",
+      "product": "Platypush",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated path traversal in Platypush GET /resources/<path>; fixed in v1.4.2.",
+      "cves": [
+        "CVE-2026-159153"
+      ],
+      "affected": "Platypush versions before 1.4.2.",
+      "fixes": [
+        {
+          "component": "Platypush",
+          "platform": "all",
+          "branch": "current",
+          "version": "1.4.2",
+          "cves": [
+            "CVE-2026-159153"
+          ],
+          "source_ids": [
+            "ghsa-8722-g7jc-8v8r",
+            "mitre-cve-2026-159153"
+          ]
+        }
+      ],
+      "summary": "Platypush before 1.4.2 has a path traversal vulnerability in the unauthenticated GET /resources/<path> route when resource sharing is enabled, bypassing an unnormalized startswith() check to read arbitrary files (GHSA-8722-g7jc-8v8r).",
+      "action": "Upgrade Platypush to v1.4.2 or later.",
+      "steps": [
+        "Upgrade Platypush to v1.4.2 or later and restart the service."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159153"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159153",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159153"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-8722-g7jc-8v8r",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/blacklight/platypush/security/advisories/GHSA-8722-g7jc-8v8r",
+          "label": "Platypush Security Advisory GHSA-8722-g7jc-8v8r",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159153",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159153",
+          "label": "MITRE CVE-2026-159153 (Platypush /resources path traversal)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dagu-cmdi-159139",
+      "product": "Dagu",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.8) OS command injection in Dagu DAG parameter expansion allowing operator-role users to execute arbitrary commands; fixed in v2.29.1.",
+      "cves": [
+        "CVE-2026-159139"
+      ],
+      "affected": "Dagu versions before 2.29.0.",
+      "fixes": [
+        {
+          "component": "Dagu",
+          "platform": "all",
+          "branch": "current",
+          "version": "2.29.1",
+          "cves": [
+            "CVE-2026-159139"
+          ],
+          "source_ids": [
+            "dagu-release-2-29-1",
+            "mitre-cve-2026-159139"
+          ]
+        }
+      ],
+      "summary": "Dagu before 2.29.0 contains an OS command injection vulnerability in internal/cmn/value/pipeline.go that lets operator-role attackers execute arbitrary commands via command substitutions in expanded DAG parameter values.",
+      "action": "Upgrade Dagu to v2.29.1 or later.",
+      "steps": [
+        "Upgrade Dagu to release v2.29.1 or later."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159139"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159139",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159139"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dagu-release-2-29-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/dagucloud/dagu/releases/tag/v2.29.1",
+          "label": "Dagu v2.29.1 release",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159139",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159139",
+          "label": "MITRE CVE-2026-159139 (Dagu OS command injection)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netmaker-authz-bypass-159155",
+      "product": "Netmaker",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.3) cross-network authorization bypass in Netmaker via NET_ID header injection from query parameter; fixed in v1.8.0.",
+      "cves": [
+        "CVE-2026-159155"
+      ],
+      "affected": "Netmaker versions 0.26.0 before 1.8.0.",
+      "fixes": [
+        {
+          "component": "Netmaker",
+          "platform": "all",
+          "branch": "current",
+          "version": "1.8.0",
+          "cves": [
+            "CVE-2026-159155"
+          ],
+          "source_ids": [
+            "ghsa-3h2p-fgcr-w8wq",
+            "mitre-cve-2026-159155"
+          ]
+        }
+      ],
+      "summary": "Netmaker 0.26.0 before 1.8.0 contains an authorization bypass vulnerability allowing authenticated users to access hosts in other networks by supplying a network query parameter that is copied into the NET_ID header (GHSA-3h2p-fgcr-w8wq).",
+      "action": "Upgrade Netmaker to v1.8.0 or later.",
+      "steps": [
+        "Upgrade Netmaker server to v1.8.0 or later."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159155"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159155",
+          "score": 7.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159155"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-3h2p-fgcr-w8wq",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/gravitl/netmaker/security/advisories/GHSA-3h2p-fgcr-w8wq",
+          "label": "Netmaker Security Advisory GHSA-3h2p-fgcr-w8wq",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159155",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159155",
+          "label": "MITRE CVE-2026-159155 (Netmaker cross-network authorization bypass)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-content-share-path-traversal-159174",
+      "product": "Tanq16 local-content-share",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated path traversal in local-content-share /raw/, /download/, /delete/, /edit/, and /rename/ handlers through v37; fix submitted in PR #57.",
+      "cves": [
+        "CVE-2026-159174"
+      ],
+      "affected": "Tanq16 local-content-share through v37.",
+      "fixes": [],
+      "summary": "Tanq16 local-content-share through v37 has an unauthenticated path traversal vulnerability across /raw/, /download/, /delete/, /edit/, and /rename/ handlers in main.go, allowing remote attackers to read, modify, or delete arbitrary files via encoded traversal sequences.",
+      "action": "Restrict network access to local-content-share immediately and apply the fix from PR #57 or upgrade once a release after v37 is published.",
+      "steps": [
+        "Do not expose local-content-share to untrusted networks.",
+        "Apply PR #57 or upgrade to a release newer than v37 when published."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159174"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159174",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159174"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159174",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159174",
+          "label": "MITRE CVE-2026-159174 (local-content-share path traversal, CVSS 9.8)",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "lcs-pr-57",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Tanq16/local-content-share/pull/57",
+          "label": "Tanq16/local-content-share PR #57",
+          "checked_at": "2026-12-24T02:21:29Z",
+          "supports": [
+            "action"
           ]
         }
       ]
