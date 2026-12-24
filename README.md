@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-24.md) · [Structured data](data/2026-12-24.json)
 
-Coverage: 24 December 2026. Updated: 24 Dec 2026 · 12:30 AM PST.
+Coverage: 24 December 2026. Updated: 24 Dec 2026 · 2:29 AM PST.
 
 ### Early signals: not yet verified
 
@@ -23,13 +23,21 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 12:30 AM PST.
 
 - **[VMware Workstation, Fusion, and Remote Console](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-vmware-workstation-fusion-vmrc-149568) — Act soon / Update:** Update VMware Workstation and VMware Fusion to 26H2 and VMware Remote Console to 13.1.2.
 - **[Adobe Photoshop Desktop](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-adobe-photoshop-apsb26-200-140227-140228) — Act soon / Update:** Update Adobe Photoshop via the Creative Cloud desktop app (or Admin Console) to version 28.1 (Photoshop 2027) or 27.11.2 (Photoshop 2026).
+- **[FUJIFILM Business Innovation Korea Simple Scanner Utility](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-fujifilm-simple-scanner-utility-154842) — Act soon / Update:** Update Simple Scanner Utility to v1.0.3.2 per the FUJIFILM Business Innovation Korea support notice.
+- **[Tenda AC8](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-tenda-ac8-setwizard-bof-158540) — Act soon / Mitigate:** Disable WAN/remote management immediately, restrict router administration to trusted local networks, and plan replacement if Tenda does not issue patched firmware.
 
 ### For app and server owners
 
 - **[Osmocom libosmo-sigtran](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-osmocom-libosmo-sigtran-159231) — Act soon / Update:** Upgrade Osmocom libosmo-sigtran to version 2.3.0 or later and restart dependent SS7/SIGTRAN services.
 - **[Ninja Forms (WordPress Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-wordpress-ninja-forms-154833-154834) — Act soon / Update:** Update the Ninja Forms WordPress plugin to version 3.15.7 or later.
+- **[Lookyloo PlaywrightCapture](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-lookyloo-playwrightcapture-lfi-159278) — Act soon / Update:** Upgrade PlaywrightCapture to 1.43.12 or later in all Lookyloo deployments; disable anonymous or untrusted page captures until updated.
+- **[LacusCore and Lookyloo (lookyloo-models)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-lacuscore-lookyloo-ssrf-159263-159262) — Act soon / Update:** Upgrade LacusCore to 1.28.10, lookyloo-models to 0.5.6, and update Lacus and Lookyloo to include the corresponding fixes; audit capture logs for requests to internal or metadata IPs.
+- **[LemonLDAP::NG::Portal](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-lemonldap-ng-portal-password-change-156972) — Act soon / Update:** Upgrade LemonLDAP::NG to 2.24.0, 2.21.7, or 2.16.11, and ensure portalRequireOldPassword is enabled if you cannot patch immediately.
+- **[rsyslog](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-rsyslog-five-ghsas-8-2612-23) — Act soon / Update:** Update rsyslog to 8.2612.23 or apply your Linux distribution's backported security packages, especially on centralized log collectors accepting remote TCP/TLS syslog traffic.
+- **[Tenda AC8](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-tenda-ac8-setwizard-bof-158540) — Act soon / Mitigate:** Disable WAN/remote management immediately, restrict router administration to trusted local networks, and plan replacement if Tenda does not issue patched firmware.
 - **[Quarkus MCP Server (quarkus-mcp-server-core)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-quarkus-mcp-server-response-forgery-157949) — Monitor / Mitigate:** Monitor Red Hat and Quarkus MCP Server releases for a patch to CVE-2026-157949, and restrict MCP server access to trusted clients.
 - **[BusyBox (wget)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-busybox-wget-redirect-creds-157325) — Monitor / Mitigate:** Avoid passing credentials inside URLs to BusyBox wget when fetching untrusted or redirectable endpoints, and monitor upstream BusyBox for a fix.
+- **[GDPR extension for Joomla (storejextensions.org)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-joomla-gdpr-extension-session-id-154966) — Monitor / Update:** Update the storejextensions.org GDPR extension for Joomla to 2.31.5, even if you previously installed 2.31.2, and purge page caches.
 
 <!-- END GENERATED EDITION -->
 

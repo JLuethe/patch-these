@@ -4,8 +4,22 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-24T08:30:03Z",
-  "corrections": [],
+  "updated_at": "2026-12-24T10:29:19Z",
+  "corrections": [
+    {
+      "at": "2026-12-24T10:29:19Z",
+      "summary": "2 AM social scan: added 7 verified items (Lookyloo PlaywrightCapture CVE-2026-159278, LacusCore/Lookyloo SSRF CVE-2026-159263/159262, LemonLDAP::NG::Portal CVE-2026-156972, rsyslog 5 GHSAs in 8.2612.23, FUJIFILM Simple Scanner Utility CVE-2026-154842, Tenda AC8 CVE-2026-158540, and Joomla GDPR extension CVE-2026-154966).",
+      "item_ids": [
+        "lookyloo-playwrightcapture-lfi-159278",
+        "lacuscore-lookyloo-ssrf-159263-159262",
+        "lemonldap-ng-portal-password-change-156972",
+        "rsyslog-five-ghsas-8-2612-23",
+        "fujifilm-simple-scanner-utility-154842",
+        "tenda-ac8-setwizard-bof-158540",
+        "joomla-gdpr-extension-session-id-154966"
+      ]
+    }
+  ],
   "featured_item_ids": [
     "vmware-workstation-fusion-vmrc-149568",
     "adobe-photoshop-apsb26-200-140227-140228",
@@ -495,6 +509,607 @@
             "affected",
             "cvss",
             "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lookyloo-playwrightcapture-lfi-159278",
+      "product": "Lookyloo PlaywrightCapture",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.2) local file read and internal network access bypass in PlaywrightCapture via popup windows opened by captured pages; fixed in 1.43.12.",
+      "cves": [
+        "CVE-2026-159278"
+      ],
+      "affected": "Lookyloo PlaywrightCapture versions prior to 1.43.12 (used by Lookyloo).",
+      "fixes": [
+        {
+          "component": "PlaywrightCapture",
+          "version": "1.43.12",
+          "platform": "Python",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-159278"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159278",
+            "gh-playwrightcapture-fix"
+          ]
+        }
+      ],
+      "summary": "PlaywrightCapture prior to 1.43.12 registered Playwright route handlers blocking file:// URLs and local network resources on individual pages rather than on the browser context (CVE-2026-159278, CVSS 9.2). A captured page that spawns a popup window can bypass those filters to read local files and reach internal network resources.",
+      "action": "Upgrade PlaywrightCapture to 1.43.12 or later in all Lookyloo deployments; disable anonymous or untrusted page captures until updated.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159278"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159278",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159278"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159278",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159278",
+          "label": "MITRE CVE-2026-159278 (Lookyloo PlaywrightCapture)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "gh-playwrightcapture-fix",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Lookyloo/PlaywrightCapture/commit/828c87b8367f84bb515d6c5615dca79be4313e10",
+          "label": "Lookyloo/PlaywrightCapture fix commit 828c87b",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lacuscore-lookyloo-ssrf-159263-159262",
+      "product": "LacusCore and Lookyloo (lookyloo-models)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.2) and High (CVSS 8.7) SSRF vulnerabilities bypass LacusCore and Lookyloo private-IP capture restrictions via user-supplied proxy settings; fixes are available.",
+      "cves": [
+        "CVE-2026-159263",
+        "CVE-2026-159262"
+      ],
+      "affected": "LacusCore prior to 1.28.10 (used by Lacus and Lookyloo); lookyloo-models prior to 0.5.6 (as well as 1.28.4 and 1.28.8).",
+      "fixes": [
+        {
+          "component": "LacusCore",
+          "version": "1.28.10",
+          "platform": "Python",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-159263"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159263",
+            "gh-lacuscore-fix"
+          ]
+        },
+        {
+          "component": "lookyloo-models",
+          "version": "0.5.6",
+          "platform": "Python",
+          "branch": "0.x",
+          "cves": [
+            "CVE-2026-159262"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159262",
+            "gh-lookyloo-models-fix"
+          ]
+        }
+      ],
+      "summary": "Two SSRF flaws bypass the default only_global_lookups private-IP restriction in LacusCore and Lookyloo. CVE-2026-159263 (CVSS 9.2) skips the private-IP guard when a user-supplied proxy is provided in LacusCore prior to 1.28.10, and CVE-2026-159262 (CVSS 8.7) passes a user-supplied ProxySettings.bypass host list to Playwright's browser context in lookyloo-models prior to 0.5.6.",
+      "action": "Upgrade LacusCore to 1.28.10, lookyloo-models to 0.5.6, and update Lacus and Lookyloo to include the corresponding fixes; audit capture logs for requests to internal or metadata IPs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159263",
+          "mitre-cve-2026-159262"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159263",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159263"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159262",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159262"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159263",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159263",
+          "label": "MITRE CVE-2026-159263 (LacusCore SSRF)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159262",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159262",
+          "label": "MITRE CVE-2026-159262 (lookyloo-models ProxySettings bypass SSRF)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "gh-lacuscore-fix",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ail-project/LacusCore/commit/ef30ddfd18c3a5a16649a32752eac4326813bbc2",
+          "label": "ail-project/LacusCore fix commit ef30ddf",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "gh-lookyloo-models-fix",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Lookyloo/lookyloo-models/commit/4b8e3a321492cbab10bf6d064310413ff430fefe",
+          "label": "Lookyloo/lookyloo-models fix commit 4b8e3a3",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lemonldap-ng-portal-password-change-156972",
+      "product": "LemonLDAP::NG::Portal",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated LDAP and Active Directory password changes via the LemonLDAP::NG login form when portalRequireOldPassword is disabled; patches released in 2.24.0, 2.21.7, and 2.16.11.",
+      "cves": [
+        "CVE-2026-156972"
+      ],
+      "affected": "LemonLDAP::NG::Portal 2.0.2 to < 2.16.11, 2.17.0 to < 2.21.7, and 2.22.0 to < 2.24.0 when portalRequireOldPassword is disabled.",
+      "fixes": [
+        {
+          "component": "LemonLDAP::NG",
+          "version": "2.24.0",
+          "platform": "Linux/Perl",
+          "branch": "2.22+",
+          "cves": [
+            "CVE-2026-156972"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-156972",
+            "ow2-lemonldap-2-24-0"
+          ]
+        },
+        {
+          "component": "LemonLDAP::NG",
+          "version": "2.21.7",
+          "platform": "Linux/Perl",
+          "branch": "2.17–2.21",
+          "cves": [
+            "CVE-2026-156972"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-156972"
+          ]
+        },
+        {
+          "component": "LemonLDAP::NG",
+          "version": "2.16.11",
+          "platform": "Linux/Perl",
+          "branch": "2.0–2.16",
+          "cves": [
+            "CVE-2026-156972"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-156972"
+          ]
+        }
+      ],
+      "summary": "LemonLDAP::NG::Portal allows unauthenticated attackers to change LDAP and Active Directory passwords via the login form's expired-password renewal flow when portalRequireOldPassword is disabled (CVE-2026-156972, published Dec 23, 2026).",
+      "action": "Upgrade LemonLDAP::NG to 2.24.0, 2.21.7, or 2.16.11, and ensure portalRequireOldPassword is enabled if you cannot patch immediately.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-156972"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-156972",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156972",
+          "label": "MITRE CVE-2026-156972 (LemonLDAP::NG::Portal)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "ow2-lemonldap-2-24-0",
+          "kind": "vendor_advisory",
+          "url": "https://gitlab.ow2.org/lemonldap-ng/lemonldap-ng/-/releases/v2.24.0",
+          "label": "OW2 GitLab: LemonLDAP::NG v2.24.0 release",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rsyslog-five-ghsas-8-2612-23",
+      "product": "rsyslog",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Five medium-severity rsyslog advisories published Dec 23, 2026 include TLS OpenSSL wildcard peer-matching bypass, imptcp $AllowedSender allowlist bypass, and remote TCP DoS stopping message reception for all senders.",
+      "cves": [],
+      "affected": "rsyslog prior to 8.2612.23 (and <= 8.2612.21 for GHSA-cgw2-vc9c-p4g9 TLS OpenSSL wildcard peer matching).",
+      "fixes": [
+        {
+          "component": "rsyslog",
+          "version": "8.2612.23",
+          "platform": "Linux",
+          "branch": "8.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-rsyslog-tls",
+            "ghsa-rsyslog-imptcp",
+            "ghsa-rsyslog-tcp-dos"
+          ]
+        }
+      ],
+      "summary": "On December 23, 2026, rsyslog published five medium-severity GitHub Security Advisories (no CVEs assigned yet): TLS OpenSSL driver wildcard permitted peers matching other certificate subject fields (GHSA-cgw2-vc9c-p4g9, fixed in 8.2612.22), imptcp ignoring $AllowedSender TCP allowlists (GHSA-w4vm-9m2m-m27j), malformed TCP octet counts stopping message reception for all senders (GHSA-35qq-c6rv-vjmp), overlong timestamp fractional seconds injecting raw characters or stopping rsyslog with ommongodb (GHSA-mmhq-m3r7-g5fm), and a RainerScript ruleset crash (GHSA-4r6j-94jf-j2j3), all fixed by 8.2612.23.",
+      "action": "Update rsyslog to 8.2612.23 or apply your Linux distribution's backported security packages, especially on centralized log collectors accepting remote TCP/TLS syslog traffic.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-rsyslog-tls",
+          "ghsa-rsyslog-imptcp",
+          "ghsa-rsyslog-tcp-dos"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-rsyslog-tls",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-cgw2-vc9c-p4g9",
+          "label": "rsyslog GHSA-cgw2-vc9c-p4g9 (TLS OpenSSL wildcard permitted peers)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-rsyslog-imptcp",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-w4vm-9m2m-m27j",
+          "label": "rsyslog GHSA-w4vm-9m2m-m27j (imptcp $AllowedSender ignored)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-rsyslog-tcp-dos",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-35qq-c6rv-vjmp",
+          "label": "rsyslog GHSA-35qq-c6rv-vjmp (TCP malformed octet count DoS)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-simple-scanner-utility-154842",
+      "product": "FUJIFILM Business Innovation Korea Simple Scanner Utility",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.3) path traversal in Simple Scanner Utility v1.0.3.1 and earlier allows arbitrary file writes; fixed in v1.0.3.2.",
+      "cves": [
+        "CVE-2026-154842"
+      ],
+      "affected": "FUJIFILM Business Innovation Korea Simple Scanner Utility v1.0.3.1 and earlier.",
+      "fixes": [
+        {
+          "component": "Simple Scanner Utility",
+          "version": "1.0.3.2",
+          "platform": "Windows",
+          "branch": "1.0",
+          "cves": [
+            "CVE-2026-154842"
+          ],
+          "source_ids": [
+            "fujifilm-simple-scanner-notice"
+          ]
+        }
+      ],
+      "summary": "FUJIFILM Business Innovation Korea Simple Scanner Utility v1.0.3.1 and earlier contains a path traversal vulnerability (CVE-2026-154842, CVSS 4.0 8.3) that allows an attacker to write arbitrary data to folders accessible to the executing user.",
+      "action": "Update Simple Scanner Utility to v1.0.3.2 per the FUJIFILM Business Innovation Korea support notice.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-154842"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154842",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-154842"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-154842",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154842",
+          "label": "MITRE CVE-2026-154842 (Simple Scanner Utility)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "fujifilm-simple-scanner-notice",
+          "kind": "vendor_advisory",
+          "url": "https://www.fujifilm.com/fbkr/ko/news/important-news/support-notice/2026/12/simple-scanner-utility-vulnerability",
+          "label": "FUJIFILM Business Innovation Korea: Simple Scanner Utility vulnerability notice",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-ac8-setwizard-bof-158540",
+      "product": "Tenda AC8",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Critical (CVSS 10.0) stack-based buffer overflow in Tenda AC8 /goform/setWizard with a public exploit disclosed and no vendor patch available.",
+      "cves": [
+        "CVE-2026-158540"
+      ],
+      "affected": "Tenda AC8 firmware 02.03.01.90_multi.",
+      "fixes": [],
+      "summary": "CVE-2026-158540 (CVSS 10.0, published Dec 23, 2026) tracks a stack-based buffer overflow in the /goform/setWizard endpoint of Tenda AC8 firmware 02.03.01.90_multi via the wifiSSID and wifiPwd parameters. Remote exploitation is possible, a public exploit has been disclosed, and no vendor fix is listed.",
+      "action": "Disable WAN/remote management immediately, restrict router administration to trusted local networks, and plan replacement if Tenda does not issue patched firmware.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158540"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158540",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158540"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158540",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158540",
+          "label": "MITRE CVE-2026-158540 (Tenda AC8 setWizard stack-based overflow)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joomla-gdpr-extension-session-id-154966",
+      "product": "GDPR extension for Joomla (storejextensions.org)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Medium-severity (CVSS 6.3) session ID disclosure in page source; initial 2.31.2 fix was incomplete on default settings, requiring an update to 2.31.5.",
+      "cves": [
+        "CVE-2026-154966"
+      ],
+      "affected": "storejextensions.org GDPR extension for Joomla 1.0.0 through 2.31.4 (2.31.2 remained affected under default settings).",
+      "fixes": [
+        {
+          "component": "GDPR extension for Joomla",
+          "version": "2.31.5",
+          "platform": "Joomla",
+          "branch": "2.31",
+          "cves": [
+            "CVE-2026-154966"
+          ],
+          "source_ids": [
+            "mysites-gdpr-2-31-5"
+          ]
+        }
+      ],
+      "summary": "The System - GDPR plugin for Joomla printed visitors' HttpOnly-protected session IDs into an inline script in page source, exposing them to scripts and cached pages (CVE-2026-154966, CVSS 6.3). Because version 2.31.2 still printed the session ID on default settings, sites must update to 2.31.5.",
+      "action": "Update the storejextensions.org GDPR extension for Joomla to 2.31.5, even if you previously installed 2.31.2, and purge page caches.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-154966"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154966",
+          "score": 6.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-154966"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-154966",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154966",
+          "label": "MITRE CVE-2026-154966 (GDPR extension for Joomla)",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mysites-gdpr-2-31-5",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/gdpr-joomla-extension-2-31-2-session-id/",
+          "label": "mySites.guru: CVE-2026-154966 — Update GDPR for Joomla to 2.31.5",
+          "checked_at": "2026-12-24T10:29:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
             "priority_reason",
             "action"
           ]
