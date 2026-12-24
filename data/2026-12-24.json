@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-24T10:29:19Z",
+  "updated_at": "2026-12-24T12:22:34Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -18,12 +18,24 @@
         "tenda-ac8-setwizard-bof-158540",
         "joomla-gdpr-extension-session-id-154966"
       ]
+    },
+    {
+      "at": "2026-12-24T12:22:34Z",
+      "summary": "4 AM social scan: added 6 verified items (D-Link DAP-1160L CVE-2026-52356 VulnCheck KEV, Foxit Admin Console CVE-2026-149298, Axigen Mail Server CVE-2026-157299/157295/157304/157305, NVIDIA Dynamo NIXL CVE-2026-67468, Uptime Kuma 2.5.9 CVE-2026-158808, and U-Boot btrfs CVE-2026-158994).",
+      "item_ids": [
+        "dlink-dap1160l-cmdi-52356",
+        "foxit-admin-console-phee-149298",
+        "axigen-mail-server-webadmin-xss-157299",
+        "nvidia-nixl-dynamo-dos-67468",
+        "uptime-kuma-rss-cache-poisoning-158808",
+        "u-boot-btrfs-subvolume-bof-158994"
+      ]
     }
   ],
   "featured_item_ids": [
+    "dlink-dap1160l-cmdi-52356",
     "vmware-workstation-fusion-vmrc-149568",
-    "adobe-photoshop-apsb26-200-140227-140228",
-    "osmocom-libosmo-sigtran-159231"
+    "adobe-photoshop-apsb26-200-140227-140228"
   ],
   "items": [
     {
@@ -1112,6 +1124,772 @@
             "fixes",
             "priority_reason",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dap1160l-cmdi-52356",
+      "product": "D-Link DAP-1160L",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "replace",
+      "fix_status": "unavailable",
+      "priority_reason": "High-severity (CVSS 8.8) OS command injection in D-Link DAP-1160L is reported as actively exploited in the wild by VulnCheck KEV with no vendor fix verified.",
+      "cves": [
+        "CVE-2026-52356"
+      ],
+      "affected": "D-Link DAP-1160L firmware A1_FW101WWb04.",
+      "fixes": [],
+      "summary": "D-Link DAP-1160L firmware A1_FW101WWb04 contains an OS command injection vulnerability in /htdocs/web/diagnostic.php (CVE-2026-52356, CVSS 8.8) that lets attackers execute arbitrary commands via shell metacharacters. VulnCheck added CVE-2026-52356 to its Known Exploited Vulnerabilities list (confirmed Dec 24, 2026), while CISA KEV does not list it. No vendor patch is verified.",
+      "action": "Replace or decommission affected D-Link DAP-1160L devices; if immediate replacement is not possible, isolate the management interface from untrusted networks and restrict access to trusted administrators.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-vulncheck-52356"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-52356",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-52356",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "NVD",
+          "source_ids": [
+            "nvd-cve-2026-52356"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-52356",
+          "probability": 0.02562,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-52356",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52356",
+          "label": "NVD CVE-2026-52356",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "exploitpulse-vulncheck-52356",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/vulncheck-cve-2026-52356",
+          "label": "ExploitPulse (VulnCheck KEV listing for CVE-2026-52356)",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "exploitation",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-52356",
+          "label": "FIRST EPSS",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "bsky-exploitpulse-52356",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/exploitpulse.bsky.social/post/3n5fvnk7f3x27",
+          "label": "Bluesky @exploitpulse.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foxit-admin-console-phee-149298",
+      "product": "Foxit Admin Console",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "High-severity (CVSS 8.2) unauthenticated cross-tenant access-control flaw in Foxit Admin Console's cloud Phee message bus could expose tenant notifications or allow forged upgrade events before the Dec 24, 2026 server-side remediation.",
+      "cves": [
+        "CVE-2026-149298"
+      ],
+      "affected": "Foxit Admin Console (adminconsole.foxit.com) before 2026-12-24.",
+      "fixes": [],
+      "summary": "Foxit Admin Console's cloud Phee message bus (adminconsole.foxit.com) had a missing-authentication cross-tenant authorization vulnerability (CVE-2026-149298, CVSS 8.2) before 2026-12-24. Unauthenticated remote attackers could obtain a valid messaging token, access notification topics across tenants, and publish forged notifications or upgrade events.",
+      "action": "Audit Foxit Admin Console logs, recent notifications, and client upgrade events prior to 2026-12-24 for unauthorized activity, and review Foxit's security bulletin for any customer-side follow-up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-149298"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149298",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149298",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-149298"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-149298",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149298",
+          "label": "NVD CVE-2026-149298",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-149298",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149298",
+          "label": "MITRE CVE-2026-149298",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "bsky-dasgeld-149298",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n5fvsiicep2k",
+          "label": "Bluesky @dasgeldco.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axigen-mail-server-webadmin-xss-157299",
+      "product": "Axigen Mail Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.8) WebAdmin reflected XSS alongside IP spoofing, POP3 memory disclosure, and log injection flaws in Axigen Mail Server; patches are available in 10.6.43 and 10.7.6.",
+      "cves": [
+        "CVE-2026-157299",
+        "CVE-2026-157295",
+        "CVE-2026-157304",
+        "CVE-2026-157305"
+      ],
+      "affected": "Axigen Mail Server 10.4.0 before 10.6.43 and 10.7.0 before 10.7.6.",
+      "fixes": [
+        {
+          "component": "Axigen Mail Server",
+          "version": "10.6.43",
+          "platform": null,
+          "branch": "10.6.x",
+          "cves": [
+            "CVE-2026-157299",
+            "CVE-2026-157295",
+            "CVE-2026-157304",
+            "CVE-2026-157305"
+          ],
+          "source_ids": [
+            "nvd-cve-2026-157299"
+          ]
+        },
+        {
+          "component": "Axigen Mail Server",
+          "version": "10.7.6",
+          "platform": null,
+          "branch": "10.7.x",
+          "cves": [
+            "CVE-2026-157299",
+            "CVE-2026-157295",
+            "CVE-2026-157304",
+            "CVE-2026-157305"
+          ],
+          "source_ids": [
+            "nvd-cve-2026-157299"
+          ]
+        }
+      ],
+      "summary": "Axigen Mail Server before 10.6.43 and 10.7.6 contains four additional vulnerabilities disclosed alongside its weak-PRNG fix: reflected XSS in WebAdmin deep-link restoration (CVE-2026-157299, CVSS 8.8), client IP spoofing via default-trusted X-Forwarded-For headers (CVE-2026-157295, CVSS 5.3), POP3 greeting memory-address disclosure (CVE-2026-157304, CVSS 5.3), and log injection via forged usernames (CVE-2026-157305, CVSS 5.3).",
+      "action": "Update Axigen Mail Server to 10.6.43 or later on the 10.6 branch, or 10.7.6 or later on the 10.7 branch.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-157299"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157299",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        },
+        {
+          "cve": "CVE-2026-157295",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        },
+        {
+          "cve": "CVE-2026-157304",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        },
+        {
+          "cve": "CVE-2026-157305",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157299",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-157299"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157295",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-157295"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157304",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-157304"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157305",
+          "score": 5.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-157305"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-157299",
+          "probability": 0.00625,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157295",
+          "probability": 0.00289,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157304",
+          "probability": 0.00539,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss"
+          ]
+        },
+        {
+          "cve": "CVE-2026-157305",
+          "probability": 0.0043,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-157299",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157299",
+          "label": "NVD CVE-2026-157299",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-157295",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157295",
+          "label": "NVD CVE-2026-157295",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-157304",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157304",
+          "label": "NVD CVE-2026-157304",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-157305",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157305",
+          "label": "NVD CVE-2026-157305",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-157299,CVE-2026-157295,CVE-2026-157304,CVE-2026-157305",
+          "label": "FIRST EPSS",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "x-eyodonjj-157299",
+          "kind": "social_report",
+          "url": "https://x.com/eyodonJJ/status/2136064903547163117",
+          "label": "X @eyodonJJ",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nixl-dynamo-dos-67468",
+      "product": "NVIDIA Dynamo (NIXL)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.5) unauthenticated network denial-of-service flaw in NVIDIA NIXL (NVIDIA Dynamo for Linux); fixed in version 1.6.0.",
+      "cves": [
+        "CVE-2026-67468"
+      ],
+      "affected": "NVIDIA Dynamo for Linux versions 0 to 1.5.9 (NIXL component when the metadata listener is enabled).",
+      "fixes": [
+        {
+          "component": "NVIDIA Dynamo",
+          "version": "1.6.0",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [
+            "CVE-2026-67468"
+          ],
+          "source_ids": [
+            "nvidia-5916"
+          ]
+        }
+      ],
+      "summary": "NVIDIA NIXL in NVIDIA Dynamo for Linux (versions 0 to 1.5.9) allows an unauthenticated network attacker to trigger excessive memory allocation when the metadata listener is enabled (CVE-2026-67468, CVSS 7.5), leading to denial of service.",
+      "action": "Update NVIDIA Dynamo for Linux to 1.6.0 or later from the ai-dynamo/dynamo repository.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvidia-5916"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-67468",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-67468",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "NVIDIA",
+          "source_ids": [
+            "nvidia-5916"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-67468",
+          "probability": 0.00609,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "nvidia-5916",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/NVIDIA/product-security/blob/main/2026/5916/5916.md",
+          "label": "NVIDIA Security Bulletin 5916 (NVIDIA Dynamo - December 2026)",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-67468",
+          "label": "FIRST EPSS",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uptime-kuma-rss-cache-poisoning-158808",
+      "product": "Uptime Kuma",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated Host-header RSS cache poisoning affects Uptime Kuma through 2.5.8 (remaining open after updating to 2.5.8 for the Apprise CLI flaw); fixed in 2.5.9.",
+      "cves": [
+        "CVE-2026-158808"
+      ],
+      "affected": "Uptime Kuma 2.1.0 through 2.5.8.",
+      "fixes": [
+        {
+          "component": "Uptime Kuma",
+          "version": "2.5.9",
+          "platform": null,
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-158808"
+          ],
+          "source_ids": [
+            "ghsa-uptime-kuma-86ch"
+          ]
+        }
+      ],
+      "summary": "Uptime Kuma 2.1.0 through 2.5.8 builds public status-page RSS feed links from the request Host header and caches the response without keying on Host (CVE-2026-158808 / GHSA-86ch-2247-gr56, CVSS 4.3). An unauthenticated attacker can poison the shared cache so clients receive feed links pointing to an attacker-controlled host. Installations updated only to 2.5.8 remain affected.",
+      "action": "Update Uptime Kuma to 2.5.9 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-uptime-kuma-86ch"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-158808",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158808",
+          "score": 4.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-158808"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-uptime-kuma-86ch",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/louislam/uptime-kuma/security/advisories/GHSA-86ch-2247-gr56",
+          "label": "GitHub Advisory GHSA-86ch-2247-gr56 (louislam/uptime-kuma)",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-158808",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158808",
+          "label": "NVD CVE-2026-158808",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "cvss",
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "bsky-threadlinqs-158808",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/threadlinqs.bsky.social/post/3n5g2f3jyvn2a",
+          "label": "Bluesky @threadlinqs.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u-boot-btrfs-subvolume-bof-158994",
+      "product": "U-Boot",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Medium-severity (CVSS 5.2) heap buffer overflow in U-Boot btrfs subvolume path handling when parsing a crafted btrfs image; an upstream patch is available.",
+      "cves": [
+        "CVE-2026-158994"
+      ],
+      "affected": "U-Boot 2021.01-rc1 through 2027.01-rc5 (builds with btrfs subvolume support).",
+      "fixes": [
+        {
+          "component": "U-Boot",
+          "version": "commit 26a0364619c09f984c602caac627c3511c731b46",
+          "platform": null,
+          "branch": "master",
+          "cves": [
+            "CVE-2026-158994"
+          ],
+          "source_ids": [
+            "vulncheck-uboot-158994"
+          ]
+        }
+      ],
+      "summary": "U-Boot 2021.01-rc1 through 2027.01-rc5 contains a heap-based buffer overflow in get_path_in_subvol() and list_one_subvol() in fs/btrfs/subvolume.c due to unbounded strncat path construction (CVE-2026-158994, CVSS 4.0 5.2). An attacker able to supply a crafted btrfs image can trigger memory corruption.",
+      "action": "Apply upstream U-Boot commit 26a0364619c09f984c602caac627c3511c731b46 or update to a U-Boot release containing it.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vulncheck-uboot-158994"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-158994",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158994",
+          "score": 5.2,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "vulncheck-uboot-158994"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vulncheck-uboot-158994",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/u-boot-2021.01-rc1-through-2027.01-rc5-heap-buffer-overflow-via-btrfs-subvolume-paths",
+          "label": "VulnCheck Advisory for CVE-2026-158994",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "checked_at": "2026-12-24T12:22:34Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "bsky-bootintel-158994",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/bootintel.bsky.social/post/3n5fzur2bk22j",
+          "label": "Bluesky @bootintel.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]

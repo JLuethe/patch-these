@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-24.md) · [Structured data](data/2026-12-24.json)
 
-Coverage: 24 December 2026. Updated: 24 Dec 2026 · 2:29 AM PST.
+Coverage: 24 December 2026. Updated: 24 Dec 2026 · 4:22 AM PST.
 
 ### Early signals: not yet verified
 
@@ -21,6 +21,7 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 2:29 AM PST.
 
 ### For everyone
 
+- **[D-Link DAP-1160L](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-dlink-dap1160l-cmdi-52356) — Act now / Replace:** Replace or decommission affected D-Link DAP-1160L devices; if immediate replacement is not possible, isolate the management interface from untrusted networks and restrict access to trusted administrators.
 - **[VMware Workstation, Fusion, and Remote Console](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-vmware-workstation-fusion-vmrc-149568) — Act soon / Update:** Update VMware Workstation and VMware Fusion to 26H2 and VMware Remote Console to 13.1.2.
 - **[Adobe Photoshop Desktop](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-adobe-photoshop-apsb26-200-140227-140228) — Act soon / Update:** Update Adobe Photoshop via the Creative Cloud desktop app (or Admin Console) to version 28.1 (Photoshop 2027) or 27.11.2 (Photoshop 2026).
 - **[FUJIFILM Business Innovation Korea Simple Scanner Utility](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-fujifilm-simple-scanner-utility-154842) — Act soon / Update:** Update Simple Scanner Utility to v1.0.3.2 per the FUJIFILM Business Innovation Korea support notice.
@@ -28,6 +29,7 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 2:29 AM PST.
 
 ### For app and server owners
 
+- **[D-Link DAP-1160L](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-dlink-dap1160l-cmdi-52356) — Act now / Replace:** Replace or decommission affected D-Link DAP-1160L devices; if immediate replacement is not possible, isolate the management interface from untrusted networks and restrict access to trusted administrators.
 - **[Osmocom libosmo-sigtran](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-osmocom-libosmo-sigtran-159231) — Act soon / Update:** Upgrade Osmocom libosmo-sigtran to version 2.3.0 or later and restart dependent SS7/SIGTRAN services.
 - **[Ninja Forms (WordPress Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-wordpress-ninja-forms-154833-154834) — Act soon / Update:** Update the Ninja Forms WordPress plugin to version 3.15.7 or later.
 - **[Lookyloo PlaywrightCapture](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-lookyloo-playwrightcapture-lfi-159278) — Act soon / Update:** Upgrade PlaywrightCapture to 1.43.12 or later in all Lookyloo deployments; disable anonymous or untrusted page captures until updated.
@@ -35,6 +37,11 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 2:29 AM PST.
 - **[LemonLDAP::NG::Portal](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-lemonldap-ng-portal-password-change-156972) — Act soon / Update:** Upgrade LemonLDAP::NG to 2.24.0, 2.21.7, or 2.16.11, and ensure portalRequireOldPassword is enabled if you cannot patch immediately.
 - **[rsyslog](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-rsyslog-five-ghsas-8-2612-23) — Act soon / Update:** Update rsyslog to 8.2612.23 or apply your Linux distribution's backported security packages, especially on centralized log collectors accepting remote TCP/TLS syslog traffic.
 - **[Tenda AC8](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-tenda-ac8-setwizard-bof-158540) — Act soon / Mitigate:** Disable WAN/remote management immediately, restrict router administration to trusted local networks, and plan replacement if Tenda does not issue patched firmware.
+- **[Foxit Admin Console](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-foxit-admin-console-phee-149298) — Act soon / Check applicability:** Audit Foxit Admin Console logs, recent notifications, and client upgrade events prior to 2026-12-24 for unauthorized activity, and review Foxit's security bulletin for any customer-side follow-up.
+- **[Axigen Mail Server](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-axigen-mail-server-webadmin-xss-157299) — Act soon / Update:** Update Axigen Mail Server to 10.6.43 or later on the 10.6 branch, or 10.7.6 or later on the 10.7 branch.
+- **[NVIDIA Dynamo (NIXL)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-nvidia-nixl-dynamo-dos-67468) — Act soon / Update:** Update NVIDIA Dynamo for Linux to 1.6.0 or later from the ai-dynamo/dynamo repository.
+- **[Uptime Kuma](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-uptime-kuma-rss-cache-poisoning-158808) — Act soon / Update:** Update Uptime Kuma to 2.5.9 or later.
+- **[U-Boot](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-u-boot-btrfs-subvolume-bof-158994) — Act soon / Update:** Apply upstream U-Boot commit 26a0364619c09f984c602caac627c3511c731b46 or update to a U-Boot release containing it.
 - **[Quarkus MCP Server (quarkus-mcp-server-core)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-quarkus-mcp-server-response-forgery-157949) — Monitor / Mitigate:** Monitor Red Hat and Quarkus MCP Server releases for a patch to CVE-2026-157949, and restrict MCP server access to trusted clients.
 - **[BusyBox (wget)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-busybox-wget-redirect-creds-157325) — Monitor / Mitigate:** Avoid passing credentials inside URLs to BusyBox wget when fetching untrusted or redirectable endpoints, and monitor upstream BusyBox for a fix.
 - **[GDPR extension for Joomla (storejextensions.org)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-joomla-gdpr-extension-session-id-154966) — Monitor / Update:** Update the storejextensions.org GDPR extension for Joomla to 2.31.5, even if you previously installed 2.31.2, and purge page caches.
