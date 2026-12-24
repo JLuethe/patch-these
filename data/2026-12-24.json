@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-24T14:28:27Z",
+  "updated_at": "2026-12-24T16:22:54Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -39,6 +39,17 @@
         "dell-system-update-dsa-2026-553",
         "n8n-langchain-nodes-header-leak-159204"
       ]
+    },
+    {
+      "at": "2026-12-24T16:22:54Z",
+      "summary": "8 AM social scan: added 5 verified Act soon items (facileManager CVE-2026-159443 CVSS 10.0 unauthenticated SQLi, JoomCCK CVE-2026-155576 CVSS 9.2 unauthenticated RCE, Certimate CVE-2026-159425/159426 TLS and SSH host-key verification bypasses, phpRedisAdmin CVE-2026-159430 Redis command injection, and Tianji CVE-2026-159418 custom monitor SSRF).",
+      "item_ids": [
+        "facilemanager-sql-injection-159443",
+        "joomcck-joomla-file-field-rce-155576",
+        "certimate-tls-ssh-mitm-159425-159426",
+        "phpredisadmin-export-cmdi-159430",
+        "tianji-monitor-ssrf-159418"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -71,7 +82,7 @@
       ],
       "affected": "Dell PowerProtect Data Manager Server, Backup Agents (NAS, Filesystem, Oracle, MSSQL, SAP HANA), and VMware vProxy versions prior to 20.4.0.0 (per report citing DSA-2026-545).",
       "fixes": [],
-      "summary": "All About Security reported on December 24, 2026 that Dell's PowerProtect Data Manager 20.4.0.0 release (citing DSA-2026-545) fixes 60 vulnerabilities in Dell code\u20141 Critical, 34 High, and 25 Medium\u2014led by CVE-2026-151372 (reported CVSS 9.8), a hardcoded cryptographic key allowing unauthenticated remote access, along with NAS agent flaws CVE-2026-152028 (unauthenticated file read) and CVE-2026-131109 (command execution). Public MITRE CVE records and the Dell KB page are not yet indexed.",
+      "summary": "All About Security reported on December 24, 2026 that Dell's PowerProtect Data Manager 20.4.0.0 release (citing DSA-2026-545) fixes 60 vulnerabilities in Dell code—1 Critical, 34 High, and 25 Medium—led by CVE-2026-151372 (reported CVSS 9.8), a hardcoded cryptographic key allowing unauthenticated remote access, along with NAS agent flaws CVE-2026-152028 (unauthenticated file read) and CVE-2026-131109 (command execution). Public MITRE CVE records and the Dell KB page are not yet indexed.",
       "action": "Check your Dell Support portal for DSA-2026-545 and upgrade PowerProtect Data Manager servers, backup agents, and vProxy appliances to 20.4.0.0; restrict network access to backup servers and agents to trusted admin hosts in the meantime.",
       "exploitation": {
         "status": "unknown",
@@ -779,7 +790,7 @@
           "component": "LemonLDAP::NG",
           "version": "2.21.7",
           "platform": "Linux/Perl",
-          "branch": "2.17\u20132.21",
+          "branch": "2.17–2.21",
           "cves": [
             "CVE-2026-156972"
           ],
@@ -791,7 +802,7 @@
           "component": "LemonLDAP::NG",
           "version": "2.16.11",
           "platform": "Linux/Perl",
-          "branch": "2.0\u20132.16",
+          "branch": "2.0–2.16",
           "cves": [
             "CVE-2026-156972"
           ],
@@ -1125,7 +1136,7 @@
           "id": "mysites-gdpr-2-31-5",
           "kind": "researcher_report",
           "url": "https://mysites.guru/blog/gdpr-joomla-extension-2-31-2-session-id/",
-          "label": "mySites.guru: CVE-2026-154966 \u2014 Update GDPR for Joomla to 2.31.5",
+          "label": "mySites.guru: CVE-2026-154966 — Update GDPR for Joomla to 2.31.5",
           "checked_at": "2026-12-24T10:29:19Z",
           "supports": [
             "summary",
@@ -2015,7 +2026,7 @@
         },
         {
           "cve": "CVE-2026-128953",
-          "score": 9.0,
+          "score": 9,
           "version": "3.1",
           "authority": "CNA",
           "source_ids": [
@@ -2204,6 +2215,387 @@
             "cvss",
             "priority_reason",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facilemanager-sql-injection-159443",
+      "product": "facileManager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 / 3.1 10.0) unauthenticated SQL injection in facileManager's admin-servers.php client registration lets remote attackers read password hashes and SSH private keys.",
+      "cves": [
+        "CVE-2026-159443"
+      ],
+      "affected": "facileManager versions prior to 6.0.11 (including deployments with fmDNS or fmFirewall).",
+      "fixes": [
+        {
+          "component": "facileManager",
+          "platform": "Cross-platform",
+          "version": "6.0.11",
+          "cves": [
+            "CVE-2026-159443"
+          ],
+          "source_ids": [
+            "cve-2026-159443",
+            "ghsa-facilemanager-5qxh"
+          ],
+          "branch": "6.x"
+        }
+      ],
+      "summary": "facileManager versions before 6.0.11 contain a critical unauthenticated SQL injection vulnerability (CVE-2026-159443, CVSS 4.0 10.0 / CVSS 3.1 10.0) in admin-servers.php client registration via POST parameter names. Using the default account key, a remote attacker can read password hashes and SSH private keys and activate unauthorized clients.",
+      "action": "Upgrade facileManager to 6.0.11 (v6.0.11-complete) or later, rotate any stored SSH keys and admin passwords if the server was exposed to untrusted networks, and restrict access to the management console.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159443",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159443"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-159443",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159443",
+          "label": "MITRE CVE-2026-159443 (facileManager unauthenticated SQL injection)",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-facilemanager-5qxh",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5qxh-hgqp-268p",
+          "label": "facileManager GitHub Security Advisory GHSA-5qxh-hgqp-268p",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joomcck-joomla-file-field-rce-155576",
+      "product": "JoomCCK (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.2) unauthenticated remote code execution through upload file fields in JoomCCK 1.0 through 6.4.8 for Joomla.",
+      "cves": [
+        "CVE-2026-155576"
+      ],
+      "affected": "JoomCCK extension for Joomla versions 1.0 through 6.4.8.",
+      "fixes": [
+        {
+          "component": "JoomCCK",
+          "platform": "Joomla",
+          "version": "6.4.9",
+          "cves": [
+            "CVE-2026-155576"
+          ],
+          "source_ids": [
+            "cve-2026-155576",
+            "joomcck-release-6-4-9"
+          ],
+          "branch": "6.x"
+        }
+      ],
+      "summary": "JoomCCK for Joomla versions 1.0 through 6.4.8 contain a critical unauthenticated remote code execution vulnerability (CVE-2026-155576, CVSS 4.0 9.2). The record copy task processes submitted file names for upload fields before checking field access and copies files without validating the source path or target file extension.",
+      "action": "Update JoomCCK to version 6.4.9 or later on all Joomla sites using the extension.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155576",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-155576"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-155576",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155576",
+          "label": "MITRE CVE-2026-155576 (JoomCCK unauthenticated RCE)",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "joomcck-release-6-4-9",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/JoomCoder-com/JoomCCK/releases/tag/6.4.9",
+          "label": "JoomCCK 6.4.9 release",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "certimate-tls-ssh-mitm-159425-159426",
+      "product": "Certimate",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two critical (CVSS 4.0 9.1 / CVSS 3.1 7.4) man-in-the-middle flaws in Certimate let network attackers intercept or substitute TLS certificates, private keys, and SSH deployment credentials; CVE-2026-159426 is fixed on main but not yet in a tagged release beyond v0.4.42.",
+      "cves": [
+        "CVE-2026-159425",
+        "CVE-2026-159426"
+      ],
+      "affected": "Certimate before 0.4.41 (CVE-2026-159425) and through 0.4.42 (CVE-2026-159426).",
+      "fixes": [
+        {
+          "component": "Certimate",
+          "platform": "Cross-platform",
+          "version": "0.4.41",
+          "cves": [
+            "CVE-2026-159425"
+          ],
+          "source_ids": [
+            "cve-2026-159425"
+          ],
+          "branch": "0.4.x"
+        }
+      ],
+      "summary": "Certimate contains two critical certificate and host-key verification flaws (each CVSS 4.0 9.1 / CVSS 3.1 7.4). Before 0.4.41, Upload workflow nodes disable TLS verification when downloading certificates and private keys from URLs (CVE-2026-159425). Through 0.4.42, Certimate's SSH deployment client skips host key verification by default via ssh.InsecureIgnoreHostKey() (CVE-2026-159426), allowing a network attacker to impersonate deployment targets and capture SSH credentials and certificate keys; a fix commit (bf28c44f) has landed upstream, with no tagged release beyond v0.4.42 yet.",
+      "action": "Upgrade Certimate to at least 0.4.41 to fix CVE-2026-159425, watch for the next release after v0.4.42 (or build from commit bf28c44f) for CVE-2026-159426, and restrict Certimate's outbound SSH deployments to trusted private networks or VPNs in the meantime.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159425",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159425"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159426",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159426"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-159425",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159425",
+          "label": "MITRE CVE-2026-159425 (Certimate Upload node TLS verification bypass)",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-159426",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159426",
+          "label": "MITRE CVE-2026-159426 (Certimate SSH host key verification bypass)",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phpredisadmin-export-cmdi-159430",
+      "product": "phpRedisAdmin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "High-severity (CVSS 4.0 8.6 / CVSS 3.1 8.0) Redis command injection in phpRedisAdmin export.php through v1.29.0 with no tagged release yet after the upstream fix commit.",
+      "cves": [
+        "CVE-2026-159430"
+      ],
+      "affected": "phpRedisAdmin through 1.29.0.",
+      "fixes": [],
+      "summary": "phpRedisAdmin through version 1.29.0 contains a Redis command injection vulnerability (CVE-2026-159430, CVSS 4.0 8.6 / CVSS 3.1 8.0) in export_redis() in export.php. Because exported keys and values are escaped only with addslashes() while leaving newline characters intact, an attacker able to store keys or values in Redis can inject arbitrary Redis commands that run when an administrator replays the export. A fix has been merged upstream (PR #239 / commit 2945cc0f), but no tagged release beyond v1.29.0 is published yet.",
+      "action": "Avoid replaying phpRedisAdmin Redis-format exports from untrusted databases, apply upstream commit 2945cc0ffe800569b39e2616f879a3e97393802e (PR #239) or upgrade once a release after v1.29.0 ships, and keep phpRedisAdmin restricted to trusted admin networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159430",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159430"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-159430",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159430",
+          "label": "MITRE CVE-2026-159430 (phpRedisAdmin export.php Redis command injection)",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "phpredisadmin-pr-239",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/erikdubbelboer/phpRedisAdmin/pull/239",
+          "label": "phpRedisAdmin upstream fix PR #239",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tianji-monitor-ssrf-159418",
+      "product": "Tianji",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.3 / CVSS 3.1 7.7) SSRF in Tianji custom monitor scripts allows authenticated workspace writers to reach loopback, internal, or cloud metadata endpoints and read responses.",
+      "cves": [
+        "CVE-2026-159418"
+      ],
+      "affected": "Tianji versions prior to 2.1.1.",
+      "fixes": [
+        {
+          "component": "Tianji",
+          "platform": "Cross-platform",
+          "version": "2.1.1",
+          "cves": [
+            "CVE-2026-159418"
+          ],
+          "source_ids": [
+            "cve-2026-159418",
+            "tianji-release-2-1-1"
+          ],
+          "branch": "2.x"
+        }
+      ],
+      "summary": "Tianji versions before 2.1.1 contain a server-side request forgery vulnerability (CVE-2026-159418, CVSS 4.0 8.3 / CVSS 3.1 7.7) in the request() helper exposed to custom monitor scripts by runCodeInIVM() and runCodeInVM2(). Authenticated workspace writers can submit custom monitor scripts to reach loopback, internal network, or cloud metadata services and read the responses.",
+      "action": "Upgrade Tianji to version 2.1.1 or later (current release 2.2.7).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159418",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159418"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-159418",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159418",
+          "label": "MITRE CVE-2026-159418 (Tianji custom monitor script SSRF)",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "tianji-release-2-1-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/msgbyte/tianji/releases/tag/v2.1.1",
+          "label": "Tianji v2.1.1 release",
+          "checked_at": "2026-12-24T16:22:54Z",
+          "supports": [
+            "fixes"
           ]
         }
       ]

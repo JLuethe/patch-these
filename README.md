@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-24.md) · [Structured data](data/2026-12-24.json)
 
-Coverage: 24 December 2026. Updated: 24 Dec 2026 · 6:28 AM PST.
+Coverage: 24 December 2026. Updated: 24 Dec 2026 · 8:22 AM PST.
 
 ### Early signals: not yet verified
 
@@ -45,6 +45,11 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 6:28 AM PST.
 - **[U-Boot](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-u-boot-btrfs-subvolume-bof-158994) — Act soon / Update:** Apply upstream U-Boot commit 26a0364619c09f984c602caac627c3511c731b46 or update to a U-Boot release containing it.
 - **[Dell System Update (DSU)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-dell-system-update-dsa-2026-553) — Act soon / Update:** Update Dell System Update to version 2.3.0.2 or later on all servers and systems where DSU is installed; until updated, restrict network access to systems running DSU to trusted administrative networks.
 - **[n8n](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-n8n-langchain-nodes-header-leak-159204) — Act soon / Update:** Upgrade n8n to 2.50.19, 3.7.5, or 3.8.1 and rotate any API keys or secrets configured in the host OPENAI\_CUSTOM\_HEADERS environment variable.
+- **[facileManager](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-facilemanager-sql-injection-159443) — Act soon / Update:** Upgrade facileManager to 6.0.11 (v6.0.11-complete) or later, rotate any stored SSH keys and admin passwords if the server was exposed to untrusted networks, and restrict access to the management console.
+- **[JoomCCK (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-joomcck-joomla-file-field-rce-155576) — Act soon / Update:** Update JoomCCK to version 6.4.9 or later on all Joomla sites using the extension.
+- **[Certimate](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-certimate-tls-ssh-mitm-159425-159426) — Act soon / Update:** Upgrade Certimate to at least 0.4.41 to fix CVE-2026-159425, watch for the next release after v0.4.42 (or build from commit bf28c44f) for CVE-2026-159426, and restrict Certimate's outbound SSH deployments to trusted private networks or VPNs in the meantime.
+- **[phpRedisAdmin](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-phpredisadmin-export-cmdi-159430) — Act soon / Mitigate:** Avoid replaying phpRedisAdmin Redis-format exports from untrusted databases, apply upstream commit 2945cc0ffe800569b39e2616f879a3e97393802e (PR #239) or upgrade once a release after v1.29.0 ships, and keep phpRedisAdmin restricted to trusted admin networks.
+- **[Tianji](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-tianji-monitor-ssrf-159418) — Act soon / Update:** Upgrade Tianji to version 2.1.1 or later (current release 2.2.7).
 - **[Quarkus MCP Server (quarkus-mcp-server-core)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-quarkus-mcp-server-response-forgery-157949) — Monitor / Mitigate:** Monitor Red Hat and Quarkus MCP Server releases for a patch to CVE-2026-157949, and restrict MCP server access to trusted clients.
 - **[BusyBox (wget)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-busybox-wget-redirect-creds-157325) — Monitor / Mitigate:** Avoid passing credentials inside URLs to BusyBox wget when fetching untrusted or redirectable endpoints, and monitor upstream BusyBox for a fix.
 - **[GDPR extension for Joomla (storejextensions.org)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-joomla-gdpr-extension-session-id-154966) — Monitor / Update:** Update the storejextensions.org GDPR extension for Joomla to 2.31.5, even if you previously installed 2.31.2, and purge page caches.
