@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-24T00:27:31Z",
+  "updated_at": "2026-12-24T02:00:08Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -156,6 +156,15 @@
         "ibm-contextforge-mcp-gateway-128883",
         "linux-kernel-overlayfs-xattr-157697",
         "webp-convert-tls-cert-155831"
+      ]
+    },
+    {
+      "at": "2026-12-24T02:00:08Z",
+      "summary": "Feed alert wake: added Act soon verified items for Microsoft Windows SMB 3.1.1 AES-GMAC signing nonce reuse (MSRC ADV260003 / CVE-2026-126983, mitigations published while update is in development) and WsgiDAV intermediate-symlink escape (GHSA-wm65-64rq-rh8r / CVE-2026-55560, fixed in 4.3.5); updated glibc CVE-2026-146838 with Ubuntu USN-9923-1 package versions and reboot guidance.",
+      "item_ids": [
+        "microsoft-windows-smb-gmac-nonce-reuse-126983",
+        "wsgidav-symlink-escape-55560",
+        "glibc-cp1255-overflow-146838"
       ]
     }
   ],
@@ -1966,17 +1975,86 @@
           "source_ids": [
             "glibc-sa-2026-0036"
           ]
+        },
+        {
+          "component": "libc6",
+          "version": "2.44-1ubuntu2.3",
+          "platform": "linux",
+          "branch": "Ubuntu 26.10 (stonking)",
+          "cves": [
+            "CVE-2026-146838"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9923-1"
+          ]
+        },
+        {
+          "component": "libc6",
+          "version": "2.43-2ubuntu2.9",
+          "platform": "linux",
+          "branch": "Ubuntu 26.04 LTS (resolute)",
+          "cves": [
+            "CVE-2026-146838"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9923-1"
+          ]
+        },
+        {
+          "component": "libc6",
+          "version": "2.39-0ubuntu8.14",
+          "platform": "linux",
+          "branch": "Ubuntu 24.04 LTS (noble)",
+          "cves": [
+            "CVE-2026-146838"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9923-1"
+          ]
+        },
+        {
+          "component": "libc6",
+          "version": "2.35-0ubuntu3.20",
+          "platform": "linux",
+          "branch": "Ubuntu 22.04 LTS (jammy)",
+          "cves": [
+            "CVE-2026-146838"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9923-1"
+          ]
+        },
+        {
+          "component": "libc6",
+          "version": "2.31-0ubuntu9.18+esm3",
+          "platform": "linux",
+          "branch": "Ubuntu 20.04 LTS (focal) ESM",
+          "cves": [
+            "CVE-2026-146838"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9923-1"
+          ]
         }
       ],
-      "summary": "GNU C Library (glibc) 2.0 through 2.44 incorrectly sets MB_CUR_MAX to 1 for the CP1255 character set (yi_US locale), causing a potential buffer overflow in wcrtomb and wcsrtombs (CVE-2026-146838, CVSS 7.4). Linux distribution patches (including AlmaLinux, Oracle Linux, and SUSE) are rolling out.",
-      "action": "Apply your Linux distribution's glibc security update for CVE-2026-146838 during scheduled maintenance and restart affected services.",
+      "summary": "GNU C Library (glibc) 2.0 through 2.44 incorrectly sets MB_CUR_MAX to 1 for the CP1255 character set (yi_US locale), causing a potential buffer overflow in wcrtomb and wcsrtombs (CVE-2026-146838, CVSS 7.4). Linux distribution patches are rolling out, including Ubuntu USN-9923-1 (Ubuntu 26.10, 26.04 LTS, 24.04 LTS, 22.04 LTS, and ESM releases) alongside AlmaLinux, Oracle Linux, and SUSE.",
+      "action": "Apply your Linux distribution's glibc security update for CVE-2026-146838 during scheduled maintenance (on Ubuntu, install USN-9923-1 libc6 packages and reboot as advised by Canonical; on other distributions, restart affected services or reboot).",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
           "mitre-cve-2026-146838"
         ]
       },
-      "kev": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-146838",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-glibc-146838"
+          ]
+        }
+      ],
       "cvss": [
         {
           "cve": "CVE-2026-146838",
@@ -1988,7 +2066,16 @@
           ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-146838",
+          "probability": 0.00205,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss-glibc-146838"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "mitre-cve-2026-146838",
@@ -2015,6 +2102,38 @@
             "affected",
             "fixes",
             "action"
+          ]
+        },
+        {
+          "id": "ubuntu-usn-9923-1",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/notices/USN-9923-1",
+          "label": "Ubuntu Security Notice USN-9923-1: GNU C Library vulnerabilities",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev-glibc-146838",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog (CVE-2026-146838)",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-glibc-146838",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-146838",
+          "label": "FIRST EPSS score for CVE-2026-146838 (2026-12-23)",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
@@ -8996,6 +9115,221 @@
           "supports": [
             "fixes",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-windows-smb-gmac-nonce-reuse-126983",
+      "product": "Microsoft Windows (SMB 3.1.1)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Microsoft published ADV260003 confirming Windows SMB 3.1.1 is affected by AES-GMAC signing nonce reuse (CVE-2026-126983, CVSS 7.4), allowing a man-in-the-middle attacker to forge signed SMB traffic; no Windows patch is available yet, and Microsoft published three supported mitigations.",
+      "cves": [
+        "CVE-2026-126983"
+      ],
+      "affected": "Windows SMB 3.1.1 servers and clients that negotiate the AES-GMAC signing algorithm (systems that do not negotiate AES-GMAC signing are not exposed).",
+      "fixes": [],
+      "summary": "Microsoft Security Advisory ADV260003 confirms that Windows SMB 3.1.1 is affected by CVE-2026-126983 (CVSS 7.4), an AES-GMAC signing nonce reuse weakness during SMB Multichannel session binding. An attacker able to intercept SMB traffic on a session using AES-GMAC signing can recover the authentication subkey and forge validly signed SMB requests and responses as the signed-in user to read, modify, or delete accessible files without a server account. Microsoft is developing a security update and provides three interim mitigations.",
+      "action": "Apply one of Microsoft's three ADV260003 mitigations until a Windows security update is released: enforce SMB encryption (the only option supported on SMB over RDMA systems), remove AES-GMAC from SigningAlgorithmOrder, or disable SMB Multichannel.",
+      "steps": [
+        "Identify Windows SMB 3.1.1 servers and clients negotiating AES-GMAC signing, noting whether SMB over RDMA (SMB Direct) is in use.",
+        "For SMB over RDMA systems (and as Option 1 generally), enforce SMB encryption on servers (Set-SmbServerConfiguration -EncryptData $true -Force) and clients (Set-SmbClientConfiguration -RequireEncryption $true -Force), then reboot to protect existing sessions; do not use Options 2 or 3 on RDMA hosts because non-GMAC RDMA payload signing triggers Bug Check 0x27 (RDR_FILE_SYSTEM).",
+        "On non-RDMA systems where legacy SMB 1/2.x clients prevent enforcing encryption, either remove AES_GMAC from SigningAlgorithmOrder (setting AES_CMAC and HMAC_SHA_256 via Group Policy or registry) and reboot, or disable SMB Multichannel and reboot."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "msrc-adv260003"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-126983",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-adv260003"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-126983",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-126983"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-126983",
+          "probability": 0.01127,
+          "score_date": "2026-12-23",
+          "source_ids": [
+            "first-epss-adv260003"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "msrc-adv260003",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+          "label": "Microsoft Security Advisory ADV260003: SMB AES-GMAC Signing Nonce Reuse (CVE-2026-126983)",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-126983",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-126983",
+          "label": "MITRE CVE-2026-126983 (SMB 3.1.1 AES-GMAC signing nonce reuse)",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev-adv260003",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog (CVE-2026-126983)",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-adv260003",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-126983",
+          "label": "FIRST EPSS score for CVE-2026-126983 (2026-12-23)",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wsgidav-symlink-escape-55560",
+      "product": "WsgiDAV (Python WebDAV server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.4) path containment bypass in WsgiDAV FilesystemProvider allowing WebDAV clients to read, write, or delete files outside the share via intermediate directory symlinks; fixed in 4.3.5.",
+      "cves": [
+        "CVE-2026-55560"
+      ],
+      "affected": "WsgiDAV (pip package wsgidav) versions prior to 4.3.5 using FilesystemProvider with follow_symlinks disabled when an intermediate directory symlink points outside the configured root.",
+      "fixes": [
+        {
+          "component": "wsgidav",
+          "version": "4.3.5",
+          "platform": "python",
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-55560"
+          ],
+          "source_ids": [
+            "ghsa-wm65-64rq-rh8r",
+            "mitre-cve-2026-55560"
+          ]
+        }
+      ],
+      "summary": "WsgiDAV prior to 4.3.5 fails to prevent intermediate-symlink directory escapes in FilesystemProvider (CVE-2026-55560, CVSS 7.4, GHSA-wm65-64rq-rh8r). When follow_symlinks is false, WsgiDAV checks only the leaf path component and performs a lexical os.path.abspath check, allowing a WebDAV client to read, write, or delete files outside the configured share root through an existing intermediate directory symlink.",
+      "action": "Upgrade WsgiDAV (pip package wsgidav) to 4.3.5 or later (4.4.1 is the latest 4.x release) and audit shared WebDAV directories for intermediate symlinks pointing outside the configured root.",
+      "steps": [
+        "Upgrade the Python package wsgidav to 4.3.5 or later (4.4.1 is the latest 4.x release) and restart the WsgiDAV service.",
+        "Audit configured FilesystemProvider share trees for intermediate directory symlinks that resolve outside the share root."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-wm65-64rq-rh8r"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-55560",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-wsgidav-55560"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-55560",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-wm65-64rq-rh8r",
+            "mitre-cve-2026-55560"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-wm65-64rq-rh8r",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-wm65-64rq-rh8r",
+          "label": "GitHub Advisory GHSA-wm65-64rq-rh8r: WsgiDAV intermediate-symlink escape",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "steps",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-55560",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-55560",
+          "label": "MITRE CVE-2026-55560 (WsgiDAV < 4.3.5 FilesystemProvider symlink escape)",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev-wsgidav-55560",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities Catalog (CVE-2026-55560)",
+          "checked_at": "2026-12-24T02:00:08Z",
+          "supports": [
+            "kev"
           ]
         }
       ]

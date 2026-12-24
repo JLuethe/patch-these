@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-23.md) · [Structured data](data/2026-12-23.json)
 
-Coverage: 23 December 2026. Updated: 23 Dec 2026 · 4:27 PM PST.
+Coverage: 23 December 2026. Updated: 23 Dec 2026 · 6:00 PM PST.
 
 ### Early signals: not yet verified
 
@@ -43,6 +43,7 @@ Coverage: 23 December 2026. Updated: 23 Dec 2026 · 4:27 PM PST.
 - **[Linux Kernel](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-linux-kernel-net-tls-uaf-23240) — Act soon / Update:** Update Linux hosts to kernel 6.12.75, 6.18.16, or your distribution's patched kernel release (verify Ubuntu/RHEL tracker status for LTS kernels) and reboot.
 - **[HDF5](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-hdf5-btree-overflow-159041-159042) — Act soon / Update:** Apply the upstream HDF5 fix from PR #6935 (commit 6ce446909857) or upgrade to the next patched release once packaged, and avoid processing untrusted HDF5 files on unpatched builds.
 - **[Linux Kernel](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-linux-kernel-overlayfs-xattr-157697) — Act soon / Update:** Update Linux systems (especially multi-user and container hosts using OverlayFS) to kernel 6.18.71, 7.3.11, or your distribution's patched kernel release.
+- **[Microsoft Windows (SMB 3.1.1)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-microsoft-windows-smb-gmac-nonce-reuse-126983) — Act soon / Mitigate:** Apply one of Microsoft's three ADV260003 mitigations until a Windows security update is released: enforce SMB encryption (the only option supported on SMB over RDMA systems), remove AES-GMAC from SigningAlgorithmOrder, or disable SMB Multichannel.
 
 ### For app and server owners
 
@@ -139,7 +140,9 @@ Coverage: 23 December 2026. Updated: 23 Dec 2026 · 4:27 PM PST.
 - **[IBM ContextForge MCP Gateway](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-ibm-contextforge-mcp-gateway-128883) — Act soon / Update:** Upgrade IBM ContextForge MCP Gateway to v1.1.2 or v1.1.3+. If unable to upgrade immediately, revoke single-team API tokens belonging to multi-team users.
 - **[Linux Kernel](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-linux-kernel-overlayfs-xattr-157697) — Act soon / Update:** Update Linux systems (especially multi-user and container hosts using OverlayFS) to kernel 6.18.71, 7.3.11, or your distribution's patched kernel release.
 - **[WebP Convert](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-webp-convert-tls-cert-155831) — Act soon / Update:** Upgrade rosell-dk/webp-convert to version 2.10.3 or later.
-- **[GNU C Library (glibc)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-glibc-cp1255-overflow-146838) — Monitor / Update:** Apply your Linux distribution's glibc security update for CVE-2026-146838 during scheduled maintenance and restart affected services.
+- **[Microsoft Windows (SMB 3.1.1)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-microsoft-windows-smb-gmac-nonce-reuse-126983) — Act soon / Mitigate:** Apply one of Microsoft's three ADV260003 mitigations until a Windows security update is released: enforce SMB encryption (the only option supported on SMB over RDMA systems), remove AES-GMAC from SigningAlgorithmOrder, or disable SMB Multichannel.
+- **[WsgiDAV (Python WebDAV server)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-wsgidav-symlink-escape-55560) — Act soon / Update:** Upgrade WsgiDAV (pip package wsgidav) to 4.3.5 or later (4.4.1 is the latest 4.x release) and audit shared WebDAV directories for intermediate symlinks pointing outside the configured root.
+- **[GNU C Library (glibc)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-glibc-cp1255-overflow-146838) — Monitor / Update:** Apply your Linux distribution's glibc security update for CVE-2026-146838 during scheduled maintenance (on Ubuntu, install USN-9923-1 libc6 packages and reboot as advised by Canonical; on other distributions, restart affected services or reboot).
 - **[OpenSSL](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-openssl-ipaddrblocks-dos-120664) — Monitor / Mitigate:** Ensure production TLS applications do not configure X.509 verify callbacks to ignore verification errors, and plan to upgrade when OpenSSL 4.1.2, 4.0.5, and 3.5.11 ship on January 26, 2027.
 - **[curl / libcurl (Windows Schannel builds)](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-libcurl-schannel-uaf-124335) — Monitor / Update:** Upgrade Windows applications linking Schannel-backed libcurl (especially multi-threaded apps sharing TLS session caches) to curl 8.24.0 or the patched maintenance releases (8.20.3, 8.16.3, or 8.14.4) during normal maintenance.
 - **[Keras](https://jluethe.github.io/patch-these/digests/2026-12-23/#item-keras-extract-symlink-13123) — Monitor / Update:** Update Keras to a release including commit 9867df45 (PR #23015) and avoid extracting untrusted TAR archives with keras.utils.get\_file(extract=True).
