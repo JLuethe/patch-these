@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-23T22:24:23Z",
+  "updated_at": "2026-12-24T00:27:31Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -134,6 +134,28 @@
         "ibm-api-connect-ssrf-17127",
         "mongodb-compass-query-code-inj-158119",
         "cypht-tls-cert-validation-157894"
+      ]
+    },
+    {
+      "at": "2026-12-24T00:27:31Z",
+      "summary": "4 PM PT social scan: added 3 Act now verified items reported exploited in VulnCheck KEV (The Events Calendar CVE-2026-95606, ShortPixel Image Optimizer CVE-2026-114410, Motors CVE-2026-54814) and 13 verified Act soon items (Linux kernel net/tls CVE-2026-23240 public root exploit, MongoDB Ops Manager CVE-2026-159120/159031/159121, IBM Cloud Pak for Data CVE-2026-155723, Google Agent Mesh CVE-2026-158226/158229, Chainguard melange CVE-2026-156869, IBM PowerVM CVE-2026-118361, NocoBase CVE-2026-155833, eloquent-power-joins CVE-2026-159138, WordPress Bookster CVE-2026-118520, HDF5 CVE-2026-159041/159042, IBM ContextForge MCP Gateway CVE-2026-128883, Linux kernel OverlayFS CVE-2026-157697, WebP Convert CVE-2026-155831).",
+      "item_ids": [
+        "the-events-calendar-poi-95606",
+        "shortpixel-image-optimizer-poi-114410",
+        "motors-wordpress-lfi-54814",
+        "linux-kernel-net-tls-uaf-23240",
+        "mongodb-ops-manager-159120-159031-159121",
+        "ibm-cloud-pak-for-data-155723",
+        "google-agent-mesh-158226-158229",
+        "chainguard-melange-cmdi-156869",
+        "ibm-powervm-secure-boot-118361",
+        "nocobase-collection-fdw-rce-155833",
+        "eloquent-power-joins-sqli-159138",
+        "wordpress-bookster-rce-118520",
+        "hdf5-btree-overflow-159041-159042",
+        "ibm-contextforge-mcp-gateway-128883",
+        "linux-kernel-overlayfs-xattr-157697",
+        "webp-convert-tls-cert-155831"
       ]
     }
   ],
@@ -7510,6 +7532,1467 @@
           "url": "https://github.com/cypht-org/cypht/releases/tag/v2.15.0",
           "label": "Cypht v2.15.0 release fixing CVE-2026-157894",
           "checked_at": "2026-12-23T22:24:23Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-events-calendar-poi-95606",
+      "product": "WordPress The Events Calendar",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated PHP Object Injection in The Events Calendar <= 6.17.4, listed in VulnCheck KEV on Dec 23, 2026 as exploited in the wild; fixed in 6.17.4.1.",
+      "cves": [
+        "CVE-2026-95606"
+      ],
+      "affected": "WordPress The Events Calendar plugin versions through 6.17.4.",
+      "fixes": [
+        {
+          "component": "The Events Calendar",
+          "platform": "WordPress",
+          "branch": "6.17.x",
+          "version": "6.17.4.1",
+          "cves": [
+            "CVE-2026-95606"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-95606",
+            "patchstack-95606"
+          ]
+        }
+      ],
+      "summary": "Liquid Web / StellarWP The Events Calendar through 6.17.4 is vulnerable to unauthenticated PHP Object Injection via deserialization of untrusted data (CVE-2026-95606, CVSS 9.8). VulnCheck KEV added the flaw on December 23, 2026 citing active in-the-wild exploitation (not yet in CISA KEV).",
+      "action": "Update The Events Calendar immediately to version 6.17.4.1 or later and inspect WordPress logs and files for signs of compromise.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-95606"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-95606",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-95606"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-95606",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-95606",
+          "label": "MITRE CVE-2026-95606 (The Events Calendar <= 6.17.4 PHP Object Injection)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "patchstack-95606",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/the-events-calendar/vulnerability/wordpress-the-events-calendar-plugin-6-17-4-php-object-injection-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory for The Events Calendar CVE-2026-95606",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "exploitpulse-95606",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/liquid-web-stellarwp-the-events-calendar-2026-12-23",
+          "label": "ExploitPulse listing citing VulnCheck KEV active exploitation (Dec 23, 2026)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "exploitation",
+            "priority_reason",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shortpixel-image-optimizer-poi-114410",
+      "product": "WordPress ShortPixel Image Optimizer",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Subscriber+ PHP Object Injection via URL replacer in ShortPixel Image Optimizer 6.5.6-6.6.1, listed in VulnCheck KEV on Dec 23, 2026 as exploited in the wild; fixed in 6.6.2.",
+      "cves": [
+        "CVE-2026-114410"
+      ],
+      "affected": "WordPress ShortPixel Image Optimizer plugin versions 6.5.6 through 6.6.1.",
+      "fixes": [
+        {
+          "component": "ShortPixel Image Optimizer",
+          "platform": "WordPress",
+          "branch": "6.6.x",
+          "version": "6.6.2",
+          "cves": [
+            "CVE-2026-114410"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-114410",
+            "wpscan-114410"
+          ]
+        }
+      ],
+      "summary": "ShortPixel Image Optimizer versions 6.5.6 through 6.6.1 fail to re-serialize values after rewriting them in the database-wide URL replacer (CVE-2026-114410), enabling Subscriber+ users to trigger PHP Object Injection. VulnCheck KEV added the flaw on December 23, 2026 citing active in-the-wild exploitation (not yet in CISA KEV).",
+      "action": "Update ShortPixel Image Optimizer immediately to version 6.6.2 or later and audit WordPress accounts and logs for suspicious activity.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-114410"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-114410",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114410",
+          "label": "MITRE CVE-2026-114410 (ShortPixel Image Optimizer PHP Object Injection)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wpscan-114410",
+          "kind": "vendor_advisory",
+          "url": "https://wpscan.com/vulnerability/f1bb11a2-d0e1-4869-80a9-cadbfaf26fb5/",
+          "label": "WPScan advisory for ShortPixel Image Optimizer CVE-2026-114410",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "exploitpulse-114410",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/shortpixel-image-optimizer-2026-12-23",
+          "label": "ExploitPulse listing citing VulnCheck KEV active exploitation (Dec 23, 2026)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "exploitation",
+            "priority_reason",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motors-wordpress-lfi-54814",
+      "product": "WordPress Motors",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.1) PHP Local File Inclusion in StylemixThemes Motors <= 1.4.109, listed in VulnCheck KEV on Dec 23, 2026 as exploited in the wild; fixed in 1.4.110.",
+      "cves": [
+        "CVE-2026-54814"
+      ],
+      "affected": "WordPress StylemixThemes Motors plugin versions through 1.4.109.",
+      "fixes": [
+        {
+          "component": "Motors",
+          "platform": "WordPress",
+          "branch": "1.4.x",
+          "version": "1.4.110",
+          "cves": [
+            "CVE-2026-54814"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-54814",
+            "patchstack-54814"
+          ]
+        }
+      ],
+      "summary": "StylemixThemes Motors plugin through 1.4.109 is vulnerable to PHP Local File Inclusion due to improper control of filenames in include/require statements (CVE-2026-54814, CVSS 8.1). VulnCheck KEV added the flaw on December 23, 2026 citing active in-the-wild exploitation (not yet in CISA KEV).",
+      "action": "Update the WordPress Motors plugin immediately to version 1.4.110 or later and review web server logs for traversal or inclusion attempts.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-54814"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-54814",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-54814"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-54814",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-54814",
+          "label": "MITRE CVE-2026-54814 (StylemixThemes Motors <= 1.4.109 LFI)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "patchstack-54814",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/motors-car-dealership-classified-listings/vulnerability/wordpress-motors-plugin-1-4-109-local-file-inclusion-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory for Motors CVE-2026-54814",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "exploitpulse-54814",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/stylemixthemes-motors-2026-12-23",
+          "label": "ExploitPulse listing citing VulnCheck KEV active exploitation (Dec 23, 2026)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "exploitation",
+            "priority_reason",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-net-tls-uaf-23240",
+      "product": "Linux Kernel",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) Linux kernel net/tls use-after-free (CVE-2026-23240) now has a public working local-root exploit and kernelCTF write-up (Dec 22, 2026); fixed upstream in 6.12.75 and 6.18.16.",
+      "cves": [
+        "CVE-2026-23240"
+      ],
+      "affected": "Linux kernel 5.3 through 6.12.74 (and 6.18 prior to 6.18.16) with kernel TLS (net/tls) enabled; check distribution kernel status (including Ubuntu LTS).",
+      "fixes": [
+        {
+          "component": "Linux Kernel",
+          "platform": "Linux",
+          "branch": "6.12.x",
+          "version": "6.12.75",
+          "cves": [
+            "CVE-2026-23240"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-23240"
+          ]
+        },
+        {
+          "component": "Linux Kernel",
+          "platform": "Linux",
+          "branch": "6.18.x",
+          "version": "6.18.16",
+          "cves": [
+            "CVE-2026-23240"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-23240"
+          ]
+        }
+      ],
+      "summary": "A public working local-root exploit and Google kernelCTF write-up were published on December 22, 2026 for CVE-2026-23240 (CVSS 9.8), a race condition and use-after-free in Linux kernel net/tls socket teardown (tls_sw_cancel_work_tx). Local unprivileged users can escalate to root on unpatched kernels with kTLS enabled.",
+      "action": "Update Linux hosts to kernel 6.12.75, 6.18.16, or your distribution's patched kernel release (verify Ubuntu/RHEL tracker status for LTS kernels) and reboot.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-23240",
+          "dsr-23240"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-23240",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-23240"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-23240",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-23240",
+          "label": "MITRE CVE-2026-23240 (Linux kernel tls_sw_cancel_work_tx race condition)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "dsr-23240",
+          "kind": "researcher_report",
+          "url": "https://dailysecurityreview.com/resources/working-exploit-published-for-linux-net-tls-flaw-cve-2026-23240/",
+          "label": "Report on Dec 22, 2026 public working exploit for CVE-2026-23240",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ubuntu-23240",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/CVE-2026-23240",
+          "label": "Ubuntu CVE tracker for CVE-2026-23240",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-ops-manager-159120-159031-159121",
+      "product": "MongoDB Ops Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.4 v3.1 / 9.2 v4.0) unauthenticated password-reset token leak enabling local account takeover including Global Owner, plus two High flaws in MongoDB Ops Manager 7.0 < 7.0.23 and 8.0 < 8.0.25.",
+      "cves": [
+        "CVE-2026-159120",
+        "CVE-2026-159031",
+        "CVE-2026-159121"
+      ],
+      "affected": "MongoDB Ops Manager versions 7.0.0 prior to 7.0.23 and 8.0.0 prior to 8.0.25.",
+      "fixes": [
+        {
+          "component": "MongoDB Ops Manager",
+          "platform": "Server",
+          "branch": "7.0.x",
+          "version": "7.0.23",
+          "cves": [
+            "CVE-2026-159120",
+            "CVE-2026-159031",
+            "CVE-2026-159121"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159120",
+            "mongodb-om-8027"
+          ]
+        },
+        {
+          "component": "MongoDB Ops Manager",
+          "platform": "Server",
+          "branch": "8.0.x",
+          "version": "8.0.25",
+          "cves": [
+            "CVE-2026-159120",
+            "CVE-2026-159031",
+            "CVE-2026-159121"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159120",
+            "mongodb-om-8027"
+          ]
+        },
+        {
+          "component": "MongoDB Ops Manager",
+          "platform": "Server",
+          "branch": "9.0.x",
+          "version": "9.0.0",
+          "cves": [
+            "CVE-2026-159120",
+            "CVE-2026-159031",
+            "CVE-2026-159121"
+          ],
+          "source_ids": [
+            "mongodb-om-900"
+          ]
+        }
+      ],
+      "summary": "MongoDB disclosed three severe flaws in Ops Manager 7.0 (< 7.0.23) and 8.0 (< 8.0.25): CVE-2026-159120 (CVSS 9.4 v3.1 / 9.2 v4.0) exposes a valid password-reset credential to unauthenticated callers on accounts with no local password stored (such as after migrating from LDAP/SAML/OIDC to local auth), enabling account takeover; CVE-2026-159121 (CVSS 7.2 v3.1 / 8.6 v4.0) exposes plaintext password-reset tokens in the global audit feed to limited global roles; and CVE-2026-159031 (CVSS 7.5 v3.1 / 8.7 v4.0) enables memory exhaustion via unbounded Prometheus labels from Digest auth headers.",
+      "action": "Upgrade MongoDB Ops Manager to 7.0.23, 8.0.25, or 9.0.0+, and review local user accounts and audit access on instances that migrated from external authentication.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159120",
+          "mitre-cve-2026-159031",
+          "mitre-cve-2026-159121"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159120",
+          "score": 9.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159120"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159031",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159031"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159121",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159121"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159120",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159120",
+          "label": "MITRE CVE-2026-159120 (MongoDB Ops Manager reset-token leak)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159031",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159031",
+          "label": "MITRE CVE-2026-159031 (MongoDB Ops Manager Prometheus memory exhaustion)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159121",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159121",
+          "label": "MITRE CVE-2026-159121 (MongoDB Ops Manager audit feed reset-token leak)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mongodb-om-900",
+          "kind": "vendor_advisory",
+          "url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-900",
+          "label": "MongoDB Ops Manager 9.0.0 release notes",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "mongodb-om-8027",
+          "kind": "vendor_advisory",
+          "url": "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/#ops-manager-server-8027",
+          "label": "MongoDB Ops Manager 8.0 release notes",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-cloud-pak-for-data-155723",
+      "product": "IBM Cloud Pak for Data",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.1) code injection in IBM Cloud Pak for Data 5.4.0 enabling complete platform compromise; fixed in 5.4.0-Patch5.",
+      "cves": [
+        "CVE-2026-155723"
+      ],
+      "affected": "IBM Cloud Pak for Data version 5.4.0.",
+      "fixes": [
+        {
+          "component": "IBM Cloud Pak for Data",
+          "platform": "Server",
+          "branch": "5.4.0",
+          "version": "5.4.0-Patch5",
+          "cves": [
+            "CVE-2026-155723"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-155723",
+            "ibm-7301955"
+          ]
+        }
+      ],
+      "summary": "IBM Cloud Pak for Data 5.4.0 contains a critical code injection vulnerability (CVE-2026-155723, CVSS 9.1) allowing an adversary with platform administrator privileges to achieve complete compromise of the Cloud Pak for Data platform through multiple attack vectors.",
+      "action": "Apply IBM Cloud Pak for Data 5.4.0-Patch5 per IBM Security Bulletin 7301955.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-155723"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155723",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155723"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-155723",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155723",
+          "label": "MITRE CVE-2026-155723 (IBM Cloud Pak for Data 5.4.0 code injection)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-7301955",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7301955",
+          "label": "IBM Security Bulletin 7301955 (Cloud Pak for Data 5.4.0-Patch5)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google-agent-mesh-158226-158229",
+      "product": "Google Agent Mesh",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High (CVSS 8.6 v4.0) authorization bypasses in Google Agent Mesh v0.1.0-rc.9 < 0.3.0 (MCP allowed_tools header spoofing and caller-controlled border JWT audience); fixed in v0.3.0.",
+      "cves": [
+        "CVE-2026-158226",
+        "CVE-2026-158229"
+      ],
+      "affected": "Google Agent Mesh (github.com/google/agentmesh) versions v0.1.0-rc.9 prior to v0.3.0.",
+      "fixes": [
+        {
+          "component": "Google Agent Mesh",
+          "platform": "Cross-platform",
+          "branch": "0.x",
+          "version": "0.3.0",
+          "cves": [
+            "CVE-2026-158226",
+            "CVE-2026-158229"
+          ],
+          "source_ids": [
+            "ghsa-agentmesh-158226",
+            "ghsa-agentmesh-158229"
+          ]
+        }
+      ],
+      "summary": "Google disclosed two High-severity policy bypasses in Agent Mesh v0.1.0-rc.9 through v0.2.x: CVE-2026-158226 (CVSS 8.6 v4.0) trusts a client-supplied X-Mesh-Mcp-Tool HTTP header in Envoy ext_authz/ext_proc to bypass allowed_tools restrictions, and CVE-2026-158229 (CVSS 8.6 v4.0) lets callers control the egress border JWT audience in POST /sts/token.",
+      "action": "Upgrade Google Agent Mesh to version v0.3.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-158226",
+          "mitre-cve-2026-158229"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158226",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158226"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158229",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158229"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158226",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158226",
+          "label": "MITRE CVE-2026-158226 (Google Agent Mesh X-Mesh-Mcp-Tool bypass)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158229",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158229",
+          "label": "MITRE CVE-2026-158229 (Google Agent Mesh border JWT audience bypass)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-agentmesh-158226",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/google/agentmesh/security/advisories/GHSA-qp8f-gxq7-x6h9",
+          "label": "GitHub Security Advisory GHSA-qp8f-gxq7-x6h9 (Agent Mesh v0.3.0)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-agentmesh-158229",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/google/agentmesh/security/advisories/GHSA-gwq9-733j-cg85",
+          "label": "GitHub Security Advisory GHSA-gwq9-733j-cg85 (Agent Mesh v0.3.0)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chainguard-melange-cmdi-156869",
+      "product": "Chainguard melange",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.4 v4.0) OS command injection in Chainguard melange < 0.59.1 when running melange license-check on crafted .melange.yaml or APK files; fixed in 0.59.1.",
+      "cves": [
+        "CVE-2026-156869"
+      ],
+      "affected": "Chainguard melange versions prior to 0.59.1.",
+      "fixes": [
+        {
+          "component": "melange",
+          "platform": "Linux",
+          "branch": "0.59.x",
+          "version": "0.59.1",
+          "cves": [
+            "CVE-2026-156869"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-156869",
+            "ghsa-melange-156869"
+          ]
+        }
+      ],
+      "summary": "Chainguard melange through 0.59.0 contains an OS command injection vulnerability (CVE-2026-156869, CVSS 8.4 v4.0) that allows arbitrary host command execution when a developer or CI job runs melange license-check on a crafted .melange.yaml file or APK containing one.",
+      "action": "Upgrade Chainguard melange to version 0.59.1 or later across developer workstations and CI/CD pipelines.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-156869"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156869",
+          "score": 8.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156869"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-156869",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156869",
+          "label": "MITRE CVE-2026-156869 (Chainguard melange license-check OS command injection)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-melange-156869",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/chainguard-dev/melange/security/advisories/GHSA-w4g6-4fqv-mh9x",
+          "label": "GitHub Security Advisory GHSA-w4g6-4fqv-mh9x (melange 0.59.1)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-powervm-secure-boot-118361",
+      "product": "IBM PowerVM Hypervisor",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.0) improper certificate validation in IBM Power Systems partition firmware Linux image verification (Secure Boot bypass); firmware updates available.",
+      "cves": [
+        "CVE-2026-118361"
+      ],
+      "affected": "IBM Power Systems Firmware FW1120.00-FW1120.02, FW1110.00-FW1110.32, and FW1060.00-FW1060.82.",
+      "fixes": [
+        {
+          "component": "PowerVM Hypervisor Firmware",
+          "platform": "IBM Power",
+          "branch": "FW1110",
+          "version": "FW1110.33 (1110_141)",
+          "cves": [
+            "CVE-2026-118361"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-118361",
+            "ibm-7300771"
+          ]
+        },
+        {
+          "component": "PowerVM Hypervisor Firmware",
+          "platform": "IBM Power",
+          "branch": "FW1120",
+          "version": "FW1120.03 (1120_172) / FW1120.10 (1120_191)",
+          "cves": [
+            "CVE-2026-118361"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-118361",
+            "ibm-7300771"
+          ]
+        }
+      ],
+      "summary": "IBM Power Systems partition firmware (FW1060, FW1110, FW1120) contains an improper certificate validation vulnerability in Linux image verification (CVE-2026-118361, CVSS 8.0) that can allow Secure Boot verification bypass under specific conditions.",
+      "action": "Install IBM Power Systems firmware FW1110.33 (1110_141), FW1120.03 (1120_172)/FW1120.10 (1120_191), or newer per IBM Security Bulletin 7300771.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-118361"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-118361",
+          "score": 8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-118361"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-118361",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-118361",
+          "label": "MITRE CVE-2026-118361 (IBM PowerVM improper certificate validation)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-7300771",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7300771",
+          "label": "IBM Security Bulletin 7300771 (Power Systems firmware update)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nocobase-collection-fdw-rce-155833",
+      "product": "NocoBase",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "High (CVSS 7.2 v3.1 / 8.6 v4.0) code execution in deprecated NocoBase @nocobase/plugin-collection-fdw 2.0.3-2.2.64; plugin will not be patched and must be disabled or removed.",
+      "cves": [
+        "CVE-2026-155833"
+      ],
+      "affected": "NocoBase @nocobase/plugin-collection-fdw versions 2.0.3 through 2.2.64.",
+      "fixes": [],
+      "summary": "NocoBase's deprecated @nocobase/plugin-collection-fdw plugin (2.0.3 through 2.2.64) contains a code execution vulnerability in databaseServers:testConnection (CVE-2026-155833, CVSS 7.2 v3.1 / 8.6 v4.0) because request values are spread unfiltered into the Sequelize Database constructor (dialectModulePath). The plugin is deprecated and will not receive a patch.",
+      "action": "Disable and remove @nocobase/plugin-collection-fdw from all NocoBase deployments immediately, and restrict access to databaseServers:testConnection.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-155833"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155833",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155833"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-155833",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155833",
+          "label": "MITRE CVE-2026-155833 (NocoBase plugin-collection-fdw code execution)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "github-nocobase-11974",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/nocobase/nocobase/pull/11974",
+          "label": "NocoBase GitHub PR #11974 (plugin-collection-fdw deprecation)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eloquent-power-joins-sqli-159138",
+      "product": "eloquent-power-joins",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.1 v3.1 / 9.3 v4.0) SQL injection in kirschbaum-development/eloquent-power-joins < 4.4.0 via orderByPowerJoins(); fixed in 4.4.0.",
+      "cves": [
+        "CVE-2026-159138"
+      ],
+      "affected": "kirschbaum-development/eloquent-power-joins Laravel package versions prior to 4.4.0.",
+      "fixes": [
+        {
+          "component": "eloquent-power-joins",
+          "platform": "PHP / Laravel",
+          "branch": "4.x",
+          "version": "4.4.0",
+          "cves": [
+            "CVE-2026-159138"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159138",
+            "github-epj-282"
+          ]
+        }
+      ],
+      "summary": "kirschbaum-development/eloquent-power-joins before 4.4.0 contains a critical SQL injection vulnerability (CVE-2026-159138, CVSS 9.1 v3.1 / 9.3 v4.0) when an attacker controls the aggregation argument passed to orderByPowerJoins().",
+      "action": "Upgrade kirschbaum-development/eloquent-power-joins to version 4.4.0 or later via Composer.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159138"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159138",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159138"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159138",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159138",
+          "label": "MITRE CVE-2026-159138 (eloquent-power-joins SQL injection)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "github-epj-282",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/kirschbaum-development/eloquent-power-joins/pull/282",
+          "label": "eloquent-power-joins PR #282 fixing CVE-2026-159138",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-bookster-rce-118520",
+      "product": "WordPress Bookster",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High (CVSS 8.8) Authenticated (Subscriber+) Remote Code Execution via sanitize_callback JSON parameter in Bookster <= 3.3.0; no patched version confirmed yet in CVE record.",
+      "cves": [
+        "CVE-2026-118520"
+      ],
+      "affected": "WordPress Bookster – Appointment Booking Management System plugin versions through 3.3.0.",
+      "fixes": [],
+      "summary": "The WordPress Bookster plugin through 3.3.0 allows authenticated users with Subscriber-level access or higher to achieve Remote Code Execution via any JSON key containing a sanitize_callback parameter (CVE-2026-118520, CVSS 8.8).",
+      "action": "Disable user self-registration and audit Subscriber accounts, apply a WAF rule or deactivate Bookster until a patched release beyond 3.3.0 is confirmed available.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-118520"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-118520",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-118520"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-118520",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-118520",
+          "label": "MITRE CVE-2026-118520 (Bookster <= 3.3.0 Subscriber+ RCE)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wordfence-118520",
+          "kind": "vendor_advisory",
+          "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9a7d544d-1b9e-4940-842f-c1d4ba5cc146?source=cve",
+          "label": "Wordfence advisory for Bookster CVE-2026-118520",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdf5-btree-overflow-159041-159042",
+      "product": "HDF5",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High (CVSS 8.5 v4.0) out-of-bounds read/write and heap buffer overflow flaws in HDF5 <= 2.3.0 via crafted HDF5 v2 B-tree headers; fixed upstream in PR #6935.",
+      "cves": [
+        "CVE-2026-159041",
+        "CVE-2026-159042"
+      ],
+      "affected": "The HDF Group HDF5 library versions through 2.3.0.",
+      "fixes": [
+        {
+          "component": "HDF5",
+          "platform": "Cross-platform",
+          "branch": "2.3.x",
+          "version": "commit 6ce446909857 / PR #6935",
+          "cves": [
+            "CVE-2026-159041",
+            "CVE-2026-159042"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159042",
+            "github-hdf5-6935"
+          ]
+        }
+      ],
+      "summary": "The HDF Group disclosed two High-severity memory corruption flaws in HDF5 through 2.3.0: CVE-2026-159041 (CVSS 8.5 v4.0) causes out-of-bounds reads and writes from unchecked v2 B-tree node record counts, and CVE-2026-159042 (CVSS 8.5 v4.0) triggers a heap buffer overflow in H5G__dense_build_table and H5A__dense_build_table, risking DoS or arbitrary code execution when opening crafted HDF5 files.",
+      "action": "Apply the upstream HDF5 fix from PR #6935 (commit 6ce446909857) or upgrade to the next patched release once packaged, and avoid processing untrusted HDF5 files on unpatched builds.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159041",
+          "mitre-cve-2026-159042"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159041",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159041"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159042",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159042"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159041",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159041",
+          "label": "MITRE CVE-2026-159041 (HDF5 v2 B-tree OOB read/write)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159042",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159042",
+          "label": "MITRE CVE-2026-159042 (HDF5 v2 B-tree heap buffer overflow)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "github-hdf5-6935",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/HDFGroup/hdf5/pull/6935",
+          "label": "HDF5 GitHub PR #6935 fixing CVE-2026-159041 and CVE-2026-159042",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-contextforge-mcp-gateway-128883",
+      "product": "IBM ContextForge MCP Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 8.1) improper authorization in IBM ContextForge MCP Gateway 1.0.0-1.1.1 allowing a team-scoped API token to access another team; fixed in v1.1.2 (and v1.1.3).",
+      "cves": [
+        "CVE-2026-128883"
+      ],
+      "affected": "IBM ContextForge MCP Gateway versions 1.0.0 through 1.1.1.",
+      "fixes": [
+        {
+          "component": "IBM ContextForge MCP Gateway",
+          "platform": "Cross-platform",
+          "branch": "1.1.x",
+          "version": "1.1.2",
+          "cves": [
+            "CVE-2026-128883"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-128883",
+            "ibm-7300252"
+          ]
+        }
+      ],
+      "summary": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 contains an improper authorization flaw (CVE-2026-128883, CVSS 8.1) that allows an API token scoped to a single team to access another team's resources and sensitive information when the underlying user belongs to multiple teams.",
+      "action": "Upgrade IBM ContextForge MCP Gateway to v1.1.2 or v1.1.3+. If unable to upgrade immediately, revoke single-team API tokens belonging to multi-team users.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-128883"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-128883",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-128883"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-128883",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128883",
+          "label": "MITRE CVE-2026-128883 (IBM ContextForge MCP Gateway cross-team token access)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-7300252",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7300252",
+          "label": "IBM Security Bulletin 7300252 (ContextForge MCP Gateway v1.1.2)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-overlayfs-xattr-157697",
+      "product": "Linux Kernel",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "OverlayFS missing ownership check on system.* xattrs (CVE-2026-157697) lets local users copy up files they do not own; fixed in Linux 6.18.71 (LTS) and 7.3.11 (stable) released Dec 23, 2026.",
+      "cves": [
+        "CVE-2026-157697"
+      ],
+      "affected": "Linux kernel 4.8 prior to 6.18.71 (LTS) and 7.3.11 (stable) using OverlayFS.",
+      "fixes": [
+        {
+          "component": "Linux Kernel",
+          "platform": "Linux",
+          "branch": "6.18.x",
+          "version": "6.18.71",
+          "cves": [
+            "CVE-2026-157697"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-157697"
+          ]
+        },
+        {
+          "component": "Linux Kernel",
+          "platform": "Linux",
+          "branch": "7.3.x",
+          "version": "7.3.11",
+          "cves": [
+            "CVE-2026-157697"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-157697"
+          ]
+        }
+      ],
+      "summary": "Linux kernel OverlayFS lacked an ownership check before changing system.* extended attributes (CVE-2026-157697), allowing a local task to copy up files it does not own. Upstream stable releases 6.18.71 (LTS) and 7.3.11 shipped fixes on December 23, 2026.",
+      "action": "Update Linux systems (especially multi-user and container hosts using OverlayFS) to kernel 6.18.71, 7.3.11, or your distribution's patched kernel release.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157697"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157697",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157697",
+          "label": "MITRE CVE-2026-157697 (Linux kernel OverlayFS system.* xattr ownership check)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "kernel-157697",
+          "kind": "vendor_advisory",
+          "url": "https://git.kernel.org/stable/c/87e63daadb0bad5d34443e2389a6ac9c12f4d3e4",
+          "label": "Linux kernel stable commit fixing CVE-2026-157697",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webp-convert-tls-cert-155831",
+      "product": "WebP Convert",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High (CVSS 6.5 v3.1 / 8.3 v4.0) improper TLS certificate validation in rosell-dk/webp-convert < 2.10.3 Wpc and Ewww converters; fixed in 2.10.3.",
+      "cves": [
+        "CVE-2026-155831"
+      ],
+      "affected": "rosell-dk/webp-convert PHP library versions prior to 2.10.3.",
+      "fixes": [
+        {
+          "component": "WebP Convert",
+          "platform": "PHP",
+          "branch": "2.10.x",
+          "version": "2.10.3",
+          "cves": [
+            "CVE-2026-155831"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-155831",
+            "github-webp-convert-374"
+          ]
+        }
+      ],
+      "summary": "rosell-dk/webp-convert before 2.10.3 disables TLS certificate validation in its Wpc and Ewww image converters (CVE-2026-155831, CVSS 6.5 v3.1 / 8.3 v4.0), allowing man-in-the-middle attackers to intercept or tamper with conversion API requests and credentials.",
+      "action": "Upgrade rosell-dk/webp-convert to version 2.10.3 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-155831"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155831",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155831"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-155831",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155831",
+          "label": "MITRE CVE-2026-155831 (WebP Convert improper TLS certificate validation)",
+          "checked_at": "2026-12-24T00:27:31Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "github-webp-convert-374",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rosell-dk/webp-convert/commit/fe2a53ca23560302fc06354c6183e68dfc9bdd6b",
+          "label": "WebP Convert commit fixing CVE-2026-155831",
+          "checked_at": "2026-12-24T00:27:31Z",
           "supports": [
             "fixes",
             "action"
