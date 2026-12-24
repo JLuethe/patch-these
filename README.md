@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-24.md) · [Structured data](data/2026-12-24.json)
 
-Coverage: 24 December 2026. Updated: 24 Dec 2026 · 12:28 PM PST.
+Coverage: 24 December 2026. Updated: 24 Dec 2026 · 2:21 PM PST.
 
 ### Early signals: not yet verified
 
@@ -69,6 +69,12 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 12:28 PM PST.
 - **[MongoDB Ops Manager](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-mongodb-ops-manager-ssti-dos-159599) — Act soon / Update:** Upgrade MongoDB Ops Manager to 7.0.23 or 8.0.25 (or newer).
 - **[BlueZ](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-bluez-encode-pdu-heap-overflow-159594) — Act soon / Mitigate:** Disable Bluetooth on Linux servers and endpoints where it is not required, and track your Linux distribution's BlueZ security errata for CVE-2026-159594.
 - **[Elastic Kibana (Agent Builder)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-elastic-kibana-agent-builder-156665) — Act soon / Update:** Upgrade self-managed Elastic Kibana deployments to version 9.5.9 and audit recent Agent Builder activity if an AI connector or Alert analysis workflow was enabled.
+- **[Argo CD](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-argocd-core-rce-xss-dec2026) — Act soon / Update:** Upgrade Argo CD to 3.4.19, 3.5.13, or 3.6.7 (or later) promptly, and review tracked repositories and Application permissions for unexpected changes.
+- **[Convex Auth (convex-auth)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-convex-auth-account-takeover-159417-159420-159421) — Act soon / Update:** Upgrade convex-auth to version 0.0.100 or later and review authentication logs for anomalous phone sign-ins or repeated verification-code attempts.
+- **[Open WebUI](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-open-webui-terminal-preview-xss-154786-154691) — Act soon / Update:** Upgrade Open WebUI to version 0.13.5 or later (or at least 0.12.4 if still on the 0.12.x line) and rotate terminal server credentials if untrusted pages were previewed.
+- **[IBM ContextForge MCP Gateway](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-ibm-contextforge-mcp-gateway-133123-130564) — Act soon / Update:** Upgrade IBM ContextForge MCP Gateway to v1.1.3 (which resolves both flaws) and verify SSO\_ALLOW\_PROVIDER\_LINKING remains disabled unless explicitly required.
+- **[one-mcp](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-one-mcp-credential-disclosure-159135) — Act soon / Update:** Rebuild and deploy one-mcp from upstream commit 905de3f8 or later (or block non-admin access to /api/mcp\_market/installed and disable self-registration until updated), then rotate any stored MCP service credentials.
+- **[Directus](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-directus-convertwildcards-dos-159169) — Act soon / Update:** Upgrade Directus to version 12.8.0 or later.
 - **[Quarkus MCP Server (quarkus-mcp-server-core)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-quarkus-mcp-server-response-forgery-157949) — Monitor / Mitigate:** Monitor Red Hat and Quarkus MCP Server releases for a patch to CVE-2026-157949, and restrict MCP server access to trusted clients.
 - **[BusyBox (wget)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-busybox-wget-redirect-creds-157325) — Monitor / Mitigate:** Avoid passing credentials inside URLs to BusyBox wget when fetching untrusted or redirectable endpoints, and monitor upstream BusyBox for a fix.
 - **[GDPR extension for Joomla (storejextensions.org)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-joomla-gdpr-extension-session-id-154966) — Monitor / Update:** Update the storejextensions.org GDPR extension for Joomla to 2.31.5, even if you previously installed 2.31.2, and purge page caches.

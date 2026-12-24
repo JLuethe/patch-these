@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-24T20:28:07Z",
+  "updated_at": "2026-12-24T22:21:00Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -78,6 +78,18 @@
         "bluez-encode-pdu-heap-overflow-159594",
         "elastic-kibana-agent-builder-156665",
         "mongodb-vscode-command-link-rce-155000"
+      ]
+    },
+    {
+      "at": "2026-12-24T22:21:00Z",
+      "summary": "2 PM social scan: added 6 verified Act soon items (Argo CD core RCE/XSS CVE-2026-159562/159564/159568/159571, Convex Auth account takeover & rate-limit bypass CVE-2026-159417/159420/159421, Open WebUI terminal preview path traversal & XSS CVE-2026-154786/154691, IBM ContextForge MCP Gateway A2A & SSO flaws CVE-2026-133123/130564, one-mcp credential disclosure CVE-2026-159135, Directus heap exhaustion DoS CVE-2026-159169).",
+      "item_ids": [
+        "argocd-core-rce-xss-dec2026",
+        "convex-auth-account-takeover-159417-159420-159421",
+        "open-webui-terminal-preview-xss-154786-154691",
+        "ibm-contextforge-mcp-gateway-133123-130564",
+        "one-mcp-credential-disclosure-159135",
+        "directus-convertwildcards-dos-159169"
       ]
     }
   ],
@@ -3818,6 +3830,669 @@
           "supports": [
             "summary",
             "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "argocd-core-rce-xss-dec2026",
+      "product": "Argo CD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Multiple critical vulnerabilities disclosed Dec 24 in Argo CD core, including two CVSS 3.1 9.9 / 4.0 9.4 repo-server RCE flaws (CVE-2026-159562, CVE-2026-159564), a CVSS 4.0 9.3 stored XSS in /api/badge (CVE-2026-159568), and proxy-extension header spoofing (CVE-2026-159571).",
+      "cves": [
+        "CVE-2026-159562",
+        "CVE-2026-159564",
+        "CVE-2026-159568",
+        "CVE-2026-159571"
+      ],
+      "affected": "Argo CD versions prior to 3.4.19, 3.5.13, and 3.6.7 (specific affected ranges start at 1.2.0–2.9.0 depending on the flaw; additional advisories disclosed the same day cover earlier 2.x/3.x branches).",
+      "fixes": [
+        {
+          "component": "Argo CD",
+          "version": "3.4.19",
+          "platform": "Cross-platform (Kubernetes)",
+          "branch": "3.4.x",
+          "cves": [
+            "CVE-2026-159562",
+            "CVE-2026-159564",
+            "CVE-2026-159568",
+            "CVE-2026-159571"
+          ],
+          "source_ids": [
+            "ghsa-argocd-159562",
+            "ghsa-argocd-159564",
+            "ghsa-argocd-159568",
+            "ghsa-argocd-159571"
+          ]
+        },
+        {
+          "component": "Argo CD",
+          "version": "3.5.13",
+          "platform": "Cross-platform (Kubernetes)",
+          "branch": "3.5.x",
+          "cves": [
+            "CVE-2026-159562",
+            "CVE-2026-159564",
+            "CVE-2026-159568",
+            "CVE-2026-159571"
+          ],
+          "source_ids": [
+            "ghsa-argocd-159562",
+            "ghsa-argocd-159564",
+            "ghsa-argocd-159568",
+            "ghsa-argocd-159571"
+          ]
+        },
+        {
+          "component": "Argo CD",
+          "version": "3.6.7",
+          "platform": "Cross-platform (Kubernetes)",
+          "branch": "3.6.x",
+          "cves": [
+            "CVE-2026-159562",
+            "CVE-2026-159564",
+            "CVE-2026-159568",
+            "CVE-2026-159571"
+          ],
+          "source_ids": [
+            "ghsa-argocd-159562",
+            "ghsa-argocd-159564",
+            "ghsa-argocd-159568",
+            "ghsa-argocd-159571"
+          ]
+        }
+      ],
+      "summary": "Argo CD disclosed a wave of critical vulnerabilities on Dec 24. CVE-2026-159562 (CVSS 3.1 9.9 / 4.0 9.4) lets an attacker who can push to a tracked repository symlink files into the clone's .git directory for code execution in repo-server or commit-server; CVE-2026-159564 (CVSS 3.1 9.9 / 4.0 9.4) allows authenticated users with applications,get permission to execute commands in repo-server via Kustomize Helm releaseName argument injection; CVE-2026-159568 (CVSS 3.1 8.7 / 4.0 9.3) is a stored XSS in the unauthenticated /api/badge SVG endpoint; and CVE-2026-159571 (CVSS 3.1 8.2 / 4.0 8.8) allows identity and target-cluster header spoofing on proxy extensions. Six additional advisories disclosed the same day affect earlier 2.x/3.x branches and are already resolved in these releases.",
+      "action": "Upgrade Argo CD to 3.4.19, 3.5.13, or 3.6.7 (or later) promptly, and review tracked repositories and Application permissions for unexpected changes.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159562",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-argocd-159562"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159562",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-argocd-159562"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159564",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-argocd-159564"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159568",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-argocd-159568"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159571",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-argocd-159571"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-argocd-159562",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m",
+          "label": "Argo CD Advisory GHSA-32j2-vqvw-hj3m (CVE-2026-159562)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-argocd-159564",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw",
+          "label": "Argo CD Advisory GHSA-43vj-mr2c-f2gw (CVE-2026-159564)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-argocd-159568",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-88wr-8qw5-5gwv",
+          "label": "Argo CD Advisory GHSA-88wr-8qw5-5gwv (CVE-2026-159568)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-argocd-159571",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-fjhc-m6c2-3224",
+          "label": "Argo CD Advisory GHSA-fjhc-m6c2-3224 (CVE-2026-159571)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "convex-auth-account-takeover-159417-159420-159421",
+      "product": "Convex Auth (convex-auth)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three critical unauthenticated account-takeover and sign-in rate-limit bypass flaws (CVSS 4.0 9.1–9.3) in Convex Auth prior to 0.0.100.",
+      "cves": [
+        "CVE-2026-159417",
+        "CVE-2026-159420",
+        "CVE-2026-159421"
+      ],
+      "affected": "Convex Auth versions prior to 0.0.100 (CVE-2026-159421 affects 0.0.25 through 0.0.97; CVE-2026-159417 affects versions prior to 0.0.99; CVE-2026-159420 affects versions prior to 0.0.100).",
+      "fixes": [
+        {
+          "component": "convex-auth",
+          "version": "0.0.100",
+          "platform": "Cross-platform (Node.js / Convex)",
+          "branch": "0.0.x",
+          "cves": [
+            "CVE-2026-159417",
+            "CVE-2026-159420",
+            "CVE-2026-159421"
+          ],
+          "source_ids": [
+            "ghsa-convex-159417",
+            "ghsa-convex-159420",
+            "ghsa-convex-159421"
+          ]
+        }
+      ],
+      "summary": "Convex Auth disclosed three critical authentication flaws on Dec 24. CVE-2026-159417 (CVSS 3.1 9.1 / 4.0 9.3, fixed in 0.0.99) lets unauthenticated attackers supply a victim's email alongside their own phone number to phone sign-in providers to take over the victim's account. CVE-2026-159420 (CVSS 4.0 9.1, fixed in 0.0.100) and CVE-2026-159421 (CVSS 4.0 9.1, fixed in 0.0.98) allow unauthenticated attackers to bypass failed-attempt rate limits in verifyCodeAndSignInImpl() via email case/whitespace variants or code-only requests to brute-force verification, OTP, or password-reset codes.",
+      "action": "Upgrade convex-auth to version 0.0.100 or later and review authentication logs for anomalous phone sign-ins or repeated verification-code attempts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159417",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-convex-159417"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159417",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-convex-159417"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159420",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-convex-159420"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159421",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-convex-159421"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-convex-159417",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6",
+          "label": "Convex Auth Advisory GHSA-v5f6-vr9p-5pr6 (CVE-2026-159417)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-convex-159420",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/convex/convex-auth/security/advisories/GHSA-2rvq-qw9x-f762",
+          "label": "Convex Auth Advisory GHSA-2rvq-qw9x-f762 (CVE-2026-159420)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-convex-159421",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/convex/convex-auth/security/advisories/GHSA-hmvv-g278-4x95",
+          "label": "Convex Auth Advisory GHSA-hmvv-g278-4x95 (CVE-2026-159421)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-webui-terminal-preview-xss-154786-154691",
+      "product": "Open WebUI",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 3.1 9.6) path traversal in the Browser tab terminal preview proxy (CVE-2026-154786) allows reaching connected terminal server APIs, alongside a high-severity (CVSS 3.1 8.1) XSS in chat Input Variables (CVE-2026-154691).",
+      "cves": [
+        "CVE-2026-154786",
+        "CVE-2026-154691"
+      ],
+      "affected": "Open WebUI 0.13.0 through 0.13.4 with Tool Servers enabled and a terminal server connection configured (CVE-2026-154786); Open WebUI 0.6.16 through 0.12.3 (CVE-2026-154691).",
+      "fixes": [
+        {
+          "component": "Open WebUI",
+          "version": "0.13.5",
+          "platform": "Cross-platform (Python / Docker)",
+          "branch": "0.13.x",
+          "cves": [
+            "CVE-2026-154786"
+          ],
+          "source_ids": [
+            "ghsa-openwebui-154786",
+            "openwebui-rel-0-13-5"
+          ]
+        },
+        {
+          "component": "Open WebUI",
+          "version": "0.12.4",
+          "platform": "Cross-platform (Python / Docker)",
+          "branch": "0.12.x",
+          "cves": [
+            "CVE-2026-154691"
+          ],
+          "source_ids": [
+            "ghsa-openwebui-154691"
+          ]
+        }
+      ],
+      "summary": "Open WebUI published two advisories on Dec 24. CVE-2026-154786 (CVSS 3.1 9.6 Critical, fixed in 0.13.5) is a path traversal in the Browser tab's terminal preview proxy: when Tool Servers and a terminal server connection are configured, an attacker-controlled page opened by a user can escape the preview path and invoke non-administrative terminal API operations (including file operations and command execution) using the connection's credentials. CVE-2026-154691 (CVSS 3.1 8.1 High, fixed in 0.12.4) lets crafted chat links, shared prompts, or cloned shared chats execute arbitrary script in the Open WebUI origin via the chat Input Variables form.",
+      "action": "Upgrade Open WebUI to version 0.13.5 or later (or at least 0.12.4 if still on the 0.12.x line) and rotate terminal server credentials if untrusted pages were previewed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154786",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-openwebui-154786"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154691",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-openwebui-154691"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-openwebui-154786",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7",
+          "label": "Open WebUI Advisory GHSA-p369-m483-pcw7 (CVE-2026-154786)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-openwebui-154691",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2",
+          "label": "Open WebUI Advisory GHSA-67rj-44q7-wxp2 (CVE-2026-154691)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "openwebui-rel-0-13-5",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.13.5",
+          "label": "Open WebUI v0.13.5 Release Notes",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-contextforge-mcp-gateway-133123-130564",
+      "product": "IBM ContextForge MCP Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity cross-tenant authorization bypass (CVE-2026-133123, CVSS 8.2) lets an authenticated user invoke another tenant's private A2A agent with its stored credential, alongside an SSO account-takeover flaw (CVE-2026-130564, CVSS 7.4).",
+      "cves": [
+        "CVE-2026-133123",
+        "CVE-2026-130564"
+      ],
+      "affected": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 (CVE-2026-133123) and 1.0.0 through 1.1.1 (CVE-2026-130564).",
+      "fixes": [
+        {
+          "component": "IBM ContextForge MCP Gateway",
+          "version": "1.1.3",
+          "platform": "Cross-platform",
+          "branch": "1.1.x",
+          "cves": [
+            "CVE-2026-133123",
+            "CVE-2026-130564"
+          ],
+          "source_ids": [
+            "ibm-bulletin-7302182",
+            "ibm-bulletin-7300255"
+          ]
+        }
+      ],
+      "summary": "IBM published two security bulletins for ContextForge MCP Gateway. CVE-2026-133123 (CVSS 3.1 8.2, fixed in 1.1.3) is a missing authorization check on agent-to-agent (A2A) tool invocation that lets an authenticated user invoke another tenant's private A2A agent using that tenant's stored credentials. CVE-2026-130564 (CVSS 3.1 7.4, fixed in 1.1.2) is an improper authentication flaw in SSO account linking that allows a remote attacker to take over an existing user account when SSO_ALLOW_PROVIDER_LINKING is enabled.",
+      "action": "Upgrade IBM ContextForge MCP Gateway to v1.1.3 (which resolves both flaws) and verify SSO_ALLOW_PROVIDER_LINKING remains disabled unless explicitly required.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-133123",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-bulletin-7302182"
+          ]
+        },
+        {
+          "cve": "CVE-2026-130564",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-bulletin-7300255"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ibm-bulletin-7302182",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7302182",
+          "label": "IBM Security Bulletin 7302182: ContextForge MCP Gateway A2A Authorization Bypass (CVE-2026-133123)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "ibm-bulletin-7300255",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7300255",
+          "label": "IBM Security Bulletin 7300255: ContextForge MCP Gateway SSO Account Linking (CVE-2026-130564)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-mcp-credential-disclosure-159135",
+      "product": "one-mcp",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Authenticated non-admin users (including self-registered accounts) can read administrator-stored MCP API keys, bearer tokens, and passwords from GET /api/mcp_market/installed in one-mcp through v1.0.13.",
+      "cves": [
+        "CVE-2026-159135"
+      ],
+      "affected": "one-mcp through version 1.0.13.",
+      "fixes": [
+        {
+          "component": "one-mcp",
+          "version": "commit 905de3f8 (post-1.0.13)",
+          "platform": "Cross-platform (Go)",
+          "branch": "main",
+          "cves": [
+            "CVE-2026-159135"
+          ],
+          "source_ids": [
+            "ghsa-onemcp-159135",
+            "onemcp-commit-905de3f8"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159135 (GHSA-v45f-f96r-pmq4, CVSS 3.1 6.5 / 4.0 7.1) affects one-mcp through v1.0.13. Because GET /api/mcp_market/installed lacks an AdminAuth() check, any authenticated non-administrative user—including a self-registered account—can retrieve administrator-configured API keys, bearer tokens, and passwords stored in default_envs_json, headers_json, and args_json. Upstream committed a fix (905de3f8), though no new release tag after v1.0.13 has been published yet.",
+      "action": "Rebuild and deploy one-mcp from upstream commit 905de3f8 or later (or block non-admin access to /api/mcp_market/installed and disable self-registration until updated), then rotate any stored MCP service credentials.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159135",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-onemcp-159135"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159135",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-onemcp-159135"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-onemcp-159135",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-v45f-f96r-pmq4",
+          "label": "GitHub Advisory GHSA-v45f-f96r-pmq4 (CVE-2026-159135)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action",
+            "fixes"
+          ]
+        },
+        {
+          "id": "onemcp-commit-905de3f8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/burugo/one-mcp/commit/905de3f8dfa873708c78ef770288de47f543a860",
+          "label": "one-mcp fix commit 905de3f8",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directus-convertwildcards-dos-159169",
+      "product": "Directus",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 3.1 7.5 / 4.0 8.7) single-request Node.js heap exhaustion DoS in Directus before 12.8.0 for any user with collection read access.",
+      "cves": [
+        "CVE-2026-159169"
+      ],
+      "affected": "Directus versions prior to 12.8.0.",
+      "fixes": [
+        {
+          "component": "Directus",
+          "version": "12.8.0",
+          "platform": "Cross-platform (Node.js)",
+          "branch": "12.x",
+          "cves": [
+            "CVE-2026-159169"
+          ],
+          "source_ids": [
+            "ghsa-directus-159169"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159169 (GHSA-vwj3-5xq8-697h, CVSS 3.1 7.5 / 4.0 8.7) affects Directus before 12.8.0. In convertWildcards(), an attacker with collection read access can send a single API request combining wildcard fields and a wildcard alias key to repeatedly re-insert wildcards, exhausting the Node.js heap and crashing the Directus API.",
+      "action": "Upgrade Directus to version 12.8.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159169",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-directus-159169"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159169",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-directus-159169"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-directus-159169",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-vwj3-5xq8-697h",
+          "label": "GitHub Advisory GHSA-vwj3-5xq8-697h (CVE-2026-159169)",
+          "checked_at": "2026-12-24T22:21:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
           ]
         }
       ]
