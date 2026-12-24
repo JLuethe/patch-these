@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-24T06:23:01Z",
+  "updated_at": "2026-12-24T08:30:03Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -123,7 +123,7 @@
     },
     {
       "at": "2026-12-23T22:24:23Z",
-      "summary": "2 PM PT social scan: added 9 verified Act soon items \u2014 systemd-cron v2.8.3 (CVE pending, SHELL= ExecStart= injection fix), Apache Artemis 2.58.0 (11 High/Important CVEs), NocoBase CVE-2026-155832, Red Hat OpenShift Sandboxed Containers CVE-2026-158191, IBM ContextForge MCP Gateway CVE-2026-128880/CVE-2026-133123, GLPI GenericObject CVE-2026-52728, IBM API Connect CVE-2026-17127, MongoDB Compass CVE-2026-158119, and Cypht CVE-2026-157894.",
+      "summary": "2 PM PT social scan: added 9 verified Act soon items — systemd-cron v2.8.3 (CVE pending, SHELL= ExecStart= injection fix), Apache Artemis 2.58.0 (11 High/Important CVEs), NocoBase CVE-2026-155832, Red Hat OpenShift Sandboxed Containers CVE-2026-158191, IBM ContextForge MCP Gateway CVE-2026-128880/CVE-2026-133123, GLPI GenericObject CVE-2026-52728, IBM API Connect CVE-2026-17127, MongoDB Compass CVE-2026-158119, and Cypht CVE-2026-157894.",
       "item_ids": [
         "systemd-cron-shell-execstart-injection-2-8-3",
         "apache-artemis-2-58-0-security-release",
@@ -234,6 +234,14 @@
         "anthropic-sandbox-escape-claim-dec2026",
         "ibm-verify-identity-access-17205",
         "flowise-agentflow-generator-128527"
+      ]
+    },
+    {
+      "at": "2026-12-24T08:30:03Z",
+      "summary": "12 AM PT Dec 24 social scan: added critical CVE-2026-16995 (CVSS 9.0 unsafe deserialization RCE) to IBM Verify Identity Access and added 3 additional actively targeted CVEs (CVE-2026-13001 Podlove, CVE-2026-15748 Forminator, CVE-2026-32475 Elementor Pro) to the Censys WordPress campaign item.",
+      "item_ids": [
+        "ibm-verify-identity-access-17205",
+        "wordpress-file-upload-plugins-censys-campaign-dec2026"
       ]
     }
   ],
@@ -481,7 +489,7 @@
       "cves": [
         "CVE-2026-146285"
       ],
-      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19\u20137.3.x branches prior to stable fix commits.",
+      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19–7.3.x branches prior to stable fix commits.",
       "fixes": [
         {
           "component": "Linux kernel",
@@ -1213,7 +1221,7 @@
         "CVE-2026-97217",
         "CVE-2026-97221"
       ],
-      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3\u20134.22.0).",
+      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3–4.22.0).",
       "fixes": [
         {
           "component": "MStore API",
@@ -2680,7 +2688,7 @@
       "priority": "monitor",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0\u20138.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
+      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0–8.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
       "cves": [
         "CVE-2026-124335"
       ],
@@ -2917,7 +2925,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical RCE vulnerabilities in OpenAM <= 16.1.1 \u2014 Groovy script sandbox escape (CVE-2026-62261, CVSS 9.9) and XACML policy import RCE (CVE-2026-63468, CVSS 9.1) \u2014 alongside pre-auth LDAP injection, SSRF, and federation bypasses; fixed in 16.1.2.",
+      "priority_reason": "Critical RCE vulnerabilities in OpenAM <= 16.1.1 — Groovy script sandbox escape (CVE-2026-62261, CVSS 9.9) and XACML policy import RCE (CVE-2026-63468, CVSS 9.1) — alongside pre-auth LDAP injection, SSRF, and federation bypasses; fixed in 16.1.2.",
       "cves": [
         "CVE-2026-62261",
         "CVE-2026-63468",
@@ -4148,7 +4156,8 @@
         "CVE-2026-13255",
         "CVE-2026-16698",
         "CVE-2026-19497",
-        "CVE-2026-13274"
+        "CVE-2026-13274",
+        "CVE-2026-16995"
       ],
       "affected": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001.",
       "fixes": [
@@ -4167,7 +4176,8 @@
             "CVE-2026-13255",
             "CVE-2026-16698",
             "CVE-2026-19497",
-            "CVE-2026-13274"
+            "CVE-2026-13274",
+            "CVE-2026-16995"
           ],
           "source_ids": [
             "ibm-7301977",
@@ -4189,7 +4199,8 @@
             "CVE-2026-13255",
             "CVE-2026-16698",
             "CVE-2026-19497",
-            "CVE-2026-13274"
+            "CVE-2026-13274",
+            "CVE-2026-16995"
           ],
           "source_ids": [
             "ibm-7301977",
@@ -4197,7 +4208,7 @@
           ]
         }
       ],
-      "summary": "IBM published security bulletins 7301976 and 7301977 addressing critical flaws in IBM Verify Identity Access and IBM Security Verify Access, including CVE-2026-125351 (CVSS 9.8 template engine RCE), CVE-2026-17205 (CVSS 9.8 remote auth bypass), CVE-2026-16820 (CVSS 9.1 auth bypass/impersonation), CVE-2026-19495 (CVSS 9.1 security token forgery), CVE-2026-13261 (CVSS 9.1 missing authorization), and CVE-2026-18820 (CVSS 8.1 CSRF); also covers high-severity flaws CVE-2026-13255 (weak crypto validation), CVE-2026-16698 (token validation bypass), and CVE-2026-19497 / CVE-2026-13274 (XXE).",
+      "summary": "IBM published security bulletins 7301976 and 7301977 addressing critical flaws in IBM Verify Identity Access and IBM Security Verify Access, including CVE-2026-125351 (CVSS 9.8 template engine RCE), CVE-2026-17205 (CVSS 9.8 remote auth bypass), CVE-2026-16820 (CVSS 9.1 auth bypass/impersonation), CVE-2026-19495 (CVSS 9.1 security token forgery), CVE-2026-13261 (CVSS 9.1 missing authorization), and CVE-2026-16995 (CVSS 9.0 unsafe Java deserialization RCE), and CVE-2026-18820 (CVSS 8.1 CSRF); also covers high-severity flaws CVE-2026-13255 (weak crypto validation), CVE-2026-16698 (token validation bypass), and CVE-2026-19497 / CVE-2026-13274 (XXE).",
       "action": "Upgrade IBM Verify Identity Access appliances and containers to v11.0.4 and IBM Security Verify Access to v10.0.9.5 promptly.",
       "exploitation": {
         "status": "unknown",
@@ -4295,6 +4306,15 @@
           "authority": "CNA",
           "source_ids": [
             "ibm-cve-2026-13274"
+          ]
+        },
+        {
+          "cve": "CVE-2026-16995",
+          "score": 9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-16995"
           ]
         }
       ],
@@ -4425,6 +4445,18 @@
           "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13274",
           "label": "MITRE CVE-2026-13274 (IBM Verify Identity Access / Security Verify Access)",
           "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-16995",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-16995",
+          "label": "MITRE CVE-2026-16995 (IBM Verify Identity Access / Security Verify Access unsafe deserialization RCE, CVSS 9.0)",
+          "checked_at": "2026-12-24T08:30:03Z",
           "supports": [
             "summary",
             "affected",
@@ -4642,7 +4674,7 @@
           "id": "incus-7-8-blog",
           "kind": "vendor_advisory",
           "url": "https://stgraber.org/2026/12/23/announcing-incus-7-8/",
-          "label": "Announcing Incus 7.8 (St\u00e9phane Graber)",
+          "label": "Announcing Incus 7.8 (Stéphane Graber)",
           "checked_at": "2026-12-23T16:25:33Z",
           "supports": [
             "summary",
@@ -4695,7 +4727,7 @@
           ]
         }
       ],
-      "summary": "Milvus 2.6.16\u20132.6.24 and 3.0.0\u20133.0.2 contain a critical missing authentication vulnerability (CVE-2026-158813, CVSS 9.3) in HandleAlterConfig(), allowing unauthenticated attackers who can reach the management endpoint (/management/config/alter) to write arbitrary etcd configuration keys such as disabling authorization.",
+      "summary": "Milvus 2.6.16–2.6.24 and 3.0.0–3.0.2 contain a critical missing authentication vulnerability (CVE-2026-158813, CVSS 9.3) in HandleAlterConfig(), allowing unauthenticated attackers who can reach the management endpoint (/management/config/alter) to write arbitrary etcd configuration keys such as disabling authorization.",
       "action": "Upgrade Milvus to 2.6.25 or 3.0.3 and ensure management ports are not exposed to untrusted networks.",
       "exploitation": {
         "status": "unknown",
@@ -4754,7 +4786,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 9.1) authentication bypass in Komodo 2.0.0\u20132.3.x (CVE-2026-158827) allows unauthenticated account takeover using any X-API-SECRET for a known API key ID.",
+      "priority_reason": "Critical (CVSS 9.1) authentication bypass in Komodo 2.0.0–2.3.x (CVE-2026-158827) allows unauthenticated account takeover using any X-API-SECRET for a known API key ID.",
       "cves": [
         "CVE-2026-158827"
       ],
@@ -4835,7 +4867,7 @@
       "cves": [
         "CVE-2026-152743"
       ],
-      "affected": "Plesk for Linux 18.0.83.1\u201318.0.83.2 and 18.0.82.7\u201318.0.82.8 (Plesk for Windows is not affected).",
+      "affected": "Plesk for Linux 18.0.83.1–18.0.83.2 and 18.0.82.7–18.0.82.8 (Plesk for Windows is not affected).",
       "fixes": [
         {
           "component": "Plesk for Linux",
@@ -4862,7 +4894,7 @@
           ]
         }
       ],
-      "summary": "Plesk disclosed CVE-2026-152743 in Plesk for Linux 18.0.83.1\u201318.0.83.2 and 18.0.82.7\u201318.0.82.8, allowing remote authenticated users to read the Plesk database admin password and achieve local privilege escalation to full server control.",
+      "summary": "Plesk disclosed CVE-2026-152743 in Plesk for Linux 18.0.83.1–18.0.83.2 and 18.0.82.7–18.0.82.8, allowing remote authenticated users to read the Plesk database admin password and achieve local privilege escalation to full server control.",
       "action": "Update affected Plesk for Linux servers to 18.0.83.3 or 18.0.82.9 via SSH or the Plesk updater.",
       "exploitation": {
         "status": "unknown",
@@ -4900,11 +4932,11 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 9.8) unauthenticated SQL injection in Mysoft Kargo CRM 03.045\u201304.0267 (CVE-2026-19235), fixed in 04.0268.",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated SQL injection in Mysoft Kargo CRM 03.045–04.0267 (CVE-2026-19235), fixed in 04.0268.",
       "cves": [
         "CVE-2026-19235"
       ],
-      "affected": "Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM versions 03.045 before 04.0268.",
+      "affected": "Mysoft Dijital Dönüşüm A.Ş. Kargo CRM versions 03.045 before 04.0268.",
       "fixes": [
         {
           "component": "Mysoft Kargo CRM",
@@ -5131,7 +5163,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity (CVSS 8.7) uncontrolled recursion DoS in valkey-search 1.1.0\u20131.3.0 (CVE-2026-158720) allows clients to crash valkey-server with long expression operator chains.",
+      "priority_reason": "High-severity (CVSS 8.7) uncontrolled recursion DoS in valkey-search 1.1.0–1.3.0 (CVE-2026-158720) allows clients to crash valkey-server with long expression operator chains.",
       "cves": [
         "CVE-2026-158720"
       ],
@@ -6455,7 +6487,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity (CVSS 8.7 v4.0) authenticated CLI argument injection in Uptime Kuma 1.0.6\u20132.5.7 via the Apprise notification provider.",
+      "priority_reason": "High-severity (CVSS 8.7 v4.0) authenticated CLI argument injection in Uptime Kuma 1.0.6–2.5.7 via the Apprise notification provider.",
       "cves": [
         "CVE-2026-159003"
       ],
@@ -6641,7 +6673,7 @@
       "cves": [
         "CVE-2026-158908"
       ],
-      "affected": "GNU Emacs Gnus (tracked by Red Hat Enterprise Linux 6\u201310 and upstream GNU Emacs).",
+      "affected": "GNU Emacs Gnus (tracked by Red Hat Enterprise Linux 6–10 and upstream GNU Emacs).",
       "fixes": [],
       "summary": "GNU Emacs Gnus contains a Lisp injection vulnerability (CVE-2026-158908, CVSS 8.8): the X-Draft-From header stores group names without escaping, and sending a draft parses and evaluates that header, enabling arbitrary Lisp execution from a malicious NNTP or IMAP server group name.",
       "action": "Watch for and apply GNU Emacs security updates from your Linux distribution or upstream Emacs, and avoid sending Gnus drafts created from untrusted NNTP or IMAP servers until patched.",
@@ -8998,7 +9030,7 @@
       "cves": [
         "CVE-2026-118520"
       ],
-      "affected": "WordPress Bookster \u2013 Appointment Booking Management System plugin versions through 3.3.0.",
+      "affected": "WordPress Bookster – Appointment Booking Management System plugin versions through 3.3.0.",
       "fixes": [],
       "summary": "The WordPress Bookster plugin through 3.3.0 allows authenticated users with Subscriber-level access or higher to achieve Remote Code Execution via any JSON key containing a sanitize_callback parameter (CVE-2026-118520, CVSS 8.8).",
       "action": "Disable user self-registration and audit Subscriber accounts, apply a WAF rule or deactivate Bookster until a patched release beyond 3.3.0 is confirmed available.",
@@ -11007,9 +11039,12 @@
       "priority_reason": "Censys confirmed active mass exploitation between December 12 and 23, 2026 targeting 14 WordPress file-upload plugin CVEs (including CVSS 9.8 CVE-2026-0740 and CVSS 8.1 CVE-2026-5718) to deploy Alfa Team webshells.",
       "cves": [
         "CVE-2026-0740",
-        "CVE-2026-5718"
+        "CVE-2026-5718",
+        "CVE-2026-13001",
+        "CVE-2026-15748",
+        "CVE-2026-32475"
       ],
-      "affected": "WordPress sites running unpatched file-upload plugins including Ninja Forms - File Uploads (CVE-2026-0740) and Drag and Drop Multiple File Upload for Contact Form 7 (CVE-2026-5718).",
+      "affected": "WordPress sites running unpatched file-upload plugins including Ninja Forms - File Uploads (CVE-2026-0740), Drag and Drop Multiple File Upload for Contact Form 7 (CVE-2026-5718), Podlove Podcast Publisher <= 4.5.1 (CVE-2026-13001), Forminator Forms <= 1.56.1 (CVE-2026-15748), and Elementor Pro <= 4.2.1 (CVE-2026-32475).",
       "fixes": [
         {
           "component": "WordPress file-upload plugins (Ninja Forms - File Uploads, Drag and Drop Multiple File Upload for CF7)",
@@ -11018,15 +11053,21 @@
           "branch": null,
           "cves": [
             "CVE-2026-0740",
-            "CVE-2026-5718"
+            "CVE-2026-5718",
+            "CVE-2026-13001",
+            "CVE-2026-15748",
+            "CVE-2026-32475"
           ],
           "source_ids": [
             "mitre-cve-2026-0740",
-            "mitre-cve-2026-5718"
+            "mitre-cve-2026-5718",
+            "mitre-cve-2026-13001",
+            "mitre-cve-2026-15748",
+            "mitre-cve-2026-32475"
           ]
         }
       ],
-      "summary": "Censys reported an active mass-exploitation campaign observed December 12\u201323, 2026 targeting 14 2026 WordPress file-upload plugin vulnerabilities\u2014including CVE-2026-0740 (Ninja Forms - File Uploads, CVSS 9.8) and CVE-2026-5718 (Drag and Drop Multiple File Upload for Contact Form 7, CVSS 8.1)\u2014to plant Alfa Team webshells. Censys observed webshells answering on six victim sites and uploaded attacker files on 13 more.",
+      "summary": "Censys reported an active mass-exploitation campaign observed December 12–23, 2026 targeting 14 2026 WordPress file-upload plugin vulnerabilities—including CVE-2026-0740 (Ninja Forms - File Uploads, CVSS 9.8) and CVE-2026-5718 (Drag and Drop Multiple File Upload for Contact Form 7, CVSS 8.1)—to plant Alfa Team webshells. Censys observed webshells answering on six victim sites and uploaded attacker files on 13 more.",
       "action": "Immediately update all WordPress file-upload plugins (especially Ninja Forms File Uploads and Contact Form 7 upload add-ons) to patched releases, and inspect upload directories and web logs for unauthorized PHP files or webshells.",
       "exploitation": {
         "status": "confirmed",
@@ -11052,6 +11093,33 @@
           "authority": "CNA",
           "source_ids": [
             "mitre-cve-2026-5718"
+          ]
+        },
+        {
+          "cve": "CVE-2026-13001",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-13001"
+          ]
+        },
+        {
+          "cve": "CVE-2026-15748",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-15748"
+          ]
+        },
+        {
+          "cve": "CVE-2026-32475",
+          "score": 9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-32475"
           ]
         }
       ],
@@ -11093,6 +11161,42 @@
             "fixes",
             "cvss"
           ]
+        },
+        {
+          "id": "mitre-cve-2026-13001",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13001",
+          "label": "MITRE CVE-2026-13001 (Podlove Podcast Publisher <= 4.5.1 unauthenticated arbitrary file upload, CVSS 9.8)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-15748",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-15748",
+          "label": "MITRE CVE-2026-15748 (Forminator Forms <= 1.56.1 unauthenticated arbitrary file upload, CVSS 9.8)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-32475",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-32475",
+          "label": "MITRE CVE-2026-32475 (Elementor Pro <= 4.2.1 arbitrary file upload, CVSS 9.0)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "cvss"
+          ]
         }
       ]
     },
@@ -11111,7 +11215,7 @@
       ],
       "affected": "FlowiseAI Flowise through 3.1.4 (upstream repository archived; unpatched).",
       "fixes": [],
-      "summary": "CVE-2026-128527 is a missing authorization check on POST /api/v1/agentflowv2-generator/generate in FlowiseAI Flowise through 3.1.4. Any remote attacker holding a valid API key\u2014including a zero-permission key issued for public chatbot embeds\u2014can run arbitrary JavaScript inside the vm2 sandbox and exfiltrate decrypted provider credentials. Because the upstream Flowise repository is archived, no official patch is expected.",
+      "summary": "CVE-2026-128527 is a missing authorization check on POST /api/v1/agentflowv2-generator/generate in FlowiseAI Flowise through 3.1.4. Any remote attacker holding a valid API key—including a zero-permission key issued for public chatbot embeds—can run arbitrary JavaScript inside the vm2 sandbox and exfiltrate decrypted provider credentials. Because the upstream Flowise repository is archived, no official patch is expected.",
       "action": "Block external access to /api/v1/agentflowv2-generator/generate at the reverse proxy or firewall, revoke unused or low-privilege API keys, rotate stored provider credentials, and plan migration off unmaintained Flowise instances.",
       "exploitation": {
         "status": "unknown",
@@ -11223,7 +11327,7 @@
           ]
         }
       ],
-      "summary": "garrytan/gstack merged a security fix in PR #5819 (no CVE assigned) changing skill resolution precedence. Previously, the browser, design, and PDF skills in Claude Code\u2014and every skill in Codex and similar tools\u2014executed a project-local copy of gstack before the user's own install, allowing an untrusted repository to shadow local skills. The fix makes the user's own gstack install take precedence.",
+      "summary": "garrytan/gstack merged a security fix in PR #5819 (no CVE assigned) changing skill resolution precedence. Previously, the browser, design, and PDF skills in Claude Code—and every skill in Codex and similar tools—executed a project-local copy of gstack before the user's own install, allowing an untrusted repository to shadow local skills. The fix makes the user's own gstack install take precedence.",
       "action": "Run /gstack-upgrade to pull the PR #5819 fix so your personal gstack installation takes precedence over project-local copies when opening untrusted repositories.",
       "exploitation": {
         "status": "unknown",
@@ -12007,7 +12111,7 @@
       "cves": [
         "CVE-2026-107673"
       ],
-      "affected": "IBM Power Systems Firmware FW1120.00\u2013FW1120.02, FW1110.00\u2013FW1110.32, FW1060.00\u2013FW1060.82, and FW950.00\u2013FW950.H4.",
+      "affected": "IBM Power Systems Firmware FW1120.00–FW1120.02, FW1110.00–FW1110.32, FW1060.00–FW1060.82, and FW950.00–FW950.H4.",
       "fixes": [
         {
           "component": "IBM Power Systems Firmware",

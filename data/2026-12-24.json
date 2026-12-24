@@ -1,0 +1,505 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-24",
+  "coverage_start": "2026-12-24",
+  "coverage_end": "2026-12-24",
+  "published_at": "2026-12-24T08:30:03Z",
+  "updated_at": "2026-12-24T08:30:03Z",
+  "corrections": [],
+  "featured_item_ids": [
+    "vmware-workstation-fusion-vmrc-149568",
+    "adobe-photoshop-apsb26-200-140227-140228",
+    "osmocom-libosmo-sigtran-159231"
+  ],
+  "items": [
+    {
+      "id": "dell-ppdm-20-4-0-0-151372",
+      "product": "Dell PowerProtect Data Manager (PPDM)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://mastodon.social/@allaboutsecurity/117840179775783760",
+        "original_published_at": "2026-12-24T07:47:26Z",
+        "first_seen_at": "2026-12-24T08:19:53Z",
+        "detected_via": "mastodon.social:search:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Early signal citing Dell advisory DSA-2026-545: PowerProtect Data Manager 20.4.0.0 patches 60 vulnerabilities led by critical CVE-2026-151372 (reported CVSS 9.8 hardcoded cryptographic key enabling unauthenticated remote access); official Dell KB URL and MITRE CVE records are not yet publicly indexed.",
+      "cves": [
+        "CVE-2026-151372",
+        "CVE-2026-152028",
+        "CVE-2026-131109"
+      ],
+      "affected": "Dell PowerProtect Data Manager Server, Backup Agents (NAS, Filesystem, Oracle, MSSQL, SAP HANA), and VMware vProxy versions prior to 20.4.0.0 (per report citing DSA-2026-545).",
+      "fixes": [],
+      "summary": "All About Security reported on December 24, 2026 that Dell's PowerProtect Data Manager 20.4.0.0 release (citing DSA-2026-545) fixes 60 vulnerabilities in Dell code—1 Critical, 34 High, and 25 Medium—led by CVE-2026-151372 (reported CVSS 9.8), a hardcoded cryptographic key allowing unauthenticated remote access, along with NAS agent flaws CVE-2026-152028 (unauthenticated file read) and CVE-2026-131109 (command execution). Public MITRE CVE records and the Dell KB page are not yet indexed.",
+      "action": "Check your Dell Support portal for DSA-2026-545 and upgrade PowerProtect Data Manager servers, backup agents, and vProxy appliances to 20.4.0.0; restrict network access to backup servers and agents to trusted admin hosts in the meantime.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mastodon-allaboutsecurity-dell-ppdm",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@allaboutsecurity/117840179775783760",
+          "label": "All About Security on Mastodon: Dell PPDM 20.4.0.0 closes 60 vulnerabilities (citing DSA-2026-545, Dec 24, 2026)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ],
+      "gaps": "Official Dell security advisory DSA-2026-545 URL and MITRE CVE records for CVE-2026-151372, CVE-2026-152028, and CVE-2026-131109 are not yet publicly indexed; CVSS scores and exact affected component matrix are awaiting primary vendor verification."
+    },
+    {
+      "id": "vmware-workstation-fusion-vmrc-149568",
+      "product": "VMware Workstation, Fusion, and Remote Console",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.8) out-of-bounds write in VMware Workstation, Fusion, and Remote Console allows host code execution when a user opens a crafted link; patches are available.",
+      "cves": [
+        "CVE-2026-149568"
+      ],
+      "affected": "VMware Workstation 26H1 (prior to 26H2), VMware Fusion 26H1 (prior to 26H2), and VMware Remote Console 13.x (prior to 13.1.2).",
+      "fixes": [
+        {
+          "component": "VMware Workstation",
+          "version": "26H2",
+          "platform": "Windows, Linux",
+          "branch": "26H",
+          "cves": [
+            "CVE-2026-149568"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-149568"
+          ]
+        },
+        {
+          "component": "VMware Fusion",
+          "version": "26H2",
+          "platform": "macOS",
+          "branch": "26H",
+          "cves": [
+            "CVE-2026-149568"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-149568"
+          ]
+        },
+        {
+          "component": "VMware Remote Console",
+          "version": "13.1.2",
+          "platform": "Windows, macOS, Linux",
+          "branch": "13.x",
+          "cves": [
+            "CVE-2026-149568"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-149568"
+          ]
+        }
+      ],
+      "summary": "VMware Workstation, VMware Fusion, and VMware Remote Console contain an out-of-bounds write vulnerability (CVE-2026-149568, CVSS 8.8) that can allow an attacker to execute arbitrary code on the host if a user is convinced to open a crafted link.",
+      "action": "Update VMware Workstation and VMware Fusion to 26H2 and VMware Remote Console to 13.1.2.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-149568"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149568",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-149568"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-149568",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149568",
+          "label": "MITRE CVE-2026-149568 (Broadcom Advisory 39937)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adobe-photoshop-apsb26-200-140227-140228",
+      "product": "Adobe Photoshop Desktop",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High-severity (CVSS 7.8) memory-corruption vulnerabilities in Adobe Photoshop 2026 and 2027 allow arbitrary code execution when opening a malicious file; patches are available in APSB26-200.",
+      "cves": [
+        "CVE-2026-140227",
+        "CVE-2026-140228"
+      ],
+      "affected": "Adobe Photoshop 2027 (28.0 and earlier) and Adobe Photoshop 2026 (27.11.1 and earlier) on Windows and macOS.",
+      "fixes": [
+        {
+          "component": "Adobe Photoshop 2027",
+          "version": "28.1",
+          "platform": "Windows, macOS",
+          "branch": "2027",
+          "cves": [
+            "CVE-2026-140227",
+            "CVE-2026-140228"
+          ],
+          "source_ids": [
+            "adobe-apsb26-200"
+          ]
+        },
+        {
+          "component": "Adobe Photoshop 2026",
+          "version": "27.11.2",
+          "platform": "Windows, macOS",
+          "branch": "2026",
+          "cves": [
+            "CVE-2026-140227",
+            "CVE-2026-140228"
+          ],
+          "source_ids": [
+            "adobe-apsb26-200"
+          ]
+        }
+      ],
+      "summary": "Adobe Security Bulletin APSB26-200 addresses two high-severity vulnerabilities in Adobe Photoshop Desktop on Windows and macOS: an out-of-bounds write (CVE-2026-140227, CVSS 7.8) and a stack-based buffer overflow (CVE-2026-140228, CVSS 7.8). Either flaw could allow arbitrary code execution in the context of the current user if a victim opens a malicious file.",
+      "action": "Update Adobe Photoshop via the Creative Cloud desktop app (or Admin Console) to version 28.1 (Photoshop 2027) or 27.11.2 (Photoshop 2026).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "adobe-apsb26-200"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-140227",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "adobe-apsb26-200"
+          ]
+        },
+        {
+          "cve": "CVE-2026-140228",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "adobe-apsb26-200"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "adobe-apsb26-200",
+          "kind": "vendor_advisory",
+          "url": "https://www.adobe.com/trust/security/products/photoshop/apsb26-200.html",
+          "label": "Adobe Security Bulletin APSB26-200 (Dec 22, 2026)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osmocom-libosmo-sigtran-159231",
+      "product": "Osmocom libosmo-sigtran",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.7) remotely reachable stack-based buffer overflow in Osmocom libosmo-sigtran osmo_isup_party_parse; fixed in version 2.3.0.",
+      "cves": [
+        "CVE-2026-159231"
+      ],
+      "affected": "Osmocom libosmo-sigtran versions prior to 2.3.0.",
+      "fixes": [
+        {
+          "component": "Osmocom libosmo-sigtran",
+          "version": "2.3.0",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159231"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159231"
+          ]
+        }
+      ],
+      "summary": "Osmocom libosmo-sigtran before 2.3.0 contains a stack-based buffer overflow in osmo_isup_party_parse (CVE-2026-159231, CVSS 4.0 8.7) that can be triggered remotely over the network without authentication.",
+      "action": "Upgrade Osmocom libosmo-sigtran to version 2.3.0 or later and restart dependent SS7/SIGTRAN services.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-159231"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159231",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159231"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159231",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159231",
+          "label": "MITRE CVE-2026-159231 (Osmocom libosmo-sigtran stack-based buffer overflow)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-ninja-forms-154833-154834",
+      "product": "Ninja Forms (WordPress Plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated template injection (CVE-2026-154833, CVSS 4.0 6.9) exposing admin emails and non-public posts plus unauthenticated HTML email injection (CVE-2026-154834, CVSS 4.0 6.9) in a widely deployed WordPress plugin; fixed in 3.15.7.",
+      "cves": [
+        "CVE-2026-154833",
+        "CVE-2026-154834"
+      ],
+      "affected": "WordPress Ninja Forms plugin versions prior to 3.15.7.",
+      "fixes": [
+        {
+          "component": "Ninja Forms WordPress plugin",
+          "version": "3.15.7",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154833",
+            "CVE-2026-154834"
+          ],
+          "source_ids": [
+            "jvn-15964389"
+          ]
+        }
+      ],
+      "summary": "JVN#15964389 discloses two unauthenticated vulnerabilities in the Ninja Forms WordPress plugin prior to v3.15.7: template engine injection (CVE-2026-154833, CWE-1336, CVSS 4.0 6.9) that can expose administrator email addresses and non-public posts, and improper output escaping (CVE-2026-154834, CWE-116, CVSS 4.0 6.9) that allows injecting arbitrary HTML into emails sent by the site.",
+      "action": "Update the Ninja Forms WordPress plugin to version 3.15.7 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "jvn-15964389"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154833",
+          "score": 6.9,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "jvn-15964389"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154834",
+          "score": 6.9,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "jvn-15964389"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "jvn-15964389",
+          "kind": "government_alert",
+          "url": "https://jvn.jp/en/jp/JVN15964389/",
+          "label": "JVN#15964389: Multiple vulnerabilities in WordPress plugin Ninja Forms (Dec 23, 2026)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quarkus-mcp-server-response-forgery-157949",
+      "product": "Quarkus MCP Server (quarkus-mcp-server-core)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Moderate-severity (CVSS 6.5) cross-connection response forgery in Quarkus MCP server when tracking server-initiated requests; requires predicting request IDs and user/client interaction.",
+      "cves": [
+        "CVE-2026-157949"
+      ],
+      "affected": "Quarkus MCP Server (quarkus-mcp-server-core) and Red Hat build of Apicurio Registry 3 (per Red Hat CVE-2026-157949).",
+      "fixes": [],
+      "summary": "A flaw in how the Quarkus Model Context Protocol (MCP) server tracks server-initiated requests (CVE-2026-157949, CVSS 6.5) allows one client to forge a response intended for another client by predicting the request ID, potentially tricking the server into processing malicious data.",
+      "action": "Monitor Red Hat and Quarkus MCP Server releases for a patch to CVE-2026-157949, and restrict MCP server access to trusted clients.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "redhat-cve-2026-157949"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157949",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "redhat-cve-2026-157949"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "redhat-cve-2026-157949",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-157949",
+          "label": "Red Hat CVE-2026-157949 (Quarkus MCP server cross-connection response forgery)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "busybox-wget-redirect-creds-157325",
+      "product": "BusyBox (wget)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Medium-severity (CVSS 4.0 6.0) credential exposure in BusyBox wget through 1.38.0 when following cross-origin 3xx redirects with URL-embedded credentials; no upstream release fix yet.",
+      "cves": [
+        "CVE-2026-157325"
+      ],
+      "affected": "BusyBox wget versions through 1.38.0.",
+      "fixes": [],
+      "summary": "BusyBox wget through version 1.38.0 leaks URL-embedded credentials across origins when following HTTP 3xx redirects (CVE-2026-157325, CVSS 4.0 6.0), allowing an attacker-controlled Location header to capture Basic Authorization headers over HTTP or plaintext USER/PASS commands over FTP.",
+      "action": "Avoid passing credentials inside URLs to BusyBox wget when fetching untrusted or redirectable endpoints, and monitor upstream BusyBox for a fix.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-157325"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157325",
+          "score": 6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157325"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157325",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157325",
+          "label": "MITRE CVE-2026-157325 (BusyBox wget cross-origin redirect credential exposure)",
+          "checked_at": "2026-12-24T08:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    }
+  ]
+}
