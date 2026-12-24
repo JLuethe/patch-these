@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-24T02:21:29Z",
+  "updated_at": "2026-12-24T04:26:07Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -187,6 +187,37 @@
         "netmaker-authz-bypass-159155",
         "local-content-share-path-traversal-159174",
         "google-agent-mesh-158226-158229"
+      ]
+    },
+    {
+      "at": "2026-12-24T04:26:07Z",
+      "summary": "8 PM PT social scan: added 2 Act now items (Censys active mass-exploitation of WordPress file-upload plugins CVE-2026-0740/CVE-2026-5718; unpatched Flowise CVE-2026-128527), 12 Act soon items (Security Onion IPv6 firewall Hotfix 20261222, gstack PR #5819 skill-precedence fix, Hashcat 8.0.0 incomplete CVE-2026-68766 fix / 8.1.0, GoDoxy CVE-2026-159177, esm.sh CVE-2026-102545, BusyBox httpd CVE-2026-157324, VikBooking CVE-2026-158760, Chainlit CVE-2026-128528, openDCIM CVE-2026-159162, GoClaw CVE-2026-159132, Breeze Cache CVE-2026-144396, Docspell CVE-2026-159163), and 7 Monitor items (Workout-tracker, Apache Beam ElasticsearchIO, IBM Power Systems Firmware, HAProxy QUIC, Pheditor, Mongoose, Kanboard); updated Google Agent Mesh (+CVE-2026-158227), Apache Artemis (+CVE-2026-126038, +CVE-2026-97684), MongoDB Ops Manager (+CVE-2026-155099), and HDF5 (+CVE-2026-159040).",
+      "item_ids": [
+        "wordpress-file-upload-plugins-censys-campaign-dec2026",
+        "flowise-agentflow-generator-128527",
+        "security-onion-ipv6-firewall-hotfix-20261222",
+        "gstack-project-copy-precedence-pr5819",
+        "hashcat-restore-quoting-bypass-8-1-0",
+        "godoxy-middleware-auth-bypass-159177",
+        "esm-sh-npm-token-leak-102545",
+        "busybox-httpd-httpoxy-157324",
+        "vikbooking-wp-lfi-158760",
+        "chainlit-sqlalchemy-sqli-128528",
+        "opendcim-updatepdu-sqli-159162",
+        "goclaw-websocket-impersonation-159132",
+        "breeze-cache-wp-stored-xss-144396",
+        "docspell-zip-path-traversal-159163",
+        "workout-tracker-path-traversal-159172",
+        "apache-beam-elasticsearchio-crlf-146782",
+        "ibm-power-systems-fw-107673",
+        "haproxy-quic-dos-158573",
+        "pheditor-path-prefix-102836",
+        "mongoose-proto-option-injection-159080",
+        "kanboard-authz-bypass-159148-159150",
+        "google-agent-mesh-158226-158229",
+        "apache-artemis-2-58-0-security-release",
+        "mongodb-ops-manager-159120-159031-159121",
+        "hdf5-btree-overflow-159041-159042"
       ]
     }
   ],
@@ -7028,7 +7059,9 @@
         "CVE-2026-120748",
         "CVE-2026-125305",
         "CVE-2026-120750",
-        "CVE-2026-93392"
+        "CVE-2026-93392",
+        "CVE-2026-126038",
+        "CVE-2026-97684"
       ],
       "affected": "Apache Artemis 2.50.0 through 2.57.0 and Apache ActiveMQ Artemis 2.28.0 through 2.44.0.",
       "fixes": [
@@ -7048,7 +7081,9 @@
             "CVE-2026-120748",
             "CVE-2026-125305",
             "CVE-2026-120750",
-            "CVE-2026-93392"
+            "CVE-2026-93392",
+            "CVE-2026-126038",
+            "CVE-2026-97684"
           ],
           "source_ids": [
             "mitre-cve-2026-115500",
@@ -7056,7 +7091,7 @@
           ]
         }
       ],
-      "summary": "Apache disclosed 11 High/Important vulnerabilities in Apache Artemis and ActiveMQ Artemis on December 23, 2026: XPATH selector XXE enabling SSRF and local file disclosure (CVE-2026-115500), privilege escalation via the cluster channel (CVE-2026-111599), JMX RBAC bypass for MBeanServer lifecycle operations (CVE-2026-119815), unredacted password fields in management operation results (CVE-2026-119698), unauthorized MQTT subscription queue deletion (CVE-2026-96811), and six broker denial-of-service flaws across OpenWire, MQTT, STOMP, wire/property decoders, and wildcard matching (CVE-2026-93392, CVE-2026-97153, CVE-2026-118033, CVE-2026-120748, CVE-2026-120750, CVE-2026-125305).",
+      "summary": "Apache disclosed 11 High/Important vulnerabilities in Apache Artemis and ActiveMQ Artemis on December 23, 2026: XPATH selector XXE enabling SSRF and local file disclosure (CVE-2026-115500), privilege escalation via the cluster channel (CVE-2026-111599), JMX RBAC bypass for MBeanServer lifecycle operations (CVE-2026-119815), unredacted password fields in management operation results (CVE-2026-119698), unauthorized MQTT subscription queue deletion (CVE-2026-96811), and six broker denial-of-service flaws across OpenWire, MQTT, STOMP, wire/property decoders, and wildcard matching (CVE-2026-93392, CVE-2026-97153, CVE-2026-118033, CVE-2026-120748, CVE-2026-120750, CVE-2026-125305). Additional advisories published Dec 23 cover CVE-2026-126038 (unauthenticated incomplete HTTP request connection exhaustion DoS) and CVE-2026-97684 (createAddress permission bypass during automatic address creation).",
       "action": "Upgrade Apache Artemis / Apache ActiveMQ Artemis brokers to version 2.58.0.",
       "exploitation": {
         "status": "unknown",
@@ -7107,6 +7142,30 @@
             "affected",
             "fixes",
             "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-126038",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-126038",
+          "label": "MITRE CVE-2026-126038 (Apache Artemis unauthenticated HTTP request timeout DoS)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-97684",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97684",
+          "label": "MITRE CVE-2026-97684 (Apache ActiveMQ Artemis auto-address creation permission bypass)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
           ]
         }
       ]
@@ -8059,7 +8118,8 @@
       "cves": [
         "CVE-2026-159120",
         "CVE-2026-159031",
-        "CVE-2026-159121"
+        "CVE-2026-159121",
+        "CVE-2026-155099"
       ],
       "affected": "MongoDB Ops Manager versions 7.0.0 prior to 7.0.23 and 8.0.0 prior to 8.0.25.",
       "fixes": [
@@ -8071,7 +8131,8 @@
           "cves": [
             "CVE-2026-159120",
             "CVE-2026-159031",
-            "CVE-2026-159121"
+            "CVE-2026-159121",
+            "CVE-2026-155099"
           ],
           "source_ids": [
             "mitre-cve-2026-159120",
@@ -8086,7 +8147,8 @@
           "cves": [
             "CVE-2026-159120",
             "CVE-2026-159031",
-            "CVE-2026-159121"
+            "CVE-2026-159121",
+            "CVE-2026-155099"
           ],
           "source_ids": [
             "mitre-cve-2026-159120",
@@ -8101,14 +8163,15 @@
           "cves": [
             "CVE-2026-159120",
             "CVE-2026-159031",
-            "CVE-2026-159121"
+            "CVE-2026-159121",
+            "CVE-2026-155099"
           ],
           "source_ids": [
             "mongodb-om-900"
           ]
         }
       ],
-      "summary": "MongoDB disclosed three severe flaws in Ops Manager 7.0 (< 7.0.23) and 8.0 (< 8.0.25): CVE-2026-159120 (CVSS 9.4 v3.1 / 9.2 v4.0) exposes a valid password-reset credential to unauthenticated callers on accounts with no local password stored (such as after migrating from LDAP/SAML/OIDC to local auth), enabling account takeover; CVE-2026-159121 (CVSS 7.2 v3.1 / 8.6 v4.0) exposes plaintext password-reset tokens in the global audit feed to limited global roles; and CVE-2026-159031 (CVSS 7.5 v3.1 / 8.7 v4.0) enables memory exhaustion via unbounded Prometheus labels from Digest auth headers.",
+      "summary": "MongoDB disclosed three severe flaws in Ops Manager 7.0 (< 7.0.23) and 8.0 (< 8.0.25): CVE-2026-159120 (CVSS 9.4 v3.1 / 9.2 v4.0) exposes a valid password-reset credential to unauthenticated callers on accounts with no local password stored (such as after migrating from LDAP/SAML/OIDC to local auth), enabling account takeover; CVE-2026-159121 (CVSS 7.2 v3.1 / 8.6 v4.0) exposes plaintext password-reset tokens in the global audit feed to limited global roles; and CVE-2026-159031 (CVSS 7.5 v3.1 / 8.7 v4.0) enables memory exhaustion via unbounded Prometheus labels from Digest auth headers. Also fixed in Ops Manager 9.0.3 and 8.0.29: CVE-2026-155099 (CVSS 9.5 Critical), a memory-safety weakness in the bundled third-party Java runtime reachable via unauthenticated Base64 decoding on certain CPU hardware.",
       "action": "Upgrade MongoDB Ops Manager to 7.0.23, 8.0.25, or 9.0.0+, and review local user accounts and audit access on instances that migrated from external authentication.",
       "exploitation": {
         "status": "unknown",
@@ -8145,6 +8208,15 @@
           "authority": "CNA",
           "source_ids": [
             "mitre-cve-2026-159121"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155099",
+          "score": 9.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155099"
           ]
         }
       ],
@@ -8212,6 +8284,19 @@
           "supports": [
             "fixes",
             "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-155099",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155099",
+          "label": "MITRE CVE-2026-155099 (MongoDB Ops Manager bundled Java runtime Base64 memory-safety flaw, CVSS 9.5)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
           ]
         }
       ]
@@ -8308,7 +8393,8 @@
       "priority_reason": "Two High (CVSS 8.6 v4.0) authorization bypasses in Google Agent Mesh v0.1.0-rc.9 < 0.3.0 (MCP allowed_tools header spoofing and caller-controlled border JWT audience); fixed in v0.3.0.",
       "cves": [
         "CVE-2026-158226",
-        "CVE-2026-158229"
+        "CVE-2026-158229",
+        "CVE-2026-158227"
       ],
       "affected": "Google Agent Mesh (github.com/google/agentmesh) versions v0.1.0-rc.9 prior to v0.3.0.",
       "fixes": [
@@ -8319,7 +8405,8 @@
           "version": "0.3.0",
           "cves": [
             "CVE-2026-158226",
-            "CVE-2026-158229"
+            "CVE-2026-158229",
+            "CVE-2026-158227"
           ],
           "source_ids": [
             "ghsa-agentmesh-158226",
@@ -8340,7 +8427,7 @@
           ]
         }
       ],
-      "summary": "Google disclosed two High-severity policy bypasses in Agent Mesh v0.1.0-rc.9 through v0.2.x: CVE-2026-158226 (CVSS 8.6 v4.0) trusts a client-supplied X-Mesh-Mcp-Tool HTTP header in Envoy ext_authz/ext_proc to bypass allowed_tools restrictions, and CVE-2026-158229 (CVSS 8.6 v4.0) lets callers control the egress border JWT audience in POST /sts/token.",
+      "summary": "Google disclosed two High-severity policy bypasses in Agent Mesh v0.1.0-rc.9 through v0.2.x: CVE-2026-158226 (CVSS 8.6 v4.0) trusts a client-supplied X-Mesh-Mcp-Tool HTTP header in Envoy ext_authz/ext_proc to bypass allowed_tools restrictions, and CVE-2026-158229 (CVSS 8.6 v4.0) lets callers control the egress border JWT audience in POST /sts/token. Also fixed in v0.3.0: CVE-2026-158227 (CVSS 7.6), a JSON-RPC interpretation conflict in InspectJSONRPCMCPBody (api/mcp.go) where duplicate or differently cased keys could cause the proxy to approve one MCP tool call while the backend executes another.",
       "action": "Upgrade Google Agent Mesh to v0.4.0 (while CVE records cite v0.3.0 as the fix, v0.4.0 adds gateway proxy hardening that strips caller X-Mesh-* and X-Peer-Id headers).",
       "exploitation": {
         "status": "unknown",
@@ -8367,6 +8454,15 @@
           "authority": "CNA",
           "source_ids": [
             "mitre-cve-2026-158229"
+          ]
+        },
+        {
+          "cve": "CVE-2026-158227",
+          "score": 7.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158227"
           ]
         }
       ],
@@ -8431,6 +8527,30 @@
           "supports": [
             "fixes",
             "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-158227",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158227",
+          "label": "MITRE CVE-2026-158227 (Google Agent Mesh MCP JSON-RPC interpretation conflict, CVSS 7.6)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-g9hr-vm84-pjjr",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/google/agentmesh/security/advisories/GHSA-g9hr-vm84-pjjr",
+          "label": "Google Agent Mesh advisory GHSA-g9hr-vm84-pjjr",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "fixes"
           ]
         }
       ]
@@ -8831,7 +8951,8 @@
       "priority_reason": "Two High (CVSS 8.5 v4.0) out-of-bounds read/write and heap buffer overflow flaws in HDF5 <= 2.3.0 via crafted HDF5 v2 B-tree headers; fixed upstream in PR #6935.",
       "cves": [
         "CVE-2026-159041",
-        "CVE-2026-159042"
+        "CVE-2026-159042",
+        "CVE-2026-159040"
       ],
       "affected": "The HDF Group HDF5 library versions through 2.3.0.",
       "fixes": [
@@ -8850,7 +8971,7 @@
           ]
         }
       ],
-      "summary": "The HDF Group disclosed two High-severity memory corruption flaws in HDF5 through 2.3.0: CVE-2026-159041 (CVSS 8.5 v4.0) causes out-of-bounds reads and writes from unchecked v2 B-tree node record counts, and CVE-2026-159042 (CVSS 8.5 v4.0) triggers a heap buffer overflow in H5G__dense_build_table and H5A__dense_build_table, risking DoS or arbitrary code execution when opening crafted HDF5 files.",
+      "summary": "The HDF Group disclosed two High-severity memory corruption flaws in HDF5 through 2.3.0: CVE-2026-159041 (CVSS 8.5 v4.0) causes out-of-bounds reads and writes from unchecked v2 B-tree node record counts, and CVE-2026-159042 (CVSS 8.5 v4.0) triggers a heap buffer overflow in H5G__dense_build_table and H5A__dense_build_table, risking DoS or arbitrary code execution when opening crafted HDF5 files. Also disclosed Dec 23: CVE-2026-159040 (CVSS 6.8, GHSA-94rm-5gh9-v94p), a divide-by-zero and integer underflow in H5B2__hdr_init() causing crash or hang on crafted HDF5 files.",
       "action": "Apply the upstream HDF5 fix from PR #6935 (commit 6ce446909857) or upgrade to the next patched release once packaged, and avoid processing untrusted HDF5 files on unpatched builds.",
       "exploitation": {
         "status": "unknown",
@@ -8877,6 +8998,15 @@
           "authority": "CNA",
           "source_ids": [
             "mitre-cve-2026-159042"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159040",
+          "score": 6.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159040"
           ]
         }
       ],
@@ -8921,6 +9051,18 @@
           "supports": [
             "fixes",
             "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159040",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159040",
+          "label": "MITRE CVE-2026-159040 (HDF5 H5B2__hdr_init divide-by-zero and integer underflow, CVSS 6.8)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
           ]
         }
       ]
@@ -10730,6 +10872,1402 @@
           "checked_at": "2026-12-24T02:21:29Z",
           "supports": [
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-file-upload-plugins-censys-campaign-dec2026",
+      "product": "WordPress File-Upload Plugins (Ninja Forms, CF7 Drag and Drop Upload, others)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/",
+        "original_published_at": "2026-12-23T00:00:00Z",
+        "first_seen_at": "2026-12-24T02:28:59Z",
+        "detected_via": "mastodon:DailyCyberSecurity"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Censys confirmed active mass exploitation between December 12 and 23, 2026 targeting 14 WordPress file-upload plugin CVEs (including CVSS 9.8 CVE-2026-0740 and CVSS 8.1 CVE-2026-5718) to deploy Alfa Team webshells.",
+      "cves": [
+        "CVE-2026-0740",
+        "CVE-2026-5718"
+      ],
+      "affected": "WordPress sites running unpatched file-upload plugins including Ninja Forms - File Uploads (CVE-2026-0740) and Drag and Drop Multiple File Upload for Contact Form 7 (CVE-2026-5718).",
+      "fixes": [
+        {
+          "component": "WordPress file-upload plugins (Ninja Forms - File Uploads, Drag and Drop Multiple File Upload for CF7)",
+          "version": "latest patched plugin releases",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-0740",
+            "CVE-2026-5718"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-0740",
+            "mitre-cve-2026-5718"
+          ]
+        }
+      ],
+      "summary": "Censys reported an active mass-exploitation campaign observed December 12–23, 2026 targeting 14 2026 WordPress file-upload plugin vulnerabilities—including CVE-2026-0740 (Ninja Forms - File Uploads, CVSS 9.8) and CVE-2026-5718 (Drag and Drop Multiple File Upload for Contact Form 7, CVSS 8.1)—to plant Alfa Team webshells. Censys observed webshells answering on six victim sites and uploaded attacker files on 13 more.",
+      "action": "Immediately update all WordPress file-upload plugins (especially Ninja Forms File Uploads and Contact Form 7 upload add-ons) to patched releases, and inspect upload directories and web logs for unauthorized PHP files or webshells.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "censys-wp-campaign-2026-12-23"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-0740",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-0740"
+          ]
+        },
+        {
+          "cve": "CVE-2026-5718",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-5718"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "censys-wp-campaign-2026-12-23",
+          "kind": "researcher_report",
+          "url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/",
+          "label": "Censys: Operator mass-exploits WordPress file-upload plugins from a university firewall (Dec 23, 2026)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-0740",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-0740",
+          "label": "MITRE CVE-2026-0740 (Ninja Forms - File Uploads arbitrary file upload, CVSS 9.8)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-5718",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-5718",
+          "label": "MITRE CVE-2026-5718 (Drag and Drop Multiple File Upload for CF7 arbitrary file upload, CVSS 8.1)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flowise-agentflow-generator-128527",
+      "product": "FlowiseAI Flowise",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unpatched missing-authorization flaw in Flowise through 3.1.4 allows any valid API key (including zero-permission chatbot embed keys) to execute arbitrary code in the vm2 sandbox and exfiltrate decrypted provider credentials; upstream repository is archived with no fix.",
+      "cves": [
+        "CVE-2026-128527"
+      ],
+      "affected": "FlowiseAI Flowise through 3.1.4 (upstream repository archived; unpatched).",
+      "fixes": [],
+      "summary": "CVE-2026-128527 is a missing authorization check on POST /api/v1/agentflowv2-generator/generate in FlowiseAI Flowise through 3.1.4. Any remote attacker holding a valid API key—including a zero-permission key issued for public chatbot embeds—can run arbitrary JavaScript inside the vm2 sandbox and exfiltrate decrypted provider credentials. Because the upstream Flowise repository is archived, no official patch is expected.",
+      "action": "Block external access to /api/v1/agentflowv2-generator/generate at the reverse proxy or firewall, revoke unused or low-privilege API keys, rotate stored provider credentials, and plan migration off unmaintained Flowise instances.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-128527",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128527",
+          "label": "MITRE CVE-2026-128527 (Flowise missing authorization on agentflowv2-generator)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-hx55-h48h-7rw9",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-hx55-h48h-7rw9",
+          "label": "GitHub Advisory GHSA-hx55-h48h-7rw9",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-onion-ipv6-firewall-hotfix-20261222",
+      "product": "Security Onion",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://blog.securityonion.net/2026/12/security-hotfix-for-security-onion.html",
+        "original_published_at": "2026-12-23T00:00:00Z",
+        "first_seen_at": "2026-12-24T03:03:22Z",
+        "detected_via": "x:DFIR_Radar"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "NetworkManager re-enables IPv6 with no IPv6 firewall on Security Onion nodes, leaving grid management interfaces open to unfiltered IPv6 traffic; Security Onion issued Hotfix 20261222.",
+      "cves": [],
+      "affected": "Security Onion deployments prior to Hotfix 20261222.",
+      "fixes": [
+        {
+          "component": "Security Onion",
+          "version": "Hotfix 20261222",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "security-onion-hotfix-20261222"
+          ]
+        }
+      ],
+      "summary": "Security Onion disclosed that although its setup wizard disables IPv6, NetworkManager later re-enables IPv6 without an active IPv6 firewall, exposing grid management interfaces to unfiltered IPv6 traffic. Hotfix 20261222 enables ip6tables with a default DROP policy for management interfaces without affecting sniffing interfaces.",
+      "action": "Apply Security Onion Hotfix 20261222 promptly, or run the vendor's Salt ip6tables DROP workaround on the manager node until you can update.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "security-onion-hotfix-20261222",
+          "kind": "vendor_advisory",
+          "url": "https://blog.securityonion.net/2026/12/security-hotfix-for-security-onion.html",
+          "label": "Security Onion Blog: Security Onion Hotfix 20261222 (Dec 23, 2026)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gstack-project-copy-precedence-pr5819",
+      "product": "gstack (garrytan/gstack)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/garrytan/gstack/pull/5819",
+        "original_published_at": "2026-12-23T21:06:00Z",
+        "first_seen_at": "2026-12-24T04:17:32Z",
+        "detected_via": "github:security_pr"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Merged security fix (no CVE) prevents untrusted project repositories from overriding a developer's own gstack skills in Claude Code and Codex.",
+      "cves": [],
+      "affected": "garrytan/gstack installations prior to PR #5819 (including v1.114.0.0 and earlier) used with Claude Code or Codex.",
+      "fixes": [
+        {
+          "component": "garrytan/gstack",
+          "version": "main (PR #5819 merged 2026-12-23; run /gstack-upgrade)",
+          "platform": null,
+          "branch": "main",
+          "cves": [],
+          "source_ids": [
+            "gstack-pr-5819"
+          ]
+        }
+      ],
+      "summary": "garrytan/gstack merged a security fix in PR #5819 (no CVE assigned) changing skill resolution precedence. Previously, the browser, design, and PDF skills in Claude Code—and every skill in Codex and similar tools—executed a project-local copy of gstack before the user's own install, allowing an untrusted repository to shadow local skills. The fix makes the user's own gstack install take precedence.",
+      "action": "Run /gstack-upgrade to pull the PR #5819 fix so your personal gstack installation takes precedence over project-local copies when opening untrusted repositories.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "gstack-pr-5819",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/garrytan/gstack/pull/5819",
+          "label": "garrytan/gstack PR #5819: Always use your own gstack install before a project's copy",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hashcat-restore-quoting-bypass-8-1-0",
+      "product": "Hashcat",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://www.openwall.com/lists/oss-security/2026/12/22/23",
+        "original_published_at": "2026-12-22T15:42:32Z",
+        "first_seen_at": "2026-12-24T03:26:40Z",
+        "detected_via": "x:sudoLisbeth"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Public oss-security disclosure of an incomplete fix for CVE-2026-68766 in Hashcat 8.0.0 (GHSA-26fr-2x73-c3wr, CVSS 7.0) allowing shell quoting breakout in fish and PowerShell; fixed in Hashcat 8.1.0.",
+      "cves": [
+        "CVE-2026-68766"
+      ],
+      "affected": "Hashcat 8.0.0 (no new CVE assigned yet; tracked as GHSA-26fr-2x73-c3wr).",
+      "fixes": [
+        {
+          "component": "hashcat",
+          "version": "8.1.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-68766"
+          ],
+          "source_ids": [
+            "oss-security-hashcat-2026-12-22"
+          ]
+        }
+      ],
+      "summary": "An oss-security disclosure details an incomplete fix for CVE-2026-68766 in Hashcat 8.0.0 (GHSA-26fr-2x73-c3wr, CVSS 7.0 High), along with a --debug-mode stack leak. Hashcat 8.0.0 printed a shell-quoted --restore command for users to paste, but POSIX single-quoting breaks out in fish and cmd.exe double-quoting breaks in PowerShell when crafted restore files are loaded. Both issues are fixed in Hashcat 8.1.0 (no new CVE IDs assigned yet).",
+      "action": "Upgrade Hashcat from 8.0.0 to 8.1.0 and avoid pasting --restore output from untrusted restore files into fish or PowerShell.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": null,
+          "score": 7,
+          "version": "3.1",
+          "authority": "Researcher",
+          "source_ids": [
+            "oss-security-hashcat-2026-12-22"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "oss-security-hashcat-2026-12-22",
+          "kind": "researcher_report",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/22/23",
+          "label": "oss-security: hashcat 8.0.0 --restore quoting bypass in fish/PowerShell (incomplete CVE-2026-68766 fix)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-68766",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-68766",
+          "label": "MITRE CVE-2026-68766 (Hashcat restore file argument injection, original CVE)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "godoxy-middleware-auth-bypass-159177",
+      "product": "GoDoxy",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated authentication bypass (CVSS 8.7 High) in GoDoxy reverse-proxy middleware bypass rules; fixed in 0.36.0.",
+      "cves": [
+        "CVE-2026-159177"
+      ],
+      "affected": "GoDoxy (yusing/godoxy, yusing/go-proxy) 0.19.0 before 0.36.0.",
+      "fixes": [
+        {
+          "component": "GoDoxy",
+          "version": "0.36.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159177"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159177"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159177 (CVSS 8.7, GHSA-53h4-wjv8-jfhv) is an authentication bypass in GoDoxy 0.19.0 before 0.36.0. Unauthenticated attackers can bypass middleware authentication rules by abusing semicolon path parameters or backslashes in request URLs.",
+      "action": "Upgrade GoDoxy to version 0.36.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159177",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159177"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159177",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159177",
+          "label": "MITRE CVE-2026-159177 (GoDoxy middleware auth bypass, CVSS 8.7)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-53h4-wjv8-jfhv",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/yusing/godoxy/security/advisories/GHSA-53h4-wjv8-jfhv",
+          "label": "GoDoxy advisory GHSA-53h4-wjv8-jfhv",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esm-sh-npm-token-leak-102545",
+      "product": "esm.sh",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.6) private npm registry credential disclosure on self-hosted esm.sh servers; fixed in version 138.",
+      "cves": [
+        "CVE-2026-102545"
+      ],
+      "affected": "Self-hosted esm.sh versions 136 up to (not including) 138 configured with private npm registry credentials.",
+      "fixes": [
+        {
+          "component": "esm.sh",
+          "version": "138",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-102545"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-102545"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-102545 (CVSS 8.6, GHSA-9h7x-pggj-f6mq) affects self-hosted esm.sh servers in versions 136 through 137 configured with private npm registry credentials, allowing those tokens to be disclosed to an attacker-controlled external URL.",
+      "action": "Upgrade self-hosted esm.sh to version 138 or later and rotate any private npm registry tokens exposed to untrusted package requests.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-102545",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-102545"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-102545",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-102545",
+          "label": "MITRE CVE-2026-102545 (esm.sh npm token leak, CVSS 8.6)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-9h7x-pggj-f6mq",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-9h7x-pggj-f6mq",
+          "label": "esm.sh advisory GHSA-9h7x-pggj-f6mq",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "busybox-httpd-httpoxy-157324",
+      "product": "BusyBox httpd",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Unauthenticated remote HTTP_PROXY environment variable injection (CVSS 8.3 High) into CGI scripts served by BusyBox httpd 1.31.0 through 1.38.0.",
+      "cves": [
+        "CVE-2026-157324"
+      ],
+      "affected": "BusyBox httpd 1.31.0 through 1.38.0 when serving CGI scripts.",
+      "fixes": [],
+      "summary": "CVE-2026-157324 (CVSS 8.3) is an HTTPoxy-style environment variable injection flaw in BusyBox httpd 1.31.0 through 1.38.0. Unauthenticated remote attackers can send a Proxy HTTP request header to set HTTP_PROXY for CGI scripts, redirecting outbound HTTP traffic from those scripts to attacker-controlled servers.",
+      "action": "Strip the Proxy request header at any front-end proxy/firewall or unset HTTP_PROXY inside CGI scripts on embedded devices running BusyBox httpd, and watch for upstream BusyBox fixes.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157324",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-157324"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-157324",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157324",
+          "label": "MITRE CVE-2026-157324 (BusyBox httpd CGI HTTP_PROXY injection, CVSS 8.3)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vikbooking-wp-lfi-158760",
+      "product": "VikBooking Hotel Booking Engine & PMS (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.8) PHP Local File Inclusion in the VikBooking WordPress plugin; fixed in 1.8.25.",
+      "cves": [
+        "CVE-2026-158760"
+      ],
+      "affected": "VikBooking Hotel Booking Engine & PMS WordPress plugin versions prior to 1.8.25.",
+      "fixes": [
+        {
+          "component": "VikBooking WordPress plugin",
+          "version": "1.8.25",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-158760"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158760"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158760 (CVSS 8.8) is a PHP Local File Inclusion vulnerability in the VikBooking Hotel Booking Engine & PMS WordPress plugin allowing attackers to read or include arbitrary server files.",
+      "action": "Update the VikBooking WordPress plugin to version 1.8.25 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158760",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158760"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158760",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158760",
+          "label": "MITRE CVE-2026-158760 (VikBooking WordPress plugin LFI, CVSS 8.8)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chainlit-sqlalchemy-sqli-128528",
+      "product": "Chainlit",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "SQL injection in Chainlit through 2.12.0 allows any authenticated user to read other users' chat history.",
+      "cves": [
+        "CVE-2026-128528"
+      ],
+      "affected": "Chainlit through 2.12.0 using SQLAlchemyDataLayer.",
+      "fixes": [],
+      "summary": "CVE-2026-128528 is a SQL injection vulnerability in SQLAlchemyDataLayer.get_all_user_threads in Chainlit through 2.12.0 that enables any authenticated user to read other users' chat histories.",
+      "action": "Restrict access to affected Chainlit deployments using SQLAlchemyDataLayer and monitor Chainlit releases for a patch beyond 2.12.0.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-128528",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128528",
+          "label": "MITRE CVE-2026-128528 (Chainlit SQLAlchemyDataLayer SQL injection)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opendcim-updatepdu-sqli-159162",
+      "product": "openDCIM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.7) SQL injection in openDCIM 26.01 via PowerDistribution::UpdatePDU(); fixed in 26.02.",
+      "cves": [
+        "CVE-2026-159162"
+      ],
+      "affected": "openDCIM 26.01 before 26.02.",
+      "fixes": [
+        {
+          "component": "openDCIM",
+          "version": "26.02",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159162"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159162"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159162 (CVSS 8.7) is a SQL injection vulnerability in PowerDistribution::UpdatePDU() in openDCIM 26.01 before 26.02, allowing authenticated users with write access to inject SQL through the unquoted PanelPole2 property.",
+      "action": "Upgrade openDCIM to version 26.02 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159162",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159162"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159162",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159162",
+          "label": "MITRE CVE-2026-159162 (openDCIM UpdatePDU SQL injection, CVSS 8.7)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goclaw-websocket-impersonation-159132",
+      "product": "GoClaw",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.6) authorization bypass in GoClaw 3.15.0-beta allows paired browser holders to impersonate other users on WebSocket reconnect.",
+      "cves": [
+        "CVE-2026-159132"
+      ],
+      "affected": "GoClaw 3.15.0-beta.44 through 3.15.0-beta.362.",
+      "fixes": [],
+      "summary": "CVE-2026-159132 (CVSS 8.6) is an authorization bypass in GoClaw 3.15.0-beta.44 through 3.15.0-beta.362 allowing paired browser holders to impersonate other users by supplying an arbitrary user_id on WebSocket reconnect.",
+      "action": "Restrict paired browser access on affected GoClaw beta instances and update as soon as a fixed release beyond 3.15.0-beta.362 is available.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159132",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159132"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159132",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159132",
+          "label": "MITRE CVE-2026-159132 (GoClaw WebSocket user impersonation, CVSS 8.6)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breeze-cache-wp-stored-xss-144396",
+      "product": "Breeze Cache (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated stored XSS (CVSS 7.2 High) in Cloudways Breeze Cache (300k+ WordPress installs) through 2.6.7; fixed in 2.6.8.",
+      "cves": [
+        "CVE-2026-144396"
+      ],
+      "affected": "Cloudways Breeze Cache WordPress plugin through 2.6.7 (when Cross-origin Safe Links is enabled).",
+      "fixes": [
+        {
+          "component": "Breeze Cache WordPress plugin",
+          "version": "2.6.8",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-144396"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-144396"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-144396 (CVSS 7.2) is an unauthenticated stored cross-site scripting vulnerability via the comment parameter in Cloudways Breeze Cache WordPress plugin versions up to 2.6.7 when the non-default Cross-origin Safe Links option is enabled.",
+      "action": "Update the Breeze Cache WordPress plugin to version 2.6.8 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144396",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-144396"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-144396",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144396",
+          "label": "MITRE CVE-2026-144396 (Breeze Cache WordPress plugin stored XSS, CVSS 7.2)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docspell-zip-path-traversal-159163",
+      "product": "Docspell",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.1) Zip Slip path traversal in Docspell 0.38.0 through 0.44.0 allowing arbitrary file writes outside the extraction directory.",
+      "cves": [
+        "CVE-2026-159163"
+      ],
+      "affected": "Docspell 0.38.0 through 0.44.0.",
+      "fixes": [
+        {
+          "component": "Docspell",
+          "version": "PR #3383 / patched release after 0.44.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159163"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159163"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159163 (CVSS 7.1) is a path traversal (Zip Slip) vulnerability in ZipImpl.unzipZipFile() in Docspell 0.38.0 through 0.44.0, allowing authenticated users to write files outside the extraction directory via crafted ZIP uploads.",
+      "action": "Apply the Docspell fix from PR #3383 (upgrade beyond 0.44.0 once released) and restrict untrusted ZIP document uploads.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159163",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159163"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159163",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159163",
+          "label": "MITRE CVE-2026-159163 (Docspell ZipImpl path traversal, CVSS 7.1)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workout-tracker-path-traversal-159172",
+      "product": "Workout-tracker",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Authenticated path traversal (CVSS 7.1) in self-hosted Workout-tracker before 3.1.0; fixed in 3.1.0.",
+      "cves": [
+        "CVE-2026-159172"
+      ],
+      "affected": "Workout-tracker before 3.1.0.",
+      "fixes": [
+        {
+          "component": "Workout-tracker",
+          "version": "3.1.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159172"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159172"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159172 (CVSS 7.1) is a path traversal vulnerability in Workout-tracker before 3.1.0 allowing authenticated low-privileged users to import files from arbitrary server directories via the auto_import_directory profile field.",
+      "action": "Upgrade Workout-tracker to version 3.1.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159172",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159172"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159172",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159172",
+          "label": "MITRE CVE-2026-159172 (Workout-tracker path traversal, CVSS 7.1)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-beam-elasticsearchio-crlf-146782",
+      "product": "Apache Beam Java SDK ElasticsearchIO",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CRLF injection in Apache Beam Java SDK ElasticsearchIO 0.5.0 before 2.79.0 allows attacker-controlled input to inject arbitrary Elasticsearch bulk operations; fixed in 2.79.0.",
+      "cves": [
+        "CVE-2026-146782"
+      ],
+      "affected": "Apache Beam Java SDK ElasticsearchIO (org.apache.beam:beam-sdks-java-io-elasticsearch) 0.5.0 before 2.79.0.",
+      "fixes": [
+        {
+          "component": "org.apache.beam:beam-sdks-java-io-elasticsearch",
+          "version": "2.79.0",
+          "platform": "Java",
+          "branch": null,
+          "cves": [
+            "CVE-2026-146782"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-146782"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-146782 is a CRLF injection vulnerability in Apache Beam Java SDK ElasticsearchIO 0.5.0 before 2.79.0 that lets attacker-controlled input inject arbitrary Elasticsearch bulk API requests.",
+      "action": "Upgrade Apache Beam Java SDK ElasticsearchIO to version 2.79.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-146782",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-146782",
+          "label": "MITRE CVE-2026-146782 (Apache Beam ElasticsearchIO CRLF injection)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-power-systems-fw-107673",
+      "product": "IBM Power Systems Firmware (PowerVM Hypervisor)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Medium-severity (CVSS 6.8) IBMi partition boot loader vulnerability in IBM Power Systems Firmware.",
+      "cves": [
+        "CVE-2026-107673"
+      ],
+      "affected": "IBM Power Systems Firmware FW1120.00–FW1120.02, FW1110.00–FW1110.32, FW1060.00–FW1060.82, and FW950.00–FW950.H4.",
+      "fixes": [
+        {
+          "component": "IBM Power Systems Firmware",
+          "version": "patched firmware levels per IBM bulletin 7301559",
+          "platform": "IBM Power",
+          "branch": null,
+          "cves": [
+            "CVE-2026-107673"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-107673"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-107673 (CVSS 6.8) affects the IBMi partition boot loader in IBM Power Systems Firmware across FW1120, FW1110, FW1060, and FW950 branches.",
+      "action": "Apply the fixed IBM Power Systems Firmware level listed in IBM security bulletin 7301559.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-107673",
+          "score": 6.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-107673"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-107673",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-107673",
+          "label": "MITRE CVE-2026-107673 (IBM Power Systems Firmware boot loader flaw, CVSS 6.8)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-bulletin-7301559",
+          "kind": "vendor_advisory",
+          "url": "https://www.ibm.com/support/pages/node/7301559",
+          "label": "IBM Security Bulletin 7301559",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haproxy-quic-dos-158573",
+      "product": "HAProxy",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Remote QUIC idle-timeout crash DoS (CVSS 5.9 Medium) in HAProxy; fixed in 3.5.2, 3.4.11, 3.3.21, and 3.2.30.",
+      "cves": [
+        "CVE-2026-158573"
+      ],
+      "affected": "HAProxy before 3.5.2 (and 3.4.x before 3.4.11, 3.3.x before 3.3.21, 3.2.x before 3.2.30) with QUIC enabled.",
+      "fixes": [
+        {
+          "component": "HAProxy",
+          "version": "3.5.2 / 3.4.11 / 3.3.21 / 3.2.30",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-158573"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-158573"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158573 (CVSS 5.9) is a remote denial-of-service crash in HAProxy QUIC handling when a QUIC connection's idle timeout expires while the multiplexer still holds the connection and an ACK timer remains active.",
+      "action": "Upgrade HAProxy to 3.5.2, 3.4.11, 3.3.21, or 3.2.30 (or corresponding HAProxy Enterprise release) if QUIC is enabled.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158573",
+          "score": 5.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158573"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158573",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158573",
+          "label": "MITRE CVE-2026-158573 (HAProxy QUIC idle timeout crash DoS, CVSS 5.9)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pheditor-path-prefix-102836",
+      "product": "Pheditor",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Authenticated path-prefix containment bypass (CVSS 5.9 Medium) in Pheditor <= 2.0.8 allowing sibling-directory file read/modify.",
+      "cves": [
+        "CVE-2026-102836"
+      ],
+      "affected": "Pheditor 2.0.8 and earlier.",
+      "fixes": [
+        {
+          "component": "Pheditor",
+          "version": "commit 970c7fda / release after 2.0.8",
+          "platform": "PHP",
+          "branch": null,
+          "cves": [
+            "CVE-2026-102836"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-102836"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-102836 (CVSS 5.9, GHSA-j2m3-vvw9-gc43) affects Pheditor 2.0.8 and earlier, where the PHP file manager validates path containment using a string prefix rather than a directory boundary, letting authenticated users read or modify files in sibling directories.",
+      "action": "Update Pheditor past 2.0.8 (applying commit 970c7fda) and restrict access to authenticated administrators.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-102836",
+          "score": 5.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-102836"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-102836",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-102836",
+          "label": "MITRE CVE-2026-102836 (Pheditor path-prefix containment bypass, CVSS 5.9)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-j2m3-vvw9-gc43",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pheditor/pheditor/security/advisories/GHSA-j2m3-vvw9-gc43",
+          "label": "Pheditor advisory GHSA-j2m3-vvw9-gc43",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongoose-proto-option-injection-159080",
+      "product": "Mongoose",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Own __proto__ key option injection (CVSS 4.8 Medium) in Mongoose query and aggregate options; fixed in 9.13.5, 8.24.14, 7.8.17, and 6.13.15.",
+      "cves": [
+        "CVE-2026-159080"
+      ],
+      "affected": "Mongoose 9.x before 9.13.5, 8.x before 8.24.14, 7.x before 7.8.17, and 6.x before 6.13.15.",
+      "fixes": [
+        {
+          "component": "mongoose",
+          "version": "9.13.5 / 8.24.14 / 7.8.17 / 6.13.15",
+          "platform": "Node.js",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159080"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159080"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159080 (CVSS 4.8, GHSA-5cx5-32j5-vrmm) affects Mongoose before 9.13.5 (and earlier maintained branches), where own __proto__ keys in JSON-parsed query or aggregate options inject inherited options and can bypass application-level option filtering.",
+      "action": "Upgrade Mongoose to 9.13.5, 8.24.14, 7.8.17, or 6.13.15.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159080",
+          "score": 4.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159080"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159080",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159080",
+          "label": "MITRE CVE-2026-159080 (Mongoose __proto__ option injection, CVSS 4.8)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-5cx5-32j5-vrmm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Automattic/mongoose/security/advisories/GHSA-5cx5-32j5-vrmm",
+          "label": "Mongoose advisory GHSA-5cx5-32j5-vrmm",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanboard-authz-bypass-159148-159150",
+      "product": "Kanboard",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two authenticated authorization bypasses (CVSS 5.3 Medium) in Kanboard before 1.2.60; fixed in 1.2.60.",
+      "cves": [
+        "CVE-2026-159148",
+        "CVE-2026-159150"
+      ],
+      "affected": "Kanboard before 1.2.60.",
+      "fixes": [
+        {
+          "component": "Kanboard",
+          "version": "1.2.60",
+          "platform": "PHP",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159148",
+            "CVE-2026-159150"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159148",
+            "mitre-cve-2026-159150"
+          ]
+        }
+      ],
+      "summary": "Kanboard before 1.2.60 contains two authorization bypass vulnerabilities: CVE-2026-159148 (GHSA-w2w2-98xx-hp64) lets authenticated project members delete attachments in inaccessible projects via ProjectFileController::remove(), and CVE-2026-159150 (GHSA-c3w8-vmgh-qc6q) lets project members start or stop subtask timers as other users via JSON-RPC.",
+      "action": "Upgrade Kanboard to version 1.2.60 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159148",
+          "score": 5.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159148"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159150",
+          "score": 5.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159150"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159148",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159148",
+          "label": "MITRE CVE-2026-159148 (Kanboard attachment deletion authz bypass, CVSS 5.3)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159150",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159150",
+          "label": "MITRE CVE-2026-159150 (Kanboard JSON-RPC subtask timer authz bypass, CVSS 5.3)",
+          "checked_at": "2026-12-24T04:26:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
           ]
         }
       ]
