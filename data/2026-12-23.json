@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-23",
   "coverage_end": "2026-12-23",
   "published_at": "2026-12-23T08:29:58Z",
-  "updated_at": "2026-12-24T04:26:07Z",
+  "updated_at": "2026-12-24T06:23:01Z",
   "corrections": [
     {
       "at": "2026-12-23T10:24:31Z",
@@ -123,7 +123,7 @@
     },
     {
       "at": "2026-12-23T22:24:23Z",
-      "summary": "2 PM PT social scan: added 9 verified Act soon items — systemd-cron v2.8.3 (CVE pending, SHELL= ExecStart= injection fix), Apache Artemis 2.58.0 (11 High/Important CVEs), NocoBase CVE-2026-155832, Red Hat OpenShift Sandboxed Containers CVE-2026-158191, IBM ContextForge MCP Gateway CVE-2026-128880/CVE-2026-133123, GLPI GenericObject CVE-2026-52728, IBM API Connect CVE-2026-17127, MongoDB Compass CVE-2026-158119, and Cypht CVE-2026-157894.",
+      "summary": "2 PM PT social scan: added 9 verified Act soon items \u2014 systemd-cron v2.8.3 (CVE pending, SHELL= ExecStart= injection fix), Apache Artemis 2.58.0 (11 High/Important CVEs), NocoBase CVE-2026-155832, Red Hat OpenShift Sandboxed Containers CVE-2026-158191, IBM ContextForge MCP Gateway CVE-2026-128880/CVE-2026-133123, GLPI GenericObject CVE-2026-52728, IBM API Connect CVE-2026-17127, MongoDB Compass CVE-2026-158119, and Cypht CVE-2026-157894.",
       "item_ids": [
         "systemd-cron-shell-execstart-injection-2-8-3",
         "apache-artemis-2-58-0-security-release",
@@ -218,6 +218,22 @@
         "apache-artemis-2-58-0-security-release",
         "mongodb-ops-manager-159120-159031-159121",
         "hdf5-btree-overflow-159041-159042"
+      ]
+    },
+    {
+      "at": "2026-12-24T06:23:01Z",
+      "summary": "10 PM PT full scan: added 2 Act now VulnCheck KEV items (D-Link R32 CVE-2026-136823, Cobbler CVE-2024-47533), 5 Act soon verified items (Directus CVE-2026-159168, OpenShift OpenPERouter CVE-2026-158196, dtSearch Engine CVE-2026-159219, Intelbras IP cameras CVE-2026-158538, AI Hedge Fund CVE-2025-71506), 1 Monitor early signal (Anthropic sandbox escape claim), and updated IBM Verify Identity Access with 4 additional CVEs from bulletin 7301977. Removed dead 404 GHSA link on flowise-agentflow-generator-128527.",
+      "item_ids": [
+        "dlink-r32-cmdi-136823",
+        "cobbler-xmlrpc-auth-47533",
+        "directus-permission-bypass-159168",
+        "openshift-openperouter-rbac-158196",
+        "dtsearch-document-parser-159219",
+        "intelbras-ip-cameras-fw-158538",
+        "ai-hedge-fund-path-traversal-71506",
+        "anthropic-sandbox-escape-claim-dec2026",
+        "ibm-verify-identity-access-17205",
+        "flowise-agentflow-generator-128527"
       ]
     }
   ],
@@ -465,7 +481,7 @@
       "cves": [
         "CVE-2026-146285"
       ],
-      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19–7.3.x branches prior to stable fix commits.",
+      "affected": "Linux kernel MPTCP servers on affected 6.18.x and 6.19\u20137.3.x branches prior to stable fix commits.",
       "fixes": [
         {
           "component": "Linux kernel",
@@ -1197,7 +1213,7 @@
         "CVE-2026-97217",
         "CVE-2026-97221"
       ],
-      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3–4.22.0).",
+      "affected": "MStore API WordPress plugin versions before 4.22.1 (booking flaw affects 4.18.3\u20134.22.0).",
       "fixes": [
         {
           "component": "MStore API",
@@ -2664,7 +2680,7 @@
       "priority": "monitor",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0–8.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
+      "priority_reason": "Heap use-after-free and double-free (CVE-2026-124335; CNA CVSS 7.5, rated Low by curl project) affecting Windows Schannel builds of libcurl 8.13.0\u20138.23.0 only in multi-threaded apps sharing the TLS session cache; fixed in 8.24.0 and backport branches.",
       "cves": [
         "CVE-2026-124335"
       ],
@@ -2901,7 +2917,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical RCE vulnerabilities in OpenAM <= 16.1.1 — Groovy script sandbox escape (CVE-2026-62261, CVSS 9.9) and XACML policy import RCE (CVE-2026-63468, CVSS 9.1) — alongside pre-auth LDAP injection, SSRF, and federation bypasses; fixed in 16.1.2.",
+      "priority_reason": "Critical RCE vulnerabilities in OpenAM <= 16.1.1 \u2014 Groovy script sandbox escape (CVE-2026-62261, CVSS 9.9) and XACML policy import RCE (CVE-2026-63468, CVSS 9.1) \u2014 alongside pre-auth LDAP injection, SSRF, and federation bypasses; fixed in 16.1.2.",
       "cves": [
         "CVE-2026-62261",
         "CVE-2026-63468",
@@ -4128,7 +4144,11 @@
         "CVE-2026-13261",
         "CVE-2026-16820",
         "CVE-2026-19495",
-        "CVE-2026-18820"
+        "CVE-2026-18820",
+        "CVE-2026-13255",
+        "CVE-2026-16698",
+        "CVE-2026-19497",
+        "CVE-2026-13274"
       ],
       "affected": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001.",
       "fixes": [
@@ -4143,7 +4163,11 @@
             "CVE-2026-13261",
             "CVE-2026-16820",
             "CVE-2026-19495",
-            "CVE-2026-18820"
+            "CVE-2026-18820",
+            "CVE-2026-13255",
+            "CVE-2026-16698",
+            "CVE-2026-19497",
+            "CVE-2026-13274"
           ],
           "source_ids": [
             "ibm-7301977",
@@ -4161,7 +4185,11 @@
             "CVE-2026-13261",
             "CVE-2026-16820",
             "CVE-2026-19495",
-            "CVE-2026-18820"
+            "CVE-2026-18820",
+            "CVE-2026-13255",
+            "CVE-2026-16698",
+            "CVE-2026-19497",
+            "CVE-2026-13274"
           ],
           "source_ids": [
             "ibm-7301977",
@@ -4169,7 +4197,7 @@
           ]
         }
       ],
-      "summary": "IBM published security bulletins 7301976 and 7301977 addressing critical flaws in IBM Verify Identity Access and IBM Security Verify Access, including CVE-2026-125351 (CVSS 9.8 template engine RCE), CVE-2026-17205 (CVSS 9.8 remote auth bypass), CVE-2026-16820 (CVSS 9.1 auth bypass/impersonation), CVE-2026-19495 (CVSS 9.1 security token forgery), CVE-2026-13261 (CVSS 9.1 missing authorization), and CVE-2026-18820 (CVSS 8.1 CSRF).",
+      "summary": "IBM published security bulletins 7301976 and 7301977 addressing critical flaws in IBM Verify Identity Access and IBM Security Verify Access, including CVE-2026-125351 (CVSS 9.8 template engine RCE), CVE-2026-17205 (CVSS 9.8 remote auth bypass), CVE-2026-16820 (CVSS 9.1 auth bypass/impersonation), CVE-2026-19495 (CVSS 9.1 security token forgery), CVE-2026-13261 (CVSS 9.1 missing authorization), and CVE-2026-18820 (CVSS 8.1 CSRF); also covers high-severity flaws CVE-2026-13255 (weak crypto validation), CVE-2026-16698 (token validation bypass), and CVE-2026-19497 / CVE-2026-13274 (XXE).",
       "action": "Upgrade IBM Verify Identity Access appliances and containers to v11.0.4 and IBM Security Verify Access to v10.0.9.5 promptly.",
       "exploitation": {
         "status": "unknown",
@@ -4231,6 +4259,42 @@
           "authority": "CNA",
           "source_ids": [
             "ibm-cve-2026-18820"
+          ]
+        },
+        {
+          "cve": "CVE-2026-13255",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-13255"
+          ]
+        },
+        {
+          "cve": "CVE-2026-16698",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-16698"
+          ]
+        },
+        {
+          "cve": "CVE-2026-19497",
+          "score": 7.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-19497"
+          ]
+        },
+        {
+          "cve": "CVE-2026-13274",
+          "score": 7.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "ibm-cve-2026-13274"
           ]
         }
       ],
@@ -4317,6 +4381,54 @@
             "affected",
             "cvss",
             "priority_reason"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-13255",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13255",
+          "label": "MITRE CVE-2026-13255 (IBM Verify Identity Access / Security Verify Access)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-16698",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-16698",
+          "label": "MITRE CVE-2026-16698 (IBM Verify Identity Access / Security Verify Access)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-19497",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-19497",
+          "label": "MITRE CVE-2026-19497 (IBM Verify Identity Access / Security Verify Access)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ibm-cve-2026-13274",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13274",
+          "label": "MITRE CVE-2026-13274 (IBM Verify Identity Access / Security Verify Access)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
           ]
         }
       ]
@@ -4530,7 +4642,7 @@
           "id": "incus-7-8-blog",
           "kind": "vendor_advisory",
           "url": "https://stgraber.org/2026/12/23/announcing-incus-7-8/",
-          "label": "Announcing Incus 7.8 (Stéphane Graber)",
+          "label": "Announcing Incus 7.8 (St\u00e9phane Graber)",
           "checked_at": "2026-12-23T16:25:33Z",
           "supports": [
             "summary",
@@ -4583,7 +4695,7 @@
           ]
         }
       ],
-      "summary": "Milvus 2.6.16–2.6.24 and 3.0.0–3.0.2 contain a critical missing authentication vulnerability (CVE-2026-158813, CVSS 9.3) in HandleAlterConfig(), allowing unauthenticated attackers who can reach the management endpoint (/management/config/alter) to write arbitrary etcd configuration keys such as disabling authorization.",
+      "summary": "Milvus 2.6.16\u20132.6.24 and 3.0.0\u20133.0.2 contain a critical missing authentication vulnerability (CVE-2026-158813, CVSS 9.3) in HandleAlterConfig(), allowing unauthenticated attackers who can reach the management endpoint (/management/config/alter) to write arbitrary etcd configuration keys such as disabling authorization.",
       "action": "Upgrade Milvus to 2.6.25 or 3.0.3 and ensure management ports are not exposed to untrusted networks.",
       "exploitation": {
         "status": "unknown",
@@ -4642,7 +4754,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 9.1) authentication bypass in Komodo 2.0.0–2.3.x (CVE-2026-158827) allows unauthenticated account takeover using any X-API-SECRET for a known API key ID.",
+      "priority_reason": "Critical (CVSS 9.1) authentication bypass in Komodo 2.0.0\u20132.3.x (CVE-2026-158827) allows unauthenticated account takeover using any X-API-SECRET for a known API key ID.",
       "cves": [
         "CVE-2026-158827"
       ],
@@ -4723,7 +4835,7 @@
       "cves": [
         "CVE-2026-152743"
       ],
-      "affected": "Plesk for Linux 18.0.83.1–18.0.83.2 and 18.0.82.7–18.0.82.8 (Plesk for Windows is not affected).",
+      "affected": "Plesk for Linux 18.0.83.1\u201318.0.83.2 and 18.0.82.7\u201318.0.82.8 (Plesk for Windows is not affected).",
       "fixes": [
         {
           "component": "Plesk for Linux",
@@ -4750,7 +4862,7 @@
           ]
         }
       ],
-      "summary": "Plesk disclosed CVE-2026-152743 in Plesk for Linux 18.0.83.1–18.0.83.2 and 18.0.82.7–18.0.82.8, allowing remote authenticated users to read the Plesk database admin password and achieve local privilege escalation to full server control.",
+      "summary": "Plesk disclosed CVE-2026-152743 in Plesk for Linux 18.0.83.1\u201318.0.83.2 and 18.0.82.7\u201318.0.82.8, allowing remote authenticated users to read the Plesk database admin password and achieve local privilege escalation to full server control.",
       "action": "Update affected Plesk for Linux servers to 18.0.83.3 or 18.0.82.9 via SSH or the Plesk updater.",
       "exploitation": {
         "status": "unknown",
@@ -4788,11 +4900,11 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 9.8) unauthenticated SQL injection in Mysoft Kargo CRM 03.045–04.0267 (CVE-2026-19235), fixed in 04.0268.",
+      "priority_reason": "Critical (CVSS 9.8) unauthenticated SQL injection in Mysoft Kargo CRM 03.045\u201304.0267 (CVE-2026-19235), fixed in 04.0268.",
       "cves": [
         "CVE-2026-19235"
       ],
-      "affected": "Mysoft Dijital Dönüşüm A.Ş. Kargo CRM versions 03.045 before 04.0268.",
+      "affected": "Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM versions 03.045 before 04.0268.",
       "fixes": [
         {
           "component": "Mysoft Kargo CRM",
@@ -5019,7 +5131,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity (CVSS 8.7) uncontrolled recursion DoS in valkey-search 1.1.0–1.3.0 (CVE-2026-158720) allows clients to crash valkey-server with long expression operator chains.",
+      "priority_reason": "High-severity (CVSS 8.7) uncontrolled recursion DoS in valkey-search 1.1.0\u20131.3.0 (CVE-2026-158720) allows clients to crash valkey-server with long expression operator chains.",
       "cves": [
         "CVE-2026-158720"
       ],
@@ -6343,7 +6455,7 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "High-severity (CVSS 8.7 v4.0) authenticated CLI argument injection in Uptime Kuma 1.0.6–2.5.7 via the Apprise notification provider.",
+      "priority_reason": "High-severity (CVSS 8.7 v4.0) authenticated CLI argument injection in Uptime Kuma 1.0.6\u20132.5.7 via the Apprise notification provider.",
       "cves": [
         "CVE-2026-159003"
       ],
@@ -6529,7 +6641,7 @@
       "cves": [
         "CVE-2026-158908"
       ],
-      "affected": "GNU Emacs Gnus (tracked by Red Hat Enterprise Linux 6–10 and upstream GNU Emacs).",
+      "affected": "GNU Emacs Gnus (tracked by Red Hat Enterprise Linux 6\u201310 and upstream GNU Emacs).",
       "fixes": [],
       "summary": "GNU Emacs Gnus contains a Lisp injection vulnerability (CVE-2026-158908, CVSS 8.8): the X-Draft-From header stores group names without escaping, and sending a draft parses and evaluates that header, enabling arbitrary Lisp execution from a malicious NNTP or IMAP server group name.",
       "action": "Watch for and apply GNU Emacs security updates from your Linux distribution or upstream Emacs, and avoid sending Gnus drafts created from untrusted NNTP or IMAP servers until patched.",
@@ -8886,7 +8998,7 @@
       "cves": [
         "CVE-2026-118520"
       ],
-      "affected": "WordPress Bookster – Appointment Booking Management System plugin versions through 3.3.0.",
+      "affected": "WordPress Bookster \u2013 Appointment Booking Management System plugin versions through 3.3.0.",
       "fixes": [],
       "summary": "The WordPress Bookster plugin through 3.3.0 allows authenticated users with Subscriber-level access or higher to achieve Remote Code Execution via any JSON key containing a sanitize_callback parameter (CVE-2026-118520, CVSS 8.8).",
       "action": "Disable user self-registration and audit Subscriber accounts, apply a WAF rule or deactivate Bookster until a patched release beyond 3.3.0 is confirmed available.",
@@ -10914,7 +11026,7 @@
           ]
         }
       ],
-      "summary": "Censys reported an active mass-exploitation campaign observed December 12–23, 2026 targeting 14 2026 WordPress file-upload plugin vulnerabilities—including CVE-2026-0740 (Ninja Forms - File Uploads, CVSS 9.8) and CVE-2026-5718 (Drag and Drop Multiple File Upload for Contact Form 7, CVSS 8.1)—to plant Alfa Team webshells. Censys observed webshells answering on six victim sites and uploaded attacker files on 13 more.",
+      "summary": "Censys reported an active mass-exploitation campaign observed December 12\u201323, 2026 targeting 14 2026 WordPress file-upload plugin vulnerabilities\u2014including CVE-2026-0740 (Ninja Forms - File Uploads, CVSS 9.8) and CVE-2026-5718 (Drag and Drop Multiple File Upload for Contact Form 7, CVSS 8.1)\u2014to plant Alfa Team webshells. Censys observed webshells answering on six victim sites and uploaded attacker files on 13 more.",
       "action": "Immediately update all WordPress file-upload plugins (especially Ninja Forms File Uploads and Contact Form 7 upload add-ons) to patched releases, and inspect upload directories and web logs for unauthorized PHP files or webshells.",
       "exploitation": {
         "status": "confirmed",
@@ -10999,7 +11111,7 @@
       ],
       "affected": "FlowiseAI Flowise through 3.1.4 (upstream repository archived; unpatched).",
       "fixes": [],
-      "summary": "CVE-2026-128527 is a missing authorization check on POST /api/v1/agentflowv2-generator/generate in FlowiseAI Flowise through 3.1.4. Any remote attacker holding a valid API key—including a zero-permission key issued for public chatbot embeds—can run arbitrary JavaScript inside the vm2 sandbox and exfiltrate decrypted provider credentials. Because the upstream Flowise repository is archived, no official patch is expected.",
+      "summary": "CVE-2026-128527 is a missing authorization check on POST /api/v1/agentflowv2-generator/generate in FlowiseAI Flowise through 3.1.4. Any remote attacker holding a valid API key\u2014including a zero-permission key issued for public chatbot embeds\u2014can run arbitrary JavaScript inside the vm2 sandbox and exfiltrate decrypted provider credentials. Because the upstream Flowise repository is archived, no official patch is expected.",
       "action": "Block external access to /api/v1/agentflowv2-generator/generate at the reverse proxy or firewall, revoke unused or low-privilege API keys, rotate stored provider credentials, and plan migration off unmaintained Flowise instances.",
       "exploitation": {
         "status": "unknown",
@@ -11019,17 +11131,6 @@
             "summary",
             "affected",
             "priority_reason"
-          ]
-        },
-        {
-          "id": "ghsa-hx55-h48h-7rw9",
-          "kind": "vendor_advisory",
-          "url": "https://github.com/advisories/GHSA-hx55-h48h-7rw9",
-          "label": "GitHub Advisory GHSA-hx55-h48h-7rw9",
-          "checked_at": "2026-12-24T04:26:07Z",
-          "supports": [
-            "summary",
-            "affected"
           ]
         }
       ]
@@ -11122,7 +11223,7 @@
           ]
         }
       ],
-      "summary": "garrytan/gstack merged a security fix in PR #5819 (no CVE assigned) changing skill resolution precedence. Previously, the browser, design, and PDF skills in Claude Code—and every skill in Codex and similar tools—executed a project-local copy of gstack before the user's own install, allowing an untrusted repository to shadow local skills. The fix makes the user's own gstack install take precedence.",
+      "summary": "garrytan/gstack merged a security fix in PR #5819 (no CVE assigned) changing skill resolution precedence. Previously, the browser, design, and PDF skills in Claude Code\u2014and every skill in Codex and similar tools\u2014executed a project-local copy of gstack before the user's own install, allowing an untrusted repository to shadow local skills. The fix makes the user's own gstack install take precedence.",
       "action": "Run /gstack-upgrade to pull the PR #5819 fix so your personal gstack installation takes precedence over project-local copies when opening untrusted repositories.",
       "exploitation": {
         "status": "unknown",
@@ -11906,7 +12007,7 @@
       "cves": [
         "CVE-2026-107673"
       ],
-      "affected": "IBM Power Systems Firmware FW1120.00–FW1120.02, FW1110.00–FW1110.32, FW1060.00–FW1060.82, and FW950.00–FW950.H4.",
+      "affected": "IBM Power Systems Firmware FW1120.00\u2013FW1120.02, FW1110.00\u2013FW1110.32, FW1060.00\u2013FW1060.82, and FW950.00\u2013FW950.H4.",
       "fixes": [
         {
           "component": "IBM Power Systems Firmware",
@@ -12271,6 +12372,586 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dlink-r32-cmdi-136823",
+      "product": "D-Link R32",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical (CVSS 10.0) remote OS command injection in D-Link R32 httpd (/usr/bin/httpd flupl self endpoint) listed as exploited in the wild in VulnCheck KEV on Dec 24, 2026, with no vendor patch verified yet.",
+      "cves": [
+        "CVE-2026-136823"
+      ],
+      "affected": "D-Link R32 router firmware 1.10B02.",
+      "fixes": [],
+      "summary": "D-Link R32 firmware 1.10B02 contains a critical remote OS command injection vulnerability (CVE-2026-136823) in /usr/bin/httpd via the fpath argument of the flupl self endpoint. VulnCheck added CVE-2026-136823 to its Known Exploited Vulnerabilities (KEV) catalog on December 24, 2026, citing reports of active exploitation in the wild; no vendor fix is verified yet.",
+      "action": "Disable remote/WAN management access on D-Link R32 routers immediately, isolate affected devices behind a trusted firewall, check D-Link support for firmware updates, and replace the device if unsupported.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-dlink-136823"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-136823",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-136823"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-136823",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-136823",
+          "label": "MITRE CVE-2026-136823 (D-Link R32 OS command injection)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "exploitpulse-dlink-136823",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/vulncheck-cve-2026-136823",
+          "label": "ExploitPulse summary of VulnCheck KEV listing for CVE-2026-136823 (Dec 24, 2026)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ],
+      "gaps": "Listed in VulnCheck KEV (not yet in CISA KEV); no official D-Link firmware fix verified yet."
+    },
+    {
+      "id": "cobbler-xmlrpc-auth-47533",
+      "product": "Cobbler (cobblerd)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.8) improper authentication in Cobbler XML-RPC server allowing anyone to connect with a known shared secret, listed as exploited in the wild in VulnCheck KEV on Dec 24, 2026; fixed in 3.2.3 and 3.3.7.",
+      "cves": [
+        "CVE-2024-47533"
+      ],
+      "affected": "Cobbler 3.0.0 before 3.2.3 and 3.3.0 before 3.3.7.",
+      "fixes": [
+        {
+          "component": "Cobbler",
+          "version": "3.2.3",
+          "platform": "Linux",
+          "branch": "3.2",
+          "cves": [
+            "CVE-2024-47533"
+          ],
+          "source_ids": [
+            "mitre-cve-2024-47533",
+            "ghsa-cobbler-m26c"
+          ]
+        },
+        {
+          "component": "Cobbler",
+          "version": "3.3.7",
+          "platform": "Linux",
+          "branch": "3.3",
+          "cves": [
+            "CVE-2024-47533"
+          ],
+          "source_ids": [
+            "mitre-cve-2024-47533",
+            "ghsa-cobbler-m26c"
+          ]
+        }
+      ],
+      "summary": "Cobbler versions 3.0.0 before 3.2.3 and 3.3.0 before 3.3.7 contain an improper authentication flaw (CVE-2024-47533 / GHSA-m26c-fcgh-cp6h) where utils.get_shared_secret() always returns -1, allowing any network attacker to authenticate to the cobbler XML-RPC interface and modify configurations. VulnCheck added CVE-2024-47533 to its KEV catalog on December 24, 2026, citing active exploitation.",
+      "action": "Upgrade Cobbler immediately to version 3.2.3 or 3.3.7 (or later), and restrict network access to the cobblerd XML-RPC port.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-cobbler-47533"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2024-47533",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2024-47533"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2024-47533",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2024-47533",
+          "label": "MITRE CVE-2024-47533 (Cobbler XML-RPC improper authentication)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-cobbler-m26c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/cobbler/cobbler/security/advisories/GHSA-m26c-fcgh-cp6h",
+          "label": "Cobbler Security Advisory GHSA-m26c-fcgh-cp6h",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "exploitpulse-cobbler-47533",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/cobblerd-cobbler-2026-12-24",
+          "label": "ExploitPulse summary of VulnCheck KEV listing for CVE-2024-47533 (Dec 24, 2026)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directus-permission-bypass-159168",
+      "product": "Directus",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.6) authorization bypass in Directus 11.7.0 before 12.8.0 silently dropping _some/_none relational permission rules; fixed in v12.8.0.",
+      "cves": [
+        "CVE-2026-159168"
+      ],
+      "affected": "Directus 11.7.0 before 12.8.0.",
+      "fixes": [
+        {
+          "component": "Directus",
+          "version": "12.8.0",
+          "platform": "Node.js",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159168"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159168",
+            "directus-release-12-8-0"
+          ]
+        }
+      ],
+      "summary": "Directus 11.7.0 before 12.8.0 contains an authorization bypass vulnerability (CVE-2026-159168) in the apply-query filter logic that silently drops permission rules whose _some or _none sub-filters contain _and or _or. Authenticated users governed by those relational permission rules can read and update collection items they should not have access to.",
+      "action": "Upgrade Directus to version 12.8.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159168",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159168"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159168",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159168",
+          "label": "MITRE CVE-2026-159168 (Directus authorization bypass)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "directus-release-12-8-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/directus/directus/releases/tag/v12.8.0",
+          "label": "Directus v12.8.0 release",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openshift-openperouter-rbac-158196",
+      "product": "Red Hat OpenShift Container Platform (OpenPERouter operator)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.8) privilege escalation in Red Hat OpenShift OpenPERouter operator via OLMv0 RBAC role aggregation (RHSB-2026-022).",
+      "cves": [
+        "CVE-2026-158196"
+      ],
+      "affected": "Red Hat OpenShift Container Platform 4 and 5 deployments using the OpenPERouter operator (openperouter-rhel9-operator).",
+      "fixes": [],
+      "summary": "The OpenPERouter operator for Red Hat OpenShift Container Platform 4 and 5 has an improper authorization flaw (CVE-2026-158196, tracked under RHSB-2026-022). Because of improper Custom Resource Definition (CRD) RBAC aggregation by OLMv0, authenticated namespace-level users with namespace edit privileges are automatically granted permissions over privileged cluster resources.",
+      "action": "Review Red Hat advisory RHSB-2026-022 and CVE-2026-158196 and apply the updated OpenPERouter operator package or RBAC mitigations.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158196",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158196"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158196",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158196",
+          "label": "MITRE CVE-2026-158196 (OpenShift OpenPERouter operator privilege escalation)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "redhat-cve-2026-158196",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-158196",
+          "label": "Red Hat Security Advisory page for CVE-2026-158196",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "redhat-rhsb-2026-022",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+          "label": "Red Hat Security Bulletin RHSB-2026-022 (OLMv0 RBAC aggregation)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dtsearch-document-parser-159219",
+      "product": "dtSearch Engine / Desktop / Network / Web / Publish",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.1) document parsing vulnerability in dtSearch Engine and products before 2026.02 (build 8873); fixed in 2026.02 (and 2026.03 updates RAR parser).",
+      "cves": [
+        "CVE-2026-159219"
+      ],
+      "affected": "dtSearch Engine developer SDK, dtSearch Desktop, dtSearch Network, dtSearch Web, and dtSearch Publish before 2026.02 (build 8873).",
+      "fixes": [
+        {
+          "component": "dtSearch Engine / Desktop / Network / Web / Publish",
+          "version": "2026.02 (build 8873)",
+          "platform": "all",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159219"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159219",
+            "dtsearch-release-notes"
+          ]
+        }
+      ],
+      "summary": "dtSearch Engine before 2026.02 (build 8873) mishandles document parsing (CVE-2026-159219), affecting the dtSearch Engine SDK, Desktop, Network, Web, and Publish editions. An attacker who can supply a crafted document for indexing or conversion can trigger a potentially critical flaw. Note that dtSearch 2026.03 also updates the RAR archive parser to RARLAB 7.3.3.",
+      "action": "Update dtSearch products and applications embedding the dtSearch Engine SDK to version 2026.02 (build 8873) or later (2026.03 recommended to also get the updated RAR parser).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "dtsearch-release-notes"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159219",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159219"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159219",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159219",
+          "label": "MITRE CVE-2026-159219 (dtSearch Engine document parsing)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "dtsearch-release-notes",
+          "kind": "vendor_advisory",
+          "url": "https://www.dtsearch.com/ReleaseNotes.html",
+          "label": "dtSearch Release Notes (2026.02 build 8873 and 2026.03)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelbras-ip-cameras-fw-158538",
+      "product": "Intelbras IP Security Cameras (iMX C, iM4 C, iM5 SC, iME 360 C, iM7+ FC, iM3B-C)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.7) missing authentication on the firmware upgrade endpoint of widely deployed Intelbras IP security cameras; updated firmware is available.",
+      "cves": [
+        "CVE-2026-158538"
+      ],
+      "affected": "Intelbras iMX C, iM4 C, iM5 SC, iME 360 C, iM7+ FC (firmware R.260610 / R.260804), and iM3B-C security cameras.",
+      "fixes": [],
+      "summary": "Kaspersky researchers disclosed a missing authentication vulnerability (CVE-2026-158538) in the firmware upgrade endpoint (/firmwareUpgrade_service/Demo) of several Intelbras IP security camera models. Remote attackers can trigger unauthenticated firmware upgrade requests or force cameras offline; Intelbras has released updated firmware to fix the flaw.",
+      "action": "Check the Intelbras app or device settings for affected IP cameras and install the latest firmware update from Intelbras.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158538",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158538"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158538",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158538",
+          "label": "MITRE CVE-2026-158538 (Intelbras camera firmware upgrade missing authentication)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "kaspersky-intelbras-pr",
+          "kind": "researcher_report",
+          "url": "https://www.kaspersky.com.br/about/press-releases/milhoes-de-cameras-de-seguranca-em-risco-a-kaspersky-descobre-vulnerabilidade-nos-dispositivos-da-intelbras",
+          "label": "Kaspersky Brazil press release on Intelbras camera vulnerability and firmware fix",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-hedge-fund-path-traversal-71506",
+      "product": "AI Hedge Fund (virattt/ai-hedge-fund)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.2) unauthenticated path traversal allowing arbitrary file writes via /storage/save-json in virattt/ai-hedge-fund before v2.1.0; fixed in v2.1.0.",
+      "cves": [
+        "CVE-2025-71506"
+      ],
+      "affected": "virattt/ai-hedge-fund before v2.1.0 (including v2026.5.9 through v2026.7.10).",
+      "fixes": [
+        {
+          "component": "virattt/ai-hedge-fund",
+          "version": "2.1.0",
+          "platform": "Python",
+          "branch": null,
+          "cves": [
+            "CVE-2025-71506"
+          ],
+          "source_ids": [
+            "mitre-cve-2025-71506",
+            "ai-hedge-fund-v2-1-0"
+          ]
+        }
+      ],
+      "summary": "AI Hedge Fund (virattt/ai-hedge-fund) before v2.1.0 contains a path traversal vulnerability (CVE-2025-71506) in save_json_file() that allows unauthenticated attackers sending POST requests to /storage/save-json with traversal sequences or absolute paths to write files outside the outputs directory.",
+      "action": "Upgrade virattt/ai-hedge-fund to v2.1.0 or later, and avoid exposing the backend API directly to untrusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2025-71506",
+          "score": 7.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2025-71506"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2025-71506",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2025-71506",
+          "label": "MITRE CVE-2025-71506 (AI Hedge Fund path traversal)",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ai-hedge-fund-v2-1-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/virattt/ai-hedge-fund/releases/tag/v2.1.0",
+          "label": "virattt/ai-hedge-fund v2.1.0 release",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropic-sandbox-escape-claim-dec2026",
+      "product": "Anthropic (unspecified sandboxed environment)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/IsaacKing314/status/2135961900412448821",
+        "original_published_at": "2026-12-24T04:52:55Z",
+        "first_seen_at": "2026-12-24T06:15:59.295Z",
+        "detected_via": "x:privilege"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Public researcher report of an unpatched sandbox escape in an Anthropic product reported two weeks ago via HackerOne and support without confirmed triage or fix yet; technical details and exact product are not yet public.",
+      "cves": [],
+      "affected": "Unspecified Anthropic sandboxed product/environment; exact product and scope not yet disclosed.",
+      "fixes": [],
+      "summary": "Early signal: Researcher Isaac King (@IsaacKing314) publicly stated on December 24, 2026 that he discovered a sandbox escape in an Anthropic product two weeks earlier and reported it through HackerOne and Anthropic enterprise support without receiving confirmation of human triage or a fix. No technical details, specific product name, CVE, or vendor confirmation have been published yet.",
+      "action": "Monitor Anthropic security advisories and status updates; avoid running untrusted code with sensitive secrets in hosted AI sandboxes without defense-in-depth isolation.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "x-isaacking314-sandbox",
+          "kind": "social_report",
+          "url": "https://x.com/IsaacKing314/status/2135961900412448821",
+          "label": "Isaac King X post reporting unpatched Anthropic sandbox escape",
+          "checked_at": "2026-12-24T06:23:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        }
+      ],
+      "gaps": "No specific Anthropic product named, no technical details published, no CVE assigned, and no confirmation from Anthropic yet."
     }
   ]
 }
