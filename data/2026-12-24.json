@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-24T18:26:23Z",
+  "updated_at": "2026-12-24T20:28:07Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -64,6 +64,20 @@
         "treg-tools-registry-arg-injection-159510",
         "ruview-sensing-server-missing-auth-159508",
         "dell-system-update-dsa-2026-553"
+      ]
+    },
+    {
+      "at": "2026-12-24T20:28:07Z",
+      "summary": "12 PM social scan: added 1 verified Act now supply-chain item (Debian anacron 2.3-46 through 2.3-53 backdoor reverted in Security Team NMU 2.3-53.1, no CVE yet), 1 early signal (unverified underground listing claiming Veeam Backup & Replication 12.x/13.x RCE exploit), and 6 verified Act soon items (Argo CD CVE-2026-159537, Red Hat OpenShift PTP Operator CVE-2026-159548, MongoDB Ops Manager CVE-2026-159599, BlueZ CVE-2026-159594, Elastic Kibana Agent Builder CVE-2026-156665, MongoDB for VS Code CVE-2026-155000).",
+      "item_ids": [
+        "debian-anacron-backdoor-2026-12",
+        "veeam-backup-replication-alleged-rce-dec2026",
+        "argocd-helm-chart-home-xss-159537",
+        "openshift-ptp-operator-privesc-159548",
+        "mongodb-ops-manager-ssti-dos-159599",
+        "bluez-encode-pdu-heap-overflow-159594",
+        "elastic-kibana-agent-builder-156665",
+        "mongodb-vscode-command-link-rce-155000"
       ]
     }
   ],
@@ -3188,6 +3202,621 @@
           "label": "RuView v2010 release",
           "checked_at": "2026-12-24T18:26:23Z",
           "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debian-anacron-backdoor-2026-12",
+      "product": "Debian anacron",
+      "audience": "both",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://metadata.ftp-master.debian.org/changelogs/main/a/anacron/anacron_2.3-53.1_changelog",
+        "original_published_at": "2026-12-24T06:18:56Z",
+        "first_seen_at": "2026-12-24T20:18:45Z",
+        "detected_via": "mastodon:watch:wdormann"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Supply-chain backdoor introduced in Debian anacron 2.3-46 (December 2025) through 2.3-53 allows hidden root-level payload execution; Debian Security Team issued emergency NMU 2.3-53.1 reverting the malicious commit on December 24, 2026, with no CVE assigned yet.",
+      "cves": [],
+      "affected": "Debian anacron package versions 2.3-46 through 2.3-53 (present in Debian testing/forky, unstable/sid prior to 2.3-53.1, and downstream derivatives such as Kali Linux or Ubuntu development releases that merged those versions). Debian stable bookworm (2.3-36) and trixie (2.3-43) are not affected.",
+      "fixes": [
+        {
+          "component": "anacron",
+          "version": "2.3-53.1",
+          "platform": "Linux (Debian unstable/sid)",
+          "branch": "2.3",
+          "cves": [],
+          "source_ids": [
+            "debian-anacron-2-3-53-1-changelog",
+            "debian-sec-tracker-anacron"
+          ]
+        }
+      ],
+      "summary": "A supply-chain backdoor was discovered in Debian's anacron package versions 2.3-46 through 2.3-53, originally introduced in December 2025 under the guise of adding script-hash checking (Debian bug #1120956). The hidden code can execute an attacker-supplied payload as root while concealing the job from normal anacron log output. On December 24, 2026, the Debian Security Team published an urgent non-maintainer upload (anacron 2.3-53.1) reverting the commit; Debian stable releases bookworm (2.3-36) and trixie (2.3-43) are unaffected, while testing (forky) and downstream distributions that pulled 2.3-46 through 2.3-53 are exposed until updated. No CVE has been assigned yet.",
+      "action": "Check your installed anacron package version (dpkg -l anacron). If you run versions 2.3-46 through 2.3-53 on Debian testing/unstable, Kali, or Ubuntu development systems, upgrade immediately to 2.3-53.1 (or remove/disable anacron until your distribution ships the reverted package) and audit affected hosts for unauthorized activity.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "debian-anacron-2-3-53-1-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://metadata.ftp-master.debian.org/changelogs/main/a/anacron/anacron_2.3-53.1_changelog",
+          "label": "Debian Security Team NMU changelog: anacron 2.3-53.1 (Dec 24, 2026)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "debian-sec-tracker-anacron",
+          "kind": "vendor_advisory",
+          "url": "https://security-tracker.debian.org/tracker/source-package/anacron",
+          "label": "Debian Security Tracker: source package anacron (bookworm 2.3-36, trixie 2.3-43, forky 2.3-53, sid 2.3-53.1)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "mastodon-wdormann-anacron",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@wdormann/117843134073908669",
+          "label": "Will Dormann on Mastodon flagging Debian anacron backdoor with no CVE",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veeam-backup-replication-alleged-rce-dec2026",
+      "product": "Veeam Backup & Replication",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/DarkWebInformer/status/2136181321223356505",
+        "original_published_at": "2026-12-24T19:24:49Z",
+        "first_seen_at": "2026-12-24T20:22:00Z",
+        "detected_via": "x:edge_exploitation"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Early signal: an underground forum actor ('SebastianPereiro') is advertising an alleged remote code execution exploit targeting current Veeam Backup & Replication 12.x and 13.x releases; no CVE, technical proof, or Veeam confirmation exists yet.",
+      "cves": [],
+      "affected": "Allegedly Veeam Backup & Replication 12.x and 13.x (unverified underground forum claim).",
+      "fixes": [],
+      "summary": "Multiple threat-intelligence monitors reported on December 24, 2026 that a seller ('SebastianPereiro') on an underground forum is advertising an alleged remote code execution exploit targeting the latest Veeam Backup & Replication 12.x and 13.x releases—claiming an Active Directory-authenticated variant and a second unauthenticated variant. No CVE identifier, affected build numbers, technical evidence, or vendor confirmation has been published, and underground exploit listings are frequently unsubstantiated or misattributed.",
+      "action": "Verify that Veeam Backup & Replication servers are not exposed to untrusted networks, restrict management ports and Active Directory access to dedicated backup administrators, ensure immutable backups are in place, and monitor Veeam security advisories for any official confirmation.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "x-darkwebinformer-veeam",
+          "kind": "social_report",
+          "url": "https://x.com/DarkWebInformer/status/2136181321223356505",
+          "label": "DarkWebInformer on X: alleged Veeam Backup & Replication 12.x/13.x RCE exploit offered for sale (Dec 24, 2026)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bsky-undercodenews-veeam",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/undercodenews.bsky.social/post/3n5gqvgzpkl2e",
+          "label": "Undercode News on Bluesky: alleged Veeam Backup & Replication RCE exploit listing (Dec 24, 2026)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "gaps": "Unverified underground forum advertisement; no CVE, affected build numbers, independent technical verification, or Veeam vendor confirmation yet."
+    },
+    {
+      "id": "argocd-helm-chart-home-xss-159537",
+      "product": "Argo CD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 3.1 8.1 / CVSS 4.0 8.5) stored XSS in Argo CD web UI via unvalidated Helm Chart.yaml home URLs allows script execution with the clicking user's Argo CD API permissions; patched in 3.4.15, 3.5.9, and 3.6.3.",
+      "cves": [
+        "CVE-2026-159537"
+      ],
+      "affected": "Argo CD 2.8.0 through 2.14.21, 3.0.0 before 3.4.15, 3.5.0 before 3.5.9, and 3.6.0 before 3.6.3.",
+      "fixes": [
+        {
+          "component": "Argo CD",
+          "version": "3.4.15",
+          "platform": "Kubernetes / Cross-platform",
+          "branch": "3.4.x",
+          "cves": [
+            "CVE-2026-159537"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159537",
+            "ghsa-argocd-rxm8"
+          ]
+        },
+        {
+          "component": "Argo CD",
+          "version": "3.5.9",
+          "platform": "Kubernetes / Cross-platform",
+          "branch": "3.5.x",
+          "cves": [
+            "CVE-2026-159537"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159537",
+            "ghsa-argocd-rxm8"
+          ]
+        },
+        {
+          "component": "Argo CD",
+          "version": "3.6.3",
+          "platform": "Kubernetes / Cross-platform",
+          "branch": "3.6.x",
+          "cves": [
+            "CVE-2026-159537"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159537",
+            "ghsa-argocd-rxm8"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159537 (GHSA-rxm8-qc6h-3c8h), published December 24, 2026, is a stored cross-site scripting vulnerability in the Argo CD web UI. Because Argo CD opens the Helm Chart.yaml home URL without validating the URI scheme, an attacker who controls an allowed Helm chart repository can supply a javascript: URL that executes in a user's browser and calls the Argo CD API with that user's privileges when clicked.",
+      "action": "Upgrade Argo CD to 3.4.15, 3.5.9, or 3.6.3 (or newer) and restrict allowed Helm chart repositories to trusted sources.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159537",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159537"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159537",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159537"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159537",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159537",
+          "label": "CVE-2026-159537 (VulnCheck CNA record, Dec 24, 2026)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-argocd-rxm8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-rxm8-qc6h-3c8h",
+          "label": "Argo CD GitHub Security Advisory GHSA-rxm8-qc6h-3c8h",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openshift-ptp-operator-privesc-159548",
+      "product": "Red Hat OpenShift PTP Operator",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 8.8, Red Hat Important) privilege escalation in OpenShift PTP Operator via OLMv0 RBAC role aggregation allows namespace edit/admin users to act outside their administrative boundary on OpenShift 4.12–4.15.",
+      "cves": [
+        "CVE-2026-159548"
+      ],
+      "affected": "Red Hat OpenShift Container Platform 4.12 through 4.15 with affected PTP Operator and OLMv0 role aggregation enabled (OpenShift 5 PTP package is unaffected).",
+      "fixes": [],
+      "summary": "Red Hat published CVE-2026-159548 (CVSS 8.8, Important) on December 24, 2026 for the OpenShift PTP Operator as part of its broader OLMv0 RBAC role-aggregation issue (RHSB-2026-022). When OLMv0 role aggregation is enabled, a user with namespace-level edit or admin permissions can create or modify PTP custom resources that the operator reconciles with elevated privileges outside the intended namespace boundary.",
+      "action": "Follow Red Hat bulletin RHSB-2026-022 and KB 7151225: review namespace edit/admin grants on OpenShift 4.12–4.15 clusters running the PTP Operator, disable OLMv0 role aggregation where supported after checking dependent permissions, and apply Red Hat errata once published.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159548",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159548"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159548",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159548",
+          "label": "CVE-2026-159548 (Red Hat CNA record, Dec 24, 2026)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "redhat-cve-2026-159548",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-159548",
+          "label": "Red Hat Security Advisory / CVE-2026-159548 (RHSB-2026-022)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-ops-manager-ssti-dos-159599",
+      "product": "MongoDB Ops Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 7.1) server-side template injection DoS in MongoDB Ops Manager webhook FreeMarker alert templates lets a project-level Monitoring Admin exhaust server resources and disrupt alerts across all projects.",
+      "cves": [
+        "CVE-2026-159599"
+      ],
+      "affected": "MongoDB Ops Manager 7.0.16 through 7.0.22 and 8.0.10 through 8.0.24.",
+      "fixes": [
+        {
+          "component": "MongoDB Ops Manager",
+          "version": "7.0.23",
+          "platform": "Linux",
+          "branch": "7.0.x",
+          "cves": [
+            "CVE-2026-159599"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159599"
+          ]
+        },
+        {
+          "component": "MongoDB Ops Manager",
+          "version": "8.0.25",
+          "platform": "Linux",
+          "branch": "8.0.x",
+          "cves": [
+            "CVE-2026-159599"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159599"
+          ]
+        }
+      ],
+      "summary": "MongoDB published CVE-2026-159599 (CVSS 4.0 7.1 / CVSS 3.1 6.5) on December 24, 2026 for Ops Manager. Because webhook alert templating does not bound CPU time, iterations, or output size when rendering user-supplied FreeMarker templates, a project-level Monitoring Admin (without global admin privileges) can save a crafted template that exhausts server resources and disrupts alerting across all projects.",
+      "action": "Upgrade MongoDB Ops Manager to 7.0.23 or 8.0.25 (or newer).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159599",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159599"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159599",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159599"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159599",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159599",
+          "label": "CVE-2026-159599 (MongoDB CNA record, Dec 24, 2026)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bluez-encode-pdu-heap-overflow-159594",
+      "product": "BlueZ",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 7.4) heap buffer overflow in BlueZ encode_pdu() (src/shared/att.c) caused by a uint16_t integer overflow when computing outgoing ATT PDU sizes for signed writes.",
+      "cves": [
+        "CVE-2026-159594"
+      ],
+      "affected": "BlueZ Bluetooth stack on Linux distributions (including Red Hat Enterprise Linux 6 through 10).",
+      "fixes": [],
+      "summary": "Red Hat published CVE-2026-159594 (CVSS 3.1 7.4, Red Hat Moderate) on December 24, 2026 for BlueZ. An integer overflow in encode_pdu() within src/shared/att.c when calculating outgoing Attribute Protocol (ATT) PDU sizes for signed writes wraps a uint16_t accumulator, leading to a heap buffer overflow.",
+      "action": "Disable Bluetooth on Linux servers and endpoints where it is not required, and track your Linux distribution's BlueZ security errata for CVE-2026-159594.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159594",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159594"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159594",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159594",
+          "label": "CVE-2026-159594 (Red Hat CNA record, Dec 24, 2026)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "redhat-cve-2026-159594",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-159594",
+          "label": "Red Hat CVE-2026-159594",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elastic-kibana-agent-builder-156665",
+      "product": "Elastic Kibana (Agent Builder)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 7.4 zero-click in Alert analysis workflows; 6.8 interactive) indirect prompt injection in Kibana Agent Builder 9.5.0–9.5.8 lets crafted ingested data steer the AI agent with the analyst's privileges; no workarounds exist.",
+      "cves": [
+        "CVE-2026-156665"
+      ],
+      "affected": "Elastic Kibana 9.5.0 through 9.5.8 with an AI connector configured in Agent Builder (Elastic Cloud Serverless was remediated prior to disclosure).",
+      "fixes": [
+        {
+          "component": "Elastic Kibana",
+          "version": "9.5.9",
+          "platform": "Cross-platform",
+          "branch": "9.5.x",
+          "cves": [
+            "CVE-2026-156665"
+          ],
+          "source_ids": [
+            "elastic-esa-2026-v2cv-xwfv"
+          ]
+        }
+      ],
+      "summary": "Elastic published ESA-2026-v2cv-xwfv (CVE-2026-156665) for Kibana Agent Builder 9.5.0 through 9.5.8. Crafted content placed in data ingested by the deployment can steer the AI agent to read or modify data with the privileges of the analyst querying it (CVSS 6.8), or execute without user interaction when the Alert analysis workflow is attached to detection rules (CVSS 7.4). Elastic lists no workarounds.",
+      "action": "Upgrade self-managed Elastic Kibana deployments to version 9.5.9 and audit recent Agent Builder activity if an AI connector or Alert analysis workflow was enabled.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156665",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-156665",
+            "elastic-esa-2026-v2cv-xwfv"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "elastic-esa-2026-v2cv-xwfv",
+          "kind": "vendor_advisory",
+          "url": "https://discuss.elastic.co/t/392680",
+          "label": "Elastic Security Advisory ESA-2026-v2cv-xwfv: Kibana 9.5.9 Security Update",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-156665",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156665",
+          "label": "CVE-2026-156665 (Elastic CNA record)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-vscode-command-link-rce-155000",
+      "product": "MongoDB for VS Code",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 3.1 8.8 / CVSS 4.0 8.6) remote code execution in MongoDB for VS Code 0.0.2–1.18.3 allows a malicious MongoDB server to embed a clickable command: link in an editor notification.",
+      "cves": [
+        "CVE-2026-155000"
+      ],
+      "affected": "MongoDB for VS Code extension versions 0.0.2 through 1.18.3.",
+      "fixes": [
+        {
+          "component": "MongoDB for VS Code",
+          "version": "1.18.4",
+          "platform": "Windows, macOS, Linux (VS Code)",
+          "branch": "1.18.x",
+          "cves": [
+            "CVE-2026-155000"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-155000",
+            "mongodb-vscode-883"
+          ]
+        }
+      ],
+      "summary": "MongoDB published CVE-2026-155000 (CVSS 3.1 8.8 / CVSS 4.0 8.6) for the MongoDB for VS Code extension (VSCODE-883). Because externally supplied server text is not neutralized before display in VS Code notifications, a hostile MongoDB server that a developer connects to can inject a clickable command: link that executes arbitrary code on the developer's machine when clicked.",
+      "action": "Update the MongoDB for VS Code extension to version 1.18.4 or later via the VS Code Extensions marketplace.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155000",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155000"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155000",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-155000"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-155000",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155000",
+          "label": "CVE-2026-155000 (MongoDB CNA record)",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "mongodb-vscode-883",
+          "kind": "vendor_advisory",
+          "url": "https://jira.mongodb.org/browse/VSCODE-883",
+          "label": "MongoDB Jira VSCODE-883",
+          "checked_at": "2026-12-24T20:28:07Z",
+          "supports": [
+            "summary",
             "fixes"
           ]
         }
