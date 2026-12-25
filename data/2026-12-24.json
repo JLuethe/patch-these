@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-25T06:22:17Z",
+  "updated_at": "2026-12-25T16:37:24Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -142,6 +142,13 @@
         "outline-search-quadratic-dos-158807",
         "docker-mailserver-alias-login-18-0-1",
         "docutils-latex-tex-injection-159622"
+      ]
+    },
+    {
+      "at": "2026-12-25T16:37:24Z",
+      "summary": "Feed alert (USN-9926-1): added Ubuntu 26.10 (Stonking) fix anacron 2.3-50ubuntu1.1 and FIRST EPSS score for CVE-2026-159651.",
+      "item_ids": [
+        "debian-anacron-backdoor-2026-12"
       ]
     }
   ],
@@ -3287,7 +3294,7 @@
       "priority": "act_now",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Supply-chain backdoor introduced in Debian anacron 2.3-46 (December 2025) through 2.3-53 allows hidden root-level payload execution; Debian Security Team issued emergency NMU 2.3-53.1 reverting the malicious commit on December 24, 2026, with no CVE assigned yet.",
+      "priority_reason": "Supply-chain backdoor (CVE-2026-159651) introduced in Debian anacron 2.3-46 (December 2025) through 2.3-53 and Ubuntu 26.10 2.3-50ubuntu1 allows hidden root-level local code execution; Debian issued emergency NMU 2.3-53.1 and Ubuntu released USN-9926-1 (2.3-50ubuntu1.1).",
       "cves": [
         "CVE-2026-159651"
       ],
@@ -3306,10 +3313,22 @@
             "debian-sec-tracker-anacron",
             "mitre-cve-2026-159651"
           ]
+        },
+        {
+          "component": "anacron",
+          "version": "2.3-50ubuntu1.1",
+          "platform": "Linux (Ubuntu 26.10)",
+          "branch": "2.3",
+          "cves": [
+            "CVE-2026-159651"
+          ],
+          "source_ids": [
+            "ubuntu-usn-9926-1"
+          ]
         }
       ],
-      "summary": "Google Security disclosed a supply-chain backdoor in Debian anacron packages 2.3-46 through 2.3-53 (now tracked as CVE-2026-159651, CVSS 3.1 7.0), including Ubuntu 26.10 (Stonking) package 2.3-50ubuntu1, which executes by default as root. The backdoor enables local code execution if a user places content in /tmp matching a specific SHA-256 hash. Debian Security Team uploaded NMU 2.3-53.1 on December 24, 2026 reverting the package to 2.3-43. Debian bookworm (2.3-36) and trixie (2.3-43) are not affected.",
-      "action": "Check your installed anacron package version (dpkg -l anacron). If you run versions 2.3-46 through 2.3-53 on Debian testing/unstable, Kali, or Ubuntu development systems, upgrade immediately to 2.3-53.1 (or remove/disable anacron until your distribution ships the reverted package) and audit affected hosts for unauthorized activity.",
+      "summary": "Google Security disclosed a supply-chain backdoor in Debian anacron packages 2.3-46 through 2.3-53 (tracked as CVE-2026-159651, CVSS 3.1 7.0), including Ubuntu 26.10 (Stonking) package 2.3-50ubuntu1, which executes by default as root. The backdoor enables local code execution via a hidden check in job script hash verification. Debian Security Team uploaded NMU 2.3-53.1 on December 24, 2026 reverting the package to 2.3-43, and Ubuntu published USN-9926-1 on December 25, 2026 fixing Ubuntu 26.10 in anacron 2.3-50ubuntu1.1. Debian bookworm (2.3-36) and trixie (2.3-43) are not affected.",
+      "action": "Check your installed anacron package version (dpkg -l anacron). If you run versions 2.3-46 through 2.3-53 on Debian testing/unstable, Kali, or Ubuntu 26.10 (2.3-50ubuntu1), upgrade immediately to 2.3-53.1 or later on Debian unstable/sid or 2.3-50ubuntu1.1 or later on Ubuntu 26.10 (or remove/disable anacron until your distribution ships a fixed package) and audit affected hosts for unauthorized activity.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -3326,7 +3345,16 @@
           ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-159651",
+          "probability": 0.00176,
+          "score_date": "2026-12-25",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "debian-anacron-2-3-53-1-changelog",
@@ -3385,6 +3413,29 @@
           "supports": [
             "summary",
             "affected"
+          ]
+        },
+        {
+          "id": "ubuntu-usn-9926-1",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/notices/USN-9926-1",
+          "label": "Ubuntu Security Notice USN-9926-1: Anacron vulnerability (Dec 25, 2026)",
+          "checked_at": "2026-12-25T16:37:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-159651",
+          "label": "FIRST EPSS",
+          "checked_at": "2026-12-25T16:37:24Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
