@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-25T10:21:40Z",
+  "updated_at": "2026-12-25T12:30:26Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -16,12 +16,21 @@
         "jpki-android-browser-integration-157056",
         "openssl-cms-authenvelopeddata-poc-34182"
       ]
+    },
+    {
+      "at": "2026-12-25T12:30:26Z",
+      "summary": "4 AM social scan: added 1 verified Act now item (YOOtheme Pro CVE-2026-154967 active mass exploitation on Joomla sites reported by @mysitesguru) and 2 verified Act soon items (TastyIgniter CVE-2026-159700/159702/159698/159701/159699 fixed in core 4.6.5/ti-ext-user 4.4.3/ti-theme-orange 4.6.2/ti-ext-api 4.6.6; SQLite FTS5 CVE-2026-154740 newly reported PoC/exploit via @ptdbugs).",
+      "item_ids": [
+        "yootheme-pro-unauth-rce-154967",
+        "tastyigniter-core-ext-theme-dec2026",
+        "sqlite-fts5-heap-overflow-154740"
+      ]
     }
   ],
   "featured_item_ids": [
+    "yootheme-pro-unauth-rce-154967",
     "adalflow-pypi-backdoor-2026-12",
-    "open-interpreter-ci-secret-theft-2026-12",
-    "nec-univerge-sv9100-uc-suite-113346"
+    "open-interpreter-ci-secret-theft-2026-12"
   ],
   "items": [
     {
@@ -40,7 +49,7 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unavailable",
-      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5–1.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
+      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5\u20131.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
       "cves": [],
       "affected": "adalflow PyPI releases 1.1.5 through 1.1.12 (and reported 1.1.13), companion package adalflow-runtime (0.499485.0 and later Dec 24 builds); social update also flags attacker packages acme-internal and zz-probe-387217693. Version 1.1.4 is the last known clean release.",
       "fixes": [],
@@ -104,7 +113,7 @@
       "cves": [],
       "affected": "Open Interpreter GitHub repositories openinterpreter, interpreter-workstation, and oo-editors (CI workflows triggered Dec 22, 2026 from 07:31 UTC). Releases published before Dec 22 07:31 UTC (pip 0.4.3, Workstation v0.2.281) have no known tampering.",
       "fixes": [],
-      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets—including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials—and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
+      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets\u2014including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials\u2014and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
       "action": "Stay on Open Interpreter releases published before December 22, 2026 07:31 UTC (pip 0.4.3, Workstation v0.2.281), pause auto-updates, and do not trust newly signed binaries solely on code-signature validity until maintainers publicly confirm that all exposed signing and release credentials have been rotated.",
       "exploitation": {
         "status": "confirmed",
@@ -503,7 +512,7 @@
       "priority": "act_now",
       "action_type": "investigate",
       "fix_status": "unknown",
-      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0–7.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
+      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0\u20137.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
       "cves": [],
       "affected": "Researcher reports FortiOS 8.0 (<= 8.0.0), 7.6 (7.6.0 through 7.6.8), 7.4 (all versions), and 7.2 (all versions) where CAPWAP (UDP 5246) / fabric access is exposed.",
       "fixes": [],
@@ -744,7 +753,7 @@
     },
     {
       "id": "jpki-android-browser-integration-157056",
-      "product": "JPKI利用者ソフト (JPKIMobile) for Android",
+      "product": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android",
       "audience": "end_users",
       "kind": "vulnerability",
       "verification": "verified",
@@ -762,10 +771,10 @@
       "cves": [
         "CVE-2026-157056"
       ],
-      "affected": "JPKI利用者ソフト (JPKIMobile) for Android versions 2.4.0 and earlier.",
+      "affected": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android versions 2.4.0 and earlier.",
       "fixes": [
         {
-          "component": "JPKI利用者ソフト (JPKIMobile) for Android",
+          "component": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android",
           "version": "2.5",
           "platform": "Android",
           "branch": null,
@@ -777,8 +786,8 @@
           ]
         }
       ],
-      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI利用者ソフト for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
-      "action": "Update JPKI利用者ソフト (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
+      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
+      "action": "Update JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -803,7 +812,7 @@
           "id": "jvn-42431444",
           "kind": "vendor_advisory",
           "url": "https://jvn.jp/en/jp/JVN42431444/",
-          "label": "JVN#42431444: JPKI利用者ソフト for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
+          "label": "JVN#42431444: JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
           "checked_at": "2026-12-25T10:21:40Z",
           "supports": [
             "summary",
@@ -849,7 +858,7 @@
       "cves": [
         "CVE-2026-34182"
       ],
-      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0–3.6.2 (< 3.6.3), and 3.5.0–3.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
+      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0\u20133.6.2 (< 3.6.3), and 3.5.0\u20133.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
       "fixes": [
         {
           "component": "OpenSSL",
@@ -920,6 +929,515 @@
           "supports": [
             "summary",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yootheme-pro-unauth-rce-154967",
+      "product": "YOOtheme Pro (Joomla and WordPress)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://x.com/mysitesguru/status/2136436872234545417",
+        "original_published_at": "2026-12-25T12:20:18Z",
+        "first_seen_at": "2026-12-25T12:23:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Active mass exploitation is underway against unpatched Joomla sites running YOOtheme Pro (CVSS 4.0 9.3 unauthenticated RCE, CVE-2026-154967), with mySites.guru reporting thousands of compromised sites and web shells across four attack wave types.",
+      "cves": [
+        "CVE-2026-154967"
+      ],
+      "affected": "YOOtheme Pro 4.5.0 through 4.5.36 and 5.0.0 through 5.0.59 on Joomla (and corresponding WordPress theme builds prior to 4.5.37 / 5.0.60).",
+      "fixes": [
+        {
+          "component": "YOOtheme Pro",
+          "version": "5.0.60",
+          "platform": "Joomla / WordPress",
+          "branch": "5.0",
+          "cves": [
+            "CVE-2026-154967"
+          ],
+          "source_ids": [
+            "cve-2026-154967-mitre",
+            "mysitesguru-154967-blog",
+            "yootheme-changelog"
+          ]
+        },
+        {
+          "component": "YOOtheme Pro",
+          "version": "4.5.37",
+          "platform": "Joomla / WordPress",
+          "branch": "4.5",
+          "cves": [
+            "CVE-2026-154967"
+          ],
+          "source_ids": [
+            "cve-2026-154967-mitre",
+            "yootheme-changelog"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-154967 (CVSS 4.0 9.3) is an unauthenticated remote code execution flaw in YOOtheme Pro's GraphQL directive validation affecting 4.5.0\u20134.5.36 and 5.0.0\u20135.0.59, allowing an unauthenticated visitor to execute arbitrary PHP functions. Joomla security operator mySites.guru confirmed active in-the-wild exploitation starting December 24 and reported on December 25 that thousands of YOOtheme Pro Joomla sites have been compromised with web shells across four attack waves. Updating the template alone does not remove web shells already planted on compromised sites.",
+      "action": "Update YOOtheme Pro immediately to 5.0.60 or 4.5.37 (or newer), then audit your Joomla and WordPress filesystems, web server logs, and admin users for web shells and persistence before assuming the site is clean.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "mysitesguru-154967-blog"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-154967",
+            "status": "confirmed",
+            "source_ids": [
+              "mysitesguru-154967-blog"
+            ]
+          }
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154967",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-154967-mitre"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-154967",
+          "probability": 0.01057,
+          "score_date": "2026-12-24",
+          "source_ids": [
+            "first-epss-154967"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-154967-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154967",
+          "label": "MITRE CVE-2026-154967 record (Joomla CNA, CVSS 4.0 9.3)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "mysitesguru-154967-blog",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/",
+          "label": "mySites.guru: YOOtheme Pro sites are being hacked (CVE-2026-154967 active exploitation & web shells)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "yootheme-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://yootheme.com/support/yootheme-pro/changelog",
+          "label": "YOOtheme Pro official changelog (5.0.60 / 4.5.37 security release)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "fixes",
+            "affected"
+          ]
+        },
+        {
+          "id": "x-mysitesguru-154967-waves",
+          "kind": "social_report",
+          "url": "https://x.com/mysitesguru/status/2136436872234545417",
+          "label": "X (@mysitesguru): Thousands of YOOtheme Pro Joomla sites hacked across 4 attack wave types (Dec 25, 2026)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss-154967",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-154967",
+          "label": "FIRST EPSS score for CVE-2026-154967 (2026-12-24)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tastyigniter-core-ext-theme-dec2026",
+      "product": "TastyIgniter (Core, User Extension, API Extension, Orange Theme)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-w28g-2xc8-2wgg",
+        "original_published_at": "2026-12-25T11:05:58Z",
+        "first_seen_at": "2026-12-25T12:23:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Five TastyIgniter security advisories published December 25 fix a Critical (CVSS 4.0 9.3) stored XSS leading to superuser takeover, a High (8.7) staff-to-superuser privilege escalation, an unauthenticated High (8.7) checkout payment manipulation flaw, and two authorization bypasses.",
+      "cves": [
+        "CVE-2026-159700",
+        "CVE-2026-159702",
+        "CVE-2026-159698",
+        "CVE-2026-159701",
+        "CVE-2026-159699"
+      ],
+      "affected": "tastyigniter/core 4.0.0 before 4.6.5, tastyigniter/ti-ext-user 4.0.0 before 4.4.3, tastyigniter/ti-theme-orange 4.1.5 before 4.6.2, and tastyigniter/ti-ext-api 4.0.0 before 4.6.6.",
+      "fixes": [
+        {
+          "component": "tastyigniter/core",
+          "version": "4.6.5",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-159700",
+            "CVE-2026-159702",
+            "CVE-2026-159699"
+          ],
+          "source_ids": [
+            "ghsa-tastyigniter-159700",
+            "ghsa-tastyigniter-159702",
+            "ghsa-tastyigniter-159699"
+          ]
+        },
+        {
+          "component": "tastyigniter/ti-ext-user",
+          "version": "4.4.3",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-159702"
+          ],
+          "source_ids": [
+            "ghsa-tastyigniter-159702"
+          ]
+        },
+        {
+          "component": "tastyigniter/ti-theme-orange",
+          "version": "4.6.2",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-159698"
+          ],
+          "source_ids": [
+            "ghsa-tastyigniter-159698"
+          ]
+        },
+        {
+          "component": "tastyigniter/ti-ext-api",
+          "version": "4.6.6",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-159701"
+          ],
+          "source_ids": [
+            "ghsa-tastyigniter-159701"
+          ]
+        }
+      ],
+      "summary": "TastyIgniter published five security advisories on December 25, 2026 across its v4 packages. The most severe flaws are a stored XSS in the admin Table widget allowing authenticated customers to run scripts in an admin session and create a superuser (CVE-2026-159700, CVSS 4.0 9.3), mass-assignment privilege escalation letting any staff user elevate to superuser (CVE-2026-159702, CVSS 4.0 8.7), and unauthenticated checkout payment amount manipulation in the Orange Theme (CVE-2026-159698, CVSS 4.0 8.7), alongside API nested-relation write and admin bulk-delete authorization bypasses (CVE-2026-159701, CVE-2026-159699). No in-the-wild exploitation is confirmed.",
+      "action": "Update tastyigniter/core to 4.6.5, ti-ext-user to 4.4.3, ti-theme-orange to 4.6.2, and ti-ext-api to 4.6.6, then audit superuser accounts and recent payment totals for anomalies.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159700",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159700-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159702",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159702-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159698",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159698-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159701",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159701-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159699",
+          "score": 6.9,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159699-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-tastyigniter-159700",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-w28g-2xc8-2wgg",
+          "label": "TastyIgniter GHSA-w28g-2xc8-2wgg (CVE-2026-159700, core < 4.6.5)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-tastyigniter-159702",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-c4vg-r59x-h7v3",
+          "label": "TastyIgniter GHSA-c4vg-r59x-h7v3 (CVE-2026-159702, ti-ext-user < 4.4.3 / core < 4.6.5)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-tastyigniter-159698",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-w68m-m662-p93q",
+          "label": "TastyIgniter GHSA-w68m-m662-p93q (CVE-2026-159698, ti-theme-orange < 4.6.2)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-tastyigniter-159701",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-4p73-x4xp-r9jj",
+          "label": "TastyIgniter GHSA-4p73-x4xp-r9jj (CVE-2026-159701, ti-ext-api < 4.6.6)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "ghsa-tastyigniter-159699",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-2fgv-f9m9-c47p",
+          "label": "TastyIgniter GHSA-2fgv-f9m9-c47p (CVE-2026-159699, core < 4.6.5)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-159700-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159700",
+          "label": "MITRE CVE-2026-159700 record",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "cvss",
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cve-2026-159702-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159702",
+          "label": "MITRE CVE-2026-159702 record",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "cvss",
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cve-2026-159698-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159698",
+          "label": "MITRE CVE-2026-159698 record",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "cvss",
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cve-2026-159701-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159701",
+          "label": "MITRE CVE-2026-159701 record",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "cvss",
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cve-2026-159699-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159699",
+          "label": "MITRE CVE-2026-159699 record",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "cvss",
+            "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sqlite-fts5-heap-overflow-154740",
+      "product": "SQLite (FTS5)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/ptdbugs/status/2136433825324368066",
+        "original_published_at": "2026-12-25T12:08:11Z",
+        "first_seen_at": "2026-12-25T12:23:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Positive Technologies dbugs reported a newly discovered PoC/exploit on December 25 for SQLite CVE-2026-154740 (CVSS 4.0 8.5), an FTS5 heap buffer overflow affecting releases through 3.55.0 with the fix currently available only as an upstream source commit.",
+      "cves": [
+        "CVE-2026-154740"
+      ],
+      "affected": "SQLite through 3.55.0 built with the FTS5 full-text search extension.",
+      "fixes": [],
+      "summary": "On December 25, 2026, Positive Technologies dbugs (@ptdbugs, PT-2026-183676) reported that a PoC/exploit has been discovered for CVE-2026-154740 (CVSS 4.0 8.5 / 3.1 7.8), a heap buffer overflow in SQLite's FTS5 fts5MergePrefixLists() function. Attackers able to supply a crafted SQLite database file or execute SQL that builds a malformed FTS5 index and runs a prefix MATCH query can write past buffer bounds. Upstream fixed the bug in commit 2e21a28e (Fossil checkin 89c3edfb3a), but no official SQLite release after 3.55.0 has shipped yet.",
+      "action": "Do not open untrusted SQLite database files or allow untrusted SQL queries against FTS5 tables in SQLite 3.55.0 or earlier; apply upstream commit 2e21a28e if building SQLite from source, or watch for the next official SQLite and OS distribution security release.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154740",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-154740-mitre"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-154740",
+          "probability": 0.00386,
+          "score_date": "2026-12-24",
+          "source_ids": [
+            "first-epss-154740"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-154740-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154740",
+          "label": "MITRE CVE-2026-154740 record (SQLite FTS5 heap buffer overflow, CVSS 4.0 8.5)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "sqlite-commit-2e21a28e",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sqlite/sqlite/commit/2e21a28e8d6f579abceae3e995797a866e83356e",
+          "label": "SQLite upstream fix commit 2e21a28e for FTS5 fts5MergePrefixLists()",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "x-ptdbugs-sqlite-154740",
+          "kind": "social_report",
+          "url": "https://x.com/ptdbugs/status/2136433825324368066",
+          "label": "X (@ptdbugs): PoC/exploit discovered for SQLite CVE-2026-154740 (PT-2026-183676, Dec 25, 2026)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss-154740",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-154740",
+          "label": "FIRST EPSS score for CVE-2026-154740 (2026-12-24)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
