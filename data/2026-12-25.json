@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-25T20:26:57Z",
+  "updated_at": "2026-12-25T22:24:32Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -64,6 +64,17 @@
         "pg-dbms-job-role-reset-privesc-160039",
         "wordpress-noptin-csrf-152531",
         "wordpress-abandoned-cart-lite-csrf-152469"
+      ]
+    },
+    {
+      "at": "2026-12-25T22:24:32Z",
+      "summary": "2 PM PT social scan: added 1 verified Act now item (Palo Alto Networks PAN-OS GlobalProtect CVE-2026-0257 CISA KEV auth bypass with newly published Go PoC) and 4 verified Act soon items — TemPlaza TZ Portfolio+ 2.7.6 / TZ Portfolio 5.1.1 unauthenticated SQL injection (no CVE yet, Joomla <5.4 upgrade caveat), Argo CD 6 newly assigned CVEs (CVE-2026-159579 cluster credential exposure, authz bypasses, tar path traversal, and unauth DoS; fixed in 3.4.15/3.5.9/3.6.3), Apple macOS CVE-2026-113917 sandbox escape + root LPE public writeup/PoC, and strongSwan CVE-2026-132820 X.509 OID authentication bypass (fixed in 6.2.0).",
+      "item_ids": [
+        "paloalto-panos-globalprotect-0257-poc",
+        "tz-portfolio-plus-2-7-6-unauth-sqli",
+        "argocd-credential-exposure-authz-dos-dec2026",
+        "apple-macos-metricmeasurement-lpe-113917-poc",
+        "strongswan-x509-oid-auth-bypass-132820"
       ]
     }
   ],
@@ -2913,6 +2924,569 @@
             "cvss",
             "priority_reason",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paloalto-panos-globalprotect-0257-poc",
+      "product": "Palo Alto Networks PAN-OS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/Keller_EC/status/2136577388528165056",
+        "original_published_at": "2026-12-25T21:38:39Z",
+        "first_seen_at": "2026-12-25T22:18:00Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA KEV authentication bypass in PAN-OS GlobalProtect portal and gateway (CVE-2026-0257, CVSS 7.8 High, vendor exploit maturity: ATTACKED) now has a newly published Go proof of concept posted on X on December 25, 2026.",
+      "cves": [
+        "CVE-2026-0257"
+      ],
+      "affected": "Palo Alto Networks PAN-OS 12.1 (< 12.1.4-h6 / < 12.1.7), 11.2 (< 11.2.4-h17 / < 11.2.7-h14 / < 11.2.10-h7 / < 11.2.12), 11.1 (< 11.1.4-h33 / < 11.1.6-h32 / < 11.1.7-h6 / < 11.1.10-h25 / < 11.1.13-h5 / < 11.1.15), and 10.2 (< 10.2.7-h34 / < 10.2.10-h36 / < 10.2.13-h21 / < 10.2.16-h7 / < 10.2.18-h6) with GlobalProtect portal or gateway enabled. Panorama and Cloud NGFW are not affected.",
+      "fixes": [
+        {
+          "component": "PAN-OS",
+          "version": "12.1.7 / 12.1.4-h6",
+          "platform": null,
+          "branch": "12.1",
+          "cves": [
+            "CVE-2026-0257"
+          ],
+          "source_ids": [
+            "panos-advisory-0257"
+          ]
+        },
+        {
+          "component": "PAN-OS",
+          "version": "11.2.12 / 11.2.10-h7 / 11.2.7-h14 / 11.2.4-h17",
+          "platform": null,
+          "branch": "11.2",
+          "cves": [
+            "CVE-2026-0257"
+          ],
+          "source_ids": [
+            "panos-advisory-0257"
+          ]
+        },
+        {
+          "component": "PAN-OS",
+          "version": "11.1.15 / 11.1.13-h5 / 11.1.10-h25 / 11.1.7-h6 / 11.1.6-h32 / 11.1.4-h33",
+          "platform": null,
+          "branch": "11.1",
+          "cves": [
+            "CVE-2026-0257"
+          ],
+          "source_ids": [
+            "panos-advisory-0257"
+          ]
+        },
+        {
+          "component": "PAN-OS",
+          "version": "10.2.18-h6 / 10.2.16-h7 / 10.2.13-h21 / 10.2.10-h36 / 10.2.7-h34",
+          "platform": null,
+          "branch": "10.2",
+          "cves": [
+            "CVE-2026-0257"
+          ],
+          "source_ids": [
+            "panos-advisory-0257"
+          ]
+        }
+      ],
+      "summary": "Authentication bypass vulnerabilities in the GlobalProtect portal and gateway of Palo Alto Networks PAN-OS (CVE-2026-0257, CVSS 7.8 High, CISA KEV, vendor-rated exploit maturity ATTACKED) allow an unauthenticated attacker to bypass security restrictions and establish an unauthorized VPN connection. On December 25, 2026, a public Go proof-of-concept exploit was disclosed on X, increasing exposure risk for unpatched internet-facing GlobalProtect appliances.",
+      "action": "Upgrade PAN-OS immediately to a fixed release in your branch (12.1.4-h6 / 12.1.7, 11.2.4-h17+, 11.1.4-h33+, or 10.2.7-h34+ per Palo Alto Networks' advisory) and review GlobalProtect session logs for unauthorized VPN connections.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "panos-advisory-0257"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-0257",
+          "score": 7.8,
+          "version": "4.0",
+          "authority": "Palo Alto Networks",
+          "source_ids": [
+            "panos-advisory-0257"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "panos-advisory-0257",
+          "kind": "vendor_advisory",
+          "url": "https://security.paloaltonetworks.com/CVE-2026-0257",
+          "label": "Palo Alto Networks advisory: CVE-2026-0257 PAN-OS GlobalProtect Authentication Bypass",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "x-keller-0257-poc",
+          "kind": "social_report",
+          "url": "https://x.com/Keller_EC/status/2136577388528165056",
+          "label": "X post by @Keller_EC disclosing Go PoC for CVE-2026-0257 (Dec 25, 2026)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tz-portfolio-plus-2-7-6-unauth-sqli",
+      "product": "TemPlaza TZ Portfolio+ / TZ Portfolio (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://mysites.guru/blog/tz-portfolio-2-7-6-5-1-1-security-fixes/",
+        "original_published_at": "2026-12-25T20:54:02Z",
+        "first_seen_at": "2026-12-25T20:54:02Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Newly disclosed unauthenticated SQL injection in Joomla extensions TZ Portfolio+ (< 2.7.6) and TZ Portfolio (4.0.0–5.1.0) allowing database reads including user password hashes; fixed Dec 25, 2026 (no CVE assigned yet), with an upgrade caveat on Joomla < 5.4.",
+      "cves": [],
+      "affected": "TemPlaza TZ Portfolio+ (com_tz_portfolio_plus) versions before 2.7.6, and TZ Portfolio (com_tz_portfolio) versions 4.0.0 through 5.1.0 on Joomla.",
+      "fixes": [
+        {
+          "component": "TZ Portfolio+",
+          "version": "2.7.6",
+          "platform": "Joomla 5.4+",
+          "branch": "2.x",
+          "cves": [],
+          "source_ids": [
+            "mysitesguru-tz-portfolio-276"
+          ]
+        },
+        {
+          "component": "TZ Portfolio",
+          "version": "5.1.1",
+          "platform": "Joomla 5 / 6",
+          "branch": "5.x",
+          "cves": [],
+          "source_ids": [
+            "mysitesguru-tz-portfolio-276"
+          ]
+        }
+      ],
+      "summary": "TemPlaza released TZ Portfolio+ 2.7.6 and TZ Portfolio 5.1.1 on December 25, 2026 to fix an unauthenticated SQL injection disclosed by mySites.guru (reported December 24 with the Joomla Security Strike Team copied). An attacker without an account can read the Joomla database, including user password hashes. Note that TZ Portfolio+ 2.7.6 setup fails on Joomla versions below 5.4, leaving old files in place if the update aborts halfway.",
+      "action": "Update TZ Portfolio to 5.1.1 or TZ Portfolio+ to 2.7.6. If running TZ Portfolio+ on Joomla 3, 4, or 5.0–5.3, review the mySites.guru setup warning before installing so the site is not left partially upgraded with vulnerable files.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mysitesguru-tz-portfolio-276",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/tz-portfolio-2-7-6-5-1-1-security-fixes/",
+          "label": "mySites.guru disclosure: TZ Portfolio+ 2.7.6 and TZ Portfolio 5.1.1 SQL Injection Fixes (Dec 25, 2026)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "bsky-mysitesguru-tz-276",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/mysites.guru/post/3n5ji52ynfk2e",
+          "label": "Bluesky post by @mysites.guru announcing TZ Portfolio+ 2.7.6 fix",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "argocd-credential-exposure-authz-dos-dec2026",
+      "product": "Argo CD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-hr74-g9pw-j38m",
+        "original_published_at": "2026-12-24T20:28:56Z",
+        "first_seen_at": "2026-12-25T20:57:39Z",
+        "detected_via": "mastodon:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Six newly published Argo CD CVEs (published Dec 24, 2026) cover cluster credential exposure via ApplicationSet cluster generator (CVE-2026-159579), repository upsert and ApplicationSet delete authorization bypasses (CVE-2026-159570, CVE-2026-159576), symlink tar path traversal (CVE-2026-159572), and two unauthenticated DoS crashes (CVE-2026-159566, CVE-2026-159577).",
+      "cves": [
+        "CVE-2026-159579",
+        "CVE-2026-159570",
+        "CVE-2026-159576",
+        "CVE-2026-159572",
+        "CVE-2026-159566",
+        "CVE-2026-159577"
+      ],
+      "affected": "Argo CD 2.x (through 2.14.21, EOL) and 3.x before 3.4.15, 3.5.9, and 3.6.3 (with earlier partial fixes in 3.3.16/3.3.19 for individual CVEs).",
+      "fixes": [
+        {
+          "component": "Argo CD",
+          "version": "3.4.15",
+          "platform": null,
+          "branch": "3.4.x",
+          "cves": [
+            "CVE-2026-159579",
+            "CVE-2026-159570",
+            "CVE-2026-159576",
+            "CVE-2026-159572",
+            "CVE-2026-159566",
+            "CVE-2026-159577"
+          ],
+          "source_ids": [
+            "argocd-ghsa-hr74",
+            "argocd-ghsa-mfgm",
+            "argocd-ghsa-rvmf",
+            "argocd-ghsa-w7rw"
+          ]
+        },
+        {
+          "component": "Argo CD",
+          "version": "3.5.9",
+          "platform": null,
+          "branch": "3.5.x",
+          "cves": [
+            "CVE-2026-159579",
+            "CVE-2026-159570",
+            "CVE-2026-159576",
+            "CVE-2026-159572",
+            "CVE-2026-159566",
+            "CVE-2026-159577"
+          ],
+          "source_ids": [
+            "argocd-ghsa-hr74",
+            "argocd-ghsa-mfgm",
+            "argocd-ghsa-rvmf",
+            "argocd-ghsa-w7rw"
+          ]
+        },
+        {
+          "component": "Argo CD",
+          "version": "3.6.3",
+          "platform": null,
+          "branch": "3.6.x",
+          "cves": [
+            "CVE-2026-159579",
+            "CVE-2026-159570",
+            "CVE-2026-159576",
+            "CVE-2026-159572",
+            "CVE-2026-159566",
+            "CVE-2026-159577"
+          ],
+          "source_ids": [
+            "argocd-ghsa-hr74",
+            "argocd-ghsa-mfgm",
+            "argocd-ghsa-rvmf",
+            "argocd-ghsa-w7rw"
+          ]
+        }
+      ],
+      "summary": "Six Argo CD vulnerabilities received CVE assignments on December 24, 2026: ApplicationSet cluster generator exposure of cluster credentials via last-applied-configuration annotations (CVE-2026-159579), repository upsert overwriting existing repositories with only create RBAC (CVE-2026-159570), ApplicationSet delete bypassing namespace restrictions (CVE-2026-159576), symlink path traversal during tar extraction (CVE-2026-159572), and unauthenticated server crashes via repository API or webhook push requests (CVE-2026-159566, CVE-2026-159577).",
+      "action": "Upgrade Argo CD to 3.4.15, 3.5.9, or 3.6.3 (or newer) to remediate all six vulnerabilities. Migrate off end-of-life 2.x releases.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "argocd-ghsa-hr74",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-hr74-g9pw-j38m",
+          "label": "Argo CD GHSA-hr74-g9pw-j38m / CVE-2026-159579 (ApplicationSet cluster credential exposure)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "argocd-ghsa-mfgm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-mfgm-4p7x-3ccr",
+          "label": "Argo CD GHSA-mfgm-4p7x-3ccr / CVE-2026-159570 (repository create upsert authz bypass)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "argocd-ghsa-rvmf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-rvmf-gjc9-wjgq",
+          "label": "Argo CD GHSA-rvmf-gjc9-wjgq / CVE-2026-159576 (ApplicationSet delete namespace bypass)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "argocd-ghsa-w7rw",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-w7rw-fg89-2cjf",
+          "label": "Argo CD GHSA-w7rw-fg89-2cjf / CVE-2026-159566 (unauthenticated repository API DoS)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "argocd-ghsa-rq7v",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-rq7v-q562-vwcq",
+          "label": "Argo CD GHSA-rq7v-q562-vwcq / CVE-2026-159572 (tar extraction symlink path traversal)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "argocd-ghsa-h67h",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-h67h-99w8-xf8r",
+          "label": "Argo CD GHSA-h67h-99w8-xf8r / CVE-2026-159577 (unauthenticated webhook DoS)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-macos-metricmeasurement-lpe-113917-poc",
+      "product": "Apple macOS",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/maherazz2/status/2136566147927679190",
+        "original_published_at": "2026-12-25T20:53:59Z",
+        "first_seen_at": "2026-12-25T22:18:00Z",
+        "detected_via": "x:privilege"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Public writeup and proof of concept for macOS sandbox escape and local privilege escalation to root (CVE-2026-113917 via MetricMeasurement) posted on December 25, 2026; Apple patches have been available since December 14.",
+      "cves": [
+        "CVE-2026-113917"
+      ],
+      "affected": "Apple macOS Golden Gate before 27.3, macOS Tahoe before 26.7.4, and macOS Sequoia before 15.8.4.",
+      "fixes": [
+        {
+          "component": "macOS Golden Gate",
+          "version": "27.3",
+          "platform": "macOS",
+          "branch": "27.x",
+          "cves": [
+            "CVE-2026-113917"
+          ],
+          "source_ids": [
+            "apple-ht-150143"
+          ]
+        },
+        {
+          "component": "macOS Tahoe",
+          "version": "26.7.4",
+          "platform": "macOS",
+          "branch": "26.x",
+          "cves": [
+            "CVE-2026-113917"
+          ],
+          "source_ids": [
+            "apple-ht-150144"
+          ]
+        },
+        {
+          "component": "macOS Sequoia",
+          "version": "15.8.4",
+          "platform": "macOS",
+          "branch": "15.x",
+          "cves": [
+            "CVE-2026-113917"
+          ],
+          "source_ids": [
+            "apple-ht-150145"
+          ]
+        }
+      ],
+      "summary": "An authorization flaw in Apple macOS (CVE-2026-113917, fixed in the December 14, 2026 security updates) allows a local app to escape the sandbox and gain root privileges. On December 25, 2026, a security researcher published a technical writeup and proof of concept targeting MetricMeasurement on X.",
+      "action": "Update macOS to Golden Gate 27.3, Tahoe 26.7.4, or Sequoia 15.8.4 (or later) if you have not yet installed Apple's December 2026 security updates.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apple-ht-150143",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/150143",
+          "label": "Apple security advisory HT150143 (macOS Golden Gate 27.3)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "apple-ht-150144",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/150144",
+          "label": "Apple security advisory HT150144 (macOS Tahoe 26.7.4)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "apple-ht-150145",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/150145",
+          "label": "Apple security advisory HT150145 (macOS Sequoia 15.8.4)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "x-maherazz2-113917",
+          "kind": "social_report",
+          "url": "https://x.com/maherazz2/status/2136566147927679190",
+          "label": "X post by @maherazz2 announcing writeup and PoC for CVE-2026-113917 (Dec 25, 2026)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strongswan-x509-oid-auth-bypass-132820",
+      "product": "strongSwan",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://strongswan.org/security/CVE-2026-132820.html",
+        "original_published_at": "2026-12-25T20:06:04Z",
+        "first_seen_at": "2026-12-25T20:58:13Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Newly published CVE-2026-132820 (Dec 25, 2026): prefix matching in libstrongswan's X.509 extension OID parser affects strongSwan 4.0.0 through < 6.2.0 and can lead to improper certificate validation and authentication bypass; fixed in 6.2.0.",
+      "cves": [
+        "CVE-2026-132820"
+      ],
+      "affected": "strongSwan versions 4.0.0 before 6.2.0 using X.509 certificate authentication with the default x509 plugin.",
+      "fixes": [
+        {
+          "component": "strongSwan",
+          "version": "6.2.0",
+          "platform": null,
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-132820"
+          ],
+          "source_ids": [
+            "strongswan-advisory-132820"
+          ]
+        }
+      ],
+      "summary": "A bug in libstrongswan's asn1_known_oid() function (CVE-2026-132820, CVE published December 25, 2026; advisory dated December 7) accepts DER-encoded OIDs that merely share a prefix with a known terminal OID. This can misinterpret X.509 certificate extensions and allow server or client impersonation and authentication bypass if an attacker obtains a certificate with a crafted extension OID from a trusted CA. Remote code execution is not possible.",
+      "action": "Upgrade strongSwan to version 6.2.0 or apply the vendor patch for older releases, especially on IPsec deployments using X.509 certificate authentication.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "strongswan-advisory-132820",
+          "kind": "vendor_advisory",
+          "url": "https://strongswan.org/security/CVE-2026-132820.html",
+          "label": "strongSwan security advisory: CVE-2026-132820",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-132820",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-132820",
+          "label": "CVE-2026-132820 record (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T22:24:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
           ]
         }
       ]
