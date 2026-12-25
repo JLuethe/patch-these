@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-24T22:21:00Z",
+  "updated_at": "2026-12-25T00:24:48Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -90,6 +90,17 @@
         "ibm-contextforge-mcp-gateway-133123-130564",
         "one-mcp-credential-disclosure-159135",
         "directus-convertwildcards-dos-159169"
+      ]
+    },
+    {
+      "at": "2026-12-25T00:24:48Z",
+      "summary": "4 PM social scan: updated Debian anacron backdoor with newly assigned CVE-2026-159651 (CVSS 7.0, Ubuntu 26.10 2.3-50ubuntu1 exposure, oss-security disclosure); added 4 verified Act soon items (MongoDB Ops Manager backup API credential leak CVE-2026-159612, WordPress Pods unauth SQLi CVE-2026-115511, PublishPress Activity Logs/Logtivity PHP object injection CVE-2026-149718/149806, and WordPress Newsletters unauth SQLi CVE-2026-136940).",
+      "item_ids": [
+        "debian-anacron-backdoor-2026-12",
+        "mongodb-ops-manager-backup-creds-159612",
+        "wordpress-pods-unauth-sqli-115511",
+        "wordpress-logtivity-php-object-injection-149718-149806",
+        "wordpress-newsletters-unauth-sqli-136940"
       ]
     }
   ],
@@ -3236,29 +3247,44 @@
       "action_type": "update",
       "fix_status": "available",
       "priority_reason": "Supply-chain backdoor introduced in Debian anacron 2.3-46 (December 2025) through 2.3-53 allows hidden root-level payload execution; Debian Security Team issued emergency NMU 2.3-53.1 reverting the malicious commit on December 24, 2026, with no CVE assigned yet.",
-      "cves": [],
-      "affected": "Debian anacron package versions 2.3-46 through 2.3-53 (present in Debian testing/forky, unstable/sid prior to 2.3-53.1, and downstream derivatives such as Kali Linux or Ubuntu development releases that merged those versions). Debian stable bookworm (2.3-36) and trixie (2.3-43) are not affected.",
+      "cves": [
+        "CVE-2026-159651"
+      ],
+      "affected": "anacron versions 2.3-46 through 2.3-53 (including Debian testing/forky, unstable/sid prior to 2.3-53.1, Kali, and Ubuntu 26.10 Stonking package 2.3-50ubuntu1).",
       "fixes": [
         {
           "component": "anacron",
           "version": "2.3-53.1",
           "platform": "Linux (Debian unstable/sid)",
           "branch": "2.3",
-          "cves": [],
+          "cves": [
+            "CVE-2026-159651"
+          ],
           "source_ids": [
             "debian-anacron-2-3-53-1-changelog",
-            "debian-sec-tracker-anacron"
+            "debian-sec-tracker-anacron",
+            "mitre-cve-2026-159651"
           ]
         }
       ],
-      "summary": "A supply-chain backdoor was discovered in Debian's anacron package versions 2.3-46 through 2.3-53, originally introduced in December 2025 under the guise of adding script-hash checking (Debian bug #1120956). The hidden code can execute an attacker-supplied payload as root while concealing the job from normal anacron log output. On December 24, 2026, the Debian Security Team published an urgent non-maintainer upload (anacron 2.3-53.1) reverting the commit; Debian stable releases bookworm (2.3-36) and trixie (2.3-43) are unaffected, while testing (forky) and downstream distributions that pulled 2.3-46 through 2.3-53 are exposed until updated. No CVE has been assigned yet.",
+      "summary": "Google Security disclosed a supply-chain backdoor in Debian anacron packages 2.3-46 through 2.3-53 (now tracked as CVE-2026-159651, CVSS 3.1 7.0), including Ubuntu 26.10 (Stonking) package 2.3-50ubuntu1, which executes by default as root. The backdoor enables local code execution if a user places content in /tmp matching a specific SHA-256 hash. Debian Security Team uploaded NMU 2.3-53.1 on December 24, 2026 reverting the package to 2.3-43. Debian bookworm (2.3-36) and trixie (2.3-43) are not affected.",
       "action": "Check your installed anacron package version (dpkg -l anacron). If you run versions 2.3-46 through 2.3-53 on Debian testing/unstable, Kali, or Ubuntu development systems, upgrade immediately to 2.3-53.1 (or remove/disable anacron until your distribution ships the reverted package) and audit affected hosts for unauthorized activity.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
       },
       "kev": [],
-      "cvss": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159651",
+          "score": 7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159651"
+          ]
+        }
+      ],
       "epss": [],
       "sources": [
         {
@@ -3294,6 +3320,30 @@
           "supports": [
             "summary",
             "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159651",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159651",
+          "label": "CVE-2026-159651 (MITRE CNA record, Dec 24, 2026)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "oss-security-anacron-20261224",
+          "kind": "researcher_report",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "label": "oss-security: backdoor in upstream anacron since Dec 2025 (Dec 24, 2026)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "summary",
+            "affected"
           ]
         }
       ]
@@ -4492,6 +4542,344 @@
             "affected",
             "fixes",
             "cvss",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-ops-manager-backup-creds-159612",
+      "product": "MongoDB Ops Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical/High-severity (CVSS 3.1 9.6 / CVSS 4.0 7.6) information exposure in MongoDB Ops Manager public administrative backup API leaks backing-store database credentials in cleartext to global read-only users.",
+      "cves": [
+        "CVE-2026-159612"
+      ],
+      "affected": "MongoDB Ops Manager 7.0.0 before 7.0.23 and 8.0.0 before 8.0.25.",
+      "fixes": [
+        {
+          "component": "MongoDB Ops Manager",
+          "version": "7.0.23",
+          "platform": "Linux",
+          "branch": "7.0.x",
+          "cves": [
+            "CVE-2026-159612"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159612"
+          ]
+        },
+        {
+          "component": "MongoDB Ops Manager",
+          "version": "8.0.25",
+          "platform": "Linux",
+          "branch": "8.0.x",
+          "cves": [
+            "CVE-2026-159612"
+          ],
+          "source_ids": [
+            "mitre-cve-2026-159612"
+          ]
+        }
+      ],
+      "summary": "MongoDB published CVE-2026-159612 (CVSS 3.1 9.6 / CVSS 4.0 7.6) on December 24, 2026 for Ops Manager. An information exposure weakness in the public administrative backup API causes stored backing-store database usernames and passwords to be returned in cleartext rather than masked in API responses to users holding a global read-only role.",
+      "action": "Upgrade MongoDB Ops Manager to 7.0.23 or 8.0.25 (or newer such as 8.0.27 / 9.0.0) and rotate any backup backing-store credentials that may have been exposed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159612",
+          "score": 7.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159612"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159612",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159612"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159612",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159612",
+          "label": "CVE-2026-159612 (MongoDB CNA record, Dec 24, 2026)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "mongodb-ops-manager-rn-8027",
+          "kind": "vendor_advisory",
+          "url": "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/#ops-manager-server-8027",
+          "label": "MongoDB Ops Manager 8.0 Release Notes",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-pods-unauth-sqli-115511",
+      "product": "Pods – Custom Content Types and Fields (WordPress Plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated SQL injection (CVSS 3.1 7.5) in a widely deployed WordPress plugin (100,000+ active installs) via the _pods_id[sql] parameter; fixed in 3.3.9.3.",
+      "cves": [
+        "CVE-2026-115511"
+      ],
+      "affected": "WordPress Pods – Custom Content Types and Fields plugin versions up to and including 3.3.9.2.",
+      "fixes": [
+        {
+          "component": "Pods WordPress plugin",
+          "version": "3.3.9.3",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-115511"
+          ],
+          "source_ids": [
+            "wporg-pods-changelog"
+          ]
+        }
+      ],
+      "summary": "Wordfence published CVE-2026-115511 (CVSS 3.1 7.5) on December 23, 2026 for the Pods – Custom Content Types and Fields WordPress plugin (versions <= 3.3.9.2). Insufficient escaping and lack of query preparation on the _pods_id[sql] parameter allow unauthenticated attackers to append SQL queries and extract sensitive database contents. Security hardening fixes shipped in version 3.3.9.3 (latest 3.3.9.5).",
+      "action": "Update the Pods WordPress plugin to version 3.3.9.3 or later (3.3.9.5 is current).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-115511",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-115511"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-115511",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-115511",
+          "label": "CVE-2026-115511 (Wordfence CNA record, Dec 23, 2026)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "wporg-pods-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/pods/#developers",
+          "label": "WordPress.org Pods plugin changelog (3.3.9.3 security hardening release)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-logtivity-php-object-injection-149718-149806",
+      "product": "PublishPress Activity Logs / Logtivity (WordPress Plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated (CVE-2026-149718, CVSS 3.1 8.1) and Subscriber-level (CVE-2026-149806, CVSS 3.1 7.5) PHP Object Injection vulnerabilities in the PublishPress Activity Logs (logtivity) WordPress plugin <= 3.3.15.",
+      "cves": [
+        "CVE-2026-149718",
+        "CVE-2026-149806"
+      ],
+      "affected": "Activity Logs, User Activity Tracking, Multisite Activity Log from PublishPress (logtivity) WordPress plugin versions up to and including 3.3.15.",
+      "fixes": [
+        {
+          "component": "logtivity WordPress plugin",
+          "version": "3.3.16",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-149718",
+            "CVE-2026-149806"
+          ],
+          "source_ids": [
+            "wporg-logtivity"
+          ]
+        }
+      ],
+      "summary": "Wordfence published two PHP Object Injection vulnerabilities on December 23, 2026 affecting the PublishPress Activity Logs (logtivity) WordPress plugin <= 3.3.15: CVE-2026-149718 (CVSS 3.1 8.1, unauthenticated via the author parameter) and CVE-2026-149806 (CVSS 3.1 7.5, authenticated Subscriber+ via the display_name parameter). Both stem from deserialization of untrusted input; version 3.3.16 is available on WordPress.org.",
+      "action": "Update the PublishPress Activity Logs (logtivity) WordPress plugin to version 3.3.16 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-149718",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-149718"
+          ]
+        },
+        {
+          "cve": "CVE-2026-149806",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-149806"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-149718",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149718",
+          "label": "CVE-2026-149718 (Wordfence CNA record, Dec 23, 2026)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-149806",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149806",
+          "label": "CVE-2026-149806 (Wordfence CNA record, Dec 23, 2026)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "wporg-logtivity",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/logtivity/#developers",
+          "label": "WordPress.org logtivity plugin releases (3.3.16)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-newsletters-unauth-sqli-136940",
+      "product": "Newsletters (WordPress Plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated time-based SQL injection (CVSS 3.1 7.5) via the fieldsconditions parameter in the WordPress Newsletters (newsletters-lite) plugin <= 4.18.3; fixed in 4.18.4.",
+      "cves": [
+        "CVE-2026-136940"
+      ],
+      "affected": "WordPress Newsletters (newsletters-lite) plugin versions up to and including 4.18.3.",
+      "fixes": [
+        {
+          "component": "Newsletters WordPress plugin",
+          "version": "4.18.4",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-136940"
+          ],
+          "source_ids": [
+            "wporg-newsletters-changelog"
+          ]
+        }
+      ],
+      "summary": "Wordfence published CVE-2026-136940 (CVSS 3.1 7.5) on December 23, 2026 for the WordPress Newsletters (newsletters-lite) plugin <= 4.18.3. Insufficient escaping and lack of query preparation on the fieldsconditions parameter enable unauthenticated time-based SQL injection to extract database contents. Version 4.18.4 patches this flaw along with additional XSS and PHP object injection issues.",
+      "action": "Update the Newsletters (newsletters-lite) WordPress plugin to version 4.18.4 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-136940",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-136940"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-136940",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-136940",
+          "label": "CVE-2026-136940 (Wordfence CNA record, Dec 23, 2026)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "wporg-newsletters-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/newsletters-lite/#developers",
+          "label": "WordPress.org Newsletters plugin changelog (4.18.4 security fixes)",
+          "checked_at": "2026-12-25T00:24:48Z",
+          "supports": [
+            "fixes",
             "action"
           ]
         }

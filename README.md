@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-24.md) · [Structured data](data/2026-12-24.json)
 
-Coverage: 24 December 2026. Updated: 24 Dec 2026 · 2:21 PM PST.
+Coverage: 24 December 2026. Updated: 24 Dec 2026 · 4:24 PM PST.
 
 ### Early signals: not yet verified
 
@@ -75,6 +75,10 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 2:21 PM PST.
 - **[IBM ContextForge MCP Gateway](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-ibm-contextforge-mcp-gateway-133123-130564) — Act soon / Update:** Upgrade IBM ContextForge MCP Gateway to v1.1.3 (which resolves both flaws) and verify SSO\_ALLOW\_PROVIDER\_LINKING remains disabled unless explicitly required.
 - **[one-mcp](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-one-mcp-credential-disclosure-159135) — Act soon / Update:** Rebuild and deploy one-mcp from upstream commit 905de3f8 or later (or block non-admin access to /api/mcp\_market/installed and disable self-registration until updated), then rotate any stored MCP service credentials.
 - **[Directus](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-directus-convertwildcards-dos-159169) — Act soon / Update:** Upgrade Directus to version 12.8.0 or later.
+- **[MongoDB Ops Manager](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-mongodb-ops-manager-backup-creds-159612) — Act soon / Update:** Upgrade MongoDB Ops Manager to 7.0.23 or 8.0.25 (or newer such as 8.0.27 / 9.0.0) and rotate any backup backing-store credentials that may have been exposed.
+- **[Pods – Custom Content Types and Fields (WordPress Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-wordpress-pods-unauth-sqli-115511) — Act soon / Update:** Update the Pods WordPress plugin to version 3.3.9.3 or later (3.3.9.5 is current).
+- **[PublishPress Activity Logs / Logtivity (WordPress Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-wordpress-logtivity-php-object-injection-149718-149806) — Act soon / Update:** Update the PublishPress Activity Logs (logtivity) WordPress plugin to version 3.3.16 or later.
+- **[Newsletters (WordPress Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-wordpress-newsletters-unauth-sqli-136940) — Act soon / Update:** Update the Newsletters (newsletters-lite) WordPress plugin to version 4.18.4 or later.
 - **[Quarkus MCP Server (quarkus-mcp-server-core)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-quarkus-mcp-server-response-forgery-157949) — Monitor / Mitigate:** Monitor Red Hat and Quarkus MCP Server releases for a patch to CVE-2026-157949, and restrict MCP server access to trusted clients.
 - **[BusyBox (wget)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-busybox-wget-redirect-creds-157325) — Monitor / Mitigate:** Avoid passing credentials inside URLs to BusyBox wget when fetching untrusted or redirectable endpoints, and monitor upstream BusyBox for a fix.
 - **[GDPR extension for Joomla (storejextensions.org)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-joomla-gdpr-extension-session-id-154966) — Monitor / Update:** Update the storejextensions.org GDPR extension for Joomla to 2.31.5, even if you previously installed 2.31.2, and purge page caches.
