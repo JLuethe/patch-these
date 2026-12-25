@@ -13,12 +13,17 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-25.md) · [Structured data](data/2026-12-25.json)
 
-Coverage: 25 December 2026. Updated: 25 Dec 2026 · 12:27 AM PST.
+Coverage: 25 December 2026. Updated: 25 Dec 2026 · 2:21 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Single source. New report. [Fortinet FortiOS (CAPWAP / cw\_acd)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-fortios-capwap-heap-overflow-2026-12):** Disable fabric allowaccess on all FortiGate interfaces (especially external and untrusted internal segments), restrict UDP 5246 exposure, and upgrade FortiOS to the latest vendor-supported maintenance release while watching for an official Fortinet PSIRT advisory. Source: [X (@pwn\_bug): Public disclosure of unauthenticated FortiOS &lt;= 8.0.0 CAPWAP (cw\_acd) heap overflow (Dec 25, 2026)](https://x.com/pwn_bug/status/2136391370592145837).
 
 ### For everyone
 
 - **[Open Interpreter](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-open-interpreter-ci-secret-theft-2026-12) — Act now / Mitigate:** Stay on Open Interpreter releases published before December 22, 2026 07:31 UTC (pip 0.4.3, Workstation v0.2.281), pause auto-updates, and do not trust newly signed binaries solely on code-signature validity until maintainers publicly confirm that all exposed signing and release credentials have been rotated.
 - **[Vestel Smart Life API](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-vestel-smart-life-api-authz-bypass-143802) — Act soon / Check applicability:** If you have a Vestel Smart Life account in Turkey created before April 15, 2024, check Vestel advisory VSA-5 for server-side remediation status, review home members, invitations, and linked third-party integrations for unauthorized access, and update the Vestel Smart Life app when updates are offered.
+- **[JPKI利用者ソフト (JPKIMobile) for Android](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-jpki-android-browser-integration-157056) — Act soon / Update:** Update JPKI利用者ソフト (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.
 
 ### For app and server owners
 
@@ -27,6 +32,9 @@ Coverage: 25 December 2026. Updated: 25 Dec 2026 · 12:27 AM PST.
 - **[NEC UNIVERGE SV9100 UC Suite](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-nec-univerge-sv9100-uc-suite-113346) — Act now / Update:** Update UNIVERGE SV9100 UC Services to v7.7.4 immediately and restrict network exposure of Contact Center and InControl servers while patching.
 - **[Versity Gateway (versitygw)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-versitygw-ldap-filter-injection-64854) — Act soon / Update:** Upgrade versitygw to v1.7.0 or later immediately if using the LDAP IAM backend, and rotate S3 secret keys for LDAP-backed accounts on any previously exposed instance.
 - **[OpenAirInterface oai-cn5g-amf](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-openairinterface-oai-cn5g-amf-dos-159363-159364) — Act soon / Update:** Upgrade oai-cn5g-amf to at least v2.2.2 to resolve CVE-2026-159364, restrict access to the AMF SBI interface to trusted core network peers, and monitor upstream OpenAirInterface releases for a fix to CVE-2026-159363.
+- **[Huginn](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-huginn-authz-bypass-file-write-159644-159646-159647) — Act soon / Update:** Upgrade Huginn instances to v2026.12.25 promptly, especially multi-user deployments, and review existing Agents for unexpected service bindings or redirect targets.
+- **[Huawei SmartHEMS / EMMA APP](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-huawei-smarthems-emma-auth-bypass-94234) — Act soon / Mitigate:** Check Huawei Digital Power's security bulletin (huawei-sa-EIABViSHP-14780399) for updated SmartHEMS / EMMA APP releases, apply vendor updates when available, and isolate SmartHEMS / EMMA management interfaces from untrusted adjacent networks.
+- **[OpenSSL (CMS AuthEnvelopedData)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-openssl-cms-authenvelopeddata-poc-34182) — Act soon / Update:** Verify that servers and applications processing CMS AuthEnvelopedData messages are running OpenSSL 4.0.1+, 3.6.3+, or 3.5.7+ (or distribution-patched equivalents) and patch any lagging instances promptly.
 
 <!-- END GENERATED EDITION -->
 

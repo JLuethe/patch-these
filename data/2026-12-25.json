@@ -4,8 +4,20 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-25T08:27:54Z",
-  "corrections": [],
+  "updated_at": "2026-12-25T10:21:40Z",
+  "corrections": [
+    {
+      "at": "2026-12-25T10:21:40Z",
+      "summary": "2 AM social scan: added 1 early signal (FortiOS <= 8.0.0 CAPWAP cw_acd unauthenticated heap overflow disclosed by @pwn_bug as Act now) and 4 verified Act soon items (OpenSSL CVE-2026-34182 newly reported PoC/exploit via @ptdbugs fixed in 4.0.1/3.6.3/3.5.7, Huginn CVE-2026-159647/159646/159644 fixed in v2026.12.25, Huawei SmartHEMS/EMMA APP CVE-2026-94234, and JPKI Android app CVE-2026-157056 fixed in v2.5).",
+      "item_ids": [
+        "fortios-capwap-heap-overflow-2026-12",
+        "huginn-authz-bypass-file-write-159644-159646-159647",
+        "huawei-smarthems-emma-auth-bypass-94234",
+        "jpki-android-browser-integration-157056",
+        "openssl-cms-authenvelopeddata-poc-34182"
+      ]
+    }
+  ],
   "featured_item_ids": [
     "adalflow-pypi-backdoor-2026-12",
     "open-interpreter-ci-secret-theft-2026-12",
@@ -471,6 +483,443 @@
             "exploitation",
             "priority_reason",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fortios-capwap-heap-overflow-2026-12",
+      "product": "Fortinet FortiOS (CAPWAP / cw_acd)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/pwn_bug/status/2136391370592145837",
+        "original_published_at": "2026-12-25T09:19:29Z",
+        "first_seen_at": "2026-12-25T10:16:43Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0–7.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
+      "cves": [],
+      "affected": "Researcher reports FortiOS 8.0 (<= 8.0.0), 7.6 (7.6.0 through 7.6.8), 7.4 (all versions), and 7.2 (all versions) where CAPWAP (UDP 5246) / fabric access is exposed.",
+      "fixes": [],
+      "summary": "Security researcher @pwn_bug publicly disclosed an unauthenticated heap overflow in the FortiOS CAPWAP control service (cw_acd, UDP 5246) caused by copying an attacker-controlled control-message length without checking destination buffer or packet bounds. The researcher states this is distinct from the earlier 2025 CAPWAP vulnerability, claims to have demonstrated remote code execution on FortiOS VM and hardware appliances (holding back full RCE details for later), and states that newer FortiOS updates refactor the CAPWAP parser so the flaw no longer reproduces. No CVE or public Fortinet PSIRT advisory has been independently verified yet.",
+      "action": "Disable fabric allowaccess on all FortiGate interfaces (especially external and untrusted internal segments), restrict UDP 5246 exposure, and upgrade FortiOS to the latest vendor-supported maintenance release while watching for an official Fortinet PSIRT advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "x-pwnbug-fortios-capwap",
+          "kind": "social_report",
+          "url": "https://x.com/pwn_bug/status/2136391370592145837",
+          "label": "X (@pwn_bug): Public disclosure of unauthenticated FortiOS <= 8.0.0 CAPWAP (cw_acd) heap overflow (Dec 25, 2026)",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ],
+      "gaps": "No CVE ID or official Fortinet PSIRT advisory has been confirmed yet; exact fixed FortiOS release numbers and active exploitation status remain unverified."
+    },
+    {
+      "id": "huginn-authz-bypass-file-write-159644-159646-159647",
+      "product": "Huginn",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/huginn/huginn/security/advisories/GHSA-xhjh-ggjr-qj4w",
+        "original_published_at": "2026-12-25T02:51:28Z",
+        "first_seen_at": "2026-12-25T10:15:45Z",
+        "detected_via": "x:auth"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three newly published High-severity Huginn flaws (CVSS 4.0 7.4 / 7.1) allow authenticated users to steal other users' private OAuth service tokens, bypass Agent ownership checks to read or control other users' Agents, and write arbitrary local files; all three are fixed in v2026.12.25.",
+      "cves": [
+        "CVE-2026-159647",
+        "CVE-2026-159646",
+        "CVE-2026-159644"
+      ],
+      "affected": "Huginn versions before 2026.12.25.",
+      "fixes": [
+        {
+          "component": "Huginn",
+          "version": "2026.12.25",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159647",
+            "CVE-2026-159646",
+            "CVE-2026-159644"
+          ],
+          "source_ids": [
+            "ghsa-huginn-159647",
+            "ghsa-huginn-159646",
+            "ghsa-huginn-159644",
+            "huginn-rel-2026-12-25"
+          ]
+        }
+      ],
+      "summary": "Three additional High-severity Huginn advisories were published on December 25, 2026 alongside the previously covered webhook session flaw: CVE-2026-159647 (CVSS 4.0 7.4) allows binding an Agent to a nonexistent Service ID to capture a victim's future private OAuth token; CVE-2026-159646 (CVSS 4.0 7.1) allows a Liquid error to interrupt ownership validation and link other users' Agents or Scenarios; and CVE-2026-159644 (CVSS 4.0 7.1) allows arbitrary local file writes via HTTP redirects to non-HTTP schemes in WebRequestConcern.",
+      "action": "Upgrade Huginn instances to v2026.12.25 promptly, especially multi-user deployments, and review existing Agents for unexpected service bindings or redirect targets.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-huginn-159647"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159647",
+          "score": 7.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-huginn-159647"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159646",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-huginn-159646"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159644",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "ghsa-huginn-159644"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-huginn-159647",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/huginn/huginn/security/advisories/GHSA-xhjh-ggjr-qj4w",
+          "label": "GitHub Security Advisory GHSA-xhjh-ggjr-qj4w (CVE-2026-159647)",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-huginn-159646",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/huginn/huginn/security/advisories/GHSA-9x8w-m65m-wjr7",
+          "label": "GitHub Security Advisory GHSA-9x8w-m65m-wjr7 (CVE-2026-159646)",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-huginn-159644",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/huginn/huginn/security/advisories/GHSA-jj7x-xggp-mh55",
+          "label": "GitHub Security Advisory GHSA-jj7x-xggp-mh55 (CVE-2026-159644)",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "huginn-rel-2026-12-25",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/huginn/huginn/releases/tag/v2026.12.25",
+          "label": "Huginn release v2026.12.25",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huawei-smarthems-emma-auth-bypass-94234",
+      "product": "Huawei SmartHEMS / EMMA APP",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://securitybulletin.huawei.com/digitalpower/cn/sa/detail/huawei-sa-EIABViSHP-14780399",
+        "original_published_at": "2026-12-25T08:29:13Z",
+        "first_seen_at": "2026-12-25T10:15:45Z",
+        "detected_via": "x:auth"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 4.0 8.7) identity authentication bypass in Huawei SmartHEMS / EMMA APP allows an attacker to change the password without authentication.",
+      "cves": [
+        "CVE-2026-94234"
+      ],
+      "affected": "Huawei SmartHEMS V100R023C10SPC103, V100R024C00, and V100R024C00SPC100 (EMMA APP).",
+      "fixes": [],
+      "summary": "Huawei published CVE-2026-94234 (CVSS 4.0 8.7 High) on December 25, 2026 for an identity authentication bypass in the SmartHEMS EMMA APP affecting V100R023C10SPC103, V100R024C00, and V100R024C00SPC100. Successful exploitation allows an attacker to change the password without authentication.",
+      "action": "Check Huawei Digital Power's security bulletin (huawei-sa-EIABViSHP-14780399) for updated SmartHEMS / EMMA APP releases, apply vendor updates when available, and isolate SmartHEMS / EMMA management interfaces from untrusted adjacent networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "huawei-sa-94234"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-94234",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-94234"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "huawei-sa-94234",
+          "kind": "vendor_advisory",
+          "url": "https://securitybulletin.huawei.com/digitalpower/cn/sa/detail/huawei-sa-EIABViSHP-14780399",
+          "label": "Huawei Digital Power Security Bulletin huawei-sa-EIABViSHP-14780399 (CVE-2026-94234)",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-94234",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-94234",
+          "label": "CVE.org: CVE-2026-94234",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jpki-android-browser-integration-157056",
+      "product": "JPKI利用者ソフト (JPKIMobile) for Android",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://jvn.jp/en/jp/JVN42431444/",
+        "original_published_at": "2026-12-25T03:58:51Z",
+        "first_seen_at": "2026-12-25T10:16:43Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 7.1) input validation flaw in Japan's JPKI My Number Card Android app (<= 2.4.0) lets unintended websites invoke its browser integration feature to redirect users and obtain sensitive information; fixed in v2.5.",
+      "cves": [
+        "CVE-2026-157056"
+      ],
+      "affected": "JPKI利用者ソフト (JPKIMobile) for Android versions 2.4.0 and earlier.",
+      "fixes": [
+        {
+          "component": "JPKI利用者ソフト (JPKIMobile) for Android",
+          "version": "2.5",
+          "platform": "Android",
+          "branch": null,
+          "cves": [
+            "CVE-2026-157056"
+          ],
+          "source_ids": [
+            "jvn-42431444"
+          ]
+        }
+      ],
+      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI利用者ソフト for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
+      "action": "Update JPKI利用者ソフト (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "jvn-42431444"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157056",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "jvn-42431444"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "jvn-42431444",
+          "kind": "vendor_advisory",
+          "url": "https://jvn.jp/en/jp/JVN42431444/",
+          "label": "JVN#42431444: JPKI利用者ソフト for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-157056",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157056",
+          "label": "CVE.org: CVE-2026-157056",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openssl-cms-authenvelopeddata-poc-34182",
+      "product": "OpenSSL (CMS AuthEnvelopedData)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/ptdbugs/status/2136392294190211416",
+        "original_published_at": "2026-12-25T09:23:09Z",
+        "first_seen_at": "2026-12-25T10:16:43Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Positive Technologies dbugs reported a newly discovered PoC/exploit on December 25 for OpenSSL CVE-2026-34182, a high-impact CMS AuthEnvelopedData cipher and tag-length validation flaw patched in OpenSSL 4.0.1, 3.6.3, and 3.5.7.",
+      "cves": [
+        "CVE-2026-34182"
+      ],
+      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0–3.6.2 (< 3.6.3), and 3.5.0–3.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
+      "fixes": [
+        {
+          "component": "OpenSSL",
+          "version": "4.0.1",
+          "platform": null,
+          "branch": "4.0",
+          "cves": [
+            "CVE-2026-34182"
+          ],
+          "source_ids": [
+            "openssl-secadv-20260609"
+          ]
+        },
+        {
+          "component": "OpenSSL",
+          "version": "3.6.3",
+          "platform": null,
+          "branch": "3.6",
+          "cves": [
+            "CVE-2026-34182"
+          ],
+          "source_ids": [
+            "openssl-secadv-20260609"
+          ]
+        },
+        {
+          "component": "OpenSSL",
+          "version": "3.5.7",
+          "platform": null,
+          "branch": "3.5",
+          "cves": [
+            "CVE-2026-34182"
+          ],
+          "source_ids": [
+            "openssl-secadv-20260609"
+          ]
+        }
+      ],
+      "summary": "On December 25, 2026, Positive Technologies dbugs (@ptdbugs, PT-2026-47831) reported that a PoC/exploit has been discovered for CVE-2026-34182, an OpenSSL vulnerability originally disclosed in June 2026. Insufficient input validation on cipher and tag-length fields in CMS AuthEnvelopedData processing can allow attackers to bypass message integrity checks or obtain key-equivalent functionality against applications that expose decryption feedback.",
+      "action": "Verify that servers and applications processing CMS AuthEnvelopedData messages are running OpenSSL 4.0.1+, 3.6.3+, or 3.5.7+ (or distribution-patched equivalents) and patch any lagging instances promptly.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "openssl-secadv-20260609",
+          "kind": "vendor_advisory",
+          "url": "https://openssl-library.org/news/secadv/20260609.txt",
+          "label": "OpenSSL Security Advisory (June 9, 2026): CVE-2026-34182",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "x-ptdbugs-openssl-34182",
+          "kind": "social_report",
+          "url": "https://x.com/ptdbugs/status/2136392294190211416",
+          "label": "X (@ptdbugs): PoC/exploit discovered for OpenSSL CVE-2026-34182 (PT-2026-47831, Dec 25, 2026)",
+          "checked_at": "2026-12-25T10:21:40Z",
+          "supports": [
+            "summary",
+            "priority_reason"
           ]
         }
       ]
