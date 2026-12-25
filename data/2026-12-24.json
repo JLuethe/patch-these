@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-25T02:26:33Z",
+  "updated_at": "2026-12-25T04:27:07Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -112,6 +112,17 @@
         "rconfig-auth-bypass-lpe-159435-159436",
         "wordpress-schema-structured-data-xss-118069",
         "wordpress-profilepress-xss-141541"
+      ]
+    },
+    {
+      "at": "2026-12-25T04:27:07Z",
+      "summary": "8 PM social scan: added 5 verified Act soon items (Dokploy CVE-2026-159640, IceWarp pre-auth RCE chain, Google MCP Toolbox for Databases CVE-2026-158188, dariol83 ccsds CFDP CVE-2026-159629, and HarnessRouter Console CVE-2026-159334).",
+      "item_ids": [
+        "dokploy-patch-cmdi-159640",
+        "icewarp-preauth-rce-chain-dec2026",
+        "google-mcp-toolbox-jwt-issuer-158188",
+        "dariol83-ccsds-cfdp-traversal-159629",
+        "harnessrouter-console-default-creds-159334"
       ]
     }
   ],
@@ -5378,6 +5389,397 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dokploy-patch-cmdi-159640",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "product": "Dokploy",
+      "verification": "verified",
+      "cves": [
+        "CVE-2026-159640"
+      ],
+      "affected": "Dokploy versions 0.28.0 before 0.31.0.",
+      "fixes": [
+        {
+          "component": "Dokploy",
+          "version": "0.31.0",
+          "platform": "Self-hosted",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159640"
+          ],
+          "source_ids": [
+            "dokploy-v0-31-0",
+            "dokploy-ghsa-phrr"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159640 (CVSS 3.1 9.9 / CVSS 4.0 9.4) is an OS command injection and path traversal vulnerability in Dokploy 0.28.0 before 0.31.0. Unsanitized patch filePath handling in generateApplyPatchesCommand() allows authenticated users with service-create permission to run arbitrary commands on the server or modify files outside the code directory during deployment.",
+      "action": "Upgrade Dokploy to version 0.31.0 or later and review recent patch records and deployments if untrusted or low-privilege users had service-create permissions.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159640",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159640"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159640",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159640"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159640",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159640",
+          "label": "CVE-2026-159640 (VulnCheck CNA record, Dec 25, 2026 UTC)",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "dokploy-ghsa-phrr",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Dokploy/dokploy/security/advisories/GHSA-phrr-h3mm-9vp6",
+          "label": "Dokploy GitHub Security Advisory GHSA-phrr-h3mm-9vp6",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "dokploy-v0-31-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Dokploy/dokploy/releases/tag/v0.31.0",
+          "label": "Dokploy v0.31.0 release notes",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ],
+      "kind": "vulnerability",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical OS command injection and path traversal (CVSS 3.1 9.9 / CVSS 4.0 9.4) in Dokploy 0.28.0–<0.31.0; fixed in 0.31.0."
+    },
+    {
+      "id": "icewarp-preauth-rce-chain-dec2026",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "product": "IceWarp Server",
+      "verification": "verified",
+      "cves": [],
+      "affected": "IceWarp Server 14.3 before 14.3.0.16, 14.2 before 14.2.0.17, and 14.1 / EPOS Update 1 / Deep Castle and earlier before 14.1.0.23 (Linux and Windows installations).",
+      "fixes": [
+        {
+          "component": "IceWarp Server (EPOS Update 3)",
+          "version": "14.3.0.16",
+          "platform": "Linux / Windows",
+          "branch": "14.3",
+          "cves": [],
+          "source_ids": [
+            "xenops-icewarp-chain"
+          ]
+        },
+        {
+          "component": "IceWarp Server (EPOS Update 2)",
+          "version": "14.2.0.17",
+          "platform": "Linux / Windows",
+          "branch": "14.2",
+          "cves": [],
+          "source_ids": [
+            "xenops-icewarp-chain"
+          ]
+        },
+        {
+          "component": "IceWarp Server (EPOS Update 1 / Deep Castle and earlier)",
+          "version": "14.1.0.23",
+          "platform": "Linux / Windows",
+          "branch": "14.1",
+          "cves": [],
+          "source_ids": [
+            "xenops-icewarp-chain"
+          ]
+        }
+      ],
+      "summary": "XENOPS Research published details of an eight-vulnerability chain in IceWarp 14.3 (reproduced on 14.3.0.13) leading from unauthenticated TeamChat invitation handling to administrative access and remote command execution as root. IceWarp addressed the vulnerabilities in its December 16, 2026 security update across supported branches and updated its cloud instances.",
+      "action": "Upgrade self-hosted IceWarp servers to at least 14.3.0.16 (EPOS Update 3), 14.2.0.17 (EPOS Update 2), or 14.1.0.23 (earlier branches). If you cannot upgrade immediately, restrict public access to /teamchatapi/, review historical access logs, rotate potentially exposed credentials, and invalidate existing authentication tokens.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "xenops-icewarp-chain",
+          "kind": "researcher_report",
+          "url": "https://xenops.ae/blog/breaking-the-ice",
+          "label": "XENOPS Research: Breaking the Ice — Chaining 8 Bugs for Pre-Auth RCE in IceWarp",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        }
+      ],
+      "kind": "vulnerability",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Public eight-vulnerability pre-auth RCE as root chain against internet-facing IceWarp 14.3 mail servers; patched in Dec 16 security releases."
+    },
+    {
+      "id": "google-mcp-toolbox-jwt-issuer-158188",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "product": "Google MCP Toolbox for Databases",
+      "verification": "verified",
+      "cves": [
+        "CVE-2026-158188"
+      ],
+      "affected": "Google MCP Toolbox for Databases (googleapis/mcp-toolbox) versions 0.31.0 through 1.14.0 when configured with a generic authService in standard tool-level mode (mcpEnabled: false).",
+      "fixes": [
+        {
+          "component": "googleapis/mcp-toolbox",
+          "version": "1.15.0",
+          "platform": "Go / Server",
+          "branch": null,
+          "cves": [
+            "CVE-2026-158188"
+          ],
+          "source_ids": [
+            "mcp-toolbox-v1-15-0"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158188 (CVSS 4.0 7.6) is an improper authentication and JWT issuer confusion vulnerability in Google MCP Toolbox for Databases (0.31.0–1.14.0). In standard tool-level mode (mcpEnabled: false), AuthService.GetClaimsFromHeader verified JWT signatures and audience claims but skipped issuer (iss) validation, allowing tokens minted by another issuer sharing a trusted JWKS to authenticate.",
+      "action": "Upgrade googleapis/mcp-toolbox to version 1.15.0 or later, which enforces JWT issuer (iss) validation across the generic auth path.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158188",
+          "score": 7.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158188"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158188",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158188",
+          "label": "CVE-2026-158188 (CVE record, Dec 23, 2026)",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "mcp-toolbox-v1-15-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/googleapis/mcp-toolbox/releases/tag/v1.15.0",
+          "label": "googleapis/mcp-toolbox v1.15.0 release (PR #4296 fix)",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ],
+      "kind": "vulnerability",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity JWT issuer validation bypass (CVSS 4.0 7.6) in Google MCP Toolbox for Databases generic auth mode; fixed in 1.15.0."
+    },
+    {
+      "id": "dariol83-ccsds-cfdp-traversal-159629",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "product": "dariol83 ccsds (CFDP module)",
+      "verification": "verified",
+      "cves": [
+        "CVE-2026-159629"
+      ],
+      "affected": "dariol83 ccsds CFDP module versions 0.4.0 through 1.0.8.",
+      "fixes": [
+        {
+          "component": "dariol83/ccsds CFDP module",
+          "version": "commit e88167191707724b2a59c9fdf41d12734d2a1324",
+          "platform": "Java",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159629"
+          ],
+          "source_ids": [
+            "ccsds-fix-commit"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159629 (CVSS 3.1 9.1 / CVSS 4.0 8.8) is an unauthenticated path traversal vulnerability in the dariol83 ccsds CFDP module (0.4.0–1.0.8). FilesystemBasedFilestore.constructTarget() allows remote CFDP entities to escape the configured filestore root using traversal sequences to create, overwrite, rename, or delete arbitrary files.",
+      "action": "Apply upstream fix commit e88167191707724b2a59c9fdf41d12734d2a1324 (or upgrade to the next release containing it) and restrict network access to CFDP endpoints.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159629",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159629"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159629",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159629"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159629",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159629",
+          "label": "CVE-2026-159629 (VulnCheck CNA record, Dec 25, 2026 UTC)",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ccsds-fix-commit",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/dariol83/ccsds/commit/e88167191707724b2a59c9fdf41d12734d2a1324",
+          "label": "dariol83/ccsds upstream fix commit e8816719",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ],
+      "kind": "vulnerability",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical unauthenticated remote path traversal (CVSS 3.1 9.1 / CVSS 4.0 8.8) allowing arbitrary file write/delete in ccsds CFDP module; upstream fix commit available."
+    },
+    {
+      "id": "harnessrouter-console-default-creds-159334",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "product": "HarnessRouter",
+      "verification": "verified",
+      "cves": [
+        "CVE-2026-159334"
+      ],
+      "affected": "HarnessRouter self-hosted Console versions up to and including 0.44.4.",
+      "fixes": [
+        {
+          "component": "HarnessRouter Console",
+          "version": "0.44.5",
+          "platform": "Self-hosted",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159334"
+          ],
+          "source_ids": [
+            "harnessrouter-ghsa"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159334 (CVSS 3.1 8.3, GHSA-r37g-f5m3-523c) exposes self-hosted HarnessRouter Console installations (versions <= 0.44.4) to remote access via default credentials in ui/src/lib/selfhost-auth.ts.",
+      "action": "Upgrade HarnessRouter to version 0.44.5 or later, rotate any default or weak Console credentials, and restrict exposure of the self-hosted Console.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159334",
+          "score": 8.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159334"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159334",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159334",
+          "label": "CVE-2026-159334 (CVE record, Dec 25, 2026 UTC)",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "harnessrouter-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/HarnessRouter/harnessrouter/security/advisories/GHSA-r37g-f5m3-523c",
+          "label": "HarnessRouter GitHub Security Advisory GHSA-r37g-f5m3-523c",
+          "checked_at": "2026-12-25T04:27:07Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ],
+      "kind": "vulnerability",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity default credentials (CVSS 3.1 8.3) exposing self-hosted HarnessRouter Console; fixed in 0.44.5."
     }
   ]
 }

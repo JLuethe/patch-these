@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-24.md) · [Structured data](data/2026-12-24.json)
 
-Coverage: 24 December 2026. Updated: 24 Dec 2026 · 6:26 PM PST.
+Coverage: 24 December 2026. Updated: 24 Dec 2026 · 8:27 PM PST.
 
 ### Early signals: not yet verified
 
@@ -85,6 +85,11 @@ Coverage: 24 December 2026. Updated: 24 Dec 2026 · 6:26 PM PST.
 - **[rConfig Core &amp; Pro](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-rconfig-auth-bypass-lpe-159435-159436) — Act soon / Update:** Upgrade rConfig Core to 8.3.11 or later and rConfig Pro to 8.5.1 or later, and audit recently created SSO accounts and Apache site configuration permissions on native installs.
 - **[Schema &amp; Structured Data for WP &amp; AMP (WordPress Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-wordpress-schema-structured-data-xss-118069) — Act soon / Update:** Update the Schema &amp; Structured Data for WP &amp; AMP WordPress plugin to version 1.72 or later (1.73 is current).
 - **[ProfilePress (WordPress Plugin)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-wordpress-profilepress-xss-141541) — Act soon / Update:** Update the ProfilePress WordPress plugin to version 4.18.3 or later.
+- **[Dokploy](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-dokploy-patch-cmdi-159640) — Act soon / Update:** Upgrade Dokploy to version 0.31.0 or later and review recent patch records and deployments if untrusted or low-privilege users had service-create permissions.
+- **[IceWarp Server](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-icewarp-preauth-rce-chain-dec2026) — Act soon / Update:** Upgrade self-hosted IceWarp servers to at least 14.3.0.16 (EPOS Update 3), 14.2.0.17 (EPOS Update 2), or 14.1.0.23 (earlier branches). If you cannot upgrade immediately, restrict public access to /teamchatapi/, review historical access logs, rotate potentially exposed credentials, and invalidate existing authentication tokens.
+- **[Google MCP Toolbox for Databases](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-google-mcp-toolbox-jwt-issuer-158188) — Act soon / Update:** Upgrade googleapis/mcp-toolbox to version 1.15.0 or later, which enforces JWT issuer (iss) validation across the generic auth path.
+- **[dariol83 ccsds (CFDP module)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-dariol83-ccsds-cfdp-traversal-159629) — Act soon / Update:** Apply upstream fix commit e88167191707724b2a59c9fdf41d12734d2a1324 (or upgrade to the next release containing it) and restrict network access to CFDP endpoints.
+- **[HarnessRouter](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-harnessrouter-console-default-creds-159334) — Act soon / Update:** Upgrade HarnessRouter to version 0.44.5 or later, rotate any default or weak Console credentials, and restrict exposure of the self-hosted Console.
 - **[Quarkus MCP Server (quarkus-mcp-server-core)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-quarkus-mcp-server-response-forgery-157949) — Monitor / Mitigate:** Monitor Red Hat and Quarkus MCP Server releases for a patch to CVE-2026-157949, and restrict MCP server access to trusted clients.
 - **[BusyBox (wget)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-busybox-wget-redirect-creds-157325) — Monitor / Mitigate:** Avoid passing credentials inside URLs to BusyBox wget when fetching untrusted or redirectable endpoints, and monitor upstream BusyBox for a fix.
 - **[GDPR extension for Joomla (storejextensions.org)](https://jluethe.github.io/patch-these/digests/2026-12-24/#item-joomla-gdpr-extension-session-id-154966) — Monitor / Update:** Update the storejextensions.org GDPR extension for Joomla to 2.31.5, even if you previously installed 2.31.2, and purge page caches.
