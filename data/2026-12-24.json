@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-24",
   "coverage_end": "2026-12-24",
   "published_at": "2026-12-24T08:30:03Z",
-  "updated_at": "2026-12-25T04:27:07Z",
+  "updated_at": "2026-12-25T06:22:17Z",
   "corrections": [
     {
       "at": "2026-12-24T10:29:19Z",
@@ -123,6 +123,25 @@
         "google-mcp-toolbox-jwt-issuer-158188",
         "dariol83-ccsds-cfdp-traversal-159629",
         "harnessrouter-console-default-creds-159334"
+      ]
+    },
+    {
+      "at": "2026-12-25T06:22:17Z",
+      "summary": "10 PM full run: added 1 verified Act now item (ZeroTier controller/database breach) and 12 verified Act soon items (Argo CD CVE-2026-159580, HAProxy CVE-2026-159626, Kamailio CVE-2026-159624/159625, wolfSSL v5.9.6 silent client-cert auth bypass fixes, MongoDB MCP Server CVE-2026-159017, @yawlabs/fetch-mcp CVE-2026-159632, PGYER CodeFever CVE-2026-159635, Huginn CVE-2026-159645, @libp2p/kad-dht CVE-2026-159630, Outline CVE-2026-158807, docker-mailserver v18.0.1 GHSA-76rr-9x6c-23x6, and Python Docutils CVE-2026-159622).",
+      "item_ids": [
+        "zerotier-controller-breach-dec2026",
+        "argocd-appset-pr-generator-secret-159580",
+        "haproxy-ocsp-heap-overflow-159626",
+        "kamailio-auth-imc-stack-overflow-159624-159625",
+        "wolfssl-client-cert-auth-bypass-5-9-6",
+        "mongodb-mcp-server-export-authz-159017",
+        "yawlabs-fetch-mcp-ssrf-redirect-159632",
+        "pgyer-codefever-tag-cmdi-159635",
+        "huginn-webhook-session-cookie-159645",
+        "libp2p-kad-dht-rpc-dos-159630",
+        "outline-search-quadratic-dos-158807",
+        "docker-mailserver-alias-login-18-0-1",
+        "docutils-latex-tex-injection-159622"
       ]
     }
   ],
@@ -5780,6 +5799,957 @@
       "action_type": "update",
       "fix_status": "available",
       "priority_reason": "High-severity default credentials (CVSS 3.1 8.3) exposing self-hosted HarnessRouter Console; fixed in 0.44.5."
+    },
+    {
+      "id": "zerotier-controller-breach-dec2026",
+      "product": "ZeroTier (Central & Hosted Controllers)",
+      "audience": "both",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "ZeroTier disclosed an intrusion (Dec 18–22, 2026) into its internal network, databases, and potentially code repositories; attackers could have accessed ZeroTier-hosted controller keys capable of authorizing rogue devices on customer networks, as well as account password hashes and TOTP MFA seeds.",
+      "cves": [],
+      "affected": "ZeroTier Central (Legacy and New Dashboards), Identity Management, and ZeroTier-hosted Controller Pool networks created prior to ZeroTier's December 24, 2026 8:00 PM EST notice.",
+      "fixes": [],
+      "summary": "ZeroTier detected unauthorized access on December 21, 2026 affecting its internal network, databases, limited billing data, and potentially code repositories between December 18 and December 22, 2026. ZeroTier warned that the threat actor could have accessed ZeroTier-hosted controller keys—which would allow modifying network configurations or authorizing unauthorized devices—and customer notices also list potential exposure of account emails, network/device metadata, password hashes, and TOTP MFA seeds. ZeroTier states network traffic remains end-to-end encrypted and it has rotated its own credentials and keys, though it advises all users to rebuild networks and reset MFA.",
+      "action": "Create new ZeroTier networks (which use new controller keys) and migrate all devices to them, delete and re-enroll your ZeroTier MFA/TOTP authenticator entry (saving new recovery codes), and audit your ZeroTier account for unrecognized devices, administrators, or configuration changes.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "zerotier-status-peauztb"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "zerotier-status-peauztb",
+          "kind": "vendor_advisory",
+          "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+          "label": "ZeroTier System Status: Important information regarding December 21, 2026 data security incident",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "unauthaccess-zerotier",
+          "kind": "researcher_report",
+          "url": "https://unauthorisedaccess.co.uk/news/zerotier-break-in/",
+          "label": "Unauthorised Access: ZeroTier was broken into (customer email scope summary)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "argocd-appset-pr-generator-secret-159580",
+      "product": "Argo CD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity allowlist bypass (CVE-2026-159580, CVSS 9.0) lets non-admin users who can manage ApplicationSets exfiltrate argocd-secret and mint Argo CD admin tokens.",
+      "cves": [
+        "CVE-2026-159580"
+      ],
+      "affected": "Argo CD versions 2.8.0 before 2.10.0.",
+      "fixes": [
+        {
+          "component": "Argo CD",
+          "version": "2.10.0",
+          "platform": "Kubernetes",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159580"
+          ],
+          "source_ids": [
+            "argocd-ghsa-8f76"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159580 (GHSA-8f76-vwjj-hxgq) is a secret exfiltration flaw in Argo CD 2.8.0 through 2.9.x where the --allowed-scm-providers allowlist is not enforced for Bitbucket Cloud and Azure DevOps ApplicationSet pull request generators, allowing non-admin ApplicationSet managers to point generators at attacker-controlled servers and extract argocd-secret to mint admin tokens.",
+      "action": "Upgrade Argo CD to version 2.10.0 or later, and restrict ApplicationSet management permissions to trusted administrators.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159580",
+          "score": 9,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159580"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159580",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159580",
+          "label": "CVE-2026-159580 (CVE record, Dec 24, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "argocd-ghsa-8f76",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-8f76-vwjj-hxgq",
+          "label": "Argo CD GitHub Security Advisory GHSA-8f76-vwjj-hxgq",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haproxy-ocsp-heap-overflow-159626",
+      "product": "HAProxy",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Remote heap-based buffer overflow (CVE-2026-159626, CVSS 8.8) in HAProxy 3.5.0–3.5.1 TLS OCSP request serialization.",
+      "cves": [
+        "CVE-2026-159626"
+      ],
+      "affected": "HAProxy versions 3.5.0 before 3.5.2.",
+      "fixes": [
+        {
+          "component": "HAProxy",
+          "version": "3.5.2",
+          "platform": "Linux / Unix",
+          "branch": "3.5",
+          "cves": [
+            "CVE-2026-159626"
+          ],
+          "source_ids": [
+            "haproxy-commit-c4bf9a78",
+            "mitre-cve-2026-159626"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159626 is a heap-based buffer overflow in HAProxy 3.5.0 and 3.5.1 inside ssl_ocsp_create_request_details(), which serializes OCSP requests into a fixed-size buffer without length checks, allowing remote attackers presenting an oversized client certificate to corrupt heap memory.",
+      "action": "Upgrade HAProxy 3.5 deployments to version 3.5.2 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159626",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159626"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159626",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159626",
+          "label": "CVE-2026-159626 (CVE record, Dec 25, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "haproxy-commit-c4bf9a78",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/haproxy/haproxy/commit/c4bf9a7856769fd600b707468ef8ffdfb1059df8",
+          "label": "HAProxy upstream fix commit c4bf9a78",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kamailio-auth-imc-stack-overflow-159624-159625",
+      "product": "Kamailio SIP Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two unauthenticated remote stack-based buffer overflows in Kamailio through 6.1.6 (CVE-2026-159624 CVSS 8.7 in auth SHA-512 digest handling, CVE-2026-159625 CVSS 8.8 in imc room name handling).",
+      "cves": [
+        "CVE-2026-159624",
+        "CVE-2026-159625"
+      ],
+      "affected": "Kamailio 6.1.0 through 6.1.6 (CVE-2026-159624) and Kamailio through 6.1.6 with the imc module enabled (CVE-2026-159625).",
+      "fixes": [
+        {
+          "component": "Kamailio (auth and imc modules)",
+          "version": "upstream commits fac3c416 / 81243a5b (post-6.1.6)",
+          "platform": "Linux / Unix",
+          "branch": "6.1",
+          "cves": [
+            "CVE-2026-159624",
+            "CVE-2026-159625"
+          ],
+          "source_ids": [
+            "kamailio-commit-fac3c416",
+            "kamailio-pr-5257"
+          ]
+        }
+      ],
+      "summary": "Two stack-based buffer overflows affect Kamailio SIP Server through 6.1.6: CVE-2026-159624 in the auth module allows unauthenticated remote attackers to corrupt stack memory via SHA-512 Digest Authorization headers, and CVE-2026-159625 in imc_inv_callback() copies room URIs into 256-byte stack buffers without length checks on SIP MESSAGE requests.",
+      "action": "Apply upstream Kamailio fix commits fac3c416 (auth) and 81243a5b / PR #5257 (imc) or upgrade to the next patched 6.1.x release as soon as published; disable the imc module if unused.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159624",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159624"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159625",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159625"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159624",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159624",
+          "label": "CVE-2026-159624 (CVE record, Dec 25, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159625",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159625",
+          "label": "CVE-2026-159625 (CVE record, Dec 25, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "kamailio-commit-fac3c416",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/kamailio/kamailio/commit/fac3c41652e6db9a4027554119c621c3bab27825",
+          "label": "Kamailio upstream fix commit fac3c416 (auth)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "kamailio-pr-5257",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/kamailio/kamailio/pull/5257",
+          "label": "Kamailio upstream PR #5257 (imc)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wolfssl-client-cert-auth-bypass-5-9-6",
+      "product": "wolfSSL",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Client-certificate authentication bypasses in wolfSSL up to 5.9.4 (including persistent CA trust-store poisoning in ProcessPeerCerts(), reproduced against nginx with ssl_verify_client on) were silently fixed in v5.9.6-stable without CVEs.",
+      "cves": [],
+      "affected": "wolfSSL versions up to and including 5.9.4 (specifically v4.2.0–5.9.4 for PR #11110 CA trust-store poisoning when applications use a verify callback).",
+      "fixes": [
+        {
+          "component": "wolfSSL",
+          "version": "5.9.6-stable",
+          "platform": "Cross-platform TLS library",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "wolfssl-pr-11110",
+            "wolfssl-release-5-9-6"
+          ]
+        }
+      ],
+      "summary": "Researchers highlighted client-certificate authentication bypasses in wolfSSL up to 5.9.4 that were fixed without CVEs in v5.9.6-stable. Upstream PR #11110 confirms that when an application's verify callback overrode errors on a peer-supplied chain CA certificate, ProcessPeerCerts() permanently added that untrusted CA to the shared WOLFSSL_CTX certificate manager for subsequent connections (reproduced against nginx with ssl_verify_client on).",
+      "action": "Upgrade wolfSSL to v5.9.6-stable or later, especially on servers using mutual TLS (mTLS) client certificate verification.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wolfssl-pr-11110",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/wolfSSL/wolfssl/pull/11110",
+          "label": "wolfSSL PR #11110: Keep out CAs from cert manager if allowed only by callback",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "wolfssl-release-5-9-6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable",
+          "label": "wolfSSL v5.9.6-stable release",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "dfir-radar-wolfssl",
+          "kind": "social_report",
+          "url": "https://x.com/DFIR_Radar/status/2136342196878037208",
+          "label": "DFIR_Radar disclosure summary on X",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-mcp-server-export-authz-159017",
+      "product": "MongoDB MCP Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Cross-user data exposure (CVE-2026-159017, CVSS 7.1) in multi-user MongoDB MCP Server HTTP transport lets any basic user read other users' exported data.",
+      "cves": [
+        "CVE-2026-159017"
+      ],
+      "affected": "MongoDB MCP Server versions 3.0.0 before 3.6.0 using HTTP transport in multi-user deployments.",
+      "fixes": [
+        {
+          "component": "MongoDB MCP Server",
+          "version": "3.6.0",
+          "platform": "Node.js",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159017"
+          ],
+          "source_ids": [
+            "mongodb-mcp-v3-6-0"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159017 is a missing authorization check in the MongoDB MCP Server HTTP transport (versions 3.0.0 to <3.6.0) that allows any user with basic access on a shared server instance to list and read data exported by other users.",
+      "action": "Upgrade MongoDB MCP Server to version 3.6.0 or later, or disable exports on shared HTTP instances until upgraded.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159017",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159017"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159017",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159017",
+          "label": "CVE-2026-159017 (CVE record)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "mongodb-mcp-v3-6-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mongodb-js/mongodb-mcp-server/releases/tag/v3.6.0",
+          "label": "MongoDB MCP Server v3.6.0 release",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yawlabs-fetch-mcp-ssrf-redirect-159632",
+      "product": "@yawlabs/fetch-mcp",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity SSRF bypass (CVE-2026-159632, CVSS 8.3) lets prompt injection redirect MCP fetches to loopback, internal services, or cloud metadata endpoints via literal-IP redirect hops.",
+      "cves": [
+        "CVE-2026-159632"
+      ],
+      "affected": "@yawlabs/fetch-mcp versions 0.3.0 before 0.7.1.",
+      "fixes": [
+        {
+          "component": "@yawlabs/fetch-mcp",
+          "version": "0.7.1",
+          "platform": "Node.js",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159632"
+          ],
+          "source_ids": [
+            "fetch-mcp-ghsa-5rr2"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159632 (GHSA-5rr2-84x3-mw4g) is an SSRF vulnerability in @yawlabs/fetch-mcp 0.3.0 through 0.7.0 where httpRequest() and sendHop() skip host validation for literal-IP redirect targets, allowing attackers (including via prompt injection) to reach loopback or cloud metadata services.",
+      "action": "Upgrade @yawlabs/fetch-mcp to version 0.7.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159632",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159632"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159632",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159632",
+          "label": "CVE-2026-159632 (CVE record, Dec 25, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "fetch-mcp-ghsa-5rr2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/YawLabs/fetch-mcp/security/advisories/GHSA-5rr2-84x3-mw4g",
+          "label": "YawLabs/fetch-mcp GHSA-5rr2-84x3-mw4g",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pgyer-codefever-tag-cmdi-159635",
+      "product": "PGYER CodeFever",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "OS command injection (CVE-2026-159635, CVSS 8.7) lets any authenticated user with Git push permission execute commands on the CodeFever server via crafted tag names.",
+      "cves": [
+        "CVE-2026-159635"
+      ],
+      "affected": "PGYER CodeFever versions prior to commit 2c86ec4.",
+      "fixes": [
+        {
+          "component": "PGYER CodeFever",
+          "version": "commit 2c86ec4 (PR #232)",
+          "platform": "Self-hosted Git server",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159635"
+          ],
+          "source_ids": [
+            "codefever-pr-232"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159635 is an OS command injection vulnerability in PGYER CodeFever's GitCommand::showTagCommit() that passes pushed Git tag names unquoted to shell commands, allowing authenticated users with push rights to execute arbitrary commands on the server.",
+      "action": "Update PGYER CodeFever to commit 2c86ec4 (PR #232) or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159635",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159635"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159635",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159635",
+          "label": "CVE-2026-159635 (CVE record, Dec 25, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "codefever-pr-232",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/PGYER/codefever/pull/232",
+          "label": "PGYER/codefever PR #232",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huginn-webhook-session-cookie-159645",
+      "product": "Huginn",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity credential/session exposure (CVE-2026-159645, CVSS 8.6) in Huginn WebhookAgent copies Cookie and Authorization headers into stored event payloads.",
+      "cves": [
+        "CVE-2026-159645"
+      ],
+      "affected": "Huginn versions prior to 2026.12.25.",
+      "fixes": [
+        {
+          "component": "Huginn",
+          "version": "2026.12.25",
+          "platform": "Ruby / Self-hosted",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159645"
+          ],
+          "source_ids": [
+            "huginn-ghsa-4p82"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159645 (GHSA-4p82-qhhj-6f7p) in Huginn before v2026.12.25 causes WebhookAgent#receive_web_request to copy Cookie and Authorization HTTP headers into event payloads, risking session hijacking and credential exposure.",
+      "action": "Upgrade Huginn to v2026.12.25 or later and purge old WebhookAgent event payloads that may contain captured Cookie or Authorization headers.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159645",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159645"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159645",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159645",
+          "label": "CVE-2026-159645 (CVE record, Dec 25, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "huginn-ghsa-4p82",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/huginn/huginn/security/advisories/GHSA-4p82-qhhj-6f7p",
+          "label": "Huginn GitHub Security Advisory GHSA-4p82-qhhj-6f7p",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libp2p-kad-dht-rpc-dos-159630",
+      "product": "@libp2p/kad-dht (js-libp2p)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated remote memory-exhaustion DoS (CVE-2026-159630, CVSS 8.7) against js-libp2p DHT nodes via unbounded protobuf fields.",
+      "cves": [
+        "CVE-2026-159630"
+      ],
+      "affected": "@libp2p/kad-dht versions prior to 16.4.16.",
+      "fixes": [
+        {
+          "component": "@libp2p/kad-dht",
+          "version": "16.4.16",
+          "platform": "Node.js",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159630"
+          ],
+          "source_ids": [
+            "libp2p-release-16-4-16"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159630 is an unbounded resource allocation vulnerability in @libp2p/kad-dht before 16.4.16 that lets unauthenticated remote peers exhaust node memory by sending DHT RPC messages with unbounded repeated protobuf fields.",
+      "action": "Upgrade @libp2p/kad-dht to version 16.4.16 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159630",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159630"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159630",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159630",
+          "label": "CVE-2026-159630 (CVE record, Dec 25, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "libp2p-release-16-4-16",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/libp2p/js-libp2p/releases/tag/kad-dht-v16.4.16",
+          "label": "js-libp2p kad-dht v16.4.16 release",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outline-search-quadratic-dos-158807",
+      "product": "Outline",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated remote DoS (CVE-2026-158807, CVSS 8.7) in Outline's documents.search endpoint via quadratic URL removal before query truncation.",
+      "cves": [
+        "CVE-2026-158807"
+      ],
+      "affected": "Outline versions prior to 1.14.0.",
+      "fixes": [
+        {
+          "component": "Outline",
+          "version": "1.14.0",
+          "platform": "Self-hosted",
+          "branch": null,
+          "cves": [
+            "CVE-2026-158807"
+          ],
+          "source_ids": [
+            "outline-ghsa-c38r"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158807 (GHSA-c38r-4mp7-vj9v) is an algorithmic complexity denial-of-service flaw in Outline before 1.14.0 where the Postgres search provider removes URLs using repeated String.replace calls before truncating queries, allowing unauthenticated attackers with a public share link to stall the server.",
+      "action": "Upgrade Outline to version 1.14.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158807",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-158807"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-158807",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158807",
+          "label": "CVE-2026-158807 (CVE record, Dec 23, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "outline-ghsa-c38r",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/outline/outline/security/advisories/GHSA-c38r-4mp7-vj9v",
+          "label": "Outline GitHub Security Advisory GHSA-c38r-4mp7-vj9v",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-mailserver-alias-login-18-0-1",
+      "product": "docker-mailserver",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Authentication/alias-matching flaw (GHSA-76rr-9x6c-23x6) affecting all docker-mailserver releases since v10.3.0 with default FILE provisioner and quotas enabled.",
+      "cves": [],
+      "affected": "docker-mailserver versions v10.3.0 through v18.0.0 with ACCOUNT_PROVISIONER=FILE and ENABLE_QUOTAS=1 (defaults).",
+      "fixes": [
+        {
+          "component": "docker-mailserver",
+          "version": "18.0.1",
+          "platform": "Docker / Linux",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "dms-release-18-0-1"
+          ]
+        }
+      ],
+      "summary": "docker-mailserver v18.0.1 patches GHSA-76rr-9x6c-23x6, an authentication flaw affecting all releases since v10.3.0 under default settings (ACCOUNT_PROVISIONER=FILE and ENABLE_QUOTAS=1) where an alias could match the password of a different account whose address contains the aliased address and appears earlier in postfix-accounts.cf (also allowing Sieve filter read/replace when ENABLE_MANAGESIEVE=1).",
+      "action": "Upgrade docker-mailserver to v18.0.1 or later and review postfix-accounts.cf and Sieve filters if ManageSieve is enabled.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dms-release-18-0-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/docker-mailserver/docker-mailserver/releases/tag/v18.0.1",
+          "label": "docker-mailserver v18.0.1 release notes (GHSA-76rr-9x6c-23x6)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docutils-latex-tex-injection-159622",
+      "product": "Python Docutils",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "TeX macro injection (CVE-2026-159622, CVSS 8.2) in Docutils LaTeX writer external reference URIs affects automated documentation build pipelines compiling untrusted reStructuredText to PDF/LaTeX.",
+      "cves": [
+        "CVE-2026-159622"
+      ],
+      "affected": "Python Docutils through version 0.23.2 when using the LaTeX writer on untrusted reStructuredText input.",
+      "fixes": [
+        {
+          "component": "Docutils (latex2e writer)",
+          "version": "upstream commit 7736f5a7 (post-0.23.2)",
+          "platform": "Python",
+          "branch": null,
+          "cves": [
+            "CVE-2026-159622"
+          ],
+          "source_ids": [
+            "docutils-commit-7736f5a7"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159622 is a TeX injection vulnerability in Docutils through 0.23.2 where LaTeXTranslator.visit_reference() insufficiently escapes external link URIs, allowing attackers who control reStructuredText input to inject TeX macros during LaTeX/PDF compilation.",
+      "action": "Apply upstream Docutils fix commit 7736f5a7 (or upgrade once the next release ships) on build pipelines that render untrusted reStructuredText with the LaTeX writer.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159622",
+          "score": 8.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-159622"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-159622",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159622",
+          "label": "CVE-2026-159622 (CVE record, Dec 25, 2026)",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "docutils-commit-7736f5a7",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/docutils/docutils/commit/7736f5a7cdf287b85204d5ffe50b141e97bf7448",
+          "label": "Docutils upstream fix commit 7736f5a7",
+          "checked_at": "2026-12-25T06:22:17Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
     }
   ]
 }
