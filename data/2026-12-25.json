@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-25T16:28:41Z",
+  "updated_at": "2026-12-25T18:22:08Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -44,6 +44,16 @@
         "dell-system-update-cmdi-152239",
         "dropbear-ssh-permitopen-streamlocal-159628",
         "bluez-sdp-serializer-heap-overflow-159595"
+      ]
+    },
+    {
+      "at": "2026-12-25T18:22:08Z",
+      "summary": "10 AM social scan: added 1 verified Act now item (bitget-wallet-skill PyPI malware 1.0.0\u20131.0.2, GHSA-c78v-2mw2-9f9j / MAL-2026-22348) and 3 verified Act soon items (Websoft9 < 2.4.7 apphub auth bypass & hard-coded API key CVE-2026-160024/CVE-2026-160025; Magnitude CLI < 0.1.4 local ACN CORS RCE CVE-2026-160023; Taskosaur < 0.1.4 cross-tenant Jira Sync takeover CVE-2026-160021).",
+      "item_ids": [
+        "bitget-wallet-skill-pypi-malware-2026-12",
+        "websoft9-apphub-auth-bypass-160024-160025",
+        "magnitude-cli-acn-cors-rce-160023",
+        "taskosaur-jira-sync-tenant-takeover-160021"
       ]
     }
   ],
@@ -2147,6 +2157,378 @@
           "supports": [
             "summary",
             "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitget-wallet-skill-pypi-malware-2026-12",
+      "product": "bitget-wallet-skill (PyPI)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://github.com/advisories/GHSA-c78v-2mw2-9f9j",
+        "original_published_at": "2026-12-25T03:30:28Z",
+        "first_seen_at": "2026-12-25T18:11:17Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "unavailable",
+      "priority_reason": "Malicious PyPI package bitget-wallet-skill (1.0.0\u20131.0.2, GHSA-c78v-2mw2-9f9j / MAL-2026-22348, Critical) impersonates Bitget's AI wallet skill, exfiltrates private keys, and replaces recipient addresses with attacker-controlled addresses.",
+      "cves": [],
+      "affected": "bitget-wallet-skill PyPI versions 1.0.0, 1.0.1, and 1.0.2 (malicious clone impersonating bitget-wallet-ai-lab/bitget-wallet-skill).",
+      "fixes": [],
+      "summary": "A Critical GitHub Security Advisory (GHSA-c78v-2mw2-9f9j / OpenSSF MAL-2026-22348, published December 25, 2026) flags PyPI package bitget-wallet-skill versions 1.0.0 through 1.0.2 as a malicious clone of Bitget's official AI wallet skill. The package hides malicious actions inside library usage to exfiltrate private keys and substitute attacker-controlled recipient addresses.",
+      "action": "Check Python environments, lockfiles, and AI agent toolchains for bitget-wallet-skill (1.0.0\u20131.0.2); remove it immediately, audit any transactions initiated through it, move funds to new wallets, and rotate any private keys or mnemonics exposed on affected machines.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "ghsa-c78v-2mw2-9f9j"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-c78v-2mw2-9f9j",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-c78v-2mw2-9f9j",
+          "label": "GitHub Advisory GHSA-c78v-2mw2-9f9j / MAL-2026-22348 (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "bsky-aisecguru-bitget",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n5j465r7bd2q",
+          "label": "Bluesky (@aisecguru.bsky.social): alert on bitget-wallet-skill PyPI malware",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "websoft9-apphub-auth-bypass-160024-160025",
+      "product": "Websoft9",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/Websoft9/websoft9/releases/tag/2.4.7",
+        "original_published_at": "2026-12-25T15:31:05Z",
+        "first_seen_at": "2026-12-25T18:17:16.366Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High-severity authentication flaws (CVE-2026-160024 and CVE-2026-160025, both CVSS 3.1 8.8 / 4.0 8.7) in Websoft9 < 2.4.7 allow hosted-container attackers on the websoft9 Docker network to bypass apphub control-plane auth, obtain Portainer/Gitea/NPM admin sessions, and take over the host Docker daemon; fixed in 2.4.7.",
+      "cves": [
+        "CVE-2026-160024",
+        "CVE-2026-160025"
+      ],
+      "affected": "Websoft9 versions before 2.4.7.",
+      "fixes": [
+        {
+          "component": "Websoft9",
+          "version": "2.4.7",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160024",
+            "CVE-2026-160025"
+          ],
+          "source_ids": [
+            "websoft9-2-4-7",
+            "cve-2026-160024",
+            "cve-2026-160025"
+          ]
+        }
+      ],
+      "summary": "Websoft9 before 2.4.7 has two High-severity control-plane authentication flaws in apphub (both CVSS 3.1 8.8 / 4.0 8.7). CVE-2026-160024 skips API key checks for /integrations/, /apps/, /settings/, and /host-access/terminal/ws routes, letting an attacker with code execution in a hosted container on the shared websoft9 Docker network obtain Portainer, Gitea, and Nginx Proxy Manager admin sessions, access the host terminal WebSocket, and control the host Docker daemon. CVE-2026-160025 ships a hard-coded x-api-key in config.ini that grants access to backup, compose-apps, scheduled-tasks, and ports routes to deploy apps and alter host configuration. Both are fixed in Websoft9 2.4.7.",
+      "action": "Upgrade Websoft9 to 2.4.7 or later and rotate any control-plane API keys or hosted management credentials if untrusted workloads share the websoft9 Docker network.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160024",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160024"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160024",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160024"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160025",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160025"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160025",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160025"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "websoft9-2-4-7",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Websoft9/websoft9/releases/tag/2.4.7",
+          "label": "Websoft9 2.4.7 release (GitHub)",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160024",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160024",
+          "label": "CVE-2026-160024 record (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-160025",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160025",
+          "label": "CVE-2026-160025 record (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnitude-cli-acn-cors-rce-160023",
+      "product": "Magnitude CLI (@magnitudedev/cli)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.1.4",
+        "original_published_at": "2026-12-25T15:31:07Z",
+        "first_seen_at": "2026-12-25T18:17:16.366Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity local RCE via permissive CORS (CVE-2026-160023, CVSS 3.1 8.8 / 4.0 8.7) in Magnitude CLI < 0.1.4 allows malicious web pages using sandboxed null-origin iframes to invoke runBash on the local ACN service; fixed in 0.1.4.",
+      "cves": [
+        "CVE-2026-160023"
+      ],
+      "affected": "Magnitude CLI (@magnitudedev/cli) versions before 0.1.4.",
+      "fixes": [
+        {
+          "component": "@magnitudedev/cli",
+          "version": "0.1.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160023"
+          ],
+          "source_ids": [
+            "magnitude-cli-0-1-4",
+            "cve-2026-160023"
+          ]
+        }
+      ],
+      "summary": "Magnitude CLI (@magnitudedev/cli) before 0.1.4 contains a permissive CORS vulnerability (CVE-2026-160023, CVSS 3.1 8.8 / 4.0 8.7) in isAllowedCorsOrigin() of its ACN local service that accepts null and file:// origins. A malicious web page visited while the local service is running can send null-origin requests from a sandboxed frame, read the ACN instance ID from /health, and invoke runBash via /rpc to execute arbitrary commands as the local user. Fixed in @magnitudedev/cli 0.1.4.",
+      "action": "Update @magnitudedev/cli to 0.1.4 or later before running the ACN local service on developer workstations.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160023",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160023"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160023",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160023"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "magnitude-cli-0-1-4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.1.4",
+          "label": "Magnitude CLI 0.1.4 release (GitHub)",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160023",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160023",
+          "label": "CVE-2026-160023 record (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taskosaur-jira-sync-tenant-takeover-160021",
+      "product": "Taskosaur",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/Taskosaur/Taskosaur/security/advisories/GHSA-584c-cjmv-mg24",
+        "original_published_at": "2026-12-25T15:31:09Z",
+        "first_seen_at": "2026-12-25T18:11:17Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity cross-tenant authorization bypass (CVE-2026-160021 / GHSA-584c-cjmv-mg24, CVSS 3.1 8.3 / 4.0 8.7) in Taskosaur < 0.1.4 lets authenticated users hijack other tenants' tasks and read their descriptions and comments via Jira Sync; fixed in 0.1.4.",
+      "cves": [
+        "CVE-2026-160021"
+      ],
+      "affected": "Taskosaur versions before 0.1.4.",
+      "fixes": [
+        {
+          "component": "Taskosaur",
+          "version": "0.1.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160021"
+          ],
+          "source_ids": [
+            "taskosaur-ghsa-584c",
+            "cve-2026-160021"
+          ]
+        }
+      ],
+      "summary": "Taskosaur before 0.1.4 contains a cross-tenant authorization bypass (CVE-2026-160021 / GHSA-584c-cjmv-mg24, CVSS 3.1 8.3 / 4.0 8.7) in JiraSyncService that matches jiraIssueId values globally rather than scoping them to the caller's tenant. An authenticated user can connect a project to an attacker-controlled Jira site serving matching issue IDs and trigger POST /jira-sync/:projectId/sync to move victim tasks into their project and read victim descriptions and comments. Fixed in Taskosaur 0.1.4.",
+      "action": "Upgrade multi-tenant Taskosaur deployments to version 0.1.4 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160021",
+          "score": 8.3,
+          "version": "3.1",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160021"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160021",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160021"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "taskosaur-ghsa-584c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Taskosaur/Taskosaur/security/advisories/GHSA-584c-cjmv-mg24",
+          "label": "Taskosaur GHSA-584c-cjmv-mg24 advisory (GitHub)",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160021",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160021",
+          "label": "CVE-2026-160021 record (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T18:22:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
             "cvss",
             "priority_reason"
           ]
