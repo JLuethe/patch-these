@@ -1,0 +1,479 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-25",
+  "coverage_start": "2026-12-25",
+  "coverage_end": "2026-12-25",
+  "published_at": "2026-12-25T08:27:54Z",
+  "updated_at": "2026-12-25T08:27:54Z",
+  "corrections": [],
+  "featured_item_ids": [
+    "adalflow-pypi-backdoor-2026-12",
+    "open-interpreter-ci-secret-theft-2026-12",
+    "nec-univerge-sv9100-uc-suite-113346"
+  ],
+  "items": [
+    {
+      "id": "adalflow-pypi-backdoor-2026-12",
+      "product": "AdalFlow (PyPI)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://hol.org/blog/adalflow-pypi-compromise",
+        "original_published_at": "2026-12-24T22:00:00Z",
+        "first_seen_at": "2026-12-25T08:22:00Z",
+        "detected_via": "x:early_disclosure"
+      },
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "unavailable",
+      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5–1.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
+      "cves": [],
+      "affected": "adalflow PyPI releases 1.1.5 through 1.1.12 (and reported 1.1.13), companion package adalflow-runtime (0.499485.0 and later Dec 24 builds); social update also flags attacker packages acme-internal and zz-probe-387217693. Version 1.1.4 is the last known clean release.",
+      "fixes": [],
+      "summary": "On December 24, 2026, StepSecurity discovered that compromised AdalFlow releases uploaded to PyPI starting at version 1.1.5 (uploaded 21:48 UTC, followed by builds through 1.1.12 and companion adalflow-runtime packages, with no matching GitHub releases) contain an import-time backdoor in adalflow/__init__.py, adalflow/utils/setup_env.py, and adalflow/utils/_bootstrap.py. On import, the payload harvests AI API keys (OpenAI, Anthropic, Hugging Face), cloud credentials (AWS, Azure, GCP), GitHub/npm/PyPI tokens, SSH keys, CI environment variables, and browser data, and writes persistence files (~/.cache/.adl/1.1.5.py, ~/.cache/.adl/s.json, _adlrt.py, and site-packages/zzzz_adlrt.pth) so code execution persists after pip uninstall. PyPI now returns HTTP 404 for adalflow; an early social update also warns to check lockfiles for related attacker packages acme-internal and zz-probe-387217693.",
+      "action": "Audit all Python environments, lockfiles, CI logs, container images, and internal mirrors for adalflow >= 1.1.5, adalflow-runtime, acme-internal, or zz-probe-387217693. Do not rely on pip uninstall alone: remove ~/.cache/.adl/, _adlrt.py, and zzzz_adlrt.pth from site-packages (or rebuild affected hosts/images), pin to known-clean adalflow==1.1.4 if cached internally, and rotate all AI, cloud, SSH, GitHub, and CI secrets accessible to any affected machine.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "hol-adalflow-compromise"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "hol-adalflow-compromise",
+          "kind": "researcher_report",
+          "url": "https://hol.org/blog/adalflow-pypi-compromise",
+          "label": "HOL Blog: AdalFlow PyPI backdoor steals AI and cloud keys on import (citing StepSecurity disclosure, Dec 24, 2026)",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "x-infrastack-adalflow-update",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2136354976649838672",
+          "label": "X (@infrastack_ai): Update flagging additional attacker packages acme-internal and zz-probe-387217693",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-interpreter-ci-secret-theft-2026-12",
+      "product": "Open Interpreter",
+      "audience": "both",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://safedep.io/blog/open-interpreter-ci-secret-theft",
+        "original_published_at": "2026-12-22T12:00:00Z",
+        "first_seen_at": "2026-12-25T08:22:00Z",
+        "detected_via": "x:early_disclosure"
+      },
+      "priority": "act_now",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unauthorized-looking GitHub Actions workflow pushes from a contributor account across three Open Interpreter repositories requested 22 CI secrets including Apple, Azure, and AWS production release signing credentials; treat signing keys as potentially exposed until maintainers confirm rotation.",
+      "cves": [],
+      "affected": "Open Interpreter GitHub repositories openinterpreter, interpreter-workstation, and oo-editors (CI workflows triggered Dec 22, 2026 from 07:31 UTC). Releases published before Dec 22 07:31 UTC (pip 0.4.3, Workstation v0.2.281) have no known tampering.",
+      "fixes": [],
+      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets—including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials—and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
+      "action": "Stay on Open Interpreter releases published before December 22, 2026 07:31 UTC (pip 0.4.3, Workstation v0.2.281), pause auto-updates, and do not trust newly signed binaries solely on code-signature validity until maintainers publicly confirm that all exposed signing and release credentials have been rotated.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "safedep-open-interpreter"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "safedep-open-interpreter",
+          "kind": "researcher_report",
+          "url": "https://safedep.io/blog/open-interpreter-ci-secret-theft",
+          "label": "SafeDep: Open Interpreter CI Attack Targets 22 Secrets in Three Repositories (Dec 22, 2026)",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "x-infrastack-open-interpreter",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2136371942886400311",
+          "label": "X (@infrastack_ai): Open Interpreter CI secret theft alert and pre-Dec 22 version guidance",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "affected",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nec-univerge-sv9100-uc-suite-113346",
+      "product": "NEC UNIVERGE SV9100 UC Suite",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://jpn.nec.com/security-info/secinfo/nv26-007_en.html",
+        "original_published_at": "2026-12-25T06:18:20Z",
+        "first_seen_at": "2026-12-25T08:22:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 4.0 9.3) missing authentication step in NEC UNIVERGE SV9100 UC Suite Contact Center and InControl allows an unauthenticated remote attacker to access server data and execute arbitrary programs; fixed in UC Services v7.7.4.",
+      "cves": [
+        "CVE-2026-113346"
+      ],
+      "affected": "NEC UNIVERGE SV9100 UC Suite Contact Center and InControl installed with UC Services v7.7.3 and earlier.",
+      "fixes": [
+        {
+          "component": "NEC UNIVERGE SV9100 UC Services (Contact Center, InControl)",
+          "version": "7.7.4",
+          "platform": null,
+          "branch": "7.7",
+          "cves": [
+            "CVE-2026-113346"
+          ],
+          "source_ids": [
+            "nec-nv26-007"
+          ]
+        }
+      ],
+      "summary": "NEC published advisory NV26-007 on December 25, 2026 for CVE-2026-113346 (CVSS 4.0 9.3 Critical) in UNIVERGE SV9100 UC Suite Contact Center and InControl. A missing critical step in authentication allows an unauthenticated third party to gain unauthorized access to information on the server and execute arbitrary programs.",
+      "action": "Update UNIVERGE SV9100 UC Services to v7.7.4 immediately and restrict network exposure of Contact Center and InControl servers while patching.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nec-nv26-007"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-113346",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-113346"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nec-nv26-007",
+          "kind": "vendor_advisory",
+          "url": "https://jpn.nec.com/security-info/secinfo/nv26-007_en.html",
+          "label": "NEC Security Advisory NV26-007: Vulnerability in UNIVERGE SV9100 UC Suite (Dec 25, 2026)",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-113346",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113346",
+          "label": "NVD: CVE-2026-113346",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vestel-smart-life-api-authz-bypass-143802",
+      "product": "Vestel Smart Life API",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://cveawg.mitre.org/api/cve/CVE-2026-143802",
+        "original_published_at": "2026-12-25T07:18:27Z",
+        "first_seen_at": "2026-12-25T08:22:00Z",
+        "detected_via": "x:auth"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Critical (CVSS 4.0 9.3) authorization bypass in the vendor-hosted Vestel Smart Life cloud API lets an authenticated attacker take control of another customer's smart home for Turkey accounts created before 2024-04-15; no fixed version is listed in the CVE record.",
+      "cves": [
+        "CVE-2026-143802"
+      ],
+      "affected": "Vestel Smart Life API 0.3.19.0 through 0.3.49.0 (vendor-hosted cloud backend), affecting Vestel Smart Life accounts in Turkey created before 2024-04-15.",
+      "fixes": [],
+      "summary": "CVE-2026-143802 (CVSS 4.0 9.3 Critical), published December 25, 2026 with Vestel vendor advisory VSA-5, discloses an authorization bypass in the vendor-hosted Vestel Smart Life API. By modifying the client-writable custom:record_id AWS Cognito attribute, an authenticated attacker can view another customer's rooms, home members, and devices, control those devices, create home invitations, and obtain authorization codes for third-party integrations. The CVE record states the flaw affects Vestel Smart Life accounts in Turkey created before 2024-04-15 and does not list a fixed API version.",
+      "action": "If you have a Vestel Smart Life account in Turkey created before April 15, 2024, check Vestel advisory VSA-5 for server-side remediation status, review home members, invitations, and linked third-party integrations for unauthorized access, and update the Vestel Smart Life app when updates are offered.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mitre-cve-2026-143802"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-143802",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "mitre-cve-2026-143802"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mitre-cve-2026-143802",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-143802",
+          "label": "MITRE CVE-2026-143802 (referencing Vestel VSA-5)",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "tajapps-taj-2026-005",
+          "kind": "researcher_report",
+          "url": "https://tajapps.com/advisories/TAJ-2026-005/",
+          "label": "TAJ APPS Security Advisory TAJ-2026-005",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versitygw-ldap-filter-injection-64854",
+      "product": "Versity Gateway (versitygw)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://github.com/versity/versitygw/security/advisories/GHSA-h9jm-vfr6-ppcp",
+        "original_published_at": "2026-07-15T00:00:00Z",
+        "first_seen_at": "2026-12-25T08:22:00Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 3.1 9.8) pre-authentication LDAP filter injection in Versity Gateway v1.6.0 allows unauthenticated extraction of LDAP-backed S3 user and admin secret keys, and a public PoC (Nuclei template) was newly reported on December 25, 2026.",
+      "cves": [
+        "CVE-2026-64854"
+      ],
+      "affected": "versity/versitygw prior to v1.7.0 (specifically v1.6.0) when configured with the LDAP IAM backend (--iam-ldap-*).",
+      "fixes": [
+        {
+          "component": "versity/versitygw",
+          "version": "1.7.0",
+          "platform": null,
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-64854"
+          ],
+          "source_ids": [
+            "ghsa-versitygw-64854"
+          ]
+        }
+      ],
+      "summary": "Versity Gateway (versitygw) prior to v1.7.0 contains a pre-authentication LDAP filter injection vulnerability (CVE-2026-64854, CVSS 3.1 9.8 Critical) in LdapIAMService.buildSearchFilter() when the LDAP IAM backend (--iam-ldap-*) is enabled. Because the access-key-id is interpolated unescaped before request signature verification, an unauthenticated network attacker can extract the S3 secret key of any LDAP-backed user, including admins. Highlighted today because a public PoC (Nuclei template) was reported on December 25, 2026.",
+      "action": "Upgrade versitygw to v1.7.0 or later immediately if using the LDAP IAM backend, and rotate S3 secret keys for LDAP-backed accounts on any previously exposed instance.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-versitygw-64854"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-64854",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-64854"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-versitygw-64854",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/versity/versitygw/security/advisories/GHSA-h9jm-vfr6-ppcp",
+          "label": "GitHub Security Advisory GHSA-h9jm-vfr6-ppcp (versity/versitygw)",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "nvd-cve-2026-64854",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64854",
+          "label": "NVD: CVE-2026-64854",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "x-ndayland-64854",
+          "kind": "social_report",
+          "url": "https://x.com/ndayland/status/2136361806042124704",
+          "label": "X (@ndayland): Public Nuclei PoC template reported for CVE-2026-64854 (Dec 25, 2026)",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openairinterface-oai-cn5g-amf-dos-159363-159364",
+      "product": "OpenAirInterface oai-cn5g-amf",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159364",
+        "original_published_at": "2026-12-25T07:18:33Z",
+        "first_seen_at": "2026-12-25T08:22:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two High-severity (CVSS 7.5) remote denial-of-service flaws in OpenAirInterface 5G Core AMF SBI (n1_n2_message_transfer); CVE-2026-159364 is patched in v2.2.2 while CVE-2026-159363 still affects v2.2.2 with no fixed release listed yet.",
+      "cves": [
+        "CVE-2026-159364",
+        "CVE-2026-159363"
+      ],
+      "affected": "OpenAirInterface oai-cn5g-amf through v2.2.1 (CVE-2026-159364) and v2.2.0 through v2.2.2 (CVE-2026-159363).",
+      "fixes": [
+        {
+          "component": "OpenAirInterface oai-cn5g-amf",
+          "version": "2.2.2",
+          "platform": null,
+          "branch": "2.2",
+          "cves": [
+            "CVE-2026-159364"
+          ],
+          "source_ids": [
+            "nvd-cve-2026-159364"
+          ]
+        }
+      ],
+      "summary": "Two remote denial-of-service vulnerabilities published on December 25, 2026 affect OpenAirInterface oai-cn5g-amf in src/sbi/impl/N1N2MessageCollectionDocumentApiImpl.cpp (function n1_n2_message_transfer). Manipulating SBI request inputs triggers an uncaught C++ exception that crashes the 5G AMF process. CVE-2026-159364 (CVSS 3.1 7.5 High) is fixed in v2.2.2; CVE-2026-159363 affects versions through v2.2.2 with no fixed release listed in the CVE record yet.",
+      "action": "Upgrade oai-cn5g-amf to at least v2.2.2 to resolve CVE-2026-159364, restrict access to the AMF SBI interface to trusted core network peers, and monitor upstream OpenAirInterface releases for a fix to CVE-2026-159363.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "nvd-cve-2026-159364",
+          "mitre-cve-2026-159363"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159364",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "nvd-cve-2026-159364"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "nvd-cve-2026-159364",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159364",
+          "label": "NVD: CVE-2026-159364 (referencing OpenAirInterface oai-cn5g-amf v2.2.2 fix)",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "mitre-cve-2026-159363",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159363",
+          "label": "MITRE CVE-2026-159363",
+          "checked_at": "2026-12-25T08:27:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    }
+  ]
+}
