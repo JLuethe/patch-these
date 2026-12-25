@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-25T18:22:08Z",
+  "updated_at": "2026-12-25T20:26:57Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -48,12 +48,22 @@
     },
     {
       "at": "2026-12-25T18:22:08Z",
-      "summary": "10 AM social scan: added 1 verified Act now item (bitget-wallet-skill PyPI malware 1.0.0\u20131.0.2, GHSA-c78v-2mw2-9f9j / MAL-2026-22348) and 3 verified Act soon items (Websoft9 < 2.4.7 apphub auth bypass & hard-coded API key CVE-2026-160024/CVE-2026-160025; Magnitude CLI < 0.1.4 local ACN CORS RCE CVE-2026-160023; Taskosaur < 0.1.4 cross-tenant Jira Sync takeover CVE-2026-160021).",
+      "summary": "10 AM social scan: added 1 verified Act now item (bitget-wallet-skill PyPI malware 1.0.0–1.0.2, GHSA-c78v-2mw2-9f9j / MAL-2026-22348) and 3 verified Act soon items (Websoft9 < 2.4.7 apphub auth bypass & hard-coded API key CVE-2026-160024/CVE-2026-160025; Magnitude CLI < 0.1.4 local ACN CORS RCE CVE-2026-160023; Taskosaur < 0.1.4 cross-tenant Jira Sync takeover CVE-2026-160021).",
       "item_ids": [
         "bitget-wallet-skill-pypi-malware-2026-12",
         "websoft9-apphub-auth-bypass-160024-160025",
         "magnitude-cli-acn-cors-rce-160023",
         "taskosaur-jira-sync-tenant-takeover-160021"
+      ]
+    },
+    {
+      "at": "2026-12-25T20:26:57Z",
+      "summary": "12 PM PT social scan: added 4 verified Act soon items — ngx_mruby (15 GHSAs up to CVSS 9.3 request smuggling and 9.1 auth bypass, fixed in 2.8.3 / 3.0.0-rc.5), HexaCluster pg_dbms_job PostgreSQL superuser privilege escalation (CVE-2026-160039, fixed in 2.2), WordPress Noptin CSRF (CVE-2026-152531, fixed in 4.5.2), and WordPress Abandoned Cart Lite for WooCommerce CSRF (CVE-2026-152469, fixed in 7.0.1).",
+      "item_ids": [
+        "ngx-mruby-smuggling-auth-bypass-dec2026",
+        "pg-dbms-job-role-reset-privesc-160039",
+        "wordpress-noptin-csrf-152531",
+        "wordpress-abandoned-cart-lite-csrf-152469"
       ]
     }
   ],
@@ -79,7 +89,7 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unavailable",
-      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5\u20131.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
+      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5–1.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
       "cves": [],
       "affected": "adalflow PyPI releases 1.1.5 through 1.1.12 (and reported 1.1.13), companion package adalflow-runtime (0.499485.0 and later Dec 24 builds); social update also flags attacker packages acme-internal and zz-probe-387217693. Version 1.1.4 is the last known clean release.",
       "fixes": [],
@@ -143,7 +153,7 @@
       "cves": [],
       "affected": "Open Interpreter GitHub repositories openinterpreter, interpreter-workstation, and oo-editors (CI workflows triggered Dec 22, 2026 from 07:31 UTC). Releases published before Dec 22 07:31 UTC (pip 0.4.3, Workstation v0.2.281) have no known tampering.",
       "fixes": [],
-      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets\u2014including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials\u2014and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
+      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets—including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials—and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
       "action": "Stay on Open Interpreter releases published before December 22, 2026 07:31 UTC (pip 0.4.3, Workstation v0.2.281), pause auto-updates, and do not trust newly signed binaries solely on code-signature validity until maintainers publicly confirm that all exposed signing and release credentials have been rotated.",
       "exploitation": {
         "status": "confirmed",
@@ -542,7 +552,7 @@
       "priority": "act_now",
       "action_type": "investigate",
       "fix_status": "unknown",
-      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0\u20137.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
+      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0–7.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
       "cves": [],
       "affected": "Researcher reports FortiOS 8.0 (<= 8.0.0), 7.6 (7.6.0 through 7.6.8), 7.4 (all versions), and 7.2 (all versions) where CAPWAP (UDP 5246) / fabric access is exposed.",
       "fixes": [],
@@ -783,7 +793,7 @@
     },
     {
       "id": "jpki-android-browser-integration-157056",
-      "product": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android",
+      "product": "JPKI利用者ソフト (JPKIMobile) for Android",
       "audience": "end_users",
       "kind": "vulnerability",
       "verification": "verified",
@@ -801,10 +811,10 @@
       "cves": [
         "CVE-2026-157056"
       ],
-      "affected": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android versions 2.4.0 and earlier.",
+      "affected": "JPKI利用者ソフト (JPKIMobile) for Android versions 2.4.0 and earlier.",
       "fixes": [
         {
-          "component": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android",
+          "component": "JPKI利用者ソフト (JPKIMobile) for Android",
           "version": "2.5",
           "platform": "Android",
           "branch": null,
@@ -816,8 +826,8 @@
           ]
         }
       ],
-      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
-      "action": "Update JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
+      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI利用者ソフト for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
+      "action": "Update JPKI利用者ソフト (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -842,7 +852,7 @@
           "id": "jvn-42431444",
           "kind": "vendor_advisory",
           "url": "https://jvn.jp/en/jp/JVN42431444/",
-          "label": "JVN#42431444: JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
+          "label": "JVN#42431444: JPKI利用者ソフト for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
           "checked_at": "2026-12-25T10:21:40Z",
           "supports": [
             "summary",
@@ -888,7 +898,7 @@
       "cves": [
         "CVE-2026-34182"
       ],
-      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0\u20133.6.2 (< 3.6.3), and 3.5.0\u20133.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
+      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0–3.6.2 (< 3.6.3), and 3.5.0–3.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
       "fixes": [
         {
           "component": "OpenSSL",
@@ -1013,7 +1023,7 @@
           ]
         }
       ],
-      "summary": "CVE-2026-154967 (CVSS 4.0 9.3) is an unauthenticated remote code execution flaw in YOOtheme Pro's GraphQL directive validation affecting 4.5.0\u20134.5.36 and 5.0.0\u20135.0.59, allowing an unauthenticated visitor to execute arbitrary PHP functions. Joomla security operator mySites.guru confirmed active in-the-wild exploitation starting December 24 and reported on December 25 that thousands of YOOtheme Pro Joomla sites have been compromised with web shells across four attack waves. Updating the template alone does not remove web shells already planted on compromised sites.",
+      "summary": "CVE-2026-154967 (CVSS 4.0 9.3) is an unauthenticated remote code execution flaw in YOOtheme Pro's GraphQL directive validation affecting 4.5.0–4.5.36 and 5.0.0–5.0.59, allowing an unauthenticated visitor to execute arbitrary PHP functions. Joomla security operator mySites.guru confirmed active in-the-wild exploitation starting December 24 and reported on December 25 that thousands of YOOtheme Pro Joomla sites have been compromised with web shells across four attack waves. Updating the template alone does not remove web shells already planted on compromised sites.",
       "action": "Update YOOtheme Pro immediately to 5.0.60 or 4.5.37 (or newer), then audit your Joomla and WordPress filesystems, web server logs, and admin users for web shells and persistence before assuming the site is clean.",
       "exploitation": {
         "status": "confirmed",
@@ -2111,7 +2121,7 @@
       "priority": "monitor",
       "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Medium-severity heap-based buffer overflow (CVE-2026-159595, CVSS 3.1 5.8) in BlueZ sdp_gen_record_pdu() SDP record serializer affecting Linux/RHEL 6\u201310; no distro patch published yet.",
+      "priority_reason": "Medium-severity heap-based buffer overflow (CVE-2026-159595, CVSS 3.1 5.8) in BlueZ sdp_gen_record_pdu() SDP record serializer affecting Linux/RHEL 6–10; no distro patch published yet.",
       "cves": [
         "CVE-2026-159595"
       ],
@@ -2179,12 +2189,12 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unavailable",
-      "priority_reason": "Malicious PyPI package bitget-wallet-skill (1.0.0\u20131.0.2, GHSA-c78v-2mw2-9f9j / MAL-2026-22348, Critical) impersonates Bitget's AI wallet skill, exfiltrates private keys, and replaces recipient addresses with attacker-controlled addresses.",
+      "priority_reason": "Malicious PyPI package bitget-wallet-skill (1.0.0–1.0.2, GHSA-c78v-2mw2-9f9j / MAL-2026-22348, Critical) impersonates Bitget's AI wallet skill, exfiltrates private keys, and replaces recipient addresses with attacker-controlled addresses.",
       "cves": [],
       "affected": "bitget-wallet-skill PyPI versions 1.0.0, 1.0.1, and 1.0.2 (malicious clone impersonating bitget-wallet-ai-lab/bitget-wallet-skill).",
       "fixes": [],
       "summary": "A Critical GitHub Security Advisory (GHSA-c78v-2mw2-9f9j / OpenSSF MAL-2026-22348, published December 25, 2026) flags PyPI package bitget-wallet-skill versions 1.0.0 through 1.0.2 as a malicious clone of Bitget's official AI wallet skill. The package hides malicious actions inside library usage to exfiltrate private keys and substitute attacker-controlled recipient addresses.",
-      "action": "Check Python environments, lockfiles, and AI agent toolchains for bitget-wallet-skill (1.0.0\u20131.0.2); remove it immediately, audit any transactions initiated through it, move funds to new wallets, and rotate any private keys or mnemonics exposed on affected machines.",
+      "action": "Check Python environments, lockfiles, and AI agent toolchains for bitget-wallet-skill (1.0.0–1.0.2); remove it immediately, audit any transactions initiated through it, move funds to new wallets, and rotate any private keys or mnemonics exposed on affected machines.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
@@ -2531,6 +2541,378 @@
             "fixes",
             "cvss",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngx-mruby-smuggling-auth-bypass-dec2026",
+      "product": "ngx_mruby (nginx-module-mruby)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/matsumotory/ngx_mruby/security/advisories/GHSA-pr7g-48vh-3fh7",
+        "original_published_at": "2026-12-25T17:14:06Z",
+        "first_seen_at": "2026-12-25T20:17:04Z",
+        "detected_via": "bluesky:auth"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "15 GitHub Security Advisories published Dec 25 (no CVEs assigned yet), including three Critical flaws (CVSS 9.3 request smuggling in GHSA-pr7g-48vh-3fh7 and GHSA-4vc2-2x3j-qpmh, CVSS 9.1 access-check bypass in GHSA-93cq-w46c-rfq9) and 11 High flaws in ngx_mruby 1.x–2.8.2 and 3.0.0-alpha.1–3.0.0-rc.4; fixed in 2.8.3 and 3.0.0-rc.5.",
+      "cves": [],
+      "affected": "ngx_mruby 1.0.0 through 2.8.2 and 3.0.0-alpha.1 through 3.0.0-rc.4.",
+      "fixes": [
+        {
+          "component": "ngx_mruby",
+          "version": "2.8.3",
+          "platform": null,
+          "branch": "2.x",
+          "cves": [],
+          "source_ids": [
+            "ngx-mruby-v2-8-3",
+            "ngx-mruby-ghsa-pr7g",
+            "ngx-mruby-ghsa-4vc2",
+            "ngx-mruby-ghsa-93cq"
+          ]
+        },
+        {
+          "component": "ngx_mruby",
+          "version": "3.0.0-rc.5",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [],
+          "source_ids": [
+            "ngx-mruby-v3-0-0-rc5",
+            "ngx-mruby-ghsa-pr7g",
+            "ngx-mruby-ghsa-93cq"
+          ]
+        }
+      ],
+      "summary": "ngx_mruby published 15 GitHub Security Advisories on Dec 25 (none with CVEs yet), headed by three Critical flaws: Content-Length/Transfer-Encoding request smuggling after subrequests or script header changes (GHSA-pr7g-48vh-3fh7, CVSS 9.3), a 2.x async-wait bug that lets nginx parse a request body as the next request or crash the worker (GHSA-4vc2-2x3j-qpmh, CVSS 9.3), and input-parsing mismatches in uri_args, request bodies, client addresses, Rack env, and String#to_f that bypass handler access checks (GHSA-93cq-w46c-rfq9, CVSS 9.1). Eleven High-severity advisories (up to CVSS 8.7) cover cross-client response mix-ups in output filters, HTTP header/request injection, out-of-location file or worker-memory exposure, upstream header leaks, and Nginx::MCP check bypasses in 3.0.0-rc.4. Fixed in ngx_mruby 2.8.3 (for 1.x/2.x) and 3.0.0-rc.5 (for 3.x).",
+      "action": "Upgrade ngx_mruby / nginx-module-mruby deployments to 2.8.3 (2.x branch) or 3.0.0-rc.5 (3.x branch) and reload nginx.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ngx-mruby-ghsa-pr7g",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/matsumotory/ngx_mruby/security/advisories/GHSA-pr7g-48vh-3fh7",
+          "label": "ngx_mruby GHSA-pr7g-48vh-3fh7: Content-Length/Transfer-Encoding request smuggling (CVSS 9.3)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ngx-mruby-ghsa-4vc2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/matsumotory/ngx_mruby/security/advisories/GHSA-4vc2-2x3j-qpmh",
+          "label": "ngx_mruby GHSA-4vc2-2x3j-qpmh: 2.x request body smuggling / worker crash (CVSS 9.3)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ngx-mruby-ghsa-93cq",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/matsumotory/ngx_mruby/security/advisories/GHSA-93cq-w46c-rfq9",
+          "label": "ngx_mruby GHSA-93cq-w46c-rfq9: handler access-check bypass (CVSS 9.1)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ngx-mruby-v2-8-3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/matsumotory/ngx_mruby/releases/tag/v2.8.3",
+          "label": "ngx_mruby v2.8.3 release (GitHub)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "ngx-mruby-v3-0-0-rc5",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/matsumotory/ngx_mruby/releases/tag/v3.0.0-rc.5",
+          "label": "ngx_mruby v3.0.0-rc.5 release (GitHub)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pg-dbms-job-role-reset-privesc-160039",
+      "product": "HexaCluster pg_dbms_job (PostgreSQL extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/HexaCluster/pg_dbms_job/releases/tag/v2.2",
+        "original_published_at": "2026-12-23T13:59:31Z",
+        "first_seen_at": "2026-12-25T20:17:04Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity privilege escalation (CVE-2026-160039, CVSS 3.1 8.8) in PostgreSQL extension pg_dbms_job 2.x before 2.2 lets a scheduled job run SQL as superuser via RESET ROLE / SET ROLE; fixed in v2.2 (requires PostgreSQL restart).",
+      "cves": [
+        "CVE-2026-160039"
+      ],
+      "affected": "HexaCluster pg_dbms_job extension 2.x before 2.2 for PostgreSQL.",
+      "fixes": [
+        {
+          "component": "pg_dbms_job",
+          "version": "2.2",
+          "platform": null,
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-160039"
+          ],
+          "source_ids": [
+            "pg-dbms-job-v2-2",
+            "cve-2026-160039"
+          ]
+        }
+      ],
+      "summary": "HexaCluster pg_dbms_job 2.x before 2.2 for PostgreSQL executes scheduled jobs in a way that allows job code to revert or alter its execution identity (for example via RESET ROLE, SET ROLE, or SET SESSION AUTHORIZATION), leading to SQL execution as a PostgreSQL superuser (CVE-2026-160039, CVSS 3.1 8.8). Release v2.2 blocks role changes inside jobs, evaluates job intervals as the job owner rather than the scheduler user, and hardens internal scheduler queries against job settings and triggers.",
+      "action": "Upgrade pg_dbms_job to version 2.2, update the installed extension library, and restart PostgreSQL.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160039",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160039"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pg-dbms-job-v2-2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/HexaCluster/pg_dbms_job/releases/tag/v2.2",
+          "label": "HexaCluster pg_dbms_job v2.2 security release (GitHub)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160039",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160039",
+          "label": "CVE-2026-160039 record (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-noptin-csrf-152531",
+      "product": "WordPress Noptin plugin (newsletter-optin-box)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://patchstack.com/database/wordpress/plugin/newsletter-optin-box/vulnerability/wordpress-noptin-plugin-4-5-2-cross-site-request-forgery-csrf-vulnerability?_s_id=cve",
+        "original_published_at": "2026-12-25T14:00:41Z",
+        "first_seen_at": "2026-12-25T20:17:04Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity CSRF vulnerability (CVE-2026-152531, CVSS 3.1 8.8) in WordPress Noptin plugin versions before 4.5.2; fixed in 4.5.2.",
+      "cves": [
+        "CVE-2026-152531"
+      ],
+      "affected": "WordPress Noptin plugin (newsletter-optin-box) versions before 4.5.2.",
+      "fixes": [
+        {
+          "component": "Noptin WordPress plugin",
+          "version": "4.5.2",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-152531"
+          ],
+          "source_ids": [
+            "cve-2026-152531"
+          ]
+        }
+      ],
+      "summary": "The Noptin WordPress plugin (newsletter-optin-box) before 4.5.2 contains a Cross-Site Request Forgery (CSRF) vulnerability (CVE-2026-152531, CVSS 3.1 8.8) that could allow an unauthenticated attacker to trick an authenticated site administrator into performing unintended high-impact actions. Fixed in version 4.5.2.",
+      "action": "Update the Noptin WordPress plugin (newsletter-optin-box) to version 4.5.2 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152531",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Patchstack CNA",
+          "source_ids": [
+            "cve-2026-152531"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "patchstack-noptin-152531",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/newsletter-optin-box/vulnerability/wordpress-noptin-plugin-4-5-2-cross-site-request-forgery-csrf-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory: WordPress Noptin < 4.5.2 CSRF (CVE-2026-152531)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-152531",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152531",
+          "label": "CVE-2026-152531 record (Patchstack CNA, published Dec 25, 2026)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-abandoned-cart-lite-csrf-152469",
+      "product": "WordPress Abandoned Cart Lite for WooCommerce (woocommerce-abandoned-cart)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://patchstack.com/database/wordpress/plugin/woocommerce-abandoned-cart/vulnerability/wordpress-abandoned-cart-lite-for-woocommerce-plugin-7-0-1-cross-site-request-forgery-csrf-vulnerability?_s_id=cve",
+        "original_published_at": "2026-12-25T14:00:41Z",
+        "first_seen_at": "2026-12-25T20:17:04Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity CSRF vulnerability (CVE-2026-152469, CVSS 3.1 8.8) in WordPress Abandoned Cart Lite for WooCommerce versions before 7.0.1; fixed in 7.0.1.",
+      "cves": [
+        "CVE-2026-152469"
+      ],
+      "affected": "WordPress Abandoned Cart Lite for WooCommerce (woocommerce-abandoned-cart) versions before 7.0.1.",
+      "fixes": [
+        {
+          "component": "Abandoned Cart Lite for WooCommerce",
+          "version": "7.0.1",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-152469"
+          ],
+          "source_ids": [
+            "cve-2026-152469"
+          ]
+        }
+      ],
+      "summary": "Abandoned Cart Lite for WooCommerce (woocommerce-abandoned-cart) before 7.0.1 contains a Cross-Site Request Forgery (CSRF) vulnerability (CVE-2026-152469, CVSS 3.1 8.8) that could allow an unauthenticated attacker to trick an authenticated site administrator into performing unintended high-impact actions. Fixed in version 7.0.1.",
+      "action": "Update Abandoned Cart Lite for WooCommerce (woocommerce-abandoned-cart) to version 7.0.1 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152469",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Patchstack CNA",
+          "source_ids": [
+            "cve-2026-152469"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "patchstack-abandoned-cart-152469",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/woocommerce-abandoned-cart/vulnerability/wordpress-abandoned-cart-lite-for-woocommerce-plugin-7-0-1-cross-site-request-forgery-csrf-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory: WordPress Abandoned Cart Lite < 7.0.1 CSRF (CVE-2026-152469)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-152469",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152469",
+          "label": "CVE-2026-152469 record (Patchstack CNA, published Dec 25, 2026)",
+          "checked_at": "2026-12-25T20:26:57Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason",
+            "action"
           ]
         }
       ]

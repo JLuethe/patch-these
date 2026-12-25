@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-25.md) · [Structured data](data/2026-12-25.json)
 
-Coverage: 25 December 2026. Updated: 25 Dec 2026 · 10:22 AM PST.
+Coverage: 25 December 2026. Updated: 25 Dec 2026 · 12:26 PM PST.
 
 ### Early signals: not yet verified
 
@@ -50,6 +50,10 @@ Coverage: 25 December 2026. Updated: 25 Dec 2026 · 10:22 AM PST.
 - **[Websoft9](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-websoft9-apphub-auth-bypass-160024-160025) — Act soon / Update:** Upgrade Websoft9 to 2.4.7 or later and rotate any control-plane API keys or hosted management credentials if untrusted workloads share the websoft9 Docker network.
 - **[Magnitude CLI (@magnitudedev/cli)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-magnitude-cli-acn-cors-rce-160023) — Act soon / Update:** Update @magnitudedev/cli to 0.1.4 or later before running the ACN local service on developer workstations.
 - **[Taskosaur](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-taskosaur-jira-sync-tenant-takeover-160021) — Act soon / Update:** Upgrade multi-tenant Taskosaur deployments to version 0.1.4 or later.
+- **[ngx\_mruby (nginx-module-mruby)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-ngx-mruby-smuggling-auth-bypass-dec2026) — Act soon / Update:** Upgrade ngx\_mruby / nginx-module-mruby deployments to 2.8.3 (2.x branch) or 3.0.0-rc.5 (3.x branch) and reload nginx.
+- **[HexaCluster pg\_dbms\_job (PostgreSQL extension)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-pg-dbms-job-role-reset-privesc-160039) — Act soon / Update:** Upgrade pg\_dbms\_job to version 2.2, update the installed extension library, and restart PostgreSQL.
+- **[WordPress Noptin plugin (newsletter-optin-box)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-wordpress-noptin-csrf-152531) — Act soon / Update:** Update the Noptin WordPress plugin (newsletter-optin-box) to version 4.5.2 or later.
+- **[WordPress Abandoned Cart Lite for WooCommerce (woocommerce-abandoned-cart)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-wordpress-abandoned-cart-lite-csrf-152469) — Act soon / Update:** Update Abandoned Cart Lite for WooCommerce (woocommerce-abandoned-cart) to version 7.0.1 or later.
 - **[Dropbear SSH](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-dropbear-ssh-permitopen-streamlocal-159628) — Monitor / Update:** Update Dropbear SSH to 2026.95 during regular maintenance, prioritizing systems or embedded devices that rely on authorized\_keys permitopen restrictions.
 - **[BlueZ](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-bluez-sdp-serializer-heap-overflow-159595) — Monitor / Mitigate:** Monitor your Linux distribution's BlueZ security updates and apply the patched package once released; disable Bluetooth on servers that do not require it.
 
