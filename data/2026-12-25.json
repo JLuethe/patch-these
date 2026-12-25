@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-25T12:30:26Z",
+  "updated_at": "2026-12-25T14:24:58Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -24,6 +24,15 @@
         "yootheme-pro-unauth-rce-154967",
         "tastyigniter-core-ext-theme-dec2026",
         "sqlite-fts5-heap-overflow-154740"
+      ]
+    },
+    {
+      "at": "2026-12-25T14:24:58Z",
+      "summary": "6 AM PT morning full run: added 2 verified Act soon items (NocoBase @nocobase/plugin-file-manager CVE-2026-159697, JetBrains Hub CVE-2026-159714) and 1 Act soon early signal (EasyCalcCheck Plus Joomla silent security release 5.2.6.2 / 6.2.1.1, no CVE).",
+      "item_ids": [
+        "nocobase-file-manager-authz-rce-159697",
+        "jetbrains-hub-gws-group-privesc-159714",
+        "easycalccheck-plus-joomla-silent-security-release-dec2026"
       ]
     }
   ],
@@ -49,7 +58,7 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unavailable",
-      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5\u20131.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
+      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5–1.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
       "cves": [],
       "affected": "adalflow PyPI releases 1.1.5 through 1.1.12 (and reported 1.1.13), companion package adalflow-runtime (0.499485.0 and later Dec 24 builds); social update also flags attacker packages acme-internal and zz-probe-387217693. Version 1.1.4 is the last known clean release.",
       "fixes": [],
@@ -113,7 +122,7 @@
       "cves": [],
       "affected": "Open Interpreter GitHub repositories openinterpreter, interpreter-workstation, and oo-editors (CI workflows triggered Dec 22, 2026 from 07:31 UTC). Releases published before Dec 22 07:31 UTC (pip 0.4.3, Workstation v0.2.281) have no known tampering.",
       "fixes": [],
-      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets\u2014including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials\u2014and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
+      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets—including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials—and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
       "action": "Stay on Open Interpreter releases published before December 22, 2026 07:31 UTC (pip 0.4.3, Workstation v0.2.281), pause auto-updates, and do not trust newly signed binaries solely on code-signature validity until maintainers publicly confirm that all exposed signing and release credentials have been rotated.",
       "exploitation": {
         "status": "confirmed",
@@ -512,7 +521,7 @@
       "priority": "act_now",
       "action_type": "investigate",
       "fix_status": "unknown",
-      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0\u20137.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
+      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0–7.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
       "cves": [],
       "affected": "Researcher reports FortiOS 8.0 (<= 8.0.0), 7.6 (7.6.0 through 7.6.8), 7.4 (all versions), and 7.2 (all versions) where CAPWAP (UDP 5246) / fabric access is exposed.",
       "fixes": [],
@@ -753,7 +762,7 @@
     },
     {
       "id": "jpki-android-browser-integration-157056",
-      "product": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android",
+      "product": "JPKI利用者ソフト (JPKIMobile) for Android",
       "audience": "end_users",
       "kind": "vulnerability",
       "verification": "verified",
@@ -771,10 +780,10 @@
       "cves": [
         "CVE-2026-157056"
       ],
-      "affected": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android versions 2.4.0 and earlier.",
+      "affected": "JPKI利用者ソフト (JPKIMobile) for Android versions 2.4.0 and earlier.",
       "fixes": [
         {
-          "component": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android",
+          "component": "JPKI利用者ソフト (JPKIMobile) for Android",
           "version": "2.5",
           "platform": "Android",
           "branch": null,
@@ -786,8 +795,8 @@
           ]
         }
       ],
-      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
-      "action": "Update JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
+      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI利用者ソフト for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
+      "action": "Update JPKI利用者ソフト (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -812,7 +821,7 @@
           "id": "jvn-42431444",
           "kind": "vendor_advisory",
           "url": "https://jvn.jp/en/jp/JVN42431444/",
-          "label": "JVN#42431444: JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
+          "label": "JVN#42431444: JPKI利用者ソフト for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
           "checked_at": "2026-12-25T10:21:40Z",
           "supports": [
             "summary",
@@ -858,7 +867,7 @@
       "cves": [
         "CVE-2026-34182"
       ],
-      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0\u20133.6.2 (< 3.6.3), and 3.5.0\u20133.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
+      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0–3.6.2 (< 3.6.3), and 3.5.0–3.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
       "fixes": [
         {
           "component": "OpenSSL",
@@ -983,7 +992,7 @@
           ]
         }
       ],
-      "summary": "CVE-2026-154967 (CVSS 4.0 9.3) is an unauthenticated remote code execution flaw in YOOtheme Pro's GraphQL directive validation affecting 4.5.0\u20134.5.36 and 5.0.0\u20135.0.59, allowing an unauthenticated visitor to execute arbitrary PHP functions. Joomla security operator mySites.guru confirmed active in-the-wild exploitation starting December 24 and reported on December 25 that thousands of YOOtheme Pro Joomla sites have been compromised with web shells across four attack waves. Updating the template alone does not remove web shells already planted on compromised sites.",
+      "summary": "CVE-2026-154967 (CVSS 4.0 9.3) is an unauthenticated remote code execution flaw in YOOtheme Pro's GraphQL directive validation affecting 4.5.0–4.5.36 and 5.0.0–5.0.59, allowing an unauthenticated visitor to execute arbitrary PHP functions. Joomla security operator mySites.guru confirmed active in-the-wild exploitation starting December 24 and reported on December 25 that thousands of YOOtheme Pro Joomla sites have been compromised with web shells across four attack waves. Updating the template alone does not remove web shells already planted on compromised sites.",
       "action": "Update YOOtheme Pro immediately to 5.0.60 or 4.5.37 (or newer), then audit your Joomla and WordPress filesystems, web server logs, and admin users for web shells and persistence before assuming the site is clean.",
       "exploitation": {
         "status": "confirmed",
@@ -1438,6 +1447,259 @@
           "checked_at": "2026-12-25T12:30:26Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nocobase-file-manager-authz-rce-159697",
+      "product": "NocoBase (@nocobase/plugin-file-manager)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.vulncheck.com/advisories/nocobase-plugin-file-manager-before-2.2.65-incorrect-authorization-via-attachments-create",
+        "original_published_at": "2026-12-25T11:06:01Z",
+        "first_seen_at": "2026-12-25T14:15:12Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity authorization flaw (CVE-2026-159697, CVSS 4.0 8.7 / 3.1 8.8) in NocoBase @nocobase/plugin-file-manager before 2.2.65 allows authenticated default member users to rewrite local storage paths via attachments:create and write uploaded files to arbitrary server locations; fixed in 2.2.65.",
+      "cves": [
+        "CVE-2026-159697"
+      ],
+      "affected": "NocoBase (@nocobase/plugin-file-manager) versions before 2.2.65.",
+      "fixes": [
+        {
+          "component": "NocoBase (@nocobase/plugin-file-manager)",
+          "platform": "Linux / Node.js",
+          "branch": "2.2.x",
+          "version": "2.2.65",
+          "cves": [
+            "CVE-2026-159697"
+          ],
+          "source_ids": [
+            "nocobase-v2-2-65"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159697 (CVSS 4.0 8.7 / 3.1 8.8, published December 25, 2026) is an incorrect authorization vulnerability in NocoBase @nocobase/plugin-file-manager before 2.2.65. In the attachments:create action, an authenticated user with the default member role can supply nested storage association updates (updateAssociationValues=storage) to rewrite the local storage documentRoot and rename mode, allowing uploaded files to be written to arbitrary locations on the server.",
+      "action": "Upgrade NocoBase to 2.2.65 or newer to apply commit fd91f574 and enforce authorization on storage association updates.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159697",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159697-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-159697-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159697",
+          "label": "MITRE CVE-2026-159697 record (VulnCheck CNA, CVSS 4.0 8.7)",
+          "checked_at": "2026-12-25T14:24:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "vulncheck-nocobase-159697",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/nocobase-plugin-file-manager-before-2.2.65-incorrect-authorization-via-attachments-create",
+          "label": "VulnCheck Advisory: NocoBase plugin-file-manager before 2.2.65 Incorrect Authorization",
+          "checked_at": "2026-12-25T14:24:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "nocobase-v2-2-65",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.65",
+          "label": "NocoBase v2.2.65 release (fix commit fd91f574)",
+          "checked_at": "2026-12-25T14:24:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jetbrains-hub-gws-group-privesc-159714",
+      "product": "JetBrains Hub",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://cveawg.mitre.org/api/cve/CVE-2026-159714",
+        "original_published_at": "2026-12-25T11:24:46Z",
+        "first_seen_at": "2026-12-25T14:15:12Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity privilege escalation vulnerability (CVE-2026-159714, CVSS 8.8) in JetBrains Hub before 2026.3.2121 where Google Workspace group synchronization matched groups by name rather than immutable ID; fixed in 2026.3.2121.",
+      "cves": [
+        "CVE-2026-159714"
+      ],
+      "affected": "JetBrains Hub versions before 2026.3.2121 using Google Workspace group synchronization.",
+      "fixes": [
+        {
+          "component": "JetBrains Hub",
+          "platform": "All platforms",
+          "branch": "2026.3.x",
+          "version": "2026.3.2121",
+          "cves": [
+            "CVE-2026-159714"
+          ],
+          "source_ids": [
+            "cve-2026-159714-mitre",
+            "jetbrains-issues-fixed"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159714 (CVSS 8.8, published December 25, 2026 by JetBrains CNA) is a privilege escalation vulnerability in JetBrains Hub versions prior to 2026.3.2121. During group synchronization, Hub identified Google Workspace groups by display name instead of unique group ID, allowing privilege escalation via group name matching.",
+      "action": "Upgrade JetBrains Hub to 2026.3.2121 or later and review synchronized Google Workspace group mappings and administrative role assignments.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159714",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159714-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-159714-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159714",
+          "label": "MITRE CVE-2026-159714 record (JetBrains CNA, CVSS 8.8)",
+          "checked_at": "2026-12-25T14:24:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        },
+        {
+          "id": "jetbrains-issues-fixed",
+          "kind": "vendor_advisory",
+          "url": "https://www.jetbrains.com/privacy-security/issues-fixed/",
+          "label": "JetBrains Privacy & Security: Issues Fixed",
+          "checked_at": "2026-12-25T14:24:58Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "easycalccheck-plus-joomla-silent-security-release-dec2026",
+      "product": "EasyCalcCheck Plus (Joomla plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://mysites.guru/blog/easycalccheck-plus-5-2-6-2-6-2-1-1-security-release/",
+        "original_published_at": "2026-12-25T12:44:26Z",
+        "first_seen_at": "2026-12-25T14:15:12Z",
+        "detected_via": "bluesky,x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Silent security release with no CVE: Kubik-Rubik shipped EasyCalcCheck Plus 5.2.6.2 Pro (Joomla 5) fixing multiple internal-audit security vulnerabilities and 6.2.1.1 (Joomla 6) with security hardening, urging all users to update as soon as possible.",
+      "cves": [],
+      "affected": "EasyCalcCheck Plus Joomla system plugin before 5.2.6.2 Pro (Joomla 5) and before 6.2.1.1 Free/Pro (Joomla 6); Joomla 3 and 4 branches have no new release.",
+      "fixes": [
+        {
+          "component": "EasyCalcCheck Plus Pro",
+          "platform": "Joomla 5",
+          "branch": "5.x",
+          "version": "5.2.6.2",
+          "cves": [],
+          "source_ids": [
+            "mysites-guru-ecc-plus",
+            "kubik-rubik-ecc-plus"
+          ]
+        },
+        {
+          "component": "EasyCalcCheck Plus Free/Pro",
+          "platform": "Joomla 6",
+          "branch": "6.x",
+          "version": "6.2.1.1",
+          "cves": [],
+          "source_ids": [
+            "mysites-guru-ecc-plus",
+            "kubik-rubik-ecc-plus"
+          ]
+        }
+      ],
+      "summary": "On December 25, 2026, Kubik-Rubik released EasyCalcCheck Plus 5.2.6.2 Pro for Joomla 5 and 6.2.1.1 (Free and Pro) for Joomla 6 with no CVE or technical flaw details published. According to Joomla security operator mySites.guru citing the vendor changelog, 5.2.6.2 fixes several security vulnerabilities identified in an internal audit and urges all users to update as soon as possible, while 6.2.1.1 is described as security hardening.",
+      "action": "Update EasyCalcCheck Plus on Joomla 5 to 5.2.6.2 Pro and on Joomla 6 to 6.2.1.1 (Free or Pro) promptly. If your Joomla site sits behind a CDN or reverse proxy, verify that Behind Load Balancer is enabled in Joomla Global Configuration.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mysites-guru-ecc-plus",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/easycalccheck-plus-5-2-6-2-6-2-1-1-security-release/",
+          "label": "mySites.guru: EasyCalcCheck Plus 5.2.6.2 and 6.2.1.1 Security Release (Dec 25, 2026)",
+          "checked_at": "2026-12-25T14:24:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "action",
+            "fixes"
+          ]
+        },
+        {
+          "id": "kubik-rubik-ecc-plus",
+          "kind": "vendor_advisory",
+          "url": "https://kubik-rubik.de/ecc-easycalccheck-plus",
+          "label": "Kubik-Rubik: EasyCalcCheck Plus product page (version 6.2.1.1)",
+          "checked_at": "2026-12-25T14:24:58Z",
+          "supports": [
+            "fixes"
           ]
         }
       ]

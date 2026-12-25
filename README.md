@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-25.md) · [Structured data](data/2026-12-25.json)
 
-Coverage: 25 December 2026. Updated: 25 Dec 2026 · 4:30 AM PST.
+Coverage: 25 December 2026. Updated: 25 Dec 2026 · 6:24 AM PST.
 
 ### Early signals: not yet verified
 
@@ -38,6 +38,9 @@ Coverage: 25 December 2026. Updated: 25 Dec 2026 · 4:30 AM PST.
 - **[OpenSSL (CMS AuthEnvelopedData)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-openssl-cms-authenvelopeddata-poc-34182) — Act soon / Update:** Verify that servers and applications processing CMS AuthEnvelopedData messages are running OpenSSL 4.0.1+, 3.6.3+, or 3.5.7+ (or distribution-patched equivalents) and patch any lagging instances promptly.
 - **[TastyIgniter (Core, User Extension, API Extension, Orange Theme)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-tastyigniter-core-ext-theme-dec2026) — Act soon / Update:** Update tastyigniter/core to 4.6.5, ti-ext-user to 4.4.3, ti-theme-orange to 4.6.2, and ti-ext-api to 4.6.6, then audit superuser accounts and recent payment totals for anomalies.
 - **[SQLite (FTS5)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-sqlite-fts5-heap-overflow-154740) — Act soon / Mitigate:** Do not open untrusted SQLite database files or allow untrusted SQL queries against FTS5 tables in SQLite 3.55.0 or earlier; apply upstream commit 2e21a28e if building SQLite from source, or watch for the next official SQLite and OS distribution security release.
+- **[NocoBase (@nocobase/plugin-file-manager)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-nocobase-file-manager-authz-rce-159697) — Act soon / Update:** Upgrade NocoBase to 2.2.65 or newer to apply commit fd91f574 and enforce authorization on storage association updates.
+- **[JetBrains Hub](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-jetbrains-hub-gws-group-privesc-159714) — Act soon / Update:** Upgrade JetBrains Hub to 2026.3.2121 or later and review synchronized Google Workspace group mappings and administrative role assignments.
+- **[EasyCalcCheck Plus (Joomla plugin)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-easycalccheck-plus-joomla-silent-security-release-dec2026) — Act soon / Update:** Update EasyCalcCheck Plus on Joomla 5 to 5.2.6.2 Pro and on Joomla 6 to 6.2.1.1 (Free or Pro) promptly. If your Joomla site sits behind a CDN or reverse proxy, verify that Behind Load Balancer is enabled in Joomla Global Configuration.
 
 <!-- END GENERATED EDITION -->
 
