@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-25T14:24:58Z",
+  "updated_at": "2026-12-25T16:28:41Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -34,6 +34,17 @@
         "jetbrains-hub-gws-group-privesc-159714",
         "easycalccheck-plus-joomla-silent-security-release-dec2026"
       ]
+    },
+    {
+      "at": "2026-12-25T16:28:41Z",
+      "summary": "8 AM social scan: added 1 verified Act now item (Adminer <= 6.3.3 GHSA-ppcf-545x-q33p pre-auth RCE via pdo_pgsql, fixed in 6.3.4, official Docker latest tag still shipping 6.3.2), 2 verified Act soon items (ai-jail CVE-2026-160020 sandbox escape fixed in 3.10.2; Dell System Update CVE-2026-152239 OS command injection fixed in 2.3.0.2), and 2 verified Monitor items (Dropbear SSH CVE-2026-159628 fixed in 2026.95; BlueZ CVE-2026-159595 heap buffer overflow).",
+      "item_ids": [
+        "adminer-pdo-pgsql-preauth-rce-dec2026",
+        "ai-jail-git-metadata-sandbox-escape-160020",
+        "dell-system-update-cmdi-152239",
+        "dropbear-ssh-permitopen-streamlocal-159628",
+        "bluez-sdp-serializer-heap-overflow-159595"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -58,7 +69,7 @@
       "priority": "act_now",
       "action_type": "rotate",
       "fix_status": "unavailable",
-      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5–1.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
+      "priority_reason": "Compromised PyPI releases of AdalFlow (1.1.5\u20131.1.12, plus companion package adalflow-runtime) execute a credential stealer on import that harvests AI provider, cloud, SSH, and CI secrets and installs a site-packages .pth persistence hook surviving pip uninstall; PyPI now returns HTTP 404 for adalflow.",
       "cves": [],
       "affected": "adalflow PyPI releases 1.1.5 through 1.1.12 (and reported 1.1.13), companion package adalflow-runtime (0.499485.0 and later Dec 24 builds); social update also flags attacker packages acme-internal and zz-probe-387217693. Version 1.1.4 is the last known clean release.",
       "fixes": [],
@@ -122,7 +133,7 @@
       "cves": [],
       "affected": "Open Interpreter GitHub repositories openinterpreter, interpreter-workstation, and oo-editors (CI workflows triggered Dec 22, 2026 from 07:31 UTC). Releases published before Dec 22 07:31 UTC (pip 0.4.3, Workstation v0.2.281) have no known tampering.",
       "fixes": [],
-      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets—including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials—and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
+      "summary": "SafeDep reported that on December 22, 2026, five GitHub Actions workflow runs pushed from contributor account KillianLucas across openinterpreter, interpreter-workstation, and oo-editors requested 22 CI secrets\u2014including 13 secrets from the production-release environment covering Apple, Azure, and AWS desktop-app signing and publishing credentials\u2014and hex-encoded them to evade GitHub log masking. The temporary branches and run logs were deleted within minutes. SafeDep found no tampered release or default-branch change at the time of inspection, but assesses the account was likely compromised and recommends treating the requested secrets as exposed until maintainers confirm remediation.",
       "action": "Stay on Open Interpreter releases published before December 22, 2026 07:31 UTC (pip 0.4.3, Workstation v0.2.281), pause auto-updates, and do not trust newly signed binaries solely on code-signature validity until maintainers publicly confirm that all exposed signing and release credentials have been rotated.",
       "exploitation": {
         "status": "confirmed",
@@ -521,7 +532,7 @@
       "priority": "act_now",
       "action_type": "investigate",
       "fix_status": "unknown",
-      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0–7.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
+      "priority_reason": "Researcher publicly disclosed an unauthenticated heap overflow (potential RCE) in FortiOS CAPWAP (cw_acd, UDP 5246) affecting FortiOS <= 8.0.0, 7.6.0\u20137.6.8, 7.4, and 7.2 with no CVE or public Fortinet PSIRT advisory confirmed yet; researcher claims an RCE chain on VM and hardware appliances and notes disabling fabric allowaccess mitigates exposure.",
       "cves": [],
       "affected": "Researcher reports FortiOS 8.0 (<= 8.0.0), 7.6 (7.6.0 through 7.6.8), 7.4 (all versions), and 7.2 (all versions) where CAPWAP (UDP 5246) / fabric access is exposed.",
       "fixes": [],
@@ -762,7 +773,7 @@
     },
     {
       "id": "jpki-android-browser-integration-157056",
-      "product": "JPKI利用者ソフト (JPKIMobile) for Android",
+      "product": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android",
       "audience": "end_users",
       "kind": "vulnerability",
       "verification": "verified",
@@ -780,10 +791,10 @@
       "cves": [
         "CVE-2026-157056"
       ],
-      "affected": "JPKI利用者ソフト (JPKIMobile) for Android versions 2.4.0 and earlier.",
+      "affected": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android versions 2.4.0 and earlier.",
       "fixes": [
         {
-          "component": "JPKI利用者ソフト (JPKIMobile) for Android",
+          "component": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) for Android",
           "version": "2.5",
           "platform": "Android",
           "branch": null,
@@ -795,8 +806,8 @@
           ]
         }
       ],
-      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI利用者ソフト for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
-      "action": "Update JPKI利用者ソフト (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
+      "summary": "JVN published JVN#42431444 / CVE-2026-157056 (CVSS 4.0 7.1, CVSS 3.0 6.5) on December 25, 2026 for JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android (displayed on devices as JPKIMobile, used with Japanese My Number Card electronic certificates). Versions 2.4.0 and earlier contain a permissive list of allowed inputs vulnerability (CWE-183) allowing unintended websites to access the app's browser integration feature, redirect users, and potentially obtain sensitive information.",
+      "action": "Update JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -821,7 +832,7 @@
           "id": "jvn-42431444",
           "kind": "vendor_advisory",
           "url": "https://jvn.jp/en/jp/JVN42431444/",
-          "label": "JVN#42431444: JPKI利用者ソフト for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
+          "label": "JVN#42431444: JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android vulnerable to permissive list of allowed inputs (CVE-2026-157056)",
           "checked_at": "2026-12-25T10:21:40Z",
           "supports": [
             "summary",
@@ -867,7 +878,7 @@
       "cves": [
         "CVE-2026-34182"
       ],
-      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0–3.6.2 (< 3.6.3), and 3.5.0–3.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
+      "affected": "OpenSSL 4.0.0 (< 4.0.1), 3.6.0\u20133.6.2 (< 3.6.3), and 3.5.0\u20133.5.6 (< 3.5.7) in applications processing CMS AuthEnvelopedData containers.",
       "fixes": [
         {
           "component": "OpenSSL",
@@ -992,7 +1003,7 @@
           ]
         }
       ],
-      "summary": "CVE-2026-154967 (CVSS 4.0 9.3) is an unauthenticated remote code execution flaw in YOOtheme Pro's GraphQL directive validation affecting 4.5.0–4.5.36 and 5.0.0–5.0.59, allowing an unauthenticated visitor to execute arbitrary PHP functions. Joomla security operator mySites.guru confirmed active in-the-wild exploitation starting December 24 and reported on December 25 that thousands of YOOtheme Pro Joomla sites have been compromised with web shells across four attack waves. Updating the template alone does not remove web shells already planted on compromised sites.",
+      "summary": "CVE-2026-154967 (CVSS 4.0 9.3) is an unauthenticated remote code execution flaw in YOOtheme Pro's GraphQL directive validation affecting 4.5.0\u20134.5.36 and 5.0.0\u20135.0.59, allowing an unauthenticated visitor to execute arbitrary PHP functions. Joomla security operator mySites.guru confirmed active in-the-wild exploitation starting December 24 and reported on December 25 that thousands of YOOtheme Pro Joomla sites have been compromised with web shells across four attack waves. Updating the template alone does not remove web shells already planted on compromised sites.",
       "action": "Update YOOtheme Pro immediately to 5.0.60 or 4.5.37 (or newer), then audit your Joomla and WordPress filesystems, web server logs, and admin users for web shells and persistence before assuming the site is clean.",
       "exploitation": {
         "status": "confirmed",
@@ -1700,6 +1711,444 @@
           "checked_at": "2026-12-25T14:24:58Z",
           "supports": [
             "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adminer-pdo-pgsql-preauth-rce-dec2026",
+      "product": "Adminer",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-25T15:55:44Z",
+        "detected_via": "extra:external:telegram:thehackernews"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Pre-authentication remote code execution (GHSA-ppcf-545x-q33p, maintainer-rated Critical / 9.8, no CVE yet) in Adminer <= 6.3.3 via the PostgreSQL PDO driver, with a working proof of concept in the advisory and the official Docker image (100M+ pulls) still shipping vulnerable 6.3.2 at check time.",
+      "cves": [],
+      "affected": "Adminer 6.3.3 and earlier (including the 5.x branch) whenever the PHP pdo_pgsql driver is installed (including official 6.x Docker images, even when Adminer is used only for MySQL).",
+      "fixes": [
+        {
+          "component": "Adminer",
+          "version": "6.3.4",
+          "platform": null,
+          "branch": "6.x",
+          "cves": [],
+          "source_ids": [
+            "adminer-ghsa-ppcf",
+            "adminer-release-6-3-4"
+          ]
+        }
+      ],
+      "summary": "On December 25, 2026, Adminer published critical security advisory GHSA-ppcf-545x-q33p (no CVE assigned yet; Packagist PKSA-spqx-vywz-bqz9) and released version 6.3.4. Because Adminer initiates a database connection before verifying credentials and the PDO PostgreSQL driver did not reject NUL bytes in the database name parameter, an unauthenticated visitor who can reach the login page can achieve remote code execution as the web server user when pdo_pgsql is present, outbound connections are permitted, the temporary directory allows execution, and OpenSSL 3.x with engine support is in use. The advisory notes that the official Adminer Docker image is affected as published, and as of December 25 the official latest tag still pointed to vulnerable version 6.3.2. Release 6.3.4 also fixes GHSA-g58q-jvwr-x3pg (SQL injection on MySQL/MariaDB dump import).",
+      "action": "Upgrade deployed Adminer PHP files immediately to 6.3.4 or later and remove any stray older copies; no 5.x patch is listed. For Docker deployments, verify the Adminer version inside running containers rather than assuming pulling latest is patched, and rebuild or swap in 6.3.4 directly. Restrict access to the Adminer login page at the network or web-server layer (the login-ip plugin does not block this flaw), and inspect exposed installations for unauthorized file changes and rotate database credentials if tampering is suspected.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": null,
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Maintainer (GitHub Security Advisory)",
+          "source_ids": [
+            "adminer-ghsa-ppcf"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "adminer-ghsa-ppcf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p",
+          "label": "Adminer GitHub Security Advisory GHSA-ppcf-545x-q33p (Dec 25, 2026)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "action",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "adminer-release-6-3-4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vrana/adminer/releases/tag/v6.3.4",
+          "label": "Adminer v6.3.4 release notes (GitHub)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "thn-adminer-rce",
+          "kind": "researcher_report",
+          "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+          "label": "The Hacker News: Adminer Fixes Critical Pre-Auth RCE Flaw, Official Docker Image Still Vulnerable (Dec 25, 2026)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-jail-git-metadata-sandbox-escape-160020",
+      "product": "ai-jail",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/akitaonrails/ai-jail/security/advisories/GHSA-xhv7-ff72-4jx9",
+        "original_published_at": "2026-12-25T15:31:00Z",
+        "first_seen_at": "2026-12-25T16:23:26Z",
+        "detected_via": "x:privilege,x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity sandbox escape (CVE-2026-160020, CVSS 4.0 8.6 / 3.1 8.2) in ai-jail 3.8.0 before 3.10.2 allowing a sandboxed process to bypass --protect-git-metadata and trigger host-side code execution after Git interaction; fixed in 3.10.2.",
+      "cves": [
+        "CVE-2026-160020"
+      ],
+      "affected": "akitaonrails/ai-jail 3.8.0 before 3.10.2.",
+      "fixes": [
+        {
+          "component": "ai-jail",
+          "version": "3.10.2",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-160020"
+          ],
+          "source_ids": [
+            "ai-jail-ghsa",
+            "ai-jail-release-3-10-2"
+          ]
+        }
+      ],
+      "summary": "ai-jail versions 3.8.0 before 3.10.2 contain a protection mechanism failure in --protect-git-metadata (CVE-2026-160020 / GHSA-xhv7-ff72-4jx9) that allows sandboxed processes to redirect Git metadata by modifying unprotected .git paths, leading to host-side code execution when the host interacts with the repository. The CNA scores the flaw 8.6 (CVSS 4.0) / 8.2 (CVSS 3.1); the maintainer rates it Moderate and fixed it in v3.10.2.",
+      "action": "Update ai-jail to version 3.10.2 or later before running untrusted or AI-agent workloads in Git workspaces with --protect-git-metadata.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160020",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160020"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160020",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160020"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ai-jail-ghsa",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/akitaonrails/ai-jail/security/advisories/GHSA-xhv7-ff72-4jx9",
+          "label": "ai-jail GitHub Security Advisory GHSA-xhv7-ff72-4jx9",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "ai-jail-release-3-10-2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/akitaonrails/ai-jail/releases/tag/v3.10.2",
+          "label": "ai-jail v3.10.2 release",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-160020",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160020",
+          "label": "CVE-2026-160020 record (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dell-system-update-cmdi-152239",
+      "product": "Dell System Update",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities",
+        "original_published_at": "2026-12-24T14:33:00Z",
+        "first_seen_at": "2026-12-25T16:19:07Z",
+        "detected_via": "infosec.exchange:local"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity OS command injection (CVE-2026-152239, CVSS 3.1 7.6) in Dell System Update prior to 2.3.0.2, fixed in DSA-2026-553.",
+      "cves": [
+        "CVE-2026-152239"
+      ],
+      "affected": "Dell System Update versions prior to 2.3.0.2.",
+      "fixes": [
+        {
+          "component": "Dell System Update",
+          "version": "2.3.0.2",
+          "platform": null,
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-152239"
+          ],
+          "source_ids": [
+            "dell-dsa-2026-553",
+            "cve-2026-152239"
+          ]
+        }
+      ],
+      "summary": "Dell System Update versions prior to 2.3.0.2 contain an OS command injection vulnerability (CVE-2026-152239, CVSS 3.1 7.6 High). A high-privileged attacker with remote access could exploit the flaw to execute arbitrary OS commands on managed systems. Dell addressed the issue in DSA-2026-553 with Dell System Update 2.3.0.2.",
+      "action": "Update Dell System Update (DSU) on managed servers and automation hosts to version 2.3.0.2 or later per Dell advisory DSA-2026-553.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152239",
+          "score": 7.6,
+          "version": "3.1",
+          "authority": "Dell CNA",
+          "source_ids": [
+            "cve-2026-152239"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dell-dsa-2026-553",
+          "kind": "vendor_advisory",
+          "url": "https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities",
+          "label": "Dell Security Advisory DSA-2026-553 (KB 000543474)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-152239",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152239",
+          "label": "CVE-2026-152239 record (published Dec 24, 2026)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dropbear-ssh-permitopen-streamlocal-159628",
+      "product": "Dropbear SSH",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/mkj/dropbear/releases/tag/DROPBEAR_2026.95",
+        "original_published_at": "2026-12-25T02:51:00Z",
+        "first_seen_at": "2026-12-25T16:19:07Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Medium-severity authorization bypass (CVE-2026-159628, CVSS 3.1 5.4 / 4.0 5.3) in Dropbear SSH 2024.84 before 2026.95 where authorized_keys permitopen restrictions are not enforced on Unix domain socket forwarding; fixed in 2026.95.",
+      "cves": [
+        "CVE-2026-159628"
+      ],
+      "affected": "Dropbear SSH 2024.84 before 2026.95.",
+      "fixes": [
+        {
+          "component": "Dropbear SSH",
+          "version": "2026.95",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159628"
+          ],
+          "source_ids": [
+            "dropbear-2026-95",
+            "cve-2026-159628"
+          ]
+        }
+      ],
+      "summary": "Dropbear SSH versions 2024.84 before 2026.95 contain an incorrect authorization vulnerability in newstreamlocal() (CVE-2026-159628, CVSS 3.1 5.4 / 4.0 5.3) that fails to apply authorized_keys permitopen restrictions to direct-streamlocal@openssh.com channels, allowing authenticated users with permitopen-restricted keys to forward Unix domain sockets outside their allowed targets. Fixed in Dropbear 2026.95.",
+      "action": "Update Dropbear SSH to 2026.95 during regular maintenance, prioritizing systems or embedded devices that rely on authorized_keys permitopen restrictions.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159628",
+          "score": 5.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159628"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159628",
+          "score": 5.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159628"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "dropbear-2026-95",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mkj/dropbear/releases/tag/DROPBEAR_2026.95",
+          "label": "Dropbear 2026.95 release (GitHub)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-159628",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159628",
+          "label": "CVE-2026-159628 record (published Dec 25, 2026)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bluez-sdp-serializer-heap-overflow-159595",
+      "product": "BlueZ",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://access.redhat.com/security/cve/CVE-2026-159595",
+        "original_published_at": "2026-12-24T19:29:00Z",
+        "first_seen_at": "2026-12-25T16:19:07Z",
+        "detected_via": "infosec.exchange:local"
+      },
+      "priority": "monitor",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Medium-severity heap-based buffer overflow (CVE-2026-159595, CVSS 3.1 5.8) in BlueZ sdp_gen_record_pdu() SDP record serializer affecting Linux/RHEL 6\u201310; no distro patch published yet.",
+      "cves": [
+        "CVE-2026-159595"
+      ],
+      "affected": "BlueZ Linux Bluetooth stack (Red Hat Enterprise Linux 6 through 10 and other Linux distributions shipping affected BlueZ builds).",
+      "fixes": [],
+      "summary": "A heap-based buffer overflow (CVE-2026-159595, CVSS 3.1 5.8 Medium) was disclosed in BlueZ's Service Discovery Protocol (SDP) record serializer (sdp_gen_record_pdu()). The two-pass serializer underallocates the destination heap buffer for SDP records whose first attribute is a scalar or string because the initial sizing pass omits part of the required length.",
+      "action": "Monitor your Linux distribution's BlueZ security updates and apply the patched package once released; disable Bluetooth on servers that do not require it.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159595",
+          "score": 5.8,
+          "version": "3.1",
+          "authority": "Red Hat CNA",
+          "source_ids": [
+            "cve-2026-159595"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "redhat-cve-2026-159595",
+          "kind": "vendor_advisory",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-159595",
+          "label": "Red Hat CVE-2026-159595 advisory page",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "cve-2026-159595",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159595",
+          "label": "CVE-2026-159595 record (published Dec 24, 2026)",
+          "checked_at": "2026-12-25T16:28:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
           ]
         }
       ]
