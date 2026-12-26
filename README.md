@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-25.md) · [Structured data](data/2026-12-25.json)
 
-Coverage: 25 December 2026. Updated: 25 Dec 2026 · 2:24 PM PST.
+Coverage: 25 December 2026. Updated: 25 Dec 2026 · 4:27 PM PST.
 
 ### Early signals: not yet verified
 
@@ -59,6 +59,11 @@ Coverage: 25 December 2026. Updated: 25 Dec 2026 · 2:24 PM PST.
 - **[TemPlaza TZ Portfolio+ / TZ Portfolio (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-tz-portfolio-plus-2-7-6-unauth-sqli) — Act soon / Update:** Update TZ Portfolio to 5.1.1 or TZ Portfolio+ to 2.7.6. If running TZ Portfolio+ on Joomla 3, 4, or 5.0–5.3, review the mySites.guru setup warning before installing so the site is not left partially upgraded with vulnerable files.
 - **[Argo CD](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-argocd-credential-exposure-authz-dos-dec2026) — Act soon / Update:** Upgrade Argo CD to 3.4.15, 3.5.9, or 3.6.3 (or newer) to remediate all six vulnerabilities. Migrate off end-of-life 2.x releases.
 - **[strongSwan](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-strongswan-x509-oid-auth-bypass-132820) — Act soon / Update:** Upgrade strongSwan to version 6.2.0 or apply the vendor patch for older releases, especially on IPsec deployments using X.509 certificate authentication.
+- **[wolfSSL](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-wolfssl-mtls-cert-bypass-silent-fixes-dec2026) — Act soon / Update:** Upgrade wolfSSL deployments—especially servers using mutual TLS (such as nginx built with wolfSSL)—to v5.9.6 or later, and track the next wolfSSL release for fixes to the two remaining OpenSSL-compatibility certificate verification issues (#23152 and #23153).
+- **[Docusnap Server](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-docusnap-server-deserialization-rce-108172) — Act soon / Update:** Upgrade Docusnap Server to 14.0.2895.26300 (14.x) or 15.0.528.26302 or later (15.x), and restrict network access to the Docusnap HTTPS API to trusted discovery clients and management segments.
+- **[imperia CMS](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-imperia-cms-siteactive-ssti-rce-110355) — Act soon / Update:** Upgrade imperia CMS to version 11.8.0 or later immediately, and restrict external access to cgi-bin/site\_active.pl until patched.
+- **[InfoScale License Management Service (LMS)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-infoscale-lms-cmdi-112890) — Act soon / Update:** Upgrade InfoScale License Management Service (LMS) to version 9.2.0 or later per InfoScale Security Bulletin KB 1000766234, and ensure licensing and management interfaces are isolated from untrusted networks.
+- **[Haivision Streamhub](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-haivision-streamhub-cmdi-150061) — Act soon / Update:** Upgrade Haivision (Aviwest) Streamhub to version 4.4.9 or later and restrict administrative interfaces to trusted management networks.
 - **[Dropbear SSH](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-dropbear-ssh-permitopen-streamlocal-159628) — Monitor / Update:** Update Dropbear SSH to 2026.95 during regular maintenance, prioritizing systems or embedded devices that rely on authorized\_keys permitopen restrictions.
 - **[BlueZ](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-bluez-sdp-serializer-heap-overflow-159595) — Monitor / Mitigate:** Monitor your Linux distribution's BlueZ security updates and apply the patched package once released; disable Bluetooth on servers that do not require it.
 
