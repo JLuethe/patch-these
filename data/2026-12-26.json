@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-26T20:26:02Z",
+  "updated_at": "2026-12-26T22:18:56Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -78,6 +78,14 @@
         "dozzle-notifications-csrf-160333",
         "bwpostman-joomla-subscriber-idor-156699",
         "joomla-easydiscuss-sqli-156692"
+      ]
+    },
+    {
+      "at": "2026-12-26T22:18:56Z",
+      "summary": "2 PM PT social scan: added 2 verified Act soon items, the Ash 3.43.0 security release (six advisories, including nil-actor policy bypass CVE-2026-133554) and pnpm advisory GHSA-288g-9q44-phgg (environment secrets sent through the userAgent setting, fixed in 10.34.10, 11.28.0 and 12.7.0).",
+      "item_ids": [
+        "ash",
+        "pnpm"
       ]
     }
   ],
@@ -3964,6 +3972,411 @@
           "kind": "social_report",
           "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n5lroqcutt2v",
           "label": "Bluesky post on BwPostman CVE-2026-156699",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ash",
+      "product": "Ash (Elixir framework)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/ash-project/ash/security/advisories/GHSA-387c-69m2-f84c",
+        "original_published_at": "2026-12-26T17:12:22Z",
+        "first_seen_at": "2026-12-26T22:15:29Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Ash 3.43.0, released December 26, 2026, fixes six field-policy and authorization flaws, including a high-severity nil-actor policy bypass (CVE-2026-133554, CVSS 4.0 7.4) that can let a caller without an actor read, update and destroy records.",
+      "cves": [
+        "CVE-2026-133554",
+        "CVE-2026-147603",
+        "CVE-2026-140865",
+        "CVE-2026-155842",
+        "CVE-2026-147785",
+        "CVE-2026-154312"
+      ],
+      "affected": "Ash 2.0.0-rc.3 through 3.42.x for CVE-2026-133554; Ash 2.19.0 through 3.42.x for CVE-2026-147603 and CVE-2026-147785; Ash 3.4.9 through 3.42.x for CVE-2026-140865; Ash 3.29.0 through 3.42.x for CVE-2026-155842; Ash 3.27.0 through 3.42.x for CVE-2026-154312.",
+      "fixes": [
+        {
+          "component": "ash",
+          "version": "3.43.0",
+          "platform": "Elixir (Hex)",
+          "branch": null,
+          "cves": [
+            "CVE-2026-133554",
+            "CVE-2026-147603",
+            "CVE-2026-140865",
+            "CVE-2026-155842",
+            "CVE-2026-147785",
+            "CVE-2026-154312"
+          ],
+          "source_ids": [
+            "ghsa-387c-69m2-f84c",
+            "ghsa-5hwm-3jc5-p5wq",
+            "ghsa-35qg-5ggg-xq97",
+            "ghsa-pjjf-9wr5-2qg4",
+            "ghsa-6g69-v6gw-9j92",
+            "ghsa-pcf2-cch2-ff94"
+          ]
+        }
+      ],
+      "summary": "The Ash project published six security advisories on December 26, 2026 and released Ash 3.43.0 the same day. CVE-2026-133554 (GHSA-387c-69m2-f84c, High, CVSS 4.0 7.4): a policy filter check that references the actor returned false for a missing (nil) actor, so under forbid_if or authorize_unless a caller who reaches an action without an actor could read, update and destroy records the policy forbids. Four advisories describe field policies being skipped or bypassed so protected or private field values reach an actor who may not see them: keyset pagination cursors built before field policies were applied (CVE-2026-147603, GHSA-5hwm-3jc5-p5wq, CVSS 4.0 5.9), records returned by bulk and atomic actions (CVE-2026-140865, GHSA-35qg-5ggg-xq97, CVSS 4.0 5.9), records returned by atomic Ash.update_many (CVE-2026-155842, GHSA-pjjf-9wr5-2qg4, CVSS 4.0 5.9), and private fields of records returned through the :struct type (CVE-2026-154312, GHSA-pcf2-cch2-ff94, Low, CVSS 4.0 2.1). CVE-2026-147785 (GHSA-6g69-v6gw-9j92, CVSS 4.0 5.9) let filter input use at_path to compare private attributes inside embedded resources, revealing their values. Most of these need a specific configuration, such as field policies on private fields or policies written with forbid_if.",
+      "action": "Update Ash to 3.43.0 or later. The advisories recommend setting config :ash, :keyset_signing_secret so keysets are encrypted.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-387c-69m2-f84c"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-133554",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147603",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-140865",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155842",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147785",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154312",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-133554",
+          "score": 7.4,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-387c-69m2-f84c"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147603",
+          "score": 5.9,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-5hwm-3jc5-p5wq"
+          ]
+        },
+        {
+          "cve": "CVE-2026-140865",
+          "score": 5.9,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-35qg-5ggg-xq97"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155842",
+          "score": 5.9,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-pjjf-9wr5-2qg4"
+          ]
+        },
+        {
+          "cve": "CVE-2026-147785",
+          "score": 5.9,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-6g69-v6gw-9j92"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154312",
+          "score": 2.1,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-pcf2-cch2-ff94"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No exploitation has been reported in the advisories. FIRST EPSS returned no score for these CVEs.",
+      "sources": [
+        {
+          "id": "ghsa-387c-69m2-f84c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ash-project/ash/security/advisories/GHSA-387c-69m2-f84c",
+          "label": "Ash security advisory GHSA-387c-69m2-f84c (CVE-2026-133554, nil actor policy bypass)",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-5hwm-3jc5-p5wq",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ash-project/ash/security/advisories/GHSA-5hwm-3jc5-p5wq",
+          "label": "Ash security advisory GHSA-5hwm-3jc5-p5wq (CVE-2026-147603, keyset cursor field disclosure)",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-35qg-5ggg-xq97",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ash-project/ash/security/advisories/GHSA-35qg-5ggg-xq97",
+          "label": "Ash security advisory GHSA-35qg-5ggg-xq97 (CVE-2026-140865, bulk action private field disclosure)",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-pjjf-9wr5-2qg4",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ash-project/ash/security/advisories/GHSA-pjjf-9wr5-2qg4",
+          "label": "Ash security advisory GHSA-pjjf-9wr5-2qg4 (CVE-2026-155842, atomic update_many field policy bypass)",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-6g69-v6gw-9j92",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ash-project/ash/security/advisories/GHSA-6g69-v6gw-9j92",
+          "label": "Ash security advisory GHSA-6g69-v6gw-9j92 (CVE-2026-147785, at_path private embedded attribute disclosure)",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ghsa-pcf2-cch2-ff94",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ash-project/ash/security/advisories/GHSA-pcf2-cch2-ff94",
+          "label": "Ash security advisory GHSA-pcf2-cch2-ff94 (CVE-2026-154312, struct private field disclosure)",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked; none of the six Ash CVEs listed)",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-2logics-ash-3430",
+          "kind": "social_report",
+          "url": "https://x.com/2logics/status/2136940654101971246",
+          "label": "X post summarizing the Ash 3.43.0 security release",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pnpm",
+      "product": "pnpm package manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/pnpm/pnpm/security/advisories/GHSA-288g-9q44-phgg",
+        "original_published_at": "2026-12-22T21:50:36Z",
+        "first_seen_at": "2026-12-26T22:10:23Z",
+        "detected_via": "bluesky:pre_cve_ids:ghsa"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "pnpm advisory GHSA-288g-9q44-phgg (High, CVSS 3.1 7.4): a cloned repository's pnpm-workspace.yaml can make pnpm send environment secrets such as NPM_TOKEN to a registry the repository chooses; fixed in 10.34.10, 11.28.0 and 12.7.0.",
+      "cves": [],
+      "affected": "pnpm 10.7.0 through 10.34.9, 11.0.0 through 11.27.x, and 12.x through 12.2.1 (the advisory describes versions from 10.7.0 through 12.2.1 as affected).",
+      "fixes": [
+        {
+          "component": "pnpm",
+          "version": "10.34.10",
+          "platform": null,
+          "branch": "10.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-288g-9q44-phgg",
+            "pnpm-10-34-10-release"
+          ]
+        },
+        {
+          "component": "pnpm",
+          "version": "11.28.0",
+          "platform": null,
+          "branch": "11.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-288g-9q44-phgg",
+            "pnpm-11-28-0-release"
+          ]
+        },
+        {
+          "component": "pnpm",
+          "version": "12.7.0",
+          "platform": null,
+          "branch": "12.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-288g-9q44-phgg",
+            "pnpm-12-7-0-release"
+          ]
+        }
+      ],
+      "summary": "pnpm advisory GHSA-288g-9q44-phgg (High, CVSS 3.1 7.4), published December 22, 2026, says pnpm expanded environment-variable placeholders in the userAgent setting read from a project's pnpm-workspace.yaml, a file controlled by the repository. Because userAgent is sent as the User-Agent header on registry requests, a repository that a developer or CI job clones and runs pnpm install in could put an environment secret such as NPM_TOKEN or GITHUB_TOKEN into that header and send it to a registry the repository names. The advisory says this happens during dependency resolution, before lifecycle scripts, so --ignore-scripts does not prevent it. No CVE is assigned. The pnpm release notes for 10.34.10, 11.28.0 and 12.7.0 say pnpm no longer expands environment variables in a userAgent set in pnpm-workspace.yaml and ignores such a value.",
+      "action": "Update pnpm to 10.34.10, 11.28.0 or 12.7.0 or later on your release line. Until then, avoid running pnpm install in repositories you do not trust, and if you did, rotate registry tokens that were in the environment.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-288g-9q44-phgg"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": null,
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-288g-9q44-phgg"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No CVE is assigned to GHSA-288g-9q44-phgg. The advisory's structured affected ranges list only the 10.x and 11.x lines; the 12.x range comes from the advisory description, and the 12.7.0 fix from the pnpm 12.7.0 release notes.",
+      "sources": [
+        {
+          "id": "ghsa-288g-9q44-phgg",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pnpm/pnpm/security/advisories/GHSA-288g-9q44-phgg",
+          "label": "pnpm security advisory GHSA-288g-9q44-phgg (userAgent environment placeholder expansion)",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "pnpm-10-34-10-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v10.34.10",
+          "label": "pnpm 10.34.10 release notes",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "pnpm-11-28-0-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v11.28.0",
+          "label": "pnpm 11.28.0 release notes",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "pnpm-12-7-0-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/pnpm/pnpm/releases/tag/v12.7.0",
+          "label": "pnpm 12.7.0 release notes",
+          "checked_at": "2026-12-26T22:18:51Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "bsky-rescuemysites-pnpm-288g",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/rescuemysites.bsky.social/post/3n5lzaelkcq23",
+          "label": "Bluesky post on pnpm advisory GHSA-288g-9q44-phgg",
           "checked_at": null,
           "supports": [
             "summary"

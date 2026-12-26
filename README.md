@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-26.md) · [Structured data](data/2026-12-26.json)
 
-Coverage: 26 December 2026. Updated: 26 Dec 2026 · 12:26 PM PST.
+Coverage: 26 December 2026. Updated: 26 Dec 2026 · 2:18 PM PST.
 
 ### Early signals: not yet verified
 
@@ -65,6 +65,8 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 12:26 PM PST.
 - **[HikaShop (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-hikashop-joomla-privesc-ato-157922-156700) — Act soon / Update:** Update HikaShop for Joomla to version 6.8.6 or later.
 - **[Dozzle (Docker log viewer)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dozzle-notifications-csrf-160333) — Act soon / Update:** Update Dozzle to version 11.6.0 or later, and review notification rules and webhook dispatchers for entries you did not create.
 - **[BwPostman (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-bwpostman-joomla-subscriber-idor-156699) — Act soon / Update:** Update BwPostman for Joomla to version 4.4.0 or later.
+- **[Ash (Elixir framework)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-ash) — Act soon / Update:** Update Ash to 3.43.0 or later. The advisories recommend setting config :ash, :keyset\_signing\_secret so keysets are encrypted.
+- **[pnpm package manager](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-pnpm) — Act soon / Update:** Update pnpm to 10.34.10, 11.28.0 or 12.7.0 or later on your release line. Until then, avoid running pnpm install in repositories you do not trust, and if you did, rotate registry tokens that were in the environment.
 - **[MeTube](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-metube-ffmpeg-ssrf-ghsa-4ww3) — Monitor / Update:** Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW\_PRIVATE\_ADDRESSES disabled unless needed.
 - **[MCP Inspector (@modelcontextprotocol/inspector)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mcp-inspector-focus-hijack-ghsa-xxr8) — Monitor / Update:** Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.
 
