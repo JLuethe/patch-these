@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-26T02:23:22Z",
+  "updated_at": "2026-12-26T04:25:36Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -97,6 +97,19 @@
         "openclaw-mcporter-dns-rebinding-159434",
         "mit-krb5-kdb-memory-corruption-144715",
         "apple-ios-27-safari-chain-sl0pra1n-dec2026"
+      ]
+    },
+    {
+      "at": "2026-12-26T04:25:36Z",
+      "summary": "8 PM PT social scan: added 6 verified Act soon items — authentik CVE-2026-160086 & CVE-2026-160087 critical auth bypasses (CVSS 9.3 / 9.4, fixed in 2026.5.9 / 2026.8.7), jackc/pgx CVE-2026-160082 sslmode=verify-ca TLS validation bypass (CVSS 9.1, fixed in 5.14.0), OpenSign CVE-2026-160093 unauthenticated OTP account takeover (CVSS 9.3, fixed in 3.3.1), Teable CVE-2026-160088 Sign in with Apple account takeover (CVSS 9.2, fixed in release.2026-11-26T23-38-15Z.4093), Portainer CVE-2026-160085 container recreate missing authorization (CVSS 3.1 8.3, fixed in 2.45.5 / 3.2.0), and Solace Event Broker CVE-2026-146900 web transport heap buffer overflow (CVSS 9.9, fixed in 10.8.1.638 / 10.25.0.435 / 10.26.0.9280 / 10.26.11.15216) — plus 1 early-signal Act now exploitation alert for ByteDance UI-TARS-desktop CVE-2026-81735 (CVSS 10.0 MCP RCE, reported added to VulnCheck KEV).",
+      "item_ids": [
+        "authentik-auth-bypass-160086-160087",
+        "jackc-pgx-tls-verify-ca-160082",
+        "opensign-otp-account-takeover-160093",
+        "teable-apple-signin-takeover-160088",
+        "portainer-container-recreate-authz-160085",
+        "solace-event-broker-web-transport-overflow-146900",
+        "bytedance-ui-tars-desktop-mcp-rce-81735"
       ]
     }
   ],
@@ -4426,6 +4439,801 @@
         }
       ],
       "gaps": "The sl0pra1n Safari chain itself has not been independently reproduced or verified; all four referenced CVEs are confirmed patched in iOS 27.3.1+."
+    },
+    {
+      "id": "authentik-auth-bypass-160086-160087",
+      "product": "authentik",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p",
+        "original_published_at": "2026-11-25T14:52:41Z",
+        "first_seen_at": "2026-12-26T04:15:40Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two critical unauthenticated authentication bypasses in authentik (CVE-2026-160086 CVSS 4.0 9.3 / 3.1 9.1 in nginx forward-auth path normalization, and CVE-2026-160087 CVSS 4.0 9.4 / 3.1 8.7 in OAuth2 federated JWT username matching); both fixed in 2026.5.9 and 2026.8.7.",
+      "cves": [
+        "CVE-2026-160086",
+        "CVE-2026-160087"
+      ],
+      "affected": "authentik versions before 2026.5.9 and 2026.8.0 before 2026.8.7 (nginx forward-auth proxy outpost for CVE-2026-160086; OAuth2 federated JWT sources for CVE-2026-160087).",
+      "fixes": [
+        {
+          "component": "authentik",
+          "version": "2026.5.9",
+          "platform": null,
+          "branch": "2026.5",
+          "cves": [
+            "CVE-2026-160086",
+            "CVE-2026-160087"
+          ],
+          "source_ids": [
+            "authentik-ghsa-55mc",
+            "authentik-ghsa-6v2c",
+            "cve-2026-160086-mitre",
+            "cve-2026-160087-mitre"
+          ]
+        },
+        {
+          "component": "authentik",
+          "version": "2026.8.7",
+          "platform": null,
+          "branch": "2026.8",
+          "cves": [
+            "CVE-2026-160086",
+            "CVE-2026-160087"
+          ],
+          "source_ids": [
+            "authentik-ghsa-55mc",
+            "authentik-ghsa-6v2c",
+            "cve-2026-160086-mitre",
+            "cve-2026-160087-mitre"
+          ]
+        }
+      ],
+      "summary": "Two critical authentication bypasses in authentik received CVE assignments on December 26, 2026. CVE-2026-160086 (GHSA-55mc-jpww-xm3p, CVSS 4.0 9.3 / 3.1 9.1) lets unauthenticated attackers bypass session checks in the proxy outpost's nginx forward-auth handler using crafted paths under /outpost.goauthentik.io with encoded traversal sequences. CVE-2026-160087 (GHSA-6v2c-352p-ghmw, CVSS 4.0 9.4 / 3.1 8.7) matches OAuth2 federated JWTs to existing users by username alone, letting an attacker who can get a federated OIDC source to issue a JWT with a chosen username obtain tokens as that user and convert the account into a service account.",
+      "action": "Upgrade authentik and its proxy outposts to 2026.5.9 (2026.5 branch) or 2026.8.7 (2026.8 branch) or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160086-mitre",
+          "cve-2026-160087-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160086",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160086-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160086",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160086-mitre",
+            "authentik-ghsa-55mc"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160087",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160087-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160087",
+          "score": 8.7,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160087-mitre",
+            "authentik-ghsa-6v2c"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "authentik-ghsa-55mc",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p",
+          "label": "authentik Advisory GHSA-55mc-jpww-xm3p (Nginx Forward-Auth Bypass)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "authentik-ghsa-6v2c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/goauthentik/authentik/security/advisories/GHSA-6v2c-352p-ghmw",
+          "label": "authentik Advisory GHSA-6v2c-352p-ghmw (Federated JWT Username Matching)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160086-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160086",
+          "label": "MITRE CVE Record: CVE-2026-160086 (CVSS 4.0 9.3)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-160087-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160087",
+          "label": "MITRE CVE Record: CVE-2026-160087 (CVSS 4.0 9.4)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jackc-pgx-tls-verify-ca-160082",
+      "product": "jackc/pgx",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx",
+        "original_published_at": "2026-12-25T02:11:59Z",
+        "first_seen_at": "2026-12-26T04:15:40Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical TLS certificate validation flaw (CVE-2026-160082, CVSS 4.0 9.1 / 3.1 7.4) in the widely used Go PostgreSQL driver jackc/pgx 5.0.0–5.13.x lets an on-path attacker impersonate the database server and capture credentials when sslmode=verify-ca is used without a root certificate; fixed in 5.14.0.",
+      "cves": [
+        "CVE-2026-160082"
+      ],
+      "affected": "Go applications using github.com/jackc/pgx/v5 versions 5.0.0 before 5.14.0 with sslmode=verify-ca and no explicit root certificate file.",
+      "fixes": [
+        {
+          "component": "github.com/jackc/pgx/v5",
+          "version": "5.14.0",
+          "platform": null,
+          "branch": "5.x",
+          "cves": [
+            "CVE-2026-160082"
+          ],
+          "source_ids": [
+            "pgx-ghsa-w722",
+            "cve-2026-160082-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160082 (GHSA-w722-7wvf-5whx, CVSS 4.0 9.1 / 3.1 7.4) is an improper certificate host validation vulnerability in configTLS() in pgconn/config.go of jackc/pgx v5 (5.0.0 before 5.14.0). When sslmode=verify-ca is configured without a root certificate file, pgx accepts any publicly trusted certificate for any hostname, allowing a network attacker to impersonate the PostgreSQL server, capture client passwords, and read or alter query traffic.",
+      "action": "Upgrade github.com/jackc/pgx/v5 to v5.14.0 or later and rebuild Go services; prefer sslmode=verify-full or configure an explicit sslrootcert where applicable.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160082-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160082",
+          "score": 9.1,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160082-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160082",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160082-mitre",
+            "pgx-ghsa-w722"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pgx-ghsa-w722",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx",
+          "label": "jackc/pgx Advisory GHSA-w722-7wvf-5whx (sslmode=verify-ca validation bypass)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160082-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160082",
+          "label": "MITRE CVE Record: CVE-2026-160082 (CVSS 4.0 9.1)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opensign-otp-account-takeover-160093",
+      "product": "OpenSign",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/OpenSignLabs/OpenSign/releases/tag/v3.3.1",
+        "original_published_at": "2026-12-07T13:52:22Z",
+        "first_seen_at": "2026-12-26T04:15:40Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical unauthenticated account takeover (CVE-2026-160093, CVSS 4.0 9.3 / 3.1 9.1) in OpenSign before 3.3.1 lets anyone with the public Parse app ID forge email login OTP codes for any user; fixed in v3.3.1.",
+      "cves": [
+        "CVE-2026-160093"
+      ],
+      "affected": "OpenSign self-hosted servers before version 3.3.1.",
+      "fixes": [
+        {
+          "component": "OpenSign",
+          "version": "3.3.1",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-160093"
+          ],
+          "source_ids": [
+            "opensign-v3-3-1",
+            "cve-2026-160093-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160093 (CVSS 4.0 9.3 / 3.1 9.1, published December 26, 2026) is a missing authorization flaw in the Parse class defaultdata_Otp in OpenSign before 3.3.1. Unauthenticated attackers holding the public Parse application ID can write a chosen OTP code via the Parse REST API and call AuthLoginAsMail to obtain a session token for any account.",
+      "action": "Upgrade OpenSign deployments to v3.3.1 or later and review recent AuthLoginAsMail sessions for unexpected sign-ins.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160093-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160093",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160093-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160093",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160093-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "opensign-v3-3-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/OpenSignLabs/OpenSign/releases/tag/v3.3.1",
+          "label": "OpenSign v3.3.1 release (GitHub)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160093-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160093",
+          "label": "MITRE CVE Record: CVE-2026-160093 (CVSS 4.0 9.3)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teable-apple-signin-takeover-160088",
+      "product": "Teable",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/teableio/teable/security/advisories/GHSA-qfcw-c8c7-m94m",
+        "original_published_at": "2026-11-27T08:04:44Z",
+        "first_seen_at": "2026-12-26T04:15:40Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical unauthenticated account takeover including instance admin (CVE-2026-160088, CVSS 4.0 9.2 / 3.1 8.1) in Teable instances with Sign in with Apple enabled; fixed in release.2026-11-26T23-38-15Z.4093.",
+      "cves": [
+        "CVE-2026-160088"
+      ],
+      "affected": "Teable deployments before release.2026-11-26T23-38-15Z.4093 with Sign in with Apple enabled.",
+      "fixes": [
+        {
+          "component": "Teable",
+          "version": "release.2026-11-26T23-38-15Z.4093",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160088"
+          ],
+          "source_ids": [
+            "teable-ghsa-qfcw",
+            "cve-2026-160088-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160088 (GHSA-qfcw-c8c7-m94m, CVSS 4.0 9.2 / 3.1 8.1, CVE published December 26, 2026) is an improper authentication flaw in Teable's AppleStrategy.readProfile() before release.2026-11-26T23-38-15Z.4093. The handler trusts the unsigned user email form field in POST /api/auth/apple/callback when the email scope is omitted, allowing an unauthenticated attacker to link an Apple identity to and take over any existing account, including the instance administrator.",
+      "action": "Upgrade Teable to release.2026-11-26T23-38-15Z.4093 or later (or disable Sign in with Apple until upgraded).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160088-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160088",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160088-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160088",
+          "score": 8.1,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160088-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "teable-ghsa-qfcw",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/teableio/teable/security/advisories/GHSA-qfcw-c8c7-m94m",
+          "label": "Teable Advisory GHSA-qfcw-c8c7-m94m (Sign in with Apple account takeover)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160088-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160088",
+          "label": "MITRE CVE Record: CVE-2026-160088 (CVSS 4.0 9.2)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portainer-container-recreate-authz-160085",
+      "product": "Portainer",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/portainer/portainer/security/advisories/GHSA-jx29-p68r-pvh9",
+        "original_published_at": "2026-12-10T01:42:25Z",
+        "first_seen_at": "2026-12-26T04:15:40Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity authorization bypass (CVE-2026-160085, CVSS 3.1 8.3 / 4.0 7.2) in Portainer 2.18.4–2.45.4 and 3.0.0–3.1.x lets non-admin users with Docker environment access recreate restricted containers and expose environment variable secrets; fixed in 2.45.5 and 3.2.0.",
+      "cves": [
+        "CVE-2026-160085"
+      ],
+      "affected": "Portainer 2.18.4 before 2.45.5 and 3.0.0 before 3.2.0.",
+      "fixes": [
+        {
+          "component": "Portainer",
+          "version": "2.45.5",
+          "platform": null,
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-160085"
+          ],
+          "source_ids": [
+            "portainer-ghsa-jx29",
+            "cve-2026-160085-mitre"
+          ]
+        },
+        {
+          "component": "Portainer",
+          "version": "3.2.0",
+          "platform": null,
+          "branch": "3.x",
+          "cves": [
+            "CVE-2026-160085"
+          ],
+          "source_ids": [
+            "portainer-ghsa-jx29",
+            "cve-2026-160085-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160085 (GHSA-jx29-p68r-pvh9, CVSS 3.1 8.3 / 4.0 7.2, CVE published December 26, 2026) is a missing authorization flaw in Portainer's container recreate handler (2.18.4 before 2.45.5 and 3.0.0 before 3.2.0) that skips container resource control checks. Authenticated non-administrator users with Docker environment access can recreate restricted containers by ID or name, exposing environment variable secrets and dropping owner restrictions.",
+      "action": "Upgrade Portainer to 2.45.5 (2.x) or 3.2.0 (3.x) or later, especially on multi-tenant instances where non-admin users share Docker environments.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160085-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160085",
+          "score": 8.3,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160085-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160085",
+          "score": 7.2,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-160085-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "portainer-ghsa-jx29",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/portainer/portainer/security/advisories/GHSA-jx29-p68r-pvh9",
+          "label": "Portainer Advisory GHSA-jx29-p68r-pvh9 (Container Recreate Missing Authorization)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160085-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160085",
+          "label": "MITRE CVE Record: CVE-2026-160085 (CVSS 3.1 8.3)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solace-event-broker-web-transport-overflow-146900",
+      "product": "Solace Event Broker (PubSub+)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://solace.com/support/cve-2026-146900-web-transport-heap-buffer-overflow-length-calculation/",
+        "original_published_at": "2026-12-14T21:00:00Z",
+        "first_seen_at": "2026-12-26T04:15:40Z",
+        "detected_via": "mastodon"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated heap-based buffer overflow in Solace Event Broker web transport message reassembly (CVE-2026-146900, CNA CVSS 4.0 9.9; Solace confirms remote broker restart/DoS and CVE record notes possible further impact); fixed in 10.8.1.638, 10.25.0.435, 10.26.0.9280, and 10.26.11.15216.",
+      "cves": [
+        "CVE-2026-146900"
+      ],
+      "affected": "Solace Event Broker (software event brokers, appliances, and Solace Cloud) versions before 10.8.1.638, 10.25.0.435, 10.26.0.9280, and 10.26.11.15216 with the web transport service enabled.",
+      "fixes": [
+        {
+          "component": "Solace Event Broker",
+          "version": "10.8.1.638",
+          "platform": null,
+          "branch": "10.8",
+          "cves": [
+            "CVE-2026-146900"
+          ],
+          "source_ids": [
+            "solace-sol-158600",
+            "cve-2026-146900-mitre"
+          ]
+        },
+        {
+          "component": "Solace Event Broker",
+          "version": "10.25.0.435",
+          "platform": null,
+          "branch": "10.25",
+          "cves": [
+            "CVE-2026-146900"
+          ],
+          "source_ids": [
+            "solace-sol-158600",
+            "cve-2026-146900-mitre"
+          ]
+        },
+        {
+          "component": "Solace Event Broker",
+          "version": "10.26.0.9280",
+          "platform": null,
+          "branch": "10.26.0",
+          "cves": [
+            "CVE-2026-146900"
+          ],
+          "source_ids": [
+            "solace-sol-158600",
+            "cve-2026-146900-mitre"
+          ]
+        },
+        {
+          "component": "Solace Event Broker",
+          "version": "10.26.11.15216",
+          "platform": null,
+          "branch": "10.26.11",
+          "cves": [
+            "CVE-2026-146900"
+          ],
+          "source_ids": [
+            "solace-sol-158600",
+            "cve-2026-146900-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-146900 (Solace SOL-158600, CVSS 4.0 9.9, CVE published December 26, 2026) is an integer underflow and resulting heap-based buffer overflow in the HTTP/WebSocket web transport message parser of Solace Event Brokers. Remote unauthenticated attackers can trigger a denial of service (event broker restart), and the CVE record notes possible further impact. Solace notes the web transport service is disabled by default on self-managed enterprise brokers.",
+      "action": "Upgrade Solace Event Brokers to 10.8.1.638, 10.25.0.435, 10.26.0.9280, or 10.26.11.15216 (or later). If immediate upgrade is not possible, disable the web transport service on broker nodes.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-146900-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-146900",
+          "score": 9.9,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-146900-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "solace-sol-158600",
+          "kind": "vendor_advisory",
+          "url": "https://solace.com/support/cve-2026-146900-web-transport-heap-buffer-overflow-length-calculation/",
+          "label": "Solace Security Advisory SOL-158600 (CVE-2026-146900)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-146900-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-146900",
+          "label": "MITRE CVE Record: CVE-2026-146900 (CVSS 4.0 9.9)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bytedance-ui-tars-desktop-mcp-rce-81735",
+      "product": "ByteDance UI-TARS-desktop",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://exploitpulse.com/event/vulncheck-cve-2026-81735",
+        "original_published_at": "2026-12-26T02:31:00Z",
+        "first_seen_at": "2026-12-26T04:15:40Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "ExploitPulse reports that VulnCheck KEV added ByteDance UI-TARS-desktop CVE-2026-81735 (CVSS 10.0 unauthenticated MCP server binding to all interfaces exposing arbitrary command execution) as exploited in the wild on December 26, 2026; not yet in CISA KEV.",
+      "cves": [
+        "CVE-2026-81735"
+      ],
+      "affected": "ByteDance UI-TARS-desktop (@agent-infra/mcp-http-server) prior to commit c2ad42e3eb9b27830db41a3e6f51ca7179d9b168 (PR #1918).",
+      "fixes": [],
+      "summary": "ExploitPulse reported on December 26, 2026 that VulnCheck KEV listed CVE-2026-81735 (CVSS 4.0 10.0 / 3.1 10.0) in ByteDance UI-TARS-desktop as exploited in the wild. In affected builds, @agent-infra/mcp-http-server defaulted its listen address to '::' with optional authentication middleware, exposing Streamable HTTP and SSE MCP transports on every network interface and allowing unauthenticated remote command execution. CISA KEV does not list this CVE yet, and the VulnCheck KEV entry has not yet been independently checked via VulnCheck directly.",
+      "action": "Update ByteDance UI-TARS-desktop to a build containing commit c2ad42e3eb9b27830db41a3e6f51ca7179d9b168 (PR #1918) immediately, and ensure MCP HTTP/SSE servers are bound only to localhost and protected by authentication.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-81735",
+          "score": 10,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-81735-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-81735",
+          "score": 10,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-81735-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "exploitpulse-81735",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/vulncheck-cve-2026-81735",
+          "label": "ExploitPulse: VulnCheck KEV listing report for CVE-2026-81735 (Dec 26, 2026)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-81735-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-81735",
+          "label": "MITRE CVE Record: CVE-2026-81735 (CVSS 10.0)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "ui-tars-pr-1918",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/bytedance/UI-TARS-desktop/pull/1918",
+          "label": "ByteDance UI-TARS-desktop PR #1918 (fix commit c2ad42e)",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "bsky-exploitpulse-81735",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/exploitpulse.bsky.social/post/3n5k3kwfpyg2f",
+          "label": "Bluesky (@exploitpulse.bsky.social): VulnCheck KEV alert for CVE-2026-81735",
+          "checked_at": "2026-12-26T04:25:36Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "gaps": "Exploitation in the wild is reported via ExploitPulse citing VulnCheck KEV and has not yet been independently verified directly against VulnCheck or CISA KEV."
     }
   ]
 }
