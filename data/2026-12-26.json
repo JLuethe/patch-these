@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-26T10:26:12Z",
+  "updated_at": "2026-12-26T12:29:42Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -17,12 +17,24 @@
         "metube-ffmpeg-ssrf-ghsa-4ww3",
         "mcp-inspector-focus-hijack-ghsa-xxr8"
       ]
+    },
+    {
+      "at": "2026-12-26T12:29:42Z",
+      "summary": "4 AM PT social scan: added 3 Act now items (Apinizer API Gateway CVE-2026-160189/160190/160191, AsyncSSH GHSA-hpxj-cq36-h85j, SEPPmail GINA active exploitation early signal) and 3 Act soon items (Moyasar Payments CVE-2026-160083, WordPress Text To Speech TTS Accessibility CVE-2026-158772, WordPress Order Limit for WooCommerce CVE-2026-159023).",
+      "item_ids": [
+        "apinizer-api-gw-auth-bypass-160189-160191",
+        "asyncssh-x509-auth-bypass-ghsa-hpxj",
+        "seppmail-gina-self-reg-exploitation-dec2026",
+        "moyasar-payments-callback-bypass-160083",
+        "wordpress-text-to-audio-poi-158772",
+        "wordpress-wc-order-limit-csrf-159023"
+      ]
     }
   ],
   "featured_item_ids": [
-    "translate5-obsolete-worker-api-105084",
-    "oco-server-deploy-rule-authz-160090",
-    "openstack-glance-ssrf-ossa-2026-038"
+    "apinizer-api-gw-auth-bypass-160189-160191",
+    "asyncssh-x509-auth-bypass-ghsa-hpxj",
+    "translate5-obsolete-worker-api-105084"
   ],
   "items": [
     {
@@ -906,6 +918,515 @@
           "supports": [
             "fixes",
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apinizer-api-gw-auth-bypass-160189-160191",
+      "product": "Apinizer API Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-160191",
+        "original_published_at": "2026-12-26T11:14:56Z",
+        "first_seen_at": "2026-12-26T12:22:57Z",
+        "detected_via": "x:auth"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Three unauthenticated Critical authentication bypass flaws (CVSS 3.1 9.8, 9.4, and 9.1) in PruvaSoft Apinizer API Gateway before 2027.01.02, including hard-coded cryptographic keys in the API Gateway Manager and missing authentication in the Cache Module.",
+      "cves": [
+        "CVE-2026-160189",
+        "CVE-2026-160190",
+        "CVE-2026-160191"
+      ],
+      "affected": "PruvaSoft Apinizer API Gateway versions before 2027.01.02.",
+      "fixes": [
+        {
+          "component": "Apinizer API Gateway",
+          "version": "2027.01.02",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160189",
+            "CVE-2026-160190",
+            "CVE-2026-160191"
+          ],
+          "source_ids": [
+            "cve-2026-160189-mitre",
+            "cve-2026-160190-mitre",
+            "cve-2026-160191-mitre"
+          ]
+        }
+      ],
+      "summary": "Three Critical authentication bypass vulnerabilities published on December 26, 2026 affect PruvaSoft Apinizer API Gateway before 2027.01.02: use of hard-coded cryptographic keys in the API Gateway Manager (CVE-2026-160191, CVSS 3.1 9.8), missing authentication for critical functions in the Cache Module (CVE-2026-160190, CVSS 3.1 9.4), and improper cryptographic signature verification (CVE-2026-160189, CVSS 3.1 9.1). All three are reachable over the network without credentials or user interaction.",
+      "action": "Upgrade PruvaSoft Apinizer API Gateway to 2027.01.02 or later immediately, and restrict network access to the API Gateway Manager and Cache Module interfaces while patching.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160191-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160191",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160191-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160190",
+          "score": 9.4,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160190-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160189",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160189-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160191-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160191",
+          "label": "MITRE CVE-2026-160191 record (hard-coded cryptographic keys, CVSS 9.8)",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-160190-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160190",
+          "label": "MITRE CVE-2026-160190 record (missing auth in Cache Module, CVSS 9.4)",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "cve-2026-160189-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160189",
+          "label": "MITRE CVE-2026-160189 record (improper signature verification, CVSS 9.1)",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "usom-tr-26-1820",
+          "kind": "vendor_advisory",
+          "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1820",
+          "label": "USOM TR-26-1820 advisory for Apinizer API Gateway",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asyncssh-x509-auth-bypass-ghsa-hpxj",
+      "product": "AsyncSSH",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://github.com/ronf/asyncssh/security/advisories/GHSA-hpxj-cq36-h85j",
+        "original_published_at": "2026-12-26T00:00:00Z",
+        "first_seen_at": "2026-12-26T12:22:57Z",
+        "detected_via": "x:auth"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical authentication bypass in AsyncSSH <= 2.24.2 (GHSA-hpxj-cq36-h85j, no CVE yet) that bypasses the prior 2.24.2 fix for GHSA-fc6g-2vwf-pcv6: peers can inject their own trusted X.509 CA root, affecting default clients and X.509-enabled servers with pyOpenSSL installed.",
+      "cves": [],
+      "affected": "AsyncSSH (Python/pip) versions 2.24.2 and earlier when pyOpenSSL is installed (clients using default options, even with plain host keys; servers with X.509 cert-authority or subject= authorized_keys entries).",
+      "fixes": [
+        {
+          "component": "asyncssh",
+          "version": "2.25.0",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "ghsa-hpxj-cq36-h85j"
+          ]
+        }
+      ],
+      "summary": "AsyncSSH maintainer ronf published Critical advisory GHSA-hpxj-cq36-h85j on December 26, 2026 (no CVE assigned yet) disclosing a bypass of the 2.24.2 fix for GHSA-fc6g-2vwf-pcv6. When pyOpenSSL is installed, an SSH peer can nest one X.509 certificate chain inside another so AsyncSSH treats the peer's own CA certificate as the trusted root. Malicious or intercepting servers can impersonate any host to default AsyncSSH clients, and clients can log in without valid credentials to servers using X.509 cert-authority or subject= entries.",
+      "action": "Upgrade asyncssh to 2.25.0 or later immediately. If you cannot upgrade yet and do not need X.509 certificates, uninstall pyOpenSSL; otherwise set x509_trusted_certs=None on clients and remove X.509 cert-authority and subject= entries from server authorized_keys.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-hpxj-cq36-h85j"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-hpxj-cq36-h85j",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ronf/asyncssh/security/advisories/GHSA-hpxj-cq36-h85j",
+          "label": "GitHub Security Advisory GHSA-hpxj-cq36-h85j (ronf/asyncssh)",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "x-hazemomier-asyncssh",
+          "kind": "social_report",
+          "url": "https://x.com/hazemomier/status/2136788799640129771",
+          "label": "X post by @hazemomier",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seppmail-gina-self-reg-exploitation-dec2026",
+      "product": "SEPPmail GINA",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://smtpedia.com/seppmail-gina-encrypted-email-portal-disabled-self-registration-flaw/",
+        "original_published_at": "2026-12-26T00:00:00Z",
+        "first_seen_at": "2026-12-26T12:19:19Z",
+        "detected_via": "bluesky:silent_fix"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Early exploitation signal: SMTPedia reports that attackers actively exploited a self-registration flaw in SEPPmail's GINA encrypted email portal on December 23, prompting SEPPmail to shut off GINA across SEPPMAIL.cloud and ship appliance hotfix 15.1.2.2 (15.1.2.1 does not fix it).",
+      "cves": [],
+      "affected": "SEPPmail GINA encrypted email portal on SEPPMAIL.cloud and on-premises SEPPmail appliances running versions 14.x through 15.1.2.1 (and older unsupported builds).",
+      "fixes": [],
+      "summary": "SMTPedia reported on December 26, 2026 that Swiss email encryption vendor SEPPmail disabled its GINA browser decryption portal across SEPPMAIL.cloud on December 23 after attackers exploited a vulnerability in GINA self-registration against a single-digit number of cloud instances (with no reported evidence of data access or exfiltration). SEPPmail released hotfix 15.1.2.2 on December 25—noting that 15.1.2.1 does not close the flaw—and instructed on-premises appliance operators to close GINA HTTPS port 443 until patched.",
+      "action": "Check SEPPmail's official incident notice and status page immediately if you operate SEPPmail GINA on-premises appliances: verify whether GINA HTTPS port 443 should remain closed and confirm hotfix 15.1.2.2 availability directly with SEPPmail before re-enabling the portal.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "smtpedia-seppmail-gina"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "smtpedia-seppmail-gina",
+          "kind": "researcher_report",
+          "url": "https://smtpedia.com/seppmail-gina-encrypted-email-portal-disabled-self-registration-flaw/",
+          "label": "SMTPedia: SEPPmail Shuts Its GINA Encrypted Email Portal After Attackers Exploit a Self-Registration Flaw",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "affected",
+            "summary",
+            "exploitation",
+            "priority"
+          ]
+        },
+        {
+          "id": "bsky-smtpedia-seppmail",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/smtpedia.bsky.social/post/3n5kxnewgus27",
+          "label": "Bluesky post by @smtpedia.bsky.social",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ],
+      "gaps": "Reported via SMTPedia summarizing SEPPmail's incident notices; SEPPmail has not assigned a CVE or published technical details, and the vendor's status page was not directly verified."
+    },
+    {
+      "id": "moyasar-payments-callback-bypass-160083",
+      "product": "Moyasar Payments (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-160083",
+        "original_published_at": "2026-12-26T02:04:49Z",
+        "first_seen_at": "2026-12-26T12:19:19Z",
+        "detected_via": "mastodon:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 4.0 8.7 / 3.1 7.5) unauthenticated payment verification bypass in the Moyasar Payments WooCommerce plugin before 8.4.4 allowing unpaid orders to be marked paid.",
+      "cves": [
+        "CVE-2026-160083"
+      ],
+      "affected": "Moyasar Payments WordPress/WooCommerce plugin (moyasar) versions before 8.4.4.",
+      "fixes": [
+        {
+          "component": "moyasar",
+          "version": "8.4.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160083"
+          ],
+          "source_ids": [
+            "cve-2026-160083-mitre",
+            "moyasar-wp-changeset"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160083 (CVSS 4.0 8.7 / CVSS 3.1 7.5) affects the Moyasar Payments WooCommerce plugin before 8.4.4. Its handle_callback() routine marks WooCommerce orders as paid without validating payment amount, currency, or payment-ID reuse, letting unauthenticated shoppers with an unpaid order key replay a cheaper paid order's payment ID to mark expensive orders as paid.",
+      "action": "Update the Moyasar Payments WordPress plugin to 8.4.4 or later and audit recent WooCommerce orders for mismatched or reused Moyasar payment IDs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160083-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160083",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160083-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160083-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160083",
+          "label": "MITRE CVE-2026-160083 record",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "moyasar-wp-changeset",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/moyasar/#developers",
+          "label": "Moyasar Payments WordPress.org plugin changelog (8.4.4)",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-text-to-audio-poi-158772",
+      "product": "Text To Speech TTS Accessibility (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-158772",
+        "original_published_at": "2026-12-26T10:00:36Z",
+        "first_seen_at": "2026-12-26T12:19:19Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 3.1 8.8) PHP Object Injection vulnerability in the AtlasAiDev Text To Speech TTS Accessibility (text-to-audio) WordPress plugin before 2.4.5.",
+      "cves": [
+        "CVE-2026-158772"
+      ],
+      "affected": "AtlasAiDev Text To Speech TTS Accessibility (text-to-audio) WordPress plugin versions before 2.4.5.",
+      "fixes": [
+        {
+          "component": "text-to-audio",
+          "version": "2.4.5",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-158772"
+          ],
+          "source_ids": [
+            "cve-2026-158772-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-158772 (CVSS 3.1 8.8, PR:L/UI:N/C:H/I:H/A:H) is an untrusted deserialization (PHP Object Injection) vulnerability in the AtlasAiDev Text To Speech TTS Accessibility (text-to-audio) WordPress plugin before 2.4.5, published on December 26, 2026.",
+      "action": "Update the Text To Speech TTS Accessibility (text-to-audio) WordPress plugin to 2.4.5 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-158772-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158772",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-158772-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-158772-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158772",
+          "label": "MITRE CVE-2026-158772 record",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "patchstack-158772",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/text-to-audio/vulnerability/wordpress-text-to-speech-tts-accessibility-plugin-2-4-5-php-object-injection-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory for CVE-2026-158772",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-wc-order-limit-csrf-159023",
+      "product": "Order Limit for WooCommerce (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-159023",
+        "original_published_at": "2026-12-26T09:10:43Z",
+        "first_seen_at": "2026-12-26T12:19:19Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 3.1 8.8) Cross-Site Request Forgery (CSRF) vulnerability in the Xfinitysoft Order Limit for WooCommerce (wc-order-limit-lite) WordPress plugin before 4.0.2.",
+      "cves": [
+        "CVE-2026-159023"
+      ],
+      "affected": "Xfinitysoft Order Limit for WooCommerce (wc-order-limit-lite) WordPress plugin versions before 4.0.2.",
+      "fixes": [
+        {
+          "component": "wc-order-limit-lite",
+          "version": "4.0.2",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159023"
+          ],
+          "source_ids": [
+            "cve-2026-159023-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159023 (CVSS 3.1 8.8, PR:N/UI:R/C:H/I:H/A:H) is a Cross-Site Request Forgery vulnerability in the Xfinitysoft Order Limit for WooCommerce (wc-order-limit-lite) WordPress plugin before 4.0.2, published on December 26, 2026.",
+      "action": "Update the Order Limit for WooCommerce (wc-order-limit-lite) WordPress plugin to 4.0.2 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-159023-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159023",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-159023-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-159023-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159023",
+          "label": "MITRE CVE-2026-159023 record",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "patchstack-159023",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/wc-order-limit-lite/vulnerability/wordpress-order-limit-for-woocommerce-plugin-4-0-2-cross-site-request-forgery-csrf-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory for CVE-2026-159023",
+          "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "discovery"
           ]
         }
       ]
