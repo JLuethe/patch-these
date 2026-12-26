@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-25.md) · [Structured data](data/2026-12-25.json)
 
-Coverage: 25 December 2026. Updated: 25 Dec 2026 · 8:25 PM PST.
+Coverage: 25 December 2026. Updated: 25 Dec 2026 · 10:27 PM PST.
 
 ### Early signals: not yet verified
 
@@ -28,6 +28,8 @@ Coverage: 25 December 2026. Updated: 25 Dec 2026 · 8:25 PM PST.
 - **[JPKI利用者ソフト (JPKIMobile) for Android](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-jpki-android-browser-integration-157056) — Act soon / Update:** Update JPKI利用者ソフト (JPKIMobile) to version 2.5 or later via Google Play, or uninstall the app if it is no longer needed.
 - **[Magnitude CLI (@magnitudedev/cli)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-magnitude-cli-acn-cors-rce-160023) — Act soon / Update:** Update @magnitudedev/cli to 0.1.4 or later before running the ACN local service on developer workstations.
 - **[Apple macOS](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-apple-macos-metricmeasurement-lpe-113917-poc) — Act soon / Update:** Update macOS to Golden Gate 27.3, Tahoe 26.7.4, or Sequoia 15.8.4 (or later) if you have not yet installed Apple's December 2026 security updates.
+- **[SABnzbd](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-sabnzbd-dns-rebinding-ghsa-xjqv) — Act soon / Update:** Upgrade SABnzbd to version 5.2.1 or later (or pull the patched package from your OS/NAS repository) and rotate your SABnzbd API key if you used the affected configuration.
+- **[Model Context Protocol mcp-server-git](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-mcp-server-git-url-cred-leak-2026-12-25) — Act soon / Update:** Upgrade mcp-server-git to 2026.12.25 (MCP reference servers v2.10.0) and avoid embedding static personal access tokens in Git remote URLs.
 - **[BlueZ](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-bluez-sdp-serializer-heap-overflow-159595) — Monitor / Mitigate:** Monitor your Linux distribution's BlueZ security updates and apply the patched package once released; disable Bluetooth on servers that do not require it.
 
 ### For app and server owners
@@ -76,8 +78,17 @@ Coverage: 25 December 2026. Updated: 25 Dec 2026 · 8:25 PM PST.
 - **[Teable](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-teable-apple-signin-takeover-160088) — Act soon / Update:** Upgrade Teable to release.2026-11-26T23-38-15Z.4093 or later (or disable Sign in with Apple until upgraded).
 - **[Portainer](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-portainer-container-recreate-authz-160085) — Act soon / Update:** Upgrade Portainer to 2.45.5 (2.x) or 3.2.0 (3.x) or later, especially on multi-tenant instances where non-admin users share Docker environments.
 - **[Solace Event Broker (PubSub+)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-solace-event-broker-web-transport-overflow-146900) — Act soon / Update:** Upgrade Solace Event Brokers to 10.8.1.638, 10.25.0.435, 10.26.0.9280, or 10.26.11.15216 (or later). If immediate upgrade is not possible, disable the web transport service on broker nodes.
+- **[vLLM](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-vllm-responses-mcp-cred-leak-ghsa-q476) — Act soon / Update:** Upgrade vllm to version 0.27.0 or later. If you cannot upgrade immediately, avoid passing MCP transport credentials (headers/authorization) through the non-Harmony POST /v1/responses path and rotate any MCP credentials that may have been exposed.
+- **[Stellar Cyber Agent Sensor for Windows](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-stellar-cyber-agent-sensor-cmdi-90665) — Act soon / Update:** Upgrade Stellar Cyber Agent Sensor for Windows to version 6.6.0 or later and verify that sensor configuration files and management channels are restricted to administrators.
+- **[@smenikdov/libreoffice-convert](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-smenikdov-libreoffice-convert-cmdi-160131) — Act soon / Update:** Upgrade @smenikdov/libreoffice-convert to version 1.0.6 or later and validate output paths and file extensions strictly before passing them to conversion helpers.
+- **[wvp-GB28181-pro](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-wvp-gb28181-pro-apikey-privesc-160127) — Act soon / Mitigate:** Build from a revision including commit 6aa658cdabd9782a8ef3769c2db5d12b471a2fc7 (or wait for the next tagged release), restrict access to the management interface, and audit/revoke any unexpected API keys.
+- **[Bigship REST API (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-wordpress-bigship-rest-api-115737) — Act soon / Update:** Update the Bigship REST API WordPress plugin to version 1.0.11 or later, review access logs for unauthorized REST requests, and rotate WooCommerce REST API keys if the site ran a vulnerable version.
+- **[SABnzbd](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-sabnzbd-dns-rebinding-ghsa-xjqv) — Act soon / Update:** Upgrade SABnzbd to version 5.2.1 or later (or pull the patched package from your OS/NAS repository) and rotate your SABnzbd API key if you used the affected configuration.
+- **[Model Context Protocol mcp-server-git](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-mcp-server-git-url-cred-leak-2026-12-25) — Act soon / Update:** Upgrade mcp-server-git to 2026.12.25 (MCP reference servers v2.10.0) and avoid embedding static personal access tokens in Git remote URLs.
 - **[Dropbear SSH](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-dropbear-ssh-permitopen-streamlocal-159628) — Monitor / Update:** Update Dropbear SSH to 2026.95 during regular maintenance, prioritizing systems or embedded devices that rely on authorized\_keys permitopen restrictions.
 - **[BlueZ](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-bluez-sdp-serializer-heap-overflow-159595) — Monitor / Mitigate:** Monitor your Linux distribution's BlueZ security updates and apply the patched package once released; disable Bluetooth on servers that do not require it.
+- **[css-select](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-css-select-sibling-dos-160132) — Monitor / Mitigate:** Monitor fb55/css-select PR #1995 for a patched release; in the meantime, cap input HTML size and processing time when running CSS selectors over untrusted documents.
+- **[llm-d-router](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-llm-d-router-pd-sidecar-oom-160128) — Monitor / Mitigate:** Deploy a build including commit 4045091a8686bfaa6e03f09335b6849d94069b92 (PR #5295) or wait for the next release, and enforce request size and pod memory limits on pd-sidecar.
 
 <!-- END GENERATED EDITION -->
 

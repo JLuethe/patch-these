@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-26T04:25:36Z",
+  "updated_at": "2026-12-26T06:27:25Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -110,6 +110,22 @@
         "portainer-container-recreate-authz-160085",
         "solace-event-broker-web-transport-overflow-146900",
         "bytedance-ui-tars-desktop-mcp-rce-81735"
+      ]
+    },
+    {
+      "at": "2026-12-26T06:27:25Z",
+      "summary": "10 PM PT full run: added 9 verified items — 7 Act soon (vLLM GHSA-q476-x8pg-j728 MCP credential exposure in non-Harmony /v1/responses fixed in 0.27.0, Stellar Cyber Agent Sensor for Windows CVE-2026-90665 SYSTEM command injection fixed in 6.6.0, @smenikdov/libreoffice-convert CVE-2026-160131 command injection fixed in 1.0.6, wvp-GB28181-pro CVE-2026-160127 API key privilege escalation fixed in commit 6aa658cd, Bigship REST API WordPress plugin CVE-2026-115737 unauth WooCommerce API key exposure fixed in 1.0.11, SABnzbd 5.2.0 GHSA-xjqv-pjjv-q6xg DNS rebinding API key leak fixed in 5.2.1, and MCP mcp-server-git 2026.12.25/v2.10.0 remote URL credential redaction fix) and 2 Monitor (css-select CVE-2026-160132 sibling-matcher DoS and llm-d-router CVE-2026-160128 pd-sidecar OOM DoS) — and updated apple-macos-metricmeasurement-lpe-113917-poc to include companion CVE-2026-112445.",
+      "item_ids": [
+        "vllm-responses-mcp-cred-leak-ghsa-q476",
+        "stellar-cyber-agent-sensor-cmdi-90665",
+        "smenikdov-libreoffice-convert-cmdi-160131",
+        "wvp-gb28181-pro-apikey-privesc-160127",
+        "wordpress-bigship-rest-api-115737",
+        "sabnzbd-dns-rebinding-ghsa-xjqv",
+        "mcp-server-git-url-cred-leak-2026-12-25",
+        "css-select-sibling-dos-160132",
+        "llm-d-router-pd-sidecar-oom-160128",
+        "apple-macos-metricmeasurement-lpe-113917-poc"
       ]
     }
   ],
@@ -3354,7 +3370,8 @@
       "fix_status": "available",
       "priority_reason": "Public writeup and proof of concept for macOS sandbox escape and local privilege escalation to root (CVE-2026-113917 via MetricMeasurement) posted on December 25, 2026; Apple patches have been available since December 14.",
       "cves": [
-        "CVE-2026-113917"
+        "CVE-2026-113917",
+        "CVE-2026-112445"
       ],
       "affected": "Apple macOS Golden Gate before 27.3, macOS Tahoe before 26.7.4, and macOS Sequoia before 15.8.4.",
       "fixes": [
@@ -3376,7 +3393,8 @@
           "platform": "macOS",
           "branch": "26.x",
           "cves": [
-            "CVE-2026-113917"
+            "CVE-2026-113917",
+            "CVE-2026-112445"
           ],
           "source_ids": [
             "apple-ht-150144"
@@ -3388,14 +3406,28 @@
           "platform": "macOS",
           "branch": "15.x",
           "cves": [
-            "CVE-2026-113917"
+            "CVE-2026-113917",
+            "CVE-2026-112445"
           ],
           "source_ids": [
             "apple-ht-150145"
           ]
+        },
+        {
+          "component": "macOS Golden Gate",
+          "version": "27.2",
+          "platform": "macOS",
+          "branch": "27.x",
+          "cves": [
+            "CVE-2026-112445"
+          ],
+          "source_ids": [
+            "apple-ht-149521",
+            "cve-2026-112445-mitre"
+          ]
         }
       ],
-      "summary": "An authorization flaw in Apple macOS (CVE-2026-113917, fixed in the December 14, 2026 security updates) allows a local app to escape the sandbox and gain root privileges. On December 25, 2026, a security researcher published a technical writeup and proof of concept targeting MetricMeasurement on X.",
+      "summary": "An authorization flaw in Apple macOS (CVE-2026-113917, fixed in the December 14, 2026 security updates) allows a local app to escape the sandbox and gain root privileges via MetricMeasurement. On December 25, 2026, a security researcher published a technical writeup and proof of concept on X; the same repository also covers companion root privilege escalation CVE-2026-112445 (fixed in macOS Golden Gate 27.2, Tahoe 26.7.4, and Sequoia 15.8.4).",
       "action": "Update macOS to Golden Gate 27.3, Tahoe 26.7.4, or Sequoia 15.8.4 (or later) if you have not yet installed Apple's December 2026 security updates.",
       "exploitation": {
         "status": "unknown",
@@ -3449,6 +3481,29 @@
           "supports": [
             "summary",
             "priority_reason"
+          ]
+        },
+        {
+          "id": "apple-ht-149521",
+          "kind": "vendor_advisory",
+          "url": "https://support.apple.com/en-us/149521",
+          "label": "Apple security advisory HT149521 (macOS Golden Gate 27.2)",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-112445-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-112445",
+          "label": "MITRE CVE Record: CVE-2026-112445 (Apple macOS root privilege escalation)",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
           ]
         }
       ]
@@ -5234,6 +5289,595 @@
         }
       ],
       "gaps": "Exploitation in the wild is reported via ExploitPulse citing VulnCheck KEV and has not yet been independently verified directly against VulnCheck or CISA KEV."
+    },
+    {
+      "id": "vllm-responses-mcp-cred-leak-ghsa-q476",
+      "product": "vLLM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-q476-x8pg-j728",
+        "original_published_at": "2026-12-24T14:32:24Z",
+        "first_seen_at": "2026-12-26T06:21:33Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity credential disclosure (GHSA-q476-x8pg-j728, CVSS 3.1 7.1) in vLLM 0.11.1–0.26.x exposes MCP transport authentication headers and tokens into the model-visible prompt on the non-Harmony POST /v1/responses path; fixed in vLLM 0.27.0.",
+      "cves": [],
+      "affected": "vllm PyPI package versions 0.11.1 before 0.27.0 when serving POST /v1/responses with MCP tools on the non-Harmony path.",
+      "fixes": [
+        {
+          "component": "vllm",
+          "version": "0.27.0",
+          "platform": null,
+          "branch": "0.x",
+          "cves": [],
+          "source_ids": [
+            "vllm-ghsa-q476"
+          ]
+        }
+      ],
+      "summary": "GitHub Security Advisory GHSA-q476-x8pg-j728 (High, CVSS 3.1 7.1, no CVE assigned yet) discloses that vLLM versions 0.11.1 through 0.26.x pass full MCP tool objects—including transport headers and authorization credentials—into the chat template on the non-Harmony POST /v1/responses path. Because the credentials enter the model-visible prompt, the model can leak them in generated responses or tool call arguments even when debug logging is disabled.",
+      "action": "Upgrade vllm to version 0.27.0 or later. If you cannot upgrade immediately, avoid passing MCP transport credentials (headers/authorization) through the non-Harmony POST /v1/responses path and rotate any MCP credentials that may have been exposed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vllm-ghsa-q476"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vllm-ghsa-q476",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-q476-x8pg-j728",
+          "label": "vLLM GitHub Security Advisory GHSA-q476-x8pg-j728 (CVSS 3.1 7.1)",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stellar-cyber-agent-sensor-cmdi-90665",
+      "product": "Stellar Cyber Agent Sensor for Windows",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://docs.stellarcyber.ai/GettingStarted/Common/Reference-Security-Advisories.htm#CVE-2026-90665",
+        "original_published_at": "2026-12-26T04:16:43Z",
+        "first_seen_at": "2026-12-26T06:17:08Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "OS command injection in Stellar Cyber Agent Sensor for Windows before 6.6.0 (CVE-2026-90665) allows local attackers who can modify sensor configuration or control the management channel to execute arbitrary commands as NT AUTHORITY\\SYSTEM; fixed in 6.6.0.",
+      "cves": [
+        "CVE-2026-90665"
+      ],
+      "affected": "Stellar Cyber Agent Sensor for Windows versions before 6.6.0.",
+      "fixes": [
+        {
+          "component": "Stellar Cyber Agent Sensor for Windows",
+          "version": "6.6.0",
+          "platform": "Windows",
+          "branch": "6.6.x",
+          "cves": [
+            "CVE-2026-90665"
+          ],
+          "source_ids": [
+            "cve-2026-90665-mitre",
+            "stellar-cyber-90665"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-90665 is an OS command injection vulnerability in the Stellar Cyber Agent Sensor for Windows prior to version 6.6.0. A local attacker who can modify the sensor configuration or control its management channel can run arbitrary operating-system commands with NT AUTHORITY\\SYSTEM privileges.",
+      "action": "Upgrade Stellar Cyber Agent Sensor for Windows to version 6.6.0 or later and verify that sensor configuration files and management channels are restricted to administrators.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-90665-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "stellar-cyber-90665",
+          "kind": "vendor_advisory",
+          "url": "https://docs.stellarcyber.ai/GettingStarted/Common/Reference-Security-Advisories.htm#CVE-2026-90665",
+          "label": "Stellar Cyber Security Advisory: CVE-2026-90665",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-90665-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-90665",
+          "label": "MITRE CVE Record: CVE-2026-90665",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smenikdov-libreoffice-convert-cmdi-160131",
+      "product": "@smenikdov/libreoffice-convert",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/smenikdov/libreoffice-convert/releases/tag/v1.0.6",
+        "original_published_at": "2026-12-26T03:23:20Z",
+        "first_seen_at": "2026-12-26T06:17:08Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "OS command injection (CVE-2026-160131) in @smenikdov/libreoffice-convert before 1.0.6 allows arbitrary command execution when attacker-influenced output directory or extension values reach convertWordFiles(); fixed in 1.0.6.",
+      "cves": [
+        "CVE-2026-160131"
+      ],
+      "affected": "Node.js applications using @smenikdov/libreoffice-convert versions before 1.0.6.",
+      "fixes": [
+        {
+          "component": "@smenikdov/libreoffice-convert",
+          "version": "1.0.6",
+          "platform": null,
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-160131"
+          ],
+          "source_ids": [
+            "libreoffice-convert-v106",
+            "cve-2026-160131-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160131 is an OS command injection vulnerability in convertWordFiles() of the @smenikdov/libreoffice-convert Node.js package before version 1.0.6. Unquoted outputDir and weakly validated extOutput parameters allow attackers who can influence those arguments to execute arbitrary OS commands on the host.",
+      "action": "Upgrade @smenikdov/libreoffice-convert to version 1.0.6 or later and validate output paths and file extensions strictly before passing them to conversion helpers.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160131-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "libreoffice-convert-v106",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/smenikdov/libreoffice-convert/releases/tag/v1.0.6",
+          "label": "smenikdov/libreoffice-convert Release v1.0.6",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160131-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160131",
+          "label": "MITRE CVE Record: CVE-2026-160131",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wvp-gb28181-pro-apikey-privesc-160127",
+      "product": "wvp-GB28181-pro",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/648540858/wvp-GB28181-pro/commit/6aa658cdabd9782a8ef3769c2db5d12b471a2fc7",
+        "original_published_at": "2026-12-26T03:23:24Z",
+        "first_seen_at": "2026-12-26T06:17:08Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Missing authorization in UserApiKeyController of wvp-GB28181-pro through v2.7.4-20260107 (CVE-2026-160127) lets authenticated non-administrators mint or read non-expiring API keys; a fix commit exists on GitHub but no tagged release is published yet.",
+      "cves": [
+        "CVE-2026-160127"
+      ],
+      "affected": "wvp-GB28181-pro through release v2.7.4-20260107.",
+      "fixes": [],
+      "summary": "CVE-2026-160127 is a missing authorization vulnerability in UserApiKeyController of wvp-GB28181-pro through v2.7.4-20260107. Authenticated non-administrator users can call the add or userApiKeys handlers to create non-expiring API keys or read existing keys, escalating privileges. A fix was committed in 6aa658cd, though no newer release tag has been cut yet.",
+      "action": "Build from a revision including commit 6aa658cdabd9782a8ef3769c2db5d12b471a2fc7 (or wait for the next tagged release), restrict access to the management interface, and audit/revoke any unexpected API keys.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160127-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wvp-commit-6aa658cd",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/648540858/wvp-GB28181-pro/commit/6aa658cdabd9782a8ef3769c2db5d12b471a2fc7",
+          "label": "wvp-GB28181-pro fix commit 6aa658cd",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160127-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160127",
+          "label": "MITRE CVE Record: CVE-2026-160127",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-bigship-rest-api-115737",
+      "product": "Bigship REST API (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://wpscan.com/vulnerability/cfa38564-8e33-472c-8155-8c8818ca83d4/",
+        "original_published_at": "2026-12-25T06:00:08Z",
+        "first_seen_at": "2026-12-26T06:22:04Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated broken access control in the Bigship REST API WordPress plugin (1.0.3–1.0.10, CVE-2026-115737) exposes WooCommerce store admin API keys and lets unauthenticated attackers modify order statuses or delete API keys; fixed in 1.0.11.",
+      "cves": [
+        "CVE-2026-115737"
+      ],
+      "affected": "WordPress sites running the Bigship REST API plugin versions 1.0.3 through 1.0.10.",
+      "fixes": [
+        {
+          "component": "Bigship REST API WordPress plugin",
+          "version": "1.0.11",
+          "platform": "WordPress",
+          "branch": "1.x",
+          "cves": [
+            "CVE-2026-115737"
+          ],
+          "source_ids": [
+            "cve-2026-115737-mitre",
+            "wpscan-115737"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-115737 affects the Bigship REST API WordPress plugin versions 1.0.3 through 1.0.10. A shared REST API permission check fails to reject unauthenticated requests, allowing unauthenticated visitors to disclose WooCommerce store administrator API keys, update order statuses, and delete API keys.",
+      "action": "Update the Bigship REST API WordPress plugin to version 1.0.11 or later, review access logs for unauthorized REST requests, and rotate WooCommerce REST API keys if the site ran a vulnerable version.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-115737-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "wpscan-115737",
+          "kind": "researcher_report",
+          "url": "https://wpscan.com/vulnerability/cfa38564-8e33-472c-8155-8c8818ca83d4/",
+          "label": "WPScan Advisory: Bigship REST API < 1.0.11 (CVE-2026-115737)",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-115737-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-115737",
+          "label": "MITRE CVE Record: CVE-2026-115737",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sabnzbd-dns-rebinding-ghsa-xjqv",
+      "product": "SABnzbd",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/sabnzbd/sabnzbd/security/advisories/GHSA-xjqv-pjjv-q6xg",
+        "original_published_at": "2026-12-21T13:10:16Z",
+        "first_seen_at": "2026-12-26T06:17:08Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity DNS rebinding flaw (GHSA-xjqv-pjjv-q6xg, CVSS 3.1 7.5) in SABnzbd 5.2.0 bypasses Host validation when 'Only external access requires login' is enabled, letting a visited web page steal the API key and take full control; fixed in 5.2.1.",
+      "cves": [],
+      "affected": "SABnzbd 5.2.0 configured with 'Full Web interface - Only external access requires login'.",
+      "fixes": [
+        {
+          "component": "SABnzbd",
+          "version": "5.2.1",
+          "platform": null,
+          "branch": "5.2.x",
+          "cves": [],
+          "source_ids": [
+            "sabnzbd-ghsa-xjqv"
+          ]
+        }
+      ],
+      "summary": "GitHub Security Advisory GHSA-xjqv-pjjv-q6xg (High, CVSS 3.1 7.5, no CVE assigned yet) reports that SABnzbd 5.2.0 skips its Host header check when 'External internet access' is set to 'Full Web interface - Only external access requires login'. A malicious website opened in the user's browser can use DNS rebinding to reach 127.0.0.1 or the NAS LAN address without authentication, read the Config page, extract the API key, and control SABnzbd.",
+      "action": "Upgrade SABnzbd to version 5.2.1 or later (or pull the patched package from your OS/NAS repository) and rotate your SABnzbd API key if you used the affected configuration.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "sabnzbd-ghsa-xjqv"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "sabnzbd-ghsa-xjqv",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sabnzbd/sabnzbd/security/advisories/GHSA-xjqv-pjjv-q6xg",
+          "label": "SABnzbd GitHub Security Advisory GHSA-xjqv-pjjv-q6xg (CVSS 3.1 7.5)",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-server-git-url-cred-leak-2026-12-25",
+      "product": "Model Context Protocol mcp-server-git",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0",
+        "original_published_at": "2026-12-25T23:44:00Z",
+        "first_seen_at": "2026-12-26T06:21:48Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Credential disclosure fix in MCP reference servers v2.10.0 (mcp-server-git 2026.12.25): unredacted Git error messages in prior versions could return remote URL tokens and credentials to the AI model.",
+      "cves": [],
+      "affected": "PyPI package mcp-server-git versions through 2026.12.18.",
+      "fixes": [
+        {
+          "component": "mcp-server-git",
+          "version": "2026.12.25",
+          "platform": null,
+          "branch": "v2.10.0",
+          "cves": [],
+          "source_ids": [
+            "mcp-servers-v2100"
+          ]
+        }
+      ],
+      "summary": "Model Context Protocol reference servers release v2.10.0 (published December 25, 2026) fixes a credential exposure bug in mcp-server-git through 2026.12.18. While git_remote redacted URLs, Git error messages from other tools or prompts were returned verbatim—allowing tokens embedded in a remote repository URL's username, query, or fragment (such as during a failed partial-clone fetch) to be exposed to the model.",
+      "action": "Upgrade mcp-server-git to 2026.12.25 (MCP reference servers v2.10.0) and avoid embedding static personal access tokens in Git remote URLs.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mcp-servers-v2100"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mcp-servers-v2100",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0",
+          "label": "Model Context Protocol servers Release v2.10.0 (mcp-server-git 2026.12.25 security fix)",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "css-select-sibling-dos-160132",
+      "product": "css-select",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/fb55/css-select/pull/1995",
+        "original_published_at": "2026-12-26T03:23:19Z",
+        "first_seen_at": "2026-12-26T06:17:08Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "monitor",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Algorithmic complexity denial of service (CVE-2026-160132) in the widely used Node.js selector engine css-select through 7.0.0; fix PR #1995 is open with no patched release yet.",
+      "cves": [
+        "CVE-2026-160132"
+      ],
+      "affected": "Node.js applications using css-select through version 7.0.0 (directly or via HTML parsers) on untrusted HTML.",
+      "fixes": [],
+      "summary": "CVE-2026-160132 is an inefficient algorithmic complexity vulnerability in the sibling() matcher in src/general.ts of css-select through 7.0.0. Because preceding siblings are re-evaluated without caching, crafted HTML input processed by selectAll or selectOne with chained general sibling selectors can stall the Node.js event loop. Pull request #1995 is open upstream and no patched release is published yet.",
+      "action": "Monitor fb55/css-select PR #1995 for a patched release; in the meantime, cap input HTML size and processing time when running CSS selectors over untrusted documents.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160132-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "css-select-pr-1995",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/fb55/css-select/pull/1995",
+          "label": "fb55/css-select PR #1995: cache sibling matches in chained general sibling selectors",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160132-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160132",
+          "label": "MITRE CVE Record: CVE-2026-160132",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llm-d-router-pd-sidecar-oom-160128",
+      "product": "llm-d-router",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/llm-d/llm-d-router/pull/5295",
+        "original_published_at": "2026-12-26T03:23:22Z",
+        "first_seen_at": "2026-12-26T06:17:08Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "monitor",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unauthenticated memory exhaustion denial of service in llm-d-router pd-sidecar 0.4.0–1.1.0 (CVE-2026-160128); fix merged in PR #5295 (commit 4045091a) but not yet in a tagged release beyond v1.1.0.",
+      "cves": [
+        "CVE-2026-160128"
+      ],
+      "affected": "llm-d-router versions 0.4.0 through 1.1.0 running pd-sidecar.",
+      "fixes": [],
+      "summary": "CVE-2026-160128 is an unbounded resource allocation vulnerability in pd-sidecar of llm-d-router 0.4.0 through 1.1.0. Unauthenticated attackers can send long prompts with prompt_logprobs to trigger unbounded prefill response buffering and exhaust memory. Upstream merged the fix in PR #5295 (commit 4045091a), though no tagged release after v1.1.0 has shipped yet.",
+      "action": "Deploy a build including commit 4045091a8686bfaa6e03f09335b6849d94069b92 (PR #5295) or wait for the next release, and enforce request size and pod memory limits on pd-sidecar.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160128-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "llmd-pr-5295",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5295",
+          "label": "llm-d/llm-d-router PR #5295: bound internal prefill and encoder responses",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160128-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160128",
+          "label": "MITRE CVE Record: CVE-2026-160128",
+          "checked_at": "2026-12-26T06:27:25Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason"
+          ]
+        }
+      ]
     }
   ]
 }
