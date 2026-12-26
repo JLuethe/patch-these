@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-26T18:23:50Z",
+  "updated_at": "2026-12-26T20:26:02Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -67,6 +67,17 @@
         "joomla-breezingforms-ng-codei-156694-156695",
         "eventsource-tls-cert-validation-54430",
         "wordpress-masteriyo-lms-csrf-152341"
+      ]
+    },
+    {
+      "at": "2026-12-26T20:26:02Z",
+      "summary": "12 PM PT social scan: added 1 verified Act now supply-chain item (malicious npm package epismo 1.42.0, GHSA-h7vp-6jqg-xxgm) and 3 verified Act soon items (HikaShop for Joomla CVE-2026-157922/156700, Dozzle CVE-2026-160333, BwPostman for Joomla CVE-2026-156699); updated the EasyDiscuss item to add CVE-2026-155584, fixed in the same 5.0.21 release.",
+      "item_ids": [
+        "epismo-npm-malware-ghsa-h7vp",
+        "hikashop-joomla-privesc-ato-157922-156700",
+        "dozzle-notifications-csrf-160333",
+        "bwpostman-joomla-subscriber-idor-156699",
+        "joomla-easydiscuss-sqli-156692"
       ]
     }
   ],
@@ -3028,9 +3039,10 @@
       "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "Critical (CVSS 9.3) unauthenticated SQL injection in StackIdeas EasyDiscuss for Joomla 1.0.0–5.0.20; fixed in 5.0.21.",
+      "priority_reason": "Critical (CVSS 9.3) unauthenticated SQL injection and high-severity (CVSS 8.8) unauthenticated administrator-controller access in StackIdeas EasyDiscuss for Joomla 1.0.0-5.0.20; fixed in 5.0.21.",
       "cves": [
-        "CVE-2026-156692"
+        "CVE-2026-156692",
+        "CVE-2026-155584"
       ],
       "affected": "StackIdeas EasyDiscuss extension for Joomla versions 1.0.0 through 5.0.20.",
       "fixes": [
@@ -3040,15 +3052,17 @@
           "platform": null,
           "branch": null,
           "cves": [
-            "CVE-2026-156692"
+            "CVE-2026-156692",
+            "CVE-2026-155584"
           ],
           "source_ids": [
             "cve-2026-156692-mitre",
-            "easydiscuss-5-0-21-blog"
+            "easydiscuss-5-0-21-blog",
+            "cve-2026-155584-record"
           ]
         }
       ],
-      "summary": "CVE-2026-156692 (CVSS 9.3 Critical) is an unauthenticated SQL injection vulnerability in StackIdeas EasyDiscuss for Joomla versions 1.0.0 through 5.0.20. The list of excluded comment IDs in comment loading requests is inserted into the database query without sanitization. StackIdeas fixed the issue in EasyDiscuss 5.0.21.",
+      "summary": "CVE-2026-156692 (CVSS 9.3 Critical) is an unauthenticated SQL injection vulnerability in StackIdeas EasyDiscuss for Joomla versions 1.0.0 through 5.0.20. The list of excluded comment IDs in comment loading requests is inserted into the database query without sanitization. StackIdeas fixed the issue in EasyDiscuss 5.0.21. The same 5.0.21 release also fixes CVE-2026-155584 (CVSS 4.0 8.8 High), where the AJAX endpoint accepted calls to administrator controllers without authentication, token or permission check, letting unauthenticated users change component settings, including code output on public pages, and overwrite the template's custom CSS file.",
       "action": "Update EasyDiscuss for Joomla to version 5.0.21 or later immediately.",
       "exploitation": {
         "status": "unknown",
@@ -3056,7 +3070,24 @@
           "cve-2026-156692-mitre"
         ]
       },
-      "kev": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-156692",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155584",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
       "cvss": [
         {
           "cve": "CVE-2026-156692",
@@ -3065,6 +3096,15 @@
           "authority": "Joomla CNA",
           "source_ids": [
             "cve-2026-156692-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155584",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-155584-record"
           ]
         }
       ],
@@ -3092,6 +3132,29 @@
           "checked_at": "2026-12-26T18:23:50Z",
           "supports": [
             "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-155584-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155584",
+          "label": "CVE-2026-155584 record (EasyDiscuss unauthenticated access to administrator controllers)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked; CVE not listed)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
@@ -3469,6 +3532,441 @@
           "checked_at": "2026-12-26T18:23:50Z",
           "supports": [
             "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epismo-npm-malware-ghsa-h7vp",
+      "product": "epismo (npm)",
+      "audience": "both",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-h7vp-6jqg-xxgm",
+        "original_published_at": "2026-12-26T18:42:23Z",
+        "first_seen_at": "2026-12-26T20:17:15Z",
+        "detected_via": "bluesky:pre_cve_ids:ghsa"
+      },
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "GitHub advisory GHSA-h7vp-6jqg-xxgm flags npm package epismo version 1.42.0 as critical malware; any computer that installed or ran it should be treated as fully compromised.",
+      "cves": [],
+      "affected": "npm package epismo version 1.42.0.",
+      "fixes": [],
+      "summary": "GitHub published critical malware advisory GHSA-h7vp-6jqg-xxgm on December 26, 2026 for npm package epismo (an AI agent CLI) version 1.42.0. The advisory says any computer that has this package installed or running should be considered fully compromised, that all secrets and keys stored on that computer should be rotated immediately from a different computer, and that removing the package does not guarantee removal of malicious software it may have dropped.",
+      "action": "Check lockfiles, npm caches and developer machines for epismo@1.42.0; on any machine that installed or ran it, rotate all secrets and keys from a separate clean computer, remove the package, and rebuild or thoroughly audit the host.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "ghsa-h7vp-6jqg-xxgm"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-h7vp-6jqg-xxgm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-h7vp-6jqg-xxgm",
+          "label": "GitHub Advisory GHSA-h7vp-6jqg-xxgm (Malware in epismo 1.42.0)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "bsky-aisecguru-epismo",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n5lvaiqy4u2i",
+          "label": "Bluesky post noting the epismo malware advisory",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikashop-joomla-privesc-ato-157922-156700",
+      "product": "HikaShop (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.hikashop.com/blog/hikashop-6-8-6",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-26T20:17:15Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two high-severity HikaShop for Joomla flaws (CVSS 8.6 privilege escalation to Super User, CVSS 8.3 customer account takeover) affect versions 1.0.0 through 6.8.5 and are fixed in 6.8.6.",
+      "cves": [
+        "CVE-2026-157922",
+        "CVE-2026-156700"
+      ],
+      "affected": "HikaShop extension for Joomla versions 1.0.0 through 6.8.5.",
+      "fixes": [
+        {
+          "component": "HikaShop for Joomla",
+          "version": "6.8.6",
+          "platform": "Joomla",
+          "branch": null,
+          "cves": [
+            "CVE-2026-157922",
+            "CVE-2026-156700"
+          ],
+          "source_ids": [
+            "cve-2026-157922-record",
+            "cve-2026-156700-record",
+            "hikashop-6-8-6-blog"
+          ]
+        }
+      ],
+      "summary": "Joomla's CNA published two high-severity CVE records on December 26, 2026 for the HikaShop extension for Joomla versions 1.0.0 through 6.8.5. CVE-2026-157922 (CVSS 4.0 8.6): mass actions did not check the permissions of the user running them or the selected user group, so backend users who can run mass actions can add arbitrary users, including themselves, to a Super User group or replace the groups of a Super User. CVE-2026-156700 (CVSS 4.0 8.3): after an express payment, the PayPal Checkout payment plugin looked up the shop customer by the PayPal account's e-mail address, so unauthenticated users paying with a PayPal account that carries a registered customer's e-mail address are treated as that customer and can access that customer's orders and saved addresses. HikaShop 6.8.6, published December 23, 2026, is a security release that hardens the PayPal payment plugins and mass actions.",
+      "action": "Update HikaShop for Joomla to version 6.8.6 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-157922-record"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157922",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156700",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-157922",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-157922-record"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156700",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-156700-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-157922-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157922",
+          "label": "CVE-2026-157922 record (HikaShop mass actions privilege escalation)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156700-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156700",
+          "label": "CVE-2026-156700 record (HikaShop PayPal Checkout customer account takeover)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "hikashop-6-8-6-blog",
+          "kind": "vendor_advisory",
+          "url": "https://www.hikashop.com/blog/hikashop-6-8-6",
+          "label": "HikaShop 6.8.6 security release notes (December 23, 2026)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked; CVE not listed)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "bsky-dasgeld-hikashop-157922",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n5lrtuy5zg2w",
+          "label": "Bluesky post on HikaShop CVE-2026-157922",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dozzle-notifications-csrf-160333",
+      "product": "Dozzle (Docker log viewer)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/amir20/dozzle/security/advisories/GHSA-xj58-3p3q-g3j8",
+        "original_published_at": "2026-12-01T19:07:59Z",
+        "first_seen_at": "2026-12-26T20:17:15Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Cross-site request forgery in Dozzle before 11.6.0 lets a web page plant a persistent rule that streams container logs to an attacker; fixed in 11.6.0.",
+      "cves": [
+        "CVE-2026-160333"
+      ],
+      "affected": "Dozzle versions before 11.6.0.",
+      "fixes": [
+        {
+          "component": "Dozzle",
+          "version": "11.6.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160333"
+          ],
+          "source_ids": [
+            "cve-2026-160333-record",
+            "ghsa-xj58-3p3q-g3j8"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160333 (CVSS 4.0 7.2 High, VulnCheck CNA; published December 26, 2026) is a cross-site request forgery vulnerability in Dozzle before 11.6.0. The notification write routes accept JSON sent with a text/plain content type, so a remote web page can create webhook dispatchers and notification rules on a reachable Dozzle instance. The project advisory GHSA-xj58-3p3q-g3j8 (December 1, 2026) says the planted rule can stream container logs and metadata to the attacker's server and, when container actions are enabled, stop or remove containers.",
+      "action": "Update Dozzle to version 11.6.0 or later, and review notification rules and webhook dispatchers for entries you did not create.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160333-record"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160333",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160333",
+          "score": 7.2,
+          "version": "4.0",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2026-160333-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160333-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160333",
+          "label": "CVE-2026-160333 record (Dozzle CSRF)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-xj58-3p3q-g3j8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/amir20/dozzle/security/advisories/GHSA-xj58-3p3q-g3j8",
+          "label": "Dozzle security advisory GHSA-xj58-3p3q-g3j8",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked; CVE not listed)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "bsky-kriptabiz-dozzle-160333",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/kriptabiz.bsky.social/post/3n5lrqcnll326",
+          "label": "Bluesky post on Dozzle CVE-2026-160333",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bwpostman-joomla-subscriber-idor-156699",
+      "product": "BwPostman (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/RomanaBW/BwPostman/security/advisories/GHSA-g5c4-7w2v-x7h5",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-26T20:17:15Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated modification and deletion of subscriber records in BwPostman for Joomla 2.0.0 through 4.3.5 (CVSS 8.8); fixed in 4.4.0.",
+      "cves": [
+        "CVE-2026-156699"
+      ],
+      "affected": "BwPostman extension for Joomla versions 2.0.0 through 4.3.5.",
+      "fixes": [
+        {
+          "component": "BwPostman for Joomla",
+          "version": "4.4.0",
+          "platform": "Joomla",
+          "branch": null,
+          "cves": [
+            "CVE-2026-156699"
+          ],
+          "source_ids": [
+            "cve-2026-156699-record",
+            "ghsa-g5c4-7w2v-x7h5"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156699 (CVSS 4.0 8.8 High, Joomla CNA; published December 26, 2026) affects the BwPostman newsletter extension for Joomla versions 2.0.0 through 4.3.5. The save and unsubscribe tasks of the frontend edit controller took the subscriber id from the request without checking that the record belongs to the requesting user, so unauthenticated users can change or delete arbitrary subscriber records. The vendor advisory GHSA-g5c4-7w2v-x7h5 (December 23, 2026) says the fix in BwPostman 4.4.0 binds the subscriber id to the verified session identity.",
+      "action": "Update BwPostman for Joomla to version 4.4.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156699-record"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-156699",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156699",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-156699-record"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "The vendor advisory shows a publication date of December 23, 2026 without a time, so original_published_at is null.",
+      "sources": [
+        {
+          "id": "cve-2026-156699-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156699",
+          "label": "CVE-2026-156699 record (BwPostman subscriber record modification)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "ghsa-g5c4-7w2v-x7h5",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/RomanaBW/BwPostman/security/advisories/GHSA-g5c4-7w2v-x7h5",
+          "label": "BwPostman security advisory GHSA-g5c4-7w2v-x7h5",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "summary",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked; CVE not listed)",
+          "checked_at": "2026-12-26T20:25:23Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "bsky-dasgeld-bwpostman-156699",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n5lroqcutt2v",
+          "label": "Bluesky post on BwPostman CVE-2026-156699",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]

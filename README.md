@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-26.md) · [Structured data](data/2026-12-26.json)
 
-Coverage: 26 December 2026. Updated: 26 Dec 2026 · 10:23 AM PST.
+Coverage: 26 December 2026. Updated: 26 Dec 2026 · 12:26 PM PST.
 
 ### Early signals: not yet verified
 
@@ -25,6 +25,7 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 10:23 AM PST.
 
 ### For everyone
 
+- **[epismo (npm)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-epismo-npm-malware-ghsa-h7vp) — Act now / Rotate credentials:** Check lockfiles, npm caches and developer machines for epismo@1.42.0; on any machine that installed or ran it, rotate all secrets and keys from a separate clean computer, remove the package, and rebuild or thoroughly audit the host.
 - **[Samsung Magician](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-samsung-magician-ipc-rce-109079) — Act soon / Mitigate:** Check Samsung Semiconductor's download page for a Samsung Magician release newer than 9.0.1 on Windows and macOS, and avoid browsing untrusted websites while Magician is running until updated.
 - **[MuseHub](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-musehub-windows-updater-lpe-160204) — Act soon / Update:** Update MuseHub on Windows to version 3.4.0 (2335) or later.
 - **[Project Zomboid](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-project-zomboid-lua-sandbox-escape-160203) — Act soon / Update:** Update Project Zomboid clients and dedicated servers to Build 42.23 or later before loading community or third-party mods.
@@ -34,6 +35,7 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 10:23 AM PST.
 
 - **[Apinizer API Gateway](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-apinizer-api-gw-auth-bypass-160189-160191) — Act now / Update:** Upgrade PruvaSoft Apinizer API Gateway to 2027.01.02 or later immediately, and restrict network access to the API Gateway Manager and Cache Module interfaces while patching.
 - **[AsyncSSH](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-asyncssh-x509-auth-bypass-ghsa-hpxj) — Act now / Update:** Upgrade asyncssh to 2.25.0 or later immediately. If you cannot upgrade yet and do not need X.509 certificates, uninstall pyOpenSSL; otherwise set x509\_trusted\_certs=None on clients and remove X.509 cert-authority and subject= entries from server authorized\_keys.
+- **[epismo (npm)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-epismo-npm-malware-ghsa-h7vp) — Act now / Rotate credentials:** Check lockfiles, npm caches and developer machines for epismo@1.42.0; on any machine that installed or ran it, rotate all secrets and keys from a separate clean computer, remove the package, and rebuild or thoroughly audit the host.
 - **[translate5](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-translate5-obsolete-worker-api-105084) — Act soon / Update:** Upgrade translate5 to 7.40.6 or the latest 7.49.x release, and restrict network access to internal worker endpoints.
 - **[OCO-Server](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-oco-server-deploy-rule-authz-160090) — Act soon / Update:** Upgrade OCO-Server to 1.3.0 or later and audit recent deployment rules created by non-admin users.
 - **[OpenStack Glance](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-openstack-glance-ssrf-ossa-2026-038) — Act soon / Update:** Upgrade OpenStack Glance to 30.2.1 (2025.1/epoxy), 31.1.1 (2025.2/flamingo), or 32.0.1 (2026.1/gazpacho), and configure explicit import\_filtering\_opts host restrictions if using web-download or HTTP stores.
@@ -60,6 +62,9 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 10:23 AM PST.
 - **[BreezingForms NG (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-joomla-breezingforms-ng-codei-156694-156695) — Act soon / Update:** Upgrade BreezingForms NG for Joomla to version 6.1.5 or later and audit existing HTML5 upload directories for exposed visitor files.
 - **[eventsource (npm)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-eventsource-tls-cert-validation-54430) — Act soon / Update:** Upgrade the eventsource npm dependency to 3.0.0 or later (or explicitly set rejectUnauthorized: true if temporarily constrained to 2.x).
 - **[Masteriyo - LMS (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-wordpress-masteriyo-lms-csrf-152341) — Act soon / Update:** Update the Masteriyo - LMS WordPress plugin to version 3.5.3 or later.
+- **[HikaShop (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-hikashop-joomla-privesc-ato-157922-156700) — Act soon / Update:** Update HikaShop for Joomla to version 6.8.6 or later.
+- **[Dozzle (Docker log viewer)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dozzle-notifications-csrf-160333) — Act soon / Update:** Update Dozzle to version 11.6.0 or later, and review notification rules and webhook dispatchers for entries you did not create.
+- **[BwPostman (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-bwpostman-joomla-subscriber-idor-156699) — Act soon / Update:** Update BwPostman for Joomla to version 4.4.0 or later.
 - **[MeTube](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-metube-ffmpeg-ssrf-ghsa-4ww3) — Monitor / Update:** Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW\_PRIVATE\_ADDRESSES disabled unless needed.
 - **[MCP Inspector (@modelcontextprotocol/inspector)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mcp-inspector-focus-hijack-ghsa-xxr8) — Monitor / Update:** Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.
 
