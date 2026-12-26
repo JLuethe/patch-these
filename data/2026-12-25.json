@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-26T00:27:19Z",
+  "updated_at": "2026-12-26T02:23:22Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -86,6 +86,17 @@
         "imperia-cms-siteactive-ssti-rce-110355",
         "infoscale-lms-cmdi-112890",
         "haivision-streamhub-cmdi-150061"
+      ]
+    },
+    {
+      "at": "2026-12-26T02:23:22Z",
+      "summary": "6 PM PT social scan: added 4 verified Act soon items — RSA Authentication Manager CVE-2026-103052 unauthenticated CT-KIP RCE chain (CVSS 9.8, fixed in 8.9 P4 / 8.8 P5 / 8.7 SP2 P8), Haivision Streamhub CVE-2026-150062 hardcoded JWT auth bypass (CVSS 9.8, fixed in 4.0.0; upgrade to 4.4.9+ for CVE-2026-150061), OpenClaw mcporter CVE-2026-159434 serve --http DNS rebinding (CVSS 4.0 7.6, fixed in 0.20.1), and MIT Kerberos 5 CVE-2026-144715 KDB memory corruption (CVSS 8.0, fixed in 1.22.4) — plus 1 early-signal Act now exploitability alert for the newly reported sl0pra1n iOS 27.0 Safari research chain (CVE-2026-111497 KEV, CVE-2026-112615, CVE-2026-113897, CVE-2026-114015; all patched in iOS 27.3.1+).",
+      "item_ids": [
+        "rsa-auth-manager-ctkip-rce-103052",
+        "haivision-streamhub-auth-bypass-150062",
+        "openclaw-mcporter-dns-rebinding-159434",
+        "mit-krb5-kdb-memory-corruption-144715",
+        "apple-ios-27-safari-chain-sl0pra1n-dec2026"
       ]
     }
   ],
@@ -3927,6 +3938,494 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rsa-auth-manager-ctkip-rce-103052",
+      "product": "RSA Authentication Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager",
+        "original_published_at": "2026-12-25T23:59:42Z",
+        "first_seen_at": "2026-12-26T02:18:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical unauthenticated remote code execution chain (CVSS 3.1 9.8) in RSA Authentication Manager's internet-facing CT-KIP web service (ctkip-ws) before 8.9 P4, 8.8 P5, and 8.7 SP2 P8.",
+      "cves": [
+        "CVE-2026-103052"
+      ],
+      "affected": "RSA Authentication Manager (Webtier / ctkip-ws) before 8.7 SP2 P8, 8.8 before 8.8 P5, and 8.9 before 8.9 P4.",
+      "fixes": [
+        {
+          "component": "RSA Authentication Manager",
+          "version": "8.9 P4",
+          "platform": null,
+          "branch": "8.9",
+          "cves": [
+            "CVE-2026-103052"
+          ],
+          "source_ids": [
+            "cve-2026-103052-mitre"
+          ]
+        },
+        {
+          "component": "RSA Authentication Manager",
+          "version": "8.8 P5",
+          "platform": null,
+          "branch": "8.8",
+          "cves": [
+            "CVE-2026-103052"
+          ],
+          "source_ids": [
+            "cve-2026-103052-mitre"
+          ]
+        },
+        {
+          "component": "RSA Authentication Manager",
+          "version": "8.7 SP2 P8",
+          "platform": null,
+          "branch": "8.7 SP2",
+          "cves": [
+            "CVE-2026-103052"
+          ],
+          "source_ids": [
+            "cve-2026-103052-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-103052 (CVSS 3.1 9.8, published December 25, 2026) is an unauthenticated remote code execution chain in the RSA Authentication Manager CT-KIP web service (ctkip-ws, Webtier module). Because CT-KIP provisions SecurID token material to end-user clients, ctkip-ws is designed to face untrusted networks without requiring authentication.",
+      "action": "Apply RSA Authentication Manager patch 8.9 P4, 8.8 P5, or 8.7 SP2 P8 immediately and restrict exposure of the CT-KIP web service where not required.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-103052-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-103052",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-103052-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rsa-2026-21",
+          "kind": "vendor_advisory",
+          "url": "https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager",
+          "label": "RSA-2026-21: Critical Security Update for RSA Authentication Manager",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-103052-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-103052",
+          "label": "MITRE CVE Record: CVE-2026-103052 (CVSS 3.1 9.8)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haivision-streamhub-auth-bypass-150062",
+      "product": "Haivision Streamhub",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://support.haivision.com/s/vulnerabilities#target-CVE-2026-150062",
+        "original_published_at": "2026-12-25T23:42:04Z",
+        "first_seen_at": "2026-12-26T02:18:00Z",
+        "detected_via": "x:auth"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical authentication bypass (CVSS 3.1 9.8) in Haivision (Aviwest) Streamhub before 4.0.0 allowing JWT forgery for administrative access to WebSocket resources; fixed in 4.0.0 (upgrade to 4.4.9+ for the latest security fixes).",
+      "cves": [
+        "CVE-2026-150062"
+      ],
+      "affected": "Haivision (Aviwest) Streamhub before 4.0.0.",
+      "fixes": [
+        {
+          "component": "Haivision Streamhub",
+          "version": "4.0.0",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [
+            "CVE-2026-150062"
+          ],
+          "source_ids": [
+            "cve-2026-150062-mitre"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-150062 (CVSS 3.1 9.8, published December 25, 2026) is an authentication bypass in Haivision (Aviwest) Streamhub before version 4.0.0. A hardcoded value can be used to forge a JWT, granting administrative access to Streamhub WebSocket resources, exposing configuration data, and allowing system modification.",
+      "action": "Upgrade Haivision (Aviwest) Streamhub to version 4.4.9 or later (4.0.0 fixes CVE-2026-150062; 4.4.9 also resolves the companion Streamhub command injection flaw) and restrict administrative and WebSocket interfaces to trusted management networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-150062-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-150062",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-150062-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "haivision-cve-2026-150062",
+          "kind": "vendor_advisory",
+          "url": "https://support.haivision.com/s/vulnerabilities#target-CVE-2026-150062",
+          "label": "Haivision Security Portal: CVE-2026-150062 (Streamhub)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-150062-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-150062",
+          "label": "MITRE CVE Record: CVE-2026-150062 (CVSS 3.1 9.8)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openclaw-mcporter-dns-rebinding-159434",
+      "product": "OpenClaw mcporter",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/openclaw/mcporter/releases/tag/v0.20.1",
+        "original_published_at": "2026-12-24T14:11:20Z",
+        "first_seen_at": "2026-12-26T02:18:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity DNS rebinding flaw (CVSS 4.0 7.6 / 3.1 6.8) in OpenClaw mcporter 0.11.0–0.20.0 serve --http lets malicious websites invoke local bridged MCP tools with arbitrary arguments; fixed in 0.20.1.",
+      "cves": [
+        "CVE-2026-159434"
+      ],
+      "affected": "OpenClaw mcporter npm package versions 0.11.0 through 0.20.0 when running serve --http (serveHttp).",
+      "fixes": [
+        {
+          "component": "mcporter",
+          "version": "0.20.1",
+          "platform": null,
+          "branch": "0.x",
+          "cves": [
+            "CVE-2026-159434"
+          ],
+          "source_ids": [
+            "cve-2026-159434-mitre",
+            "mcporter-v0-20-1"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159434 (CVSS 4.0 7.6 / 3.1 6.8, published December 24, 2026) is an origin validation error in OpenClaw mcporter 0.11.0 before 0.20.1. Its serveHttp() handler routes /mcp requests without checking Host or Origin headers or requiring authentication, allowing a malicious website via DNS rebinding to call bridged local MCP tools with arbitrary arguments, such as reading or writing files.",
+      "action": "Upgrade mcporter to v0.20.1 or later. If accessed via Docker (e.g., host.docker.internal), LAN hostnames, or a reverse proxy, explicitly allowlist those hosts with --allow-host (or allowedHosts in serveHttp).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-159434-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159434",
+          "score": 7.6,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159434-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-159434",
+          "score": 6.8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-159434-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mcporter-v0-20-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openclaw/mcporter/releases/tag/v0.20.1",
+          "label": "OpenClaw mcporter v0.20.1 release notes (GitHub)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-159434-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159434",
+          "label": "MITRE CVE Record: CVE-2026-159434 (CVSS 4.0 7.6)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "vulncheck-mcporter-159434",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/openclaw-mcporter-0.11.0-before-0.20.1-dns-rebinding-via-serve-http",
+          "label": "VulnCheck Advisory: OpenClaw mcporter DNS Rebinding (CVE-2026-159434)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mit-krb5-kdb-memory-corruption-144715",
+      "product": "MIT Kerberos 5",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://web.mit.edu/kerberos/krb5-1.22/krb5-1.22.4.html",
+        "original_published_at": "2026-12-25T22:29:27Z",
+        "first_seen_at": "2026-12-26T02:14:00Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity memory corruption (CVSS 3.1 8.0) in MIT Kerberos 5 (krb5) KDC and kadmind before 1.22.4 triggered by an oversized long-term key in KDB; fixed in 1.22.4.",
+      "cves": [
+        "CVE-2026-144715"
+      ],
+      "affected": "MIT krb5 (Kerberos 5) KDC and kadmind before version 1.22.4.",
+      "fixes": [
+        {
+          "component": "MIT krb5",
+          "version": "1.22.4",
+          "platform": null,
+          "branch": "1.22",
+          "cves": [
+            "CVE-2026-144715"
+          ],
+          "source_ids": [
+            "cve-2026-144715-mitre",
+            "mit-krb5-1-22-4"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-144715 (CVSS 3.1 8.0, published December 25, 2026) is a memory corruption vulnerability in KDB handling in MIT Kerberos 5 (krb5) before 1.22.4. An attacker able to create a database entry containing an oversized long-term key (such as via the set-key privilege) can trigger memory corruption in KDC or kadmind.",
+      "action": "Upgrade MIT Kerberos 5 (krb5) KDC and kadmind deployments to version 1.22.4 or apply the vendor distribution security update.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-144715-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-144715",
+          "score": 8,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-144715-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mit-krb5-1-22-4",
+          "kind": "vendor_advisory",
+          "url": "https://web.mit.edu/kerberos/krb5-1.22/krb5-1.22.4.html",
+          "label": "MIT Kerberos 5 Release 1.22.4 notes",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-144715-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144715",
+          "label": "MITRE CVE Record: CVE-2026-144715 (CVSS 3.1 8.0)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-ios-27-safari-chain-sl0pra1n-dec2026",
+      "product": "Apple iOS and iPadOS",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/XBToshi/status/2136627775221940290",
+        "original_published_at": "2026-12-26T00:58:52Z",
+        "first_seen_at": "2026-12-26T02:18:00Z",
+        "detected_via": "x:privilege"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Social reports note a newly published iOS 27.0 Safari research chain (sl0pra1n) combining four patched flaws including CISA KEV Brotli bug CVE-2026-111497 and CVSS 10.0 WebKit sandbox escape CVE-2026-113897; all four are fixed in iOS 27.3.1+.",
+      "cves": [
+        "CVE-2026-111497",
+        "CVE-2026-112615",
+        "CVE-2026-113897",
+        "CVE-2026-114015"
+      ],
+      "affected": "Apple iOS and iPadOS devices running unpatched iOS 27.0 through 27.3 (all four chained flaws are addressed by iOS 27.3.1).",
+      "fixes": [],
+      "summary": "Security analyst commentary on December 25–26 reports the public release of sl0pra1n, an iOS 27.0 Safari research exploit chain tested on iPhone Air (A19 Pro) that combines four previously disclosed vulnerabilities: CVE-2026-112615 (WebKit use-after-free, fixed in iOS 27.2), CISA KEV-listed CVE-2026-111497 (Brotli out-of-bounds write, fixed in iOS 27.2.1), CVE-2026-113897 (CVSS 10.0 WebKit Web Content sandbox escape, fixed in iOS 27.2), and CVE-2026-114015 (certificate validation flaw, fixed in iOS 27.3.1). While the chain itself has not been independently verified here, all four underlying CVEs are already patched in iOS 27.3.1 and later.",
+      "action": "Update iPhone and iPad devices to iOS/iPadOS 27.3.1 or later immediately via Settings > General > Software Update.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-113897",
+          "score": 10,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-113897-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-111497",
+          "score": 9.2,
+          "version": "3.1",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-111497-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "x-xbtoshi-sl0pra1n",
+          "kind": "social_report",
+          "url": "https://x.com/XBToshi/status/2136627775221940290",
+          "label": "X (@XBToshi): Analysis of sl0pra1n iOS 27.0 Safari research chain (Dec 26, 2026)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-113897-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-113897",
+          "label": "MITRE CVE Record: CVE-2026-113897 (WebKit sandbox escape, CVSS 10.0)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-111497-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-111497",
+          "label": "MITRE CVE Record: CVE-2026-111497 (Brotli OOB write, CVSS 9.2)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-114015-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-114015",
+          "label": "MITRE CVE Record: CVE-2026-114015 (Apple certificate validation, fixed in iOS 27.3.1)",
+          "checked_at": "2026-12-26T02:23:22Z",
+          "supports": [
+            "affected",
+            "action"
+          ]
+        }
+      ],
+      "gaps": "The sl0pra1n Safari chain itself has not been independently reproduced or verified; all four referenced CVEs are confirmed patched in iOS 27.3.1+."
     }
   ]
 }

@@ -13,11 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-25.md) · [Structured data](data/2026-12-25.json)
 
-Coverage: 25 December 2026. Updated: 25 Dec 2026 · 4:27 PM PST.
+Coverage: 25 December 2026. Updated: 25 Dec 2026 · 6:23 PM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Single source. New report. [Fortinet FortiOS (CAPWAP / cw\_acd)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-fortios-capwap-heap-overflow-2026-12):** Disable fabric allowaccess on all FortiGate interfaces (especially external and untrusted internal segments), restrict UDP 5246 exposure, and upgrade FortiOS to the latest vendor-supported maintenance release while watching for an official Fortinet PSIRT advisory. Source: [X (@pwn\_bug): Public disclosure of unauthenticated FortiOS &lt;= 8.0.0 CAPWAP (cw\_acd) heap overflow (Dec 25, 2026)](https://x.com/pwn_bug/status/2136391370592145837).
+- **Not yet verified. Independence unconfirmed. New exploit or fix bypass. [Apple iOS and iPadOS](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-apple-ios-27-safari-chain-sl0pra1n-dec2026):** Update iPhone and iPad devices to iOS/iPadOS 27.3.1 or later immediately via Settings &gt; General &gt; Software Update. Source: [X (@XBToshi): Analysis of sl0pra1n iOS 27.0 Safari research chain (Dec 26, 2026)](https://x.com/XBToshi/status/2136627775221940290) · [MITRE CVE Record: CVE-2026-113897 (WebKit sandbox escape, CVSS 10.0)](https://www.cve.org/CVERecord?id=CVE-2026-113897).
 
 ### For everyone
 
@@ -64,6 +65,10 @@ Coverage: 25 December 2026. Updated: 25 Dec 2026 · 4:27 PM PST.
 - **[imperia CMS](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-imperia-cms-siteactive-ssti-rce-110355) — Act soon / Update:** Upgrade imperia CMS to version 11.8.0 or later immediately, and restrict external access to cgi-bin/site\_active.pl until patched.
 - **[InfoScale License Management Service (LMS)](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-infoscale-lms-cmdi-112890) — Act soon / Update:** Upgrade InfoScale License Management Service (LMS) to version 9.2.0 or later per InfoScale Security Bulletin KB 1000766234, and ensure licensing and management interfaces are isolated from untrusted networks.
 - **[Haivision Streamhub](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-haivision-streamhub-cmdi-150061) — Act soon / Update:** Upgrade Haivision (Aviwest) Streamhub to version 4.4.9 or later and restrict administrative interfaces to trusted management networks.
+- **[RSA Authentication Manager](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-rsa-auth-manager-ctkip-rce-103052) — Act soon / Update:** Apply RSA Authentication Manager patch 8.9 P4, 8.8 P5, or 8.7 SP2 P8 immediately and restrict exposure of the CT-KIP web service where not required.
+- **[Haivision Streamhub](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-haivision-streamhub-auth-bypass-150062) — Act soon / Update:** Upgrade Haivision (Aviwest) Streamhub to version 4.4.9 or later (4.0.0 fixes CVE-2026-150062; 4.4.9 also resolves the companion Streamhub command injection flaw) and restrict administrative and WebSocket interfaces to trusted management networks.
+- **[OpenClaw mcporter](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-openclaw-mcporter-dns-rebinding-159434) — Act soon / Update:** Upgrade mcporter to v0.20.1 or later. If accessed via Docker (e.g., host.docker.internal), LAN hostnames, or a reverse proxy, explicitly allowlist those hosts with --allow-host (or allowedHosts in serveHttp).
+- **[MIT Kerberos 5](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-mit-krb5-kdb-memory-corruption-144715) — Act soon / Update:** Upgrade MIT Kerberos 5 (krb5) KDC and kadmind deployments to version 1.22.4 or apply the vendor distribution security update.
 - **[Dropbear SSH](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-dropbear-ssh-permitopen-streamlocal-159628) — Monitor / Update:** Update Dropbear SSH to 2026.95 during regular maintenance, prioritizing systems or embedded devices that rely on authorized\_keys permitopen restrictions.
 - **[BlueZ](https://jluethe.github.io/patch-these/digests/2026-12-25/#item-bluez-sdp-serializer-heap-overflow-159595) — Monitor / Mitigate:** Monitor your Linux distribution's BlueZ security updates and apply the patched package once released; disable Bluetooth on servers that do not require it.
 
