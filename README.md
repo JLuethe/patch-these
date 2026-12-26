@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-26.md) · [Structured data](data/2026-12-26.json)
 
-Coverage: 26 December 2026. Updated: 26 Dec 2026 · 6:26 AM PST.
+Coverage: 26 December 2026. Updated: 26 Dec 2026 · 8:29 AM PST.
 
 ### Early signals: not yet verified
 
@@ -45,6 +45,14 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 6:26 AM PST.
 - **[MySqlConnector](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mysqlconnector-tls-cert-validation-160212) — Act soon / Update:** Upgrade .NET applications using MySqlConnector to version 3.1.0 or later, and review connection strings if you rely on MariaDB zero-configuration TLS (which now requires explicitly setting DeferCertificateValidation=True).
 - **[dots.ocr](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dots-ocr-gradio-demo-rce-160205) — Act soon / Mitigate:** Do not expose demo/demo\_gradio\_batch.py on untrusted networks; bind server\_name to 127.0.0.1, place it behind authentication, or disable the script panel until an upstream fix is released.
 - **[Project Zomboid](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-project-zomboid-lua-sandbox-escape-160203) — Act soon / Update:** Update Project Zomboid clients and dedicated servers to Build 42.23 or later before loading community or third-party mods.
+- **[Ycode](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-ycode-verifyapiauth-bypass-160235) — Act soon / Update:** Update Ycode to version 1.43.0 or later and rotate any API keys if an affected instance was exposed.
+- **[PGYER CodeFever](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-pgyer-codefever-resetpassword-ato-160227) — Act soon / Update:** Update PGYER CodeFever to commit 21078db (PR #240) or later and audit recent password-reset activity.
+- **[Kotori](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-kotori-get-timedelta-eval-rce-160222) — Act soon / Update:** Deploy Kotori with commit dc2984d7 (or the next release after 0.29.1) and restrict network access to the Kotori HTTP export API.
+- **[Engine.IO](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-engine-io-websocket-upgrade-dos-160211) — Act soon / Update:** Update Engine.IO 3.x deployments to 3.6.3; for 4.x–6.x deployments, watch for the next Engine.IO release past 6.6.13 (or apply commit 6bc7358f) and ensure process supervision is in place.
+- **[Kener](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-kener-manualupdate-privesc-160206) — Act soon / Update:** Update Kener to version 4.3.2 or later.
+- **[rustguac](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-rustguac-token-privesc-160239-160240) — Act soon / Update:** Update rustguac to version 1.15.5 or later and audit existing API tokens.
+- **[Ryot](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-ryot-public-profile-authz-160231) — Act soon / Update:** Update Ryot to version 10.7.1 or later and rotate integration credentials and API tokens if public profiles or shared links were enabled.
+- **[WordPress Smart Admin Assistant](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-wordpress-smart-admin-assistant-csrf-159325) — Act soon / Update:** Update the Smart Admin Assistant WordPress plugin to version 2.4.6 or later.
 - **[MeTube](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-metube-ffmpeg-ssrf-ghsa-4ww3) — Monitor / Update:** Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW\_PRIVATE\_ADDRESSES disabled unless needed.
 - **[MCP Inspector (@modelcontextprotocol/inspector)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mcp-inspector-focus-hijack-ghsa-xxr8) — Monitor / Update:** Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.
 
