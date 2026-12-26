@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-26.md) · [Structured data](data/2026-12-26.json)
 
-Coverage: 26 December 2026. Updated: 26 Dec 2026 · 4:29 AM PST.
+Coverage: 26 December 2026. Updated: 26 Dec 2026 · 6:26 AM PST.
 
 ### Early signals: not yet verified
 
@@ -25,6 +25,9 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 4:29 AM PST.
 ### For everyone
 
 - **[Samsung Magician](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-samsung-magician-ipc-rce-109079) — Act soon / Mitigate:** Check Samsung Semiconductor's download page for a Samsung Magician release newer than 9.0.1 on Windows and macOS, and avoid browsing untrusted websites while Magician is running until updated.
+- **[MuseHub](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-musehub-windows-updater-lpe-160204) — Act soon / Update:** Update MuseHub on Windows to version 3.4.0 (2335) or later.
+- **[Project Zomboid](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-project-zomboid-lua-sandbox-escape-160203) — Act soon / Update:** Update Project Zomboid clients and dedicated servers to Build 42.23 or later before loading community or third-party mods.
+- **[AnyModelBot](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-anymodelbot-html-preview-cors-160108) — Monitor / Update:** Update AnyModelBot to version 0.1.44 or later.
 
 ### For app and server owners
 
@@ -38,6 +41,10 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 4:29 AM PST.
 - **[Moyasar Payments (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-moyasar-payments-callback-bypass-160083) — Act soon / Update:** Update the Moyasar Payments WordPress plugin to 8.4.4 or later and audit recent WooCommerce orders for mismatched or reused Moyasar payment IDs.
 - **[Text To Speech TTS Accessibility (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-wordpress-text-to-audio-poi-158772) — Act soon / Update:** Update the Text To Speech TTS Accessibility (text-to-audio) WordPress plugin to 2.4.5 or later.
 - **[Order Limit for WooCommerce (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-wordpress-wc-order-limit-csrf-159023) — Act soon / Update:** Update the Order Limit for WooCommerce (wc-order-limit-lite) WordPress plugin to 4.0.2 or later.
+- **[Kroki](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-kroki-v0-39-0-rce-security-fixes) — Act soon / Update:** Upgrade Kroki server and all companion container images to v0.39.0 promptly, especially on internet-facing or multi-tenant diagram rendering instances.
+- **[MySqlConnector](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mysqlconnector-tls-cert-validation-160212) — Act soon / Update:** Upgrade .NET applications using MySqlConnector to version 3.1.0 or later, and review connection strings if you rely on MariaDB zero-configuration TLS (which now requires explicitly setting DeferCertificateValidation=True).
+- **[dots.ocr](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dots-ocr-gradio-demo-rce-160205) — Act soon / Mitigate:** Do not expose demo/demo\_gradio\_batch.py on untrusted networks; bind server\_name to 127.0.0.1, place it behind authentication, or disable the script panel until an upstream fix is released.
+- **[Project Zomboid](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-project-zomboid-lua-sandbox-escape-160203) — Act soon / Update:** Update Project Zomboid clients and dedicated servers to Build 42.23 or later before loading community or third-party mods.
 - **[MeTube](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-metube-ffmpeg-ssrf-ghsa-4ww3) — Monitor / Update:** Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW\_PRIVATE\_ADDRESSES disabled unless needed.
 - **[MCP Inspector (@modelcontextprotocol/inspector)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mcp-inspector-focus-hijack-ghsa-xxr8) — Monitor / Update:** Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.
 

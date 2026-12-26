@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-26T12:29:42Z",
+  "updated_at": "2026-12-26T14:26:28Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -28,6 +28,18 @@
         "moyasar-payments-callback-bypass-160083",
         "wordpress-text-to-audio-poi-158772",
         "wordpress-wc-order-limit-csrf-159023"
+      ]
+    },
+    {
+      "at": "2026-12-26T14:26:28Z",
+      "summary": "6 AM PT morning full run: added 5 verified Act soon items (Kroki v0.39.0 Bytefield/TikZ unauthenticated RCEs and 3 additional advisories, MySqlConnector CVE-2026-160212 TLS certificate validation bypass, dots.ocr CVE-2026-160205 unpatched Gradio demo RCE, MuseHub for Windows CVE-2026-160204 SYSTEM LPE, Project Zomboid CVE-2026-160203 Lua sandbox escape) and 1 verified Monitor item (AnyModelBot CVE-2026-160108 HTML preview CORS data leak).",
+      "item_ids": [
+        "kroki-v0-39-0-rce-security-fixes",
+        "mysqlconnector-tls-cert-validation-160212",
+        "dots-ocr-gradio-demo-rce-160205",
+        "musehub-windows-updater-lpe-160204",
+        "project-zomboid-lua-sandbox-escape-160203",
+        "anymodelbot-html-preview-cors-160108"
       ]
     }
   ],
@@ -1425,6 +1437,544 @@
           "url": "https://patchstack.com/database/wordpress/plugin/wc-order-limit-lite/vulnerability/wordpress-order-limit-for-woocommerce-plugin-4-0-2-cross-site-request-forgery-csrf-vulnerability?_s_id=cve",
           "label": "Patchstack advisory for CVE-2026-159023",
           "checked_at": "2026-12-26T12:29:42Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kroki-v0-39-0-rce-security-fixes",
+      "product": "Kroki",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/yuzutech/kroki/releases/tag/v0.39.0",
+        "original_published_at": "2026-12-26T12:39:20Z",
+        "first_seen_at": "2026-12-26T14:15:32Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Kroki v0.39.0 fixes two critical unauthenticated remote code execution vulnerabilities (Bytefield GHSA-7675-xc8p-w6v2 and TikZ SVG GHSA-8584-8g4g-wj58) plus three additional advisories affecting diagrams.net and PlantUML.",
+      "cves": [],
+      "affected": "Kroki server and companion images prior to v0.39.0.",
+      "fixes": [
+        {
+          "component": "Kroki",
+          "version": "0.39.0",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "kroki-v0-39-0-release"
+          ]
+        }
+      ],
+      "summary": "Kroki released v0.39.0 on December 26, 2026, fixing five security advisories including two unauthenticated remote code execution vulnerabilities: a Bytefield sandbox escape (GHSA-7675-xc8p-w6v2) and a TikZ SVG rendering bypass of a prior fix (GHSA-8584-8g4g-wj58). The release also patches diagrams.net arbitrary JavaScript execution and container file read (GHSA-f7pc-7m8x-4w8m, GHSA-h2gg-hcg2-xfcx) and a PlantUML theme parameter safe-mode bypass (GHSA-559w-4jv3-qqf9).",
+      "action": "Upgrade Kroki server and all companion container images to v0.39.0 promptly, especially on internet-facing or multi-tenant diagram rendering instances.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "kroki-v0-39-0-release"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "kroki-v0-39-0-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/yuzutech/kroki/releases/tag/v0.39.0",
+          "label": "Kroki v0.39.0 release notes (GHSA-7675-xc8p-w6v2, GHSA-8584-8g4g-wj58, GHSA-f7pc-7m8x-4w8m, GHSA-h2gg-hcg2-xfcx, GHSA-559w-4jv3-qqf9)",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "bsky-ggrossetie-kroki-039",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/ggrossetie.com/post/3n5l74yczu22t",
+          "label": "Bluesky announcement by Kroki maintainer @ggrossetie.com",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mysqlconnector-tls-cert-validation-160212",
+      "product": "MySqlConnector",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/mysql-net/MySqlConnector/security/advisories/GHSA-7mx5-fvfm-f6jj",
+        "original_published_at": "2026-12-26T13:29:13Z",
+        "first_seen_at": "2026-12-26T14:15:32Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160212 (CVSS 4.0 9.1 / CVSS 3.1 7.4) lets a network-positioned attacker bypass TLS certificate validation before authentication in MySqlConnector 2.4.0 through 3.0.x; release 3.1.0 also fixes two additional TLS/GSSAPI advisories.",
+      "cves": [
+        "CVE-2026-160212"
+      ],
+      "affected": "mysql-net MySqlConnector .NET library versions 2.4.0 before 3.1.0.",
+      "fixes": [
+        {
+          "component": "MySqlConnector",
+          "version": "3.1.0",
+          "platform": ".NET",
+          "branch": null,
+          "cves": [
+            "CVE-2026-160212"
+          ],
+          "source_ids": [
+            "cve-2026-160212-mitre",
+            "mysqlconnector-3-1-0-release"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160212 (GHSA-7mx5-fvfm-f6jj) affects mysql-net MySqlConnector 2.4.0 before 3.1.0, where ServerSession defers TLS certificate validation and accepts any server certificate before authentication even with SslMode=VerifyCA or VerifyFull, enabling MitM authentication relay. MySqlConnector 3.1.0 fixes this flaw alongside GHSA-w59r-f6h9-v29h (forged or expired certificates accepted with SslCa) and GHSA-jx6c-6rxp-3j2m (Windows GSSAPI credentials sent to an unverified server).",
+      "action": "Upgrade .NET applications using MySqlConnector to version 3.1.0 or later, and review connection strings if you rely on MariaDB zero-configuration TLS (which now requires explicitly setting DeferCertificateValidation=True).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160212-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160212",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160212-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160212-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160212",
+          "label": "MITRE CVE-2026-160212 record",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mysqlconnector-ghsa-7mx5",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mysql-net/MySqlConnector/security/advisories/GHSA-7mx5-fvfm-f6jj",
+          "label": "MySqlConnector GHSA-7mx5-fvfm-f6jj advisory",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "mysqlconnector-3-1-0-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mysql-net/MySqlConnector/releases/tag/3.1.0",
+          "label": "MySqlConnector 3.1.0 release notes",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "bsky-suriq-160212",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/suriq.io/post/3n5lapt6nwy2t",
+          "label": "Bluesky post by @suriq.io",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dots-ocr-gradio-demo-rce-160205",
+      "product": "dots.ocr",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/studio-dots-ai/dots.ocr/issues/295",
+        "original_published_at": "2026-12-25T10:02:33Z",
+        "first_seen_at": "2026-12-26T14:19:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unpatched critical unauthenticated remote code execution (CVE-2026-160205, CVSS 3.1 9.8) in the dots.ocr Gradio batch demo bound to 0.0.0.0.",
+      "cves": [
+        "CVE-2026-160205"
+      ],
+      "affected": "studio-dots-ai/dots.ocr through commit 36d7248 (demo/demo_gradio_batch.py).",
+      "fixes": [],
+      "summary": "CVE-2026-160205 (CVSS 3.1 9.8 Critical) affects studio-dots-ai/dots.ocr through commit 36d7248. Its Gradio batch demo (demo/demo_gradio_batch.py) binds to 0.0.0.0 without authentication and passes visitor-supplied code from the advanced script panel to Python exec() with an ineffective builtin restriction, allowing unauthenticated remote code execution on the host. No upstream patch has been released as of December 26, 2026.",
+      "action": "Do not expose demo/demo_gradio_batch.py on untrusted networks; bind server_name to 127.0.0.1, place it behind authentication, or disable the script panel until an upstream fix is released.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160205-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160205",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160205-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160205-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160205",
+          "label": "MITRE CVE-2026-160205 record",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "dots-ocr-issue-295",
+          "kind": "researcher_report",
+          "url": "https://github.com/studio-dots-ai/dots.ocr/issues/295",
+          "label": "GitHub issue #295 on studio-dots-ai/dots.ocr",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "x-enclaveradar-160205",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2136819367492886536",
+          "label": "X post by @EnclaveRadar",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ],
+      "gaps": "No upstream patch is available yet; GitHub issue #295 remains open."
+    },
+    {
+      "id": "musehub-windows-updater-lpe-160204",
+      "product": "MuseHub",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://support.musehub.com/en/articles/17327414-windows-changelog",
+        "original_published_at": "2026-12-26T12:37:29Z",
+        "first_seen_at": "2026-12-26T14:15:32Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160204 (CVSS 4.0 8.5 / CVSS 3.1 7.8) allows a local low-privileged user on Windows to escalate privileges to SYSTEM via MuseHubUpdaterService; fixed in 3.4.0 (2335).",
+      "cves": [
+        "CVE-2026-160204"
+      ],
+      "affected": "Muse Group MuseHub for Windows versions before 3.4.0 (2335).",
+      "fixes": [
+        {
+          "component": "MuseHub",
+          "version": "3.4.0 (2335)",
+          "platform": "Windows",
+          "branch": null,
+          "cves": [
+            "CVE-2026-160204"
+          ],
+          "source_ids": [
+            "cve-2026-160204-mitre",
+            "musehub-windows-changelog"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160204 affects Muse Group MuseHub for Windows before version 3.4.0 (2335). MuseHubUpdaterService exposes an unauthenticated named pipe that accepts UpdateMuseHub requests from low-privileged local users, enabling local privilege escalation to SYSTEM. Muse Group patched the issue in version 3.4.0 (2335).",
+      "action": "Update MuseHub on Windows to version 3.4.0 (2335) or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160204-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160204",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160204-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160204-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160204",
+          "label": "MITRE CVE-2026-160204 record",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "musehub-windows-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://support.musehub.com/en/articles/17327414-windows-changelog",
+          "label": "MuseHub for Windows changelog",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "bsky-dasgeldco-160204",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n5l5gzqpp52d",
+          "label": "Bluesky post by @dasgeldco.bsky.social",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-zomboid-lua-sandbox-escape-160203",
+      "product": "Project Zomboid",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://projectzomboid.com/blog/news/2026/12/build-42-23-released/",
+        "original_published_at": "2026-12-26T12:37:30Z",
+        "first_seen_at": "2026-12-26T14:15:32Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160203 (CVSS 3.1 8.8) allows malicious Lua mods in Project Zomboid before Build 42.23 to escape the sandbox and write arbitrary files outside the server settings folder.",
+      "cves": [
+        "CVE-2026-160203"
+      ],
+      "affected": "The Indie Stone Project Zomboid versions before Build 42.23.",
+      "fixes": [
+        {
+          "component": "Project Zomboid",
+          "version": "Build 42.23",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160203"
+          ],
+          "source_ids": [
+            "cve-2026-160203-mitre",
+            "project-zomboid-42-23"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160203 (CVSS 3.1 8.8 High) affects The Indie Stone Project Zomboid prior to Build 42.23. A path traversal flaw in ServerSettings.saveSpawnPointsFile allows malicious Lua mods to write files outside the server settings directory, escaping the Lua sandbox and enabling arbitrary code execution on clients or servers running untrusted mods. Fixed in Build 42.23.",
+      "action": "Update Project Zomboid clients and dedicated servers to Build 42.23 or later before loading community or third-party mods.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160203-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160203",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160203-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160203-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160203",
+          "label": "MITRE CVE-2026-160203 record",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "project-zomboid-42-23",
+          "kind": "vendor_advisory",
+          "url": "https://projectzomboid.com/blog/news/2026/12/build-42-23-released/",
+          "label": "The Indie Stone: Project Zomboid Build 42.23 release notes",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "bsky-dasgeldco-160203",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/dasgeldco.bsky.social/post/3n5l5i4lvgu27",
+          "label": "Bluesky post by @dasgeldco.bsky.social",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anymodelbot-html-preview-cors-160108",
+      "product": "AnyModelBot",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/modelflare-ai/AnyModelBot/releases/tag/v0.1.44",
+        "original_published_at": "2026-12-26T02:04:20Z",
+        "first_seen_at": "2026-12-26T14:19:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160108 (CVSS 4.0 5.3 / CVSS 3.1 4.3) allows malicious HTML previewed in an AnyModelBot workspace to read and exfiltrate workspace JSON/data files; fixed in v0.1.44.",
+      "cves": [
+        "CVE-2026-160108"
+      ],
+      "affected": "modelflare-ai AnyModelBot desktop application versions before 0.1.44.",
+      "fixes": [
+        {
+          "component": "AnyModelBot",
+          "version": "0.1.44",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160108"
+          ],
+          "source_ids": [
+            "cve-2026-160108-mitre",
+            "anymodelbot-0-1-44-release"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160108 affects AnyModelBot before 0.1.44, where the HTML file preview handler served workspace files with Access-Control-Allow-Origin: * and a permissive CSP, enabling a malicious HTML file placed in a workspace to read and exfiltrate local workspace JSON/data files. Fixed in version 0.1.44.",
+      "action": "Update AnyModelBot to version 0.1.44 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160108-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160108",
+          "score": 4.3,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-160108-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160108-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160108",
+          "label": "MITRE CVE-2026-160108 record",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "anymodelbot-0-1-44-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/modelflare-ai/AnyModelBot/releases/tag/v0.1.44",
+          "label": "AnyModelBot v0.1.44 release notes",
+          "checked_at": "2026-12-26T14:26:28Z",
+          "supports": [
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "x-aiparliament-160108",
+          "kind": "social_report",
+          "url": "https://x.com/AI_Parliament/status/2136821762448880071",
+          "label": "X post by @AI_Parliament",
+          "checked_at": "2026-12-26T14:26:28Z",
           "supports": [
             "discovery"
           ]
