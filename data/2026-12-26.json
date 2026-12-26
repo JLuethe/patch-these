@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-26T16:29:06Z",
+  "updated_at": "2026-12-26T18:23:50Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -54,6 +54,19 @@
         "rustguac-token-privesc-160239-160240",
         "ryot-public-profile-authz-160231",
         "wordpress-smart-admin-assistant-csrf-159325"
+      ]
+    },
+    {
+      "at": "2026-12-26T18:23:50Z",
+      "summary": "10 AM PT social scan: added 1 Act now early signal (Linux kernel net/sched qdisc re-graft LPE 0-day, no CVE yet) and 6 verified Act soon items (Apache MINA SSHD 2.21.0 / 3.0.0-M8 6 CVEs, EasyDiscuss CVE-2026-156692, JS Jobs CVE-2026-156691/156685-156687, BreezingForms NG CVE-2026-156694/156695, eventsource CVE-2023-54430, WordPress Masteriyo LMS CVE-2026-152341).",
+      "item_ids": [
+        "linux-kernel-net-sched-qdisc-regraft-lpe-dec2026",
+        "apache-mina-sshd-2-21-0-auth-dos-dec2026",
+        "joomla-easydiscuss-sqli-156692",
+        "joomla-js-jobs-sqli-authz-156691",
+        "joomla-breezingforms-ng-codei-156694-156695",
+        "eventsource-tls-cert-validation-54430",
+        "wordpress-masteriyo-lms-csrf-152341"
       ]
     }
   ],
@@ -2838,6 +2851,624 @@
           "checked_at": "2026-12-26T16:29:06Z",
           "supports": [
             "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-kernel-net-sched-qdisc-regraft-lpe-dec2026",
+      "product": "Linux kernel",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://lore.kernel.org/all/7A-L0Vts7lD_c6_kIqAQGoW8RGKzQuxep8SUXWWuK09qoRSjTYP5xUEJ1MXu4r2g5pjlQlepGd_voPVshvTt4YrIlkDbPXfRDnI679Hiw5s=@proton.me/",
+        "original_published_at": "2026-12-26T17:25:11Z",
+        "first_seen_at": "2026-12-26T18:16:42Z",
+        "detected_via": "x:zero_day"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Unpatched upstream Linux kernel local privilege escalation zero-day in net/sched (sch_api.c) affecting kernels since 3.8 via unprivileged user namespaces, with a public exploit disclosed on December 26, 2026 and no CVE or distro kernel update yet.",
+      "cves": [],
+      "affected": "Linux kernel 3.8 through current upstream mainline (introduced by commit 6ec1c69a8f64) on systems allowing unprivileged user namespaces (CAP_NET_ADMIN in a userns).",
+      "fixes": [],
+      "summary": "Security researcher Alexis Guerin (@nasm_re) disclosed an unpatched Linux kernel local privilege escalation vulnerability in net/sched (net/sched/sch_api.c) and submitted a fix to netdev@vger.kernel.org on December 26, 2026 (reviewed by Jamal Hadi Salim). Re-grafting a detached child qdisc by numeric handle onto another TX queue leaves its dev_queue pointing at the old queue, causing a lock mismatch between class deletion (drr_delete_class) and packet enqueue/dequeue that triggers a use-after-free reachable with CAP_NET_ADMIN inside a user namespace. The researcher announced a public write-up and exploit alongside the patch; no CVE is assigned and mainline/distro updates are not yet released.",
+      "action": "On multi-tenant, shared, or exposed Linux servers and workstations, restrict unprivileged user namespaces (for example via kernel.unprivileged_userns_clone=0, user.max_user_namespaces=0, or AppArmor userns restrictions where compatible with your workloads) and monitor your Linux distribution for kernel updates incorporating the net/sched qdisc re-graft patch.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "lore-net-sched-regraft-patch"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "lore-net-sched-regraft-patch",
+          "kind": "researcher_report",
+          "url": "https://lore.kernel.org/all/7A-L0Vts7lD_c6_kIqAQGoW8RGKzQuxep8SUXWWuK09qoRSjTYP5xUEJ1MXu4r2g5pjlQlepGd_voPVshvTt4YrIlkDbPXfRDnI679Hiw5s=@proton.me/",
+          "label": "Linux netdev mailing list: [PATCH] net/sched: reject re-grafting existing qdiscs onto another TX queue (Alexis Guerin, 2026-12-26)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "summary",
+            "exploitation",
+            "priority"
+          ]
+        },
+        {
+          "id": "x-nasm-re-lpe-0day",
+          "kind": "social_report",
+          "url": "https://x.com/nasm_re/status/2136881720917995699",
+          "label": "X post by @nasm_re disclosing Linux LPE 0-day and netdev patch",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "discovery"
+          ]
+        }
+      ],
+      "gaps": "No CVE ID has been assigned yet, and the submitted net/sched patch is awaiting upstream merge and Linux distribution kernel backports; active in-the-wild exploitation has not been reported."
+    },
+    {
+      "id": "apache-mina-sshd-2-21-0-auth-dos-dec2026",
+      "product": "Apache MINA SSHD",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/apache/mina-sshd/releases/tag/sshd-2.21.0",
+        "original_published_at": "2026-12-26T16:56:57Z",
+        "first_seen_at": "2026-12-26T18:12:37Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Six security vulnerabilities announced December 26, 2026 in Apache MINA SSHD, including server-side gssapi-with-mic authentication and repeated SSH_MSG_SERVICE_REQUEST handling flaws plus pre-auth OOM DoS; fixed in 2.21.0 and 3.0.0-M8.",
+      "cves": [
+        "CVE-2026-113878",
+        "CVE-2026-145781",
+        "CVE-2026-133125",
+        "CVE-2026-147699",
+        "CVE-2026-124322",
+        "CVE-2026-120321"
+      ],
+      "affected": "Apache MINA SSHD versions <= 2.20.1 and 3.0.0-M1 through 3.0.0-M7.",
+      "fixes": [
+        {
+          "component": "Apache MINA SSHD",
+          "version": "2.21.0",
+          "platform": null,
+          "branch": "2.x",
+          "cves": [
+            "CVE-2026-113878",
+            "CVE-2026-145781",
+            "CVE-2026-133125",
+            "CVE-2026-147699",
+            "CVE-2026-124322",
+            "CVE-2026-120321"
+          ],
+          "source_ids": [
+            "apache-mina-sshd-2-21-0-release"
+          ]
+        },
+        {
+          "component": "Apache MINA SSHD",
+          "version": "3.0.0-M8",
+          "platform": null,
+          "branch": "3.0.0-M",
+          "cves": [
+            "CVE-2026-113878",
+            "CVE-2026-145781",
+            "CVE-2026-133125",
+            "CVE-2026-147699",
+            "CVE-2026-124322",
+            "CVE-2026-120321"
+          ],
+          "source_ids": [
+            "apache-mina-sshd-3-0-0-m8-release"
+          ]
+        }
+      ],
+      "summary": "Apache announced six security fixes in Apache MINA SSHD on December 26, 2026, resolved in versions 2.21.0 and 3.0.0-M8: server-side gssapi-with-mic authentication (CVE-2026-113878), accepting SSH_MSG_SERVICE_REQUEST for an already running service (CVE-2026-145781), pre-auth OOM when reading the peer's identification string (CVE-2026-133125), accepting service requests before initial key exchange completes (CVE-2026-147699), server-side SCP OOM with WinSCP clients (CVE-2026-124322), and an SFTP error-path file handle leak (CVE-2026-120321).",
+      "action": "Upgrade Apache MINA SSHD dependencies in Java SSH servers and clients to 2.21.0 or 3.0.0-M8.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "apache-mina-sshd-2-21-0-release"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "apache-mina-sshd-2-21-0-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/apache/mina-sshd/releases/tag/sshd-2.21.0",
+          "label": "Apache MINA SSHD 2.21.0 release notes (security fixes announced 2026-12-26)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "apache-mina-sshd-3-0-0-m8-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/apache/mina-sshd/releases/tag/sshd-3.0.0-M8",
+          "label": "Apache MINA SSHD 3.0.0-M8 release notes",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joomla-easydiscuss-sqli-156692",
+      "product": "EasyDiscuss (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156692",
+        "original_published_at": "2026-12-26T16:39:33Z",
+        "first_seen_at": "2026-12-26T18:18:08Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.3) unauthenticated SQL injection in StackIdeas EasyDiscuss for Joomla 1.0.0–5.0.20; fixed in 5.0.21.",
+      "cves": [
+        "CVE-2026-156692"
+      ],
+      "affected": "StackIdeas EasyDiscuss extension for Joomla versions 1.0.0 through 5.0.20.",
+      "fixes": [
+        {
+          "component": "EasyDiscuss for Joomla",
+          "version": "5.0.21",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156692"
+          ],
+          "source_ids": [
+            "cve-2026-156692-mitre",
+            "easydiscuss-5-0-21-blog"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156692 (CVSS 9.3 Critical) is an unauthenticated SQL injection vulnerability in StackIdeas EasyDiscuss for Joomla versions 1.0.0 through 5.0.20. The list of excluded comment IDs in comment loading requests is inserted into the database query without sanitization. StackIdeas fixed the issue in EasyDiscuss 5.0.21.",
+      "action": "Update EasyDiscuss for Joomla to version 5.0.21 or later immediately.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156692-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156692",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-156692-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156692-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156692",
+          "label": "CVE-2026-156692 record (EasyDiscuss for Joomla)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "easydiscuss-5-0-21-blog",
+          "kind": "vendor_advisory",
+          "url": "https://stackideas.com/blog/easydiscuss-5-0-21-released",
+          "label": "StackIdeas: EasyDiscuss 5.0.21 release announcement",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joomla-js-jobs-sqli-authz-156691",
+      "product": "JS Jobs (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156691",
+        "original_published_at": "2026-12-26T17:24:13Z",
+        "first_seen_at": "2026-12-26T18:18:08Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical (CVSS 9.2) unauthenticated SQL injection (CVE-2026-156691) plus three High SQLi/authorization flaws (CVE-2026-156685–156687) in JS Jobs for Joomla 1.0.0–1.5.9; fixed in 1.6.0.",
+      "cves": [
+        "CVE-2026-156691",
+        "CVE-2026-156685",
+        "CVE-2026-156686",
+        "CVE-2026-156687"
+      ],
+      "affected": "JoomSky JS Jobs extension for Joomla versions 1.0.0 through 1.5.9 (CVE-2026-156691 requires PHP below 8.1).",
+      "fixes": [
+        {
+          "component": "JS Jobs for Joomla",
+          "version": "1.6.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156691",
+            "CVE-2026-156685",
+            "CVE-2026-156686",
+            "CVE-2026-156687"
+          ],
+          "source_ids": [
+            "cve-2026-156691-mitre",
+            "cve-2026-156685-mitre"
+          ]
+        }
+      ],
+      "summary": "Four severe vulnerabilities were published on December 26, 2026 for JoomSky JS Jobs for Joomla versions 1.0.0 through 1.5.9: unauthenticated SQL injection in custom job field filters on PHP below 8.1 (CVE-2026-156691, CVSS 9.2), missing ownership check when saving resume sections (CVE-2026-156685, CVSS 8.7), resume takeover via submitted user ID (CVE-2026-156686, CVSS 8.6), and SQL injection in saved job searches (CVE-2026-156687, CVSS 8.7). Fixed in version 1.6.0.",
+      "action": "Upgrade JS Jobs for Joomla to version 1.6.0 or later, ensure PHP is updated to a supported 8.1+ release, and review applicant/resume records for unauthorized modifications.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156691-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156691",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-156691-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156685",
+          "score": 8.7,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-156685-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156691-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156691",
+          "label": "CVE-2026-156691 record (JS Jobs unauthenticated SQL injection)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156685-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156685",
+          "label": "CVE-2026-156685 record (JS Jobs missing ownership check)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joomla-breezingforms-ng-codei-156694-156695",
+      "product": "BreezingForms NG (Joomla extension)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-156694",
+        "original_published_at": "2026-12-26T16:30:59Z",
+        "first_seen_at": "2026-12-26T18:12:37Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity PHP code injection (CVE-2026-156694, CVSS 8.6) and unprotected uploaded file storage (CVE-2026-156695, CVSS 8.2) in BreezingForms NG for Joomla 1.0.0–6.1.4; fixed in 6.1.5.",
+      "cves": [
+        "CVE-2026-156694",
+        "CVE-2026-156695"
+      ],
+      "affected": "BreezingForms NG extension for Joomla versions 1.0.0 through 6.1.4.",
+      "fixes": [
+        {
+          "component": "BreezingForms NG for Joomla",
+          "version": "6.1.5",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156694",
+            "CVE-2026-156695"
+          ],
+          "source_ids": [
+            "cve-2026-156694-mitre",
+            "breezingforms-ng-6-1-5-release"
+          ]
+        }
+      ],
+      "summary": "Two High-severity vulnerabilities were published on December 26, 2026 in BreezingForms NG for Joomla versions 1.0.0 through 6.1.4: PHP code injection via element values in the QuickMode form editor bypassing Manage Code restrictions (CVE-2026-156694, CVSS 8.6) and unprotected storage of files uploaded via the HTML5 uploader exposing visitor uploads (CVE-2026-156695, CVSS 8.2). Both are fixed in version 6.1.5.",
+      "action": "Upgrade BreezingForms NG for Joomla to version 6.1.5 or later and audit existing HTML5 upload directories for exposed visitor files.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-156694-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156694",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-156694-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-156695",
+          "score": 8.2,
+          "version": "4.0",
+          "authority": "Joomla CNA",
+          "source_ids": [
+            "cve-2026-156695-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-156694-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156694",
+          "label": "CVE-2026-156694 record (BreezingForms NG PHP code injection)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-156695-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156695",
+          "label": "CVE-2026-156695 record (BreezingForms NG unprotected file storage)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary"
+          ]
+        },
+        {
+          "id": "breezingforms-ng-6-1-5-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vcmb-cyclo/com_breezingformsng/releases/tag/v6.1.5",
+          "label": "BreezingForms NG v6.1.5 GitHub release",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eventsource-tls-cert-validation-54430",
+      "product": "eventsource (npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2023-54430",
+        "original_published_at": "2026-12-26T13:29:21Z",
+        "first_seen_at": "2026-12-26T18:18:08Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Newly published CVE-2023-54430 (CVSS 4.0 9.1 / 3.1 7.4) in widely used Node.js eventsource package 1.0.0–2.x disabling TLS certificate verification when rejectUnauthorized is omitted; fixed in 3.0.0.",
+      "cves": [
+        "CVE-2023-54430"
+      ],
+      "affected": "EventSource/eventsource npm package versions 1.0.0 before 3.0.0.",
+      "fixes": [
+        {
+          "component": "eventsource",
+          "version": "3.0.0",
+          "platform": "Node.js",
+          "branch": null,
+          "cves": [
+            "CVE-2023-54430"
+          ],
+          "source_ids": [
+            "cve-2023-54430-mitre",
+            "eventsource-v3-0-0-release"
+          ]
+        }
+      ],
+      "summary": "CVE-2023-54430 (published December 26, 2026; CVSS 4.0 9.1 Critical, CVSS 3.1 7.4 High) affects EventSource/eventsource versions 1.0.0 before 3.0.0. Its EventSource constructor disables TLS certificate verification when eventSourceInitDict omits rejectUnauthorized, allowing network-positioned attackers to impersonate SSE endpoints and intercept or tamper with streams. Fixed in eventsource 3.0.0.",
+      "action": "Upgrade the eventsource npm dependency to 3.0.0 or later (or explicitly set rejectUnauthorized: true if temporarily constrained to 2.x).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2023-54430-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2023-54430",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "VulnCheck CNA",
+          "source_ids": [
+            "cve-2023-54430-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2023-54430-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2023-54430",
+          "label": "CVE-2023-54430 record (eventsource TLS certificate validation)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "eventsource-v3-0-0-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/EventSource/eventsource/releases/tag/v3.0.0",
+          "label": "EventSource/eventsource v3.0.0 release",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-masteriyo-lms-csrf-152341",
+      "product": "Masteriyo - LMS (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-152341",
+        "original_published_at": "2026-12-26T10:00:35Z",
+        "first_seen_at": "2026-12-26T18:12:37Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 8.8) Cross-Site Request Forgery vulnerability in ThemeGrill Masteriyo - LMS WordPress plugin before 3.5.3; fixed in 3.5.3.",
+      "cves": [
+        "CVE-2026-152341"
+      ],
+      "affected": "ThemeGrill Masteriyo - LMS WordPress plugin (learning-management-system) versions before 3.5.3.",
+      "fixes": [
+        {
+          "component": "Masteriyo - LMS (WordPress plugin)",
+          "version": "3.5.3",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-152341"
+          ],
+          "source_ids": [
+            "cve-2026-152341-mitre",
+            "patchstack-masteriyo-152341"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-152341 (CVSS 8.8 High) is a Cross-Site Request Forgery vulnerability in the ThemeGrill Masteriyo - LMS WordPress plugin before version 3.5.3, allowing attackers to trick authenticated administrators or privileged users into performing unintended actions. Fixed in version 3.5.3.",
+      "action": "Update the Masteriyo - LMS WordPress plugin to version 3.5.3 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-152341-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152341",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Patchstack CNA",
+          "source_ids": [
+            "cve-2026-152341-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-152341-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152341",
+          "label": "CVE-2026-152341 record (Masteriyo - LMS CSRF)",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "patchstack-masteriyo-152341",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/learning-management-system/vulnerability/wordpress-masteriyo-lms-plugin-3-5-3-cross-site-request-forgery-csrf-vulnerability?_s_id=cve",
+          "label": "Patchstack advisory for Masteriyo - LMS < 3.5.3 CSRF",
+          "checked_at": "2026-12-26T18:23:50Z",
+          "supports": [
+            "fixes"
           ]
         }
       ]
