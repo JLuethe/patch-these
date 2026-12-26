@@ -4,8 +4,21 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-26T08:27:40Z",
-  "corrections": [],
+  "updated_at": "2026-12-26T10:26:12Z",
+  "corrections": [
+    {
+      "at": "2026-12-26T10:26:12Z",
+      "summary": "2 AM PT social scan: added 1 Act now early exploitation signal (Tenda RX3 CVE-2026-136549, VulnCheck KEV), 3 Act soon items (Samsung Magician CVE-2026-109079, WordPress VikBooking CVE-2026-158759, D-Link DCS-6501LH CVE-2026-160176 early signal), and 2 Monitor items (MeTube GHSA-4ww3-hx96-45j9, MCP Inspector GHSA-xxr8-v7rm-cqp9 / GHSA-2qr3-gwqx-23xc).",
+      "item_ids": [
+        "tenda-rx3-cmdi-136549",
+        "samsung-magician-ipc-rce-109079",
+        "wordpress-vikbooking-csrf-158759",
+        "dlink-dcs6501lh-cmdi-160176",
+        "metube-ffmpeg-ssrf-ghsa-4ww3",
+        "mcp-inspector-focus-hijack-ghsa-xxr8"
+      ]
+    }
+  ],
   "featured_item_ids": [
     "translate5-obsolete-worker-api-105084",
     "oco-server-deploy-rule-authz-160090",
@@ -449,6 +462,449 @@
           "supports": [
             "affected",
             "cvss",
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenda-rx3-cmdi-136549",
+      "product": "Tenda RX3 router",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://exploitpulse.com/event/tenda-rx3-firmware-2026-12-26",
+        "original_published_at": "2026-12-26T08:31:00Z",
+        "first_seen_at": "2026-12-26T10:16:18Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Early exploitation signal: ExploitPulse reports on December 26, 2026 that VulnCheck KEV added Tenda RX3 unauthenticated command injection CVE-2026-136549 (CVSS 4.0 and 3.1: 10.0 Critical); not yet in CISA KEV and no vendor fix verified.",
+      "cves": [
+        "CVE-2026-136549"
+      ],
+      "affected": "Tenda RX3 firmware 16.03.13.11_multi.",
+      "fixes": [],
+      "summary": "ExploitPulse reported on December 26, 2026 that VulnCheck KEV listed CVE-2026-136549 as actively exploited in the wild (not yet in CISA KEV or ENISA EU KEV). Per the MITRE CVE record (CVSS 4.0 and 3.1: 10.0 Critical, VulDB CNA), Tenda RX3 firmware 16.03.13.11_multi has an unauthenticated OS command injection vulnerability in formSetSafeWanWebMan (/goform/SetRemoteWebCfg) via the remoteIp parameter. No vendor fix is confirmed.",
+      "action": "Disable remote web management (WAN access to /goform/SetRemoteWebCfg) immediately, restrict router administration to trusted LAN hosts, check for unauthorized configuration changes, and monitor Tenda for a firmware update or replace the router if unsupported.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "exploitpulse-tenda-136549"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-136549",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB CNA",
+          "source_ids": [
+            "cve-2026-136549-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "exploitpulse-tenda-136549",
+          "kind": "researcher_report",
+          "url": "https://exploitpulse.com/event/tenda-rx3-firmware-2026-12-26",
+          "label": "ExploitPulse: Tenda RX3 CVE-2026-136549 listed in VulnCheck KEV (2026-12-26)",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "exploitation",
+            "priority"
+          ]
+        },
+        {
+          "id": "cve-2026-136549-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-136549",
+          "label": "MITRE CVE-2026-136549 record",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary"
+          ]
+        }
+      ],
+      "gaps": "Exploitation is reported via ExploitPulse citing VulnCheck KEV; not yet confirmed in CISA KEV or ENISA EU KEV, and no Tenda vendor advisory or firmware fix has been verified."
+    },
+    {
+      "id": "samsung-magician-ipc-rce-109079",
+      "product": "Samsung Magician",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://semiconductor.samsung.com/support/quality-support/product-security-updates/cve-2026-109079/",
+        "original_published_at": "2026-12-26T00:13:23Z",
+        "first_seen_at": "2026-12-26T10:16:18Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unknown",
+      "priority_reason": "High-severity (CVSS 3.1 7.1) remote code execution vulnerability in Samsung Magician 8.1 through 9.0.1 on Windows and macOS exposing privileged IPC functionality to untrusted web content.",
+      "cves": [
+        "CVE-2026-109079"
+      ],
+      "affected": "Samsung Magician 8.1 through 9.0.1 (Windows and macOS).",
+      "fixes": [],
+      "summary": "Samsung Semiconductor and MITRE published CVE-2026-109079 (CVSS 3.1 7.1 High) on December 26, 2026: Samsung Magician 8.1 through 9.0.1 on Windows and macOS improperly exposes privileged IPC functionality to untrusted web content, which may allow remote code execution with the privileges of the application following user interaction. Samsung's advisory table lists affected versions through 9.0.1 without naming a specific patched version number.",
+      "action": "Check Samsung Semiconductor's download page for a Samsung Magician release newer than 9.0.1 on Windows and macOS, and avoid browsing untrusted websites while Magician is running until updated.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "samsung-cve-2026-109079",
+          "cve-2026-109079-mitre"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-109079",
+          "score": 7.1,
+          "version": "3.1",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-109079-mitre"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "samsung-cve-2026-109079",
+          "kind": "vendor_advisory",
+          "url": "https://semiconductor.samsung.com/support/quality-support/product-security-updates/cve-2026-109079/",
+          "label": "Samsung Semiconductor Product Security Update: CVE-2026-109079",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-109079-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-109079",
+          "label": "MITRE CVE-2026-109079 record",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wordpress-vikbooking-csrf-158759",
+      "product": "VikBooking Hotel Booking Engine & PMS (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://patchstack.com/database/wordpress/plugin/vikbooking/vulnerability/wordpress-vikbooking-hotel-booking-engine-pms-plugin-1-8-25-cross-site-request-forgery-csrf-vulnerability",
+        "original_published_at": "2026-12-26T08:00:42Z",
+        "first_seen_at": "2026-12-26T10:16:18Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "High-severity (CVSS 3.1 8.8) Cross-Site Request Forgery in WordPress VikBooking Hotel Booking Engine & PMS plugin before 1.8.25; Patchstack notes CSRF flaws of this type are commonly targeted in mass campaigns.",
+      "cves": [
+        "CVE-2026-158759"
+      ],
+      "affected": "WordPress VikBooking Hotel Booking Engine & PMS plugin versions before 1.8.25.",
+      "fixes": [
+        {
+          "component": "VikBooking Hotel Booking Engine & PMS",
+          "version": "1.8.25",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-158759"
+          ],
+          "source_ids": [
+            "cve-2026-158759-mitre",
+            "patchstack-vikbooking-158759"
+          ]
+        }
+      ],
+      "summary": "Patchstack published CVE-2026-158759 (CVSS 3.1 8.8 High) on December 26, 2026 for a Cross-Site Request Forgery vulnerability in the WordPress VikBooking Hotel Booking Engine & PMS plugin prior to 1.8.25. Tricking a logged-in privileged user into visiting a crafted page or clicking a link can cause unintended administrative actions. The vendor fixed the issue in version 1.8.25.",
+      "action": "Update the VikBooking Hotel Booking Engine & PMS WordPress plugin to version 1.8.25 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-158759-mitre",
+          "patchstack-vikbooking-158759"
+        ]
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158759",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "Patchstack CNA",
+          "source_ids": [
+            "cve-2026-158759-mitre",
+            "patchstack-vikbooking-158759"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-158759-mitre",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-158759",
+          "label": "MITRE CVE-2026-158759 record",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "patchstack-vikbooking-158759",
+          "kind": "researcher_report",
+          "url": "https://patchstack.com/database/wordpress/plugin/vikbooking/vulnerability/wordpress-vikbooking-hotel-booking-engine-pms-plugin-1-8-25-cross-site-request-forgery-csrf-vulnerability",
+          "label": "Patchstack: VikBooking < 1.8.25 CSRF (CVE-2026-158759)",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlink-dcs6501lh-cmdi-160176",
+      "product": "D-Link DCS-6501LH camera",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://vuldb.com/vuln/465490",
+        "original_published_at": "2026-12-26T09:26:55Z",
+        "first_seen_at": "2026-12-26T10:16:18Z",
+        "detected_via": "mastodon:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unavailable",
+      "priority_reason": "Early signal: VulDB published CVE-2026-160176 (VulDB 465490, Meta Temp Score 9.1) on December 26, 2026 for an unauthenticated remote OS command injection in D-Link DCS-6501LH 3.03.02 with a public PoC and no known vendor fix.",
+      "cves": [
+        "CVE-2026-160176"
+      ],
+      "affected": "D-Link DCS-6501LH firmware 3.03.02 (per VulDB).",
+      "fixes": [],
+      "summary": "Not yet verified by a vendor advisory or CVE.org record. VulDB published CVE-2026-160176 (VulDB 465490, Meta Temp Score 9.1) on December 26, 2026 describing an unauthenticated remote OS command injection vulnerability (CWE-78) in the mydlink_set_hostname function of the aoni_ipc component on D-Link DCS-6501LH firmware 3.03.02. VulDB reports that a public proof-of-concept exists on GitHub and no vendor countermeasure is known.",
+      "action": "Keep D-Link DCS-6501LH cameras isolated on a segmented local network with no direct internet exposure, check D-Link support for firmware updates, or replace unsupported cameras.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "vuldb-465490"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "vuldb-465490",
+          "kind": "researcher_report",
+          "url": "https://vuldb.com/vuln/465490",
+          "label": "VulDB 465490: D-Link DCS-6501LH 3.03.02 OS command injection (CVE-2026-160176)",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "summary",
+            "exploitation"
+          ]
+        }
+      ],
+      "gaps": "Based on VulDB 465490; CVE-2026-160176 is not yet published on CVE.org, no D-Link vendor advisory or firmware fix has been verified, and the referenced GitHub proof-of-concept has not been independently reproduced."
+    },
+    {
+      "id": "metube-ffmpeg-ssrf-ghsa-4ww3",
+      "product": "MeTube",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/alexta69/metube/security/advisories/GHSA-4ww3-hx96-45j9",
+        "original_published_at": "2026-12-24T10:04:49Z",
+        "first_seen_at": "2026-12-26T10:16:18Z",
+        "detected_via": "bluesky:file_request"
+      },
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Medium-severity (CVSS 3.1 5.8, no CVE assigned) unauthenticated SSRF guard bypass in self-hosted MeTube through 2026.12.17 via external ffmpeg connections; fixed in 2026.12.24.",
+      "cves": [],
+      "affected": "alexta69/metube versions 2026.12.17 and earlier.",
+      "fixes": [
+        {
+          "component": "MeTube",
+          "version": "2026.12.24",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "metube-ghsa-4ww3",
+            "metube-release-2026-12-24"
+          ]
+        }
+      ],
+      "summary": "MeTube through 2026.12.17 has an unauthenticated SSRF guard bypass (GHSA-4ww3-hx96-45j9, CVSS 3.1 5.8 Medium, no CVE assigned): yt-dlp delegates some clip downloads to external ffmpeg, which resolves hostnames and connects directly outside MeTube's Python socket guard. Release 2026.12.24 (commit 8413bfe) routes ffmpeg through a loopback proxy enforcing the same SSRF guard unless ALLOW_PRIVATE_ADDRESSES is enabled.",
+      "action": "Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW_PRIVATE_ADDRESSES disabled unless needed.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "metube-ghsa-4ww3"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "metube-ghsa-4ww3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/alexta69/metube/security/advisories/GHSA-4ww3-hx96-45j9",
+          "label": "MeTube GHSA-4ww3-hx96-45j9: Unauthenticated SSRF bypass via ffmpeg",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "metube-release-2026-12-24",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/alexta69/metube/releases/tag/2026.12.24",
+          "label": "MeTube release 2026.12.24",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-inspector-focus-hijack-ghsa-xxr8",
+      "product": "MCP Inspector (@modelcontextprotocol/inspector)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-xxr8-v7rm-cqp9",
+        "original_published_at": "2026-12-26T07:14:01Z",
+        "first_seen_at": "2026-12-26T10:21:00Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Medium- and Low-severity advisories (GHSA-xxr8-v7rm-cqp9 and GHSA-2qr3-gwqx-23xc, no CVEs assigned) published December 26, 2026 for @modelcontextprotocol/inspector, fixed in 2.21.0 and 1.0.10.",
+      "cves": [],
+      "affected": "@modelcontextprotocol/inspector 2.0.0 through 2.20.0 and 1.0.9 and earlier.",
+      "fixes": [
+        {
+          "component": "@modelcontextprotocol/inspector",
+          "version": "2.21.0",
+          "platform": "npm",
+          "branch": "2.x",
+          "cves": [],
+          "source_ids": [
+            "mcp-inspector-ghsa-xxr8",
+            "mcp-inspector-release-2-21-0"
+          ]
+        },
+        {
+          "component": "@modelcontextprotocol/inspector",
+          "version": "1.0.10",
+          "platform": "npm",
+          "branch": "1.x",
+          "cves": [],
+          "source_ids": [
+            "mcp-inspector-ghsa-xxr8",
+            "mcp-inspector-ghsa-2qr3"
+          ]
+        }
+      ],
+      "summary": "On December 26, 2026, @modelcontextprotocol/inspector released versions 2.21.0 and 1.0.10 addressing two GitHub Security Advisories (no CVEs assigned): GHSA-xxr8-v7rm-cqp9 (Medium), where an untrusted MCP App iframe can hijack keyboard focus from Inspector dialogs to capture typed or pasted host secrets, and GHSA-2qr3-gwqx-23xc (Low), where OAuth fetchGuard missed SIIT (::ffff:0:0:0/96) and 6to4 (2002::/16) IPv4-embedded IPv6 addresses.",
+      "action": "Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "mcp-inspector-ghsa-xxr8"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mcp-inspector-ghsa-xxr8",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-xxr8-v7rm-cqp9",
+          "label": "MCP Inspector GHSA-xxr8-v7rm-cqp9: Untrusted MCP App focus hijacking",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mcp-inspector-ghsa-2qr3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2qr3-gwqx-23xc",
+          "label": "MCP Inspector GHSA-2qr3-gwqx-23xc: OAuth fetchGuard IPv6 SSRF gap",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "mcp-inspector-release-2-21-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.21.0",
+          "label": "MCP Inspector v2.21.0 release notes",
+          "checked_at": "2026-12-26T10:26:12Z",
+          "supports": [
+            "fixes",
             "summary"
           ]
         }

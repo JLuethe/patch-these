@@ -13,15 +13,17 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-26.md) · [Structured data](data/2026-12-26.json)
 
-Coverage: 26 December 2026. Updated: 26 Dec 2026 · 12:27 AM PST.
+Coverage: 26 December 2026. Updated: 26 Dec 2026 · 2:26 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Exploitation report. [ILIAS](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-ilias-shibboleth-lti-rce-80428):** Treat as urgent if you run ILIAS: verify you are on 9.22, 10.10, 11.3, or later, and review logs for unexpected requests to LTI authentication and Shibboleth logout endpoints while awaiting CISA KEV confirmation. Source: [ExploitPulse: ILIAS CVE-2026-80428 listed in VulnCheck KEV (2026-12-26)](https://exploitpulse.com/event/ilias-ilias-2026-12-26) · [MITRE CVE-2026-80428 record](https://www.cve.org/CVERecord?id=CVE-2026-80428).
+- **Not yet verified. Independence unconfirmed. Exploitation report. [Tenda RX3 router](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-tenda-rx3-cmdi-136549):** Disable remote web management (WAN access to /goform/SetRemoteWebCfg) immediately, restrict router administration to trusted LAN hosts, check for unauthorized configuration changes, and monitor Tenda for a firmware update or replace the router if unsupported. Source: [ExploitPulse: Tenda RX3 CVE-2026-136549 listed in VulnCheck KEV (2026-12-26)](https://exploitpulse.com/event/tenda-rx3-firmware-2026-12-26) · [MITRE CVE-2026-136549 record](https://www.cve.org/CVERecord?id=CVE-2026-136549).
+- **Not yet verified. Single source. New report. [D-Link DCS-6501LH camera](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dlink-dcs6501lh-cmdi-160176):** Keep D-Link DCS-6501LH cameras isolated on a segmented local network with no direct internet exposure, check D-Link support for firmware updates, or replace unsupported cameras. Source: [VulDB 465490: D-Link DCS-6501LH 3.03.02 OS command injection (CVE-2026-160176)](https://vuldb.com/vuln/465490).
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[Samsung Magician](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-samsung-magician-ipc-rce-109079) — Act soon / Mitigate:** Check Samsung Semiconductor's download page for a Samsung Magician release newer than 9.0.1 on Windows and macOS, and avoid browsing untrusted websites while Magician is running until updated.
 
 ### For app and server owners
 
@@ -29,6 +31,9 @@ No items for this audience in this edition.
 - **[OCO-Server](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-oco-server-deploy-rule-authz-160090) — Act soon / Update:** Upgrade OCO-Server to 1.3.0 or later and audit recent deployment rules created by non-admin users.
 - **[OpenStack Glance](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-openstack-glance-ssrf-ossa-2026-038) — Act soon / Update:** Upgrade OpenStack Glance to 30.2.1 (2025.1/epoxy), 31.1.1 (2025.2/flamingo), or 32.0.1 (2026.1/gazpacho), and configure explicit import\_filtering\_opts host restrictions if using web-download or HTTP stores.
 - **[WordPress Webcomic plugin](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-wordpress-webcomic-unauth-poi-132059) — Act soon / Mitigate:** Disable and remove the Webcomic plugin if not strictly required, or apply virtual patching/WAF rules until an official fix is released.
+- **[VikBooking Hotel Booking Engine &amp; PMS (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-wordpress-vikbooking-csrf-158759) — Act soon / Update:** Update the VikBooking Hotel Booking Engine &amp; PMS WordPress plugin to version 1.8.25 or later.
+- **[MeTube](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-metube-ffmpeg-ssrf-ghsa-4ww3) — Monitor / Update:** Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW\_PRIVATE\_ADDRESSES disabled unless needed.
+- **[MCP Inspector (@modelcontextprotocol/inspector)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mcp-inspector-focus-hijack-ghsa-xxr8) — Monitor / Update:** Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.
 
 <!-- END GENERATED EDITION -->
 
