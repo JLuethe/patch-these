@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-27",
   "coverage_end": "2026-12-27",
   "published_at": "2026-12-27T08:19:30Z",
-  "updated_at": "2026-12-27T18:19:14Z",
+  "updated_at": "2026-12-27T22:28:06Z",
   "corrections": [
     {
       "at": "2026-12-27T08:19:30Z",
@@ -51,6 +51,23 @@
         "windows-kerberos-kdc",
         "oxygen-builder-dynamic-data"
       ]
+    },
+    {
+      "at": "2026-12-27T20:22:14Z",
+      "summary": "12 PM PT social scan: added 2 early signals: a researcher-reported, still-unfixed SSRF in the Acronis Cyber Backup SCS web console that exposes the agent service account hash (Monitor), and a public remote root exploit chain for old, unpatched Linux kernels over plain TCP listeners (Act soon).",
+      "item_ids": [
+        "acronis-cyber-backup-scs-ssrf-ntlm",
+        "linux-tcp-rce-old-kernels"
+      ]
+    },
+    {
+      "at": "2026-12-27T22:28:06Z",
+      "summary": "2 PM PT social scan: published the 12 PM PT edit that failed validation, after setting both early signals' action type to investigate, marking the Linux item's fix status as unknown and removing a CVE reference that the item did not list. Added 1 early signal: Halo2Shell, a public unauthenticated exploit chain for HaloPSA that Halo's status page confirms as a zero-day in its ticket API (Act now).",
+      "item_ids": [
+        "halopsa-halo2shell-api-tickets",
+        "acronis-cyber-backup-scs-ssrf-ntlm",
+        "linux-tcp-rce-old-kernels"
+      ]
     }
   ],
   "featured_item_ids": [
@@ -59,6 +76,72 @@
     "jupyter-mcp-server-137189"
   ],
   "items": [
+    {
+      "id": "halopsa-halo2shell-api-tickets",
+      "product": "HaloPSA (Halo core application)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/seankbales/status/2137287156288967116",
+        "original_published_at": "2026-12-27T20:39:01Z",
+        "first_seen_at": "2026-12-27T22:19:39Z",
+        "detected_via": "x:zero_day"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "A researcher published a working unauthenticated exploit chain for HaloPSA on December 27, 2026 before any fix was released, and Halo's own status page confirms a zero-day in the ticket API and tells on-premises customers without a web application firewall to take their instance offline.",
+      "cves": [],
+      "affected": "HaloPSA 2.250.112, per the researcher. Halo's status page describes the flaw in the /api/tickets endpoint of its core application, plus a second endpoint with the same flaw; it does not list affected versions or say which other Halo products built on the same application are affected.",
+      "fixes": [],
+      "summary": "Early signal, no CVE or formal advisory yet: on December 27, 2026, security researcher Sean Bales published an exploit chain he calls Halo2Shell that, he says, lets an unauthenticated attacker take over HaloPSA 2.250.112: it obtains administrator API access, resets the administrator password and gets code execution as SYSTEM on the server. Halo opened a security incident on its status page at 21:39 UTC titled \"Zero day vulnerability found in the /api/tickets endpoint\", applied firewall rules across its hosted platform and is rolling out a fix there. At 22:19 UTC Halo said a second endpoint had the same flaw and another fixed version is being built. For on-premises installations, Halo published web application firewall rules and advises taking instances without a firewall offline until it publicly releases the fixed version.",
+      "action": "If you run HaloPSA on your own servers, add Halo's two firewall rules (block POST requests to /api/tickets and /api/kbarticle/vote) now, or take the instance offline as Halo advises, and watch Halo's status page for the fixed version. Hosted customers should follow Halo's status page and review administrator accounts and API keys.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE, vendor advisory or fixed version number has been published yet. Halo's status page does not list affected versions or products. No in-the-wild exploitation has been reported, but the exploit is public. The researcher reports SYSTEM access under specific host conditions that this run did not check.",
+      "sources": [
+        {
+          "id": "x-seankbales-halo2shell",
+          "kind": "researcher_report",
+          "url": "https://x.com/seankbales/status/2137287156288967116",
+          "label": "Sean Bales on X: Halo2Shell, unauthenticated RCE in HaloPSA 2.250.112 (Dec 27, 2026)",
+          "checked_at": "2026-12-27T22:28:06Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "halo-status-zero-day",
+          "kind": "vendor_advisory",
+          "url": "https://status.haloservicesolutions.com/",
+          "label": "Halo status page: Zero day vulnerability found in the /api/tickets endpoint (incident opened Dec 27, 2026 21:39 UTC)",
+          "checked_at": "2026-12-27T22:28:06Z",
+          "supports": [
+            "summary",
+            "affected",
+            "gaps"
+          ]
+        },
+        {
+          "id": "x-kyacyber-halo2shell",
+          "kind": "social_report",
+          "url": "https://x.com/KyACyber/status/2137304440965120487",
+          "label": "X post by @KyACyber",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "w3-total-cache-file-write-exploitation-18051",
       "product": "W3 Total Cache (WordPress plugin)",
@@ -1390,6 +1473,116 @@
           "kind": "social_report",
           "url": "https://x.com/CyberMozzy/status/2137204706552271108",
           "label": "X post by @CyberMozzy listing Oxygen Builder RCE among no-CVE items",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acronis-cyber-backup-scs-ssrf-ntlm",
+      "product": "Acronis Cyber Backup SCS (web console)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://code610.blogspot.com/2026/12/ssrf-via-unc-path-leads-to-net-ntlmv2.html",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-27T20:18:37Z",
+        "detected_via": "x:file_request"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "An independent researcher says Acronis has not responded to or fixed a server-side request forgery flaw reported on September 14, 2026; using it requires an administrator login to the web console.",
+      "cves": [],
+      "affected": "Acronis Cyber Backup SCS web server (file-system browsing API on port 9877), per the researcher; affected versions are not stated.",
+      "fixes": [],
+      "summary": "Early signal, not yet confirmed by Acronis: a researcher published a report on December 27, 2026 saying the Acronis Cyber Backup SCS web server can be made to connect over SMB to an outside host. The connection signs in with the Windows service account that runs the Acronis Agent, which exposes that account's password hash to whoever controls the remote host. The researcher says an administrator login to the web console is needed, that the issue was reported through HackerOne on September 14, 2026, and that Acronis has not responded after 90 days. The researcher describes it as the fifth unresolved Acronis report in a series.",
+      "action": "If you run Acronis Cyber Backup SCS, limit access to its web console to trusted administrators, block outbound SMB (TCP 445) from the backup server to untrusted networks, use a strong, unique password for the Acronis Agent service account, and watch for an Acronis advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "Acronis has not published an advisory, CVE or fix. Affected versions are not stated. The researcher's CVSS 3.1 rating is not an official score. The blog post date is December 27, 2026; the exact publication time is not shown.",
+      "sources": [
+        {
+          "id": "code610-acronis-scs-ssrf",
+          "kind": "researcher_report",
+          "url": "https://code610.blogspot.com/2026/12/ssrf-via-unc-path-leads-to-net-ntlmv2.html",
+          "label": "Researcher report: SSRF via UNC path in Acronis Cyber Backup SCS (Dec 27, 2026)",
+          "checked_at": "2026-12-27T20:22:13Z",
+          "supports": [
+            "summary",
+            "affected",
+            "gaps"
+          ]
+        },
+        {
+          "id": "x-codysixteen-acronis",
+          "kind": "social_report",
+          "url": "https://x.com/CodySixteen/status/2137273200174133339",
+          "label": "X post by @CodySixteen",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-tcp-rce-old-kernels",
+      "product": "Linux kernel on old or end-of-life distributions",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-27T20:18:29Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "A researcher released a public exploit on December 24 that gets remote root code execution over a plain TCP listener, such as a default web server, on old Linux kernels that lack long-available fixes.",
+      "cves": [],
+      "affected": "Old Linux kernels missing the relevant backported TCP fixes. The researcher demonstrated it on Debian 9.1 (Stretch) and names end-of-life releases such as Ubuntu 17.04 and Fedora 24 whose final kernels keep both bugs. Routers and appliances on old kernels may also be affected.",
+      "fixes": [],
+      "summary": "Early signal: security researcher Hyunwoo Kim published a write-up and public proof of concept on December 24, 2026 that chains already-patched Linux kernel TCP bugs into remote, unauthenticated root code execution against a plain TCP listener, with KASLR enabled. The researcher says this is not a new zero-day: current, updated kernels are not affected, but systems still on old kernels that lack the backported fixes are, and the method can be adapted to other TCP services such as Apache or services on routers. It follows the researcher's earlier NoisyTCP work.",
+      "action": "Find any internet-facing Linux servers, appliances or routers on end-of-life distributions or very old kernels, and upgrade them to a supported release with current kernel updates, or take them off the network.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The write-up does not map the chain to new CVE IDs, and no distribution has published guidance on it. Exact affected kernel version ranges are not stated in a vendor source. No in-the-wild exploitation has been reported. The write-up is dated December 24, 2026; the exact time is not shown.",
+      "sources": [
+        {
+          "id": "v4bel-the-tcp-rce",
+          "kind": "researcher_report",
+          "url": "https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html",
+          "label": "Hyunwoo Kim: THE TCP RCE, the remote write missing from the patch notes (Dec 24, 2026)",
+          "checked_at": "2026-12-27T20:22:13Z",
+          "supports": [
+            "summary",
+            "affected",
+            "gaps"
+          ]
+        },
+        {
+          "id": "x-superdoccimo-tcp-rce",
+          "kind": "social_report",
+          "url": "https://x.com/superdoccimo/status/2137273775565516901",
+          "label": "X post by @superdoccimo",
           "checked_at": null,
           "supports": [
             "summary"
