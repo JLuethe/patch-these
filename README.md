@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-26.md) · [Structured data](data/2026-12-26.json)
 
-Coverage: 26 December 2026. Updated: 26 Dec 2026 · 4:24 PM PST.
+Coverage: 26 December 2026. Updated: 26 Dec 2026 · 6:24 PM PST.
 
 ### Early signals: not yet verified
 
@@ -73,6 +73,8 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 4:24 PM PST.
 - **[Dify](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dify-execution-bindings-path-traversal-160079) — Act soon / Mitigate:** If you self-host Dify, keep the Execution Bindings component off untrusted networks and watch the Dify releases for a fix for CVE-2026-160079.
 - **[JoomRecipe (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-joomrecipe-security-releases-6-11-1) — Act soon / Update:** Update JoomRecipe to 6.11.1 or later, including sites already updated to 6.11.0.
 - **[SIGE - Simple Image Gallery Extended (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-sige-joomla-image-access-6-3-0-0) — Act soon / Update:** On Joomla 6, update to SIGE 6.3.0.0 or later first, then SIGE Editor Button 6.1.0.0 or later. On Joomla 5, update to SIGE 5.3.1.3 or later and SIGE Editor Button 5.2.2.2 or later. After updating on Joomla 6, check the new Allowed image folders setting.
+- **[Apache ActiveMQ Classic](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-apache-activemq-websocket-rce-149118) — Act soon / Update:** Upgrade Apache ActiveMQ to 5.19.13 or later on the 5.x line, or 6.4.1 or later on the 6.x line. If you cannot upgrade yet, disable any WS or WSS connector you do not use.
+- **[AshJsonApi (ash\_json\_api)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-ash-json-api) — Act soon / Update:** Update ash\_json\_api to 1.9.0 or later.
 - **[MeTube](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-metube-ffmpeg-ssrf-ghsa-4ww3) — Monitor / Update:** Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW\_PRIVATE\_ADDRESSES disabled unless needed.
 - **[MCP Inspector (@modelcontextprotocol/inspector)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mcp-inspector-focus-hijack-ghsa-xxr8) — Monitor / Update:** Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.
 

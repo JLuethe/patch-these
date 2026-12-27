@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-27T00:24:47Z",
+  "updated_at": "2026-12-27T02:24:29Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -98,6 +98,14 @@
         "dify-execution-bindings-path-traversal-160079",
         "joomrecipe-security-releases-6-11-1",
         "sige-joomla-image-access-6-3-0-0"
+      ]
+    },
+    {
+      "at": "2026-12-27T02:24:29Z",
+      "summary": "6 PM PT social scan: added 2 verified Act soon items, Apache ActiveMQ Classic CVE-2026-149118 (unauthenticated remote code execution through an enabled WebSocket connector, fixed in 5.19.13 and 6.4.1) and AshJsonApi GHSA-6f3x-5xr2-7x23 / CVE-2026-154051 (related-route filters treated as trusted input, disclosing private or policy-hidden data, fixed in 1.9.0).",
+      "item_ids": [
+        "apache-activemq-websocket-rce-149118",
+        "ash-json-api"
       ]
     }
   ],
@@ -5117,6 +5125,239 @@
           "kind": "social_report",
           "url": "https://x.com/mysitesguru/status/2136969548716711991",
           "label": "mySites.guru X post on the SIGE security releases",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-activemq-websocket-rce-149118",
+      "product": "Apache ActiveMQ Classic",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://lists.apache.org/list.html?announce@apache.org",
+        "original_published_at": "2026-12-26T17:19:09Z",
+        "first_seen_at": "2026-12-27T02:21:10Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Apache rated CVE-2026-149118 critical: an unauthenticated remote attacker who can reach an enabled WebSocket (WS or WSS) connector can run code as the broker process; fixed in ActiveMQ 5.19.13 and 6.4.1.",
+      "cves": [
+        "CVE-2026-149118"
+      ],
+      "affected": "Apache ActiveMQ, ActiveMQ HTTP, ActiveMQ OSGi and ActiveMQ All 5.14.0 before 5.19.13, and 6.0.0 before 6.4.1. Exploitable only when a WS or WSS connector is enabled and reachable; WebSocket transport is disabled by default in the standard broker configuration.",
+      "fixes": [
+        {
+          "component": "Apache ActiveMQ",
+          "version": "5.19.13",
+          "platform": null,
+          "branch": "5.x",
+          "cves": [
+            "CVE-2026-149118"
+          ],
+          "source_ids": [
+            "apache-announce-149118",
+            "activemq-download"
+          ]
+        },
+        {
+          "component": "Apache ActiveMQ",
+          "version": "6.4.1",
+          "platform": null,
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-149118"
+          ],
+          "source_ids": [
+            "apache-announce-149118",
+            "activemq-download"
+          ]
+        }
+      ],
+      "summary": "Apache announced CVE-2026-149118 on December 26, 2026 and rated it critical. Apache ActiveMQ does not sufficiently restrict transport-factory selection during WebSocket subprotocol negotiation. A remote, unauthenticated attacker with access to an enabled WebSocket (WS or WSS) connector can send a crafted HTTP upgrade request that makes the broker invoke unintended transport factories and load attacker-controlled broker configuration, which may lead to code execution with the privileges of the broker process. The processing happens before broker authentication and authorization. A WS or WSS connector must be enabled and reachable; WebSocket transport is off by default in the standard broker configuration. Apache recommends upgrading to 5.19.13 or 6.4.1. The CVE record was not yet published on CVE.org when checked.",
+      "action": "Upgrade Apache ActiveMQ to 5.19.13 or later on the 5.x line, or 6.4.1 or later on the 6.x line. If you cannot upgrade yet, disable any WS or WSS connector you do not use.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "apache-announce-149118"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149118",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "gaps": "Apache's announcement gives the severity as critical without a numeric CVSS score. CVE-2026-149118 was not yet on CVE.org or NVD, and FIRST EPSS returned no score. No exploitation has been reported in the announcement.",
+      "sources": [
+        {
+          "id": "apache-announce-149118",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/list.html?announce@apache.org",
+          "label": "Apache announce list: CVE-2026-149118 Apache ActiveMQ unauthenticated remote code execution via WebSocket subprotocol handling (December 26, 2026)",
+          "checked_at": "2026-12-27T02:24:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "activemq-download",
+          "kind": "vendor_advisory",
+          "url": "https://activemq.apache.org/components/classic/download/",
+          "label": "Apache ActiveMQ Classic downloads (5.19.13 and 6.4.1 listed as the latest 5.19.x and 6.4.x releases)",
+          "checked_at": "2026-12-27T02:24:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked; CVE-2026-149118 not listed)",
+          "checked_at": "2026-12-27T02:22:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-suhailmuadib-149118",
+          "kind": "social_report",
+          "url": "https://x.com/Suhailmuadib/status/2137007107979309162",
+          "label": "X post on CVE-2026-149118 in Apache ActiveMQ",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ash-json-api",
+      "product": "AshJsonApi (ash_json_api)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/ash-project/ash_json_api/security/advisories/GHSA-6f3x-5xr2-7x23",
+        "original_published_at": "2026-12-26T07:32:03Z",
+        "first_seen_at": "2026-12-27T02:17:33Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "GHSA-6f3x-5xr2-7x23 (CVE-2026-154051, Medium, CVSS 4.0 6.0): related and relationship routes in ash_json_api apply a client's filter as trusted input, which can disclose private attributes and data hidden by field and read policies; fixed in 1.9.0.",
+      "cves": [
+        "CVE-2026-154051"
+      ],
+      "affected": "ash_json_api 0.1.2 before 1.9.0, where a related or relationship route has derive_filter? left at its default of true. On 1.0.0 and 1.4.0 the index route has the same flaw.",
+      "fixes": [
+        {
+          "component": "ash_json_api",
+          "version": "1.9.0",
+          "platform": "Elixir (Hex)",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154051"
+          ],
+          "source_ids": [
+            "ghsa-6f3x-5xr2-7x23",
+            "hex-ash-json-api"
+          ]
+        }
+      ],
+      "summary": "The Ash project published GHSA-6f3x-5xr2-7x23 (CVE-2026-154051, Medium, CVSS 4.0 6.0) for ash_json_api on December 26, 2026. A related or relationship route passes the request's filter parameter to Ash.Query.filter/2, which is meant for trusted code, instead of Ash.Query.filter_input/3. A user who can call such a route can filter related records by data the API hides from them, including attributes with public?: false, attributes a field policy forbids, and fields of further related records that a read policy hides, and learn the values from which records come back. The advisory's example attacker is an ordinary signed-in user, and no victim interaction is needed.",
+      "action": "Update ash_json_api to 1.9.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "ghsa-6f3x-5xr2-7x23"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-154051",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154051",
+          "score": 6.0,
+          "version": "4.0",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-6f3x-5xr2-7x23"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No exploitation has been reported in the advisory. FIRST EPSS returned no score for CVE-2026-154051.",
+      "sources": [
+        {
+          "id": "ghsa-6f3x-5xr2-7x23",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ash-project/ash_json_api/security/advisories/GHSA-6f3x-5xr2-7x23",
+          "label": "ash_json_api security advisory GHSA-6f3x-5xr2-7x23 (CVE-2026-154051)",
+          "checked_at": "2026-12-27T02:24:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "hex-ash-json-api",
+          "kind": "vendor_advisory",
+          "url": "https://hex.pm/packages/ash_json_api",
+          "label": "Hex package ash_json_api (1.9.0 released December 26, 2026, latest)",
+          "checked_at": "2026-12-27T02:24:29Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked; CVE-2026-154051 not listed)",
+          "checked_at": "2026-12-27T02:22:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "bsky-farath-154051",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/farath.com/post/3n5mfequ5kc2h",
+          "label": "Bluesky post noting the Ash cluster including ash_json_api CVE-2026-154051",
           "checked_at": null,
           "supports": [
             "summary"
