@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-27T06:22:30Z",
+  "updated_at": "2026-12-27T14:24:46Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -130,6 +130,13 @@
         "homelable-unifi-credential-disclosure-160103",
         "mouthful-oauth-password-login-160445",
         "doracms-users-route-authz-160145"
+      ]
+    },
+    {
+      "at": "2026-12-27T14:24:46Z",
+      "summary": "6 AM PT full run: promoted the D-Link DCS-6501LH early signal to verified after CVE-2026-160176 was published on CVE.org on December 27, 2026. No fixed firmware is listed, so the advice stays to isolate affected cameras.",
+      "item_ids": [
+        "dlink-dcs6501lh-cmdi-160176"
       ]
     }
   ],
@@ -818,7 +825,7 @@
       "product": "D-Link DCS-6501LH camera",
       "audience": "end_users",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "discovery": {
         "type": "new_flaw",
         "original_url": "https://vuldb.com/vuln/465490",
@@ -827,15 +834,15 @@
         "detected_via": "mastodon:catchup"
       },
       "priority": "act_soon",
-      "action_type": "investigate",
+      "action_type": "mitigate",
       "fix_status": "unavailable",
-      "priority_reason": "Early signal: VulDB published CVE-2026-160176 (VulDB 465490, Meta Temp Score 9.1) on December 26, 2026 for an unauthenticated remote OS command injection in D-Link DCS-6501LH 3.03.02 with a public PoC and no known vendor fix.",
+      "priority_reason": "CVE-2026-160176 is an unauthenticated remote OS command injection in D-Link DCS-6501LH 3.03.02 with a public exploit, and no fixed firmware is listed.",
       "cves": [
         "CVE-2026-160176"
       ],
       "affected": "D-Link DCS-6501LH firmware 3.03.02 (per VulDB).",
       "fixes": [],
-      "summary": "Not yet verified by a vendor advisory or CVE.org record. VulDB published CVE-2026-160176 (VulDB 465490, Meta Temp Score 9.1) on December 26, 2026 describing an unauthenticated remote OS command injection vulnerability (CWE-78) in the mydlink_set_hostname function of the aoni_ipc component on D-Link DCS-6501LH firmware 3.03.02. VulDB reports that a public proof-of-concept exists on GitHub and no vendor countermeasure is known.",
+      "summary": "CVE-2026-160176 (CVSS 4.0 10.0, VulDB), published on CVE.org on December 27, 2026, is an unauthenticated remote OS command injection in the mydlink_set_hostname function of the aoni_ipc component on D-Link DCS-6501LH firmware 3.03.02. The CVE record says the exploit has been made public and may be used. No fixed firmware is listed, and no D-Link advisory was found.",
       "action": "Keep D-Link DCS-6501LH cameras isolated on a segmented local network with no direct internet exposure, check D-Link support for firmware updates, or replace unsupported cameras.",
       "exploitation": {
         "status": "unknown",
@@ -843,8 +850,27 @@
           "vuldb-465490"
         ]
       },
-      "kev": [],
-      "cvss": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-160176",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160176",
+          "score": 10,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-160176"
+          ]
+        }
+      ],
       "epss": [],
       "sources": [
         {
@@ -858,9 +884,32 @@
             "summary",
             "exploitation"
           ]
+        },
+        {
+          "id": "cve-2026-160176",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160176",
+          "label": "CVE-2026-160176 record (VulDB CNA)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "kev"
+          ]
         }
       ],
-      "gaps": "Based on VulDB 465490; CVE-2026-160176 is not yet published on CVE.org, no D-Link vendor advisory or firmware fix has been verified, and the referenced GitHub proof-of-concept has not been independently reproduced."
+      "gaps": "No D-Link vendor advisory or firmware fix has been verified, and the referenced GitHub proof-of-concept has not been independently reproduced. EPSS had no score for CVE-2026-160176 when checked. No exploitation in the wild is reported."
     },
     {
       "id": "metube-ffmpeg-ssrf-ghsa-4ww3",

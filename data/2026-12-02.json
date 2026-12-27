@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-01",
   "coverage_end": "2026-12-02",
   "published_at": "2026-12-02T10:13:35Z",
-  "updated_at": "2026-12-10T16:28:51Z",
+  "updated_at": "2026-12-27T14:35:02Z",
   "corrections": [
     {
       "at": "2026-12-02T12:02:00Z",
@@ -160,6 +160,13 @@
       "summary": "TeamCity CVE-2026-136858 is now in CISA's Known Exploited Vulnerabilities catalog (added December 10, due December 13); exploitation is now confirmed rather than reported. Check TeamCity servers for the agent-token log entries JetBrains describes and rotate secrets used by potentially affected builds.",
       "item_ids": [
         "teamcity-136858"
+      ]
+    },
+    {
+      "at": "2026-12-27T14:35:02Z",
+      "summary": "6 AM PT full run: the Velociraptor advisory link for this item returned HTTP 404 because the vendor moved its advisory pages; the link now points to the same advisory at its new address under /announcements/advisories/v0.77/. The advice is unchanged.",
+      "item_ids": [
+        "velociraptor-130319"
       ]
     }
   ],
@@ -4449,9 +4456,9 @@
         {
           "id": "velociraptor-cve-2026-130319",
           "kind": "vendor_advisory",
-          "url": "https://docs.velociraptor.app/announcements/advisories/cve-2026-130319",
+          "url": "https://docs.velociraptor.app/announcements/advisories/v0.77/cve-2026-130319/",
           "label": "Velociraptor (Rapid7): CVE-2026-130319 advisory",
-          "checked_at": "2026-12-02T14:02:00Z",
+          "checked_at": "2026-12-27T14:35:02Z",
           "supports": [
             "summary",
             "affected",

@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-27",
   "coverage_end": "2026-12-27",
   "published_at": "2026-12-27T08:19:30Z",
-  "updated_at": "2026-12-27T10:26:15Z",
+  "updated_at": "2026-12-27T14:24:46Z",
   "corrections": [
     {
       "at": "2026-12-27T08:19:30Z",
@@ -21,9 +21,25 @@
         "w3-total-cache-file-write-exploitation-18051",
         "charmbracelet-crush-git-grep-arg-injection-160396"
       ]
+    },
+    {
+      "at": "2026-12-27T14:24:46Z",
+      "summary": "6 AM PT full run: added 6 verified Act soon items found in social posts and confirmed by GitHub advisories, releases or vendor advisories: Alerta 9.3.1 (sign-up tenant bypass and two related flaws), Selkies 2.3.2, S3Proxy 4.4.0, jupyter-mcp-server (new advisories, update to 2.2.9), OpenCOOP opencode-plugin CVE-2026-160567 and MinIO AIStor CVE-2026-55801.",
+      "item_ids": [
+        "alerta-authz-bypass-156577",
+        "selkies",
+        "s3proxy",
+        "jupyter-mcp-server-137189",
+        "opencoop-opencode-plugin",
+        "minio-aistor"
+      ]
     }
   ],
-  "featured_item_ids": [],
+  "featured_item_ids": [
+    "alerta-authz-bypass-156577",
+    "opencoop-opencode-plugin",
+    "jupyter-mcp-server-137189"
+  ],
   "items": [
     {
       "id": "w3-total-cache-file-write-exploitation-18051",
@@ -460,6 +476,633 @@
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "label": "CISA Known Exploited Vulnerabilities catalog",
           "checked_at": "2026-12-27T10:26:15Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alerta-authz-bypass-156577",
+      "product": "Alerta",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/alerta/alerta/security/advisories/GHSA-wff3-66r4-hqq2",
+        "original_published_at": "2026-12-26T15:41:15Z",
+        "first_seen_at": "2026-12-27T14:19:54Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Alerta 9.3.1 fixes a critical sign-up flaw that lets anyone who can reach the sign-up page join a customer tenant of their choice; no exploitation is reported.",
+      "cves": [],
+      "affected": "Alerta server 7.0.0 through 9.3.0 for the sign-up flaw (GHSA-wff3-66r4-hqq2); 5.2.1 through 9.3.0 for the e-mail confirmation flaw (GHSA-jcrx-9rvj-6fmf); 8.0.0 through 9.3.0 for the Telegram webhook blackout flaw (GHSA-8w97-hj9p-vqhf).",
+      "fixes": [
+        {
+          "component": "Alerta server",
+          "version": "9.3.1",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "alerta-ghsa-wff3",
+            "alerta-release-9-3-1"
+          ]
+        }
+      ],
+      "summary": "Alerta 9.3.1, released December 26, 2026, is a security release fixing three advisories with no CVE ids. GHSA-wff3-66r4-hqq2 (Critical, CVSS 3.1 9.1): POST /auth/signup accepts an undocumented login field that the server trusts when it decides which customer (tenant) a user belongs to and whether the e-mail domain is allowed, so anyone who can reach sign-up can join another tenant, read and change its alerts, and bypass ALLOWED_EMAIL_DOMAINS. GHSA-jcrx-9rvj-6fmf (Medium): an old confirmation link still verifies an address after the user changes it, which can give access to another customer's alerts when CUSTOMER_VIEWS is on. GHSA-8w97-hj9p-vqhf (Medium): a blackout created through the Telegram webhook is stored without a customer, so it applies to every customer.",
+      "action": "Update Alerta to 9.3.1 or later, and review user accounts and tenant membership created through sign-up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "alerta-ghsa-wff3"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE ids are assigned to these advisories, so no KEV or EPSS lookup applies. No exploitation reports were found.",
+      "sources": [
+        {
+          "id": "alerta-ghsa-wff3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/alerta/alerta/security/advisories/GHSA-wff3-66r4-hqq2",
+          "label": "Alerta advisory GHSA-wff3-66r4-hqq2 (sign-up tenant selection)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "alerta-ghsa-jcrx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/alerta/alerta/security/advisories/GHSA-jcrx-9rvj-6fmf",
+          "label": "Alerta advisory GHSA-jcrx-9rvj-6fmf (e-mail confirmation link)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "alerta-ghsa-8w97",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/alerta/alerta/security/advisories/GHSA-8w97-hj9p-vqhf",
+          "label": "Alerta advisory GHSA-8w97-hj9p-vqhf (Telegram webhook blackout)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "alerta-release-9-3-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/alerta/alerta/releases/tag/v9.3.1",
+          "label": "Alerta v9.3.1 release (newest)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "x-2logics-alerta",
+          "kind": "social_report",
+          "url": "https://x.com/2logics/status/2137177745880686802",
+          "label": "X post by @2logics",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selkies",
+      "product": "Selkies (browser remote desktop)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/selkies-project/selkies/security/advisories/GHSA-jw9g-cp92-g9m6",
+        "original_published_at": "2026-12-27T09:45:34Z",
+        "first_seen_at": "2026-12-27T14:19:54Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Selkies 2.3.2 fixes high-severity flaws that let clients without a token exhaust a server's memory and let a viewer end everyone's session; the project knows of no use against Selkies.",
+      "cves": [],
+      "affected": "Selkies, pixelflux and the ghcr.io/selkies-project/selkies image at 2.3.1 or earlier, including pre-releases made between 2.3.1 and 2.3.2.",
+      "fixes": [
+        {
+          "component": "selkies",
+          "version": "2.3.2",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "selkies-ghsa-jw9g"
+          ]
+        },
+        {
+          "component": "pixelflux",
+          "version": "2.3.2",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "selkies-ghsa-jw9g"
+          ]
+        },
+        {
+          "component": "ghcr.io/selkies-project/selkies",
+          "version": "2.3.2",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "selkies-ghsa-jw9g"
+          ]
+        }
+      ],
+      "summary": "Selkies 2.3.2, released December 27, 2026, fixes GHSA-jw9g-cp92-g9m6 (High, CVSS 3.1 7.5), with no CVE id. Clients without a token could use up a server's memory or descriptors within seconds, any page allowed to join, including a view-only link, could end or disturb everyone's WebRTC session, and a revoked token could still open a session. The project says it found most of the flaws in its own audit and knows of no use of any of them against Selkies.",
+      "action": "Update Selkies servers, pixelflux and the Selkies container image to 2.3.2 or later, especially servers that anyone besides you can reach.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "selkies-ghsa-jw9g"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE id is assigned, so no KEV or EPSS lookup applies.",
+      "sources": [
+        {
+          "id": "selkies-ghsa-jw9g",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/selkies-project/selkies/security/advisories/GHSA-jw9g-cp92-g9m6",
+          "label": "Selkies advisory GHSA-jw9g-cp92-g9m6",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "selkies-release-2-3-2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/selkies-project/selkies/releases/tag/2.3.2",
+          "label": "Selkies 2.3.2 release (newest)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "x-2logics-selkies",
+          "kind": "social_report",
+          "url": "https://x.com/2logics/status/2137180077850837256",
+          "label": "X post by @2logics",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3proxy",
+      "product": "S3Proxy",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/gaul/s3proxy/security/advisories/GHSA-mvq7-7c6p-qh34",
+        "original_published_at": "2026-12-27T03:05:30Z",
+        "first_seen_at": "2026-12-27T14:19:54Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "S3Proxy 4.4.0 fixes a high-severity unauthenticated denial of service and a low-severity session-policy Deny bypass; no exploitation is reported.",
+      "cves": [],
+      "affected": "S3Proxy 4.2.0 up to but not including 4.4.0 for the unauthenticated denial of service (GHSA-mvq7-7c6p-qh34); 4.3.0 up to but not including 4.4.0 for the session policy bypass (GHSA-wv8r-56mf-467h).",
+      "fixes": [
+        {
+          "component": "org.gaul:s3proxy",
+          "version": "4.4.0",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "s3proxy-ghsa-mvq7",
+            "s3proxy-ghsa-wv8r"
+          ]
+        }
+      ],
+      "summary": "S3Proxy 4.4.0, released December 27, 2026, fixes two advisories with no CVE ids. GHSA-mvq7-7c6p-qh34 (High, CVSS 3.1 7.5): an unauthenticated client sending a POST to a bucket can make the JVM heap grow without bound or bypass the pre-authentication body budget, causing denial of service. GHSA-wv8r-56mf-467h (Low): an STS session policy Deny can fail to match object keys that contain a literal asterisk, so a key that should be denied can be read.",
+      "action": "Update S3Proxy to 4.4.0 or later.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "s3proxy-ghsa-mvq7"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE ids are assigned, so no KEV or EPSS lookup applies. No exploitation reports were found.",
+      "sources": [
+        {
+          "id": "s3proxy-ghsa-mvq7",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/gaul/s3proxy/security/advisories/GHSA-mvq7-7c6p-qh34",
+          "label": "S3Proxy advisory GHSA-mvq7-7c6p-qh34 (pre-auth denial of service)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "s3proxy-ghsa-wv8r",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/gaul/s3proxy/security/advisories/GHSA-wv8r-56mf-467h",
+          "label": "S3Proxy advisory GHSA-wv8r-56mf-467h (session policy Deny bypass)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "s3proxy-release-4-4-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/gaul/s3proxy/releases/tag/s3proxy-4.4.0",
+          "label": "S3Proxy 4.4.0 release (newest)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "x-2logics-s3proxy",
+          "kind": "social_report",
+          "url": "https://x.com/2logics/status/2137180044883579257",
+          "label": "X post by @2logics",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jupyter-mcp-server-137189",
+      "product": "Jupyter MCP Server (Python package)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-wm9g-55r6-qgxx",
+        "original_published_at": "2026-12-26T20:28:10Z",
+        "first_seen_at": "2026-12-27T14:20:33Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "New jupyter-mcp-server advisories include a path check flaw that lets cell tools read and rewrite notebooks outside the server root; fixes are in 2.2.x, and 2.2.9 is the newest release.",
+      "cves": [],
+      "affected": "jupyter-mcp-server 2.2.6 or earlier for the notebook path flaw (GHSA-wm9g-55r6-qgxx, fixed in 2.2.7); 2.1.3 through 2.2.6 for the loopback trust flaw behind a local proxy (GHSA-7mw6-qj8c-mjw2, no patched version listed); before 2.2.3 for the fixed 0.0.0.0 listener and permissive CORS (GHSA-ww23-6c43-m7qh, GHSA-26gq-g6jf-8hvv).",
+      "fixes": [
+        {
+          "component": "jupyter-mcp-server (PyPI)",
+          "version": "2.2.7",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "jmcp-ghsa-wm9g"
+          ]
+        }
+      ],
+      "summary": "Datalayer published new jupyter-mcp-server advisories on December 26, 2026, with no CVE ids, and posted upgrade guidance on December 27. GHSA-wm9g-55r6-qgxx (Medium): in JUPYTER_SERVER mode, use_notebook accepts an absolute notebook path that is checked as if it were inside the root but opened as an absolute path, so the cell tools can read and rewrite notebooks outside serverapp.root_dir; fixed in 2.2.7. GHSA-7mw6-qj8c-mjw2 (High, CVSS 3.1 7.7): the localhost check trusts any loopback peer, so a local reverse proxy or tunnel in front of the server makes remote requests look local; the advisory lists no patched version. Two Low advisories cover a hardcoded 0.0.0.0 listener and permissive CORS, fixed in 2.2.3. The maintainers say 1.x is deprecated and the fixes are in 2.x only, and recommend jupyter-mcp-server 2.2.9 or later.",
+      "action": "Update jupyter-mcp-server to 2.2.9 or later (the newest release), and do not rely on the loopback check when the server sits behind a local proxy or tunnel.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "jmcp-ghsa-wm9g"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE ids are assigned to these advisories, so no KEV or EPSS lookup applies. GHSA-7mw6-qj8c-mjw2 names no patched version.",
+      "sources": [
+        {
+          "id": "jmcp-ghsa-wm9g",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-wm9g-55r6-qgxx",
+          "label": "jupyter-mcp-server advisory GHSA-wm9g-55r6-qgxx (absolute notebook path)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "jmcp-ghsa-7mw6",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-7mw6-qj8c-mjw2",
+          "label": "jupyter-mcp-server advisory GHSA-7mw6-qj8c-mjw2 (loopback trust behind a proxy)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "jmcp-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/datalayer/jupyter-mcp-server/releases",
+          "label": "jupyter-mcp-server releases (newest v2.2.9)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "x-datalayer-jmcp",
+          "kind": "social_report",
+          "url": "https://x.com/DatalayerIO/status/2137187776374460697",
+          "label": "X post by @DatalayerIO",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opencoop-opencode-plugin",
+      "product": "OpenCOOP opencode-plugin",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/Pajand/opencoop/security/advisories/GHSA-8627-5r8q-pp5p",
+        "original_published_at": "2026-10-04T19:58:52Z",
+        "first_seen_at": "2026-12-27T14:20:33Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160567 lets remote attackers use the plugin's MCP endpoints without authentication to read and overwrite workspace files when host mode is reachable; it is fixed in 1.15.0.",
+      "cves": [
+        "CVE-2026-160567"
+      ],
+      "affected": "OpenCOOP opencode-plugin before 1.15.0.",
+      "fixes": [
+        {
+          "component": "@opencoop/opencode-plugin",
+          "version": "1.15.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160567"
+          ],
+          "source_ids": [
+            "opencoop-ghsa-8627",
+            "cve-2026-160567"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160567 (GHSA-8627-5r8q-pp5p, CVSS 4.0 9.3), published December 27, 2026, is a missing authentication flaw in OpenCOOP opencode-plugin host mode: the MCP endpoints /mcp, /sse and /messages accept tool calls without authentication. An attacker who can reach the 0.0.0.0 listener or a public tunnel can call read_file and write_file to read and overwrite workspace files, and use /ui/api to read configuration and generate team invites. The GitHub advisory was published October 4, 2026, and 1.15.0 fixes it; 1.16.0 is the newest release.",
+      "action": "Update @opencoop/opencode-plugin to 1.15.0 or later (1.16.0 is the newest release), and do not expose host mode or its public tunnel to untrusted networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160567"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160567",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160567",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160567"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "EPSS had no score for CVE-2026-160567 when checked. No exploitation reports were found.",
+      "sources": [
+        {
+          "id": "cve-2026-160567",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160567",
+          "label": "CVE-2026-160567 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary",
+            "fixes",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "opencoop-ghsa-8627",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Pajand/opencoop/security/advisories/GHSA-8627-5r8q-pp5p",
+          "label": "OpenCOOP advisory GHSA-8627-5r8q-pp5p",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "opencoop-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Pajand/opencoop/releases",
+          "label": "OpenCOOP releases (newest v1.16.0)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "x-busenurdev-opencoop",
+          "kind": "social_report",
+          "url": "https://x.com/busenurdev/status/2137184320058196060",
+          "label": "X post by @busenurdev",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minio-aistor",
+      "product": "MinIO AIStor",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://dl.min.io/security/advisories/MSA-2026-002",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-27T14:20:33Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-55801 lets a caller allowed to use fan-out uploads write objects outside its permitted prefix in the same bucket; AIStor fixed it in RELEASE.2026-05-28T20-50-32Z.",
+      "cves": [
+        "CVE-2026-55801"
+      ],
+      "affected": "MinIO AIStor from RELEASE.2023-05-27T05-56-19Z before RELEASE.2026-05-28T20-50-32Z. The archived open-source MinIO server is affected from RELEASE.2023-05-27T05-56-19Z through its final release and will not receive a fix.",
+      "fixes": [
+        {
+          "component": "MinIO AIStor",
+          "version": "RELEASE.2026-05-28T20-50-32Z",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-55801"
+          ],
+          "source_ids": [
+            "minio-msa-2026-002"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-55801 (MinIO advisory MSA-2026-002, High, CVSS 4.0 7.1) is an authorization bypass in MinIO's PutObjectFanOut uploads. The server checked the s3:PutObjectFanOut permission only against the POST form's key field and did not authorize the destination keys in the fan-out list, so a caller allowed to upload only to a narrow prefix could write objects at any key in the same bucket, including configuration, backup or other tenants' paths. MinIO disclosed it on October 22, 2026, and the CVE record was published December 27, 2026.",
+      "action": "Update MinIO AIStor to RELEASE.2026-05-28T20-50-32Z or later; if you run the archived open-source MinIO server, remove unnecessary s3:PutObjectFanOut grants, including broad wildcards, or plan a move to a supported server.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "minio-msa-2026-002"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-55801",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-55801",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "MinIO",
+          "source_ids": [
+            "minio-msa-2026-002"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "EPSS had no score for CVE-2026-55801 when checked. The advisory's disclosure date is October 22, 2026; its publication time of day is not shown. No exploitation reports were found.",
+      "sources": [
+        {
+          "id": "minio-msa-2026-002",
+          "kind": "vendor_advisory",
+          "url": "https://dl.min.io/security/advisories/MSA-2026-002",
+          "label": "MinIO advisory MSA-2026-002 (CVE-2026-55801)",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary",
+            "cvss",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-55801",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-55801",
+          "label": "CVE-2026-55801 record",
+          "checked_at": "2026-12-27T14:24:46Z",
+          "supports": [
+            "affected",
+            "summary"
+          ]
+        },
+        {
+          "id": "x-radarix-minio",
+          "kind": "social_report",
+          "url": "https://x.com/RadarixLabs/status/2137186130663559181",
+          "label": "X post by @RadarixLabs",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T14:24:46Z",
           "supports": [
             "kev"
           ]

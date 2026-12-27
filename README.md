@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-27.md) · [Structured data](data/2026-12-27.json)
 
-Coverage: 27 December 2026. Updated: 27 Dec 2026 · 2:26 AM PST.
+Coverage: 27 December 2026. Updated: 27 Dec 2026 · 6:24 AM PST.
 
 ### Early signals: not yet verified
 
@@ -28,6 +28,12 @@ No items for this audience in this edition.
 - **[FastAPI-boilerplate (benavlabs)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-fastapi-boilerplate-hardcoded-secret-160150) — Act soon / Mitigate:** Check whether any of your apps was built from FastAPI-boilerplate and still uses the default SECRET\_KEY; set a long random secret through the environment and invalidate existing tokens.
 - **[WebTerminal (jimmy201602, Python/Django)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-webterminal-hardcoded-jwt-key-160151) — Act soon / Mitigate:** Check whether you run the Python/Django WebTerminal 0.9.6.1 or earlier; it will not be fixed, so take it off the network or move to a maintained replacement, and change the signing key if it must stay up.
 - **[Crush (Charmbracelet AI coding agent)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-charmbracelet-crush-git-grep-arg-injection-160396) — Act soon / Update:** Update Crush to 1.2.0 or later before using it on repositories you don't control.
+- **[Alerta](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-alerta-authz-bypass-156577) — Act soon / Update:** Update Alerta to 9.3.1 or later, and review user accounts and tenant membership created through sign-up.
+- **[Selkies (browser remote desktop)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-selkies) — Act soon / Update:** Update Selkies servers, pixelflux and the Selkies container image to 2.3.2 or later, especially servers that anyone besides you can reach.
+- **[S3Proxy](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-s3proxy) — Act soon / Update:** Update S3Proxy to 4.4.0 or later.
+- **[Jupyter MCP Server (Python package)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-jupyter-mcp-server-137189) — Act soon / Update:** Update jupyter-mcp-server to 2.2.9 or later (the newest release), and do not rely on the loopback check when the server sits behind a local proxy or tunnel.
+- **[OpenCOOP opencode-plugin](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-opencoop-opencode-plugin) — Act soon / Update:** Update @opencoop/opencode-plugin to 1.15.0 or later (1.16.0 is the newest release), and do not expose host mode or its public tunnel to untrusted networks.
+- **[MinIO AIStor](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-minio-aistor) — Act soon / Update:** Update MinIO AIStor to RELEASE.2026-05-28T20-50-32Z or later; if you run the archived open-source MinIO server, remove unnecessary s3:PutObjectFanOut grants, including broad wildcards, or plan a move to a supported server.
 
 <!-- END GENERATED EDITION -->
 
