@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-27.md) · [Structured data](data/2026-12-27.json)
 
-Coverage: 27 December 2026. Updated: 27 Dec 2026 · 12:19 AM PST.
+Coverage: 27 December 2026. Updated: 27 Dec 2026 · 2:26 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Exploitation report. [W3 Total Cache (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-w3-total-cache-file-write-exploitation-18051):** Check every WordPress site you run for W3 Total Cache and make sure it is on the current release; look in the site's main folder for \_index.html, \_index\_ssl.html or \_index\_slash\_ssl.html files and an altered .htaccess, and look for admin accounts or plugins you don't recognize. Source: [MaxIntel investigation: Hackers hid pages on more than 2,400 WordPress sites (updated Dec 24, 2026)](https://maxintel.org/w3-total-cache-homepage-defacements-2026.html) · [CVE-2026-18051 record (WPScan CNA)](https://www.cve.org/CVERecord?id=CVE-2026-18051).
 
 ### For everyone
 
@@ -23,6 +27,7 @@ No items for this audience in this edition.
 
 - **[FastAPI-boilerplate (benavlabs)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-fastapi-boilerplate-hardcoded-secret-160150) — Act soon / Mitigate:** Check whether any of your apps was built from FastAPI-boilerplate and still uses the default SECRET\_KEY; set a long random secret through the environment and invalidate existing tokens.
 - **[WebTerminal (jimmy201602, Python/Django)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-webterminal-hardcoded-jwt-key-160151) — Act soon / Mitigate:** Check whether you run the Python/Django WebTerminal 0.9.6.1 or earlier; it will not be fixed, so take it off the network or move to a maintained replacement, and change the signing key if it must stay up.
+- **[Crush (Charmbracelet AI coding agent)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-charmbracelet-crush-git-grep-arg-injection-160396) — Act soon / Update:** Update Crush to 1.2.0 or later before using it on repositories you don't control.
 
 <!-- END GENERATED EDITION -->
 
