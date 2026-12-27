@@ -13,11 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-27.md) · [Structured data](data/2026-12-27.json)
 
-Coverage: 27 December 2026. Updated: 27 Dec 2026 · 6:24 AM PST.
+Coverage: 27 December 2026. Updated: 27 Dec 2026 · 10:19 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. Exploitation report. [W3 Total Cache (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-w3-total-cache-file-write-exploitation-18051):** Check every WordPress site you run for W3 Total Cache and make sure it is on the current release; look in the site's main folder for \_index.html, \_index\_ssl.html or \_index\_slash\_ssl.html files and an altered .htaccess, and look for admin accounts or plugins you don't recognize. Source: [MaxIntel investigation: Hackers hid pages on more than 2,400 WordPress sites (updated Dec 24, 2026)](https://maxintel.org/w3-total-cache-homepage-defacements-2026.html) · [CVE-2026-18051 record (WPScan CNA)](https://www.cve.org/CVERecord?id=CVE-2026-18051).
+- **Not yet verified. Independence unconfirmed. New report. [Open Mercato (open-source CRM/ERP framework)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-open-mercato-ci-secrets):** If you maintain or deploy Open Mercato packages, check whether the project has said the exposed npm, signing and infrastructure credentials were rotated, and watch for unexpected package or release changes. Source: [SafeDep: Open Mercato CI attack exposes 29 secrets (Dec 26, 2026)](https://safedep.io/blog/open-mercato-ci-secrets) · [X post by @infrastack\_ai](https://x.com/infrastack_ai/status/2137217776196726821).
 
 ### For everyone
 
@@ -34,6 +35,8 @@ No items for this audience in this edition.
 - **[Jupyter MCP Server (Python package)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-jupyter-mcp-server-137189) — Act soon / Update:** Update jupyter-mcp-server to 2.2.9 or later (the newest release), and do not rely on the loopback check when the server sits behind a local proxy or tunnel.
 - **[OpenCOOP opencode-plugin](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-opencoop-opencode-plugin) — Act soon / Update:** Update @opencoop/opencode-plugin to 1.15.0 or later (1.16.0 is the newest release), and do not expose host mode or its public tunnel to untrusted networks.
 - **[MinIO AIStor](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-minio-aistor) — Act soon / Update:** Update MinIO AIStor to RELEASE.2026-05-28T20-50-32Z or later; if you run the archived open-source MinIO server, remove unnecessary s3:PutObjectFanOut grants, including broad wildcards, or plan a move to a supported server.
+- **[Windows Kerberos (domain controllers)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-windows-kerberos-kdc) — Act soon / Update:** Install the December 2026 cumulative update on domain controllers and restart them.
+- **[Oxygen Builder (WordPress)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-oxygen-builder-dynamic-data) — Act soon / Update:** Update Oxygen 6 to 6.2.6 or later from Dashboard, Updates in WordPress. Do not install 6.2.6 on Oxygen Classic.
 
 <!-- END GENERATED EDITION -->
 

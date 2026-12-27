@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-27",
   "coverage_end": "2026-12-27",
   "published_at": "2026-12-27T08:19:30Z",
-  "updated_at": "2026-12-27T14:24:46Z",
+  "updated_at": "2026-12-27T18:19:14Z",
   "corrections": [
     {
       "at": "2026-12-27T08:19:30Z",
@@ -32,6 +32,24 @@
         "jupyter-mcp-server-137189",
         "opencoop-opencode-plugin",
         "minio-aistor"
+      ]
+    },
+    {
+      "at": "2026-12-27T16:21:33Z",
+      "summary": "8 AM PT social scan: added 1 early signal (Open Mercato CI secrets printed into public GitHub Actions logs, reported by SafeDep) and 2 verified Act soon items (Windows Kerberos CVE-2026-132566, with a public proof of concept reported December 27; Oxygen 6.2.6 security update).",
+      "item_ids": [
+        "open-mercato-ci-secrets",
+        "windows-kerberos-kdc",
+        "oxygen-builder-dynamic-data"
+      ]
+    },
+    {
+      "at": "2026-12-27T18:19:14Z",
+      "summary": "10 AM PT social scan: published the 8 AM PT edit that failed validation, after correcting source references: the Windows Kerberos CVE-2026-132566 fix now cites only the Microsoft advisory, and the Oxygen 6.2.6 item no longer cites the vendor post for its unknown exploitation status. Recovered items: 1 early signal (Open Mercato CI secrets printed into public GitHub Actions logs, reported by SafeDep) and 2 verified Act soon items (Windows Kerberos CVE-2026-132566, with a public proof of concept reported December 27; Oxygen 6.2.6 security update).",
+      "item_ids": [
+        "open-mercato-ci-secrets",
+        "windows-kerberos-kdc",
+        "oxygen-builder-dynamic-data"
       ]
     }
   ],
@@ -1105,6 +1123,276 @@
           "checked_at": "2026-12-27T14:24:46Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-mercato-ci-secrets",
+      "product": "Open Mercato (open-source CRM/ERP framework)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://safedep.io/blog/open-mercato-ci-secrets",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-27T16:18:42Z",
+        "detected_via": "x:early_disclosure"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "A security firm reports that a maintainer account printed Open Mercato CI secrets, including npm tokens and signing keys, into public GitHub Actions logs on December 26.",
+      "cves": [],
+      "affected": "Open Mercato repositories open-mercato, cezar, open-mercato-infra and open-mercato-evals, and anyone who relies on their npm packages or signed releases, if the exposed credentials were not rotated.",
+      "fixes": [],
+      "summary": "Early signal, not yet confirmed by the Open Mercato project: SafeDep reported on December 26, 2026 that a maintainer's GitHub account pushed code that printed CI secrets into GitHub Actions logs in four Open Mercato repositories. SafeDep says 29 different secrets from open-mercato and cezar were readable in those logs, including npm tokens, an Apple signing certificate and a release app private key, and that the infra repository printed SSH login details. SafeDep says the account appears compromised but that nobody has confirmed this, and that it found no sign of a malicious npm release. Attempts to log in to AWS and to the server failed, according to the report.",
+      "action": "If you maintain or deploy Open Mercato packages, check whether the project has said the exposed npm, signing and infrastructure credentials were rotated, and watch for unexpected package or release changes.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "safedep-open-mercato"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The Open Mercato project has not published a security advisory confirming the incident or saying which credentials were rotated. SafeDep says the maintainer account appears compromised but that this is unconfirmed. The SafeDep article date is December 26, 2026; the exact publication time is not shown. An X post said 32 secrets across six repositories; SafeDep confirmed 29 different secrets from two repositories.",
+      "sources": [
+        {
+          "id": "safedep-open-mercato",
+          "kind": "researcher_report",
+          "url": "https://safedep.io/blog/open-mercato-ci-secrets",
+          "label": "SafeDep: Open Mercato CI attack exposes 29 secrets (Dec 26, 2026)",
+          "checked_at": "2026-12-27T16:21:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "gaps"
+          ]
+        },
+        {
+          "id": "x-infrastack-open-mercato",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2137217776196726821",
+          "label": "X post by @infrastack_ai",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-kerberos-kdc",
+      "product": "Windows Kerberos (domain controllers)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://blog.ostorlab.co/windows-kerberos-domain-controller-dos-cve-2026-132566.html",
+        "original_published_at": "2026-12-27T00:00:00Z",
+        "first_seen_at": "2026-12-27T16:18:40Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Microsoft fixed CVE-2026-132566, a critical Windows Kerberos flaw, in the December 2026 updates, and a public proof of concept published December 27 shows it can reboot an unpatched domain controller.",
+      "cves": [
+        "CVE-2026-132566"
+      ],
+      "affected": "Windows domain controllers that have not installed the December 2026 cumulative updates, including Windows Server branches listed in the CVE record. Ostorlab says the demonstrated crash needs a domain controller that still accepts Kerberos encryption type -128.",
+      "fixes": [
+        {
+          "component": "Windows Kerberos",
+          "version": "December 2026 cumulative updates (for example KB5134786, KB5134640 and KB5134642)",
+          "platform": "Windows Server",
+          "branch": null,
+          "cves": [
+            "CVE-2026-132566"
+          ],
+          "source_ids": [
+            "msrc-2026-dec"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-132566 is an out-of-bounds write in Windows Kerberos that Microsoft says allows an unauthorized attacker to execute code over a network. Microsoft published it on December 8, 2026, rated it CVSS 3.1 9.8 Critical, and lists the December 2026 cumulative updates as the fix. Microsoft's December advisory records exploitation as No. On December 27, 2026, Ostorlab described a public proof of concept, published that day, that reboots an unpatched domain controller; Ostorlab says the proof of concept shows denial of service rather than code execution, and that no in-the-wild exploitation is known. CISA KEV catalog 2026.12.23 does not list the CVE. FIRST EPSS is 0.030 (88th percentile) as of December 27, 2026.",
+      "action": "Install the December 2026 cumulative update on domain controllers and restart them.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "msrc-2026-dec"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-132566",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-132566",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Microsoft",
+          "source_ids": [
+            "cve-2026-132566"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-132566",
+          "probability": 0.03037,
+          "score_date": "2026-12-27",
+          "source_ids": [
+            "first-epss-2026-132566"
+          ]
+        }
+      ],
+      "gaps": "The public proof of concept is described by Ostorlab; this run did not independently reproduce it. Microsoft rates the flaw as remote code execution, while the published proof of concept is described as a domain controller crash. Ostorlab's article is dated December 27, 2026, without a time.",
+      "sources": [
+        {
+          "id": "cve-2026-132566",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-132566",
+          "label": "CVE-2026-132566 record (Microsoft)",
+          "checked_at": "2026-12-27T16:21:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "msrc-2026-dec",
+          "kind": "vendor_advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132566",
+          "label": "Microsoft Security Update Guide: CVE-2026-132566",
+          "checked_at": "2026-12-27T16:21:33Z",
+          "supports": [
+            "summary",
+            "fixes",
+            "exploitation",
+            "affected"
+          ]
+        },
+        {
+          "id": "ostorlab-kerberos-132566",
+          "kind": "researcher_report",
+          "url": "https://blog.ostorlab.co/windows-kerberos-domain-controller-dos-cve-2026-132566.html",
+          "label": "Ostorlab: Windows Kerberos domain controller DoS PoC (CVE-2026-132566), Dec 27, 2026",
+          "checked_at": "2026-12-27T16:21:33Z",
+          "supports": [
+            "summary",
+            "gaps"
+          ]
+        },
+        {
+          "id": "x-killarunax-kerberos",
+          "kind": "social_report",
+          "url": "https://x.com/Killa_RunaX/status/2137208570521260061",
+          "label": "X post by @Killa_RunaX",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T16:21:33Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-2026-132566",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-132566",
+          "label": "FIRST EPSS for CVE-2026-132566",
+          "checked_at": "2026-12-27T16:21:33Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oxygen-builder-dynamic-data",
+      "product": "Oxygen Builder (WordPress)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://oxygenbuilder.com/oxygen-6-2-6-security-update/",
+        "original_published_at": "2026-12-24T00:00:00Z",
+        "first_seen_at": "2026-12-27T16:18:42Z",
+        "detected_via": "x:early_disclosure"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Oxygen says 6.2.6 completes a security fix that 6.2.4 and 6.2.5 only partly fixed, and includes other security fixes such as a Contributor-level remote code execution.",
+      "cves": [],
+      "affected": "Oxygen 6 before 6.2.6. Oxygen says the dynamic-data issue is exploitable only when a site renders user-supplied dynamic data in specific element fields, and that 6.2.4 and 6.2.5 fixed it only partly. Oxygen Classic is not the target of this release.",
+      "fixes": [
+        {
+          "component": "Oxygen",
+          "version": "6.2.6",
+          "platform": "WordPress",
+          "branch": "6",
+          "cves": [],
+          "source_ids": [
+            "oxygen-6-2-6"
+          ]
+        }
+      ],
+      "summary": "Oxygen published Oxygen 6.2.6 on December 24, 2026, its third security release in three days. The vendor says 6.2.4 and 6.2.5 were meant to fix a security issue in how Oxygen renders user-supplied dynamic data, but fixed it only partly, and that 6.2.6 fixes every way to exploit it that the vendor has found. The vendor lists preconditions: the site must render user-supplied dynamic data, such as a URL parameter, a subscriber's profile fields, or a contributor's post content, in specific element fields. A later audit also fixed other issues, including Contributor+ remote code execution, reflected and stored XSS, Contributor+ broken access control, and unauthenticated exposure of files uploaded through forms that use the Breakdance Forms add-on. No CVE is named in the vendor post.",
+      "action": "Update Oxygen 6 to 6.2.6 or later from Dashboard, Updates in WordPress. Do not install 6.2.6 on Oxygen Classic.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The vendor post does not name a CVE or say whether any of these issues were exploited. The post is dated December 24, 2026, without a time. A social roundup called this an Oxygen Builder RCE with no CVE; the vendor describes the dynamic-data issue without calling it remote code execution, and separately lists a Contributor+ remote code execution fixed in the same release.",
+      "sources": [
+        {
+          "id": "oxygen-6-2-6",
+          "kind": "vendor_advisory",
+          "url": "https://oxygenbuilder.com/oxygen-6-2-6-security-update/",
+          "label": "Oxygen 6.2.6 security update (Dec 24, 2026)",
+          "checked_at": "2026-12-27T16:21:33Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "gaps"
+          ]
+        },
+        {
+          "id": "x-cybermozzy-oxygen",
+          "kind": "social_report",
+          "url": "https://x.com/CyberMozzy/status/2137204706552271108",
+          "label": "X post by @CyberMozzy listing Oxygen Builder RCE among no-CVE items",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
