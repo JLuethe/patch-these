@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-27T02:24:29Z",
+  "updated_at": "2026-12-27T04:17:02Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -106,6 +106,14 @@
       "item_ids": [
         "apache-activemq-websocket-rce-149118",
         "ash-json-api"
+      ]
+    },
+    {
+      "at": "2026-12-27T04:17:02Z",
+      "summary": "8 PM PT social scan: added 1 verified Act soon supply-chain item, npm package supunfernando-bail 0.0.28 still containing the hidden newsletter auto-follow that OSV MAL-2026-22364 flagged in 0.0.27, and 1 early signal, two security-labelled Gin fixes merged December 27 (BasicAuth colon username collision and trailing-slash redirect after X-Forwarded-Prefix) with no release or advisory yet.",
+      "item_ids": [
+        "supunfernando-bail-npm-malicious",
+        "gin-security-fixes-dec27"
       ]
     }
   ],
@@ -5364,6 +5372,127 @@
           ]
         }
       ]
+    },
+    {
+      "id": "supunfernando-bail-npm-malicious",
+      "product": "supunfernando-bail (npm)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://x.com/PyRo1121/status/2137013046086169044",
+        "original_published_at": "2026-12-27T02:29:48Z",
+        "first_seen_at": "2026-12-27T04:14:18Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "OpenSSF/OSV record MAL-2026-22364 flags npm package supunfernando-bail 0.0.27 as malicious, and the later 0.0.28 release (npm latest) still contains the same hidden auto-follow behavior, but 0.0.28 is not yet listed in that record.",
+      "cves": [],
+      "affected": "npm package supunfernando-bail versions 0.0.27 (listed in MAL-2026-22364) and 0.0.28 (npm latest as of December 27, 2026, not yet listed in that record).",
+      "fixes": [],
+      "summary": "An X post on December 27, 2026 reported that npm package supunfernando-bail, a Baileys-based WhatsApp library, was published again as version 0.0.28 about three hours after OSV flagged version 0.0.27 as malicious (MAL-2026-22364, published December 26, 2026). The OSV record says 0.0.27 makes the installer's authenticated WhatsApp account follow a hardcoded newsletter channel when the connection opens, without any action or opt-out by the integrator. A check of the published 0.0.28 package on December 27 found the same auto-follow code and the same hardcoded channel, and the OSV record still lists only 0.0.27.",
+      "action": "Check lockfiles, node_modules and build logs for supunfernando-bail (0.0.27 or 0.0.28); if it was installed, remove it and review which WhatsApp newsletter channels the linked account follows.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "osv-mal-2026-22364",
+          "kind": "vendor_advisory",
+          "url": "https://api.osv.dev/v1/vulns/MAL-2026-22364",
+          "label": "OSV MAL-2026-22364: Malicious code in supunfernando-bail (npm), lists 0.0.27",
+          "checked_at": "2026-12-27T04:17:02Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "npm-supunfernando-bail",
+          "kind": "vendor_advisory",
+          "url": "https://registry.npmjs.org/supunfernando-bail",
+          "label": "npm registry metadata and published 0.0.28 package for supunfernando-bail",
+          "checked_at": "2026-12-27T04:17:02Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "x-pyro1121-supunfernando",
+          "kind": "social_report",
+          "url": "https://x.com/PyRo1121/status/2137013046086169044",
+          "label": "X post by @PyRo1121 reporting supunfernando-bail 0.0.28 after the OSV flag",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "gaps": "The OSV record MAL-2026-22364 lists only version 0.0.27; version 0.0.28 was confirmed to contain the same auto-follow code by reading the published package, not by an updated advisory. No CVE applies to malicious-package records."
+    },
+    {
+      "id": "gin-security-fixes-dec27",
+      "product": "Gin (gin-gonic/gin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/gin-gonic/gin/pull/5053",
+        "original_published_at": "2026-12-27T03:49:59Z",
+        "first_seen_at": "2026-12-27T04:12:58Z",
+        "detected_via": "extra:github"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Two security-labelled fixes were merged into Gin on December 27, 2026, but no release or security advisory covering them has been published yet.",
+      "cves": [],
+      "affected": "Gin (github.com/gin-gonic/gin) through the latest release v1.13.0 (December 26, 2026), which predates both merges; the exact affected range has not been stated by the maintainers.",
+      "fixes": [],
+      "summary": "Early signal, not yet verified by an advisory: on December 27, 2026 the Gin web framework merged two pull requests labelled security. PR #5053 makes BasicAuth reject a configured user name containing a colon, because two different accounts can otherwise encode to the same Authorization header and one can be authenticated as the other. PR #4923 roots the trailing-slash redirect after X-Forwarded-Prefix is sanitized, so the Location header no longer starts with // or becomes a relative path. No GitHub security advisory or release that includes these changes was found.",
+      "action": "Check whether you run Gin, especially BasicAuth with configured accounts or trailing-slash redirects behind a proxy that sets X-Forwarded-Prefix; watch for a Gin release or advisory that includes these fixes.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "gin-pr-5053",
+          "kind": "researcher_report",
+          "url": "https://github.com/gin-gonic/gin/pull/5053",
+          "label": "gin-gonic/gin PR #5053: reject colon in BasicAuth username to prevent credential collision (merged Dec 27, 2026)",
+          "checked_at": "2026-12-27T04:17:02Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "gin-pr-4923",
+          "kind": "researcher_report",
+          "url": "https://github.com/gin-gonic/gin/pull/4923",
+          "label": "gin-gonic/gin PR #4923: root the trailing-slash redirect after X-Forwarded-Prefix is sanitized (merged Dec 27, 2026)",
+          "checked_at": "2026-12-27T04:17:02Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        }
+      ],
+      "gaps": "No maintainer advisory, CVE or release notes describe these changes as vulnerabilities yet; severity and affected versions are unconfirmed, and no fixed release is available."
     }
   ]
 }
