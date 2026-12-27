@@ -1,0 +1,219 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-27",
+  "coverage_start": "2026-12-27",
+  "coverage_end": "2026-12-27",
+  "published_at": "2026-12-27T08:19:30Z",
+  "updated_at": "2026-12-27T08:19:30Z",
+  "corrections": [
+    {
+      "at": "2026-12-27T08:19:30Z",
+      "summary": "12 AM PT social scan: started the December 27 edition with 2 verified Act soon items found in X posts and confirmed by CVE records and the researchers' GitHub issues: FastAPI-boilerplate CVE-2026-160150 (default SECRET_KEY, no fix released) and WebTerminal CVE-2026-160151 (hard-coded JWT key in the unmaintained Python/Django version, no fix).",
+      "item_ids": [
+        "fastapi-boilerplate-hardcoded-secret-160150",
+        "webterminal-hardcoded-jwt-key-160151"
+      ]
+    }
+  ],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "fastapi-boilerplate-hardcoded-secret-160150",
+      "product": "FastAPI-boilerplate (benavlabs)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/benavlabs/FastAPI-boilerplate/issues/308",
+        "original_published_at": "2026-11-26T14:02:39Z",
+        "first_seen_at": "2026-12-27T08:14:53Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-160150 means apps built from FastAPI-boilerplate that kept the default SECRET_KEY accept forged tokens from a remote attacker; the exploit is public and no fix has been released.",
+      "cves": [
+        "CVE-2026-160150"
+      ],
+      "affected": "benavlabs FastAPI-boilerplate up to 0.17.0, and applications generated from it that still use the default SECRET_KEY.",
+      "fixes": [],
+      "summary": "CVE-2026-160150 (CVSS 3.1 7.3, VulDB), published December 27, 2026, is a hard-coded cryptographic key in FastAPI-boilerplate: the SECRET_KEY setting in src/app/core/config.py defaults to a fixed public value, so an app that never changed it accepts tokens anyone can forge. VulDB says the exploit has been disclosed publicly. The researcher's GitHub issue #308, opened November 26, 2026, is still open and no fixed release was found.",
+      "action": "Check whether any of your apps was built from FastAPI-boilerplate and still uses the default SECRET_KEY; set a long random secret through the environment and invalidate existing tokens.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160150"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160150",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160150",
+          "score": 7.3,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-160150"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No maintainer advisory or fixed release was found; the issue remains open. EPSS had no score for this CVE yet when checked. The public exploit was not reviewed.",
+      "sources": [
+        {
+          "id": "cve-2026-160150",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160150",
+          "label": "CVE-2026-160150 record (VulDB CNA)",
+          "checked_at": "2026-12-27T08:19:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "fastapi-boilerplate-issue-308",
+          "kind": "researcher_report",
+          "url": "https://github.com/benavlabs/FastAPI-boilerplate/issues/308",
+          "label": "benavlabs/FastAPI-boilerplate issue #308: hard-coded JWT secret (opened Nov 26, 2026)",
+          "checked_at": "2026-12-27T08:19:30Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "x-infrastack-160150",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2137074599246578119",
+          "label": "X post by @infrastack_ai",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T08:19:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webterminal-hardcoded-jwt-key-160151",
+      "product": "WebTerminal (jimmy201602, Python/Django)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/jimmy201602/webterminal/issues/227",
+        "original_published_at": "2026-08-06T13:05:59Z",
+        "first_seen_at": "2026-12-27T08:14:53Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-160151 lets a remote attacker forge JWTs, including admin logins, for WebTerminal installs that kept the shipped signing key; the exploit is public and the Python/Django version will not be fixed.",
+      "cves": [
+        "CVE-2026-160151"
+      ],
+      "affected": "jimmy201602 WebTerminal (the Python/Django version) up to 0.9.6.1.",
+      "fixes": [],
+      "summary": "CVE-2026-160151 (CVSS 3.1 7.3, VulDB), published December 27, 2026, is a hard-coded JWT signing key in webterminal/settings.py of the Python/Django WebTerminal, a browser-based SSH and remote-desktop gateway. An attacker who knows the shipped key can forge tokens for any user. VulDB says the exploit is publicly available. The maintainer closed the researcher's issue #227 saying the old Python/Django version is no longer maintained and has been replaced by a new Go version, so no fix is coming for it.",
+      "action": "Check whether you run the Python/Django WebTerminal 0.9.6.1 or earlier; it will not be fixed, so take it off the network or move to a maintained replacement, and change the signing key if it must stay up.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160151"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160151",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160151",
+          "score": 7.3,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-160151"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No vendor advisory exists and none is expected for the unmaintained version. Whether the newer Go version is affected was not checked. EPSS had no score for this CVE yet when checked. The public exploit was not reviewed.",
+      "sources": [
+        {
+          "id": "cve-2026-160151",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160151",
+          "label": "CVE-2026-160151 record (VulDB CNA)",
+          "checked_at": "2026-12-27T08:19:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "webterminal-issue-227",
+          "kind": "researcher_report",
+          "url": "https://github.com/jimmy201602/webterminal/issues/227",
+          "label": "jimmy201602/webterminal issue #227: hard-coded JWT secret (opened Aug 6, 2026, closed Oct 14, 2026)",
+          "checked_at": "2026-12-27T08:19:30Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "x-infrastack-160151",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2137077164164227548",
+          "label": "X post by @infrastack_ai",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T08:19:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    }
+  ]
+}
