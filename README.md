@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-26.md) · [Structured data](data/2026-12-26.json)
 
-Coverage: 26 December 2026. Updated: 26 Dec 2026 · 2:18 PM PST.
+Coverage: 26 December 2026. Updated: 26 Dec 2026 · 4:24 PM PST.
 
 ### Early signals: not yet verified
 
@@ -29,6 +29,7 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 2:18 PM PST.
 - **[Samsung Magician](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-samsung-magician-ipc-rce-109079) — Act soon / Mitigate:** Check Samsung Semiconductor's download page for a Samsung Magician release newer than 9.0.1 on Windows and macOS, and avoid browsing untrusted websites while Magician is running until updated.
 - **[MuseHub](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-musehub-windows-updater-lpe-160204) — Act soon / Update:** Update MuseHub on Windows to version 3.4.0 (2335) or later.
 - **[Project Zomboid](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-project-zomboid-lua-sandbox-escape-160203) — Act soon / Update:** Update Project Zomboid clients and dedicated servers to Build 42.23 or later before loading community or third-party mods.
+- **[Volumio](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-volumio-socketio-cmdi-160415) — Act soon / Update:** Update Volumio to 4.264 or later, and keep port 3000 off untrusted networks.
 - **[AnyModelBot](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-anymodelbot-html-preview-cors-160108) — Monitor / Update:** Update AnyModelBot to version 0.1.44 or later.
 
 ### For app and server owners
@@ -67,6 +68,11 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 2:18 PM PST.
 - **[BwPostman (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-bwpostman-joomla-subscriber-idor-156699) — Act soon / Update:** Update BwPostman for Joomla to version 4.4.0 or later.
 - **[Ash (Elixir framework)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-ash) — Act soon / Update:** Update Ash to 3.43.0 or later. The advisories recommend setting config :ash, :keyset\_signing\_secret so keysets are encrypted.
 - **[pnpm package manager](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-pnpm) — Act soon / Update:** Update pnpm to 10.34.10, 11.28.0 or 12.7.0 or later on your release line. Until then, avoid running pnpm install in repositories you do not trust, and if you did, rotate registry tokens that were in the environment.
+- **[OpenSign](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-opensign-default-password-160414) — Act soon / Mitigate:** If you run OpenSign, restrict access to the login page and the Parse API to trusted networks until a fixed release is published, and watch for unexpected contact logins or password changes.
+- **[xmlseclibs (PHP XML security library)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-xmlseclibs-empty-hmac-160417) — Act soon / Update:** Update robrichards/xmlseclibs to 3.2.1 or later on the 3.x line, or 5.0.3 or later on the 4.x/5.x line, and confirm the application always loads a non-empty verification key before checking signatures.
+- **[Dify](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dify-execution-bindings-path-traversal-160079) — Act soon / Mitigate:** If you self-host Dify, keep the Execution Bindings component off untrusted networks and watch the Dify releases for a fix for CVE-2026-160079.
+- **[JoomRecipe (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-joomrecipe-security-releases-6-11-1) — Act soon / Update:** Update JoomRecipe to 6.11.1 or later, including sites already updated to 6.11.0.
+- **[SIGE - Simple Image Gallery Extended (Joomla extension)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-sige-joomla-image-access-6-3-0-0) — Act soon / Update:** On Joomla 6, update to SIGE 6.3.0.0 or later first, then SIGE Editor Button 6.1.0.0 or later. On Joomla 5, update to SIGE 5.3.1.3 or later and SIGE Editor Button 5.2.2.2 or later. After updating on Joomla 6, check the new Allowed image folders setting.
 - **[MeTube](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-metube-ffmpeg-ssrf-ghsa-4ww3) — Monitor / Update:** Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW\_PRIVATE\_ADDRESSES disabled unless needed.
 - **[MCP Inspector (@modelcontextprotocol/inspector)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mcp-inspector-focus-hijack-ghsa-xxr8) — Monitor / Update:** Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.
 
