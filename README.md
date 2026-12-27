@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-26.md) · [Structured data](data/2026-12-26.json)
 
-Coverage: 26 December 2026. Updated: 26 Dec 2026 · 8:17 PM PST.
+Coverage: 26 December 2026. Updated: 26 Dec 2026 · 10:22 PM PST.
 
 ### Early signals: not yet verified
 
@@ -77,6 +77,16 @@ Coverage: 26 December 2026. Updated: 26 Dec 2026 · 8:17 PM PST.
 - **[Apache ActiveMQ Classic](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-apache-activemq-websocket-rce-149118) — Act soon / Update:** Upgrade Apache ActiveMQ to 5.19.13 or later on the 5.x line, or 6.4.1 or later on the 6.x line. If you cannot upgrade yet, disable any WS or WSS connector you do not use.
 - **[AshJsonApi (ash\_json\_api)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-ash-json-api) — Act soon / Update:** Update ash\_json\_api to 1.9.0 or later.
 - **[supunfernando-bail (npm)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-supunfernando-bail-npm-malicious) — Act soon / Check applicability:** Check lockfiles, node\_modules and build logs for supunfernando-bail (0.0.27 or 0.0.28); if it was installed, remove it and review which WhatsApp newsletter channels the linked account follows.
+- **[APITable](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-apitable-automation-ssrf-160390) — Act soon / Update:** Update APITable to 1.14.0-beta.1 or later, and review automation robots and their run history for requests to internal or metadata addresses.
+- **[fused-render](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-fused-render-dns-rebinding-160238) — Act soon / Update:** Update fused-render to 0.9.62 or later (0.9.64 is the newest release) on machines that run it locally.
+- **[VaulTLS](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-vaultls-acme-revoke-160447) — Act soon / Update:** Update VaulTLS to 1.5.0 or later, and check for certificates that were revoked unexpectedly.
+- **[Portabase](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-portabase-legacy-restore-master-key-160449) — Act soon / Update:** Update Portabase to 1.39.3 or later; if an untrusted organization manager could restore backups on an affected version, rotate stored database passwords and channel secrets.
+- **[DBMail](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dbmail-cram-md5-auth-bypass-159221) — Act soon / Update:** Update DBMail to 3.5.7 or later, and disable CRAM-MD5 or stop storing cleartext passwords where possible.
+- **[Schmitech ORBIT](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-schmitech-orbit-sqli-160230) — Act soon / Update:** Update Schmitech ORBIT to 2.3.7 or later (2.4.2 is the newest release), and review operator accounts and admin sessions.
+- **[Dagu](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-dagu-agent-session-authz-160115) — Act soon / Update:** Update Dagu to 2.27.0 or later (2.32.0 is the newest release), and review workspace members with viewer access.
+- **[Homelable](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-homelable-unifi-credential-disclosure-160103) — Act soon / Update:** Update Homelable to 4.0.0 or later, and rotate the UniFi controller credentials if an untrusted user could reach an older version.
+- **[Mouthful](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mouthful-oauth-password-login-160445) — Act soon / Mitigate:** Check whether you run Mouthful 1.1.1 through 1.2.0; until a fix is released, keep the admin login endpoint off the public internet or restrict it.
+- **[DoraCMS](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-doracms-users-route-authz-160145) — Act soon / Mitigate:** Check whether you self-host DoraCMS 1.1.0 or 1.1.1; no vendor fix is available, so restrict access to the users route until one is.
 - **[MeTube](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-metube-ffmpeg-ssrf-ghsa-4ww3) — Monitor / Update:** Update self-hosted MeTube containers to alexta69/metube:2026.12.24 (or ghcr.io/alexta69/metube:2026.12.24) or later, and keep ALLOW\_PRIVATE\_ADDRESSES disabled unless needed.
 - **[MCP Inspector (@modelcontextprotocol/inspector)](https://jluethe.github.io/patch-these/digests/2026-12-26/#item-mcp-inspector-focus-hijack-ghsa-xxr8) — Monitor / Update:** Update @modelcontextprotocol/inspector to 2.21.0 or later (or 1.0.10 on v1, which reaches end of support on January 1, 2027), clear stale npx caches, and avoid pasting API keys into Inspector while untrusted MCP Apps are open.
 

@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-26",
   "coverage_end": "2026-12-26",
   "published_at": "2026-12-26T08:27:40Z",
-  "updated_at": "2026-12-27T04:17:02Z",
+  "updated_at": "2026-12-27T06:22:30Z",
   "corrections": [
     {
       "at": "2026-12-26T10:26:12Z",
@@ -114,6 +114,22 @@
       "item_ids": [
         "supunfernando-bail-npm-malicious",
         "gin-security-fixes-dec27"
+      ]
+    },
+    {
+      "at": "2026-12-27T06:22:30Z",
+      "summary": "10 PM PT full run: added 10 verified Act soon items found in social posts and confirmed by CVE records or GitHub advisories: APITable CVE-2026-160390, fused-render CVE-2026-160238, VaulTLS CVE-2026-160447, Portabase CVE-2026-160449, DBMail CVE-2026-159221, Schmitech ORBIT CVE-2026-160230, Dagu CVE-2026-160115, Homelable CVE-2026-160103, Mouthful CVE-2026-160445 (no fix listed) and DoraCMS CVE-2026-160145 (no vendor fix).",
+      "item_ids": [
+        "apitable-automation-ssrf-160390",
+        "fused-render-dns-rebinding-160238",
+        "vaultls-acme-revoke-160447",
+        "portabase-legacy-restore-master-key-160449",
+        "dbmail-cram-md5-auth-bypass-159221",
+        "schmitech-orbit-sqli-160230",
+        "dagu-agent-session-authz-160115",
+        "homelable-unifi-credential-disclosure-160103",
+        "mouthful-oauth-password-login-160445",
+        "doracms-users-route-authz-160145"
       ]
     }
   ],
@@ -5493,6 +5509,1281 @@
         }
       ],
       "gaps": "No maintainer advisory, CVE or release notes describe these changes as vulnerabilities yet; severity and affected versions are unconfirmed, and no fixed release is available."
+    },
+    {
+      "id": "apitable-automation-ssrf-160390",
+      "product": "APITable",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-9g98-c966-6f8m",
+        "original_published_at": "2026-12-27T00:31:05Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160390 lets an authenticated APITable user, including a self-registered one, make the server fetch internal hosts or cloud metadata and read the responses; it is fixed in 1.14.0-beta.1.",
+      "cves": [
+        "CVE-2026-160390"
+      ],
+      "affected": "APITable before 1.14.0-beta.1.",
+      "fixes": [
+        {
+          "component": "APITable",
+          "version": "1.14.0-beta.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160390"
+          ],
+          "source_ids": [
+            "cve-2026-160390",
+            "apitable-ghsa-9g98"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160390 (GHSA-9g98-c966-6f8m, CVSS 4.0 8.3 / 3.1 7.7) is a server-side request forgery flaw in APITable's automation \"Send web request\" action, which passes user-supplied URLs to fetch() without host validation. Authenticated users, including self-registered ones, can configure robots that target internal hosts or cloud metadata endpoints and read the full responses from robot run history.",
+      "action": "Update APITable to 1.14.0-beta.1 or later, and review automation robots and their run history for requests to internal or metadata addresses.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160390"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160390",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160390",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160390"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160390",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160390"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160390",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160390",
+          "label": "CVE-2026-160390 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "apitable-ghsa-9g98",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-9g98-c966-6f8m",
+          "label": "GitHub advisory GHSA-9g98-c966-6f8m for APITable",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "bsky-postac001-160390",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/postac001.bsky.social/post/3n5mtmuhhwc24",
+          "label": "Bluesky post by @postac001.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fused-render-dns-rebinding-160238",
+      "product": "fused-render",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-97rj-mvxm-68q7",
+        "original_published_at": "2026-12-26T15:31:40Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "mastodon.social:tag:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160238 lets a web page the user visits run commands as that user through the local fused-render server; it is fixed in 0.9.62, and 0.9.64 is the newest release.",
+      "cves": [
+        "CVE-2026-160238"
+      ],
+      "affected": "fused-render before 0.9.62.",
+      "fixes": [
+        {
+          "component": "fused-render",
+          "version": "0.9.62",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160238"
+          ],
+          "source_ids": [
+            "cve-2026-160238",
+            "fused-render-ghsa-97rj"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160238 (GHSA-97rj-mvxm-68q7, CVSS 4.0 7.7 / 3.1 7.5) is an origin validation error in the fused-render local server, which never validates the Host header. A remote attacker can lure a user to a web page that uses DNS rebinding to reach the local server and open terminal sessions, running commands as the user.",
+      "action": "Update fused-render to 0.9.62 or later (0.9.64 is the newest release) on machines that run it locally.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160238"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160238",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160238",
+          "score": 7.7,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160238"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160238",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160238"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160238",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160238",
+          "label": "CVE-2026-160238 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "fused-render-ghsa-97rj",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-97rj-mvxm-68q7",
+          "label": "GitHub advisory GHSA-97rj-mvxm-68q7 for fused-render",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "fused-render-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/fusedio/fused-render/releases",
+          "label": "fused-render releases (newest v0.9.64)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "mastodon-redpacket-160238",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@RedPacketSecurity/117856745802961910",
+          "label": "Mastodon post by @RedPacketSecurity",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vaultls-acme-revoke-160447",
+      "product": "VaulTLS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/7ritn/VaulTLS/security/advisories/GHSA-pgr5-977r-h9p7",
+        "original_published_at": "2026-12-27T03:01:53Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160447 lets an unauthenticated attacker revoke other parties' certificates through VaulTLS's ACME revoke endpoint; it is fixed in 1.5.0.",
+      "cves": [
+        "CVE-2026-160447"
+      ],
+      "affected": "VaulTLS 1.2.0 before 1.5.0.",
+      "fixes": [
+        {
+          "component": "VaulTLS",
+          "version": "1.5.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160447"
+          ],
+          "source_ids": [
+            "cve-2026-160447",
+            "vaultls-release-1-5-0"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160447 (CVSS 4.0 6.9 / 3.1 6.5) is an improper certificate validation flaw in the VaulTLS ACME revoke-cert handler. An unauthenticated attacker can submit a self-signed certificate carrying a victim's serial number and revoke that certificate, so relying parties reject the affected service.",
+      "action": "Update VaulTLS to 1.5.0 or later, and check for certificates that were revoked unexpectedly.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160447"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160447",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160447",
+          "score": 6.9,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160447"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160447",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160447"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160447",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160447",
+          "label": "CVE-2026-160447 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "vaultls-ghsa-pgr5",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/7ritn/VaulTLS/security/advisories/GHSA-pgr5-977r-h9p7",
+          "label": "VaulTLS security advisory GHSA-pgr5-977r-h9p7",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "vaultls-release-1-5-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/7ritn/VaulTLS/releases/tag/v1.5.0",
+          "label": "VaulTLS v1.5.0 release",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "bsky-suriq-160447",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/suriq.io/post/3n5mwed7hfx2l",
+          "label": "Bluesky post by @suriq.io",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portabase-legacy-restore-master-key-160449",
+      "product": "Portabase",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/Portabase/portabase/security/advisories/GHSA-gw5v-25xf-j659",
+        "original_published_at": "2026-12-27T03:01:50Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160449 lets a Portabase organization manager obtain the instance master key by restoring a legacy backup, exposing secrets of every organization; it is fixed in 1.39.3.",
+      "cves": [
+        "CVE-2026-160449"
+      ],
+      "affected": "Portabase 1.38.0 before 1.39.3.",
+      "fixes": [
+        {
+          "component": "Portabase",
+          "version": "1.39.3",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160449"
+          ],
+          "source_ids": [
+            "cve-2026-160449",
+            "portabase-release-1-39-3"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160449 (CVSS 4.0 8.3 / 3.1 7.7) is an incorrect authorization flaw in Portabase restoreKeyFor(). An organization manager can restore a backup made before 1.38.0, decrypt the instance master key with their own agent key, and decrypt database passwords and channel secrets of every organization. This is a separate flaw from the earlier master-key exposure fixed in 1.38.0.",
+      "action": "Update Portabase to 1.39.3 or later; if an untrusted organization manager could restore backups on an affected version, rotate stored database passwords and channel secrets.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160449"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160449",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160449",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160449"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160449",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160449"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160449",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160449",
+          "label": "CVE-2026-160449 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "portabase-ghsa-gw5v",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Portabase/portabase/security/advisories/GHSA-gw5v-25xf-j659",
+          "label": "Portabase security advisory GHSA-gw5v-25xf-j659",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "portabase-release-1-39-3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Portabase/portabase/releases/tag/1.39.3",
+          "label": "Portabase 1.39.3 release",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "bsky-kriptabiz-160449",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/kriptabiz.bsky.social/post/3n5mt64c55k2t",
+          "label": "Bluesky post by @kriptabiz.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dbmail-cram-md5-auth-bypass-159221",
+      "product": "DBMail",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-159221",
+        "original_published_at": "2026-12-27T03:26:52Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-159221 lets an unauthenticated IMAP client log into any account on DBMail servers that allow CRAM-MD5 with cleartext stored passwords; it is fixed in 3.5.7.",
+      "cves": [
+        "CVE-2026-159221"
+      ],
+      "affected": "DBMail before 3.5.7, only configurations that allow AUTH=CRAM-MD5 with auth=sql and cleartext passwords.",
+      "fixes": [
+        {
+          "component": "DBMail",
+          "version": "3.5.7",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159221"
+          ],
+          "source_ids": [
+            "cve-2026-159221",
+            "dbmail-release-3-5-7"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-159221 (CVSS 4.0 8.4) affects DBMail before 3.5.7: an unauthenticated IMAP client can send an empty CRAM-MD5 response and log into any active account stored with a cleartext password. Only configurations that allow AUTH=CRAM-MD5 with auth=sql using cleartext passwords are vulnerable.",
+      "action": "Update DBMail to 3.5.7 or later, and disable CRAM-MD5 or stop storing cleartext passwords where possible.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-159221"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-159221",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-159221",
+          "score": 8.4,
+          "version": "4.0",
+          "authority": "MITRE CNA",
+          "source_ids": [
+            "cve-2026-159221"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "The DBMail announcement page did not render its message text for this run; the facts come from the CVE record, and the 3.5.7 release is listed on GitHub.",
+      "sources": [
+        {
+          "id": "cve-2026-159221",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159221",
+          "label": "CVE-2026-159221 record (MITRE CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "dbmail-release-3-5-7",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/dbmail/dbmail/releases/tag/v3.5.7",
+          "label": "DBMail v3.5.7 release",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "bsky-kriptabiz-159221",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/kriptabiz.bsky.social/post/3n5mt4bnocz2r",
+          "label": "Bluesky post by @kriptabiz.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schmitech-orbit-sqli-160230",
+      "product": "Schmitech ORBIT",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-160230",
+        "original_published_at": "2026-12-26T15:31:39Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "mastodon.social:tag:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160230 lets an authenticated ORBIT operator inject SQL and steal admin session tokens; it is fixed in 2.3.7, and 2.4.2 is the newest release.",
+      "cves": [
+        "CVE-2026-160230"
+      ],
+      "affected": "Schmitech ORBIT 2.3.1 before 2.3.7.",
+      "fixes": [
+        {
+          "component": "Schmitech ORBIT",
+          "version": "2.3.7",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160230"
+          ],
+          "source_ids": [
+            "cve-2026-160230",
+            "orbit-ghsa-ch5h"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160230 (GHSA-ch5h-q35w-pm6w, CVSS 4.0 8.6 / 3.1 7.2) is an SQL injection flaw in Schmitech ORBIT's QASSQLRetriever. An authenticated operator can inject SQL through an unvalidated adapter table setting and read results through admin log errors to steal admin session tokens and escalate privileges.",
+      "action": "Update Schmitech ORBIT to 2.3.7 or later (2.4.2 is the newest release), and review operator accounts and admin sessions.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160230"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160230",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160230",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160230"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160230",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160230"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-160230",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160230",
+          "label": "CVE-2026-160230 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "orbit-ghsa-ch5h",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-ch5h-q35w-pm6w",
+          "label": "GitHub advisory GHSA-ch5h-q35w-pm6w for Schmitech ORBIT",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "orbit-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/schmitech/orbit/releases",
+          "label": "Schmitech ORBIT releases (newest v2.4.2)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "mastodon-redpacket-160230",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@RedPacketSecurity/117856741817998672",
+          "label": "Mastodon post by @RedPacketSecurity",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dagu-agent-session-authz-160115",
+      "product": "Dagu",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-qqmc-rq3g-8r27",
+        "original_published_at": "2026-12-26T03:31:20Z",
+        "first_seen_at": "2026-12-27T06:17:49Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160115 lets a Dagu viewer-role user approve agent permission requests and restart agent sessions; it is fixed in 2.27.0, and 2.32.0 is the newest release.",
+      "cves": [
+        "CVE-2026-160115"
+      ],
+      "affected": "Dagu before 2.27.0.",
+      "fixes": [
+        {
+          "component": "Dagu",
+          "version": "2.27.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160115"
+          ],
+          "source_ids": [
+            "cve-2026-160115",
+            "dagu-ghsa-qqmc"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160115 (GHSA-qqmc-rq3g-8r27, CVSS 4.0 5.3 / 3.1 4.3) is an incorrect authorization flaw in Dagu's agent session handlers, which check only workspace visibility instead of requiring the execute role. Authenticated viewer-role users can approve agent permission requests, answer agent questions, and restart agent sessions to alter run state and queue agent step execution.",
+      "action": "Update Dagu to 2.27.0 or later (2.32.0 is the newest release), and review workspace members with viewer access.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160115"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160115",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160115",
+          "score": 5.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160115"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160115",
+          "score": 4.3,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160115"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-160115",
+          "probability": 0.00228,
+          "score_date": "2026-12-26",
+          "source_ids": [
+            "first-epss-160115"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-160115",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160115",
+          "label": "CVE-2026-160115 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "dagu-ghsa-qqmc",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-qqmc-rq3g-8r27",
+          "label": "GitHub advisory GHSA-qqmc-rq3g-8r27 for Dagu",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "fixes",
+            "summary"
+          ]
+        },
+        {
+          "id": "dagu-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/dagucloud/dagu/releases",
+          "label": "Dagu releases (newest v2.32.0)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "first-epss-160115",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-160115",
+          "label": "FIRST EPSS for CVE-2026-160115",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "x-chenyijl-160115",
+          "kind": "social_report",
+          "url": "https://x.com/chenYijl/status/2137045708205154530",
+          "label": "X post by @chenYijl",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "homelable-unifi-credential-disclosure-160103",
+      "product": "Homelable",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-160103",
+        "original_published_at": "2026-12-26T02:04:26Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CVE-2026-160103 lets an authenticated Homelable user capture the configured UniFi controller credentials by naming a host they control; it is fixed in 4.0.0.",
+      "cves": [
+        "CVE-2026-160103"
+      ],
+      "affected": "Homelable before 4.0.0.",
+      "fixes": [
+        {
+          "component": "Homelable",
+          "version": "4.0.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160103"
+          ],
+          "source_ids": [
+            "cve-2026-160103",
+            "homelable-release-4-0-0"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160103 (CVSS 4.0 7.1 / 3.1 6.5) is an information disclosure flaw in Homelable's credential handling, which falls back to the configured UniFi username and password for any requested host. An authenticated attacker can name a host they control in the UniFi test-connection or import requests and capture those controller credentials.",
+      "action": "Update Homelable to 4.0.0 or later, and rotate the UniFi controller credentials if an untrusted user could reach an older version.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160103"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160103",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160103",
+          "score": 7.1,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160103"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160103",
+          "score": 6.5,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160103"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-160103",
+          "probability": 0.00337,
+          "score_date": "2026-12-26",
+          "source_ids": [
+            "first-epss-160103"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-160103",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160103",
+          "label": "CVE-2026-160103 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "fixes",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "homelable-release-4-0-0",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Pouzor/homelable/releases/tag/v4.0.0",
+          "label": "Homelable 4.0.0 release",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "first-epss-160103",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-160103",
+          "label": "FIRST EPSS for CVE-2026-160103",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "bsky-deniolan-160103",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/deniolan.bsky.social/post/3n5mvh7nq3k2j",
+          "label": "Bluesky post by @deniolan.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mouthful-oauth-password-login-160445",
+      "product": "Mouthful",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-160445",
+        "original_published_at": "2026-12-27T03:01:55Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-160445 lets an unauthenticated attacker get an administrator session on Mouthful instances set to OAuth-only login, and no fixed release is listed.",
+      "cves": [
+        "CVE-2026-160445"
+      ],
+      "affected": "Mouthful 1.1.1 through 1.2.0.",
+      "fixes": [],
+      "summary": "CVE-2026-160445 (CVSS 4.0 8.8 / 3.1 8.2) is an authentication bypass in Mouthful's login handler, which ignores the setting that disables password login on OAuth-only instances. An unauthenticated attacker can send an empty or sample password to the admin login endpoint, obtain an administrator session, and read, publish, edit, or delete comments. The newest GitHub release is still 1.2.0.",
+      "action": "Check whether you run Mouthful 1.1.1 through 1.2.0; until a fix is released, keep the admin login endpoint off the public internet or restrict it.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160445"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160445",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160445",
+          "score": 8.8,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160445"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160445",
+          "score": 8.2,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-160445"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No fixed Mouthful release was found; the latest GitHub release is 1.2.0 from 2020.",
+      "sources": [
+        {
+          "id": "cve-2026-160445",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160445",
+          "label": "CVE-2026-160445 record (VulnCheck CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mouthful-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/vkuznecovas/mouthful/releases",
+          "label": "Mouthful releases (newest 1.2.0)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected"
+          ]
+        },
+        {
+          "id": "bsky-raven-sec-160445",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/raven-sec.bsky.social/post/3n5mx5l6wonv3",
+          "label": "Bluesky post by @raven-sec.bsky.social",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doracms-users-route-authz-160145",
+      "product": "DoraCMS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/zast-ai/vulnerability-reports/blob/main/DoraCMS/AAT.md",
+        "original_published_at": "2026-12-27T04:00:17Z",
+        "first_seen_at": "2026-12-27T06:10:54Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "CVE-2026-160145 lets a remote attacker bypass authorization on the DoraCMS users route, a public exploit is disclosed, and the vendor has not responded.",
+      "cves": [
+        "CVE-2026-160145"
+      ],
+      "affected": "doramart DoraCMS 1.1.0 and 1.1.1.",
+      "fixes": [],
+      "summary": "CVE-2026-160145 (CVSS 3.1 7.3, VulDB) is an authorization bypass in the DoraCMS users route: manipulating the uid argument of updateOneByID lets a remote attacker act on another user's account. VulDB says the exploit has been disclosed publicly and the vendor did not respond when contacted. Social posts describe the flaw as allowing an unauthenticated password reset when the target user's id is known.",
+      "action": "Check whether you self-host DoraCMS 1.1.0 or 1.1.1; no vendor fix is available, so restrict access to the users route until one is.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "cve-2026-160145"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160145",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160145",
+          "score": 7.3,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-160145"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No vendor advisory or fixed version was found. The public exploit report was not reviewed in detail.",
+      "sources": [
+        {
+          "id": "cve-2026-160145",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160145",
+          "label": "CVE-2026-160145 record (VulDB CNA)",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "affected",
+            "cvss",
+            "summary",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "doracms-zast-report",
+          "kind": "researcher_report",
+          "url": "https://github.com/zast-ai/vulnerability-reports/blob/main/DoraCMS/AAT.md",
+          "label": "zast-ai vulnerability report for DoraCMS",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "x-infrastack-160145",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2137044474312491040",
+          "label": "X post by @infrastack_ai",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-27T06:22:30Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
     }
   ]
 }
