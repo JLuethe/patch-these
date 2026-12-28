@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-28.md) · [Structured data](data/2026-12-28.json)
 
-Coverage: 28 December 2026. Updated: 28 Dec 2026 · 6:32 AM PST.
+Coverage: 28 December 2026. Updated: 28 Dec 2026 · 10:20 AM PST.
 
 ### Early signals: not yet verified
 
@@ -25,6 +25,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[Systancia CyberElements Gate (formerly IPdiva) and CyberElements Cleanroom](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-systancia-cyberelements-rce-145722) — Act now / Update:** If you run CyberElements Gate or CyberElements Cleanroom, install the patches from your Systancia customer portal now; Gate 8.9.1 and Cleanroom 4.6.1 or earlier are affected. Because exploitation is reported, also check the servers for signs of compromise and rotate credentials that pass through them.
 - **[Pexip Infinity](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-pexip-infinity-rce-138599) — Act soon / Update:** Upgrade Pexip Infinity to 42.2 (or 41.3 on the 41 branch), which fixes all three flaws. If you cannot upgrade right away, contact Pexip support about mitigation options and limit who can reach your Conferencing Nodes.
 - **[Linux kernel (netfilter IPv6 conntrack reassembly)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-linux-netfilter-bunkerbuster-157642) — Act soon / Update:** Update Linux kernels to 6.6.166 or later on 6.6, 6.12.123 or later on 6.12, 6.18.69 or later on 6.18, 7.3.10 or later on 7.3, or 7.4 or later — or install your distribution's patched kernel package — and reboot, starting with internet-facing hosts and firewalls that filter IPv6. If you do not use IPv6, disabling it is a stopgap until a patched kernel is installed.
 - **[GROWI](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-growi-invited-activation-158844) — Act soon / Update:** Update GROWI to 8.0.12 or later (JVN-related posts note a separate December 23 fix that needs 8.0.13, so take the latest release). If you cannot update, block access to the invitation activation API. Updating does not undo changes already made: review user accounts for unexpected reactivations or changed restrictions.
@@ -34,6 +35,8 @@ No items for this audience in this edition.
 - **[XWiki Platform (Extension Repository Server)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-xwiki-extension-repo-ssrf-xxe-160766) — Act soon / Update:** If you run XWiki Platform with the Extension Repository Server installed, update to 16.10.18 or later on the 16.10 branch (newest: 16.10.21), 17.10.8 or later on the 17.10 branch (newest: 17.10.16), or 18.3.0 or later on the 18.x branch (newest: 18.10.2).
 - **[Hestia Control Panel (HestiaCP)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-hestiacp-ftp-path-cmdi-160185) — Act soon / Update:** Update HestiaCP to 1.10.6 or later (newest release is 1.10.11) to patch the command injection in v-change-web-domain-ftp-path.
 - **[LeedRSS Leed](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-leedrss-leed-installplugin-rce-160697) — Act soon / Update:** Update LeedRSS Leed to 1.16.1 or later (newest release is 1.16.2) to close the unauthenticated plugin-install remote code execution flaw.
+- **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-xwiki-createwiki-rce-160819) — Act soon / Update:** Update XWiki to 16.10.18, 17.10.9 or 18.4.0-rc-1, or a later release on the same branch. If you cannot update yet and do not need to create wikis, delete the WikiManager.CreateWiki page as XWiki's workaround.
+- **[Ansible Galaxy (galaxy.ansible.com community registry)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-ansible-galaxy-incident-dec2026) — Act soon / Check applicability:** Find the Ansible Galaxy collections and roles your teams and pipelines downloaded since December 7, 2026, and check them against checksums or signatures you saved before then, not a fresh download. If something differs and you cannot explain it, treat the systems where it ran as possibly compromised and rotate the credentials your automation can reach.
 
 <!-- END GENERATED EDITION -->
 

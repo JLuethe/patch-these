@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-28T14:32:46Z",
+  "updated_at": "2026-12-28T18:20:05Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -39,6 +39,15 @@
         "xwiki-extension-repo-ssrf-xxe-160766",
         "hestiacp-ftp-path-cmdi-160185",
         "leedrss-leed-installplugin-rce-160697"
+      ]
+    },
+    {
+      "at": "2026-12-28T18:20:05Z",
+      "summary": "8 AM PT social scan (published at the 10 AM run after a validation retry): added verified Act now item for Systancia CyberElements Gate and Cleanroom (CVE-2026-145722, CVE-2026-145723, exploitation reported by Orange Cyberdefense), verified Act soon item for XWiki Platform WikiManager.CreateWiki RCE (CVE-2026-160819), and verified Act soon incident item for the Ansible Galaxy security incident.",
+      "item_ids": [
+        "systancia-cyberelements-rce-145722",
+        "xwiki-createwiki-rce-160819",
+        "ansible-galaxy-incident-dec2026"
       ]
     }
   ],
@@ -1212,6 +1221,411 @@
           "checked_at": "2026-12-28T14:30:41Z",
           "supports": [
             "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systancia-cyberelements-rce-145722",
+      "product": "Systancia CyberElements Gate (formerly IPdiva) and CyberElements Cleanroom",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://advisories.orangecyberdefense.com/advisories/171",
+        "original_published_at": "2026-12-28T14:44:37Z",
+        "first_seen_at": "2026-12-28T16:17:16Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Orange Cyberdefense, which found and assigned both CVEs, says the chain has been exploited in the wild, and it lets someone with no login run commands as root on the remote-access server.",
+      "cves": [
+        "CVE-2026-145722",
+        "CVE-2026-145723"
+      ],
+      "affected": "CyberElements Gate 8.9.1 and earlier; CyberElements Cleanroom 4.6.1 and earlier (both CVEs). Systancia notes that older versions are no longer supported.",
+      "fixes": [
+        {
+          "component": "CyberElements Gate",
+          "version": "Patch available in the Systancia customer portal (no version number published)",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-145722",
+            "CVE-2026-145723"
+          ],
+          "source_ids": [
+            "systancia-cstd-145722"
+          ]
+        },
+        {
+          "component": "CyberElements Cleanroom",
+          "version": "Patch available in the Systancia customer portal (no version number published)",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-145722",
+            "CVE-2026-145723"
+          ],
+          "source_ids": [
+            "systancia-cstd-145722"
+          ]
+        }
+      ],
+      "summary": "On December 28, 2026, Systancia published patches for two flaws in the mediation server of CyberElements Gate (formerly IPdiva), its remote-access gateway, and CyberElements Cleanroom. CVE-2026-145722 is a file inclusion flaw that lets someone with no login run commands as the server's \"zope\" user. CVE-2026-145723 is a permissions flaw: a script owned by that user runs as root, so chaining the two gives an unauthenticated attacker full root control. Orange Cyberdefense, which assigned the CVEs and credits researchers from Login Sécurité, says both have been exploited in the wild. Systancia rates them critical (CVSS 4.0 9.3) and high, critical when chained (8.5).",
+      "action": "If you run CyberElements Gate or CyberElements Cleanroom, install the patches from your Systancia customer portal now; Gate 8.9.1 and Cleanroom 4.6.1 or earlier are affected. Because exploitation is reported, also check the servers for signs of compromise and rotate credentials that pass through them.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "ocd-advisory-171",
+          "ocd-advisory-172"
+        ],
+        "by_cve": [
+          {
+            "cve": "CVE-2026-145722",
+            "status": "confirmed",
+            "source_ids": [
+              "ocd-advisory-171",
+              "cve-2026-145722"
+            ]
+          },
+          {
+            "cve": "CVE-2026-145723",
+            "status": "confirmed",
+            "source_ids": [
+              "ocd-advisory-172",
+              "cve-2026-145723"
+            ]
+          }
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-145722",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145723",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-145722",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "Systancia",
+          "source_ids": [
+            "systancia-cstd-145722"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145722",
+          "score": 10,
+          "version": "4.0",
+          "authority": "Orange Cyberdefense (CNA)",
+          "source_ids": [
+            "cve-2026-145722"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145722",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "Orange Cyberdefense",
+          "source_ids": [
+            "ocd-advisory-171"
+          ]
+        },
+        {
+          "cve": "CVE-2026-145723",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "Systancia",
+          "source_ids": [
+            "systancia-cstd-145722"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "Systancia's advisory does not give patch version numbers or say whether it has seen exploitation; the exploitation statement comes from Orange Cyberdefense's advisories and the CVE records. No indicators of compromise have been published.",
+      "sources": [
+        {
+          "id": "systancia-cstd-145722",
+          "kind": "vendor_advisory",
+          "url": "https://www.systancia.com/cstd-rce-pre-authentifiee-avec-elevation-de-privilege-pour-les-produits-cyberelements-gate-et-cyberelements-cleanroom/",
+          "label": "Systancia: pre-authenticated RCE with privilege escalation in CyberElements Gate and Cleanroom (French, Dec 28, 2026)",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ocd-advisory-171",
+          "kind": "researcher_report",
+          "url": "https://advisories.orangecyberdefense.com/advisories/171",
+          "label": "Orange Cyberdefense advisory 171: CVE-2026-145722",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "cvss"
+          ]
+        },
+        {
+          "id": "ocd-advisory-172",
+          "kind": "researcher_report",
+          "url": "https://advisories.orangecyberdefense.com/advisories/172",
+          "label": "Orange Cyberdefense advisory 172: CVE-2026-145723",
+          "checked_at": "2026-12-28T16:26:43Z",
+          "supports": [
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cve-2026-145722",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145722",
+          "label": "CVE-2026-145722 (Orange Cyberdefense)",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-145723",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145723",
+          "label": "CVE-2026-145723 (Orange Cyberdefense)",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xwiki-createwiki-rce-160819",
+      "product": "XWiki Platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-4q5f-cqm8-gc83",
+        "original_published_at": "2026-12-28T14:00:59Z",
+        "first_seen_at": "2026-12-28T16:17:16Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Anyone who can view one default page, including visitors who are not logged in, can run code on the server, and fixed releases are out; no exploitation has been reported yet.",
+      "cves": [
+        "CVE-2026-160819"
+      ],
+      "affected": "XWiki Platform 5.4 up to (not including) 16.10.18; 17.0.0-rc-1 up to 17.10.9; 18.0.0-rc-1 up to 18.4.0-rc-1.",
+      "fixes": [
+        {
+          "component": "XWiki Platform",
+          "version": "16.10.18",
+          "platform": null,
+          "branch": "16.10",
+          "cves": [
+            "CVE-2026-160819"
+          ],
+          "source_ids": [
+            "cve-2026-160819"
+          ]
+        },
+        {
+          "component": "XWiki Platform",
+          "version": "17.10.9",
+          "platform": null,
+          "branch": "17.10",
+          "cves": [
+            "CVE-2026-160819"
+          ],
+          "source_ids": [
+            "cve-2026-160819"
+          ]
+        },
+        {
+          "component": "XWiki Platform",
+          "version": "18.4.0-rc-1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160819"
+          ],
+          "source_ids": [
+            "cve-2026-160819"
+          ]
+        }
+      ],
+      "summary": "XWiki disclosed CVE-2026-160819 on December 28, 2026: anyone with view rights on the WikiManager.CreateWiki page, which by default includes visitors who are not logged in, can run arbitrary code on the server with the rights of that page's author by passing a crafted wikiId parameter. That compromises the whole XWiki installation. The XWiki project rates it CVSS 4.0 9.3. This is a different flaw from the Extension Repository Server issue listed separately in this edition.",
+      "action": "Update XWiki to 16.10.18, 17.10.9 or 18.4.0-rc-1, or a later release on the same branch. If you cannot update yet and do not need to create wikis, delete the WikiManager.CreateWiki page as XWiki's workaround.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160819",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160819",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "XWiki (CNA)",
+          "source_ids": [
+            "cve-2026-160819"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No in-the-wild exploitation reported. Whether these are still the newest releases on each branch was not confirmed on XWiki's release list.",
+      "sources": [
+        {
+          "id": "ghsa-4q5f-cqm8-gc83",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-4q5f-cqm8-gc83",
+          "label": "XWiki GHSA-4q5f-cqm8-gc83: RCE via $request.wikiId in WikiManager.CreateWiki",
+          "checked_at": "2026-12-28T16:26:43Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160819",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160819",
+          "label": "CVE-2026-160819 (XWiki)",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ansible-galaxy-incident-dec2026",
+      "product": "Ansible Galaxy (galaxy.ansible.com community registry)",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://lavalabs.io/blog/ansible-galaxy-compromise",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-28T16:17:16Z",
+        "detected_via": "mastodon.social:tag:0day"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "The Ansible Community team has confirmed a security incident at Galaxy, and the researchers who reported it say the attacker got in on December 7, so collections pulled since then may need checking.",
+      "cves": [],
+      "affected": "Organizations that downloaded Ansible collections or roles from Ansible Galaxy since December 7, 2026, directly or through a mirror, cache or CI/CD pipeline. Lava says it is not yet known whether any collection was modified.",
+      "fixes": [],
+      "summary": "On December 28, 2026, the Ansible Community team confirmed a security incident affecting Ansible Galaxy, the free public registry of Ansible collections and roles. Galaxy has been offline since December 26; the team says it has rotated credentials, invalidated all Galaxy sessions and will keep the site offline while the investigation continues. Lava Labs, which reported the breach to Red Hat on December 26, says an attacker exploited an undisclosed flaw in Galaxy's production infrastructure on December 7 and that it is not yet known whether any collection was tampered with.",
+      "action": "Find the Ansible Galaxy collections and roles your teams and pipelines downloaded since December 7, 2026, and check them against checksums or signatures you saved before then, not a fresh download. If something differs and you cannot explain it, treat the systems where it ran as possibly compromised and rotate the credentials your automation can reach.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "lava-galaxy-blog"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "Red Hat has not published technical details or the scope of the incident; the December 7 date and the zero-day exploitation come from Lava Labs. Whether any collection was modified is unknown.",
+      "sources": [
+        {
+          "id": "ansible-forum-galaxy-incident",
+          "kind": "vendor_advisory",
+          "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041/31",
+          "label": "Ansible Community Team on the Ansible Forum: security incident related to Ansible Community Galaxy (updated 14:20 UTC Dec 28, 2026)",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "lava-galaxy-blog",
+          "kind": "researcher_report",
+          "url": "https://lavalabs.io/blog/ansible-galaxy-compromise",
+          "label": "Lava Labs: breach of Ansible's official registry (Dec 28, 2026)",
+          "checked_at": "2026-12-28T16:26:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mastodon-briankrebs-galaxy",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@briankrebs/117864580084014300",
+          "label": "Brian Krebs on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
