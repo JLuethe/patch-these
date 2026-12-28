@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-28T18:34:00Z",
+  "updated_at": "2026-12-28T20:18:04Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -56,6 +56,15 @@
       "item_ids": [
         "xwiki-oidc-auth-bypass-160938",
         "sogo-session-cookie-sqli-160954"
+      ]
+    },
+    {
+      "at": "2026-12-28T20:18:04Z",
+      "summary": "12 PM PT social scan: CISA added three flaws to KEV on Dec 28; added Act now items for SonicWall SMA 1000 (CVE-2026-152654), Movable Type (CVE-2026-139968) and Rocket TE Web (CVE-2026-155261).",
+      "item_ids": [
+        "sonicwall-sma1000-kev-152654",
+        "movable-type-kev-139968",
+        "rocket-rte-web-kev-155261"
       ]
     }
   ],
@@ -1871,6 +1880,343 @@
             "discovery"
           ],
           "checked_at": "2026-12-28T18:33:00Z"
+        }
+      ]
+    },
+    {
+      "id": "sonicwall-sma1000-kev-152654",
+      "product": "SonicWall SMA 1000 Series",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added this SMA 1000 management API authentication bypass to its Known Exploited Vulnerabilities catalog on Dec 28, 2026, with a Dec 31 due date, so exploitation is now confirmed rather than suspected.",
+      "cves": [
+        "CVE-2026-152654"
+      ],
+      "affected": "SonicWall SMA 1000 Series (6210, 7210, 8200v, all hypervisors) on firmware 12.4.3-03670 (platform-hotfix) and older 12.4.x. Firmware 12.5.0 is not affected.",
+      "fixes": [
+        {
+          "component": "SonicWall SMA 1000 firmware",
+          "version": "12.4.3-04052",
+          "platform": null,
+          "branch": "12.4",
+          "cves": [
+            "CVE-2026-152654"
+          ],
+          "source_ids": [
+            "sonicwall-snwlid-2026-0024"
+          ]
+        }
+      ],
+      "summary": "CISA added SonicWall SMA 1000 CVE-2026-152654 to the KEV catalog on December 28, 2026. An unauthenticated attacker who can reach the management console REST API can read the appliance configuration and change security settings; CISA notes that when SSH is reachable this may lead to takeover of the underlying operating system. This edition first covered the flaw on December 17 and 20 as suspected exploitation.",
+      "action": "Update SMA 1000 12.4.x appliances to 12.4.3-04052 or later now, block internet access to the management interface (TCP 8443) and SSH (TCP 22), and check the appliance for signs of compromise as CISA's forensic triage guidance requires.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-dec28-sonicwall"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-152654",
+          "listed": true,
+          "date_added": "2026-12-28",
+          "source_ids": [
+            "cisa-kev-dec28-sonicwall"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-152654",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "SonicWall (CNA)",
+          "source_ids": [
+            "cve-2026-152654"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "None noted.",
+      "sources": [
+        {
+          "id": "cisa-kev-dec28-sonicwall",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (added Dec 28, 2026)",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "kev",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "sonicwall-snwlid-2026-0024",
+          "kind": "vendor_advisory",
+          "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+          "label": "SonicWall PSIRT SNWLID-2026-0024",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "fixes",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-152654",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-152654",
+          "label": "CVE-2026-152654 (SonicWall)",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "movable-type-kev-139968",
+      "product": "Six Apart Movable Type",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added this unauthenticated Perl code injection flaw to its Known Exploited Vulnerabilities catalog on Dec 28, 2026 (due Dec 31). It is the third Movable Type flaw listed as exploited this month.",
+      "cves": [
+        "CVE-2026-139968"
+      ],
+      "affected": "Movable Type and Movable Type Advanced/Premium releases before 9.3.3, 9.0.13 and 8.8.9 (including end-of-life versions).",
+      "fixes": [
+        {
+          "component": "Movable Type",
+          "version": "9.3.3",
+          "platform": null,
+          "branch": "9.3",
+          "cves": [
+            "CVE-2026-139968"
+          ],
+          "source_ids": [
+            "sixapart-mt-1222-b"
+          ]
+        },
+        {
+          "component": "Movable Type",
+          "version": "9.0.13",
+          "platform": null,
+          "branch": "9.0",
+          "cves": [
+            "CVE-2026-139968"
+          ],
+          "source_ids": [
+            "sixapart-mt-1222-b"
+          ]
+        },
+        {
+          "component": "Movable Type",
+          "version": "8.8.9",
+          "platform": null,
+          "branch": "8.8",
+          "cves": [
+            "CVE-2026-139968"
+          ],
+          "source_ids": [
+            "sixapart-mt-1222-b"
+          ]
+        }
+      ],
+      "summary": "CISA added Six Apart Movable Type CVE-2026-139968 (CVSS 3.0 9.8), a code injection flaw that can let a remote unauthenticated attacker run arbitrary Perl code, to the KEV catalog on December 28, 2026. Six Apart fixed it on December 22 in the same releases covered in this edition on December 21 and 23.",
+      "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (or the matching Advanced/Premium release) now, and check internet-facing instances for signs of compromise.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-dec28-mt"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-139968",
+          "listed": true,
+          "date_added": "2026-12-28",
+          "source_ids": [
+            "cisa-kev-dec28-mt"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-139968",
+          "score": 9.8,
+          "version": "3.0",
+          "authority": "JPCERT/CC (CNA)",
+          "source_ids": [
+            "cve-2026-139968"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "None noted.",
+      "sources": [
+        {
+          "id": "cisa-kev-dec28-mt",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (added Dec 28, 2026)",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "kev",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "sixapart-mt-1222-b",
+          "kind": "vendor_advisory",
+          "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+          "label": "Six Apart: Movable Type 9.3.3 / 9.0.13 / 8.8.9 security update",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "fixes",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-139968",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-139968",
+          "label": "CVE-2026-139968 (JPCERT/CC)",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "summary",
+            "cvss",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rocket-rte-web-kev-155261",
+      "product": "Rocket Software Rocket TE Web (RTE Web) and Web Deployment Manager",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added this RTE Web flaw to its Known Exploited Vulnerabilities catalog on Dec 28, 2026 (due Dec 31), and Rocket says it knows of exploitation. A fixed release is out.",
+      "cves": [
+        "CVE-2026-155261"
+      ],
+      "affected": "All Rocket TE Web (RTE Web) releases before 10.3.1.5, and Rocket Web Deployment Manager (WDM) used to manage RTE Desktop deployments, before 10.3.1.5.",
+      "fixes": [
+        {
+          "component": "RTE Web",
+          "version": "10.3.1.5",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-155261"
+          ],
+          "source_ids": [
+            "rocket-community-155261"
+          ]
+        },
+        {
+          "component": "Rocket Web Deployment Manager (WDM)",
+          "version": "10.3.1.5",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-155261"
+          ],
+          "source_ids": [
+            "rocket-community-155261"
+          ]
+        }
+      ],
+      "summary": "CISA added Rocket Software CVE-2026-155261 to the KEV catalog on December 28, 2026. RTE Web, a browser-based mainframe terminal emulator, lets an unauthenticated remote attacker use it as a proxy to open TCP connections to any address it can reach, including internal networks and hosts. Rocket says it is aware of exploitation and released fixed RTE Web and WDM 10.3.1.5 builds on December 22.",
+      "action": "Upgrade RTE Web and WDM to 10.3.1.5 now. Whether or not you have upgraded, change any mainframe credentials stored in RTE Web or WDM sessions and review access and network logs, as Rocket advises.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-dec28-rocket",
+          "rocket-community-155261"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-155261",
+          "listed": true,
+          "date_added": "2026-12-28",
+          "source_ids": [
+            "cisa-kev-dec28-rocket"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-155261",
+          "score": 7.2,
+          "version": "3.1",
+          "authority": "CISA ICS (CNA)",
+          "source_ids": [
+            "cve-2026-155261"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "The Rocket knowledge base article with mitigation steps requires a customer login and was not read.",
+      "sources": [
+        {
+          "id": "cisa-kev-dec28-rocket",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (added Dec 28, 2026)",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "kev",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "rocket-community-155261",
+          "kind": "vendor_advisory",
+          "url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+          "label": "Rocket Community: RTE Web and WDM security vulnerabilities update (CVE-2026-155261)",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "fixes",
+            "affected",
+            "action",
+            "exploitation",
+            "summary"
+          ]
+        },
+        {
+          "id": "cve-2026-155261",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-155261",
+          "label": "CVE-2026-155261 (CISA ICS)",
+          "checked_at": "2026-12-28T20:17:04Z",
+          "supports": [
+            "summary",
+            "cvss"
+          ]
         }
       ]
     }
