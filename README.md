@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-28.md) · [Structured data](data/2026-12-28.json)
 
-Coverage: 28 December 2026. Updated: 28 Dec 2026 · 10:20 AM PST.
+Coverage: 28 December 2026. Updated: 28 Dec 2026 · 10:34 AM PST.
 
 ### Early signals: not yet verified
 
@@ -37,6 +37,8 @@ No items for this audience in this edition.
 - **[LeedRSS Leed](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-leedrss-leed-installplugin-rce-160697) — Act soon / Update:** Update LeedRSS Leed to 1.16.1 or later (newest release is 1.16.2) to close the unauthenticated plugin-install remote code execution flaw.
 - **[XWiki Platform](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-xwiki-createwiki-rce-160819) — Act soon / Update:** Update XWiki to 16.10.18, 17.10.9 or 18.4.0-rc-1, or a later release on the same branch. If you cannot update yet and do not need to create wikis, delete the WikiManager.CreateWiki page as XWiki's workaround.
 - **[Ansible Galaxy (galaxy.ansible.com community registry)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-ansible-galaxy-incident-dec2026) — Act soon / Check applicability:** Find the Ansible Galaxy collections and roles your teams and pipelines downloaded since December 7, 2026, and check them against checksums or signatures you saved before then, not a fresh download. If something differs and you cannot explain it, treat the systems where it ran as possibly compromised and rotate the credentials your automation can reach.
+- **[XWiki OpenID Connect Authenticator extension](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-xwiki-oidc-auth-bypass-160938) — Act soon / Update:** If your XWiki uses the OpenID Connect Authenticator, update the oidc extension to 2.26.0 or later through the Extension Manager. Sites that do not use OpenID Connect login are not affected.
+- **[SOGo groupware (Alinto)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-sogo-session-cookie-sqli-160954) — Act soon / Update:** Update SOGo to 5.12.13 or later. That includes SOGo bundled in mail suites such as mailcow, so check your suite's SOGo version.
 
 <!-- END GENERATED EDITION -->
 
