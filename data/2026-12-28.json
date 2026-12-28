@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-28T12:21:01Z",
+  "updated_at": "2026-12-28T14:32:46Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -29,6 +29,16 @@
         "rsyslog-omusrmsg-lpe-151656",
         "papercut-smtp-rules-api-rce-160657",
         "wing-ftp-lua-session-lpe-149663"
+      ]
+    },
+    {
+      "at": "2026-12-28T14:32:46Z",
+      "summary": "6 AM PT full run: promoted Linux kernel BunkerBuster (CVE-2026-157642) from early signal to verified with upstream stable fixes (6.6.166, 6.12.123, 6.18.69, 7.3.10, 7.4) and FIRST EPSS; added verified Act soon items for XWiki Platform Extension Repository Server (CVE-2026-160766), HestiaCP (CVE-2026-160185), and LeedRSS Leed (CVE-2026-160697).",
+      "item_ids": [
+        "linux-netfilter-bunkerbuster-157642",
+        "xwiki-extension-repo-ssrf-xxe-160766",
+        "hestiacp-ftp-path-cmdi-160185",
+        "leedrss-leed-installplugin-rce-160697"
       ]
     }
   ],
@@ -245,7 +255,7 @@
       "product": "Linux kernel (netfilter IPv6 conntrack reassembly)",
       "audience": "applications_and_servers",
       "kind": "vulnerability",
-      "verification": "early_signal",
+      "verification": "verified",
       "discovery": {
         "type": "advisory_echo",
         "original_url": "https://x.com/ikotas00/status/2137473646281072752",
@@ -254,16 +264,77 @@
         "detected_via": "x:catchup"
       },
       "priority": "act_soon",
-      "action_type": "investigate",
-      "fix_status": "unknown",
+      "action_type": "update",
+      "fix_status": "available",
       "priority_reason": "The finders say CVE-2026-157642 lets an internet attacker reliably slip IPv6 traffic past firewall block rules to reach services meant to be private; the Linux CVE record (December 22) lists fixes in stable kernels.",
       "cves": [
         "CVE-2026-157642"
       ],
-      "affected": "Linux kernels with the IPv6 netfilter connection-tracking fragment reassembly code (nf_conntrack_reasm) before the stable fixes listed in the CVE record; exact distribution package versions were not checked.",
-      "fixes": [],
-      "summary": "Early signal on a published CVE: the Linux CVE record for CVE-2026-157642 (published December 22, 2026) describes a netfilter fix in IPv6 fragment reassembly that confused the network stack when an IPv6 extension header came before the fragment header. On December 28 the company that found it (@ikotas00) named it BunkerBuster and said it works reliably without memory corruption and can let attackers on the internet get around firewall block rules to reach non-public services; they say the latest kernels fix it. A separate post describes a temporary mitigation of disabling IPv6.",
-      "action": "Check whether your distribution has shipped a kernel update with the CVE-2026-157642 fix (the Linux CVE record lists the stable fixes), and if so install it and reboot, starting with internet-facing Linux hosts and firewalls that filter IPv6. If you do not use IPv6, disabling it is a stopgap; confirm with your distribution's advisory.",
+      "affected": "Linux kernels 3.13 and later (plus 3.10.23 before 3.11 and 3.12.4 before 3.13) with IPv6 netfilter connection-tracking fragment reassembly (nf_conntrack_reasm) before upstream fixes 6.6.166, 6.12.123, 6.18.69, 7.3.10, and 7.4.",
+      "fixes": [
+        {
+          "component": "Linux kernel",
+          "version": "6.6.166",
+          "platform": "Linux",
+          "branch": "6.6",
+          "cves": [
+            "CVE-2026-157642"
+          ],
+          "source_ids": [
+            "cve-2026-157642"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.12.123",
+          "platform": "Linux",
+          "branch": "6.12",
+          "cves": [
+            "CVE-2026-157642"
+          ],
+          "source_ids": [
+            "cve-2026-157642"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "6.18.69",
+          "platform": "Linux",
+          "branch": "6.18",
+          "cves": [
+            "CVE-2026-157642"
+          ],
+          "source_ids": [
+            "cve-2026-157642"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "7.3.10",
+          "platform": "Linux",
+          "branch": "7.3",
+          "cves": [
+            "CVE-2026-157642"
+          ],
+          "source_ids": [
+            "cve-2026-157642"
+          ]
+        },
+        {
+          "component": "Linux kernel",
+          "version": "7.4",
+          "platform": "Linux",
+          "branch": "mainline",
+          "cves": [
+            "CVE-2026-157642"
+          ],
+          "source_ids": [
+            "cve-2026-157642"
+          ]
+        }
+      ],
+      "summary": "The Linux kernel CNA record for CVE-2026-157642 (published December 22, 2026) documents a netfilter bug in IPv6 connection-tracking fragment reassembly (nf_conntrack_reasm) where nf_ct_frag6_reasm() reset the transport header to the fragment header when an IPv6 extension header preceded it. On December 28 the researchers who found it (@ikotas00) named it BunkerBuster and reported it lets remote IPv6 attackers bypass firewall block rules to reach non-public services without memory corruption. Upstream fixes landed in Linux 6.6.166, 6.12.123, 6.18.69, 7.3.10, and 7.4.",
+      "action": "Update Linux kernels to 6.6.166 or later on 6.6, 6.12.123 or later on 6.12, 6.18.69 or later on 6.18, 7.3.10 or later on 7.3, or 7.4 or later — or install your distribution's patched kernel package — and reboot, starting with internet-facing hosts and firewalls that filter IPv6. If you do not use IPv6, disabling it is a stopgap until a patched kernel is installed.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -279,8 +350,17 @@
         }
       ],
       "cvss": [],
-      "epss": [],
-      "gaps": "The firewall-bypass impact comes from the finders' post; the CVE record describes only the code fix and lists stable-kernel commits, but distribution advisories and fixed package versions were not checked, nor CVSS or EPSS. No in-the-wild exploitation reported.",
+      "epss": [
+        {
+          "cve": "CVE-2026-157642",
+          "probability": 0.00295,
+          "score_date": "2026-12-27",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "gaps": "The firewall-bypass impact comes from the finders' disclosure; the Linux CNA record describes the code fix and upstream stable versions, while distribution package backport status varies by vendor. No CVSS score in the Linux CNA record and no confirmed in-the-wild exploitation.",
       "sources": [
         {
           "id": "x-ikotas00-bunkerbuster",
@@ -298,10 +378,11 @@
           "kind": "cve_record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-157642",
           "label": "CVE-2026-157642: netfilter: nf_conntrack_reasm: do not set transport header to fragment header",
-          "checked_at": "2026-12-28T10:37:19Z",
+          "checked_at": "2026-12-28T14:30:41Z",
           "supports": [
             "summary",
-            "affected"
+            "affected",
+            "fixes"
           ]
         },
         {
@@ -309,7 +390,7 @@
           "kind": "government_alert",
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "label": "CISA Known Exploited Vulnerabilities catalog",
-          "checked_at": "2026-12-28T10:37:19Z",
+          "checked_at": "2026-12-28T14:30:41Z",
           "supports": [
             "kev"
           ]
@@ -322,6 +403,16 @@
           "checked_at": null,
           "supports": [
             "action"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-157642",
+          "label": "FIRST EPSS score for CVE-2026-157642",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
@@ -752,6 +843,375 @@
           "checked_at": null,
           "supports": [
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xwiki-extension-repo-ssrf-xxe-160766",
+      "product": "XWiki Platform (Extension Repository Server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-fgqx-pv4q-33w7",
+        "original_published_at": "2026-12-28T13:35:25Z",
+        "first_seen_at": "2026-12-28T14:28:44Z",
+        "detected_via": "x:file_request"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated SSRF and XXE in XWiki's optional Extension Repository Server (CVE-2026-160766, CVSS 4.0 8.3) can expose server files, XWiki configuration, database credentials, and internal services.",
+      "cves": [
+        "CVE-2026-160766"
+      ],
+      "affected": "XWiki Platform instances with the optional Extension Repository Server installed (xwiki-platform-repository-server-api >= 3.4-rc-1, xwiki-commons-extension-repository-xwiki >= 4.0-milestone-1) before 16.10.18, 17.10.8, and 18.3.0. Default XWiki Standard installations without the Extension Repository Server are not affected.",
+      "fixes": [
+        {
+          "component": "XWiki Platform",
+          "version": "16.10.18",
+          "platform": null,
+          "branch": "16.10",
+          "cves": [
+            "CVE-2026-160766"
+          ],
+          "source_ids": [
+            "ghsa-fgqx-pv4q-33w7"
+          ]
+        },
+        {
+          "component": "XWiki Platform",
+          "version": "17.10.8",
+          "platform": null,
+          "branch": "17.10",
+          "cves": [
+            "CVE-2026-160766"
+          ],
+          "source_ids": [
+            "ghsa-fgqx-pv4q-33w7"
+          ]
+        },
+        {
+          "component": "XWiki Platform",
+          "version": "18.3.0",
+          "platform": null,
+          "branch": "18.x",
+          "cves": [
+            "CVE-2026-160766"
+          ],
+          "source_ids": [
+            "ghsa-fgqx-pv4q-33w7"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160766 (GHSA-fgqx-pv4q-33w7, CVSS 4.0 8.3) is an unauthenticated SSRF and XXE vulnerability in XWiki Platform's Extension Repository Server download endpoint. The endpoint accepts repository parameters without authentication and parses fetched XML with external entity resolution enabled, allowing arbitrary server file reads (including configuration and database credentials) and internal network requests. Only instances where the Extension Repository Server is manually installed are affected.",
+      "action": "If you run XWiki Platform with the Extension Repository Server installed, update to 16.10.18 or later on the 16.10 branch (newest: 16.10.21), 17.10.8 or later on the 17.10 branch (newest: 17.10.16), or 18.3.0 or later on the 18.x branch (newest: 18.10.2).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160766",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160766",
+          "score": 8.3,
+          "version": "4.0",
+          "authority": "XWiki",
+          "source_ids": [
+            "ghsa-fgqx-pv4q-33w7",
+            "cve-2026-160766"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "sources": [
+        {
+          "id": "ghsa-fgqx-pv4q-33w7",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-fgqx-pv4q-33w7",
+          "label": "XWiki GHSA-fgqx-pv4q-33w7: Unauthenticated SSRF + XXE in Extension Repository download endpoint",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-160766",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160766",
+          "label": "CVE-2026-160766 (XWiki)",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-cverecord-160766",
+          "kind": "social_report",
+          "url": "https://x.com/CVERecord/status/2137555751522439489",
+          "label": "X post by @CVERecord (CVE-2026-160766)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hestiacp-ftp-path-cmdi-160185",
+      "product": "Hestia Control Panel (HestiaCP)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/hestiacp/hestiacp/security/advisories/GHSA-jhgf-cvhh-vr4x",
+        "original_published_at": "2026-11-08T13:40:47Z",
+        "first_seen_at": "2026-12-28T14:28:28Z",
+        "detected_via": "x:execution"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Authenticated OS command injection in HestiaCP's v-change-web-domain-ftp-path script (CVE-2026-160185, CVSS 3.1 9.9) lets a non-admin hosting user execute arbitrary commands as root, and the CVE record notes a publicly disclosed exploit.",
+      "cves": [
+        "CVE-2026-160185"
+      ],
+      "affected": "HestiaCP 1.10.0 through 1.10.5 (GHSA-jhgf-cvhh-vr4x lists < 1.10.5 and patched in 1.10.6; CVE-2026-160185 lists 1.10.0 through 1.10.5 affected and 1.10.6 unaffected).",
+      "fixes": [
+        {
+          "component": "HestiaCP",
+          "version": "1.10.6",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [
+            "CVE-2026-160185"
+          ],
+          "source_ids": [
+            "ghsa-jhgf-cvhh-vr4x",
+            "cve-2026-160185"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160185 (GHSA-jhgf-cvhh-vr4x, CVSS 3.1 9.9 / CVSS 4.0 9.4) is an OS command injection vulnerability in HestiaCP's bin/v-change-web-domain-ftp-path script. Because the ftp_path argument is not validated before being passed to a root-privileged script, an authenticated non-admin user with a web domain and FTP account can execute arbitrary commands as root. The CVE record notes the exploit has been publicly disclosed.",
+      "action": "Update HestiaCP to 1.10.6 or later (newest release is 1.10.11) to patch the command injection in v-change-web-domain-ftp-path.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160185",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160185",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-160185"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160185",
+          "score": 9.4,
+          "version": "4.0",
+          "authority": "VulDB",
+          "source_ids": [
+            "cve-2026-160185"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No confirmed in-the-wild exploitation reported, though the CVE record notes a public exploit.",
+      "sources": [
+        {
+          "id": "ghsa-jhgf-cvhh-vr4x",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/hestiacp/hestiacp/security/advisories/GHSA-jhgf-cvhh-vr4x",
+          "label": "HestiaCP GHSA-jhgf-cvhh-vr4x: RCE via v-change-web-domain-ftp-path",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-160185",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160185",
+          "label": "CVE-2026-160185 (VulDB): HestiaCP v-change-web-domain-ftp-path OS command injection",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-enclaveradar-160185",
+          "kind": "social_report",
+          "url": "https://x.com/EnclaveRadar/status/2137554239740113025",
+          "label": "X post by @EnclaveRadar (CVE-2026-160185)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leedrss-leed-installplugin-rce-160697",
+      "product": "LeedRSS Leed",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/LeedRSS/Leed/releases/tag/v1.16.1",
+        "original_published_at": "2026-12-09T21:45:56Z",
+        "first_seen_at": "2026-12-28T14:28:28Z",
+        "detected_via": "x:execution"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated remote code execution in LeedRSS Leed before 1.16.1 (CVE-2026-160697, CVSS 4.0 9.3) lets any remote caller install an arbitrary plugin archive.",
+      "cves": [
+        "CVE-2026-160697"
+      ],
+      "affected": "LeedRSS Leed versions before 1.16.1.",
+      "fixes": [
+        {
+          "component": "LeedRSS Leed",
+          "version": "1.16.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160697"
+          ],
+          "source_ids": [
+            "cve-2026-160697"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160697 (CVSS 4.0 9.3) is an unauthenticated remote code execution vulnerability in LeedRSS Leed before 1.16.1. The installPlugin action in action.php omits an authentication check, allowing a remote attacker to supply an arbitrary plugin archive URL that is extracted into plugins/ and included automatically via common.php.",
+      "action": "Update LeedRSS Leed to 1.16.1 or later (newest release is 1.16.2) to close the unauthenticated plugin-install remote code execution flaw.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160697",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160697",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-160697"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "No confirmed in-the-wild exploitation reported.",
+      "sources": [
+        {
+          "id": "cve-2026-160697",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160697",
+          "label": "CVE-2026-160697 (MITRE): LeedRSS Leed unauthenticated plugin-install RCE",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-7h3cyf4rx-160697",
+          "kind": "social_report",
+          "url": "https://x.com/7H3CYF4RX/status/2137543967579463876",
+          "label": "X post by @7H3CYF4RX (CVE-2026-160697)",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "leed-v1-16-1",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/LeedRSS/Leed/releases/tag/v1.16.1",
+          "label": "LeedRSS Leed v1.16.1 release",
+          "checked_at": "2026-12-28T14:30:41Z",
+          "supports": [
+            "fixes"
           ]
         }
       ]
