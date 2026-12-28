@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-27.md) · [Structured data](data/2026-12-27.json)
 
-Coverage: 27 December 2026. Updated: 27 Dec 2026 · 6:19 PM PST.
+Coverage: 27 December 2026. Updated: 27 Dec 2026 · 10:18 PM PST.
 
 ### Early signals: not yet verified
 
@@ -25,7 +25,8 @@ Coverage: 27 December 2026. Updated: 27 Dec 2026 · 6:19 PM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[Vim](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-vim-modeline-keycodes-160591) — Act soon / Update:** Update Vim to 9.2.1611 or later (or your distribution's package once it carries these fixes). Until then, be careful opening files from untrusted repositories, archives or downloads in terminal Vim, and consider turning modelines off with 'set nomodeline' in your vimrc.
+- **[MediaTek Wi-Fi access point drivers (routers and access points)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-mediatek-wifi-frag8-79062) — Act soon / Update:** Check your router's or access point's maker for a firmware update that addresses CVE-2026-79062 and install it. If none is available, turn off WPS (CERT/CC says this removes one delivery route but does not fix the flaw), and plan to replace end-of-life devices that will not be updated.
 
 ### For app and server owners
 
@@ -41,6 +42,8 @@ No items for this audience in this edition.
 - **[MinIO AIStor](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-minio-aistor) — Act soon / Update:** Update MinIO AIStor to RELEASE.2026-05-28T20-50-32Z or later; if you run the archived open-source MinIO server, remove unnecessary s3:PutObjectFanOut grants, including broad wildcards, or plan a move to a supported server.
 - **[Windows Kerberos (domain controllers)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-windows-kerberos-kdc) — Act soon / Update:** Install the December 2026 cumulative update on domain controllers and restart them.
 - **[Oxygen Builder (WordPress)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-oxygen-builder-dynamic-data) — Act soon / Update:** Update Oxygen 6 to 6.2.6 or later from Dashboard, Updates in WordPress. Do not install 6.2.6 on Oxygen Classic.
+- **[Vim](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-vim-modeline-keycodes-160591) — Act soon / Update:** Update Vim to 9.2.1611 or later (or your distribution's package once it carries these fixes). Until then, be careful opening files from untrusted repositories, archives or downloads in terminal Vim, and consider turning modelines off with 'set nomodeline' in your vimrc.
+- **[MediaTek Wi-Fi access point drivers (routers and access points)](https://jluethe.github.io/patch-these/digests/2026-12-27/#item-mediatek-wifi-frag8-79062) — Act soon / Update:** Check your router's or access point's maker for a firmware update that addresses CVE-2026-79062 and install it. If none is available, turn off WPS (CERT/CC says this removes one delivery route but does not fix the flaw), and plan to replace end-of-life devices that will not be updated.
 
 <!-- END GENERATED EDITION -->
 
