@@ -4,13 +4,31 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-28T08:20:40Z",
+  "updated_at": "2026-12-28T12:21:01Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
       "summary": "12 AM PT social scan: started the December 28 edition with a verified Act soon item for Pexip Infinity (CVE-2026-138599, CVE-2026-156884, CVE-2026-138585; update to 42.2 or 41.3), confirmed by Pexip's security bulletin.",
       "item_ids": [
         "pexip-infinity-rce-138599"
+      ]
+    },
+    {
+      "at": "2026-12-28T10:37:19Z",
+      "summary": "2 AM PT social scan: added early signals for a researcher-announced KVM guest-to-host escape (no fix yet, Monitor) and the BunkerBuster Linux netfilter IPv6 firewall bypass (CVE-2026-157642, Act soon), plus a verified Act soon item for GROWI CVE-2026-158844 (update to 8.0.12; suspected exploitation reported).",
+      "item_ids": [
+        "kvm-guest-host-escape-vn-lazyming-dec2026",
+        "linux-netfilter-bunkerbuster-157642",
+        "growi-invited-activation-158844"
+      ]
+    },
+    {
+      "at": "2026-12-28T12:21:01Z",
+      "summary": "4 AM PT social scan: published the 2 AM run's items that failed validation (KVM escape and BunkerBuster early signals, GROWI) and added verified Act soon items for rsyslog RootRelic (CVE-2026-151656, update to 8.2612.16), Papercut SMTP (CVE-2026-160657, update to 8.1.1) and Wing FTP Server (CVE-2026-149663, update to 8.2.7).",
+      "item_ids": [
+        "rsyslog-omusrmsg-lpe-151656",
+        "papercut-smtp-rules-api-rce-160657",
+        "wing-ftp-lua-session-lpe-149663"
       ]
     }
   ],
@@ -164,6 +182,576 @@
           "checked_at": "2026-12-28T08:20:40Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kvm-guest-host-escape-vn-lazyming-dec2026",
+      "product": "Linux KVM (kernel hypervisor)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/vn_lazyming/status/2137192981505655096",
+        "original_published_at": "2026-12-27T14:24:48Z",
+        "first_seen_at": "2026-12-28T10:33:02.155Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "A security researcher says he has a working KVM guest-to-host escape, but there is no CVE, fix, affected-version list or technical detail yet, so there is nothing to patch today.",
+      "cves": [],
+      "affected": "Not yet published. The researcher says details will follow once the fix is merged into the Linux stable kernels.",
+      "fixes": [],
+      "summary": "Early signal, no CVE or advisory yet: on December 27, 2026, security researcher @vn_lazyming announced a new KVM guest-to-host escape, posting a hash of his proof of concept and saying full details will follow once the fix is merged into the Linux stable kernels. Reposts describe a video showing code running as root on the host from inside a virtual machine. A KVM escape would let someone who controls a guest VM take over the physical server and other tenants' VMs, which matters most for VPS and cloud hosts.",
+      "action": "If you run KVM hosts with untrusted guests (VPS, cloud, shared CI), watch for a Linux stable kernel release or distribution advisory that names this fix and plan to install it and reboot hosts promptly when it lands. Nothing to install yet.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE, affected kernel versions, fixed versions or vendor confirmation yet; the claim rests on the researcher's own post. Whether a specific device or configuration is required was not checked (the researcher says the bug triggers without one). No in-the-wild exploitation reported.",
+      "sources": [
+        {
+          "id": "x-vn-lazyming-kvm-escape",
+          "kind": "researcher_report",
+          "url": "https://x.com/vn_lazyming/status/2137192981505655096",
+          "label": "@vn_lazyming on X: new KVM guest-to-host escape (Dec 27, 2026)",
+          "checked_at": "2026-12-28T10:37:19Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "x-ridvanyagli-kvm",
+          "kind": "social_report",
+          "url": "https://x.com/ridvanyagli/status/2137491475004858809",
+          "label": "X post by @ridvanyagli",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-netfilter-bunkerbuster-157642",
+      "product": "Linux kernel (netfilter IPv6 conntrack reassembly)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://x.com/ikotas00/status/2137473646281072752",
+        "original_published_at": "2026-12-28T09:00:04Z",
+        "first_seen_at": "2026-12-28T10:33:18.050Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "The finders say CVE-2026-157642 lets an internet attacker reliably slip IPv6 traffic past firewall block rules to reach services meant to be private; the Linux CVE record (December 22) lists fixes in stable kernels.",
+      "cves": [
+        "CVE-2026-157642"
+      ],
+      "affected": "Linux kernels with the IPv6 netfilter connection-tracking fragment reassembly code (nf_conntrack_reasm) before the stable fixes listed in the CVE record; exact distribution package versions were not checked.",
+      "fixes": [],
+      "summary": "Early signal on a published CVE: the Linux CVE record for CVE-2026-157642 (published December 22, 2026) describes a netfilter fix in IPv6 fragment reassembly that confused the network stack when an IPv6 extension header came before the fragment header. On December 28 the company that found it (@ikotas00) named it BunkerBuster and said it works reliably without memory corruption and can let attackers on the internet get around firewall block rules to reach non-public services; they say the latest kernels fix it. A separate post describes a temporary mitigation of disabling IPv6.",
+      "action": "Check whether your distribution has shipped a kernel update with the CVE-2026-157642 fix (the Linux CVE record lists the stable fixes), and if so install it and reboot, starting with internet-facing Linux hosts and firewalls that filter IPv6. If you do not use IPv6, disabling it is a stopgap; confirm with your distribution's advisory.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-157642",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The firewall-bypass impact comes from the finders' post; the CVE record describes only the code fix and lists stable-kernel commits, but distribution advisories and fixed package versions were not checked, nor CVSS or EPSS. No in-the-wild exploitation reported.",
+      "sources": [
+        {
+          "id": "x-ikotas00-bunkerbuster",
+          "kind": "researcher_report",
+          "url": "https://x.com/ikotas00/status/2137473646281072752",
+          "label": "@ikotas00 on X: BunkerBuster (CVE-2026-157642) found by the company (Dec 28, 2026)",
+          "checked_at": "2026-12-28T10:37:19Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-157642",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157642",
+          "label": "CVE-2026-157642: netfilter: nf_conntrack_reasm: do not set transport header to fragment header",
+          "checked_at": "2026-12-28T10:37:19Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T10:37:19Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-hacker-infra-157642",
+          "kind": "social_report",
+          "url": "https://x.com/hacker_infra/status/2137484394394976331",
+          "label": "X post by @hacker_infra (mitigation)",
+          "checked_at": null,
+          "supports": [
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "growi-invited-activation-158844",
+      "product": "GROWI",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://jvn.jp/en/vu/JVNVU91629745/",
+        "original_published_at": "2026-12-28T03:22:37Z",
+        "first_seen_at": "2026-12-28T10:33:18.050Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "JVN reports the developer has received reports of suspected exploitation, and a logged-in user can lift administrator restrictions on their own account (including suspended, pending, read-only or deleted accounts with a live session).",
+      "cves": [
+        "CVE-2026-158844"
+      ],
+      "affected": "GROWI 1.0.0 through 8.0.11.",
+      "fixes": [
+        {
+          "component": "GROWI",
+          "version": "8.0.12",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-158844"
+          ],
+          "source_ids": [
+            "jvn-jvnvu91629745",
+            "ghsa-fv4h-6phg-fmv2"
+          ]
+        }
+      ],
+      "summary": "GROWI's invitation activation API did not check that the caller was actually in the invited state (CVE-2026-158844, GHSA-fv4h-6phg-fmv2; CVSS 4.0 8.6, 3.1 8.1). A user with a login session can reactivate their own account and replace its username, name and password, so approval-pending, suspended, read-only and deleted users (with a live session) can undo administrator restrictions and view or edit restricted pages. JVN says the developer has not confirmed exploitation but has received reports of suspected exploitation. GROWI is a self-hosted wiki used inside companies.",
+      "action": "Update GROWI to 8.0.12 or later (JVN-related posts note a separate December 23 fix that needs 8.0.13, so take the latest release). If you cannot update, block access to the invitation activation API. Updating does not undo changes already made: review user accounts for unexpected reactivations or changed restrictions.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "jvn-jvnvu91629745"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-158844",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-158844",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "JPCERT/CC",
+          "source_ids": [
+            "jvn-jvnvu91629745"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "The 8.0.13 fix for the separate December 23 issue was not checked against its primary source. EPSS was not checked. Exploitation is suspected, not confirmed.",
+      "sources": [
+        {
+          "id": "jvn-jvnvu91629745",
+          "kind": "government_alert",
+          "url": "https://jvn.jp/en/vu/JVNVU91629745/",
+          "label": "JVNVU#91629745: GROWI vulnerable to missing authorization (Dec 28, 2026)",
+          "checked_at": "2026-12-28T10:37:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "cvss",
+            "action"
+          ]
+        },
+        {
+          "id": "ghsa-fv4h-6phg-fmv2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/growilabs/growi/security/advisories/GHSA-fv4h-6phg-fmv2",
+          "label": "GHSA-fv4h-6phg-fmv2: users can re-activate themselves via the invitation API",
+          "checked_at": "2026-12-28T10:37:19Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T10:37:19Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-h-a-t-a-r-a-k-e-growi",
+          "kind": "social_report",
+          "url": "https://x.com/h_a_t_a_r_a_k_e/status/2137477530810540515",
+          "label": "X post by @h_a_t_a_r_a_k_e",
+          "checked_at": null,
+          "supports": [
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rsyslog-omusrmsg-lpe-151656",
+      "product": "rsyslog",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2vfx-pj53-8x2c",
+        "original_published_at": "2026-12-15T16:01:03Z",
+        "first_seen_at": "2026-12-28T12:18:21.099Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Any local user with a login session (for example over SSH) can become root on Linux systems where rsyslogd runs as root with the common omusrmsg rule, and the flaw was publicized on December 28 under the name RootRelic.",
+      "cves": [
+        "CVE-2026-151656"
+      ],
+      "affected": "rsyslog 8.2612.15 and earlier (GHSA-2vfx-pj53-8x2c); Red Hat lists Red Hat Enterprise Linux 10 among affected products.",
+      "fixes": [
+        {
+          "component": "rsyslog",
+          "version": "8.2612.16",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-151656"
+          ],
+          "source_ids": [
+            "ghsa-2vfx-pj53-8x2c"
+          ]
+        }
+      ],
+      "summary": "rsyslog's omusrmsg output, which writes messages to logged-in users' terminals (for example the common rule *.emerg :omusrmsg:*), did not check that the device it opened is really a terminal (CVE-2026-151656, GHSA-2vfx-pj53-8x2c, CVSS 7.8). A local user can point their session's terminal name at an ordinary file; when rsyslogd runs as root and a message reaches that rule, it overwrites the start of the file with text the user largely controls, which can lead to code execution as root. On December 28 posts publicized it as RootRelic, saying it works on default Fedora Server 44 and 45 even with SELinux enforcing and that RHEL, AlmaLinux and Rocky Linux 9 and 10 are affected.",
+      "action": "Install your distribution's rsyslog update (upstream fix: 8.2612.16) and restart rsyslog, starting with multi-user servers and hosts that allow SSH logins. Until then, consider removing or commenting out omusrmsg rules (such as *.emerg :omusrmsg:*) if you do not need terminal broadcasts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-151656",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-151656",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "rsyslog (GitHub advisory)",
+          "source_ids": [
+            "ghsa-2vfx-pj53-8x2c"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "The Fedora 44/45, SELinux and RHEL/AlmaLinux/Rocky 9 claims come from social posts and were not checked against the researchers' write-up or each distribution's advisory. Fixed distribution package versions were not checked. No in-the-wild exploitation reported; EPSS not checked. The removal of omusrmsg rules is a suggested stopgap, not vendor guidance.",
+      "sources": [
+        {
+          "id": "ghsa-2vfx-pj53-8x2c",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2vfx-pj53-8x2c",
+          "label": "rsyslog GHSA-2vfx-pj53-8x2c: omusrmsg overwrites files that are not terminals",
+          "checked_at": "2026-12-28T12:21:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-151656",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151656",
+          "label": "CVE-2026-151656 (Red Hat): rsyslog privilege escalation via arbitrary file overwrite in user message module",
+          "checked_at": "2026-12-28T12:21:01Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T12:21:01Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-ridvanyagli-rootrelic",
+          "kind": "social_report",
+          "url": "https://x.com/ridvanyagli/status/2137510432688488506",
+          "label": "X post by @ridvanyagli (RootRelic)",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "papercut-smtp-rules-api-rce-160657",
+      "product": "Papercut SMTP (ChangemakerStudios)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/ChangemakerStudios/Papercut-SMTP/security/advisories/GHSA-p66m-wwm8-j346",
+        "original_published_at": "2026-11-26T04:08:11Z",
+        "first_seen_at": "2026-12-28T12:15:30.425Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Anyone who can reach the service's web port can run a program of their choice on the host with no login, the default deployment listens on all interfaces, and posts on December 28 say proof-of-concept code is public.",
+      "cves": [
+        "CVE-2026-160657"
+      ],
+      "affected": "Papercut SMTP 8.0.0 through 8.1.0.",
+      "fixes": [
+        {
+          "component": "Papercut SMTP",
+          "version": "8.1.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160657"
+          ],
+          "source_ids": [
+            "ghsa-p66m-wwm8-j346"
+          ]
+        }
+      ],
+      "summary": "Papercut SMTP, a fake SMTP server developers use to catch test email (not PaperCut NG/MF print management), had no authentication on its PUT /api/rules handler (CVE-2026-160657, GHSA-p66m-wwm8-j346, rated critical 9.8 by the project). Someone who can reach the web port can store an Invoke Process rule and then send one email to make the service run a program and arguments of their choice as the service's user. The default settings and Docker instructions expose the port on all interfaces; a service bound only to 127.0.0.1 is not affected. The CVE record was published December 28; the fix shipped in 8.1.1.",
+      "action": "Update Papercut SMTP to 8.1.1 or later. Make sure its web and SMTP ports are not reachable from untrusted networks (bind to 127.0.0.1 or put it behind a firewall or authenticating proxy), and check stored rules for unexpected Invoke Process entries.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160657",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160657",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "ChangemakerStudios (GitHub advisory)",
+          "source_ids": [
+            "ghsa-p66m-wwm8-j346"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "The public proof of concept is reported by CSIRT Italia's post and was not opened. No in-the-wild exploitation reported; EPSS not checked.",
+      "sources": [
+        {
+          "id": "ghsa-p66m-wwm8-j346",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/security/advisories/GHSA-p66m-wwm8-j346",
+          "label": "Papercut SMTP GHSA-p66m-wwm8-j346: unauthenticated RCE via Rules API",
+          "checked_at": "2026-12-28T12:21:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-160657",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160657",
+          "label": "CVE-2026-160657 (VulnCheck): Papercut SMTP 8.0.0 before 8.1.1 unauthenticated RCE via Rules API",
+          "checked_at": "2026-12-28T12:21:01Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T12:21:01Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-csirt-it-160657",
+          "kind": "social_report",
+          "url": "https://x.com/csirt_it/status/2137504360078737704",
+          "label": "X post by @csirt_it (PoC available)",
+          "checked_at": null,
+          "supports": [
+            "priority_reason",
+            "gaps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wing-ftp-lua-session-lpe-149663",
+      "product": "Wing FTP Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-149663",
+        "original_published_at": "2026-12-28T10:48:02Z",
+        "first_seen_at": "2026-12-28T12:18:09.608Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "A local unprivileged user on a Wing FTP Server host can get code to run with the server's privileges (root, per CERT Polska and reposts), and Wing FTP Server has been a target of attacks before.",
+      "cves": [
+        "CVE-2026-149663"
+      ],
+      "affected": "Wing FTP Server before 8.2.7.",
+      "fixes": [
+        {
+          "component": "Wing FTP Server",
+          "version": "8.2.7",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-149663"
+          ],
+          "source_ids": [
+            "cve-2026-149663"
+          ]
+        }
+      ],
+      "summary": "CERT Polska published CVE-2026-149663 on December 28, 2026: Wing FTP Server's web panel stores session files as Lua code and loads them with loadfile() without escaping, and local unprivileged users can rename and replace the session folders, so anything written into a session file runs as code with the server's privileges. Versions before 8.2.7 are affected.",
+      "action": "Update Wing FTP Server to 8.2.7 or later, especially on hosts where other users or services have local accounts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149663",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "gaps": "CERT Polska's post was not opened; details come from the CVE record. The CVSS 4.0 9.4 score comes from social posts and was not checked. No in-the-wild exploitation reported.",
+      "sources": [
+        {
+          "id": "cve-2026-149663",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149663",
+          "label": "CVE-2026-149663 (CERT-PL): Privilege Escalation in Wing FTP Server",
+          "checked_at": "2026-12-28T12:21:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog",
+          "checked_at": "2026-12-28T12:21:01Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-zoomeyebot-149663",
+          "kind": "social_report",
+          "url": "https://x.com/zoomeyebot/status/2137509661863735666",
+          "label": "X post by @zoomeyebot",
+          "checked_at": null,
+          "supports": [
+            "priority_reason"
           ]
         }
       ]

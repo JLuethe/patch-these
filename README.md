@@ -13,7 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-28.md) · [Structured data](data/2026-12-28.json)
 
-Coverage: 28 December 2026. Updated: 28 Dec 2026 · 12:20 AM PST.
+Coverage: 28 December 2026. Updated: 28 Dec 2026 · 4:21 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. Published CVE, not yet checked. [Linux kernel (netfilter IPv6 conntrack reassembly)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-linux-netfilter-bunkerbuster-157642):** Check whether your distribution has shipped a kernel update with the CVE-2026-157642 fix (the Linux CVE record lists the stable fixes), and if so install it and reboot, starting with internet-facing Linux hosts and firewalls that filter IPv6. If you do not use IPv6, disabling it is a stopgap; confirm with your distribution's advisory. Source: [@ikotas00 on X: BunkerBuster (CVE-2026-157642) found by the company (Dec 28, 2026)](https://x.com/ikotas00/status/2137473646281072752) · [CVE-2026-157642: netfilter: nf\_conntrack\_reasm: do not set transport header to fragment header](https://www.cve.org/CVERecord?id=CVE-2026-157642).
+- **Not yet verified. Independence unconfirmed. New report. [Linux KVM (kernel hypervisor)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-kvm-guest-host-escape-vn-lazyming-dec2026):** If you run KVM hosts with untrusted guests (VPS, cloud, shared CI), watch for a Linux stable kernel release or distribution advisory that names this fix and plan to install it and reboot hosts promptly when it lands. Nothing to install yet. Source: [@vn\_lazyming on X: new KVM guest-to-host escape (Dec 27, 2026)](https://x.com/vn_lazyming/status/2137192981505655096) · [X post by @ridvanyagli](https://x.com/ridvanyagli/status/2137491475004858809).
 
 ### For everyone
 
@@ -22,6 +27,10 @@ No items for this audience in this edition.
 ### For app and server owners
 
 - **[Pexip Infinity](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-pexip-infinity-rce-138599) — Act soon / Update:** Upgrade Pexip Infinity to 42.2 (or 41.3 on the 41 branch), which fixes all three flaws. If you cannot upgrade right away, contact Pexip support about mitigation options and limit who can reach your Conferencing Nodes.
+- **[GROWI](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-growi-invited-activation-158844) — Act soon / Update:** Update GROWI to 8.0.12 or later (JVN-related posts note a separate December 23 fix that needs 8.0.13, so take the latest release). If you cannot update, block access to the invitation activation API. Updating does not undo changes already made: review user accounts for unexpected reactivations or changed restrictions.
+- **[rsyslog](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-rsyslog-omusrmsg-lpe-151656) — Act soon / Update:** Install your distribution's rsyslog update (upstream fix: 8.2612.16) and restart rsyslog, starting with multi-user servers and hosts that allow SSH logins. Until then, consider removing or commenting out omusrmsg rules (such as \*.emerg :omusrmsg:\*) if you do not need terminal broadcasts.
+- **[Papercut SMTP (ChangemakerStudios)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-papercut-smtp-rules-api-rce-160657) — Act soon / Update:** Update Papercut SMTP to 8.1.1 or later. Make sure its web and SMTP ports are not reachable from untrusted networks (bind to 127.0.0.1 or put it behind a firewall or authenticating proxy), and check stored rules for unexpected Invoke Process entries.
+- **[Wing FTP Server](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-wing-ftp-lua-session-lpe-149663) — Act soon / Update:** Update Wing FTP Server to 8.2.7 or later, especially on hosts where other users or services have local accounts.
 
 <!-- END GENERATED EDITION -->
 
