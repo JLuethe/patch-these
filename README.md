@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-29.md) · [Structured data](data/2026-12-29.json)
 
-Coverage: 29 December 2026. Updated: 29 Dec 2026 · 12:34 AM PST.
+Coverage: 29 December 2026. Updated: 29 Dec 2026 · 2:27 AM PST.
 
 ### For everyone
 
@@ -22,6 +22,9 @@ No items for this audience in this edition.
 ### For app and server owners
 
 - **[Apache Syncope](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-apache-syncope-connid-cmd-149407) — Act now / Update:** Upgrade Apache Syncope to 4.1.5 or 4.2.0. On every version, including after the upgrade, check that the CMD connector bundle JAR is not in the configured bundles directory, remove it if it is, and restart all Core instances. Review who has connector create or update rights, and replace any shared or default administrator credentials.
+- **[Laravel Livewire](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-livewire-paginated-rce-ghsa-cj62) — Act now / Update:** Upgrade livewire/livewire to 4.4.14 or later and redeploy. Check composer.lock in every Laravel app, including ones that pull Livewire in indirectly. If an app may have been targeted before the upgrade, rotate APP\_KEY and any credentials stored in its configuration (database, mail, third-party services).
+- **[mailcow: dockerized (SOGo)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-mailcow-sogo-unauth-file-read-2026-12b) — Act now / Update:** Update mailcow to 2026-12b now. If you set DOVECOT\_MASTER\_PASS in mailcow.conf, change it after the update. If you cannot update yet, use one of the workarounds in the release notes (turning off SOGo with SKIP\_SOGO=y, which disables webmail, CalDAV/CardDAV and ActiveSync, or the provided nginx rules) and restart. Other suites that bundle SOGo should watch for a SOGo release with this fix.
+- **[rsync](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-rsync-daemon-auth-users-155834-155835) — Monitor / Update:** If you run an rsync daemon with \`auth users\` rules that use @group entries, update to rsync 3.5.3 (or your distribution's patched package when it ships). Until then, avoid accounts that share a UID and review deny and read-only rules for case-insensitive account lookups.
 
 <!-- END GENERATED EDITION -->
 

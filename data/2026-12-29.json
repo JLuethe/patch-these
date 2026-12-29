@@ -4,13 +4,22 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-29T08:34:09Z",
+  "updated_at": "2026-12-29T10:27:34Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
       "summary": "12 AM PT social scan: started the December 29 edition with a verified Act now item for Apache Syncope CVE-2026-149407, which the Apache Software Foundation says was exploited through its public demo instance (fixed in 4.1.5 and 4.2.0).",
       "item_ids": [
         "apache-syncope-connid-cmd-149407"
+      ]
+    },
+    {
+      "at": "2026-12-29T10:27:34Z",
+      "summary": "2 AM PT social scan: added verified Act now items for Laravel Livewire GHSA-cj62-77f8-5j8p (unauthenticated code execution, fixed in 4.4.14) and the mailcow 2026-12b SOGo unauthenticated file read the maintainers say is being exploited, plus a Monitor item for rsync 3.5.3 (CVE-2026-155834, CVE-2026-155835).",
+      "item_ids": [
+        "livewire-paginated-rce-ghsa-cj62",
+        "mailcow-sogo-unauth-file-read-2026-12b",
+        "rsync-daemon-auth-users-155834-155835"
       ]
     }
   ],
@@ -154,6 +163,253 @@
           "kind": "social_report",
           "url": "https://bsky.app/profile/strongthium.com/post/3n5s3qxuw542f",
           "label": "strongthium.com on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "livewire-paginated-rce-ghsa-cj62",
+      "product": "Laravel Livewire",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p",
+        "original_published_at": "2026-12-29T03:31:59Z",
+        "first_seen_at": "2026-12-29T10:18:36Z",
+        "detected_via": "bluesky:execution:remote-code-execution"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Livewire rates this critical: an attacker who can reach any component using pagination, with no login and no special configuration, can run PHP code on the server. A fix is out and the maintainers say there is no workaround other than upgrading.",
+      "cves": [],
+      "affected": "livewire/livewire 4.3.2 through 4.4.13 (Composer). Livewire 3.x and 4.0.0 through 4.3.1 are not affected.",
+      "fixes": [
+        {
+          "component": "livewire/livewire",
+          "version": "4.4.14",
+          "platform": null,
+          "branch": "4.x",
+          "cves": [],
+          "source_ids": [
+            "ghsa-cj62-77f8-5j8p"
+          ]
+        }
+      ],
+      "summary": "A critical flaw in the Laravel Livewire package (GHSA-cj62-77f8-5j8p, published December 29, 2026 UTC, no CVE yet) lets an unauthenticated attacker get the server to trust crafted type data during a component update. According to the advisory, this can expose the application's APP_KEY and configuration, read database records and execute arbitrary PHP code. Any application where an attacker can reach a Livewire component that uses the WithPagination trait is affected, including components behind open registration, and production mode does not protect it.",
+      "action": "Upgrade livewire/livewire to 4.4.14 or later and redeploy. Check composer.lock in every Laravel app, including ones that pull Livewire in indirectly. If an app may have been targeted before the upgrade, rotate APP_KEY and any credentials stored in its configuration (database, mail, third-party services).",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-cj62-77f8-5j8p",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p",
+          "label": "Livewire security advisory GHSA-cj62-77f8-5j8p (Dec 29, 2026 UTC)",
+          "checked_at": "2026-12-29T10:27:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bsky-mrpunyapal-livewire",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/mrpunyapal.dev/post/3n5sb3bsocc2l",
+          "label": "mrpunyapal.dev on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mailcow-sogo-unauth-file-read-2026-12b",
+      "product": "mailcow: dockerized (SOGo)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b",
+        "original_published_at": "2026-12-28T15:11:59Z",
+        "first_seen_at": "2026-12-29T10:22:22Z",
+        "detected_via": "x:early_disclosure"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "The mailcow maintainers call this a critical update: anyone can read files from the SOGo container without logging in and use them to reach every mailbox, SOGo is on by default, and they have reports that the bug is already being exploited.",
+      "cves": [],
+      "affected": "mailcow: dockerized installations before 2026-12b with SOGo enabled (the default). The maintainers say no upstream SOGo release contains the fix yet.",
+      "fixes": [
+        {
+          "component": "mailcow: dockerized",
+          "version": "2026-12b",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "mailcow-2026-12b"
+          ]
+        }
+      ],
+      "summary": "mailcow's 2026-12b release (December 28, 2026) fixes a SOGo bug that lets anyone read files from the SOGo container without a login and, with them, get access to every mailbox. The maintainers say the fix has been in the SOGo sources for more than three weeks without a SOGo release, so they applied it themselves, and that they have reports the bug is already being exploited. No CVE is named. It is not clear from the release notes whether this is the same SOGo flaw as the session cookie SQL injection in the December 28 edition.",
+      "action": "Update mailcow to 2026-12b now. If you set DOVECOT_MASTER_PASS in mailcow.conf, change it after the update. If you cannot update yet, use one of the workarounds in the release notes (turning off SOGo with SKIP_SOGO=y, which disables webmail, CalDAV/CardDAV and ActiveSync, or the provided nginx rules) and restart. Other suites that bundle SOGo should watch for a SOGo release with this fix.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "mailcow-2026-12b"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "mailcow-2026-12b",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b",
+          "label": "mailcow: dockerized release 2026-12b notes (Dec 28, 2026)",
+          "checked_at": "2026-12-29T10:27:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-threatometer-mailcow",
+          "kind": "social_report",
+          "url": "https://x.com/Threatometer/status/2137843574180114469",
+          "label": "Threatometer on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rsync-daemon-auth-users-155834-155835",
+      "product": "rsync",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/RsyncProject/rsync/releases/tag/v3.5.3",
+        "original_published_at": "2026-12-28T19:09:49Z",
+        "first_seen_at": "2026-12-29T10:18:36Z",
+        "detected_via": "mastodon.social:search:catchup:cve"
+      },
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Both flaws are rated medium by rsync and only matter for rsync daemons that use auth users rules with @group entries; no exploitation is reported.",
+      "cves": [
+        "CVE-2026-155834",
+        "CVE-2026-155835"
+      ],
+      "affected": "rsync daemon before 3.5.3 using `auth users` rules with @group entries.",
+      "fixes": [
+        {
+          "component": "rsync",
+          "version": "3.5.3",
+          "platform": null,
+          "branch": "3.5",
+          "cves": [
+            "CVE-2026-155834",
+            "CVE-2026-155835"
+          ],
+          "source_ids": [
+            "rsync-3-5-3-news"
+          ]
+        }
+      ],
+      "summary": "rsync 3.5.3 fixes two medium-severity daemon authentication flaws. With CVE-2026-155834, a daemon user could skip their own deny or read-only rule by changing the letter case of their username when the system's account lookup ignores case. With CVE-2026-155835, @group rules could check the groups of the wrong account when accounts share a UID. The release also fixes several data-loss bugs, including an --inplace update that could overwrite the only copy of a file after its --backup copy failed.",
+      "action": "If you run an rsync daemon with `auth users` rules that use @group entries, update to rsync 3.5.3 (or your distribution's patched package when it ships). Until then, avoid accounts that share a UID and review deny and read-only rules for case-insensitive account lookups.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-155834",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec29-0230"
+          ]
+        },
+        {
+          "cve": "CVE-2026-155835",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec29-0230"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "rsync-3-5-3-news",
+          "kind": "vendor_advisory",
+          "url": "https://download.samba.org/pub/rsync/NEWS",
+          "label": "rsync NEWS for 3.5.3",
+          "checked_at": "2026-12-29T10:27:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "rsync-v3-5-3-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/RsyncProject/rsync/releases/tag/v3.5.3",
+          "label": "rsync v3.5.3 release on GitHub (Dec 28, 2026 UTC)",
+          "checked_at": "2026-12-29T10:27:34Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-dec29-0230",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 29, 2026 UTC)",
+          "checked_at": "2026-12-29T10:27:34Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "mastodon-incastropc-rsync",
+          "kind": "social_report",
+          "url": "https://mastodon.social/@incastropc/117868836461580421",
+          "label": "incastropc on Mastodon",
           "checked_at": null,
           "supports": [
             "summary"
