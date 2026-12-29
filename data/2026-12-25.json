@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-26T06:27:25Z",
+  "updated_at": "2026-12-29T22:27:43Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -126,6 +126,13 @@
         "css-select-sibling-dos-160132",
         "llm-d-router-pd-sidecar-oom-160128",
         "apple-macos-metricmeasurement-lpe-113917-poc"
+      ]
+    },
+    {
+      "at": "2026-12-29T22:27:43Z",
+      "summary": "Updated ByteDance UI-TARS-desktop CVE-2026-81735: BleepingComputer now reports exploitation, and the researchers say the fix was never published to npm (latest 1.2.4 is still vulnerable) and the project is archived. The action no longer points to an update.",
+      "item_ids": [
+        "bytedance-ui-tars-desktop-mcp-rce-81735"
       ]
     }
   ],
@@ -5207,20 +5214,31 @@
       },
       "priority": "act_now",
       "action_type": "investigate",
-      "fix_status": "unknown",
-      "priority_reason": "ExploitPulse reports that VulnCheck KEV added ByteDance UI-TARS-desktop CVE-2026-81735 (CVSS 10.0 unauthenticated MCP server binding to all interfaces exposing arbitrary command execution) as exploited in the wild on December 26, 2026; not yet in CISA KEV.",
+      "fix_status": "unavailable",
+      "priority_reason": "Exploitation is reported by BleepingComputer citing VulnCheck, the flaw needs no login, and the npm package still ships the vulnerable code.",
       "cves": [
         "CVE-2026-81735"
       ],
       "affected": "ByteDance UI-TARS-desktop (@agent-infra/mcp-http-server) prior to commit c2ad42e3eb9b27830db41a3e6f51ca7179d9b168 (PR #1918).",
       "fixes": [],
-      "summary": "ExploitPulse reported on December 26, 2026 that VulnCheck KEV listed CVE-2026-81735 (CVSS 4.0 10.0 / 3.1 10.0) in ByteDance UI-TARS-desktop as exploited in the wild. In affected builds, @agent-infra/mcp-http-server defaulted its listen address to '::' with optional authentication middleware, exposing Streamable HTTP and SSE MCP transports on every network interface and allowing unauthenticated remote command execution. CISA KEV does not list this CVE yet, and the VulnCheck KEV entry has not yet been independently checked via VulnCheck directly.",
-      "action": "Update ByteDance UI-TARS-desktop to a build containing commit c2ad42e3eb9b27830db41a3e6f51ca7179d9b168 (PR #1918) immediately, and ensure MCP HTTP/SSE servers are bound only to localhost and protected by authentication.",
+      "summary": "CVE-2026-81735 (CVSS 10.0) affects ByteDance UI-TARS-desktop: its @agent-infra MCP servers, when started in HTTP mode, listen on every network interface without authentication, so anyone who can reach them can run shell commands as the user running the server. BleepingComputer reported on December 29, 2026 that the flaw is being exploited and that VulnCheck added it to its KEV catalog on December 26 after seeing exploitation attempts on its canary network. Pluto Security, which reported the flaw in June, told BleepingComputer that ByteDance fixed the source code on GitHub on July 1 but never published the fix to npm, so the latest npm release (1.2.4) is still vulnerable, and that the project was archived on November 9. CISA KEV does not list this CVE.",
+      "action": "Check whether you run UI-TARS-desktop or its @agent-infra MCP servers in HTTP mode. Do not expose them to any network: stop them or bind them to localhost behind authentication, and do not rely on the npm package for a fix, because its latest release still ships the vulnerable code.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "reported",
+        "source_ids": [
+          "bleepingcomputer-ui-tars-81735"
+        ]
       },
-      "kev": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-81735",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-dec29-1748"
+          ]
+        }
+      ],
       "cvss": [
         {
           "cve": "CVE-2026-81735",
@@ -5241,7 +5259,16 @@
           ]
         }
       ],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-81735",
+          "probability": 0.00547,
+          "score_date": "2026-12-29",
+          "source_ids": [
+            "first-epss-81735"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "exploitpulse-81735",
@@ -5286,9 +5313,42 @@
           "supports": [
             "summary"
           ]
+        },
+        {
+          "id": "bleepingcomputer-ui-tars-81735",
+          "kind": "researcher_report",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+          "label": "BleepingComputer: Hackers exploit critical RCE flaw in ByteDance AI agent (Dec 29, 2026)",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "summary",
+            "priority_reason",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev-dec29-1748",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (release of Dec 29, 2026 17:48 UTC)",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-81735",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-81735",
+          "label": "FIRST EPSS for CVE-2026-81735 (Dec 29, 2026)",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "epss"
+          ]
         }
       ],
-      "gaps": "Exploitation in the wild is reported via ExploitPulse citing VulnCheck KEV and has not yet been independently verified directly against VulnCheck or CISA KEV."
+      "gaps": "Exploitation is reported by BleepingComputer and VulnCheck (via ExploitPulse) and has not been checked directly with VulnCheck; CISA KEV does not list it. There is no fixed npm release, and the project is archived."
     },
     {
       "id": "vllm-responses-mcp-cred-leak-ghsa-q476",

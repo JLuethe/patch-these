@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-29T20:30:00Z",
+  "updated_at": "2026-12-29T22:27:43Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -65,10 +65,60 @@
         "glpi-core-file-exposure-kev-15175",
         "linux-confusedtcp-icmp-157840"
       ]
+    },
+    {
+      "at": "2026-12-29T22:27:43Z",
+      "summary": "2 PM PT run: added an early signal (not yet verified) about a reported actively used flaw in the Roblox Windows client, and an Act soon item for the glibc local root flaw CVE-2026-136270 after researchers published a detailed write-up.",
+      "item_ids": [
+        "roblox-windows-client-rce-2026-12",
+        "glibc-output-charset-lpe-136270"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "roblox-windows-client-rce-2026-12",
+      "product": "Roblox (Windows client)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-29T22:21:18.710Z",
+        "detected_via": "x:execution"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Posts say attackers lured players, many of them children, into booby-trapped games through Discord and Roblox chat. Roblox has not published a statement we could find.",
+      "cves": [],
+      "affected": "Roblox client on Windows, according to the posts. Mac is not mentioned as affected.",
+      "fixes": [],
+      "summary": "Posts on X on December 29 say a flaw in the Roblox Windows client, involving the PromptAccountLinkAsync feature, let malicious games run code on a player's computer. According to the posts, attackers reached players through Discord and Roblox chat and invited them into compromised games presented as playtests. Some posts say Roblox fixed the client around 09:50 UTC on December 29, and that players must fully close and restart Roblox to get the fix.",
+      "action": "Check that Roblox on Windows has been fully closed and restarted so it runs the latest client. Tell young players not to join playtest or test games sent by strangers on Discord or in Roblox chat, and watch for a statement from Roblox.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "x-robloxdevlog-rce",
+          "kind": "social_report",
+          "url": "https://x.com/RobloxDevLog/status/2138018497393299520",
+          "label": "X (@RobloxDevLog): reports of an actively used Roblox Windows client RCE (Dec 29, 2026)",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ],
+      "gaps": "No statement from Roblox found yet, so the flaw, the attacks and the fix time are unconfirmed. The original report could not be traced; @RobloxDevLog is not confirmed as an official Roblox account."
+    },
     {
       "id": "apache-syncope-connid-cmd-149407",
       "product": "Apache Syncope",
@@ -1968,6 +2018,164 @@
           "checked_at": null,
           "supports": [
             "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glibc-output-charset-lpe-136270",
+      "product": "GNU C Library (glibc)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-29T22:16:11Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Any local user can become root on most current Linux distributions that have translations installed, which includes desktop installs and many servers. The researchers published a detailed write-up on December 29, and Ubuntu still lists 20.04 and older as unfixed.",
+      "cves": [
+        "CVE-2026-136270"
+      ],
+      "affected": "glibc 2.2 through 2.44, per the CVE description. Wakefield says the attack needs changes from glibc 2.32 and 2.33 (backported to RHEL 8 and Debian 11) plus at least one installed translation, and reports root on Debian 11 to 13, Ubuntu 20.04 to 26.04 desktop, RHEL 8 and 9 families, Fedora 45, Arch, openSUSE Leap 15.6 with glibc-lang and Amazon Linux 2023. Wakefield lists Alpine and other musl systems, Ubuntu server and cloud images without language packs, and most container images as not affected; the official postgres and postgis Docker images are an exception.",
+      "fixes": [
+        {
+          "component": "glibc",
+          "version": "2.44-1ubuntu2.2",
+          "platform": "Ubuntu 26.10",
+          "branch": null,
+          "cves": [
+            "CVE-2026-136270"
+          ],
+          "source_ids": [
+            "ubuntu-cve-2026-136270"
+          ]
+        },
+        {
+          "component": "glibc",
+          "version": "2.43-2ubuntu2.8",
+          "platform": "Ubuntu 26.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-136270"
+          ],
+          "source_ids": [
+            "ubuntu-cve-2026-136270"
+          ]
+        },
+        {
+          "component": "glibc",
+          "version": "2.39-0ubuntu8.13",
+          "platform": "Ubuntu 24.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-136270"
+          ],
+          "source_ids": [
+            "ubuntu-cve-2026-136270"
+          ]
+        },
+        {
+          "component": "glibc",
+          "version": "2.35-0ubuntu3.19",
+          "platform": "Ubuntu 22.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-136270"
+          ],
+          "source_ids": [
+            "ubuntu-cve-2026-136270"
+          ]
+        }
+      ],
+      "summary": "glibc does not clean the OUTPUT_CHARSET environment variable before setuid programs such as su, sudo, chfn, passwd and umount use it to print translated error messages. Researchers at Wakefield found that this leads to a format string flaw in glibc itself that lets an ordinary local user get root before any password prompt (CVE-2026-136270, rated high by Ubuntu, CVSS 3.0 7.8). The glibc fix and the CVE were published on December 8, 2026; Wakefield published its write-up on December 29 and says most systems are still unpatched. CISA's Known Exploited Vulnerabilities catalog does not list it.",
+      "action": "Install your distribution's glibc security update on every Linux machine with more than one user or any untrusted local code. On Ubuntu that means 2.35-0ubuntu3.19 or later on 22.04, 2.39-0ubuntu8.13 or later on 24.04, 2.43-2ubuntu2.8 or later on 26.04 and 2.44-1ubuntu2.2 or later on 26.10; on other distributions, use the vendor's glibc update for CVE-2026-136270. Ubuntu lists 20.04 and older as still vulnerable, so on those systems limit who can run local commands until a fix ships. Rebuild container images that include translations, such as the official postgres images, on a patched base.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-136270",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-dec29-1748"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-136270",
+          "probability": 0.00229,
+          "score_date": "2026-12-29",
+          "source_ids": [
+            "first-epss-136270"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "wakefield-glibc-lpe",
+          "kind": "researcher_report",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "label": "Wakefield: A 26-year-old glibc bug gives you root without a password (Dec 29, 2026)",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ubuntu-cve-2026-136270",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/CVE-2026-136270",
+          "label": "Ubuntu: CVE-2026-136270 (published Dec 8, updated Dec 16, 2026)",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-136270",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-136270",
+          "label": "CVE-2026-136270 record",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev-dec29-1748",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (release of Dec 29, 2026 17:48 UTC)",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-136270",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-136270",
+          "label": "FIRST EPSS for CVE-2026-136270 (Dec 29, 2026)",
+          "checked_at": "2026-12-29T22:27:43Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
