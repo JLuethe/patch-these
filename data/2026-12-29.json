@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-29T22:27:43Z",
+  "updated_at": "2026-12-29T23:40:06Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -72,6 +72,13 @@
       "item_ids": [
         "roblox-windows-client-rce-2026-12",
         "glibc-output-charset-lpe-136270"
+      ]
+    },
+    {
+      "at": "2026-12-29T23:40:06Z",
+      "summary": "3:40 PM PT feed check: added an Act soon item for two node-forge flaws (CVE-2026-161304 and CVE-2026-161290) fixed in node-forge 1.4.5.",
+      "item_ids": [
+        "node-forge"
       ]
     }
   ],
@@ -1183,6 +1190,159 @@
           "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-161194",
           "label": "FIRST EPSS scores (2026-12-29)",
           "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "node-forge",
+      "product": "node-forge (npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+        "original_published_at": "2026-12-29T23:30:19Z",
+        "first_seen_at": "2026-12-29T23:37:16Z",
+        "detected_via": "feed:github-advisories"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two high-severity flaws in a widely used JavaScript crypto and TLS library can stall a service with one crafted certificate or let a name-constrained CA vouch for a host it should not, and node-forge 1.4.5 fixes both.",
+      "cves": [
+        "CVE-2026-161304",
+        "CVE-2026-161290"
+      ],
+      "affected": "node-forge: CVE-2026-161304 affects versions up to and including 1.4.4; CVE-2026-161290 affects 1.4.3 and 1.4.4.",
+      "fixes": [
+        {
+          "component": "node-forge (npm)",
+          "version": "1.4.5",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-161304",
+            "CVE-2026-161290"
+          ],
+          "source_ids": [
+            "ghsa-fmgx-xj44-xhxr",
+            "ghsa-g43v-85q5-vxpx"
+          ]
+        }
+      ],
+      "summary": "GitHub published two node-forge advisories on December 29, 2026. CVE-2026-161304 (GHSA-fmgx-xj44-xhxr, CVSS 3.1 7.5) lets RSA public-key operations run on keys of any size, so one crafted certificate passed to certificate-chain checks, a forge TLS handshake or CSR verification can block the Node.js event loop for seconds to minutes. CVE-2026-161290 (GHSA-g43v-85q5-vxpx, CVSS 3.1 7.4) lets a host name with a trailing dot slip past name constraints, so a constrained CA could issue a certificate node-forge accepts for a host it is not allowed to certify. No exploitation has been reported.",
+      "action": "Update node-forge to 1.4.5 or later, including copies pulled in as a dependency, then rebuild and redeploy services that verify certificates or run TLS with it.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-161304",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        },
+        {
+          "cve": "CVE-2026-161290",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-161304",
+          "score": 7.5,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-fmgx-xj44-xhxr"
+          ]
+        },
+        {
+          "cve": "CVE-2026-161290",
+          "score": 7.4,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-g43v-85q5-vxpx"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-161304",
+          "probability": 0.00477,
+          "score_date": "2026-12-29",
+          "source_ids": [
+            "first-epss-node-forge"
+          ]
+        },
+        {
+          "cve": "CVE-2026-161290",
+          "probability": 0.00378,
+          "score_date": "2026-12-29",
+          "source_ids": [
+            "first-epss-node-forge"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-fmgx-xj44-xhxr",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+          "label": "GitHub advisory GHSA-fmgx-xj44-xhxr: Forge RSA public-key operations accept keys of any size (Dec 29, 2026)",
+          "checked_at": "2026-12-29T23:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-g43v-85q5-vxpx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-g43v-85q5-vxpx",
+          "label": "GitHub advisory GHSA-g43v-85q5-vxpx: Forge name constraints bypass via a trailing dot (Dec 29, 2026)",
+          "checked_at": "2026-12-29T23:40:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (version 2026.12.29)",
+          "checked_at": "2026-12-29T23:40:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-node-forge",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-161304,CVE-2026-161290",
+          "label": "FIRST EPSS scores (2026-12-29)",
+          "checked_at": "2026-12-29T23:40:00Z",
           "supports": [
             "epss"
           ]
