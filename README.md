@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-29.md) · [Structured data](data/2026-12-29.json)
 
-Coverage: 29 December 2026. Updated: 29 Dec 2026 · 2:27 AM PST.
+Coverage: 29 December 2026. Updated: 29 Dec 2026 · 4:26 AM PST.
 
 ### For everyone
 
@@ -25,6 +25,7 @@ No items for this audience in this edition.
 - **[Laravel Livewire](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-livewire-paginated-rce-ghsa-cj62) — Act now / Update:** Upgrade livewire/livewire to 4.4.14 or later and redeploy. Check composer.lock in every Laravel app, including ones that pull Livewire in indirectly. If an app may have been targeted before the upgrade, rotate APP\_KEY and any credentials stored in its configuration (database, mail, third-party services).
 - **[mailcow: dockerized (SOGo)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-mailcow-sogo-unauth-file-read-2026-12b) — Act now / Update:** Update mailcow to 2026-12b now. If you set DOVECOT\_MASTER\_PASS in mailcow.conf, change it after the update. If you cannot update yet, use one of the workarounds in the release notes (turning off SOGo with SKIP\_SOGO=y, which disables webmail, CalDAV/CardDAV and ActiveSync, or the provided nginx rules) and restart. Other suites that bundle SOGo should watch for a SOGo release with this fix.
 - **[rsync](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-rsync-daemon-auth-users-155834-155835) — Monitor / Update:** If you run an rsync daemon with \`auth users\` rules that use @group entries, update to rsync 3.5.3 (or your distribution's patched package when it ships). Until then, avoid accounts that share a UID and review deny and read-only rules for case-insensitive account lookups.
+- **[PKP Open Journal Systems, Open Monograph Press, Open Preprint Systems](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-pkp-ojs-omp-ops-reviewer-privesc-139821) — Monitor / Update:** Update OJS, OMP or OPS to 3.3.0-24, 3.4.0-12 or 3.5.0-6, depending on your branch. Review the site administrator accounts for any that were created recently or that you do not recognize.
 
 <!-- END GENERATED EDITION -->
 

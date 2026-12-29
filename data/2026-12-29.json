@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-29T10:27:34Z",
+  "updated_at": "2026-12-29T12:26:24Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -20,6 +20,13 @@
         "livewire-paginated-rce-ghsa-cj62",
         "mailcow-sogo-unauth-file-read-2026-12b",
         "rsync-daemon-auth-users-155834-155835"
+      ]
+    },
+    {
+      "at": "2026-12-29T12:26:24Z",
+      "summary": "4 AM PT social scan: added a Monitor item for CVE-2026-139821, an editor-to-site-administrator privilege escalation in PKP OJS, OMP and OPS (fixed in 3.3.0-24, 3.4.0-12 and 3.5.0-6).",
+      "item_ids": [
+        "pkp-ojs-omp-ops-reviewer-privesc-139821"
       ]
     }
   ],
@@ -410,6 +417,130 @@
           "kind": "social_report",
           "url": "https://mastodon.social/@incastropc/117868836461580421",
           "label": "incastropc on Mastodon",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkp-ojs-omp-ops-reviewer-privesc-139821",
+      "product": "PKP Open Journal Systems, Open Monograph Press, Open Preprint Systems",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://cert.pl/en/posts/2026/12/CVE-2026-139821/",
+        "original_published_at": "2026-12-29T11:19:52Z",
+        "first_seen_at": "2026-12-29T12:23:44Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "monitor",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "An attacker needs editor rights on the journal site first. With them, they can create a site administrator account. Fixes are available, and no primary source reports exploitation.",
+      "cves": [
+        "CVE-2026-139821"
+      ],
+      "affected": "OJS, OMP and OPS 3.3.0 before 3.3.0-24, 3.4.0 before 3.4.0-12, and 3.5.0 before 3.5.0-6.",
+      "fixes": [
+        {
+          "component": "PKP OJS/OMP/OPS",
+          "version": "3.3.0-24",
+          "platform": null,
+          "branch": "3.3",
+          "cves": [
+            "CVE-2026-139821"
+          ],
+          "source_ids": [
+            "certpl-139821"
+          ]
+        },
+        {
+          "component": "PKP OJS/OMP/OPS",
+          "version": "3.4.0-12",
+          "platform": null,
+          "branch": "3.4",
+          "cves": [
+            "CVE-2026-139821"
+          ],
+          "source_ids": [
+            "certpl-139821"
+          ]
+        },
+        {
+          "component": "PKP OJS/OMP/OPS",
+          "version": "3.5.0-6",
+          "platform": null,
+          "branch": "3.5",
+          "cves": [
+            "CVE-2026-139821"
+          ],
+          "source_ids": [
+            "certpl-139821"
+          ]
+        }
+      ],
+      "summary": "CERT Polska coordinated disclosure of CVE-2026-139821 in the Public Knowledge Project's journal and publishing software. The \"Create New Reviewer\" function accepts a user group ID without checking that it is a reviewer group. A logged-in editor can therefore create a new account with site administrator rights.",
+      "action": "Update OJS, OMP or OPS to 3.3.0-24, 3.4.0-12 or 3.5.0-6, depending on your branch. Review the site administrator accounts for any that were created recently or that you do not recognize.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-139821",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec29-0430"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "certpl-139821",
+          "kind": "government_alert",
+          "url": "https://cert.pl/en/posts/2026/12/CVE-2026-139821/",
+          "label": "CERT Polska: Vulnerability in Public Knowledge Project products (Dec 29, 2026)",
+          "checked_at": "2026-12-29T12:26:24Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-139821",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-139821",
+          "label": "CVE-2026-139821 record (published Dec 29, 2026)",
+          "checked_at": "2026-12-29T12:26:24Z",
+          "supports": [
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-dec29-0430",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 29, 2026 UTC)",
+          "checked_at": "2026-12-29T12:26:24Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-triagewire-139821",
+          "kind": "social_report",
+          "url": "https://x.com/TriageWire/status/2137873027203322258",
+          "label": "TriageWire on X",
           "checked_at": null,
           "supports": [
             "summary"
