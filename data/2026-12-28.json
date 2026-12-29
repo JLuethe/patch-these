@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-29T04:23:45Z",
+  "updated_at": "2026-12-29T06:22:38Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -94,6 +94,13 @@
       "summary": "8 PM PT social scan: added Citrix Endpoint Management as Act now. Citrix confirmed a Dec 24 breach of its CEM cloud service through CVE-2026-90436 and patched XenMobile Server.",
       "item_ids": [
         "citrix-endpoint-management"
+      ]
+    },
+    {
+      "at": "2026-12-29T06:22:38Z",
+      "summary": "10 PM PT scan: added Rapid7 Velociraptor CVE-2026-156984 (stored XSS in the debug log viewer, fixed in 0.77.6) as Act soon.",
+      "item_ids": [
+        "velociraptor-debug-log-xss"
       ]
     }
   ],
@@ -2828,6 +2835,118 @@
             "priority_reason",
             "exploitation",
             "gaps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "velociraptor-debug-log-xss",
+      "product": "Rapid7 Velociraptor (DFIR server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://docs.velociraptor.app/announcements/advisories/v0.77/cve-2026-156984/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-29T06:14:15Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Velocidex rates the flaw critical (CVSS 9.6) and a fixed release is out, but an attack needs an administrator to open the debug server's logs page, and no exploitation has been reported.",
+      "cves": [
+        "CVE-2026-156984"
+      ],
+      "affected": "Rapid7 Velociraptor before 0.77.6.",
+      "fixes": [
+        {
+          "component": "Rapid7 Velociraptor",
+          "version": "0.77.6",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-156984"
+          ],
+          "source_ids": [
+            "velociraptor-cve-2026-156984"
+          ]
+        }
+      ],
+      "summary": "Velociraptor's debug server under /debug/ shows the server's in-memory log, and an attacker who is not logged in can put unsanitized HTML into that log. When a root-org SERVER_ADMIN views the logs profile, the injected script runs in their browser (stored cross-site scripting, CVE-2026-156984, CVSS 3.1 score 9.6 from the Velociraptor advisory). The injected entry must still be within the last 1,000 log messages. Version 0.77.6 fixes it.",
+      "action": "Update Velociraptor servers to 0.77.6 or later. Until then, don't open the debug server's logs profile in the browser; download the everything.zip profile bundle and view it offline instead.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-156984",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev-catalog-dec29"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156984",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "Velocidex (Velociraptor advisory)",
+          "source_ids": [
+            "velociraptor-cve-2026-156984"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "velociraptor-cve-2026-156984",
+          "kind": "vendor_advisory",
+          "url": "https://docs.velociraptor.app/announcements/advisories/v0.77/cve-2026-156984/",
+          "label": "Velociraptor advisory: CVE-2026-156984 unauthenticated stored XSS in the /debug/ log viewer (published 2026-12-25)",
+          "checked_at": "2026-12-29T06:21:30Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "velociraptor-releases",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Velocidex/velociraptor/releases/tag/v0.77.6",
+          "label": "Velociraptor releases on GitHub (v0.77.6 is the newest, Dec 22, 2026)",
+          "checked_at": "2026-12-29T06:22:00Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-dec29",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 29, 2026 UTC)",
+          "checked_at": "2026-12-29T06:22:00Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-info-vagusnerve-156984",
+          "kind": "social_report",
+          "url": "https://x.com/info_VagusNerve/status/2137775953485123869",
+          "label": "info_VagusNerve on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]

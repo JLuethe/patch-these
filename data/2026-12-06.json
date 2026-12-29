@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-05",
   "coverage_end": "2026-12-06",
   "published_at": "2026-12-06T08:19:50Z",
-  "updated_at": "2026-12-07T18:30:24Z",
+  "updated_at": "2026-12-29T06:28:19Z",
   "corrections": [
     {
       "at": "2026-12-06T10:21:41Z",
@@ -92,6 +92,13 @@
       "summary": "CISA added the exploited Exchange Server SE flaw CVE-2026-145693 to KEV on December 7 (federal deadline December 10). Microsoft updated its mitigation tool and says Exchange 2016 and 2019 should be treated as permanently vulnerable; the advice now covers both.",
       "item_ids": [
         "exchange-se-145693"
+      ]
+    },
+    {
+      "at": "2026-12-29T06:28:19Z",
+      "summary": "Replaced a Kyunghyang Shinmun source link that now returns HTTP 410 with a Tech Bytes report of the same NHN Cloud notice.",
+      "item_ids": [
+        "nhn-cloud-nvidia-gpu-driver-2026-12"
       ]
     }
   ],
@@ -2049,7 +2056,7 @@
       "affected": "NHN Cloud's Gwangju National AI data center, per NHN Cloud's notice as reported. Which NVIDIA driver versions or which flaw the attackers used has not been disclosed.",
       "fix_status": "unknown",
       "fixes": [],
-      "summary": "Not yet verified. NHN Cloud posted a notice on December 7 (KST), reported by The Kyunghyang Shinmun and Chosun Biz, saying attackers first got in around 5:25 a.m. KST on November 29. They reportedly used a vulnerability in an NVIDIA GPU driver to get into a container, then reached a hypervisor, installed malware, and left traces of outside communication on some customer virtual servers. NHN Cloud says no personal data leak is confirmed so far. It isolated nodes, blocked the access path, revoked exposed credentials and reported the incident to KISA.",
+      "summary": "Not yet verified. NHN Cloud posted a notice on December 7 (KST), reported by Korean and international press, saying attackers first got in on November 29 (KST). They reportedly used a vulnerability in an NVIDIA GPU driver to get into a container, then reached a hypervisor, installed malware, and left traces of outside communication on some customer virtual servers. NHN Cloud says no personal data leak is confirmed so far. It isolated nodes, blocked the access path, revoked exposed credentials and reported the incident to KISA.",
       "action": "If you run GPU containers for other people or untrusted workloads, install NVIDIA's latest GPU driver and container toolkit security updates, and check NVIDIA's security bulletins for a matching fix. Check network logs for contact with the two addresses NHN Cloud published, 84.32.70.155 and 66.165.226.43.",
       "gaps": "NHN Cloud's own notice was not read directly; details come from Korean press reports that quote it. The NVIDIA flaw, any CVE and the affected driver versions are unknown, and NVIDIA has not commented.",
       "exploitation": {
@@ -2063,7 +2070,7 @@
       "epss": [],
       "discovery": {
         "type": "exploitation",
-        "original_url": "https://www.khan.co.kr/en/article/202612070906007",
+        "original_url": "https://techbytes.app/posts/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
         "original_published_at": "2026-12-07T00:06:00Z",
         "first_seen_at": "2026-12-07T04:20:03Z",
         "detected_via": "x:early_disclosure"
@@ -2072,9 +2079,9 @@
         {
           "id": "nhn-khan",
           "kind": "researcher_report",
-          "url": "https://www.khan.co.kr/en/article/202612070906007",
-          "label": "The Kyunghyang Shinmun: NHN Cloud's Gwangju data center hacked",
-          "checked_at": "2026-12-07T06:26:24Z",
+          "url": "https://techbytes.app/posts/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+          "label": "Tech Bytes: Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach",
+          "checked_at": "2026-12-29T06:28:19Z",
           "supports": [
             "summary",
             "affected",
