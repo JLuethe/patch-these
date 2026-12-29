@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-29T12:26:24Z",
+  "updated_at": "2026-12-29T14:28:05Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -26,6 +26,15 @@
       "at": "2026-12-29T12:26:24Z",
       "summary": "4 AM PT social scan: added a Monitor item for CVE-2026-139821, an editor-to-site-administrator privilege escalation in PKP OJS, OMP and OPS (fixed in 3.3.0-24, 3.4.0-12 and 3.5.0-6).",
       "item_ids": [
+        "pkp-ojs-omp-ops-reviewer-privesc-139821"
+      ]
+    },
+    {
+      "at": "2026-12-29T14:28:05Z",
+      "summary": "6 AM PT run: added Act soon items for the XWiki guest remote code execution flaws CVE-2026-161903 and CVE-2026-161908 and the REDCap authentication bypass CVE-2026-113588. Raised the PKP OJS/OMP/OPS item (CVE-2026-139821) from Monitor to Act soon because its fix and affected versions are established.",
+      "item_ids": [
+        "xwiki-guest-rce-161903-161908",
+        "redcap-auth-bypass-113588",
         "pkp-ojs-omp-ops-reviewer-privesc-139821"
       ]
     }
@@ -437,10 +446,10 @@
         "first_seen_at": "2026-12-29T12:23:44Z",
         "detected_via": "x:catchup"
       },
-      "priority": "monitor",
+      "priority": "act_soon",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "An attacker needs editor rights on the journal site first. With them, they can create a site administrator account. Fixes are available, and no primary source reports exploitation.",
+      "priority_reason": "An attacker needs editor rights first, but with them can create a site administrator account. A supported fix is out, and no primary source reports exploitation.",
       "cves": [
         "CVE-2026-139821"
       ],
@@ -541,6 +550,259 @@
           "kind": "social_report",
           "url": "https://x.com/TriageWire/status/2137873027203322258",
           "label": "TriageWire on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xwiki-guest-rce-161903-161908",
+      "product": "XWiki Platform",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-rjhx-rfp9-55j5",
+        "original_published_at": "2026-12-29T14:08:14Z",
+        "first_seen_at": "2026-12-29T14:21:10Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "XWiki rates both flaws critical and says guests (anyone who can view the wiki) can run code on the server. Fixes are out, and no exploitation has been reported yet.",
+      "cves": [
+        "CVE-2026-161903",
+        "CVE-2026-161908"
+      ],
+      "affected": "XWiki Platform from 3.3-milestone-2 (dashboard macro, CVE-2026-161903) and from 13.2-rc-1 (notifications UI, CVE-2026-161908), before 16.10.18, 17.10.9 and 18.4.0.",
+      "fixes": [
+        {
+          "component": "XWiki Platform",
+          "version": "16.10.18",
+          "platform": null,
+          "branch": "16.10",
+          "cves": [
+            "CVE-2026-161903",
+            "CVE-2026-161908"
+          ],
+          "source_ids": [
+            "ghsa-rjhx-rfp9-55j5",
+            "ghsa-wf4j-mqqr-3jm2"
+          ]
+        },
+        {
+          "component": "XWiki Platform",
+          "version": "17.10.9",
+          "platform": null,
+          "branch": "17.10",
+          "cves": [
+            "CVE-2026-161903",
+            "CVE-2026-161908"
+          ],
+          "source_ids": [
+            "ghsa-rjhx-rfp9-55j5",
+            "ghsa-wf4j-mqqr-3jm2"
+          ]
+        },
+        {
+          "component": "XWiki Platform",
+          "version": "18.4.0",
+          "platform": null,
+          "branch": "18.4",
+          "cves": [
+            "CVE-2026-161903",
+            "CVE-2026-161908"
+          ],
+          "source_ids": [
+            "ghsa-rjhx-rfp9-55j5",
+            "ghsa-wf4j-mqqr-3jm2"
+          ]
+        }
+      ],
+      "summary": "XWiki published two critical advisories on December 29, 2026 (UTC) for remote code execution by guests: one through a dashboard gadget title (CVE-2026-161903) and one through the user notifications sheet (CVE-2026-161908). On the same day, it also disclosed a high-severity CSRF flaw and other fixes that need 17.10.10 or 18.4.2.",
+      "action": "Upgrade XWiki to 16.10.18, 17.10.10 or 18.4.2 or later. That covers these two flaws and the other XWiki fixes disclosed the same day. If you cannot upgrade soon, restrict guest (unauthenticated) view access on internet-facing wikis.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-161903",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec29-0630"
+          ]
+        },
+        {
+          "cve": "CVE-2026-161908",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec29-0630"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-rjhx-rfp9-55j5",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-rjhx-rfp9-55j5",
+          "label": "XWiki advisory GHSA-rjhx-rfp9-55j5: guest RCE via XWikiUserNotificationsSheet (CVE-2026-161908)",
+          "checked_at": "2026-12-29T14:28:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-wf4j-mqqr-3jm2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-wf4j-mqqr-3jm2",
+          "label": "XWiki advisory GHSA-wf4j-mqqr-3jm2: guest RCE via dashboard gadget title (CVE-2026-161903)",
+          "checked_at": "2026-12-29T14:28:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-w93w-vrx9-fcvg",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-w93w-vrx9-fcvg",
+          "label": "XWiki advisory GHSA-w93w-vrx9-fcvg (fixes in 17.10.10 and 18.4.2)",
+          "checked_at": "2026-12-29T14:28:05Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-dec29-0630",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 29, 2026 UTC)",
+          "checked_at": "2026-12-29T14:28:05Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-triagewire-161908",
+          "kind": "social_report",
+          "url": "https://x.com/TriageWire/status/2137914795491746131",
+          "label": "TriageWire on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redcap-auth-bypass-113588",
+      "product": "REDCap",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://cert.pl/en/posts/2026/12/CVE-2026-113586/",
+        "original_published_at": "2026-12-29T12:34:39Z",
+        "first_seen_at": "2026-12-29T14:15:09Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "An unauthenticated attacker who can reach the survey (no-login) path gets administrator rights over research data. A fix is out, and no exploitation has been reported yet.",
+      "cves": [
+        "CVE-2026-113588"
+      ],
+      "affected": "REDCap before 17.5.1.",
+      "fixes": [
+        {
+          "component": "REDCap",
+          "version": "17.5.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-113588"
+          ],
+          "source_ids": [
+            "certpl-redcap-113586"
+          ]
+        }
+      ],
+      "summary": "CERT Polska coordinated disclosure of several REDCap flaws on December 29, 2026. The most serious, CVE-2026-113588, is an authentication bypass in REDCap's super-user check. Project contexts loaded through the no-login survey path are treated as super-user, so an unauthenticated attacker gets administrator-level rights, including project design, user rights, data export, record deletion and API access. CERT Polska says this also lets unauthenticated attackers use a related configuration-write flaw in the same set. All of them are fixed in 17.5.1.",
+      "action": "Upgrade REDCap to 17.5.1 or later. Check with Vanderbilt's REDCap community for the matching long-term-support release if you run that track. Review recent user-rights changes, data exports and Control Center configuration changes on internet-facing instances.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-113588",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec29-0630"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "certpl-redcap-113586",
+          "kind": "government_alert",
+          "url": "https://cert.pl/en/posts/2026/12/CVE-2026-113586/",
+          "label": "CERT Polska: Vulnerabilities in REDCap software (Dec 29, 2026)",
+          "checked_at": "2026-12-29T14:28:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-113588",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-113588",
+          "label": "CVE-2026-113588 record (published Dec 29, 2026)",
+          "checked_at": "2026-12-29T14:28:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-dec29-0630",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 29, 2026 UTC)",
+          "checked_at": "2026-12-29T14:28:05Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "social-redcap-113588",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/icsda.bsky.social/post/3n5st6rxe7z2j",
+          "label": "icsda.bsky.social on Bluesky",
           "checked_at": null,
           "supports": [
             "summary"
