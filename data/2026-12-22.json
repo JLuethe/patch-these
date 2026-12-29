@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-22",
   "coverage_end": "2026-12-22",
   "published_at": "2026-12-22T08:20:25Z",
-  "updated_at": "2026-12-23T06:22:45Z",
+  "updated_at": "2026-12-29T00:34:18Z",
   "corrections": [
     {
       "at": "2026-12-22T10:22:49Z",
@@ -181,6 +181,13 @@
         "pydantic-avro-code-injection-158291",
         "four-faith-fnr100-f2a16-157089-157088",
         "metaharness-darwin-sandbox-158286"
+      ]
+    },
+    {
+      "at": "2026-12-29T00:34:18Z",
+      "summary": "Dolibarr dol_eval_standard RCE (CVE-2026-155827): the 24.0.5 release this item cited does not exist (GitHub returns 404; newest release is 24.0.4). Changed to a mitigation until 24.0.5 ships and replaced the dead link with the fix commit.",
+      "item_ids": [
+        "dolibarr-dol-eval-rce-155827"
       ]
     }
   ],
@@ -8795,30 +8802,16 @@
       "kind": "vulnerability",
       "verification": "verified",
       "priority": "act_soon",
-      "action_type": "update",
-      "fix_status": "available",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
       "priority_reason": "CVSS 4.0 8.6 High authenticated RCE via dol_eval_standard() sandbox bypass in Dolibarr ERP/CRM 23.0.2 prior to 24.0.5.",
       "cves": [
         "CVE-2026-155827"
       ],
       "affected": "Dolibarr ERP/CRM versions 23.0.2 through 24.0.4.",
-      "fixes": [
-        {
-          "component": "Dolibarr ERP/CRM",
-          "version": "24.0.5",
-          "platform": "all",
-          "branch": "24.0",
-          "cves": [
-            "CVE-2026-155827"
-          ],
-          "source_ids": [
-            "dolibarr-24-0-5",
-            "mitre-cve-2026-155827"
-          ]
-        }
-      ],
+      "fixes": [],
       "summary": "Dolibarr ERP/CRM 23.0.2 prior to 24.0.5 contains an authenticated remote code execution vulnerability in dol_eval_standard() (CVE-2026-155827, CVSS 4.0 8.6), where function calls invoked via array access bypass the function-detection regex.",
-      "action": "Upgrade Dolibarr ERP/CRM to 24.0.5 or later.",
+      "action": "Limit Dolibarr ERP/CRM logins to trusted users and keep it off the public internet. Dolibarr has merged a fix that the CVE record says ships in 24.0.5, but 24.0.5 is not yet published as a release; update when it is.",
       "exploitation": {
         "status": "unknown",
         "source_ids": [
@@ -8855,17 +8848,18 @@
           ]
         },
         {
-          "id": "dolibarr-24-0-5",
+          "id": "dolibarr-fix-commit-8101563",
           "kind": "vendor_advisory",
-          "url": "https://github.com/Dolibarr/dolibarr/releases/tag/24.0.5",
-          "label": "Dolibarr/dolibarr release 24.0.5",
-          "checked_at": "2026-12-23T04:25:19Z",
+          "url": "https://github.com/Dolibarr/dolibarr/commit/810156367cc3f8fe40a9b68fb3fc6b6bcfb92334",
+          "label": "Dolibarr fix commit 8101563 for dol_eval_standard()",
+          "checked_at": "2026-12-29T00:34:18Z",
           "supports": [
-            "fixes",
-            "action"
+            "action",
+            "gaps"
           ]
         }
-      ]
+      ],
+      "gaps": "As of December 28, 2026 the Dolibarr 24.0.5 release that the CVE record names as the fix does not exist on GitHub; the newest release is 24.0.4. The fix is a merged commit only."
     },
     {
       "id": "navidrome-v0-66-security-release",

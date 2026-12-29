@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-28T22:31:21Z",
+  "updated_at": "2026-12-29T00:28:05Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -73,6 +73,13 @@
       "item_ids": [
         "halopsa-halo2shell-api-tickets",
         "hitachi-content-platform-mqe-rce"
+      ]
+    },
+    {
+      "at": "2026-12-29T00:28:05Z",
+      "summary": "4 PM PT social scan: PaperCut NG/MF fixes 26.0.8 and 25.0.15 released for the exploited zero-days announced Dec 24 (CVE-2026-160619, CVE-2026-160620 and five others); added as an Act now update item.",
+      "item_ids": [
+        "papercut-ng-mf-zero-day-2026-12"
       ]
     }
   ],
@@ -2467,6 +2474,137 @@
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 28, 2026)",
           "checked_at": "2026-12-28T22:31:03Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "papercut-ng-mf-zero-day-2026-12",
+      "product": "PaperCut NG and PaperCut MF",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "PaperCut confirms targeted attacks on internet-facing NG/MF servers that chain several of these flaws into remote code execution, and the fixed versions are now out.",
+      "cves": [
+        "CVE-2026-160619",
+        "CVE-2026-160620"
+      ],
+      "affected": "All PaperCut NG and MF versions on Windows, Linux and macOS before 26.0.8 (26.x) and 25.0.15 (25.x). PaperCut says 24.x and earlier get no fix. PaperCut Hive, Pocket, Mobility Print and Print Deploy are not affected.",
+      "fixes": [
+        {
+          "component": "PaperCut NG/MF",
+          "version": "26.0.8",
+          "platform": null,
+          "branch": "26.x",
+          "cves": [
+            "CVE-2026-160619",
+            "CVE-2026-160620"
+          ],
+          "source_ids": [
+            "papercut-bulletin-2026-12-29"
+          ]
+        },
+        {
+          "component": "PaperCut NG/MF",
+          "version": "25.0.15",
+          "platform": null,
+          "branch": "25.x",
+          "cves": [
+            "CVE-2026-160619",
+            "CVE-2026-160620"
+          ],
+          "source_ids": [
+            "papercut-bulletin-2026-12-29"
+          ]
+        }
+      ],
+      "summary": "PaperCut released NG/MF 26.0.8 and 25.0.15 at 23:00 UTC on December 28, 2026, the fix announced in its December 24 advance notice. PaperCut says attackers targeted a small number of internet-facing servers, chaining up to four vulnerabilities to run code on the Application Server. The bulletin lists seven CVEs. The two rated critical (CVSS 4.0 9.2) are CVE-2026-160619, unsafe Java deserialization in an MF device integration that can let an unauthenticated attacker run code, and CVE-2026-160620, which lets an attacker register a user whose name normalizes to an administrator's.",
+      "action": "Update PaperCut NG/MF to 26.0.8, or 25.0.15 if you stay on 25.x, now, even if you applied the December 10 update; 24.x and earlier must move to 26.0.8. Read PaperCut's upgrade checklist first, keep internet access blocked until you have updated, and check for the indicators of compromise in the bulletin, such as administrator or user accounts you don't recognize.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "papercut-bulletin-2026-12-29"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160619",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec28"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160620",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec28"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160619",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "PaperCut (CNA)",
+          "source_ids": [
+            "papercut-bulletin-2026-12-29"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160620",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "PaperCut (CNA)",
+          "source_ids": [
+            "papercut-bulletin-2026-12-29"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "PaperCut has not said which of the seven flaws attackers used, and this item lists only the two critical ones. Version 24.x and earlier will not get a fix.",
+      "sources": [
+        {
+          "id": "papercut-bulletin-2026-12-29",
+          "kind": "vendor_advisory",
+          "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+          "label": "PaperCut NG/MF security bulletin, 29 December 2026",
+          "checked_at": "2026-12-29T00:28:05Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "cvss",
+            "action",
+            "priority_reason",
+            "gaps"
+          ]
+        },
+        {
+          "id": "papercut-kb-advance-notice-2026-12-24",
+          "kind": "vendor_advisory",
+          "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+          "label": "PaperCut advance notice (Dec 24, 2026; updated Dec 28)",
+          "checked_at": "2026-12-29T00:28:05Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-dec28",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 28, 2026)",
+          "checked_at": "2026-12-29T00:28:05Z",
           "supports": [
             "kev"
           ]
