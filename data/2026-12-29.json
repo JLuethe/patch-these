@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-29T16:24:04Z",
+  "updated_at": "2026-12-29T18:01:59Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -44,6 +44,15 @@
       "item_ids": [
         "mitel-micollab-mivb-svi-misa-2026-0015",
         "pulumi-mcp-server-http-rce-82515"
+      ]
+    },
+    {
+      "at": "2026-12-29T18:01:59Z",
+      "summary": "10 AM PT feed alert: added Act soon items for Cube database-driver SQL injection CVE-2026-161194 (fixed in 1.7.12, 1.6.70 and 1.4.4) and ReactNative Run reactnative-esm CVE-2026-161965 (fixed in rnrun 0.4.0); updated the December 25 SQLite FTS5 item now that Ubuntu USN-9927-1 ships fixed packages for CVE-2026-154740 and the related CVE-2026-154739.",
+      "item_ids": [
+        "cube-db-drivers-sql-injection-161194",
+        "rnrun-reactnative-esm-161965",
+        "sqlite-fts5-heap-overflow-154740"
       ]
     }
   ],
@@ -981,6 +990,493 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cube-db-drivers-sql-injection-161194",
+      "product": "Cube (@cubejs-backend database drivers)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-hfjj-rfm5-6x53",
+        "original_published_at": "2026-12-29T17:39:27Z",
+        "first_seen_at": "2026-12-29T17:59:42Z",
+        "detected_via": "feed:github-advisories"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "An authenticated Cube user can inject SQL through several database drivers and may read other tenants' data past row-level security, and fixed releases are out on every affected branch.",
+      "cves": [
+        "CVE-2026-161194"
+      ],
+      "affected": "@cubejs-backend/prestodb-driver, trino-driver, athena-driver, pinot-driver, dremio-driver and jdbc-driver (affected data source configurations), with the shared fix in @cubejs-backend/shared: versions before 1.4.4, 1.5.0 up to (not including) 1.6.70, and 1.7.0 up to (not including) 1.7.12.",
+      "fixes": [
+        {
+          "component": "@cubejs-backend drivers and @cubejs-backend/shared (npm)",
+          "version": "1.7.12",
+          "platform": null,
+          "branch": "1.7.x",
+          "cves": [
+            "CVE-2026-161194"
+          ],
+          "source_ids": [
+            "ghsa-hfjj-rfm5-6x53"
+          ]
+        },
+        {
+          "component": "@cubejs-backend drivers and @cubejs-backend/shared (npm)",
+          "version": "1.6.70",
+          "platform": null,
+          "branch": "1.6.x",
+          "cves": [
+            "CVE-2026-161194"
+          ],
+          "source_ids": [
+            "ghsa-hfjj-rfm5-6x53"
+          ]
+        },
+        {
+          "component": "@cubejs-backend drivers and @cubejs-backend/shared (npm)",
+          "version": "1.4.4",
+          "platform": null,
+          "branch": "1.4.x",
+          "cves": [
+            "CVE-2026-161194"
+          ],
+          "source_ids": [
+            "ghsa-hfjj-rfm5-6x53"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-161194 (GHSA-hfjj-rfm5-6x53, CVSS 3.1 7.7, published December 29, 2026) is a SQL injection in Cube's Presto, Trino, Athena, Pinot, Dremio and JDBC drivers that a logged-in user can reach with a crafted request. Depending on the data source and configuration, it can bypass row-level security and expose data the user should not see, including other tenants' data; it affects both the legacy planner and Tesseract. No exploitation has been reported.",
+      "action": "Update the affected Cube drivers and their Cube backend dependencies to 1.7.12 or a later 1.7.x release, 1.6.70 or a later 1.6.x release, or 1.4.4 or a later 1.4.x release. Deployments already on the releases recommended for Cube on December 22 (1.4.5, 1.6.73 or 1.7.24 or later) are past these fixed versions.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-161194",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-161194",
+          "score": 7.7,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-hfjj-rfm5-6x53"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-161194",
+          "probability": 0.00714,
+          "score_date": "2026-12-29",
+          "source_ids": [
+            "first-epss-161194"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-hfjj-rfm5-6x53",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-hfjj-rfm5-6x53",
+          "label": "GitHub advisory GHSA-hfjj-rfm5-6x53: Cube SQL injection in database drivers (Dec 29, 2026)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (version 2026.12.28)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-161194",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-161194",
+          "label": "FIRST EPSS scores (2026-12-29)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rnrun-reactnative-esm-161965",
+      "product": "ReactNative Run reactnative-esm (rnrun, self-hosted)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf",
+        "original_published_at": "2026-12-29T17:48:00Z",
+        "first_seen_at": "2026-12-29T17:59:42Z",
+        "detected_via": "feed:github-advisories"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Self-hosted reactnative-esm servers before the fix run install scripts from any requested npm package on the server and listen on every network interface, and the fixed release is out.",
+      "cves": [
+        "CVE-2026-161965"
+      ],
+      "affected": "rnrun (npm) before 0.4.0, including self-hosted reactnative-esm deployments built from a commit before the fix.",
+      "fixes": [
+        {
+          "component": "rnrun (npm)",
+          "version": "0.4.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-161965"
+          ],
+          "source_ids": [
+            "ghsa-g8j9-wcpg-fwqf"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-161965 (GHSA-g8j9-wcpg-fwqf, CVSS 3.1 8.6, published December 29, 2026): reactnative-esm installed user-requested npm packages without disabling lifecycle scripts, so a malicious package could run code on the server, and the service bound to all interfaces, bypassing any reverse proxy in front of it. The fix disables install scripts, binds to 127.0.0.1 by default and runs the service as an unprivileged sandboxed user. No exploitation has been reported.",
+      "action": "Upgrade rnrun to 0.4.0 or later (0.4.36 is the newest npm release). Until you can, set ignore-scripts=true in the service user's .npmrc and firewall port 5200 from all external interfaces.",
+      "steps": [
+        "Upgrade to rnrun-v0.4.0 or later.",
+        "If you cannot upgrade yet, set ignore-scripts=true in the .npmrc of the service user.",
+        "Firewall port 5200 from all external interfaces."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-161965",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-161965",
+          "score": 8.6,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-g8j9-wcpg-fwqf"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-g8j9-wcpg-fwqf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf",
+          "label": "GitHub advisory GHSA-g8j9-wcpg-fwqf: ReactNative Run reactnative-esm untrusted lifecycle scripts and all-interface binding (Dec 29, 2026)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "npm-rnrun",
+          "kind": "vendor_advisory",
+          "url": "https://www.npmjs.com/package/rnrun",
+          "label": "npm registry: rnrun releases (latest 0.4.36)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (version 2026.12.28)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sqlite-fts5-heap-overflow-154740",
+      "product": "SQLite (FTS5)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitability",
+        "original_url": "https://x.com/ptdbugs/status/2136433825324368066",
+        "original_published_at": "2026-12-25T12:08:11Z",
+        "first_seen_at": "2026-12-25T12:23:00Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Two FTS5 heap buffer overflows in SQLite through 3.55.0 can corrupt memory for anyone able to run SQL or supply a crafted database, a PoC has been reported for one, and Ubuntu has now shipped fixed packages.",
+      "cves": [
+        "CVE-2026-154739",
+        "CVE-2026-154740"
+      ],
+      "affected": "SQLite through 3.55.0 built with the FTS5 full-text search extension (both CVEs), including the sqlite3 packages in all supported Ubuntu releases before the versions in USN-9927-1.",
+      "fixes": [
+        {
+          "component": "sqlite3 / libsqlite3-0 (Ubuntu package)",
+          "version": "3.53.4-2ubuntu0.2",
+          "platform": "Ubuntu 26.10",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154739",
+            "CVE-2026-154740"
+          ],
+          "source_ids": [
+            "usn-9927-1"
+          ]
+        },
+        {
+          "component": "sqlite3 / libsqlite3-0 (Ubuntu package)",
+          "version": "3.46.1-9ubuntu0.7",
+          "platform": "Ubuntu 26.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154739",
+            "CVE-2026-154740"
+          ],
+          "source_ids": [
+            "usn-9927-1"
+          ]
+        },
+        {
+          "component": "sqlite3 / libsqlite3-0 (Ubuntu package)",
+          "version": "3.45.1-1ubuntu2.15",
+          "platform": "Ubuntu 24.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154739",
+            "CVE-2026-154740"
+          ],
+          "source_ids": [
+            "usn-9927-1"
+          ]
+        },
+        {
+          "component": "sqlite3 / libsqlite3-0 (Ubuntu package)",
+          "version": "3.37.2-2ubuntu0.13",
+          "platform": "Ubuntu 22.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154739",
+            "CVE-2026-154740"
+          ],
+          "source_ids": [
+            "usn-9927-1"
+          ]
+        },
+        {
+          "component": "sqlite3 / libsqlite3-0 (Ubuntu package)",
+          "version": "3.31.1-4ubuntu0.7+esm4",
+          "platform": "Ubuntu 20.04 (ESM)",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154739",
+            "CVE-2026-154740"
+          ],
+          "source_ids": [
+            "usn-9927-1"
+          ]
+        },
+        {
+          "component": "sqlite3 / libsqlite3-0 (Ubuntu package)",
+          "version": "3.22.0-1ubuntu0.7+esm5",
+          "platform": "Ubuntu 18.04 (ESM)",
+          "branch": null,
+          "cves": [
+            "CVE-2026-154739",
+            "CVE-2026-154740"
+          ],
+          "source_ids": [
+            "usn-9927-1"
+          ]
+        }
+      ],
+      "summary": "Ubuntu published USN-9927-1 on December 29, 2026 with fixed sqlite3 packages for CVE-2026-154740, the FTS5 prefix-query heap buffer overflow covered on December 25 (a PoC was reported by Positive Technologies dbugs), and for CVE-2026-154739 (CVSS 4.0 8.5), a second FTS5 heap buffer overflow in NEAR queries when a large page size is configured. Either can crash an application or possibly run code for an attacker able to execute SQL or supply a crafted database. No official SQLite release after 3.55.0 has been confirmed in this edition; upstream fixed CVE-2026-154740 in commit 2e21a28e.",
+      "action": "On Ubuntu, install the sqlite3/libsqlite3-0 updates from USN-9927-1 with a standard system update and restart applications that use SQLite. Elsewhere, do not open untrusted SQLite databases or allow untrusted SQL against FTS5 tables in SQLite 3.55.0 or earlier, and watch for your distribution's or SQLite's next security release.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-154739",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154740",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-154739",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-154739-mitre"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154740",
+          "score": 8.5,
+          "version": "4.0",
+          "authority": "CNA",
+          "source_ids": [
+            "cve-2026-154740-mitre"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-154739",
+          "probability": 0.0037,
+          "score_date": "2026-12-29",
+          "source_ids": [
+            "first-epss-sqlite-1229"
+          ]
+        },
+        {
+          "cve": "CVE-2026-154740",
+          "probability": 0.00547,
+          "score_date": "2026-12-29",
+          "source_ids": [
+            "first-epss-sqlite-1229"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "usn-9927-1",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/notices/USN-9927-1",
+          "label": "Ubuntu USN-9927-1: SQLite vulnerabilities (Dec 29, 2026)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-154739-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154739",
+          "label": "MITRE CVE-2026-154739 record (SQLite FTS5 NEAR heap buffer overflow, CVSS 4.0 8.5)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-154740-mitre",
+          "kind": "cve_record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154740",
+          "label": "MITRE CVE-2026-154740 record (SQLite FTS5 heap buffer overflow, CVSS 4.0 8.5)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss"
+          ]
+        },
+        {
+          "id": "sqlite-commit-2e21a28e",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/sqlite/sqlite/commit/2e21a28e8d6f579abceae3e995797a866e83356e",
+          "label": "SQLite upstream fix commit 2e21a28e for FTS5 fts5MergePrefixLists()",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "x-ptdbugs-sqlite-154740",
+          "kind": "social_report",
+          "url": "https://x.com/ptdbugs/status/2136433825324368066",
+          "label": "X (@ptdbugs): PoC/exploit discovered for SQLite CVE-2026-154740 (PT-2026-183676, Dec 25, 2026)",
+          "checked_at": "2026-12-25T12:30:26Z",
+          "supports": [
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (version 2026.12.28)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-sqlite-1229",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-154739,CVE-2026-154740",
+          "label": "FIRST EPSS scores (2026-12-29)",
+          "checked_at": "2026-12-29T17:59:59Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
