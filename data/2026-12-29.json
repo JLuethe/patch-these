@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-29T14:28:05Z",
+  "updated_at": "2026-12-29T16:24:04Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -36,6 +36,14 @@
         "xwiki-guest-rce-161903-161908",
         "redcap-auth-bypass-113588",
         "pkp-ojs-omp-ops-reviewer-privesc-139821"
+      ]
+    },
+    {
+      "at": "2026-12-29T16:24:04Z",
+      "summary": "8 AM PT run: added an Act now update on the Mitel MiCollab attacks (Surefire Cyber reports exploitation began eight days before Mitel's November 16 advisory, so patched servers should still be checked for compromise) and an Act soon item for the Pulumi MCP Server unauthenticated code execution flaw CVE-2026-82515.",
+      "item_ids": [
+        "mitel-micollab-mivb-svi-misa-2026-0015",
+        "pulumi-mcp-server-http-rce-82515"
       ]
     }
   ],
@@ -803,6 +811,173 @@
           "kind": "social_report",
           "url": "https://bsky.app/profile/icsda.bsky.social/post/3n5st6rxe7z2j",
           "label": "icsda.bsky.social on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitel-micollab-mivb-svi-misa-2026-0015",
+      "product": "Mitel MiCollab (AWV conferencing component)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://www.surefirecyber.com/active-exploitation-of-mitel-micollab-vulnerabilities/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-29T16:19:14Z",
+        "detected_via": "x:advisory_allowance"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "available",
+      "priority_reason": "Incident responder Surefire Cyber reports that attackers were inside a MiCollab server on November 8, 2026, eight days before Mitel's November 16 advisory, so a server patched since then may already have been compromised.",
+      "cves": [
+        "CVE-2026-133323",
+        "CVE-2026-133324",
+        "CVE-2026-133275"
+      ],
+      "affected": "Internet-facing Mitel MiCollab servers, including ones behind a Mitel Border Gateway, that were reachable before they were patched. Surefire says its cases also involved other Mitel phone systems.",
+      "fixes": [
+        {
+          "component": "MiCollab",
+          "version": "10.3 HF1 (10.3.0.105)",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "mitel-misa-2026-0015"
+          ]
+        }
+      ],
+      "summary": "Update on the actively exploited Mitel MiCollab flaws: on December 29, 2026, incident response firm Surefire Cyber said it has investigated multiple intrusions since November 9 in which a Mitel system was the way in, across healthcare, public transportation, construction and higher education. In one case the attacker reached the MiCollab conferencing (AWV) component through an internet-facing gateway on November 8, eight days before Mitel's November 16 advisory MISA-2026-0012, set up a web shell within minutes, used stored domain administrator credentials to reach 87 systems, and stole data for extortion. Surefire links the Scarlett and Rhysida extortion groups to some of these incidents. It believes the AWV flaws CVE-2026-133323 with CVE-2026-133324 or CVE-2026-133275 were likely used but could not confirm which.",
+      "action": "Keep MiCollab on 10.3 HF1 (10.3.0.105) or later and restrict outside access to the AWV component. Even if already patched, check MiCollab servers and nearby firewall and gateway logs back to early November 2026 for web shells, new services or scheduled tasks and unusual outbound traffic, and change any credentials stored on or used from the appliance.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "surefire-micollab-2026-12-29"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "Surefire could not confirm which CVEs the attackers used; the CVE list reflects its assessment.",
+      "sources": [
+        {
+          "id": "surefire-micollab-2026-12-29",
+          "kind": "researcher_report",
+          "url": "https://www.surefirecyber.com/active-exploitation-of-mitel-micollab-vulnerabilities/",
+          "label": "Surefire Cyber: Active Exploitation of Mitel MiCollab Vulnerabilities (Dec 29, 2026)",
+          "checked_at": "2026-12-29T16:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "mitel-misa-2026-0015",
+          "kind": "vendor_advisory",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "label": "Mitel Product Security Advisory MISA-2026-0015 (Revision 3.0): MiCollab and MiVB SVI Critical Security Update",
+          "checked_at": "2026-12-29T16:24:04Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "social-surefire-micollab",
+          "kind": "social_report",
+          "url": "https://x.com/Surefire_Cyber/status/2137927681668719077",
+          "label": "@Surefire_Cyber on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pulumi-mcp-server-http-rce-82515",
+      "product": "Pulumi MCP Server (@pulumi/mcp-server)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.vulncheck.com/advisories/pulumi-mcp-server-0.3.0-unauthenticated-remote-code-execution-via-http-transport",
+        "original_published_at": "2026-12-29T13:24:41Z",
+        "first_seen_at": "2026-12-29T16:18:13Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Anyone who can reach the server's HTTP transport can run code without logging in and get the operator's Pulumi token and cloud credentials, and the fix is out.",
+      "cves": [
+        "CVE-2026-82515"
+      ],
+      "affected": "@pulumi/mcp-server 0.1.6 up to (not including) 0.3.0 when run with the HTTP transport. Local stdio mode is not exposed this way.",
+      "fixes": [
+        {
+          "component": "@pulumi/mcp-server (npm)",
+          "version": "0.3.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-82515"
+          ],
+          "source_ids": [
+            "vulncheck-pulumi-mcp-82515"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-82515 (CVSS 4.0 score 9.3, published December 29, 2026) is a missing-authentication flaw in the Pulumi MCP Server's HTTP transport, which listens on all network interfaces by default and hands out sessions without any credential. A remote caller can make the server fetch and run a provider of their choosing, which runs code as the server process with access to the operator's Pulumi access token and cloud credentials. No exploitation has been reported.",
+      "action": "Upgrade @pulumi/mcp-server to 0.3.0 or later. Until then, run it only in local stdio mode or keep the HTTP port off untrusted networks, and rotate the Pulumi token and cloud credentials if the HTTP transport was reachable by others.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "CISA KEV and EPSS not checked this run.",
+      "sources": [
+        {
+          "id": "vulncheck-pulumi-mcp-82515",
+          "kind": "researcher_report",
+          "url": "https://www.vulncheck.com/advisories/pulumi-mcp-server-0.3.0-unauthenticated-remote-code-execution-via-http-transport",
+          "label": "VulnCheck advisory: Pulumi MCP Server < 0.3.0 unauthenticated RCE via HTTP transport (Dec 29, 2026)",
+          "checked_at": "2026-12-29T16:24:04Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-82515",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-82515",
+          "label": "CVE-2026-82515 record (published Dec 29, 2026, assigned by VulnCheck)",
+          "checked_at": "2026-12-29T16:24:04Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "social-pulumi-82515",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2137934892071543176",
+          "label": "@UpwindMDR on X",
           "checked_at": null,
           "supports": [
             "summary"
