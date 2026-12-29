@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-29",
+  "coverage_start": "2026-12-29",
+  "coverage_end": "2026-12-29",
+  "published_at": "2026-12-29T08:34:09Z",
+  "updated_at": "2026-12-29T08:34:09Z",
+  "corrections": [
+    {
+      "at": "2026-12-29T08:34:09Z",
+      "summary": "12 AM PT social scan: started the December 29 edition with a verified Act now item for Apache Syncope CVE-2026-149407, which the Apache Software Foundation says was exploited through its public demo instance (fixed in 4.1.5 and 4.2.0).",
+      "item_ids": [
+        "apache-syncope-connid-cmd-149407"
+      ]
+    }
+  ],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "apache-syncope-connid-cmd-149407",
+      "product": "Apache Syncope",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://infra.apache.org/blog/security-notice-2026.html",
+        "original_published_at": "2026-12-21T00:00:00Z",
+        "first_seen_at": "2026-12-29T07:06:28Z",
+        "detected_via": "bluesky:catchup"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "The Apache Software Foundation says attackers used this flaw on its own public Syncope demo instance to reach internal systems, backups and stored credentials. An attacker needs administrator rights to create or update connectors, so exposed instances with shared, default or demo admin accounts are most at risk.",
+      "cves": [
+        "CVE-2026-149407"
+      ],
+      "affected": "Apache Syncope 3.0.0-M0 through 3.0.16, 4.0.0-M0 through 4.0.9, and 4.1.0-M0 through 4.1.4.",
+      "fixes": [
+        {
+          "component": "Apache Syncope",
+          "version": "4.1.5",
+          "platform": null,
+          "branch": "4.1",
+          "cves": [
+            "CVE-2026-149407"
+          ],
+          "source_ids": [
+            "cve-2026-149407"
+          ]
+        },
+        {
+          "component": "Apache Syncope",
+          "version": "4.2.0",
+          "platform": null,
+          "branch": "4.2",
+          "cves": [
+            "CVE-2026-149407"
+          ],
+          "source_ids": [
+            "cve-2026-149407"
+          ]
+        }
+      ],
+      "summary": "Apache Syncope ships the ConnId CMD connector bundle by default, and it runs operating-system commands taken from the connector configuration. An administrator who can create or update connectors can have such a configuration tested without saving it and run commands with the Syncope Core process's privileges (CVE-2026-149407, rated important by Apache). In a December 21 security notice, the Apache Software Foundation said that on December 8 it found unauthorized access to its internal infrastructure, traced to a public Syncope demo instance that gave out administrator credentials; the access reached some internal systems, backups and stored credentials. Versions 4.1.5 and 4.2.0 no longer include the bundle.",
+      "action": "Upgrade Apache Syncope to 4.1.5 or 4.2.0. On every version, including after the upgrade, check that the CMD connector bundle JAR is not in the configured bundles directory, remove it if it is, and restart all Core instances. Review who has connector create or update rights, and replace any shared or default administrator credentials.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "asf-security-notice-2026",
+          "checkpoint-tir-2026-12-28"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-149407",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec29-0000"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-149407",
+          "probability": 0.0101,
+          "score_date": "2026-12-28",
+          "source_ids": [
+            "first-epss-149407"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-149407",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-149407",
+          "label": "CVE-2026-149407 record from the Apache Software Foundation (published Dec 21, 2026)",
+          "checked_at": "2026-12-29T08:34:09Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "asf-security-notice-2026",
+          "kind": "vendor_advisory",
+          "url": "https://infra.apache.org/blog/security-notice-2026.html",
+          "label": "Apache Software Foundation Security Notice (Dec 21, 2026)",
+          "checked_at": "2026-12-29T08:34:09Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "checkpoint-tir-2026-12-28",
+          "kind": "researcher_report",
+          "url": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+          "label": "Check Point Research: 28th December Threat Intelligence Report",
+          "checked_at": "2026-12-29T08:34:09Z",
+          "supports": [
+            "exploitation"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-dec29-0000",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 29, 2026 UTC)",
+          "checked_at": "2026-12-29T08:34:09Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-149407",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-149407",
+          "label": "FIRST EPSS for CVE-2026-149407 (Dec 28, 2026)",
+          "checked_at": "2026-12-29T08:34:09Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "bsky-strongthium-149407",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/strongthium.com/post/3n5s3qxuw542f",
+          "label": "strongthium.com on Bluesky",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
