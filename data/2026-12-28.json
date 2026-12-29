@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-29T00:28:05Z",
+  "updated_at": "2026-12-29T02:26:54Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -80,6 +80,13 @@
       "summary": "4 PM PT social scan: PaperCut NG/MF fixes 26.0.8 and 25.0.15 released for the exploited zero-days announced Dec 24 (CVE-2026-160619, CVE-2026-160620 and five others); added as an Act now update item.",
       "item_ids": [
         "papercut-ng-mf-zero-day-2026-12"
+      ]
+    },
+    {
+      "at": "2026-12-29T02:26:54Z",
+      "summary": "6 PM PT social scan: added OpenSSH 10.7 (released Dec 28) as an Act soon update item; its security fixes have no CVE ids yet.",
+      "item_ids": [
+        "openssh-10-7-security-fixes"
       ]
     }
   ],
@@ -2607,6 +2614,66 @@
           "checked_at": "2026-12-29T00:28:05Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openssh-10-7-security-fixes",
+      "product": "OpenSSH",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.openssh.com/releasenotes.html",
+        "original_published_at": "2026-12-28T00:00:00Z",
+        "first_seen_at": "2026-12-29T02:26:54Z",
+        "detected_via": "x:zero_day / x:catchup (posts about OpenSSH 10.7)"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "OpenSSH is everywhere, and this release fixes a remotely exploitable use-after-free in the ssh client and a Kerberos ticket substitution attack in sshd, both under specific, non-default conditions. No CVE ids yet and no exploitation reported.",
+      "cves": [],
+      "affected": "OpenSSH before 10.7 (portable before 10.7p1). The client use-after-free needs session multiplexing in the non-default \"-O proxy\" mode and a connection to a trusted but hostile server. The sshd Kerberos issues affect servers that use Kerberos (GSSAPI or KerberosAuthentication).",
+      "fixes": [
+        {
+          "component": "OpenSSH",
+          "version": "10.7 (portable 10.7p1, which identifies itself as 10.7p2)",
+          "platform": "all",
+          "branch": "10.x",
+          "cves": [],
+          "source_ids": [
+            "openssh-10-7-release-notes"
+          ]
+        }
+      ],
+      "summary": "OpenSSH 10.7 was released on December 28, 2026 with what the project calls an unprecedented number of bug fixes, many reported by Anthropic's OSS scanner and community researchers. The project singles out three issues as more than limited impact: a remotely exploitable use-after-free in ssh(1) when multiplexing runs in the non-default \"-O proxy\" mode against a hostile server; a Kerberos ticket substitution attack on sshd(8) that needs an on-path attacker between the server and its KDC plus valid credentials; and a host-impersonation risk when OpenSSH is built with the optional LDNS library. The fixes carry project tracking ids, not CVEs.",
+      "action": "Update OpenSSH clients and servers to 10.7, or to your distribution's patched package when it ships. Until then, don't use ssh multiplexing in \"-O proxy\" mode with servers you don't control, and review sshd Kerberos settings on servers that use them. Read the release notes first: 10.7 also changes ControlPath token handling and tightens several defaults.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE ids, CVSS scores or distribution packages yet. Fixes are listed by OpenSSH tracking ids (ANT-2026-...).",
+      "sources": [
+        {
+          "id": "openssh-10-7-release-notes",
+          "kind": "vendor_advisory",
+          "url": "https://www.openssh.com/releasenotes.html",
+          "label": "OpenSSH 10.7 release notes (2026-12-28)",
+          "checked_at": "2026-12-29T02:26:54Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation",
+            "gaps"
           ]
         }
       ]

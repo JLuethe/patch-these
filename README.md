@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-28.md) · [Structured data](data/2026-12-28.json)
 
-Coverage: 28 December 2026. Updated: 28 Dec 2026 · 4:28 PM PST.
+Coverage: 28 December 2026. Updated: 28 Dec 2026 · 6:26 PM PST.
 
 ### Early signals: not yet verified
 
@@ -44,6 +44,7 @@ No items for this audience in this edition.
 - **[Ansible Galaxy (galaxy.ansible.com community registry)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-ansible-galaxy-incident-dec2026) — Act soon / Check applicability:** Find the Ansible Galaxy collections and roles your teams and pipelines downloaded since December 7, 2026, and check them against checksums or signatures you saved before then, not a fresh download. If something differs and you cannot explain it, treat the systems where it ran as possibly compromised and rotate the credentials your automation can reach.
 - **[XWiki OpenID Connect Authenticator extension](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-xwiki-oidc-auth-bypass-160938) — Act soon / Update:** If your XWiki uses the OpenID Connect Authenticator, update the oidc extension to 2.26.0 or later through the Extension Manager. Sites that do not use OpenID Connect login are not affected.
 - **[SOGo groupware (Alinto)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-sogo-session-cookie-sqli-160954) — Act soon / Update:** Update SOGo to 5.12.13 or later. That includes SOGo bundled in mail suites such as mailcow, so check your suite's SOGo version.
+- **[OpenSSH](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-openssh-10-7-security-fixes) — Act soon / Update:** Update OpenSSH clients and servers to 10.7, or to your distribution's patched package when it ships. Until then, don't use ssh multiplexing in "-O proxy" mode with servers you don't control, and review sshd Kerberos settings on servers that use them. Read the release notes first: 10.7 also changes ControlPath token handling and tightens several defaults.
 - **[Hitachi Content Platform (HCP)](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-hitachi-content-platform-mqe-rce) — Monitor / Check applicability:** Check whether you run HCP 9.7.x through 10.1.1.14, and keep its metadata query interface off the internet. Read Hitachi Vantara's knowledge-base article for the CVE (it requires a login) for fixes and mitigations.
 
 <!-- END GENERATED EDITION -->
