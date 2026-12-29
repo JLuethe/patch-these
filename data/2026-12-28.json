@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-29T06:22:38Z",
+  "updated_at": "2026-12-29T10:05:00Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -101,6 +101,13 @@
       "summary": "10 PM PT scan: added Rapid7 Velociraptor CVE-2026-156984 (stored XSS in the debug log viewer, fixed in 0.77.6) as Act soon.",
       "item_ids": [
         "velociraptor-debug-log-xss"
+      ]
+    },
+    {
+      "at": "2026-12-29T10:05:00Z",
+      "summary": "Feed alert: Ubuntu released fixed rsyslog packages for CVE-2026-151656 (USN-9930-1) on 22.04, 24.04 and 26.04 LTS; added those versions to the fix and action, plus EPSS.",
+      "item_ids": [
+        "rsyslog-omusrmsg-lpe-151656"
       ]
     }
   ],
@@ -763,7 +770,7 @@
       "cves": [
         "CVE-2026-151656"
       ],
-      "affected": "rsyslog 8.2612.15 and earlier (GHSA-2vfx-pj53-8x2c); Red Hat lists Red Hat Enterprise Linux 10 among affected products.",
+      "affected": "rsyslog 8.2612.15 and earlier (GHSA-2vfx-pj53-8x2c); Red Hat lists Red Hat Enterprise Linux 10 among affected products. Ubuntu 22.04, 24.04 and 26.04 LTS rsyslog packages before the USN-9930-1 updates.",
       "fixes": [
         {
           "component": "rsyslog",
@@ -776,10 +783,46 @@
           "source_ids": [
             "ghsa-2vfx-pj53-8x2c"
           ]
+        },
+        {
+          "component": "rsyslog (Ubuntu package)",
+          "version": "8.2512.0-1ubuntu4.6",
+          "platform": "Ubuntu 26.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-151656"
+          ],
+          "source_ids": [
+            "usn-9930-1"
+          ]
+        },
+        {
+          "component": "rsyslog (Ubuntu package)",
+          "version": "8.2312.0-3ubuntu9.8",
+          "platform": "Ubuntu 24.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-151656"
+          ],
+          "source_ids": [
+            "usn-9930-1"
+          ]
+        },
+        {
+          "component": "rsyslog (Ubuntu package)",
+          "version": "8.2112.0-2ubuntu2.9",
+          "platform": "Ubuntu 22.04 LTS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-151656"
+          ],
+          "source_ids": [
+            "usn-9930-1"
+          ]
         }
       ],
-      "summary": "rsyslog's omusrmsg output, which writes messages to logged-in users' terminals (for example the common rule *.emerg :omusrmsg:*), did not check that the device it opened is really a terminal (CVE-2026-151656, GHSA-2vfx-pj53-8x2c, CVSS 7.8). A local user can point their session's terminal name at an ordinary file; when rsyslogd runs as root and a message reaches that rule, it overwrites the start of the file with text the user largely controls, which can lead to code execution as root. On December 28 posts publicized it as RootRelic, saying it works on default Fedora Server 44 and 45 even with SELinux enforcing and that RHEL, AlmaLinux and Rocky Linux 9 and 10 are affected.",
-      "action": "Install your distribution's rsyslog update (upstream fix: 8.2612.16) and restart rsyslog, starting with multi-user servers and hosts that allow SSH logins. Until then, consider removing or commenting out omusrmsg rules (such as *.emerg :omusrmsg:*) if you do not need terminal broadcasts.",
+      "summary": "rsyslog's omusrmsg output, which writes messages to logged-in users' terminals (for example the common rule *.emerg :omusrmsg:*), did not check that the device it opened is really a terminal (CVE-2026-151656, GHSA-2vfx-pj53-8x2c, CVSS 7.8). A local user can point their session's terminal name at an ordinary file; when rsyslogd runs as root and a message reaches that rule, it overwrites the start of the file with text the user largely controls, which can lead to code execution as root. On December 28 posts publicized it as RootRelic, saying it works on default Fedora Server 44 and 45 even with SELinux enforcing and that RHEL, AlmaLinux and Rocky Linux 9 and 10 are affected. On December 29 Ubuntu fixed it for 22.04, 24.04 and 26.04 LTS (USN-9930-1) and describes the impact there as overwriting files writable by the rsyslog service, potentially altering system logs.",
+      "action": "Install your distribution's rsyslog update (upstream fix: 8.2612.16 or later; on Ubuntu, 8.2512.0-1ubuntu4.6 or later on 26.04 LTS, 8.2312.0-3ubuntu9.8 or later on 24.04 LTS, or 8.2112.0-2ubuntu2.9 or later on 22.04 LTS) and restart rsyslog, starting with multi-user servers and hosts that allow SSH logins. Until then, consider removing or commenting out omusrmsg rules (such as *.emerg :omusrmsg:*) if you do not need terminal broadcasts.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -805,8 +848,17 @@
           ]
         }
       ],
-      "epss": [],
-      "gaps": "The Fedora 44/45, SELinux and RHEL/AlmaLinux/Rocky 9 claims come from social posts and were not checked against the researchers' write-up or each distribution's advisory. Fixed distribution package versions were not checked. No in-the-wild exploitation reported; EPSS not checked. The removal of omusrmsg rules is a suggested stopgap, not vendor guidance.",
+      "epss": [
+        {
+          "cve": "CVE-2026-151656",
+          "probability": 0.00326,
+          "score_date": "2026-12-28",
+          "source_ids": [
+            "first-epss"
+          ]
+        }
+      ],
+      "gaps": "The Fedora 44/45, SELinux and RHEL/AlmaLinux/Rocky 9 claims come from social posts and were not checked against the researchers' write-up or each distribution's advisory. Fixed distribution package versions were checked only for Ubuntu (USN-9930-1); Fedora, RHEL and derivative package versions were not checked. No in-the-wild exploitation reported; The removal of omusrmsg rules is a suggested stopgap, not vendor guidance.",
       "sources": [
         {
           "id": "ghsa-2vfx-pj53-8x2c",
@@ -837,7 +889,7 @@
           "kind": "government_alert",
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "label": "CISA Known Exploited Vulnerabilities catalog",
-          "checked_at": "2026-12-28T12:21:01Z",
+          "checked_at": "2026-12-29T10:03:01Z",
           "supports": [
             "kev"
           ]
@@ -851,6 +903,29 @@
           "supports": [
             "summary",
             "priority_reason"
+          ]
+        },
+        {
+          "id": "usn-9930-1",
+          "kind": "vendor_advisory",
+          "url": "https://ubuntu.com/security/notices/USN-9930-1",
+          "label": "Ubuntu USN-9930-1: rsyslog vulnerability",
+          "checked_at": "2026-12-29T10:03:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-151656",
+          "label": "FIRST EPSS for CVE-2026-151656",
+          "checked_at": "2026-12-29T10:03:01Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
