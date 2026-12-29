@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-28.md) · [Structured data](data/2026-12-28.json)
 
-Coverage: 28 December 2026. Updated: 28 Dec 2026 · 6:26 PM PST.
+Coverage: 28 December 2026. Updated: 28 Dec 2026 · 8:23 PM PST.
 
 ### Early signals: not yet verified
 
@@ -25,6 +25,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[Citrix Endpoint Management (CEM cloud service) and XenMobile Server](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-citrix-endpoint-management) — Act now / Rotate credentials:** If you use the CEM cloud service, follow Citrix's customer steps now, even if Citrix has not contacted you. If you run XenMobile Server yourself, install 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix, or a later release on the same branch.
 - **[Systancia CyberElements Gate (formerly IPdiva) and CyberElements Cleanroom](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-systancia-cyberelements-rce-145722) — Act now / Update:** If you run CyberElements Gate or CyberElements Cleanroom, install the patches from your Systancia customer portal now; Gate 8.9.1 and Cleanroom 4.6.1 or earlier are affected. Because exploitation is reported, also check the servers for signs of compromise and rotate credentials that pass through them.
 - **[SonicWall SMA 1000 Series](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-sonicwall-sma1000-kev-152654) — Act now / Update:** Update SMA 1000 12.4.x appliances to 12.4.3-04052 or later now, block internet access to the management interface (TCP 8443) and SSH (TCP 22), and check the appliance for signs of compromise as CISA's forensic triage guidance requires.
 - **[Six Apart Movable Type](https://jluethe.github.io/patch-these/digests/2026-12-28/#item-movable-type-kev-139968) — Act now / Update:** Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (or the matching Advanced/Premium release) now, and check internet-facing instances for signs of compromise.

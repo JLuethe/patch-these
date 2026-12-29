@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-29T02:26:54Z",
+  "updated_at": "2026-12-29T04:23:45Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -88,10 +88,164 @@
       "item_ids": [
         "openssh-10-7-security-fixes"
       ]
+    },
+    {
+      "at": "2026-12-29T04:23:45Z",
+      "summary": "8 PM PT social scan: added Citrix Endpoint Management as Act now. Citrix confirmed a Dec 24 breach of its CEM cloud service through CVE-2026-90436 and patched XenMobile Server.",
+      "item_ids": [
+        "citrix-endpoint-management"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "citrix-endpoint-management",
+      "product": "Citrix Endpoint Management (CEM cloud service) and XenMobile Server",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-29T04:14:18Z",
+        "detected_via": "lead_signals kev (CVE-2026-90436)"
+      },
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "available",
+      "priority_reason": "Citrix confirmed that an attacker copied customer data from its Endpoint Management cloud service and treats every credential and key stored there for affected customers as exposed.",
+      "cves": [
+        "CVE-2026-90436"
+      ],
+      "affected": "Customers of the Citrix Endpoint Management (CEM) cloud service; Citrix says the incident affects some CEM cloud customers and recommends its steps to every CEM cloud customer, whether or not it contacted them. Separately, on-premises Citrix Endpoint Management - XenMobile Server before 10.15 Rolling Patch 15 is affected by CVE-2026-90436; Citrix says self-hosted deployments were not involved in the data incident.",
+      "fixes": [
+        {
+          "component": "Citrix Endpoint Management - XenMobile Server",
+          "version": "10.15 Rolling Patch 15 Hotfix",
+          "platform": null,
+          "branch": "10.15",
+          "cves": [
+            "CVE-2026-90436"
+          ],
+          "source_ids": [
+            "citrix-ctx697472"
+          ]
+        },
+        {
+          "component": "Citrix Endpoint Management - XenMobile Server",
+          "version": "10.16 Rolling Patch 10 Hotfix",
+          "platform": null,
+          "branch": "10.16",
+          "cves": [
+            "CVE-2026-90436"
+          ],
+          "source_ids": [
+            "citrix-ctx697472"
+          ]
+        }
+      ],
+      "summary": "On 24 December 2026, an attacker gained unauthorized access to the production environment of the Citrix Endpoint Management (CEM) cloud service and copied customer data, Citrix said on December 28. The attacker took over one CEM cloud server through CVE-2026-90436, a known flaw in the Apache Axis 1.4 component, then reached service credentials, customer databases and backup data. Depending on the customer, the data includes user names, email addresses and mobile numbers; device details, including location history; directory and gateway settings; and the credentials, tokens, certificates and keys configured in the service. Citrix says it revoked the attacker's access, rebuilt the service on new servers, rotated Citrix-managed secrets and notified affected customers directly, and has no evidence that other Citrix products or services were accessed. It also issued a XenMobile Server patch for the same flaw. CVE-2026-90436 has been on CISA's Known Exploited Vulnerabilities list since November 18, 2026.",
+      "action": "If you use the CEM cloud service, follow Citrix's customer steps now, even if Citrix has not contacted you. If you run XenMobile Server yourself, install 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix, or a later release on the same branch.",
+      "steps": [
+        "Rotate the API keys and access tokens configured in CEM, including Apple VPP and DEP tokens.",
+        "Renew or replace the certificates associated with your CEM instance, such as your APNs certificate.",
+        "Reset the Active Directory and Microsoft Entra ID credentials provisioned to or through CEM, including the LDAP bind (service account) password in your CEM LDAP settings.",
+        "Change the passwords set in device policies, such as Wi-Fi and VPN passwords.",
+        "Review the devices enrolled through CEM and the accounts provisioned through it for activity you do not recognize since 24 December 2026.",
+        "Tell your users to watch for phishing that uses their name, email address or mobile number.",
+        "Assess whether the data you store in CEM is personal data under the laws that apply to you, and whether you have notification duties of your own."
+      ],
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "citrix-cem-incident-notice"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-90436",
+          "listed": true,
+          "date_added": "2026-11-18",
+          "source_ids": [
+            "cisa-kev-90436"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-90436",
+          "probability": 0.71864,
+          "score_date": "2026-12-28",
+          "source_ids": [
+            "first-epss-90436"
+          ]
+        }
+      ],
+      "gaps": "Citrix has not said how many CEM cloud customers are affected. The notice gives no publication time; the XenMobile Server bulletin CTX697472 was created December 28, 2026.",
+      "sources": [
+        {
+          "id": "citrix-cem-incident-notice",
+          "kind": "vendor_advisory",
+          "url": "https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/",
+          "label": "Citrix: Notice of Security Incident: Citrix Endpoint Management Cloud Service (Dec 28, 2026)",
+          "checked_at": "2026-12-29T04:22:00Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "citrix-ctx697472",
+          "kind": "vendor_advisory",
+          "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697472&articleURL=Citrix_Security_Advisory_for_Impact_of_CVE_2026_90436_on_Citrix_Endpoint_Management_XenMobile_Server",
+          "label": "Citrix security bulletin CTX697472: impact of CVE-2026-90436 on XenMobile Server",
+          "checked_at": "2026-12-29T04:22:00Z",
+          "supports": [
+            "fixes",
+            "affected",
+            "action",
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev-90436",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (CVE-2026-90436 added Nov 18, 2026)",
+          "checked_at": "2026-12-29T04:19:00Z",
+          "supports": [
+            "kev",
+            "summary"
+          ]
+        },
+        {
+          "id": "first-epss-90436",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-90436",
+          "label": "FIRST EPSS for CVE-2026-90436",
+          "checked_at": "2026-12-29T04:23:16Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "x-stackedattacks-citrix-cem",
+          "kind": "social_report",
+          "url": "https://x.com/StackedAttacks/status/2137763188225794267",
+          "label": "StackedAttacks on X",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
     {
       "id": "pexip-infinity-rce-138599",
       "product": "Pexip Infinity",
