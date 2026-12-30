@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-30",
   "coverage_end": "2026-12-30",
   "published_at": "2026-12-30T08:19:08Z",
-  "updated_at": "2026-12-30T12:19:54Z",
+  "updated_at": "2026-12-30T14:30:08Z",
   "corrections": [
     {
       "at": "2026-12-30T08:19:08Z",
@@ -28,6 +28,14 @@
       "summary": "4 AM PT social scan: added an early signal that a roughly $39 million drain that halted Bittensor may have used the RISC Zero zkVM forged-proof flaw (GHSA-2hwm-f3w3-mqh4, fixed Dec 15) in builds that never picked up the fix. Also updated the Dec 28 Ansible Galaxy incident item.",
       "item_ids": [
         "risc0-zkvm-forged-receipts-ghsa-2hwm"
+      ]
+    },
+    {
+      "at": "2026-12-30T14:30:08Z",
+      "summary": "6 AM PT run: added Pangolin's December 29 security advisories, fixed in 1.29.0 (path-rule authentication bypass CVE-2026-162435 and a critical SSH CA flaw), and an early signal for a researcher's unconfirmed Bareos local privilege escalation zero-day claim.",
+      "item_ids": [
+        "pangolin-1-29-0-path-rule-bypass-ssh-ca-162435",
+        "bareos-lpe-zero-day-claim-2026-12"
       ]
     }
   ],
@@ -590,6 +598,162 @@
           "checked_at": "2026-12-30T12:19:54Z",
           "supports": [
             "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pangolin-1-29-0-path-rule-bypass-ssh-ca-162435",
+      "product": "Pangolin (fosrl), self-hosted tunneled reverse proxy",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/fosrl/pangolin/security/advisories/GHSA-8w2p-g68x-r9xv",
+        "original_published_at": "2026-12-29T20:00:32Z",
+        "first_seen_at": "2026-12-30T14:25:42.380Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Pangolin sits in front of self-hosted apps and controls who can reach them. One flaw lets an unauthenticated visitor get past path rules on some backends, and another lets an SSH user log in as other accounts. Exploitation has not been reported.",
+      "cves": [
+        "CVE-2026-162435"
+      ],
+      "affected": "Pangolin before 1.29.0: Community Edition, Enterprise Edition and Pangolin Cloud, per the project's advisories.",
+      "fixes": [
+        {
+          "component": "Pangolin",
+          "version": "1.29.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-162435"
+          ],
+          "source_ids": [
+            "pangolin-ghsa-8w2p",
+            "pangolin-ghsa-xhcx"
+          ]
+        }
+      ],
+      "summary": "On December 29, 2026 the Pangolin project published a batch of security advisories, all fixed in 1.29.0. The path-rule advisory (GHSA-8w2p-g68x-r9xv, which VulnCheck lists as CVE-2026-162435) says an unauthenticated visitor could reach paths that Bypass Auth, Block Access or Pass to Auth rules should protect, on backends that strip path parameters, such as Apache Tomcat. A critical advisory (GHSA-xhcx-x32j-3vj8) says the SSH certificate authority could be made to sign certificates that let an SSH user log in as another account in the same org, and that upgrading does not invalidate certificates already forged. Other advisories in the batch cover shell injection in generated install commands, cross-org data access and a delegated user granting the org admin role. CISA's Known Exploited Vulnerabilities catalog does not list the CVE, and FIRST has no EPSS score for it yet.",
+      "action": "Upgrade Pangolin to 1.29.0 or later. If your org uses Pangolin SSH certificate signing, rotate the org SSH CA as the advisory describes, because upgrading does not revoke forged certificates. Until you upgrade, remove path rules that bypass authentication in front of backends such as Tomcat.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-162435",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-20261230"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "pangolin-ghsa-8w2p",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/fosrl/pangolin/security/advisories/GHSA-8w2p-g68x-r9xv",
+          "label": "Pangolin: GHSA-8w2p-g68x-r9xv, Bypass Auth path rule evaded with path parameters (Dec 29, 2026)",
+          "checked_at": "2026-12-30T14:30:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "pangolin-ghsa-xhcx",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/fosrl/pangolin/security/advisories/GHSA-xhcx-x32j-3vj8",
+          "label": "Pangolin: GHSA-xhcx-x32j-3vj8, SSH CA signs attacker-controlled fields (critical, Dec 29, 2026)",
+          "checked_at": "2026-12-30T14:30:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "vulncheck-pangolin-162435",
+          "kind": "cve_record",
+          "url": "https://www.vulncheck.com/advisories/pangolin-before-1.29.0-authentication-bypass-via-path-segments-in-rules",
+          "label": "VulnCheck: CVE-2026-162435, Pangolin before 1.29.0 authentication bypass via path segments (Dec 30, 2026)",
+          "checked_at": "2026-12-30T14:30:08Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev-20261230",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 30, 2026)",
+          "checked_at": "2026-12-30T14:30:08Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-vagusnerve-pangolin",
+          "kind": "social_report",
+          "url": "https://x.com/info_VagusNerve/status/2138274172220706984",
+          "label": "X post on CVE-2026-162435 (Dec 30, 2026)",
+          "checked_at": "2026-12-30T14:30:08Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bareos-lpe-zero-day-claim-2026-12",
+      "product": "Bareos backup software (Bareos Enterprise)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/dennywise0/status/2138268125296464333",
+        "original_published_at": "2026-12-30T13:37:02Z",
+        "first_seen_at": "2026-12-30T14:23:28.209Z",
+        "detected_via": "x:privilege"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "A researcher says they found an unpatched local privilege escalation in Bareos, which runs with high privileges on backup servers and clients. No details, CVE or fix are public yet.",
+      "cves": [],
+      "affected": "Not stated. The post names Bareos Enterprise backup software and gives no versions.",
+      "fixes": [],
+      "summary": "A researcher posted on X on December 30, 2026 that they found a new local privilege escalation zero-day in Bareos Enterprise backup software. If true, someone who already has a local account on a machine running Bareos could gain higher privileges there. The post gives no CVE, affected versions or fix, and Bareos has not published an advisory.",
+      "action": "Check whether you run Bareos on any server or client and limit who has local accounts on those machines. Watch Bareos security advisories for a fix.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "One social post only. No CVE, affected versions, vendor advisory or fix found; the claim is not confirmed by Bareos.",
+      "sources": [
+        {
+          "id": "x-dennywise0-bareos",
+          "kind": "social_report",
+          "url": "https://x.com/dennywise0/status/2138268125296464333",
+          "label": "Researcher @dennywise0 on X: Bareos local privilege escalation zero-day (Dec 30, 2026)",
+          "checked_at": "2026-12-30T14:30:08Z",
+          "supports": [
+            "summary"
           ]
         }
       ]
