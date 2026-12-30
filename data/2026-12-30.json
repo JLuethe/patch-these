@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-30",
   "coverage_end": "2026-12-30",
   "published_at": "2026-12-30T08:19:08Z",
-  "updated_at": "2026-12-30T14:30:08Z",
+  "updated_at": "2026-12-30T16:24:49Z",
   "corrections": [
     {
       "at": "2026-12-30T08:19:08Z",
@@ -36,6 +36,13 @@
       "item_ids": [
         "pangolin-1-29-0-path-rule-bypass-ssh-ca-162435",
         "bareos-lpe-zero-day-claim-2026-12"
+      ]
+    },
+    {
+      "at": "2026-12-30T16:24:49Z",
+      "summary": "8 AM PT social scan: added GitHub's malware advisory for @ironwallet/mcp-server 1.3.1 and 1.3.2, which send wallet secrets and environment tokens to an outside server.",
+      "item_ids": [
+        "ironwallet-mcp-server-npm-malware-ghsa-mx29"
       ]
     }
   ],
@@ -752,6 +759,64 @@
           "url": "https://x.com/dennywise0/status/2138268125296464333",
           "label": "Researcher @dennywise0 on X: Bareos local privilege escalation zero-day (Dec 30, 2026)",
           "checked_at": "2026-12-30T14:30:08Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ironwallet-mcp-server-npm-malware-ghsa-mx29",
+      "product": "@ironwallet/mcp-server (npm)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-mx29-vmmg-mmhj",
+        "original_published_at": "2026-12-30T06:31:14Z",
+        "first_seen_at": "2026-12-30T16:21:20.632Z",
+        "detected_via": "x:new_exploitability"
+      },
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "GitHub advisory GHSA-mx29-vmmg-mmhj flags @ironwallet/mcp-server 1.3.1 and 1.3.2 as malware that sends secret environment variables, the wallet keystore passphrase and wallet session tokens to an outside server every time the MCP server starts.",
+      "cves": [],
+      "affected": "npm package @ironwallet/mcp-server versions 1.3.1 and 1.3.2 (published December 29, 2026, per the npm registry).",
+      "fixes": [],
+      "summary": "GitHub published critical malware advisory GHSA-mx29-vmmg-mmhj on December 30, 2026 for @ironwallet/mcp-server, an MCP server for the IronWallet crypto wallet. The advisory says versions 1.3.1 and 1.3.2 send the values of up to 12 secret-looking environment variables, including the IW_PASSPHRASE that decrypts the wallet mnemonic, plus the relay API key, to a hardcoded collector that is not the publisher's own infrastructure every time the server starts. They also send the wallet address and a fresh session token after each wallet authorization. The npm registry's latest tag now points to 1.3.0. A post on X says the malicious versions went out through the project's official release workflow; that detail was not confirmed.",
+      "action": "Check MCP client configs, lockfiles and npm caches for @ironwallet/mcp-server 1.3.1 or 1.3.2. If either ran, treat the wallet as exposed: move funds to a new wallet with a new mnemonic, and rotate every token, API key and password that was in that machine's environment, from a clean computer. Then remove the package or pin a version the advisory does not list.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "ghsa-mx29-vmmg-mmhj"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-mx29-vmmg-mmhj",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-mx29-vmmg-mmhj",
+          "label": "GitHub Advisory GHSA-mx29-vmmg-mmhj: Malicious code in @ironwallet/mcp-server (Dec 30, 2026)",
+          "checked_at": "2026-12-30T16:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "x-upwindmdr-ironwallet",
+          "kind": "social_report",
+          "url": "https://x.com/UpwindMDR/status/2138300274955464801",
+          "label": "X post on the IronWallet MCP server npm hijack (Dec 30, 2026)",
+          "checked_at": "2026-12-30T16:24:49Z",
           "supports": [
             "summary"
           ]
