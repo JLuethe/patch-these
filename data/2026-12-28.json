@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-28",
   "coverage_end": "2026-12-28",
   "published_at": "2026-12-28T08:20:40Z",
-  "updated_at": "2026-12-30T12:19:54Z",
+  "updated_at": "2026-12-30T19:33:23Z",
   "corrections": [
     {
       "at": "2026-12-28T08:20:40Z",
@@ -115,6 +115,13 @@
       "summary": "Dec 30, 4 AM PT social scan: updated the Ansible Galaxy incident with Lava's Dec 29 technical details (the Dec 7 attack targeted Galaxy users' GitHub OAuth tokens and Galaxy's cloud credentials) and added a check of the Galaxy GitHub OAuth app and GitHub security log to the action.",
       "item_ids": [
         "ansible-galaxy-incident-dec2026"
+      ]
+    },
+    {
+      "at": "2026-12-30T19:33:23Z",
+      "summary": "CISA added CVE-2026-160619, CVE-2026-160616 and CVE-2026-160618 to its Known Exploited Vulnerabilities catalog on December 30, 2026; the two added CVEs are now listed on this item. PaperCut updated its bulletin on December 30 with a new indicator of compromise: check for unrecognized devices, even if you already checked. The update advice is unchanged.",
+      "item_ids": [
+        "papercut-ng-mf-zero-day-2026-12"
       ]
     }
   ],
@@ -2753,7 +2760,9 @@
       "priority_reason": "PaperCut confirms targeted attacks on internet-facing NG/MF servers that chain several of these flaws into remote code execution, and the fixed versions are now out.",
       "cves": [
         "CVE-2026-160619",
-        "CVE-2026-160620"
+        "CVE-2026-160620",
+        "CVE-2026-160616",
+        "CVE-2026-160618"
       ],
       "affected": "All PaperCut NG and MF versions on Windows, Linux and macOS before 26.0.8 (26.x) and 25.0.15 (25.x). PaperCut says 24.x and earlier get no fix. PaperCut Hive, Pocket, Mobility Print and Print Deploy are not affected.",
       "fixes": [
@@ -2764,7 +2773,9 @@
           "branch": "26.x",
           "cves": [
             "CVE-2026-160619",
-            "CVE-2026-160620"
+            "CVE-2026-160620",
+            "CVE-2026-160616",
+            "CVE-2026-160618"
           ],
           "source_ids": [
             "papercut-bulletin-2026-12-29"
@@ -2777,24 +2788,27 @@
           "branch": "25.x",
           "cves": [
             "CVE-2026-160619",
-            "CVE-2026-160620"
+            "CVE-2026-160620",
+            "CVE-2026-160616",
+            "CVE-2026-160618"
           ],
           "source_ids": [
             "papercut-bulletin-2026-12-29"
           ]
         }
       ],
-      "summary": "PaperCut released NG/MF 26.0.8 and 25.0.15 at 23:00 UTC on December 28, 2026, the fix announced in its December 24 advance notice. PaperCut says attackers targeted a small number of internet-facing servers, chaining up to four vulnerabilities to run code on the Application Server. The bulletin lists seven CVEs. The two rated critical (CVSS 4.0 9.2) are CVE-2026-160619, unsafe Java deserialization in an MF device integration that can let an unauthenticated attacker run code, and CVE-2026-160620, which lets an attacker register a user whose name normalizes to an administrator's.",
-      "action": "Update PaperCut NG/MF to 26.0.8, or 25.0.15 if you stay on 25.x, now, even if you applied the December 10 update; 24.x and earlier must move to 26.0.8. Read PaperCut's upgrade checklist first, keep internet access blocked until you have updated, and check for the indicators of compromise in the bulletin, such as administrator or user accounts you don't recognize.",
+      "summary": "PaperCut released NG/MF 26.0.8 and 25.0.15 at 23:00 UTC on December 28, 2026, the fix announced in its December 24 advance notice. PaperCut says attackers targeted a small number of internet-facing servers, chaining up to four vulnerabilities to run code on the Application Server. The bulletin lists seven CVEs. The two rated critical (CVSS 4.0 9.2) are CVE-2026-160619, unsafe Java deserialization in an MF device integration that can let an unauthenticated attacker run code, and CVE-2026-160620, which lets an attacker register a user whose name normalizes to an administrator's. On December 30, CISA added CVE-2026-160619, CVE-2026-160616 (a non-privileged user can change restricted settings through an API, CVSS 7.1) and CVE-2026-160618 (scan-to-folder path validation, CVSS 5.9) to its Known Exploited Vulnerabilities catalog.",
+      "action": "Update PaperCut NG/MF to 26.0.8, or 25.0.15 if you stay on 25.x, now, even if you applied the December 10 update; 24.x and earlier must move to 26.0.8. Read PaperCut's upgrade checklist first, keep internet access blocked until you have updated, and check for the indicators of compromise in the bulletin, such as administrator or user accounts you don't recognize. PaperCut added a new indicator on December 30: check for devices you don't recognize, even if you already checked your server.",
       "exploitation": {
         "status": "confirmed",
         "source_ids": [
+          "cisa-kev-20261230",
           "papercut-bulletin-2026-12-29"
         ]
       },
       "kev": [
         {
-          "cve": "CVE-2026-160619",
+          "cve": "CVE-2026-160620",
           "listed": false,
           "date_added": null,
           "source_ids": [
@@ -2802,11 +2816,27 @@
           ]
         },
         {
-          "cve": "CVE-2026-160620",
-          "listed": false,
-          "date_added": null,
+          "cve": "CVE-2026-160619",
+          "listed": true,
+          "date_added": "2026-12-30",
           "source_ids": [
-            "cisa-kev-catalog-dec28"
+            "cisa-kev-20261230"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160616",
+          "listed": true,
+          "date_added": "2026-12-30",
+          "source_ids": [
+            "cisa-kev-20261230"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160618",
+          "listed": true,
+          "date_added": "2026-12-30",
+          "source_ids": [
+            "cisa-kev-20261230"
           ]
         }
       ],
@@ -2830,15 +2860,40 @@
           ]
         }
       ],
-      "epss": [],
-      "gaps": "PaperCut has not said which of the seven flaws attackers used, and this item lists only the two critical ones. Version 24.x and earlier will not get a fix.",
+      "epss": [
+        {
+          "cve": "CVE-2026-160619",
+          "probability": 0.01479,
+          "score_date": "2026-12-30",
+          "source_ids": [
+            "first-epss-papercut-1606xx-20261230"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160616",
+          "probability": 0.0054,
+          "score_date": "2026-12-30",
+          "source_ids": [
+            "first-epss-papercut-1606xx-20261230"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160618",
+          "probability": 0.00613,
+          "score_date": "2026-12-30",
+          "source_ids": [
+            "first-epss-papercut-1606xx-20261230"
+          ]
+        }
+      ],
+      "gaps": "PaperCut has not said exactly which flaws attackers chained. CVE-2026-160620 is not in CISA KEV. Version 24.x and earlier will not get a fix.",
       "sources": [
         {
           "id": "papercut-bulletin-2026-12-29",
           "kind": "vendor_advisory",
           "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
-          "label": "PaperCut NG/MF security bulletin, 29 December 2026",
-          "checked_at": "2026-12-29T00:28:05Z",
+          "label": "PaperCut NG/MF security bulletin, 29 December 2026 (updated 30 December)",
+          "checked_at": "2026-12-30T19:33:23Z",
           "supports": [
             "summary",
             "affected",
@@ -2868,6 +2923,27 @@
           "checked_at": "2026-12-29T00:28:05Z",
           "supports": [
             "kev"
+          ]
+        },
+        {
+          "id": "cisa-kev-20261230",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog: entries added Dec 30, 2026",
+          "checked_at": "2026-12-30T19:33:23Z",
+          "supports": [
+            "kev",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "first-epss-papercut-1606xx-20261230",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-160619,CVE-2026-160616,CVE-2026-160618",
+          "label": "FIRST EPSS for CVE-2026-160619, CVE-2026-160616, CVE-2026-160618",
+          "checked_at": "2026-12-30T19:33:23Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
