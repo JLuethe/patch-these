@@ -13,16 +13,22 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-30.md) · [Structured data](data/2026-12-30.json)
 
-Coverage: 30 December 2026. Updated: 30 Dec 2026 · 12:19 AM PST.
+Coverage: 30 December 2026. Updated: 30 Dec 2026 · 2:18 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Single source. Exploitation report. [Ollama (internet-exposed servers)](https://jluethe.github.io/patch-these/digests/2026-12-30/#item-ollama-exposed-server-g1307-stealer-2026-12):** Check whether any Ollama server you run can be reached from the internet. Keep its API on localhost or behind an authenticating proxy, do not run it as root, keep it on a current release, and look on exposed servers for unexpected files in system library directories, an /etc/ld.so.preload you did not create, or models you did not pull. Watch for an Ollama advisory. Source: [@ox0ffff on X: honeypot capture of an attack on an exposed Ollama server (Dec 30, 2026)](https://x.com/ox0ffff/status/2138201552103882804).
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[Ubiquiti UniFi OS (Cloud Keys, Dream Machines, Dream Routers, Cloud Gateways, NVRs, NAS, Enterprise Firewalls, Express 7, UniFi OS Server)](https://jluethe.github.io/patch-these/digests/2026-12-30/#item-ubiquiti-unifi-os-sab-075-162355-162357) — Act soon / Update:** Check the UniFi OS version on your UniFi console and update to 6.1.13 or later, 5.2.18 or later on Express 7, or 6.0.27 or later for UniFi OS Server. Until it's updated, keep the console's management pages off the internet and limit who has accounts on it.
 
 ### For app and server owners
 
 - **[Citrix NetScaler ADC and Gateway](https://jluethe.github.io/patch-these/digests/2026-12-30/#item-citrix-netscaler-19490-mass-exploitation) — Act now / Update:** Upgrade NetScaler ADC and Gateway to 14.1-73.64 or 13.1-64.43 or later, then end all active sessions, because a stolen session keeps working after the upgrade. If your gateway was on an unfixed build around December 24, look for sessions and configuration changes you can't explain.
 - **[Cinc Server and Progress Chef Infra Server](https://jluethe.github.io/patch-these/digests/2026-12-30/#item-cinc-chef-server-oc-id-160458) — Act soon / Update:** Upgrade Cinc Server to 15.10.136 or later. If you can't upgrade right away, or you run Progress Chef Infra Server, apply the workaround in the Cinc advisory and make sure the /id/ pages cannot be reached from untrusted networks. After upgrading, follow the advisory's after-upgrade steps, and look for password or email changes you didn't make.
+- **[Ubiquiti UniFi OS (Cloud Keys, Dream Machines, Dream Routers, Cloud Gateways, NVRs, NAS, Enterprise Firewalls, Express 7, UniFi OS Server)](https://jluethe.github.io/patch-these/digests/2026-12-30/#item-ubiquiti-unifi-os-sab-075-162355-162357) — Act soon / Update:** Check the UniFi OS version on your UniFi console and update to 6.1.13 or later, 5.2.18 or later on Express 7, or 6.0.27 or later for UniFi OS Server. Until it's updated, keep the console's management pages off the internet and limit who has accounts on it.
+- **[Red Hat Enterprise Linux resource-agents (Pacemaker redis agent)](https://jluethe.github.io/patch-these/digests/2026-12-30/#item-rhel-resource-agents-redis-162399) — Act soon / Mitigate:** Check whether any Pacemaker cluster uses the redis resource agent to manage Redis or Valkey. If so, turn on authentication on the managed server (requirepass and masterauth, or access control lists) and limit access to its port to the cluster peers, as Red Hat advises, then install the resource-agents update when Red Hat ships it.
 
 <!-- END GENERATED EDITION -->
 
