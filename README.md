@@ -13,11 +13,12 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-30.md) · [Structured data](data/2026-12-30.json)
 
-Coverage: 30 December 2026. Updated: 30 Dec 2026 · 2:18 AM PST.
+Coverage: 30 December 2026. Updated: 30 Dec 2026 · 4:19 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Single source. Exploitation report. [Ollama (internet-exposed servers)](https://jluethe.github.io/patch-these/digests/2026-12-30/#item-ollama-exposed-server-g1307-stealer-2026-12):** Check whether any Ollama server you run can be reached from the internet. Keep its API on localhost or behind an authenticating proxy, do not run it as root, keep it on a current release, and look on exposed servers for unexpected files in system library directories, an /etc/ld.so.preload you did not create, or models you did not pull. Watch for an Ollama advisory. Source: [@ox0ffff on X: honeypot capture of an attack on an exposed Ollama server (Dec 30, 2026)](https://x.com/ox0ffff/status/2138201552103882804).
+- **Not yet verified. Independence unconfirmed. Exploitation report. [RISC Zero zkVM (risc0-zkvm, risc0-circuit-rv32im, risc0-circuit-recursion, risc0-groth16)](https://jluethe.github.io/patch-these/digests/2026-12-30/#item-risc0-zkvm-forged-receipts-ghsa-2hwm):** Check whether any project you run or depend on verifies RISC Zero receipts or bundles the risc0 crates, and whether it uses the versions RISC Zero's advisory lists as fixed. Ask the vendor if you can't tell, and watch for a Bittensor incident report. Source: [@bootrootkitty on X: RISC Zero advisory and Bittensor not pulling the fix (Dec 30, 2026)](https://x.com/bootrootkitty/status/2138239071302352968) · [X post: Bittensor halted after about 229k TAO left five accounts (Dec 30, 2026)](https://x.com/Supreme_A1pha/status/2138246474383155641).
 
 ### For everyone
 

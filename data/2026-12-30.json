@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-30",
   "coverage_end": "2026-12-30",
   "published_at": "2026-12-30T08:19:08Z",
-  "updated_at": "2026-12-30T10:18:44Z",
+  "updated_at": "2026-12-30T12:19:54Z",
   "corrections": [
     {
       "at": "2026-12-30T08:19:08Z",
@@ -21,6 +21,13 @@
         "ubiquiti-unifi-os-sab-075-162355-162357",
         "rhel-resource-agents-redis-162399",
         "ollama-exposed-server-g1307-stealer-2026-12"
+      ]
+    },
+    {
+      "at": "2026-12-30T12:19:54Z",
+      "summary": "4 AM PT social scan: added an early signal that a roughly $39 million drain that halted Bittensor may have used the RISC Zero zkVM forged-proof flaw (GHSA-2hwm-f3w3-mqh4, fixed Dec 15) in builds that never picked up the fix. Also updated the Dec 28 Ansible Galaxy incident item.",
+      "item_ids": [
+        "risc0-zkvm-forged-receipts-ghsa-2hwm"
       ]
     }
   ],
@@ -519,6 +526,69 @@
           "checked_at": "2026-12-30T10:18:44Z",
           "supports": [
             "summary",
+            "affected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risc0-zkvm-forged-receipts-ghsa-2hwm",
+      "product": "RISC Zero zkVM (risc0-zkvm, risc0-circuit-rv32im, risc0-circuit-recursion, risc0-groth16)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://x.com/bootrootkitty/status/2138239071302352968",
+        "original_published_at": "2026-12-30T11:41:35Z",
+        "first_seen_at": "2026-12-30T12:16:18.505Z",
+        "detected_via": "x:pre_cve_ids"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "Posts link a roughly $39 million drain that halted the Bittensor network to a critical RISC Zero flaw that lets a prover forge proofs. RISC Zero fixed it on December 15, but projects that never picked up the fix may still be exposed. The link to the Bittensor drain is not confirmed.",
+      "cves": [],
+      "affected": "Per RISC Zero's advisory GHSA-2hwm-f3w3-mqh4: risc0-zkvm before 3.2.0, risc0-circuit-rv32im and risc0-circuit-recursion before 4.2.0, and risc0-groth16 before 3.0.7, including verifiers built for those circuits such as the on-chain RiscZeroGroth16Verifier. Projects that bundle these crates, such as Bittensor according to the posts, are affected until they update.",
+      "fixes": [],
+      "summary": "RISC Zero published critical advisory GHSA-2hwm-f3w3-mqh4 on December 15, 2026: three separate circuit flaws in its zkVM let a prover make receipts (proofs) that verify for a false statement, which breaks any system that trusts those proofs. On December 30 (UTC), posts on X said the Bittensor network was halted after about 229,000 TAO (around $39 million, per the posts) left five accounts, and that the suspected cause is the unpatched RISC Zero 3.1.0 forged-proof bug in a key migration. One post says Bittensor did not pull the fix into its next seven releases. Neither Bittensor nor RISC Zero has confirmed that link.",
+      "action": "Check whether any project you run or depend on verifies RISC Zero receipts or bundles the risc0 crates, and whether it uses the versions RISC Zero's advisory lists as fixed. Ask the vendor if you can't tell, and watch for a Bittensor incident report.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The link between the Bittensor drain and the RISC Zero flaw comes from social posts only; no statement from Bittensor (Opentensor) or RISC Zero was found. The amount drained comes from the posts.",
+      "sources": [
+        {
+          "id": "x-bootrootkitty-risc0",
+          "kind": "social_report",
+          "url": "https://x.com/bootrootkitty/status/2138239071302352968",
+          "label": "@bootrootkitty on X: RISC Zero advisory and Bittensor not pulling the fix (Dec 30, 2026)",
+          "checked_at": "2026-12-30T12:19:54Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "x-supreme-a1pha-bittensor",
+          "kind": "social_report",
+          "url": "https://x.com/Supreme_A1pha/status/2138246474383155641",
+          "label": "X post: Bittensor halted after about 229k TAO left five accounts (Dec 30, 2026)",
+          "checked_at": "2026-12-30T12:19:54Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "risc0-ghsa-2hwm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4",
+          "label": "RISC Zero: GHSA-2hwm-f3w3-mqh4, forged receipts through three under-constrained circuits (Dec 15, 2026)",
+          "checked_at": "2026-12-30T12:19:54Z",
+          "supports": [
             "affected"
           ]
         }
