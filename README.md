@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-29.md) · [Structured data](data/2026-12-29.json)
 
-Coverage: 29 December 2026. Updated: 29 Dec 2026 · 3:40 PM PST.
+Coverage: 29 December 2026. Updated: 29 Dec 2026 · 4:24 PM PST.
 
 ### Early signals: not yet verified
 
@@ -43,6 +43,8 @@ Coverage: 29 December 2026. Updated: 29 Dec 2026 · 3:40 PM PST.
 - **[SQLite (FTS5)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-sqlite-fts5-heap-overflow-154740) — Act soon / Update:** On Ubuntu, install the sqlite3/libsqlite3-0 updates from USN-9927-1 with a standard system update and restart applications that use SQLite. Elsewhere, do not open untrusted SQLite databases or allow untrusted SQL against FTS5 tables in SQLite 3.55.0 or earlier, and watch for your distribution's or SQLite's next security release.
 - **[Linux kernel (IPv4/IPv6 network stack)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-linux-confusedtcp-icmp-157840) — Act soon / Mitigate:** Watch for your distribution's kernel update for CVE-2026-157840 and install it and reboot as soon as it ships, starting with internet-facing servers. Until then, filtering inbound ICMP error messages at the network edge may reduce exposure where that is practical.
 - **[GNU C Library (glibc)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-glibc-output-charset-lpe-136270) — Act soon / Update:** Install your distribution's glibc security update on every Linux machine with more than one user or any untrusted local code. On Ubuntu that means 2.35-0ubuntu3.19 or later on 22.04, 2.39-0ubuntu8.13 or later on 24.04, 2.43-2ubuntu2.8 or later on 26.04 and 2.44-1ubuntu2.2 or later on 26.10; on other distributions, use the vendor's glibc update for CVE-2026-136270. Ubuntu lists 20.04 and older as still vulnerable, so on those systems limit who can run local commands until a fix ships. Rebuild container images that include translations, such as the official postgres images, on a patched base.
+- **[DrayTek VigorAP](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-draytek-vigorap-drayos5-89014-89015) — Act soon / Update:** Update DrayTek VigorAP 805, 905 and 962C access points to DrayOS5 firmware 5.1.2 or later. Until then, make sure the web management interface cannot be reached from the internet or from untrusted networks such as guest Wi-Fi.
+- **[musl libc](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-musl-regcomp-overflow-107891-incomplete-fix) — Act soon / Mitigate:** Watch for and install your distribution's musl update that includes the December 29 follow-up patch, such as Alpine's musl package, and rebuild container images and statically linked programs on it. If you build musl yourself, apply the follow-up patch from the maintainer's December 29 post on top of the original fix. Until then, avoid passing untrusted regular expressions to regcomp in musl-based services.
 - **[rsync](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-rsync-daemon-auth-users-155834-155835) — Monitor / Update:** If you run an rsync daemon with \`auth users\` rules that use @group entries, update to rsync 3.5.3 (or your distribution's patched package when it ships). Until then, avoid accounts that share a UID and review deny and read-only rules for case-insensitive account lookups.
 
 <!-- END GENERATED EDITION -->
