@@ -1,0 +1,217 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-30",
+  "coverage_start": "2026-12-30",
+  "coverage_end": "2026-12-30",
+  "published_at": "2026-12-30T08:19:08Z",
+  "updated_at": "2026-12-30T08:19:08Z",
+  "corrections": [
+    {
+      "at": "2026-12-30T08:19:08Z",
+      "summary": "12 AM PT social scan: started the December 30 edition with an Act now item for mass exploitation of Citrix NetScaler CVE-2026-19490 documented by SOCRadar, and an Act soon item for Cinc Server CVE-2026-160458 (account takeover through forged oc-id reset links, fixed in 15.10.136).",
+      "item_ids": [
+        "citrix-netscaler-19490-mass-exploitation",
+        "cinc-chef-server-oc-id-160458"
+      ]
+    }
+  ],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "citrix-netscaler-19490-mass-exploitation",
+      "product": "Citrix NetScaler ADC and Gateway",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-30T08:11:34Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Mass exploitation of this authentication bypass was documented on December 24, 2026, CISA lists it as exploited, and a list of vulnerable gateways has been shared among other attackers.",
+      "cves": [
+        "CVE-2026-19490"
+      ],
+      "affected": "Citrix NetScaler ADC and NetScaler Gateway builds older than 14.1-73.64 and 13.1-64.43, according to SOCRadar's report. Citrix fixed the flaw about four months before the December 2026 campaign.",
+      "fixes": [
+        {
+          "component": "NetScaler ADC and Gateway 14.1",
+          "version": "14.1-73.64",
+          "platform": null,
+          "branch": "14.1",
+          "cves": [
+            "CVE-2026-19490"
+          ],
+          "source_ids": [
+            "socradar-netscaler-19490"
+          ]
+        },
+        {
+          "component": "NetScaler ADC and Gateway 13.1",
+          "version": "13.1-64.43",
+          "platform": null,
+          "branch": "13.1",
+          "cves": [
+            "CVE-2026-19490"
+          ],
+          "source_ids": [
+            "socradar-netscaler-19490"
+          ]
+        }
+      ],
+      "summary": "SOCRadar reported on December 29, 2026 that on December 24 an operator scanned 9,337 internet-facing Citrix NetScaler endpoints for CVE-2026-19490, an authentication bypass Citrix fixed months earlier. 94 of them handed out a valid session without a login within minutes. SOCRadar rebuilt the campaign from the operator's exposed server. It found an attempt to get root access on six gateways that did not appear to work, and a list of vulnerable gateways that at least 34 other IP addresses downloaded. CISA added CVE-2026-19490 to its Known Exploited Vulnerabilities catalog on September 9, 2026.",
+      "action": "Upgrade NetScaler ADC and Gateway to 14.1-73.64 or 13.1-64.43 or later, then end all active sessions, because a stolen session keeps working after the upgrade. If your gateway was on an unfixed build around December 24, look for sessions and configuration changes you can't explain.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "cisa-kev-20261229",
+          "socradar-netscaler-19490"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-19490",
+          "listed": true,
+          "date_added": "2026-09-09",
+          "source_ids": [
+            "cisa-kev-20261229"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "socradar-netscaler-19490",
+          "kind": "researcher_report",
+          "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/",
+          "label": "SOCRadar: CVE-2026-19490 mass exploitation hits 94 NetScaler endpoints (Dec 29, 2026)",
+          "checked_at": "2026-12-30T08:19:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nvd-2026-19490",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19490",
+          "label": "NVD: CVE-2026-19490",
+          "checked_at": "2026-12-30T08:19:08Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev-20261229",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (release 2026.12.29, checked Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T08:19:08Z",
+          "supports": [
+            "kev",
+            "exploitation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cinc-chef-server-oc-id-160458",
+      "product": "Cinc Server and Progress Chef Infra Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://cinc.sh/blog/2026/12/cve-2026-160458-oc-id-links/",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-30T08:11:34Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Anyone who can reach the server's /id/ pages may be able to reset a user's password without a login, including the built-in pivotal superuser, which controls the whole server. Exploitation has not been reported.",
+      "cves": [
+        "CVE-2026-160458"
+      ],
+      "affected": "Cinc Server 14.14.1 through 15.10.127 and later 15.x builds without the fix, plus unstable-channel 14.0.58 through 14.13.42. The Cinc project says Progress Chef Infra Server 12.1.0 through 15.10.137, the newest version it checked, is affected too.",
+      "fixes": [
+        {
+          "component": "Cinc Server",
+          "version": "15.10.136",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160458"
+          ],
+          "source_ids": [
+            "cinc-advisory-160458"
+          ]
+        }
+      ],
+      "summary": "The Cinc project disclosed on December 29, 2026 that oc-id, the account-management service behind the server's /id/ pages, signs its password-reset and email-change links with a fixed default key from its public source code rather than a per-server secret. An unauthenticated attacker who knows a username and email address and can reach /id/ can forge a valid reset link and set that user's password. The project says the built-in pivotal superuser appears exposed on every install, and that LDAP and SAML servers are affected too. It found this by reading the code and has not tested it on a live server. Cinc Server 15.10.136 has the fix. The code comes from Chef Infra Server, and the project did not list a fixed Chef version. CISA's Known Exploited Vulnerabilities catalog does not list it.",
+      "action": "Upgrade Cinc Server to 15.10.136 or later. If you can't upgrade right away, or you run Progress Chef Infra Server, apply the workaround in the Cinc advisory and make sure the /id/ pages cannot be reached from untrusted networks. After upgrading, follow the advisory's after-upgrade steps, and look for password or email changes you didn't make.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160458",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-20261229"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cinc-advisory-160458",
+          "kind": "vendor_advisory",
+          "url": "https://cinc.sh/blog/2026/12/cve-2026-160458-oc-id-links/",
+          "label": "Cinc: Security advisory, account takeover through oc-id links (CVE-2026-160458), Dec 29, 2026",
+          "checked_at": "2026-12-30T08:19:08Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160458",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160458",
+          "label": "CVE-2026-160458 record from MITRE (published Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T08:19:08Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev-20261229",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (release 2026.12.29, checked Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T08:19:08Z",
+          "supports": [
+            "kev"
+          ]
+        }
+      ]
+    }
+  ]
+}
