@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-30",
   "coverage_end": "2026-12-30",
   "published_at": "2026-12-30T08:19:08Z",
-  "updated_at": "2026-12-30T19:33:23Z",
+  "updated_at": "2026-12-30T22:19:02Z",
   "corrections": [
     {
       "at": "2026-12-30T08:19:08Z",
@@ -50,6 +50,14 @@
       "summary": "Added vCenter CVE-2026-149566 as Act now: CISA added it to its Known Exploited Vulnerabilities catalog today, and Broadcom fixed it in VMSA-2026-0012.",
       "item_ids": [
         "vmware-vcenter-sendmail-149566-kev"
+      ]
+    },
+    {
+      "at": "2026-12-30T22:19:02Z",
+      "summary": "2 PM PT social scan (recovered from the 12 PM run): added Act now guidance for four malicious desktop store apps aimed at Roblox developers (Ro Workspace, Rojo Desktop, ForgeGUI, Notus AI) reported by Unit 42, and an early signal that the new Linux/VC2 botnet carries an exploit for PHP CVE-2026-128988 (fixed December 17).",
+      "item_ids": [
+        "unit42-roblox-dev-desktop-store-apps-malware-2026-12",
+        "php-128988-linux-vc2-botnet-exploit-2026-12"
       ]
     }
   ],
@@ -951,6 +959,162 @@
           "checked_at": "2026-12-30T19:33:23Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit42-roblox-dev-desktop-store-apps-malware-2026-12",
+      "product": "Ro Workspace, Rojo Desktop, ForgeGUI and Notus AI desktop store apps (Windows)",
+      "audience": "end_users",
+      "kind": "incident",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://x.com/Unit42_Intel/status/2138339352895721509",
+        "original_published_at": "2026-12-30T18:20:04Z",
+        "first_seen_at": "2026-12-30T20:25:55.627Z",
+        "detected_via": "x:exploitation"
+      },
+      "priority": "act_now",
+      "action_type": "investigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "Palo Alto Networks Unit 42 says four apps from an official desktop app store ran remote scripts that delivered a Roblox cookie stealer, a VBScript remote-control implant and a .NET remote access trojan. The store has taken them down, but copies already installed are not removed by that.",
+      "cves": [],
+      "affected": "Anyone who installed Ro Workspace, Rojo Desktop, ForgeGUI or Notus AI from a desktop app store. Unit 42 says none of them is affiliated with the real Rojo project.",
+      "fixes": [],
+      "summary": "Unit 42 reported on December 30, 2026 that four Electron apps distributed through an official desktop application store were malicious: Ro Workspace, Rojo Desktop and ForgeGUI posed as Roblox and Rojo developer tools, and Notus AI used an AI coding-agent lure. On launch, each app fetched remote content and ran scripts that Unit 42 links to a Roblox cookie stealer, a VBScript command-and-control implant and a .NET remote access trojan; Notus AI also set itself to start hidden at login and could capture screenshots. Unit 42 notified the store and says all four apps are now offline.",
+      "action": "Check Windows PCs, especially those used for Roblox development, for Ro Workspace, Rojo Desktop, ForgeGUI or Notus AI. If one was installed, uninstall it, treat the PC as compromised and check it with your security tools, then sign out of Roblox everywhere and change the Roblox password and other passwords used on that PC from a clean device.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "unit42-timely-2026-12-30-store-apps"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "unit42-timely-2026-12-30-store-apps",
+          "kind": "researcher_report",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt",
+          "label": "Unit 42 timely threat intel: Four malicious desktop store apps targeting Roblox developers (Dec 30, 2026)",
+          "checked_at": "2026-12-30T20:32:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "x-unit42-intel-store-apps",
+          "kind": "social_report",
+          "url": "https://x.com/Unit42_Intel/status/2138339352895721509",
+          "label": "Unit 42 on X: malicious desktop store apps (Dec 30, 2026)",
+          "checked_at": "2026-12-30T20:32:23Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "php-128988-linux-vc2-botnet-exploit-2026-12",
+      "product": "PHP (sites using a legacy East Asian charset)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://blog.malwaremustdie.org/2026/12/mmd-074-2026-linuxvc2-yet-another-elf.html",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-30T20:27:22.651Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "A MalwareMustDie analysis says a new Linux IoT botnet it calls Linux/VC2 carries a scanner and exploits that include PHP CVE-2026-128988, which PHP fixed on December 17. CISA has not listed it as exploited.",
+      "cves": [
+        "CVE-2026-128988"
+      ],
+      "affected": "Per the report, PHP sites that use a legacy East Asian charset (GBK, GB18030, Big5 or Shift_JIS) on PHP releases from before the December 17, 2026 security releases.",
+      "fixes": [],
+      "summary": "MalwareMustDie published an analysis of a new Linux IoT botnet, Linux/VC2, whose domains were registered on December 19 and whose sample a honeypot received on December 27. The report says the bot spreads through weak telnet passwords and a set of exploits for older router, camera and ThinkPHP flaws, plus PHP CVE-2026-128988, a shell-escaping weakness with legacy charsets that PHP fixed in its December 17 releases. Infected devices are reportedly rented out as proxy exits. This is one researcher's malware analysis; no vendor or CISA confirmation of exploitation in the wild yet.",
+      "action": "Check whether any PHP site you run uses a GBK, GB18030, Big5 or Shift_JIS charset and is still on a PHP build from before December 17, 2026; see the December 17 PHP security release item for the fixed versions. Watch for a CISA KEV listing.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "mmd-074-2026-linux-vc2"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-128988",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-128988",
+          "probability": 0.03726,
+          "score_date": "2026-12-30",
+          "source_ids": [
+            "first-epss-128988"
+          ]
+        }
+      ],
+      "gaps": "One researcher report. It lists the exploit as included in the bot; it does not say how many PHP sites were attacked.",
+      "sources": [
+        {
+          "id": "mmd-074-2026-linux-vc2",
+          "kind": "researcher_report",
+          "url": "https://blog.malwaremustdie.org/2026/12/mmd-074-2026-linuxvc2-yet-another-elf.html",
+          "label": "MalwareMustDie MMD-074-2026: Linux/VC2 ELF IoT botnet",
+          "checked_at": "2026-12-30T20:32:23Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 30, 2026)",
+          "checked_at": "2026-12-30T20:32:23Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-128988",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-128988",
+          "label": "FIRST EPSS for CVE-2026-128988 (Dec 30, 2026)",
+          "checked_at": "2026-12-30T20:32:23Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "x-dfir-radar-vc2",
+          "kind": "social_report",
+          "url": "https://x.com/DFIR_Radar/status/2138365074037232023",
+          "label": "X post on the Linux/VC2 botnet (Dec 30, 2026)",
+          "checked_at": "2026-12-30T20:32:23Z",
+          "supports": [
+            "summary"
           ]
         }
       ]
