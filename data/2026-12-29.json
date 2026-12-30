@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-30T04:24:40Z",
+  "updated_at": "2026-12-30T06:21:53Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -109,6 +109,13 @@
       "summary": "8 PM PT social scan: added an Act soon item for Star Micronics TSP100 receipt printers, which use hard-coded Telnet and web management credentials with no fixed firmware (CVE-2026-161538).",
       "item_ids": [
         "star-micronics-tsp100-hardcoded-creds-161538"
+      ]
+    },
+    {
+      "at": "2026-12-30T06:21:53Z",
+      "summary": "10 PM PT run: the musl libc item now lists CVE-2026-162324, the new CVE for the incomplete regcomp fix, and CVE-2026-162325, a separate Netlink flaw in getifaddrs and if_nameindex fixed in the same round; the action now covers both.",
+      "item_ids": [
+        "musl-regcomp-overflow-107891-incomplete-fix"
       ]
     }
   ],
@@ -2568,12 +2575,14 @@
       "fix_status": "unavailable",
       "priority_reason": "musl's maintainer says the October fix for this heap overflow left some paths open, so systems patched only for the original advisory are still exposed. The risk applies to programs that compile regular expressions from untrusted input.",
       "cves": [
-        "CVE-2026-107891"
+        "CVE-2026-107891",
+        "CVE-2026-162324",
+        "CVE-2026-162325"
       ],
-      "affected": "musl libc before 1.2.7 according to the CVE record, plus builds that carry only the original October 2026 fix without the December 29 follow-up patch. musl is the C library of Alpine Linux and many small container images and embedded systems.",
+      "affected": "musl libc before 1.2.7 according to the CVE records, including builds that carry only the original October 2026 regcomp fix without the December 29 follow-up patch. musl is the C library of Alpine Linux and many small container images and embedded systems.",
       "fixes": [],
-      "summary": "CVE-2026-107891 is a set of integer overflows in musl libc's regcomp that can lead to wrong allocation sizes and out-of-bounds heap writes when a program compiles an untrusted regular expression (CVSS 3.1 8.1). On December 29, 2026, musl maintainer Rich Felker posted to the musl and oss-security lists that the original fix was incomplete, and published a second patch to apply on top of it. CISA's Known Exploited Vulnerabilities catalog does not list it.",
-      "action": "Watch for and install your distribution's musl update that includes the December 29 follow-up patch, such as Alpine's musl package, and rebuild container images and statically linked programs on it. If you build musl yourself, apply the follow-up patch from the maintainer's December 29 post on top of the original fix. Until then, avoid passing untrusted regular expressions to regcomp in musl-based services.",
+      "summary": "CVE-2026-107891 is a set of integer overflows in musl libc's regcomp that can lead to wrong allocation sizes and out-of-bounds heap writes when a program compiles an untrusted regular expression (CVSS 3.1 8.1). On December 29, 2026, musl maintainer Rich Felker posted to the musl and oss-security lists that the original fix was incomplete, and published a second patch to apply on top of it. MITRE assigned CVE-2026-162324 to that incomplete fix on December 30, 2026 (UTC). A separate record published the same day, CVE-2026-162325, says musl before 1.2.7 accepts Netlink packets without nl_pid and MSG_TRUNC checks, which may let a process with CAP_NET_ADMIN write to unintended memory when a program calls getifaddrs or if_nameindex. CISA's Known Exploited Vulnerabilities catalog does not list any of them.",
+      "action": "Watch for and install your distribution's musl update that includes the December 2026 patches for CVE-2026-162324 and CVE-2026-162325, such as Alpine's musl package, and rebuild container images and statically linked programs on it. If you build musl yourself, apply the maintainer's follow-up patches from the musl and oss-security lists. Until then, avoid passing untrusted regular expressions to regcomp in musl-based services, and don't grant CAP_NET_ADMIN to containers that don't need it.",
       "exploitation": {
         "status": "unknown",
         "source_ids": []
@@ -2585,6 +2594,22 @@
           "date_added": null,
           "source_ids": [
             "cisa-kev-dec29-1748"
+          ]
+        },
+        {
+          "cve": "CVE-2026-162324",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-dec30-2200"
+          ]
+        },
+        {
+          "cve": "CVE-2026-162325",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-dec30-2200"
           ]
         }
       ],
@@ -2652,6 +2677,50 @@
           "checked_at": "2026-12-30T00:24:52Z",
           "supports": [
             "epss"
+          ]
+        },
+        {
+          "id": "cve-2026-162324",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-162324",
+          "label": "CVE-2026-162324 record from MITRE (published Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T06:21:53Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cve-2026-162325",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-162325",
+          "label": "CVE-2026-162325 record from MITRE (published Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T06:21:53Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "openwall-musl-netlink-162325",
+          "kind": "vendor_advisory",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/30/3",
+          "label": "oss-security post on the musl Netlink fix (CVE-2026-162325)",
+          "checked_at": "2026-12-30T06:21:53Z",
+          "supports": [
+            "summary",
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev-dec30-2200",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T06:21:53Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
