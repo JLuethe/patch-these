@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-30T06:21:53Z",
+  "updated_at": "2026-12-30T06:32:32Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -116,6 +116,13 @@
       "summary": "10 PM PT run: the musl libc item now lists CVE-2026-162324, the new CVE for the incomplete regcomp fix, and CVE-2026-162325, a separate Netlink flaw in getifaddrs and if_nameindex fixed in the same round; the action now covers both.",
       "item_ids": [
         "musl-regcomp-overflow-107891-incomplete-fix"
+      ]
+    },
+    {
+      "at": "2026-12-30T06:32:32Z",
+      "summary": "10 PM PT run: added an Act soon item for six TP-Link Omada Controller flaws, including CVE-2026-126502, which can let someone who reaches the controller's cluster service run code; fixed in Software Controller 6.4.0.53 and December 2026 hardware firmware.",
+      "item_ids": [
+        "tplink-omada-controller-126502"
       ]
     }
   ],
@@ -3106,6 +3113,230 @@
           "checked_at": "2026-12-30T04:24:40Z",
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tplink-omada-controller-126502",
+      "product": "TP-Link Omada Controller",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.tp-link.com/us/support/faq/5454/",
+        "original_published_at": "2026-12-29T20:19:08Z",
+        "first_seen_at": "2026-12-30T06:13:57Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Someone who can reach the controller's internal cluster service can run code on the controller (CVE-2026-126502, CVSS 4 9.3) or call cluster functions without logging in (CVE-2026-126504). Exploitation has not been reported.",
+      "cves": [
+        "CVE-2026-126501",
+        "CVE-2026-126502",
+        "CVE-2026-126503",
+        "CVE-2026-126504",
+        "CVE-2026-126505",
+        "CVE-2026-126506"
+      ],
+      "affected": "Omada Software Controller on Windows and Linux, and Omada Hardware Controllers OC220 V1 and V2, OC300 and OC400, before the fixed versions TP-Link lists in its December 29, 2026 advisory. The cluster-service flaws concern the controller's internal gRPC service used in cluster mode.",
+      "fixes": [
+        {
+          "component": "Omada Software Controller",
+          "version": "6.4.0.53",
+          "platform": "Linux",
+          "branch": null,
+          "cves": [
+            "CVE-2026-126501",
+            "CVE-2026-126502",
+            "CVE-2026-126503",
+            "CVE-2026-126504",
+            "CVE-2026-126505",
+            "CVE-2026-126506"
+          ],
+          "source_ids": [
+            "tplink-omada-faq-5454"
+          ]
+        },
+        {
+          "component": "Omada Software Controller",
+          "version": "6.4.0.53",
+          "platform": "Windows",
+          "branch": null,
+          "cves": [
+            "CVE-2026-126501",
+            "CVE-2026-126502",
+            "CVE-2026-126503",
+            "CVE-2026-126504",
+            "CVE-2026-126505",
+            "CVE-2026-126506"
+          ],
+          "source_ids": [
+            "tplink-omada-faq-5454"
+          ]
+        },
+        {
+          "component": "Omada Hardware Controller OC220 V1 firmware",
+          "version": "1.8.12 Build 20261212",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-126501",
+            "CVE-2026-126502",
+            "CVE-2026-126503",
+            "CVE-2026-126504",
+            "CVE-2026-126505",
+            "CVE-2026-126506"
+          ],
+          "source_ids": [
+            "tplink-omada-faq-5454"
+          ]
+        },
+        {
+          "component": "Omada Hardware Controller OC220 V2 firmware",
+          "version": "2.7.12 Build 20261212",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-126501",
+            "CVE-2026-126502",
+            "CVE-2026-126503",
+            "CVE-2026-126504",
+            "CVE-2026-126505",
+            "CVE-2026-126506"
+          ],
+          "source_ids": [
+            "tplink-omada-faq-5454"
+          ]
+        },
+        {
+          "component": "Omada Hardware Controller OC300 firmware",
+          "version": "1.37.12 Build 20261212",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-126501",
+            "CVE-2026-126502",
+            "CVE-2026-126503",
+            "CVE-2026-126504",
+            "CVE-2026-126505",
+            "CVE-2026-126506"
+          ],
+          "source_ids": [
+            "tplink-omada-faq-5454"
+          ]
+        },
+        {
+          "component": "Omada Hardware Controller OC400 firmware",
+          "version": "1.15.12 Build 20261212",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-126501",
+            "CVE-2026-126502",
+            "CVE-2026-126503",
+            "CVE-2026-126504",
+            "CVE-2026-126505",
+            "CVE-2026-126506"
+          ],
+          "source_ids": [
+            "tplink-omada-faq-5454"
+          ]
+        }
+      ],
+      "summary": "TP-Link published an advisory on December 29, 2026 for six flaws in its Omada network controllers. The most serious, CVE-2026-126502 (CVSS 4 9.3), is unsafe reflection in the internal cluster-coordination service that can let an attacker who can reach that service run code on the controller. CVE-2026-126504 (8.8) lets inter-node cluster functions be called without authentication, and the others cover a hard-coded gRPC encryption key, unsalted administrator password hashes, session data written to logs in plain text, and cluster encryption without integrity checks. Fixes are in Software Controller 6.4.0.53 and the December 2026 hardware controller firmware. CISA's Known Exploited Vulnerabilities catalog does not list them.",
+      "action": "Update Omada Software Controller to 6.4.0.53 or later, and OC220, OC300 and OC400 hardware controllers to the December 2026 firmware TP-Link lists (for example OC300 1.37.12). Until then, make sure the controller's cluster and management ports cannot be reached from the internet or untrusted networks. After updating, consider changing the controller administrator password, since older versions stored it unsalted and logged session data.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-126501",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-omada-check"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126502",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-omada-check"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126503",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-omada-check"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126504",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-omada-check"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126505",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-omada-check"
+          ]
+        },
+        {
+          "cve": "CVE-2026-126506",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-omada-check"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "tplink-omada-faq-5454",
+          "kind": "vendor_advisory",
+          "url": "https://www.tp-link.com/us/support/faq/5454/",
+          "label": "TP-Link: Security Advisory, multiple vulnerabilities in Omada Controller (Dec 29, 2026)",
+          "checked_at": "2026-12-30T06:32:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-126502",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-126502",
+          "label": "CVE-2026-126502 record from TP-Link (published Dec 29, 2026)",
+          "checked_at": "2026-12-30T06:32:32Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "cisa-kev-omada-check",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T06:32:32Z",
+          "supports": [
+            "kev"
           ]
         }
       ]

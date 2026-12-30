@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-29.md) · [Structured data](data/2026-12-29.json)
 
-Coverage: 29 December 2026. Updated: 29 Dec 2026 · 10:21 PM PST.
+Coverage: 29 December 2026. Updated: 29 Dec 2026 · 10:32 PM PST.
 
 ### Early signals: not yet verified
 
@@ -49,6 +49,7 @@ Coverage: 29 December 2026. Updated: 29 Dec 2026 · 10:21 PM PST.
 - **[Penpot (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-penpot-importer-sqli-ghsa-hj6w) — Act soon / Update:** Upgrade self-hosted Penpot to 2.20.2. If you cannot upgrade right away, disable open registration so that only trusted users can sign in.
 - **[Vite+ (vite-plus CLI, npm)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-vite-plus-pm-registry-162118-162142) — Act soon / Update:** Update Vite+ to 1.12.0 or later (1.12.0 is the newest npm release), which fixes both flaws. Until then, avoid launching Vite+ through npm or running pnpm through Vite+ in untrusted repositories.
 - **[Star Micronics TSP100](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-star-micronics-tsp100-hardcoded-creds-161538) — Act soon / Mitigate:** Keep TSP100 printers off the internet and off guest or other untrusted networks. Block Telnet (port 23) and the web management port to the printers from everything except the point-of-sale systems that need them, and turn off Telnet in the printer settings if you don't use it. Watch Star Micronics for a firmware update.
+- **[TP-Link Omada Controller](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-tplink-omada-controller-126502) — Act soon / Update:** Update Omada Software Controller to 6.4.0.53 or later, and OC220, OC300 and OC400 hardware controllers to the December 2026 firmware TP-Link lists (for example OC300 1.37.12). Until then, make sure the controller's cluster and management ports cannot be reached from the internet or untrusted networks. After updating, consider changing the controller administrator password, since older versions stored it unsalted and logged session data.
 - **[rsync](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-rsync-daemon-auth-users-155834-155835) — Monitor / Update:** If you run an rsync daemon with \`auth users\` rules that use @group entries, update to rsync 3.5.3 (or your distribution's patched package when it ships). Until then, avoid accounts that share a UID and review deny and read-only rules for case-insensitive account lookups.
 
 <!-- END GENERATED EDITION -->
