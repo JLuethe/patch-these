@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-29.md) · [Structured data](data/2026-12-29.json)
 
-Coverage: 29 December 2026. Updated: 29 Dec 2026 · 6:26 PM PST.
+Coverage: 29 December 2026. Updated: 29 Dec 2026 · 7:47 PM PST.
 
 ### Early signals: not yet verified
 
@@ -47,6 +47,7 @@ Coverage: 29 December 2026. Updated: 29 Dec 2026 · 6:26 PM PST.
 - **[musl libc](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-musl-regcomp-overflow-107891-incomplete-fix) — Act soon / Mitigate:** Watch for and install your distribution's musl update that includes the December 29 follow-up patch, such as Alpine's musl package, and rebuild container images and statically linked programs on it. If you build musl yourself, apply the follow-up patch from the maintainer's December 29 post on top of the original fix. Until then, avoid passing untrusted regular expressions to regcomp in musl-based services.
 - **[ScyllaDB Scylla Cloud](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-scylla-cloud-breach-dec2026) — Act soon / Rotate credentials:** If you use Scylla Cloud, follow the steps in ScyllaDB's notification email: change the password of every database user you own, review your allowed IP list and remove any address you do not recognize, and remove any database users, roles or permissions you did not create. If your cluster runs in your own cloud account, review the ScyllaCloud role's activity in your audit logs from December 16 00:00 to December 18 10:00 UTC and send the export to ScyllaDB support. Create new Scylla Cloud API tokens, since ScyllaDB revoked the old ones.
 - **[Penpot (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-penpot-importer-sqli-ghsa-hj6w) — Act soon / Update:** Upgrade self-hosted Penpot to 2.20.2. If you cannot upgrade right away, disable open registration so that only trusted users can sign in.
+- **[Vite+ (vite-plus CLI, npm)](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-vite-plus-pm-registry-162118-162142) — Act soon / Update:** Update Vite+ to 1.12.0 or later (1.12.0 is the newest npm release), which fixes both flaws. Until then, avoid launching Vite+ through npm or running pnpm through Vite+ in untrusted repositories.
 - **[rsync](https://jluethe.github.io/patch-these/digests/2026-12-29/#item-rsync-daemon-auth-users-155834-155835) — Monitor / Update:** If you run an rsync daemon with \`auth users\` rules that use @group entries, update to rsync 3.5.3 (or your distribution's patched package when it ships). Until then, avoid accounts that share a UID and review deny and read-only rules for case-insensitive account lookups.
 
 <!-- END GENERATED EDITION -->

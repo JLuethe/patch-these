@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-30T02:26:46Z",
+  "updated_at": "2026-12-30T03:47:26Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -95,6 +95,13 @@
       "item_ids": [
         "scylla-cloud-breach-dec2026",
         "penpot-importer-sqli-ghsa-hj6w"
+      ]
+    },
+    {
+      "at": "2026-12-30T03:47:26Z",
+      "summary": "7:45 PM PT feed alert: added an Act soon item for two Vite+ flaws, CVE-2026-162118 and CVE-2026-162142, where an untrusted repository can get code from an attacker-chosen registry run on a developer machine; both are fixed in vite-plus 1.12.0.",
+      "item_ids": [
+        "vite-plus-pm-registry-162118-162142"
       ]
     }
   ],
@@ -2786,6 +2793,157 @@
           "supports": [
             "fixes",
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vite-plus-pm-registry-162118-162142",
+      "product": "Vite+ (vite-plus CLI, npm)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
+        "original_published_at": "2026-12-30T00:21:53Z",
+        "first_seen_at": "2026-12-30T03:45:24Z",
+        "detected_via": "feed:github-advisories"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Opening an untrusted repository with older Vite+ releases can lead to code from an attacker-chosen registry running as the developer, and 1.12.0 fixes both advisories.",
+      "cves": [
+        "CVE-2026-162118",
+        "CVE-2026-162142"
+      ],
+      "affected": "npm vite-plus 0.1.0 through 1.11.1 for CVE-2026-162118 (GHSA-wjh6-3hx9-jchm) and 0.1.0 through 1.11.0 for CVE-2026-162142 (GHSA-ff83-cvp9-h5h3).",
+      "fixes": [
+        {
+          "component": "vite-plus (npm)",
+          "version": "1.12.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-162118"
+          ],
+          "source_ids": [
+            "ghsa-wjh6-3hx9-jchm"
+          ]
+        },
+        {
+          "component": "vite-plus (npm)",
+          "version": "1.11.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-162142"
+          ],
+          "source_ids": [
+            "ghsa-ff83-cvp9-h5h3"
+          ]
+        }
+      ],
+      "summary": "Two Vite+ advisories published December 29, 2026: CVE-2026-162118 (GHSA-wjh6-3hx9-jchm, CVSS 3.1 7.0) lets a malicious repository's registry settings, forwarded by npm, redirect Vite+'s managed package-manager download, and CVE-2026-162142 (GHSA-ff83-cvp9-h5h3, CVSS 3.1 7.8) lets a repository's .npmrc plant a shared pnpm binary that Vite+'s global pnpm shim and other projects later run. Both lead to code running with the developer's permissions. No exploitation has been reported.",
+      "action": "Update Vite+ to 1.12.0 or later (1.12.0 is the newest npm release), which fixes both flaws. Until then, avoid launching Vite+ through npm or running pnpm through Vite+ in untrusted repositories.",
+      "steps": [
+        "Update vite-plus (the global vp CLI) to 1.12.0 or later.",
+        "Until you can, do not launch Vite+ through npm or run pnpm through Vite+ in repositories you do not trust.",
+        "If you ran pnpm through an older Vite+ in an untrusted repository, treat that machine's shared Vite+ pnpm install as suspect and review GHSA-ff83-cvp9-h5h3."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-162118",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        },
+        {
+          "cve": "CVE-2026-162142",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-162118",
+          "score": 7,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-wjh6-3hx9-jchm"
+          ]
+        },
+        {
+          "cve": "CVE-2026-162142",
+          "score": 7.8,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ghsa-ff83-cvp9-h5h3"
+          ]
+        }
+      ],
+      "epss": [],
+      "sources": [
+        {
+          "id": "ghsa-wjh6-3hx9-jchm",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
+          "label": "GitHub advisory GHSA-wjh6-3hx9-jchm: Vite+ code execution via project registry settings forwarded by npm (Dec 29, 2026)",
+          "checked_at": "2026-12-30T03:47:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ghsa-ff83-cvp9-h5h3",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/advisories/GHSA-ff83-cvp9-h5h3",
+          "label": "GitHub advisory GHSA-ff83-cvp9-h5h3: Vite+ repository .npmrc can plant a shared pnpm binary (Dec 29, 2026)",
+          "checked_at": "2026-12-30T03:47:26Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "npm-vite-plus",
+          "kind": "vendor_advisory",
+          "url": "https://www.npmjs.com/package/vite-plus",
+          "label": "npm registry: vite-plus releases (latest 1.12.0)",
+          "checked_at": "2026-12-30T03:47:26Z",
+          "supports": [
+            "action"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (version 2026.12.29)",
+          "checked_at": "2026-12-30T03:47:26Z",
+          "supports": [
+            "kev"
           ]
         }
       ]
