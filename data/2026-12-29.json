@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-30T03:47:26Z",
+  "updated_at": "2026-12-30T04:24:40Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -102,6 +102,13 @@
       "summary": "7:45 PM PT feed alert: added an Act soon item for two Vite+ flaws, CVE-2026-162118 and CVE-2026-162142, where an untrusted repository can get code from an attacker-chosen registry run on a developer machine; both are fixed in vite-plus 1.12.0.",
       "item_ids": [
         "vite-plus-pm-registry-162118-162142"
+      ]
+    },
+    {
+      "at": "2026-12-30T04:24:40Z",
+      "summary": "8 PM PT social scan: added an Act soon item for Star Micronics TSP100 receipt printers, which use hard-coded Telnet and web management credentials with no fixed firmware (CVE-2026-161538).",
+      "item_ids": [
+        "star-micronics-tsp100-hardcoded-creds-161538"
       ]
     }
   ],
@@ -2944,6 +2951,92 @@
           "checked_at": "2026-12-30T03:47:26Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "star-micronics-tsp100-hardcoded-creds-161538",
+      "product": "Star Micronics TSP100",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://vuldb.com/cve/CVE-2026-161538",
+        "original_published_at": "2026-12-30T00:19:14Z",
+        "first_seen_at": "2026-12-30T04:16:18Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "unavailable",
+      "priority_reason": "The Telnet service and web management interface use hard-coded credentials, details are public, and no fixed firmware exists. Exploitation has not been reported.",
+      "cves": [
+        "CVE-2026-161538"
+      ],
+      "affected": "Star Micronics TSP100 receipt printers with firmware up to the 20261202 build, according to the CVE record. Other models were not named.",
+      "fixes": [],
+      "summary": "A CVE published by VulDB on December 30, 2026 (UTC) says the Telnet service and web management interface of Star Micronics TSP100 receipt printers use hard-coded credentials, so anyone who can reach those services over the network can log in. The record says details are public and that Star Micronics did not respond when contacted before disclosure, so no fixed firmware is listed. VulDB rates it 9.3 (CVSS 4) and 10.0 (CVSS 3.1). CISA's Known Exploited Vulnerabilities catalog does not list it.",
+      "action": "Keep TSP100 printers off the internet and off guest or other untrusted networks. Block Telnet (port 23) and the web management port to the printers from everything except the point-of-sale systems that need them, and turn off Telnet in the printer settings if you don't use it. Watch Star Micronics for a firmware update.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-161538",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-1538-check"
+          ]
+        }
+      ],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "cve-2026-161538",
+          "kind": "cve_record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161538",
+          "label": "CVE-2026-161538 record from VulDB (published Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T04:24:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
+          ]
+        },
+        {
+          "id": "vuldb-161538",
+          "kind": "cve_record",
+          "url": "https://vuldb.com/cve/CVE-2026-161538",
+          "label": "VulDB entry for CVE-2026-161538",
+          "checked_at": "2026-12-30T04:24:40Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev-1538-check",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 30, 2026 UTC)",
+          "checked_at": "2026-12-30T04:24:40Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "x-sotongshi-tsp100",
+          "kind": "social_report",
+          "url": "https://x.com/sotongshi/status/2138120021155156332",
+          "label": "Post on X flagging the TSP100 CVE",
+          "checked_at": "2026-12-30T04:24:40Z",
+          "supports": [
+            "summary"
           ]
         }
       ]
