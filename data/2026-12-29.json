@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-30T06:32:32Z",
+  "updated_at": "2026-12-30T22:30:03Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -123,6 +123,13 @@
       "summary": "10 PM PT run: added an Act soon item for six TP-Link Omada Controller flaws, including CVE-2026-126502, which can let someone who reaches the controller's cluster service run code; fixed in Software Controller 6.4.0.53 and December 2026 hardware firmware.",
       "item_ids": [
         "tplink-omada-controller-126502"
+      ]
+    },
+    {
+      "at": "2026-12-30T22:30:03Z",
+      "summary": "Updated the mailcow SOGo file-read item: the flaw is CVE-2026-160795, Alinto released SOGo and SOPE 5.12.15 on December 30 and says it is actively exploited.",
+      "item_ids": [
+        "mailcow-sogo-unauth-file-read-2026-12b"
       ]
     }
   ],
@@ -398,32 +405,80 @@
       "priority": "act_now",
       "action_type": "update",
       "fix_status": "available",
-      "priority_reason": "The mailcow maintainers call this a critical update: anyone can read files from the SOGo container without logging in and use them to reach every mailbox, SOGo is on by default, and they have reports that the bug is already being exploited.",
-      "cves": [],
-      "affected": "mailcow: dockerized installations before 2026-12b with SOGo enabled (the default). The maintainers say no upstream SOGo release contains the fix yet.",
+      "priority_reason": "Alinto says the unauthenticated SOGo file-read flaw CVE-2026-160795 is being actively exploited. It lets anyone read files on the server, including sogo.conf and its passwords, and the mailcow maintainers say it gives access to every mailbox. SOGo is on by default in mailcow.",
+      "cves": [
+        "CVE-2026-160795"
+      ],
+      "affected": "SOGo and SOPE before 5.12.15 (CVE-2026-160795), including mailcow: dockerized installations before 2026-12b with SOGo enabled (the default) and other mail suites that bundle SOGo.",
       "fixes": [
         {
           "component": "mailcow: dockerized",
           "version": "2026-12b",
           "platform": null,
           "branch": null,
-          "cves": [],
+          "cves": [
+            "CVE-2026-160795"
+          ],
           "source_ids": [
             "mailcow-2026-12b"
           ]
+        },
+        {
+          "component": "SOGo",
+          "version": "5.12.15",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160795"
+          ],
+          "source_ids": [
+            "sogo-5-12-15-news",
+            "cve-2026-160795-record"
+          ]
+        },
+        {
+          "component": "SOPE",
+          "version": "5.12.15",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160795"
+          ],
+          "source_ids": [
+            "cve-2026-160795-record"
+          ]
         }
       ],
-      "summary": "mailcow's 2026-12b release (December 28, 2026) fixes a SOGo bug that lets anyone read files from the SOGo container without a login and, with them, get access to every mailbox. The maintainers say the fix has been in the SOGo sources for more than three weeks without a SOGo release, so they applied it themselves, and that they have reports the bug is already being exploited. No CVE is named. It is not clear from the release notes whether this is the same SOGo flaw as the session cookie SQL injection in the December 28 edition.",
-      "action": "Update mailcow to 2026-12b now. If you set DOVECOT_MASTER_PASS in mailcow.conf, change it after the update. If you cannot update yet, use one of the workarounds in the release notes (turning off SOGo with SKIP_SOGO=y, which disables webmail, CalDAV/CardDAV and ActiveSync, or the provided nginx rules) and restart. Other suites that bundle SOGo should watch for a SOGo release with this fix.",
+      "summary": "An unauthenticated path traversal in SOPE, the framework under SOGo webmail, lets anyone read files the SOGo process can read, including sogo.conf and its passwords (CVE-2026-160795, published December 29, 2026). mailcow patched it in its 2026-12b release on December 28 and reported exploitation. On December 30 Alinto released SOGo 5.12.15, saying the file-read flaw is actively exploited; the same release fixes several other security bugs, including SQL injections, authentication issues and an IMAP command injection. Alinto notes that updating does not change passwords that may already have been stolen. CISA has not listed the CVE as exploited.",
+      "action": "Update mailcow to 2026-12b, or update both SOGo and SOPE to 5.12.15 or later and restart SOGo. Then follow Alinto's security advisory to check whether you were attacked, and change the passwords stored in sogo.conf (and DOVECOT_MASTER_PASS in mailcow.conf, if set). If you cannot update yet, use the workarounds in the mailcow release notes.",
       "exploitation": {
-        "status": "reported",
+        "status": "confirmed",
         "source_ids": [
+          "sogo-5-12-15-news",
           "mailcow-2026-12b"
         ]
       },
-      "kev": [],
+      "kev": [
+        {
+          "cve": "CVE-2026-160795",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-160795"
+          ]
+        }
+      ],
       "cvss": [],
-      "epss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-160795",
+          "probability": 0.00875,
+          "score_date": "2026-12-30",
+          "source_ids": [
+            "first-epss-160795"
+          ]
+        }
+      ],
       "sources": [
         {
           "id": "mailcow-2026-12b",
@@ -448,6 +503,53 @@
           "checked_at": null,
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "sogo-5-12-15-news",
+          "kind": "vendor_advisory",
+          "url": "https://www.sogo.nu/news/2026/sogo-v51215-released.html",
+          "label": "Alinto: SOGo v5.12.15 released (Dec 30, 2026)",
+          "checked_at": "2026-12-30T22:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "exploitation",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cve-2026-160795-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160795",
+          "label": "CVE-2026-160795 record (published Dec 29, 2026)",
+          "checked_at": "2026-12-30T22:30:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cisa-kev-160795",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (checked Dec 30, 2026)",
+          "checked_at": "2026-12-30T22:30:03Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-160795",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-160795",
+          "label": "FIRST EPSS for CVE-2026-160795 (Dec 30, 2026)",
+          "checked_at": "2026-12-30T22:30:03Z",
+          "supports": [
+            "epss"
           ]
         }
       ]
