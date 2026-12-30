@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-29",
   "coverage_end": "2026-12-29",
   "published_at": "2026-12-29T08:34:09Z",
-  "updated_at": "2026-12-30T00:24:52Z",
+  "updated_at": "2026-12-30T02:26:46Z",
   "corrections": [
     {
       "at": "2026-12-29T08:34:09Z",
@@ -87,6 +87,14 @@
       "item_ids": [
         "draytek-vigorap-drayos5-89014-89015",
         "musl-regcomp-overflow-107891-incomplete-fix"
+      ]
+    },
+    {
+      "at": "2026-12-30T02:26:46Z",
+      "summary": "6 PM PT run: added an Act soon incident item for the Scylla Cloud breach (customers must change database user passwords and review allowed IPs) and an Act soon item for the critical Penpot importer SQL injection fixed in 2.20.2.",
+      "item_ids": [
+        "scylla-cloud-breach-dec2026",
+        "penpot-importer-sqli-ghsa-hj6w"
       ]
     }
   ],
@@ -2630,6 +2638,154 @@
           "checked_at": "2026-12-30T00:24:52Z",
           "supports": [
             "epss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scylla-cloud-breach-dec2026",
+      "product": "ScyllaDB Scylla Cloud",
+      "audience": "applications_and_servers",
+      "kind": "incident",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/",
+        "original_published_at": "2026-12-19T00:00:00Z",
+        "first_seen_at": "2026-12-30T02:22:38.123Z",
+        "detected_via": "x:file_request"
+      },
+      "priority": "act_soon",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "ScyllaDB confirmed that an attacker reached stored database passwords for customer clusters and read data from some of them. Customers still have to change their own database user passwords and check their allowed IP lists.",
+      "cves": [],
+      "affected": "Scylla Cloud customers. ScyllaDB says only Scylla Cloud was affected, that it notified the 11 customers whose data was read, and that no release files were changed.",
+      "fixes": [],
+      "summary": "ScyllaDB says an attacker was inside its Scylla Cloud development, CI/CD and production environments from December 16 to December 19, 2026 (UTC). Its incident page, updated December 24 with the findings of the incident response firm NebuSec, says the attacker got in through a server-side request forgery flaw in an internet-reachable internal build-monitoring service, took a Jenkins administrator token and the credentials stored in Jenkins, reached stored database passwords for customer clusters, opened network access to some clusters and read data from them. ScyllaDB notified the 11 customers whose data was read, rotated the credentials it manages, including database credentials on customer clusters, reset all Scylla Cloud user passwords and revoked customer API tokens.",
+      "action": "If you use Scylla Cloud, follow the steps in ScyllaDB's notification email: change the password of every database user you own, review your allowed IP list and remove any address you do not recognize, and remove any database users, roles or permissions you did not create. If your cluster runs in your own cloud account, review the ScyllaCloud role's activity in your audit logs from December 16 00:00 to December 18 10:00 UTC and send the export to ScyllaDB support. Create new Scylla Cloud API tokens, since ScyllaDB revoked the old ones.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "scylladb-incident-letter"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "scylladb-incident-letter",
+          "kind": "vendor_advisory",
+          "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/",
+          "label": "ScyllaDB: A Letter from Dor Laor on the Scylla Cloud Security Incident (Dec 19, updated Dec 24, 2026)",
+          "checked_at": "2026-12-30T02:26:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "nebusec-scylladb-report",
+          "kind": "researcher_report",
+          "url": "https://nebusec.ai/research/scylladb-security-incident/",
+          "label": "NebuSec: Investigating the ScyllaDB Cloud Security Incident (Dec 22, 2026)",
+          "checked_at": "2026-12-30T02:26:46Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "penpot-importer-sqli-ghsa-hj6w",
+      "product": "Penpot (self-hosted)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/penpot/penpot/security/advisories/GHSA-hj6w-xhw9-4j85",
+        "original_published_at": "2026-12-30T00:19:12Z",
+        "first_seen_at": "2026-12-30T02:18:45Z",
+        "detected_via": "x:execution"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Any logged-in user of a self-hosted Penpot server can get full database access, and Penpot rates the flaw critical (CVSS 9.9). Servers with open sign-up are most at risk.",
+      "cves": [],
+      "affected": "Penpot 2.20.1 and earlier for the importer SQL injection (GHSA-hj6w-xhw9-4j85); Penpot 2.19.3 and earlier for the registration flaw (GHSA-rm42-fgjx-722p).",
+      "fixes": [
+        {
+          "component": "Penpot",
+          "version": "2.20.2",
+          "platform": null,
+          "branch": "2.20",
+          "cves": [],
+          "source_ids": [
+            "penpot-ghsa-hj6w",
+            "penpot-release-2-20-2"
+          ]
+        },
+        {
+          "component": "Penpot",
+          "version": "2.19.6",
+          "platform": null,
+          "branch": "2.19",
+          "cves": [],
+          "source_ids": [
+            "penpot-ghsa-hj6w"
+          ]
+        }
+      ],
+      "summary": "Penpot 2.20.2, released December 29, 2026, fixes a SQL injection in the legacy (v1) .penpot file importer that gives any user full database access (GHSA-hj6w-xhw9-4j85, critical, CVSS 9.9; no CVE yet). The release also fixes GHSA-rm42-fgjx-722p (high, CVSS 8.8): a person who registers with someone else's unverified email address keeps access after the real owner verifies it. Penpot lists 2.19.6 as also fixing the SQL injection, but only 2.20.2 fixes the registration flaw.",
+      "action": "Upgrade self-hosted Penpot to 2.20.2. If you cannot upgrade right away, disable open registration so that only trusted users can sign in.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "penpot-ghsa-hj6w",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/penpot/penpot/security/advisories/GHSA-hj6w-xhw9-4j85",
+          "label": "Penpot advisory GHSA-hj6w-xhw9-4j85: SQL injection in legacy importer (critical)",
+          "checked_at": "2026-12-30T02:26:46Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "penpot-ghsa-rm42",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/penpot/penpot/security/advisories/GHSA-rm42-fgjx-722p",
+          "label": "Penpot advisory GHSA-rm42-fgjx-722p: unverified registration credentials survive (high)",
+          "checked_at": "2026-12-30T02:26:46Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "penpot-release-2-20-2",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/penpot/penpot/releases/tag/2.20.2",
+          "label": "Penpot 2.20.2 release notes (Dec 29, 2026)",
+          "checked_at": "2026-12-30T02:26:46Z",
+          "supports": [
+            "fixes",
+            "summary"
           ]
         }
       ]
