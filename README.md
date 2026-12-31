@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-31.md) · [Structured data](data/2026-12-31.json)
 
-Coverage: 31 December 2026. Updated: 31 Dec 2026 · 10:32 AM PST.
+Coverage: 31 December 2026. Updated: 31 Dec 2026 · 12:30 PM PST.
 
 ### Early signals: not yet verified
 
@@ -26,6 +26,7 @@ Coverage: 31 December 2026. Updated: 31 Dec 2026 · 10:32 AM PST.
 
 ### For app and server owners
 
+- **[TeamSpeak 3 Server](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-teamspeak-3-server-dos-exploited-3-15-0) — Act now / Update:** Update TeamSpeak 3 Server to 3.15.0 now (website download, Docker image teamspeaksystems/teamspeak3-server v3.15.0, or GitHub release). Back up the database first: servers upgrading from 3.13 face breaking configuration and database changes (schema version 35), and ServerQuery interfaces are disabled by default after the upgrade, so read doc/server\_upgrade.txt before restarting.
 - **[OAuth2 Proxy](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-oauth2-proxy-skip-auth-bypass-162896) — Act soon / Update:** Upgrade OAuth2 Proxy to 7.15.5. If you cannot upgrade right away, review and narrow any --skip-auth-route or --skip-auth-regex rules, and make sure the protected application does its own authorization where possible.
 - **[Kroki diagram server (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-kroki-tikz-rce-162920) — Act soon / Update:** Upgrade Kroki to 0.37.1 (or the matching container image). Until then, disable the TikZ renderer or keep the Kroki service off the internet and away from untrusted users.
 - **[MikoPBX](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-mikopbx-dialplan-injection-162911) — Act soon / Update:** Upgrade MikoPBX to 2026.12.32. Restrict which SIP trunks and peers can reach the PBX, and check call and system logs for unexpected caller numbers or recordings.

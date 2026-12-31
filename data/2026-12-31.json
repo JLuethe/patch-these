@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-31",
   "coverage_end": "2026-12-31",
   "published_at": "2026-12-31T08:29:01Z",
-  "updated_at": "2026-12-31T18:32:15Z",
+  "updated_at": "2026-12-31T20:30:55Z",
   "corrections": [
     {
       "at": "2026-12-31T08:29:01Z",
@@ -52,6 +52,13 @@
       "summary": "10 AM PT social scan: added an early signal for Huntress's report of mass malicious sign-ins to Foxit PDF SSO apps in Entra ID tenants.",
       "item_ids": [
         "foxit-pdf-sso-entra-app-secret-sign-ins-2026-12"
+      ]
+    },
+    {
+      "at": "2026-12-31T20:30:55Z",
+      "summary": "12 PM PT social scan: added TeamSpeak 3 Server 3.15.0, which fixes a denial-of-service flaw TeamSpeak says is being actively exploited.",
+      "item_ids": [
+        "teamspeak-3-server-dos-exploited-3-15-0"
       ]
     }
   ],
@@ -996,6 +1003,66 @@
             "summary",
             "affected",
             "priority_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teamspeak-3-server-dos-exploited-3-15-0",
+      "product": "TeamSpeak 3 Server",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://community.teamspeak.com/t/teamspeak-3-server-3-15-0-update-strongly-recommended/66207",
+        "original_published_at": "2026-12-31T17:28:57Z",
+        "first_seen_at": "2026-12-31T20:23:46.553Z",
+        "detected_via": "x:exploitation"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "TeamSpeak says users have reported that a denial-of-service flaw fixed in Server 3.15.0 is being actively exploited to knock TeamSpeak servers offline, and it asks every server administrator and hosting provider to update as soon as possible.",
+      "cves": [],
+      "affected": "Self-hosted TeamSpeak 3 Server installations before 3.15.0, including servers run by hosting providers. TeamSpeak has not published which earlier versions are affected.",
+      "fixes": [
+        {
+          "component": "TeamSpeak 3 Server",
+          "version": "3.15.0",
+          "platform": "cross_platform",
+          "branch": "3.x",
+          "cves": [],
+          "source_ids": [
+            "teamspeak-3150-announcement"
+          ]
+        }
+      ],
+      "summary": "On December 31, 2026, TeamSpeak released TeamSpeak 3 Server 3.15.0 as a stable release and said it fixes a denial-of-service vulnerability that can affect server availability. TeamSpeak says it has received reports from users that this vulnerability is being actively exploited to disrupt TeamSpeak servers. It is withholding technical details for now so administrators have time to update. The release also hardens connection handling and permission checks and updates third-party libraries.",
+      "action": "Update TeamSpeak 3 Server to 3.15.0 now (website download, Docker image teamspeaksystems/teamspeak3-server v3.15.0, or GitHub release). Back up the database first: servers upgrading from 3.13 face breaking configuration and database changes (schema version 35), and ServerQuery interfaces are disabled by default after the upgrade, so read doc/server_upgrade.txt before restarting.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "teamspeak-3150-announcement"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE id or technical details yet; TeamSpeak says it will disclose them later. Exploitation is based on user reports to TeamSpeak. Not in CISA KEV as of December 31, 2026.",
+      "sources": [
+        {
+          "id": "teamspeak-3150-announcement",
+          "kind": "vendor_advisory",
+          "url": "https://community.teamspeak.com/t/teamspeak-3-server-3-15-0-update-strongly-recommended/66207",
+          "label": "TeamSpeak Community: TeamSpeak 3 Server 3.15.0 | Update Strongly Recommended (Dec 31, 2026)",
+          "checked_at": "2026-12-31T20:30:55Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "fixes",
+            "action"
           ]
         }
       ]
