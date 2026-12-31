@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-31",
   "coverage_end": "2026-12-31",
   "published_at": "2026-12-31T08:29:01Z",
-  "updated_at": "2026-12-31T10:25:48Z",
+  "updated_at": "2026-12-31T12:27:50Z",
   "corrections": [
     {
       "at": "2026-12-31T08:29:01Z",
@@ -24,6 +24,13 @@
       "item_ids": [
         "privatecontent-wordpress-account-takeover-84255",
         "komento-joomla-4-0-9-incomplete-update-2025-54294"
+      ]
+    },
+    {
+      "at": "2026-12-31T12:27:50Z",
+      "summary": "4 AM PT social scan: ICP DAS item now notes that the UA-2200 and UA-5200 flaws have no known fix and a public proof of concept, per VulDB, and adds access restrictions to the action.",
+      "item_ids": [
+        "icp-das-u7526m-firmware-128800"
       ]
     }
   ],
@@ -516,8 +523,8 @@
           ]
         }
       ],
-      "summary": "On December 31, 2026 (UTC), CVE records CVE-2026-128800 through CVE-2026-128816 were published by ZUSO ART for the ICP DAS U-7526M. They describe missing authentication on administrative API functions and many operating-system command injection flaws in the web management API that run commands as root. Firmware 16.0.3.0 fixes them. Separate critical command injection flaws were also published the same day for the ICP DAS UA-2200 and UA-5200.",
-      "action": "Update U-7526M devices to firmware 16.0.3.0. Keep the web management interface off the internet and off untrusted networks, behind a firewall or VPN, and check other ICP DAS UA-series devices for vendor updates.",
+      "summary": "On December 31, 2026 (UTC), CVE records CVE-2026-128800 through CVE-2026-128816 were published by ZUSO ART for the ICP DAS U-7526M. They describe missing authentication on administrative API functions and many operating-system command injection flaws in the web management API that run commands as root. Firmware 16.0.3.0 fixes them. Separate critical command injection flaws were also published the same day for the ICP DAS UA-2200 and UA-5200. VulDB says ICP DAS did not respond to its disclosure, no fix is known for those two models, and a proof of concept is public.",
+      "action": "Update U-7526M devices to firmware 16.0.3.0. Keep the web management interface off the internet and off untrusted networks, behind a firewall or VPN. ICP DAS UA-2200 and UA-5200 have no known fix: allow management access only from trusted hosts and watch for a vendor update.",
       "cvss": [
         {
           "cve": "CVE-2026-128816",
@@ -573,6 +580,17 @@
           "checked_at": "2026-12-31T08:29:01Z",
           "supports": [
             "summary"
+          ]
+        },
+        {
+          "id": "vuldb-icpdas-ua2200",
+          "kind": "researcher_report",
+          "url": "https://vuldb.com/vuln/467776",
+          "label": "VulDB: ICP DAS UA-2200 OS command injection (vendor did not respond; PoC public)",
+          "checked_at": "2026-12-31T12:27:50Z",
+          "supports": [
+            "summary",
+            "action"
           ]
         }
       ]

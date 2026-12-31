@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-31.md) · [Structured data](data/2026-12-31.json)
 
-Coverage: 31 December 2026. Updated: 31 Dec 2026 · 2:25 AM PST.
+Coverage: 31 December 2026. Updated: 31 Dec 2026 · 4:27 AM PST.
 
 ### For everyone
 
@@ -25,7 +25,7 @@ Coverage: 31 December 2026. Updated: 31 Dec 2026 · 2:25 AM PST.
 - **[Kroki diagram server (self-hosted)](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-kroki-tikz-rce-162920) — Act soon / Update:** Upgrade Kroki to 0.37.1 (or the matching container image). Until then, disable the TikZ renderer or keep the Kroki service off the internet and away from untrusted users.
 - **[MikoPBX](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-mikopbx-dialplan-injection-162911) — Act soon / Update:** Upgrade MikoPBX to 2026.12.32. Restrict which SIP trunks and peers can reach the PBX, and check call and system logs for unexpected caller numbers or recordings.
 - **[ShortPixel Image Optimizer (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-shortpixel-image-optimizer-rce-159389) — Act soon / Update:** Update ShortPixel Image Optimizer to 6.6.4 or later on every WordPress site, or deactivate it until you can.
-- **[ICP DAS U-7526M industrial controller firmware](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-icp-das-u7526m-firmware-128800) — Act soon / Update:** Update U-7526M devices to firmware 16.0.3.0. Keep the web management interface off the internet and off untrusted networks, behind a firewall or VPN, and check other ICP DAS UA-series devices for vendor updates.
+- **[ICP DAS U-7526M industrial controller firmware](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-icp-das-u7526m-firmware-128800) — Act soon / Update:** Update U-7526M devices to firmware 16.0.3.0. Keep the web management interface off the internet and off untrusted networks, behind a firewall or VPN. ICP DAS UA-2200 and UA-5200 have no known fix: allow management access only from trusted hosts and watch for a vendor update.
 - **[PrivateContent (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-privatecontent-wordpress-account-takeover-84255) — Act soon / Update:** Update Private Content to 9.11.0 or later and PrivateContent Free to 1.6.0 or later. Then review administrator accounts and recent logins for anything you do not recognize.
 - **[Komento comments extension for Joomla](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-komento-joomla-4-0-9-incomplete-update-2025-54294) — Act soon / Update:** Update every Joomla site running Komento to 4.0.9, including sites already on 4.0.8, and confirm Joomla shows 4.0.9. Review Super User accounts for any you do not recognize.
 
