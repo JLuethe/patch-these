@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-30",
   "coverage_end": "2026-12-30",
   "published_at": "2026-12-30T08:19:08Z",
-  "updated_at": "2026-12-31T02:24:23Z",
+  "updated_at": "2026-12-31T04:20:40Z",
   "corrections": [
     {
       "at": "2026-12-30T08:19:08Z",
@@ -66,6 +66,13 @@
       "item_ids": [
         "eprosima-fast-dds-static-edp-162631",
         "asus-touchpad-asgcoinstaller-137719"
+      ]
+    },
+    {
+      "at": "2026-12-31T04:20:40Z",
+      "summary": "8 PM PT social scan: added the Zoho customer-records incident that Zoho confirmed on December 30, 2026.",
+      "item_ids": [
+        "zoho-customer-records-incident-2026-12"
       ]
     }
   ],
@@ -1368,6 +1375,50 @@
           "checked_at": "2026-12-31T02:24:23Z",
           "supports": [
             "kev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zoho-customer-records-incident-2026-12",
+      "product": "Zoho (customer records held by Zoho)",
+      "audience": "both",
+      "kind": "incident",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.zoho.com/blog/general/security-notice.html",
+        "original_published_at": null,
+        "first_seen_at": "2026-12-31T04:16:01Z",
+        "detected_via": "bluesky"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "fix_status": "not_applicable",
+      "priority_reason": "Zoho confirmed that customer contact, billing and contract details were copied. Criminals can use real invoice and renewal details to make fake payment requests look genuine, so finance teams at Zoho customers should expect convincing fraud attempts.",
+      "cves": [],
+      "affected": "Zoho customers whose records were in the system Zoho uses to keep customer records. Zoho says it is notifying affected customers directly. Data stored in Zoho applications and Zoho login credentials were not affected.",
+      "fixes": [],
+      "summary": "Zoho confirmed a security incident in a notice published December 30, 2026. Two Zoho employees fell victim to a social engineering attack and their work accounts were compromised, and one account was used to copy information from the system where Zoho keeps customer records. According to Zoho, the copied information may include customers' names, job titles, email addresses, phone numbers, company names and addresses; details of Zoho subscriptions, renewals, invoices, payments and contracts; and records of interactions with Zoho sales and support. Zoho says data stored in its applications, card and bank account numbers, and Zoho credentials such as password hashes and tokens were not exposed. Zoho says it has shut off the access and its investigation is continuing.",
+      "action": "If your organization uses Zoho, share Zoho's notice with your finance team and whoever manages your Zoho account. Verify any request to pay to a different bank account or by another payment method before paying, even when it mentions a real invoice or renewal date, and ignore unsolicited messages or calls that claim to be from Zoho. Zoho says it will never ask for your password, one-time code or backup code, ask you to approve a sign-in you did not start, or ask for payment to a personal account, by gift card or in cryptocurrency.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "sources": [
+        {
+          "id": "zoho-security-notice-20261230",
+          "kind": "vendor_advisory",
+          "url": "https://www.zoho.com/blog/general/security-notice.html",
+          "label": "Zoho: Security incident involving some customers' information (Dec 30, 2026)",
+          "checked_at": "2026-12-31T04:20:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action"
           ]
         }
       ]
