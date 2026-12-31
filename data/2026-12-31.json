@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-31",
   "coverage_end": "2026-12-31",
   "published_at": "2026-12-31T08:29:01Z",
-  "updated_at": "2026-12-31T14:26:34Z",
+  "updated_at": "2026-12-31T16:29:03Z",
   "corrections": [
     {
       "at": "2026-12-31T08:29:01Z",
@@ -38,6 +38,13 @@
       "summary": "6 AM PT full run: added a verified item for the second Easy Content Restriction (Joomla) security update, 6.1.1.2 and 5.2.2.3.",
       "item_ids": [
         "easy-content-restriction-joomla-second-security-update-2026-12"
+      ]
+    },
+    {
+      "at": "2026-12-31T16:29:03Z",
+      "summary": "8 AM PT social scan: added a verified Act now item for d0wnp0ur, an iOS 27 exploit kit served from compromised websites (fixed in iOS/iPadOS 27.3.1, iPadOS 26.7.4).",
+      "item_ids": [
+        "apple-ios-27-d0wnp0ur-exploit-kit-132519"
       ]
     }
   ],
@@ -819,6 +826,124 @@
           "checked_at": "2026-12-31T14:26:34Z",
           "supports": [
             "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-ios-27-d0wnp0ur-exploit-kit-132519",
+      "product": "Apple iOS and iPadOS (Safari)",
+      "audience": "end_users",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/",
+        "original_published_at": "2026-12-31T00:00:00Z",
+        "first_seen_at": "2026-12-31T16:25:13.630Z",
+        "detected_via": "x:exploitation"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Researchers found compromised websites delivering an iOS 27 exploit kit to visiting iPhones, built from public exploit code about 14 hours after it appeared. Visiting an affected site is enough, and the fix is already out.",
+      "cves": [
+        "CVE-2026-132519",
+        "CVE-2026-113897"
+      ],
+      "affected": "iPhones and iPads on iOS or iPadOS 27 before 27.3.1, and older iPads on iPadOS 26 before 26.7.4. The kit picks its payload by iOS version; the researchers observed attempts against iOS 27.0.1 through 27.2.",
+      "fixes": [
+        {
+          "component": "iOS and iPadOS",
+          "version": "27.3.1",
+          "platform": "ios",
+          "branch": "27.x",
+          "cves": [
+            "CVE-2026-132519",
+            "CVE-2026-113897"
+          ],
+          "source_ids": [
+            "iverify-d0wnp0ur"
+          ]
+        },
+        {
+          "component": "iPadOS (older iPads)",
+          "version": "26.7.4",
+          "platform": "ios",
+          "branch": "26.x",
+          "cves": [],
+          "source_ids": [
+            "reporturi-d0wnp0ur",
+            "iverify-d0wnp0ur"
+          ]
+        }
+      ],
+      "summary": "Report URI and iVerify reported on December 31, 2026 that a compromised website was serving d0wnp0ur, a new exploit kit for iOS 27 based on the public sl0pra1n Safari exploit. Report URI first saw it on December 28, about 14 hours after the exploit code was published, and recorded at least 449 changes as the attackers developed it on live sites. iVerify says the kit uses CVE-2026-132519 to break into Safari and CVE-2026-113897 to read files outside it, tries to steal Safari cookies and other private data, and read a system file on test iPhones; with a minor change, iVerify obtained Safari cookies. The researchers do not yet know how many visitors were affected and have not seen the attackers reach cookie theft.",
+      "action": "Update every iPhone and iPad on iOS or iPadOS 27 to 27.3.1 or later now (Settings > General > Software Update). iPads that stay on iPadOS 26 need 26.7.4 or later.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "reporturi-d0wnp0ur",
+          "iverify-d0wnp0ur"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-132519",
+          "probability": 0.00778,
+          "score_date": "2026-12-31",
+          "source_ids": [
+            "first-epss-d0wnp0ur"
+          ]
+        },
+        {
+          "cve": "CVE-2026-113897",
+          "probability": 0.00859,
+          "score_date": "2026-12-31",
+          "source_ids": [
+            "first-epss-d0wnp0ur"
+          ]
+        }
+      ],
+      "gaps": "Apple has not commented on d0wnp0ur, and neither CVE is in CISA KEV as of December 31, 2026 (16:00 UTC catalog). Report URI gives iOS 27.3 as the minimum patched version for the Safari flaw; iVerify recommends 27.3.1, which fixes both bugs the kit uses. The number of compromised visitors is unknown.",
+      "sources": [
+        {
+          "id": "reporturi-d0wnp0ur",
+          "kind": "researcher_report",
+          "url": "https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/",
+          "label": "Report URI (Scott Helme): Discovering d0wnp0ur, a new iOS 27 exploit kit in the wild (Dec 31, 2026)",
+          "checked_at": "2026-12-31T16:29:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "fixes"
+          ]
+        },
+        {
+          "id": "iverify-d0wnp0ur",
+          "kind": "researcher_report",
+          "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit",
+          "label": "iVerify: We watched attackers build d0wnp0ur, an iOS 27 exploit kit (Dec 31, 2026)",
+          "checked_at": "2026-12-31T16:29:03Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "exploitation",
+            "action"
+          ]
+        },
+        {
+          "id": "first-epss-d0wnp0ur",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-132519,CVE-2026-113897",
+          "label": "FIRST EPSS: CVE-2026-132519 and CVE-2026-113897 (Dec 31, 2026)",
+          "checked_at": "2026-12-31T16:29:03Z",
+          "supports": [
+            "epss"
           ]
         }
       ]

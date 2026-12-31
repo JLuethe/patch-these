@@ -13,10 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-31.md) · [Structured data](data/2026-12-31.json)
 
-Coverage: 31 December 2026. Updated: 31 Dec 2026 · 6:26 AM PST.
+Coverage: 31 December 2026. Updated: 31 Dec 2026 · 8:29 AM PST.
 
 ### For everyone
 
+- **[Apple iOS and iPadOS (Safari)](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-apple-ios-27-d0wnp0ur-exploit-kit-132519) — Act now / Update:** Update every iPhone and iPad on iOS or iPadOS 27 to 27.3.1 or later now (Settings &gt; General &gt; Software Update). iPads that stay on iPadOS 26 need 26.7.4 or later.
 - **[iTerm2 (macOS terminal)](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-iterm2-ssh-integration-command-injection-160199) — Act soon / Update:** Update iTerm2 to 3.7.11 (iTerm2 &gt; Check for Updates). Until then, avoid splitting or duplicating sessions connected to servers you do not trust.
 
 ### For app and server owners
