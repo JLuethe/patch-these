@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-31.md) · [Structured data](data/2026-12-31.json)
 
-Coverage: 31 December 2026. Updated: 31 Dec 2026 · 8:29 AM PST.
+Coverage: 31 December 2026. Updated: 31 Dec 2026 · 10:32 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Single source. Exploitation report. [Foxit PDF SSO app in Microsoft Entra ID tenants](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-foxit-pdf-sso-entra-app-secret-sign-ins-2026-12):** Check whether your Entra ID tenant has a Foxit PDF SSO enterprise application. If it does, review its service-principal sign-in logs for December 31 (around 07:18 to 07:34 UTC) and later, check what permissions it holds, and disable it or remove its credentials until Foxit explains what happened. Watch for a Foxit or Microsoft notice. Source: [Huntress on X: mass malicious sign-ins to Foxit PDF SSO apps (thread, Dec 31, 2026)](https://x.com/HuntressLabs/status/2138679669461287066).
 
 ### For everyone
 
