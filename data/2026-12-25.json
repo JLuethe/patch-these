@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-25",
   "coverage_end": "2026-12-25",
   "published_at": "2026-12-25T08:27:54Z",
-  "updated_at": "2026-12-29T22:27:43Z",
+  "updated_at": "2026-12-31T10:30:47Z",
   "corrections": [
     {
       "at": "2026-12-25T10:21:40Z",
@@ -131,6 +131,13 @@
     {
       "at": "2026-12-29T22:27:43Z",
       "summary": "Updated ByteDance UI-TARS-desktop CVE-2026-81735: BleepingComputer now reports exploitation, and the researchers say the fix was never published to npm (latest 1.2.4 is still vulnerable) and the project is archived. The action no longer points to an update.",
+      "item_ids": [
+        "bytedance-ui-tars-desktop-mcp-rce-81735"
+      ]
+    },
+    {
+      "at": "2026-12-31T10:30:47Z",
+      "summary": "Removed the link to UI-TARS-desktop pull request #1918: the bytedance/UI-TARS-desktop repository now returns HTTP 404 on GitHub. The other sources still support the item.",
       "item_ids": [
         "bytedance-ui-tars-desktop-mcp-rce-81735"
       ]
@@ -5291,16 +5298,6 @@
             "summary",
             "affected",
             "cvss",
-            "action"
-          ]
-        },
-        {
-          "id": "ui-tars-pr-1918",
-          "kind": "vendor_advisory",
-          "url": "https://github.com/bytedance/UI-TARS-desktop/pull/1918",
-          "label": "ByteDance UI-TARS-desktop PR #1918 (fix commit c2ad42e)",
-          "checked_at": "2026-12-26T04:25:36Z",
-          "supports": [
             "action"
           ]
         },
