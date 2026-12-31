@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-31",
   "coverage_end": "2026-12-31",
   "published_at": "2026-12-31T08:29:01Z",
-  "updated_at": "2026-12-31T20:30:55Z",
+  "updated_at": "2026-12-31T21:54:23Z",
   "corrections": [
     {
       "at": "2026-12-31T08:29:01Z",
@@ -60,10 +60,224 @@
       "item_ids": [
         "teamspeak-3-server-dos-exploited-3-15-0"
       ]
+    },
+    {
+      "at": "2026-12-31T21:54:23Z",
+      "summary": "Feed alert: CISA added HaloPSA CVE-2026-160777 (Halo2Shell) to the KEV catalog on December 31; the item, previously published on December 27-28 with KEV listed as false, is carried into today's edition with the KEV listing and current EPSS.",
+      "item_ids": [
+        "halopsa-halo2shell-api-tickets"
+      ]
     }
   ],
   "featured_item_ids": [],
   "items": [
+    {
+      "id": "halopsa-halo2shell-api-tickets",
+      "product": "HaloPSA (Halo core application)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://x.com/seankbales/status/2137287156288967116",
+        "original_published_at": "2026-12-27T20:39:01Z",
+        "first_seen_at": "2026-12-27T22:19:39Z",
+        "detected_via": "x:zero_day"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "CISA added CVE-2026-160777 to its Known Exploited Vulnerabilities catalog on December 31, 2026, and Halo has confirmed attacks on unpatched self-hosted HaloPSA servers since December 28.",
+      "cves": [
+        "CVE-2026-160777",
+        "CVE-2026-160778"
+      ],
+      "affected": "Self-hosted HaloPSA before 2.250.115, and beta builds 2.251.0 up to (but not including) 2.264.9, per the CVE records. Halo says all hosted instances are patched.",
+      "fixes": [
+        {
+          "component": "HaloPSA (self-hosted)",
+          "version": "2.250.115",
+          "platform": null,
+          "branch": "stable",
+          "cves": [
+            "CVE-2026-160777",
+            "CVE-2026-160778"
+          ],
+          "source_ids": [
+            "cve-2026-160777",
+            "cve-2026-160778",
+            "halo-compromise-checks"
+          ]
+        },
+        {
+          "component": "HaloPSA (self-hosted)",
+          "version": "2.264.9",
+          "platform": null,
+          "branch": "beta",
+          "cves": [
+            "CVE-2026-160777",
+            "CVE-2026-160778"
+          ],
+          "source_ids": [
+            "cve-2026-160777",
+            "cve-2026-160778",
+            "halo-compromise-checks"
+          ]
+        }
+      ],
+      "summary": "CISA added CVE-2026-160777, the HaloPSA /api/Tickets authentication bypass from the Halo2Shell disclosure, to its Known Exploited Vulnerabilities catalog on December 31, 2026, with a federal due date of January 3, 2027. The flaw lets an anonymous request reach trusted ticket-import functionality and run SQL as the HaloPSA database login, which can be used to create an administrator API application. The companion flaw, CVE-2026-160778, is not in KEV. Halo confirmed exploitation of some unpatched self-hosted instances on December 28 and says hosted instances are patched. This edition first covered the exploit as an early signal on December 27 and as a verified item on December 28.",
+      "action": "If you run HaloPSA yourself and have not patched, take it offline, preserve logs and a database backup, then update to 2.250.115 (stable) or 2.264.9 (beta) or later. Run Halo's compromise checks even if you already patched, make sure Halo's SQL Server account lacks sysadmin and xp_cmdshell is disabled, enforce SSO or MFA for agents, and remove unused or over-privileged API applications. If you find signs of compromise, isolate the server and contact Halo Support.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "halo-status-incident"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-160777",
+          "listed": true,
+          "date_added": "2026-12-31",
+          "source_ids": [
+            "cisa-kev-catalog-dec31"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160778",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-dec31"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160777",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck (CNA)",
+          "source_ids": [
+            "cve-2026-160777"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160778",
+          "score": 9.2,
+          "version": "4.0",
+          "authority": "VulnCheck (CNA)",
+          "source_ids": [
+            "cve-2026-160778"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-160777",
+          "probability": 0.01446,
+          "score_date": "2026-12-31",
+          "source_ids": [
+            "first-epss-halopsa"
+          ]
+        },
+        {
+          "cve": "CVE-2026-160778",
+          "probability": 0.01049,
+          "score_date": "2026-12-31",
+          "source_ids": [
+            "first-epss-halopsa"
+          ]
+        }
+      ],
+      "gaps": "Halo has not said which of the two flaws attackers used or how many instances were affected. On December 31 Halo said a separately reported probe of one hosted instance in early December did not use this vulnerability. Anonymous and unauthenticated functions stay disabled on hosted instances while Halo's hardening continues.",
+      "sources": [
+        {
+          "id": "halo-status-incident",
+          "kind": "vendor_advisory",
+          "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+          "label": "Halo status page: zero-day incident updates (Dec 27-31, 2026)",
+          "checked_at": "2026-12-31T21:53:40Z",
+          "supports": [
+            "summary",
+            "exploitation",
+            "action",
+            "priority_reason",
+            "affected",
+            "gaps"
+          ]
+        },
+        {
+          "id": "cve-2026-160777",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160777",
+          "label": "CVE-2026-160777 (VulnCheck)",
+          "checked_at": "2026-12-31T21:53:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-160778",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160778",
+          "label": "CVE-2026-160778 (VulnCheck)",
+          "checked_at": "2026-12-31T21:53:40Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss"
+          ]
+        },
+        {
+          "id": "x-seankbales-halo2shell",
+          "kind": "researcher_report",
+          "url": "https://x.com/seankbales/status/2137287156288967116",
+          "label": "Sean Bales on X: Halo2Shell, unauthenticated RCE in HaloPSA 2.250.112 (Dec 27, 2026)",
+          "checked_at": "2026-12-27T22:28:06Z",
+          "supports": [
+            "summary"
+          ]
+        },
+        {
+          "id": "halo-compromise-checks",
+          "kind": "vendor_advisory",
+          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+          "label": "Halo: Checking for a Halo2Shell exploit (fixed versions and compromise checks)",
+          "checked_at": "2026-12-31T21:53:40Z",
+          "supports": [
+            "fixes",
+            "action",
+            "affected"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-dec31",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (version 2026.12.31)",
+          "checked_at": "2026-12-31T21:53:17Z",
+          "supports": [
+            "kev",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "first-epss-halopsa",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-160777,CVE-2026-160778",
+          "label": "FIRST EPSS: CVE-2026-160777 and CVE-2026-160778 (Dec 31, 2026)",
+          "checked_at": "2026-12-31T21:53:17Z",
+          "supports": [
+            "epss"
+          ]
+        }
+      ]
+    },
     {
       "kind": "vulnerability",
       "verification": "verified",
