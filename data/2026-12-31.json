@@ -1,0 +1,573 @@
+{
+  "schema_version": 2,
+  "digest_date": "2026-12-31",
+  "coverage_start": "2026-12-31",
+  "coverage_end": "2026-12-31",
+  "published_at": "2026-12-31T08:29:01Z",
+  "updated_at": "2026-12-31T08:29:01Z",
+  "corrections": [
+    {
+      "at": "2026-12-31T08:29:01Z",
+      "summary": "12 AM PT social scan: started the December 31 edition with OAuth2 Proxy, Kroki, MikoPBX, ShortPixel Image Optimizer, iTerm2 and ICP DAS U-7526M fixes.",
+      "item_ids": [
+        "oauth2-proxy-skip-auth-bypass-162896",
+        "kroki-tikz-rce-162920",
+        "mikopbx-dialplan-injection-162911",
+        "shortpixel-image-optimizer-rce-159389",
+        "iterm2-ssh-integration-command-injection-160199",
+        "icp-das-u7526m-firmware-128800"
+      ]
+    }
+  ],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/oauth2-proxy/oauth2-proxy/security/advisories/GHSA-63jm-59jj-478j",
+        "original_published_at": "2026-12-31T02:29:37Z",
+        "first_seen_at": "2026-12-31T08:24:43Z",
+        "detected_via": "x:catchup"
+      },
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "epss": [],
+      "id": "oauth2-proxy-skip-auth-bypass-162896",
+      "product": "OAuth2 Proxy",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Critical authentication bypass (CVSS 3.1 9.1) in a widely used login proxy; it lets unauthenticated users reach protected resources when skip-auth rules are configured. No exploitation reported yet.",
+      "cves": [
+        "CVE-2026-162896"
+      ],
+      "affected": "OAuth2 Proxy 7.5.1 up to (not including) 7.15.5, in deployments that use --skip-auth-route or --skip-auth-regex exemptions.",
+      "fixes": [
+        {
+          "component": "OAuth2 Proxy",
+          "version": "7.15.5",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-162896"
+          ],
+          "source_ids": [
+            "ghsa-63jm-59jj-478j"
+          ]
+        }
+      ],
+      "summary": "OAuth2 Proxy published an advisory (GHSA-63jm-59jj-478j) and a CVE record on December 31, 2026 (UTC) for an authentication bypass. OAuth2 Proxy and the application behind it can interpret a request path differently, so a request can match a skip-auth exemption while the backend serves a protected page. Version 7.15.5 fixes it.",
+      "action": "Upgrade OAuth2 Proxy to 7.15.5. If you cannot upgrade right away, review and narrow any --skip-auth-route or --skip-auth-regex rules, and make sure the protected application does its own authorization where possible.",
+      "cvss": [
+        {
+          "cve": "CVE-2026-162896",
+          "score": 9.1,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-162896"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-63jm-59jj-478j",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/oauth2-proxy/oauth2-proxy/security/advisories/GHSA-63jm-59jj-478j",
+          "label": "OAuth2 Proxy advisory GHSA-63jm-59jj-478j",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-162896",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-162896",
+          "label": "CVE record: CVE-2026-162896",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/yuzutech/kroki/security/advisories/GHSA-h3hf-44rq-5jfq",
+        "original_published_at": "2026-12-31T04:40:48Z",
+        "first_seen_at": "2026-12-31T08:18:55Z",
+        "detected_via": "x:auth"
+      },
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "epss": [],
+      "id": "kroki-tikz-rce-162920",
+      "product": "Kroki diagram server (self-hosted)",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated remote command execution (CVSS 3.1 9.8) through Kroki's default TikZ renderer. Affects anyone running a Kroki server reachable by untrusted users. No exploitation reported yet.",
+      "cves": [
+        "CVE-2026-162920"
+      ],
+      "affected": "Kroki Server before 0.37.1, including the official container images, with the TikZ renderer enabled (it is on by default).",
+      "fixes": [
+        {
+          "component": "Kroki Server",
+          "version": "0.37.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-162920"
+          ],
+          "source_ids": [
+            "ghsa-h3hf-44rq-5jfq"
+          ]
+        }
+      ],
+      "summary": "Kroki published advisory GHSA-h3hf-44rq-5jfq and released 0.37.1 to fix a flaw that lets an unauthenticated user run operating-system commands on the server by sending a crafted TikZ diagram. Kroki's input cleaning ran before a later rendering step that could still reach a command-capable handler. The CVE record was published on December 31, 2026 (UTC).",
+      "action": "Upgrade Kroki to 0.37.1 (or the matching container image). Until then, disable the TikZ renderer or keep the Kroki service off the internet and away from untrusted users.",
+      "cvss": [
+        {
+          "cve": "CVE-2026-162920",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "MITRE",
+          "source_ids": [
+            "cve-2026-162920"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-h3hf-44rq-5jfq",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/yuzutech/kroki/security/advisories/GHSA-h3hf-44rq-5jfq",
+          "label": "Kroki advisory GHSA-h3hf-44rq-5jfq",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-162920",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-162920",
+          "label": "CVE record: CVE-2026-162920",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/mikopbx/Core/security/advisories/GHSA-985j-8p6c-989x",
+        "original_published_at": "2026-12-31T03:10:58Z",
+        "first_seen_at": "2026-12-31T08:18:55Z",
+        "detected_via": "x:auth"
+      },
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "epss": [],
+      "id": "mikopbx-dialplan-injection-162911",
+      "product": "MikoPBX",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Unauthenticated root command execution (CVSS 3.1 9.8) by anyone who can place a call through a trunk. Social posts claim a public proof of concept exists; no exploitation is confirmed.",
+      "cves": [
+        "CVE-2026-162911"
+      ],
+      "affected": "MikoPBX 2021.1.54 up to (not including) 2026.12.32.",
+      "fixes": [
+        {
+          "component": "MikoPBX",
+          "version": "2026.12.32",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-162911"
+          ],
+          "source_ids": [
+            "ghsa-985j-8p6c-989x"
+          ]
+        }
+      ],
+      "summary": "MikoPBX published advisory GHSA-985j-8p6c-989x for a dialplan injection flaw: caller data from an incoming SIP call was not filtered before it was used in dialplan expressions, so a crafted caller number could make the phone system run commands as root. Version 2026.12.32 fixes it. The CVE record was published on December 31, 2026 (UTC).",
+      "action": "Upgrade MikoPBX to 2026.12.32. Restrict which SIP trunks and peers can reach the PBX, and check call and system logs for unexpected caller numbers or recordings.",
+      "cvss": [
+        {
+          "cve": "CVE-2026-162911",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-162911"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ghsa-985j-8p6c-989x",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/mikopbx/Core/security/advisories/GHSA-985j-8p6c-989x",
+          "label": "MikoPBX advisory GHSA-985j-8p6c-989x",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-162911",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-162911",
+          "label": "CVE record: CVE-2026-162911",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://patchstack.com/database/wordpress/plugin/shortpixel-image-optimiser/vulnerability/wordpress-shortpixel-image-optimizer-plugin-6-6-3-remote-code-execution-rce-vulnerability",
+        "original_published_at": "2026-12-30T09:09:00Z",
+        "first_seen_at": "2026-12-31T08:24:43Z",
+        "detected_via": "x:catchup"
+      },
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "epss": [],
+      "id": "shortpixel-image-optimizer-rce-159389",
+      "product": "ShortPixel Image Optimizer (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Remote code execution rated CVSS 9.9 in a popular WordPress plugin. Patchstack says it is expected to be exploited in mass campaigns; one social post said it is already exploited, but Patchstack's entry does not say that.",
+      "cves": [
+        "CVE-2026-159389"
+      ],
+      "affected": "ShortPixel Image Optimizer versions through 6.6.3.",
+      "fixes": [
+        {
+          "component": "ShortPixel Image Optimizer",
+          "version": "6.6.4",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-159389"
+          ],
+          "source_ids": [
+            "patchstack-shortpixel-159389"
+          ]
+        }
+      ],
+      "summary": "Patchstack lists a remote code execution flaw in the ShortPixel Image Optimizer WordPress plugin through version 6.6.3, fixed in 6.6.4, with a CVSS score of 9.9. Patchstack rates it highly dangerous and expected to be used in mass-exploitation campaigns. The CVE record was published on December 30, 2026.",
+      "action": "Update ShortPixel Image Optimizer to 6.6.4 or later on every WordPress site, or deactivate it until you can.",
+      "cvss": [
+        {
+          "cve": "CVE-2026-159389",
+          "score": 9.9,
+          "version": "3.1",
+          "authority": "Patchstack",
+          "source_ids": [
+            "cve-2026-159389"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "patchstack-shortpixel-159389",
+          "kind": "vendor_advisory",
+          "url": "https://patchstack.com/database/wordpress/plugin/shortpixel-image-optimiser/vulnerability/wordpress-shortpixel-image-optimizer-plugin-6-6-3-remote-code-execution-rce-vulnerability",
+          "label": "Patchstack: ShortPixel Image Optimizer <= 6.6.3 RCE",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "cvss"
+          ]
+        },
+        {
+          "id": "cve-2026-159389",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159389",
+          "label": "CVE record: CVE-2026-159389",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://iterm2.com/downloads/stable/iTerm2-3_7_11.changelog",
+        "original_published_at": "2026-12-30T05:02:50Z",
+        "first_seen_at": "2026-12-31T08:24:43Z",
+        "detected_via": "x:catchup"
+      },
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "epss": [],
+      "id": "iterm2-ssh-integration-command-injection-160199",
+      "product": "iTerm2 (macOS terminal)",
+      "audience": "end_users",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "A malicious SSH server or text printed in the terminal can lead to a command running on the Mac when the user splits or duplicates the session. Fix available; no exploitation reported.",
+      "cves": [
+        "CVE-2026-160199"
+      ],
+      "affected": "iTerm2 from 3.5.0beta6 up to (not including) 3.7.11.",
+      "fixes": [
+        {
+          "component": "iTerm2",
+          "version": "3.7.11",
+          "platform": "macOS",
+          "branch": null,
+          "cves": [
+            "CVE-2026-160199"
+          ],
+          "source_ids": [
+            "iterm2-3711-changelog"
+          ]
+        }
+      ],
+      "summary": "iTerm2 3.7.11 fixes a command injection flaw in its SSH Integration feature. iTerm2 accepted connection details from terminal output without checking where they came from and reused them unquoted in a local command, so text from a hostile server or file could run a command on the Mac when the user chose Split Pane, Duplicate Session or Clone Session. The CVE record was published on December 30, 2026.",
+      "action": "Update iTerm2 to 3.7.11 (iTerm2 > Check for Updates). Until then, avoid splitting or duplicating sessions connected to servers you do not trust.",
+      "cvss": [
+        {
+          "cve": "CVE-2026-160199",
+          "score": 8.6,
+          "version": "4.0",
+          "authority": "Anthropic",
+          "source_ids": [
+            "cve-2026-160199"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "iterm2-3711-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://iterm2.com/downloads/stable/iTerm2-3_7_11.changelog",
+          "label": "iTerm2 3.7.11 changelog",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-160199",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160199",
+          "label": "CVE record: CVE-2026-160199",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-128816",
+        "original_published_at": "2026-12-31T06:24:57Z",
+        "first_seen_at": "2026-12-31T08:13:38Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "epss": [],
+      "id": "icp-das-u7526m-firmware-128800",
+      "product": "ICP DAS U-7526M industrial controller firmware",
+      "audience": "applications_and_servers",
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Seventeen CVEs published at once, most rated CVSS 4.0 10: unauthenticated remote root command execution and missing authentication in the web management API of an industrial device. No exploitation reported.",
+      "cves": [
+        "CVE-2026-128800",
+        "CVE-2026-128801",
+        "CVE-2026-128802",
+        "CVE-2026-128803",
+        "CVE-2026-128804",
+        "CVE-2026-128805",
+        "CVE-2026-128806",
+        "CVE-2026-128807",
+        "CVE-2026-128808",
+        "CVE-2026-128809",
+        "CVE-2026-128810",
+        "CVE-2026-128811",
+        "CVE-2026-128812",
+        "CVE-2026-128813",
+        "CVE-2026-128814",
+        "CVE-2026-128815",
+        "CVE-2026-128816"
+      ],
+      "affected": "ICP DAS U-7526M firmware before 16.0.3.0.",
+      "fixes": [
+        {
+          "component": "ICP DAS U-7526M firmware",
+          "version": "16.0.3.0",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-128800",
+            "CVE-2026-128801",
+            "CVE-2026-128802",
+            "CVE-2026-128803",
+            "CVE-2026-128804",
+            "CVE-2026-128805",
+            "CVE-2026-128806",
+            "CVE-2026-128807",
+            "CVE-2026-128808",
+            "CVE-2026-128809",
+            "CVE-2026-128810",
+            "CVE-2026-128811",
+            "CVE-2026-128812",
+            "CVE-2026-128813",
+            "CVE-2026-128814",
+            "CVE-2026-128815",
+            "CVE-2026-128816"
+          ],
+          "source_ids": [
+            "cve-2026-128816"
+          ]
+        }
+      ],
+      "summary": "On December 31, 2026 (UTC), CVE records CVE-2026-128800 through CVE-2026-128816 were published by ZUSO ART for the ICP DAS U-7526M. They describe missing authentication on administrative API functions and many operating-system command injection flaws in the web management API that run commands as root. Firmware 16.0.3.0 fixes them. Separate critical command injection flaws were also published the same day for the ICP DAS UA-2200 and UA-5200.",
+      "action": "Update U-7526M devices to firmware 16.0.3.0. Keep the web management interface off the internet and off untrusted networks, behind a firewall or VPN, and check other ICP DAS UA-series devices for vendor updates.",
+      "cvss": [
+        {
+          "cve": "CVE-2026-128816",
+          "score": 10,
+          "version": "4.0",
+          "authority": "ZUSO ART",
+          "source_ids": [
+            "cve-2026-128816"
+          ]
+        },
+        {
+          "cve": "CVE-2026-128800",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "ZUSO ART",
+          "source_ids": [
+            "cve-2026-128800"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cve-2026-128816",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128816",
+          "label": "CVE record: CVE-2026-128816",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        },
+        {
+          "id": "cve-2026-128800",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128800",
+          "label": "CVE record: CVE-2026-128800",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "fixes"
+          ]
+        },
+        {
+          "id": "zuso-icpdas-advisory",
+          "kind": "researcher_report",
+          "url": "https://zuso.ai/cve-advisory/advisory",
+          "label": "ZUSO ART CVE advisories",
+          "checked_at": "2026-12-31T08:29:01Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
