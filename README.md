@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2026-12-31.md) · [Structured data](data/2026-12-31.json)
 
-Coverage: 31 December 2026. Updated: 31 Dec 2026 · 4:27 AM PST.
+Coverage: 31 December 2026. Updated: 31 Dec 2026 · 6:26 AM PST.
 
 ### For everyone
 
@@ -28,6 +28,7 @@ Coverage: 31 December 2026. Updated: 31 Dec 2026 · 4:27 AM PST.
 - **[ICP DAS U-7526M industrial controller firmware](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-icp-das-u7526m-firmware-128800) — Act soon / Update:** Update U-7526M devices to firmware 16.0.3.0. Keep the web management interface off the internet and off untrusted networks, behind a firewall or VPN. ICP DAS UA-2200 and UA-5200 have no known fix: allow management access only from trusted hosts and watch for a vendor update.
 - **[PrivateContent (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-privatecontent-wordpress-account-takeover-84255) — Act soon / Update:** Update Private Content to 9.11.0 or later and PrivateContent Free to 1.6.0 or later. Then review administrator accounts and recent logins for anything you do not recognize.
 - **[Komento comments extension for Joomla](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-komento-joomla-4-0-9-incomplete-update-2025-54294) — Act soon / Update:** Update every Joomla site running Komento to 4.0.9, including sites already on 4.0.8, and confirm Joomla shows 4.0.9. Review Super User accounts for any you do not recognize.
+- **[Easy Content Restriction (ECR) plugin for Joomla](https://jluethe.github.io/patch-these/digests/2026-12-31/#item-easy-content-restriction-joomla-second-security-update-2026-12) — Act soon / Update:** Update every Joomla site running Easy Content Restriction to 6.1.1.2 (Joomla 6) or 5.2.2.3 (Joomla 5), including sites updated on December 26. Then, logged out, check that protected content and password pages still ask for a password and public pages still open, and rebuild the Smart Search index if the update asks you to.
 
 <!-- END GENERATED EDITION -->
 

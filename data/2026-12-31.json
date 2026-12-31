@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-31",
   "coverage_end": "2026-12-31",
   "published_at": "2026-12-31T08:29:01Z",
-  "updated_at": "2026-12-31T12:27:50Z",
+  "updated_at": "2026-12-31T14:26:34Z",
   "corrections": [
     {
       "at": "2026-12-31T08:29:01Z",
@@ -31,6 +31,13 @@
       "summary": "4 AM PT social scan: ICP DAS item now notes that the UA-2200 and UA-5200 flaws have no known fix and a public proof of concept, per VulDB, and adds access restrictions to the action.",
       "item_ids": [
         "icp-das-u7526m-firmware-128800"
+      ]
+    },
+    {
+      "at": "2026-12-31T14:26:34Z",
+      "summary": "6 AM PT full run: added a verified item for the second Easy Content Restriction (Joomla) security update, 6.1.1.2 and 5.2.2.3.",
+      "item_ids": [
+        "easy-content-restriction-joomla-second-security-update-2026-12"
       ]
     }
   ],
@@ -735,6 +742,83 @@
             "affected",
             "fixes",
             "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "easy-content-restriction-joomla-second-security-update-2026-12",
+      "product": "Easy Content Restriction (ECR) plugin for Joomla",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://mysites.guru/blog/easy-content-restriction-6-1-1-2-5-2-2-3-security-release/",
+        "original_published_at": "2026-12-30T00:00:00Z",
+        "first_seen_at": "2026-12-31T14:20:27Z",
+        "detected_via": "bluesky:early_disclosure:no-cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Kubik-Rubik shipped a second security update in four days for a plugin that hides protected content, so sites that updated on December 26 are still not current. The vendor names no flaw or severity, and no exploitation is reported.",
+      "cves": [],
+      "affected": "Easy Content Restriction for Joomla 6 before 6.1.1.2 (Free and Pro) and for Joomla 5 before 5.2.2.3 (Pro), including the December 26 releases 6.1.1.1 and 5.2.2.2. The vendor does not say whether Joomla 3 or 4 versions are affected.",
+      "fixes": [
+        {
+          "component": "Easy Content Restriction (Joomla 6)",
+          "version": "6.1.1.2",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "mysitesguru-ecr-6112"
+          ]
+        },
+        {
+          "component": "Easy Content Restriction (Joomla 5)",
+          "version": "5.2.2.3",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "mysitesguru-ecr-6112"
+          ]
+        }
+      ],
+      "summary": "On December 30, 2026, Kubik-Rubik released Easy Content Restriction 6.1.1.2 for Joomla 6 and 5.2.2.3 for Joomla 5 as security updates, four days after the first security round (6.1.1.1 and 5.2.2.2) on December 26, according to mySites.guru. The vendor names no flaw, gives no severity and there is no CVE. mySites.guru says some Pro page rules may cover more pages after the update, and the update may ask for a Smart Search index rebuild.",
+      "action": "Update every Joomla site running Easy Content Restriction to 6.1.1.2 (Joomla 6) or 5.2.2.3 (Joomla 5), including sites updated on December 26. Then, logged out, check that protected content and password pages still ask for a password and public pages still open, and rebuild the Smart Search index if the update asks you to.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The vendor's own changelog was not read; facts come from mySites.guru's report. The vendor does not describe the flaw, its severity or whether Joomla 3 and 4 versions are affected.",
+      "sources": [
+        {
+          "id": "mysitesguru-ecr-6112",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/easy-content-restriction-6-1-1-2-5-2-2-3-security-release/",
+          "label": "mySites.guru: Easy Content Restriction needs a second security update (Dec 30, 2026)",
+          "checked_at": "2026-12-31T14:26:34Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "bsky-mysitesguru-ecr",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/mysites.guru/post/3n5xtyfpmum2k",
+          "label": "mySites.guru on Bluesky: second ECR security update in four days (Dec 31, 2026)",
+          "checked_at": "2026-12-31T14:26:34Z",
+          "supports": [
+            "summary"
           ]
         }
       ]
