@@ -4,7 +4,7 @@
   "coverage_start": "2027-01-01",
   "coverage_end": "2027-01-01",
   "published_at": "2027-01-01T08:27:29Z",
-  "updated_at": "2027-01-01T20:27:48Z",
+  "updated_at": "2027-01-01T22:25:36Z",
   "corrections": [
     {
       "at": "2027-01-01T08:27:29Z",
@@ -54,6 +54,15 @@
         "sdkman-sdkmanrc-path-traversal-code-exec",
         "postgresql-type-confusion-exploitation-attempts-6460",
         "maldet-lpe-maldet2root-claim"
+      ]
+    },
+    {
+      "at": "2027-01-01T22:25:36Z",
+      "summary": "2 PM PT social scan: added TranslatePress CVE-2026-156503, Kilo CLI CVE-2026-163694 and agent-orchestrator CVE-2026-160196.",
+      "item_ids": [
+        "translatepress-password-reset-takeover-156503",
+        "kilo-cli-daemon-hardcoded-credentials-163694",
+        "agent-orchestrator-terminal-mux-auth-160196"
       ]
     }
   ],
@@ -1347,6 +1356,275 @@
             "summary",
             "affected",
             "priority_reason",
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "translatepress-password-reset-takeover-156503",
+      "product": "TranslatePress (WordPress plugin)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-wwf6-2456-rjmv",
+        "original_published_at": "2027-01-01T21:30:24Z",
+        "first_seen_at": "2027-01-01T22:11:48Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "An unauthenticated attacker can pull the password-reset link for any account, including administrators, and take over the site. The fixed release has been out since December, and no exploitation has been reported.",
+      "cves": [
+        "CVE-2026-156503"
+      ],
+      "affected": "TranslatePress – Translate Multilingual sites with AI Translation, all versions up to and including 3.4.3, according to the advisory.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "TranslatePress",
+          "version": "3.4.4",
+          "platform": "WordPress",
+          "branch": null,
+          "cves": [
+            "CVE-2026-156503"
+          ],
+          "source_ids": [
+            "translatepress-changelog"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-156503 is a flaw in the TranslatePress WordPress plugin. Password-reset emails could end up stored in the plugin's translation dictionary, and a separate SQL comment injection in the 'language' parameter of trp-ajax.php exposes every dictionary row. Together they let an unauthenticated attacker read the reset link for any user, including administrators, and take over the account. The advisory was published on January 1, 2027 and rates it critical. The plugin's changelog lists a fix for a sensitive-information-exposure issue credited to Wordfence in 3.4.4; the current release is 3.4.5.",
+      "action": "Update TranslatePress to 3.4.4 or later (3.4.5 is current). If the site ran an older version, check for unexpected password resets or new administrator accounts.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-156503",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "translatepress-ghsa"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "The advisory names no fixed version; 3.4.4 is matched from the plugin changelog's sensitive-information-exposure fix, not stated alongside the CVE number. Checking for unexpected resets is a precaution, not a vendor instruction.",
+      "sources": [
+        {
+          "id": "translatepress-ghsa",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-wwf6-2456-rjmv",
+          "label": "GitHub advisory GHSA-wwf6-2456-rjmv (CVE-2026-156503)",
+          "checked_at": "2027-01-01T22:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "translatepress-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://wordpress.org/plugins/translatepress-multilingual/#developers",
+          "label": "TranslatePress changelog on WordPress.org (3.4.4 and 3.4.5)",
+          "checked_at": "2027-01-01T22:25:36Z",
+          "supports": [
+            "fixes",
+            "action",
+            "summary"
+          ]
+        },
+        {
+          "id": "translatepress-social",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/thehackerwire.bsky.social/post/3n63762g3gw2e",
+          "label": "Bluesky post about the TranslatePress flaw",
+          "checked_at": null,
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kilo-cli-daemon-hardcoded-credentials-163694",
+      "product": "Kilo CLI (Kilo Code)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-j2gf-mxgx-w3hq",
+        "original_published_at": "2027-01-01T00:30:24Z",
+        "first_seen_at": "2027-01-01T22:11:48Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "A malicious web page can reach the Kilo CLI background daemon on a developer's machine, approve all tool permissions and run shell commands as that user. A fixed release is available, and no exploitation has been reported.",
+      "cves": [
+        "CVE-2026-163694"
+      ],
+      "affected": "Kilo CLI before 7.4.1.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Kilo CLI",
+          "version": "7.4.1",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-163694"
+          ],
+          "source_ids": [
+            "kilo-ghsa"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-163694: the Kilo CLI background daemon accepted a hard-coded, publicly known HTTP Basic login on loopback ports 4097 to 4116. A malicious web page using DNS rebinding could reach the daemon's agent API, approve every tool permission and run shell commands as the local user. Kilo fixed it in 7.4.1.",
+      "action": "Update Kilo CLI to 7.4.1 or later. Until then, stop the Kilo background daemon when you are not using it.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-163694",
+          "score": 8.8,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "kilo-ghsa"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "Stopping the daemon is a precaution, not a vendor instruction.",
+      "sources": [
+        {
+          "id": "kilo-ghsa",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-j2gf-mxgx-w3hq",
+          "label": "GitHub advisory GHSA-j2gf-mxgx-w3hq (CVE-2026-163694)",
+          "checked_at": "2027-01-01T22:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "kilo-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Kilo-Org/kilocode/releases/tag/v7.4.1",
+          "label": "Kilo Code v7.4.1 release",
+          "checked_at": "2027-01-01T22:25:36Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "kilo-social",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/aisecguru.bsky.social/post/3n634vsfccp27",
+          "label": "Bluesky post about the Kilo CLI flaw",
+          "checked_at": null,
+          "supports": [
+            "discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-orchestrator-terminal-mux-auth-160196",
+      "product": "OrchestratorInc agent-orchestrator",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/advisories/GHSA-5c8v-cjm9-p77m",
+        "original_published_at": "2026-12-27T18:30:30Z",
+        "first_seen_at": "2027-01-01T22:22:02.280Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "A terminal WebSocket endpoint skips authorization, and the advisory says an exploit is public. A fixed release is available; no exploitation has been reported.",
+      "cves": [
+        "CVE-2026-160196"
+      ],
+      "affected": "agent-orchestrator up to and including 0.14.5.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "agent-orchestrator",
+          "version": "0.14.6",
+          "platform": null,
+          "branch": null,
+          "cves": [
+            "CVE-2026-160196"
+          ],
+          "source_ids": [
+            "ao-ghsa"
+          ]
+        }
+      ],
+      "summary": "CVE-2026-160196 is a missing authorization check in the Terminal Mux WebSocket handler of OrchestratorInc agent-orchestrator, which can be reached remotely. The advisory, published December 27, 2026, says an exploit has been made public and that 0.14.6 fixes the issue.",
+      "action": "Update agent-orchestrator to 0.14.6 or later. Until then, do not expose its web interface beyond trusted users and networks.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [
+        {
+          "cve": "CVE-2026-160196",
+          "score": 9.6,
+          "version": "3.1",
+          "authority": "GitHub",
+          "source_ids": [
+            "ao-ghsa"
+          ]
+        }
+      ],
+      "epss": [],
+      "gaps": "Restricting network access is a precaution, not a vendor instruction.",
+      "sources": [
+        {
+          "id": "ao-ghsa",
+          "kind": "cve_record",
+          "url": "https://github.com/advisories/GHSA-5c8v-cjm9-p77m",
+          "label": "GitHub advisory GHSA-5c8v-cjm9-p77m (CVE-2026-160196)",
+          "checked_at": "2027-01-01T22:25:36Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "cvss",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "ao-social",
+          "kind": "social_report",
+          "url": "https://x.com/SecAlertsCo/status/2139112702597353935",
+          "label": "X post about the agent-orchestrator exploit",
+          "checked_at": null,
+          "supports": [
             "discovery"
           ]
         }

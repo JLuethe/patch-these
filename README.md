@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2027-01-01.md) · [Structured data](data/2027-01-01.json)
 
-Coverage: 1 January 2027. Updated: 1 Jan 2027 · 12:27 PM PST.
+Coverage: 1 January 2027. Updated: 1 Jan 2027 · 2:25 PM PST.
 
 ### Early signals: not yet verified
 
@@ -27,6 +27,7 @@ Coverage: 1 January 2027. Updated: 1 Jan 2027 · 12:27 PM PST.
 - **[doobidoo mcp-memory-service](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-mcp-memory-service) — Act soon / Update:** Move any .env file from the directory where you start the server to ~/.mcp-memory/.env, then update mcp-memory-service or mcp-memory-service-lite to 15.0.0 or later. If you cannot update yet, start the server only from a directory you control.
 - **[openHAB](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-openhab) — Act soon / Update:** Update openHAB and the Shelly binding to 5.3.0 or later, and change Shelly device credentials that may have been exposed. If you cannot update yet, block TCP port 5007 for every host except those used to edit configuration, or stop the language server bundle if you do not use the VS Code extension.
 - **[SDKMAN! CLI](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-sdkman-sdkmanrc-path-traversal-code-exec) — Act soon / Update:** Run sdk selfupdate to get CLI 5.24.2 and native 0.8.2 or later, then open a new shell. Until then, do not run sdk env in projects you do not trust and turn off sdkman\_auto\_env.
+- **[Kilo CLI (Kilo Code)](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-kilo-cli-daemon-hardcoded-credentials-163694) — Act soon / Update:** Update Kilo CLI to 7.4.1 or later. Until then, stop the Kilo background daemon when you are not using it.
 
 ### For app and server owners
 
@@ -40,6 +41,9 @@ Coverage: 1 January 2027. Updated: 1 Jan 2027 · 12:27 PM PST.
 - **[Meteor](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-meteor-accounts-takeover-162163-162164) — Act soon / Update:** Update Meteor apps to 3.5.5 on the 3.5 branch or 3.4.4 on older branches and redeploy. After updating, consider resetting two-factor secrets for administrator accounts.
 - **[RAGFlow](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-ragflow-system-variables-root-exec-162161) — Act soon / Update:** Update RAGFlow to 0.27.3 or 1.0.0-rc3 or later. If you cannot update yet, limit RAGFlow accounts to trusted people, and after updating change the mail password and other secrets stored in its system settings.
 - **[SDKMAN! CLI](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-sdkman-sdkmanrc-path-traversal-code-exec) — Act soon / Update:** Run sdk selfupdate to get CLI 5.24.2 and native 0.8.2 or later, then open a new shell. Until then, do not run sdk env in projects you do not trust and turn off sdkman\_auto\_env.
+- **[TranslatePress (WordPress plugin)](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-translatepress-password-reset-takeover-156503) — Act soon / Update:** Update TranslatePress to 3.4.4 or later (3.4.5 is current). If the site ran an older version, check for unexpected password resets or new administrator accounts.
+- **[Kilo CLI (Kilo Code)](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-kilo-cli-daemon-hardcoded-credentials-163694) — Act soon / Update:** Update Kilo CLI to 7.4.1 or later. Until then, stop the Kilo background daemon when you are not using it.
+- **[OrchestratorInc agent-orchestrator](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-agent-orchestrator-terminal-mux-auth-160196) — Act soon / Update:** Update agent-orchestrator to 0.14.6 or later. Until then, do not expose its web interface beyond trusted users and networks.
 - **[Rocket.Chat](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-rocket-chat-oauth-session-fixation) — Monitor / Check applicability:** Check whether your Rocket.Chat workspace uses OAuth single sign-on, and ask Rocket.Chat or check its security advisories for the release that fixes HackerOne report 4271502. Users should have Rocket.Chat two-factor authentication enabled.
 
 <!-- END GENERATED EDITION -->
