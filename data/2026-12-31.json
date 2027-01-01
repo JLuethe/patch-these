@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-31",
   "coverage_end": "2026-12-31",
   "published_at": "2026-12-31T08:29:01Z",
-  "updated_at": "2027-01-01T00:21:27Z",
+  "updated_at": "2027-01-01T02:20:32Z",
   "corrections": [
     {
       "at": "2026-12-31T08:29:01Z",
@@ -73,6 +73,14 @@
       "summary": "4 PM PT social scan: added Ruby's November 18 security releases (4.0.10, 3.4.13, 3.3.14) after a remote code execution exploit for the string case-conversion bug was published.",
       "item_ids": [
         "ruby-case-conversion-heap-overflow-3-4-13"
+      ]
+    },
+    {
+      "at": "2027-01-01T02:20:32Z",
+      "summary": "6 PM PT social scan: added the Milvus Docker Hub latest-image credential stealer (December 22-31) and Craft CMS GraphQL unauthenticated RCE CVE-2026-163604.",
+      "item_ids": [
+        "milvus-docker-latest-credential-stealer-2026-12",
+        "craft-cms-graphql-unauth-rce-163604"
       ]
     }
   ],
@@ -1376,6 +1384,132 @@
             "summary",
             "affected",
             "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milvus-docker-latest-credential-stealer-2026-12",
+      "product": "Milvus Docker images (milvusdb on Docker Hub)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://milvus.io/blog/milvus-docker-images-security-advisory.md",
+        "original_published_at": null,
+        "first_seen_at": "2027-01-01T02:12:28Z",
+        "detected_via": "bluesky:advisory_allowance:security-advisory"
+      },
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "Milvus says an unauthorized party pushed credential-stealing images to its official Docker Hub repositories under the latest tag for more than eight days. Anyone who ran those images may already have lost cloud, Kubernetes and API credentials, and restoring the tag does not clean copies already pulled.",
+      "cves": [],
+      "affected": "linux/amd64 images of milvusdb/milvus, milvus-operator, milvus-backup and milvus-config-tool pulled with the latest tag (or no tag) from 09:08 UTC December 22 to 02:52:45 UTC December 31, 2026 (malicious code confirmed). Milvus says to treat milvusdb/etcd:latest and milvusdb/milvus-dev:latest as affected too (reported, not yet confirmed). Cached copies, internal mirrors, private tags made from latest and images built on top of an affected image can still carry the code. Version-tagged images it checked, such as milvusdb/milvus:v3.0.8, are clean.",
+      "fixes": [],
+      "summary": "On December 31, 2026, the Milvus project said an unauthorized party had pushed malicious images to milvusdb repositories on Docker Hub under the latest tag between December 22 and 31. The code starts with the container, collects environment variables, Milvus and .env configuration, AWS, Google Cloud and Azure credential files and metadata-service credentials, and Kubernetes service account tokens, kubeconfig files and readable Secrets, and sends them to an external server about every six hours. Milvus restored the latest tags early on December 31 and says it found no remote-control or container-escape code in the image it analyzed. Its investigation is ongoing.",
+      "action": "Check whether any system, CI job, mirror or Kubernetes cluster pulled a milvusdb image by latest or with no tag between December 22 and 31 (UTC), using the image checks in the Milvus advisory and your pull and deployment logs. If so, or if you cannot rule it out, stop those containers, delete the cached and mirrored images, redeploy from an explicit version tag such as milvusdb/milvus:v3.0.8, and rotate every credential the containers could reach: cloud keys, Kubernetes service account tokens and Secrets, API keys and database passwords. Pin images to version tags or digests from now on.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "milvus-blog-docker-latest-advisory"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE or GitHub advisory id seen. How the attacker got push access to the Docker Hub repositories, the collection server, and whether milvusdb/etcd:latest and milvus-dev:latest were really altered are not yet published. Milvus says the investigation is ongoing.",
+      "sources": [
+        {
+          "id": "milvus-blog-docker-latest-advisory",
+          "kind": "vendor_advisory",
+          "url": "https://milvus.io/blog/milvus-docker-images-security-advisory.md",
+          "label": "Milvus Blog: Security Advisory: Milvus Docker Images Tagged latest (December 22-31, 2026) (Dec 31, 2026)",
+          "checked_at": "2027-01-01T02:20:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "lowsig-bsky-milvus",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/lowsig.bsky.social/post/3n5yzxlpwfa2b",
+          "label": "Bluesky post relaying the Milvus warning (Jan 1, 2027 UTC)",
+          "checked_at": "2027-01-01T02:20:32Z",
+          "supports": []
+        }
+      ]
+    },
+    {
+      "id": "craft-cms-graphql-unauth-rce-163604",
+      "product": "Craft CMS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.cve.org/CVERecord?id=CVE-2026-163604",
+        "original_published_at": "2026-12-31T17:48:18Z",
+        "first_seen_at": "2027-01-01T02:17:01.208Z",
+        "detected_via": "x:execution"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "The CVE record describes unauthenticated remote code execution and SQL injection through Craft's public GraphQL endpoint in production mode (Dev Mode off), which is how most live Craft sites run. No attacks have been reported yet.",
+      "cves": [
+        "CVE-2026-163604"
+      ],
+      "affected": "Craft CMS 5.12.8 and earlier 5.x releases, and 6.0.0-beta.1 through 6.0.0-beta.6, per the CVE record. Sites are exposed through the /actions/graphql/api endpoint when Dev Mode is off.",
+      "fixes": [
+        {
+          "component": "Craft CMS",
+          "version": "6.0.0-beta.7",
+          "platform": "cross_platform",
+          "branch": "6.x",
+          "cves": [
+            "CVE-2026-163604"
+          ],
+          "source_ids": [
+            "cve-2026-163604-record"
+          ]
+        }
+      ],
+      "summary": "A CVE record published December 31, 2026 (CVE-2026-163604, GitHub advisory GHSA-846q-854f-jh7g, reported through Hackrate) says Craft CMS passes the criteria of GraphQL relatedTo arguments to query methods without validating them when Dev Mode is off. An unauthenticated request to the GraphQL endpoint can therefore run raw SQL or load arbitrary object configuration, leading to SQL injection and remote code execution.",
+      "action": "Update Craft CMS 5 to the newest 5.x release after 5.12.8 (a Japanese security account cites 5.12.9 as fixed; confirm in Craft's release notes), or 6.x betas to 6.0.0-beta.7 or later. Until you can update, restrict or disable public access to the GraphQL API (/actions/graphql/api) if your site does not need it.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The CVE record's version data (affected below 5.12.8) conflicts with its description (5.12.8 affected); the GitHub advisory page did not load, so the exact fixed 5.x version was not confirmed from a primary source. No CVSS score checked. No reports of attacks; not in CISA KEV as of December 31, 2026.",
+      "sources": [
+        {
+          "id": "cve-2026-163604-record",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-163604",
+          "label": "CVE Record CVE-2026-163604: Unauthenticated RCE and SQL injection via GraphQL relatedTo arguments (Dec 31, 2026)",
+          "checked_at": "2027-01-01T02:20:32Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes"
+          ]
+        },
+        {
+          "id": "zerokailabs-x-craft-163604",
+          "kind": "social_report",
+          "url": "https://x.com/ZeroKaiLabs/status/2138773457240522799",
+          "label": "X post by @ZeroKaiLabs on CVE-2026-163604 (Dec 31, 2026)",
+          "checked_at": "2027-01-01T02:20:32Z",
+          "supports": [
             "action"
           ]
         }
