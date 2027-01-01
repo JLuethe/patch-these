@@ -4,7 +4,7 @@
   "coverage_start": "2027-01-01",
   "coverage_end": "2027-01-01",
   "published_at": "2027-01-01T08:27:29Z",
-  "updated_at": "2027-01-01T10:20:52Z",
+  "updated_at": "2027-01-01T14:30:02Z",
   "corrections": [
     {
       "at": "2027-01-01T08:27:29Z",
@@ -19,11 +19,21 @@
       "item_ids": [
         "fake-mcp-server-packages-pypi-npm-wallet-stealers-2026-12"
       ]
+    },
+    {
+      "at": "2027-01-01T14:30:02Z",
+      "summary": "6 AM PT full run: added Solidshop 1.11.0 security fixes for Joomla shops, and the disclosed Rocket.Chat OAuth and OpenMage customer API account-takeover reports.",
+      "item_ids": [
+        "solidshop-joomla",
+        "rocket-chat-oauth-session-fixation",
+        "openmage-lts-customer-api-reset-tokens"
+      ]
     }
   ],
   "featured_item_ids": [
     "fake-mcp-server-packages-pypi-npm-wallet-stealers-2026-12",
-    "zapier-looker-zap-config-credentials-2026-12"
+    "zapier-looker-zap-config-credentials-2026-12",
+    "solidshop-joomla"
   ],
   "items": [
     {
@@ -135,6 +145,249 @@
           "url": "https://x.com/infrastack_ai/status/2138940836717216093",
           "label": "X post: 23 fake MCP server packages on PyPI and npm (Jan 1, 2027)",
           "checked_at": "2027-01-01T10:20:52Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solidshop-joomla",
+      "product": "Solidshop for Joomla",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.solidshop.app/blog/solidshop-core-1-11-0-ben-thanh-service-bookings-phoca-cart-migration-and-security-fixes",
+        "original_published_at": null,
+        "first_seen_at": "2027-01-01T14:20:57Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_now",
+      "action_type": "update",
+      "priority_reason": "Solid Labs asks every shop to update now because visitors who are not signed in could read orders and customer details, and no Solidshop setting closes that flaw.",
+      "cves": [],
+      "affected": "Solidshop Core 1.10.0 and earlier, a third-party e-commerce extension for Joomla 6. Joomla core is not involved. The Reviews & Ratings, Advanced Invoice and Downloadable Products add-ons have separate security fixes.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Solidshop Core",
+          "version": "1.11.0",
+          "platform": "Joomla 6",
+          "branch": "1.x",
+          "cves": [],
+          "source_ids": [
+            "solidshop-release"
+          ]
+        },
+        {
+          "component": "Solidshop Reviews & Ratings",
+          "version": "1.1.4",
+          "platform": "Joomla 6",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "solidshop-release"
+          ]
+        },
+        {
+          "component": "Solidshop Advanced Invoice",
+          "version": "1.0.2",
+          "platform": "Joomla 6",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "solidshop-release"
+          ]
+        },
+        {
+          "component": "Solidshop Downloadable Products",
+          "version": "1.0.5",
+          "platform": "Joomla 6",
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "solidshop-release"
+          ]
+        }
+      ],
+      "summary": "Solid Labs released Solidshop Core 1.11.0 on January 1, 2027 with security fixes for versions 1.10.0 and earlier, where a visitor who was not signed in could open some administrator screens through the shop and see orders, customer names and invoices. The release also restricts staff permissions, stops keeping copies of invoice PDFs on the server, and fixes scripts carried in product names or image paths. According to mySites.guru, Solid Labs reports no attacks.",
+      "action": "Copy stored invoice PDFs first if you archive them, then update Solidshop to 1.11.0 or later and update its three add-ons to Reviews & Ratings 1.1.4, Advanced Invoice 1.0.2 and Downloadable Products 1.0.5, or later releases. If you cannot update today, take the shop offline or disable Solidshop; neither step closes the staff permission gaps.",
+      "steps": [
+        "Before updating, copy your stored invoice PDFs if you use them as an archive; the update deletes those in files/shop/{store}/invoice.",
+        "Update Solidshop first, then the add-ons, under System → Update → Extensions. Foundra 1.3.2 and Advanced Invoice 1.0.2 need 1.11.0.",
+        "Check your staff's permissions under Solidshop → Configuration → Settings → Permissions; Joomla's Administrator group has none of the five newly required permissions until you allow them.",
+        "Check shipping zones that name single states, and add a zone if customers outside those states are missing one.",
+        "Look at zones and discounts for China and update discounts written with old country or state codes.",
+        "With Downloadable Products, add the .solidshop folder in the site's root to your backups.",
+        "With recurring invoices, check each Next Run, unless your site and store are on UTC.",
+        "If your template has its own copies of Solidshop's layouts, check the Template overrides tab under Solidshop › System.",
+        "Check the invoice list for invoices marked void that no one on your staff voided, and for invoices or credit notes that no one created."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE had been published for these fixes as of January 1, 2027. The vendor post gives only the publication date.",
+      "sources": [
+        {
+          "id": "solidshop-release",
+          "kind": "vendor_advisory",
+          "url": "https://www.solidshop.app/blog/solidshop-core-1-11-0-ben-thanh-service-bookings-phoca-cart-migration-and-security-fixes",
+          "label": "Solid Labs: Solidshop Core 1.11.0 release and security fixes",
+          "checked_at": "2027-01-01T14:30:02Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "solidshop-changelog",
+          "kind": "vendor_advisory",
+          "url": "https://www.solidshop.app/changelog",
+          "label": "Solidshop changelog",
+          "checked_at": "2027-01-01T14:30:02Z",
+          "supports": [
+            "fixes"
+          ]
+        },
+        {
+          "id": "mysites-solidshop",
+          "kind": "researcher_report",
+          "url": "https://mysites.guru/blog/solidshop-1-11-0-security-release/",
+          "label": "mySites.guru: Solidshop 1.11.0 security release",
+          "checked_at": "2027-01-01T14:30:02Z",
+          "supports": [
+            "summary",
+            "action",
+            "steps",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "bsky-mysites-solidshop",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/mysites.guru/post/3n626wobj4e2v",
+          "label": "mySites.guru on Bluesky: Solidshop 1.11.0",
+          "checked_at": "2027-01-01T14:30:02Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rocket-chat-oauth-session-fixation",
+      "product": "Rocket.Chat",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://hackerone.com/reports/4271502",
+        "original_published_at": "2026-12-30T10:40:10Z",
+        "first_seen_at": "2027-01-01T14:26:13.110Z",
+        "detected_via": "x:auth"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "Rocket.Chat marked this OAuth authentication bypass as resolved on HackerOne, but the report does not name the affected or fixed versions.",
+      "cves": [],
+      "affected": "Rocket.Chat workspaces using OAuth single sign-on; affected versions are not stated in the disclosed report.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "A HackerOne report disclosed on December 30, 2026 describes a session-fixation flaw in Rocket.Chat's OAuth sign-in that could give an attacker an authenticated session, including an administrator's, when a user already signed in through single sign-on opened a prepared link. Rocket.Chat marked the report resolved.",
+      "action": "Check whether your Rocket.Chat workspace uses OAuth single sign-on, and ask Rocket.Chat or check its security advisories for the release that fixes HackerOne report 4271502. Users should have Rocket.Chat two-factor authentication enabled.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE or matching Rocket.Chat GitHub advisory was found. The disclosed report does not state affected or fixed versions, and it says nothing about exploitation.",
+      "sources": [
+        {
+          "id": "hackerone-rocketchat-4271502",
+          "kind": "vendor_advisory",
+          "url": "https://hackerone.com/reports/4271502",
+          "label": "HackerOne 4271502: Rocket.Chat OAuth authentication bypass (resolved by Rocket.Chat)",
+          "checked_at": "2027-01-01T14:30:02Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-rynosec-rocketchat",
+          "kind": "social_report",
+          "url": "https://x.com/rynosec/status/2138984372082733084",
+          "label": "rynosec on X: Rocket.Chat OAuth report",
+          "checked_at": "2027-01-01T14:30:02Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openmage-lts-customer-api-reset-tokens",
+      "product": "OpenMage Magento LTS",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://hackerone.com/reports/4180229",
+        "original_published_at": "2026-12-29T07:52:40Z",
+        "first_seen_at": "2027-01-01T14:26:13.110Z",
+        "detected_via": "x:auth"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "priority_reason": "The disclosed report is marked resolved, but its details are not public and no advisory names affected or fixed versions.",
+      "cves": [],
+      "affected": "OpenMage Magento LTS customer API; affected versions are unknown.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "A HackerOne report by fiskekutteren, disclosed on December 29, 2026, says the OpenMage customer API exposed customers' password-reset tokens to read-only API roles, which could allow customer account takeover. OpenMage marked the high-severity report resolved.",
+      "action": "Check whether you run OpenMage and which API roles can read customer data; restrict that access and watch for an OpenMage advisory about HackerOne report 4180229.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "Only the report title and its resolved status are public. Affected versions, the fixed release, any CVE, and exploitation are unknown.",
+      "sources": [
+        {
+          "id": "hackerone-openmage-4180229",
+          "kind": "researcher_report",
+          "url": "https://hackerone.com/reports/4180229",
+          "label": "HackerOne 4180229: OpenMage customer API password-reset token exposure",
+          "checked_at": "2027-01-01T14:30:02Z",
+          "supports": [
+            "summary",
+            "affected"
+          ]
+        },
+        {
+          "id": "x-rynosec-openmage",
+          "kind": "social_report",
+          "url": "https://x.com/rynosec/status/2138984780683472966",
+          "label": "rynosec on X: OpenMage customer API report",
+          "checked_at": "2027-01-01T14:30:02Z",
           "supports": [
             "summary"
           ]

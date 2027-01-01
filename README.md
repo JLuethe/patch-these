@@ -13,7 +13,11 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2027-01-01.md) · [Structured data](data/2027-01-01.json)
 
-Coverage: 1 January 2027. Updated: 1 Jan 2027 · 2:20 AM PST.
+Coverage: 1 January 2027. Updated: 1 Jan 2027 · 6:30 AM PST.
+
+### Early signals: not yet verified
+
+- **Not yet verified. Independence unconfirmed. New report. [OpenMage Magento LTS](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-openmage-lts-customer-api-reset-tokens):** Check whether you run OpenMage and which API roles can read customer data; restrict that access and watch for an OpenMage advisory about HackerOne report 4180229. Source: [HackerOne 4180229: OpenMage customer API password-reset token exposure](https://hackerone.com/reports/4180229) · [rynosec on X: OpenMage customer API report](https://x.com/rynosec/status/2138984780683472966).
 
 ### For everyone
 
@@ -22,7 +26,9 @@ Coverage: 1 January 2027. Updated: 1 Jan 2027 · 2:20 AM PST.
 ### For app and server owners
 
 - **[Fake MCP server packages on PyPI and npm (mcp-\*-kit and \*-wallet-mcp names)](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-fake-mcp-server-packages-pypi-npm-wallet-stealers-2026-12) — Act now / Rotate credentials:** Check MCP client configs, lockfiles, pip and npm caches on developer machines for the package names listed under affected. If one was installed, treat the machine as compromised: disconnect it, move funds from any wallet on it using a clean device, rotate SSH keys, cloud credentials, Git, npm and PyPI tokens and any secrets in .env files or environment variables, and rebuild it. Block system-utility.blackpearlevents.com.ng, and ntfy.sh if your organization does not use it.
+- **[Solidshop for Joomla](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-solidshop-joomla) — Act now / Update:** Copy stored invoice PDFs first if you archive them, then update Solidshop to 1.11.0 or later and update its three add-ons to Reviews &amp; Ratings 1.1.4, Advanced Invoice 1.0.2 and Downloadable Products 1.0.5, or later releases. If you cannot update today, take the shop offline or disable Solidshop; neither step closes the staff permission gaps.
 - **[Zapier](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-zapier-looker-zap-config-credentials-2026-12) — Act soon / Rotate credentials:** If you use Zapier, run its Credential Cleanup Tool, then rotate and revoke every API key, token or password that was ever typed directly into a Zap step, including in paused or deleted Zaps, and move replacements into App Connections. Zapier warns that a clean scan does not prove there are no keys: it can miss keys in URLs or unusual headers and does not check deleted Zaps or older versions. Review the logs of the services whose keys you rotate for unexpected API calls, and turn on two-factor authentication for your Zapier account.
+- **[Rocket.Chat](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-rocket-chat-oauth-session-fixation) — Monitor / Check applicability:** Check whether your Rocket.Chat workspace uses OAuth single sign-on, and ask Rocket.Chat or check its security advisories for the release that fixes HackerOne report 4271502. Users should have Rocket.Chat two-factor authentication enabled.
 
 <!-- END GENERATED EDITION -->
 
