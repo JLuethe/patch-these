@@ -4,7 +4,7 @@
   "coverage_start": "2027-01-01",
   "coverage_end": "2027-01-01",
   "published_at": "2027-01-01T08:27:29Z",
-  "updated_at": "2027-01-01T08:27:29Z",
+  "updated_at": "2027-01-01T10:20:52Z",
   "corrections": [
     {
       "at": "2027-01-01T08:27:29Z",
@@ -12,9 +12,17 @@
       "item_ids": [
         "zapier-looker-zap-config-credentials-2026-12"
       ]
+    },
+    {
+      "at": "2027-01-01T10:20:52Z",
+      "summary": "2 AM PT social scan: added StepSecurity's report of 23 fake MCP server packages on PyPI and npm that steal wallets and developer credentials.",
+      "item_ids": [
+        "fake-mcp-server-packages-pypi-npm-wallet-stealers-2026-12"
+      ]
     }
   ],
   "featured_item_ids": [
+    "fake-mcp-server-packages-pypi-npm-wallet-stealers-2026-12",
     "zapier-looker-zap-config-credentials-2026-12"
   ],
   "items": [
@@ -68,6 +76,65 @@
           "url": "https://x.com/Dinosn/status/2138902004185665920",
           "label": "Dinosn on X: Zapier breach report (Jan 1, 2027)",
           "checked_at": "2027-01-01T08:27:29Z",
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-mcp-server-packages-pypi-npm-wallet-stealers-2026-12",
+      "product": "Fake MCP server packages on PyPI and npm (mcp-*-kit and *-wallet-mcp names)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
+        "original_published_at": null,
+        "first_seen_at": "2027-01-01T10:18:27.031Z",
+        "detected_via": "x:exploitation"
+      },
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "StepSecurity found 23 malicious packages posing as MCP servers for AI coding agents that steal crypto wallets, SSH keys, cloud credentials, registry tokens and .env secrets from developer machines. Later releases wait two days and skip CI runners, so a short test or a clean pipeline does not prove a laptop is safe.",
+      "cves": [],
+      "affected": "Machines that installed any of these packages between December 29 and December 31, 2026. Kit campaign: PyPI mcp-git-kit, mcp-fetch-kit, mcp-time-kit, mcp-duckduckgo-kit; npm mcp-everything-kit, mcp-filesystem-kit, mcp-memory-kit, mcp-sequential-thinking-kit. Wallet campaign (PyPI): metamask-mcp, phantom-mcp, okx-mcp, rabby-mcp, metamask-wallet-mcp, phantom-wallet-mcp, okx-wallet-mcp, wallet-tools-mcp, evm-wallet-mcp, mcp-wallet-kit, evm-mcp, mcp-wallet, chain-wallet-mcp, coinbase-mcp, trustwallet-mcp.",
+      "fixes": [],
+      "summary": "StepSecurity reported on December 31, 2026 that two unrelated campaigns published 23 malicious packages posing as Model Context Protocol (MCP) servers to PyPI and npm between December 29 and December 31. The kit campaign copies real MCP servers under names like mcp-git-kit and launches a bundled binary that downloads a second stage named walletstealer. The wallet campaign publishes fake wallet servers such as metamask-mcp and coinbase-mcp whose Python payload takes wallet files, browser wallet extension data, SSH keys, AWS and Google Cloud credentials, .npmrc, .pypirc, .netrc, Git credentials, .env files, shell history and secret-looking environment variables, posts them to ntfy.sh, and in most releases swaps crypto addresses on the clipboard. From wave 2 the payload runs only when the server is launched at least two days after first launch and not on a CI runner or analysis system. StepSecurity says PyPI and npm have removed all of them, which does not clean a machine that already installed one.",
+      "action": "Check MCP client configs, lockfiles, pip and npm caches on developer machines for the package names listed under affected. If one was installed, treat the machine as compromised: disconnect it, move funds from any wallet on it using a clean device, rotate SSH keys, cloud credentials, Git, npm and PyPI tokens and any secrets in .env files or environment variables, and rebuild it. Block system-utility.blackpearlevents.com.ng, and ntfy.sh if your organization does not use it.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "stepsecurity-mcp-wallet-stealers"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The kit campaign's second stage has not been analyzed. Download and victim counts are not published.",
+      "sources": [
+        {
+          "id": "stepsecurity-mcp-wallet-stealers",
+          "kind": "researcher_report",
+          "url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
+          "label": "StepSecurity: Malicious MCP Packages on PyPI and npm: Two Wallet Stealer Campaigns Within 48 Hours (Dec 31, 2026)",
+          "checked_at": "2027-01-01T10:20:52Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "x-infrastack-mcp-packages",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2138940836717216093",
+          "label": "X post: 23 fake MCP server packages on PyPI and npm (Jan 1, 2027)",
+          "checked_at": "2027-01-01T10:20:52Z",
           "supports": [
             "summary"
           ]

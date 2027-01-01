@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2027-01-01.md) · [Structured data](data/2027-01-01.json)
 
-Coverage: 1 January 2027. Updated: 1 Jan 2027 · 12:27 AM PST.
+Coverage: 1 January 2027. Updated: 1 Jan 2027 · 2:20 AM PST.
 
 ### For everyone
 
@@ -21,6 +21,7 @@ Coverage: 1 January 2027. Updated: 1 Jan 2027 · 12:27 AM PST.
 
 ### For app and server owners
 
+- **[Fake MCP server packages on PyPI and npm (mcp-\*-kit and \*-wallet-mcp names)](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-fake-mcp-server-packages-pypi-npm-wallet-stealers-2026-12) — Act now / Rotate credentials:** Check MCP client configs, lockfiles, pip and npm caches on developer machines for the package names listed under affected. If one was installed, treat the machine as compromised: disconnect it, move funds from any wallet on it using a clean device, rotate SSH keys, cloud credentials, Git, npm and PyPI tokens and any secrets in .env files or environment variables, and rebuild it. Block system-utility.blackpearlevents.com.ng, and ntfy.sh if your organization does not use it.
 - **[Zapier](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-zapier-looker-zap-config-credentials-2026-12) — Act soon / Rotate credentials:** If you use Zapier, run its Credential Cleanup Tool, then rotate and revoke every API key, token or password that was ever typed directly into a Zap step, including in paused or deleted Zaps, and move replacements into App Connections. Zapier warns that a clean scan does not prove there are no keys: it can miss keys in URLs or unusual headers and does not check deleted Zaps or older versions. Review the logs of the services whose keys you rotate for unexpected API calls, and turn on two-factor authentication for your Zapier account.
 
 <!-- END GENERATED EDITION -->
