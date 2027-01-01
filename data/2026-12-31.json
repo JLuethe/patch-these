@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-31",
   "coverage_end": "2026-12-31",
   "published_at": "2026-12-31T08:29:01Z",
-  "updated_at": "2026-12-31T21:54:23Z",
+  "updated_at": "2027-01-01T00:21:27Z",
   "corrections": [
     {
       "at": "2026-12-31T08:29:01Z",
@@ -66,6 +66,13 @@
       "summary": "Feed alert: CISA added HaloPSA CVE-2026-160777 (Halo2Shell) to the KEV catalog on December 31; the item, previously published on December 27-28 with KEV listed as false, is carried into today's edition with the KEV listing and current EPSS.",
       "item_ids": [
         "halopsa-halo2shell-api-tickets"
+      ]
+    },
+    {
+      "at": "2027-01-01T00:21:27Z",
+      "summary": "4 PM PT social scan: added Ruby's November 18 security releases (4.0.10, 3.4.13, 3.3.14) after a remote code execution exploit for the string case-conversion bug was published.",
+      "item_ids": [
+        "ruby-case-conversion-heap-overflow-3-4-13"
       ]
     }
   ],
@@ -1275,6 +1282,99 @@
             "summary",
             "affected",
             "exploitation",
+            "fixes",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruby-case-conversion-heap-overflow-3-4-13",
+      "product": "Ruby (CRuby interpreter)",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/ruby/ruby/security/advisories/GHSA-87fm-7w84-j2px",
+        "original_published_at": null,
+        "first_seen_at": "2027-01-01T00:16:25Z",
+        "detected_via": "bluesky:execution:remote-code-execution"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "fix_status": "available",
+      "priority_reason": "Ruby's November 18 security releases fix heap buffer overflows in string case conversion that the Ruby core team says may allow remote code execution, and it knows of proof-of-concept exploits. On December 31 an exploit archive listed a remote code execution exploit for case mapping in Ruby 3.4.12, so working attack code is now public. There are no reports of attacks yet.",
+      "cves": [],
+      "affected": "Ruby 4.0.0 through 4.0.9, 3.4.0 through 3.4.12, and 3.3.13 and earlier, including end-of-life Ruby 3.2 and older. Ruby packaged by Linux distributions, container images and hosting platforms is affected until they ship the fixed versions. Apps are most at risk if they change the case of untrusted text, especially legacy single-byte encodings (such as ISO-8859-1 or Windows-1252) or very large strings.",
+      "fixes": [
+        {
+          "component": "Ruby (CRuby)",
+          "version": "4.0.10",
+          "platform": "cross_platform",
+          "branch": "4.0.x",
+          "cves": [],
+          "source_ids": [
+            "ruby-ghsa-87fm-7w84-j2px",
+            "rubycentral-nov18-releases"
+          ]
+        },
+        {
+          "component": "Ruby (CRuby)",
+          "version": "3.4.13",
+          "platform": "cross_platform",
+          "branch": "3.4.x",
+          "cves": [],
+          "source_ids": [
+            "ruby-ghsa-87fm-7w84-j2px",
+            "rubycentral-nov18-releases"
+          ]
+        },
+        {
+          "component": "Ruby (CRuby)",
+          "version": "3.3.14",
+          "platform": "cross_platform",
+          "branch": "3.3.x",
+          "cves": [],
+          "source_ids": [
+            "ruby-ghsa-87fm-7w84-j2px",
+            "rubycentral-nov18-releases"
+          ]
+        }
+      ],
+      "summary": "On November 18, 2026, the Ruby core team released Ruby 4.0.10, 3.4.13 and 3.3.14, fixing seven vulnerabilities in the regular expression engine and in string case conversion. One advisory (GHSA-87fm-7w84-j2px) says an integer overflow when changing the case of a string whose result exceeds 4 GiB causes a heap buffer overflow that may allow remote code execution, and that the team is aware of proofs of concept for RCE in some scenarios. Ruby Central says a second case-conversion bug affects some single-byte encodings. On December 31, an exploit archive published a remote code execution exploit titled for case mapping in Ruby 3.4.12. CVE ids were requested but not yet assigned.",
+      "action": "Upgrade Ruby to 4.0.10, 3.4.13 or 3.3.14, then rebuild and redeploy apps and container images that bundle Ruby. If your Ruby comes from a distribution or platform, install its updated package or image. Move anything on Ruby 3.2 or earlier to a supported version, because those releases get no fix. There is no workaround.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE ids yet. Which of the two case-conversion bugs the published exploit targets has not been checked, and there are no reports of use in attacks. Not in CISA KEV as of December 31, 2026.",
+      "sources": [
+        {
+          "id": "ruby-ghsa-87fm-7w84-j2px",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/ruby/ruby/security/advisories/GHSA-87fm-7w84-j2px",
+          "label": "ruby/ruby GitHub advisory GHSA-87fm-7w84-j2px: Integer overflow in case conversion of strings (Nov 19, 2026)",
+          "checked_at": "2027-01-01T00:21:27Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "rubycentral-nov18-releases",
+          "kind": "researcher_report",
+          "url": "https://rubycentral.org/news/ruby-security-releases-upgrade-to-4-0-10-3-4-13-or-3-3-14/",
+          "label": "Ruby Central: Ruby Security Releases: Upgrade to 4.0.10, 3.4.13, or 3.3.14 (Nov 18, 2026)",
+          "checked_at": "2027-01-01T00:21:27Z",
+          "supports": [
+            "summary",
+            "affected",
             "fixes",
             "action"
           ]
