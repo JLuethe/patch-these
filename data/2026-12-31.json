@@ -4,7 +4,7 @@
   "coverage_start": "2026-12-31",
   "coverage_end": "2026-12-31",
   "published_at": "2026-12-31T08:29:01Z",
-  "updated_at": "2027-01-01T06:18:17Z",
+  "updated_at": "2027-01-01T14:35:38Z",
   "corrections": [
     {
       "at": "2026-12-31T08:29:01Z",
@@ -89,6 +89,13 @@
       "item_ids": [
         "mikopbx-cdr-playback-path-traversal-160790",
         "ws-nodejs-websocket-dos-162250-162251"
+      ]
+    },
+    {
+      "at": "2027-01-01T14:35:38Z",
+      "summary": "Promoted the Foxit early signal to verified: Foxit confirmed that attackers exploited a cross-tenant authorization flaw in Foxit Admin Console to access customer integration credentials. Its hotfix does not revoke those credentials; customers must delete Foxit directory synchronization secrets and review SAML and other integrations.",
+      "item_ids": [
+        "foxit-pdf-sso-entra-app-secret-sign-ins-2026-12"
       ]
     }
   ],
@@ -1203,8 +1210,8 @@
       "id": "foxit-pdf-sso-entra-app-secret-sign-ins-2026-12",
       "product": "Foxit PDF SSO app in Microsoft Entra ID tenants",
       "audience": "applications_and_servers",
-      "kind": "supply_chain",
-      "verification": "early_signal",
+      "kind": "incident",
+      "verification": "verified",
       "discovery": {
         "type": "exploitation",
         "original_url": "https://x.com/HuntressLabs/status/2138679669461287066",
@@ -1213,22 +1220,24 @@
         "detected_via": "x:auth"
       },
       "priority": "act_now",
-      "action_type": "investigate",
+      "action_type": "rotate",
       "fix_status": "unknown",
-      "priority_reason": "Huntress reports that one attacker used working client secrets for Foxit's SSO app to sign in to Microsoft 365 tenants at scale, getting in to most of the tenants it tried. Any organization that added the Foxit PDF SSO app to Entra ID may be affected, and there is no Foxit statement yet.",
+      "priority_reason": "Foxit confirmed that attackers stole customer integration credentials, and its emergency hotfix does not revoke existing credentials.",
       "cves": [],
-      "affected": "Microsoft Entra ID (Azure AD) tenants that have a Foxit PDF SSO enterprise application. Huntress says most of these apps hold only directory read permissions; apps granted more are at greater risk.",
+      "affected": "Foxit Admin Console customers whose integration settings and credentials were accessed. Foxit says the information included credentials associated with SAML single sign-on and some Microsoft Entra ID client secrets used for directory synchronization. Huntress first saw sign-in attempts against 100 Microsoft Entra ID tenants.",
       "fixes": [],
-      "summary": "On December 31, 2026, Huntress said on X that between 07:18 and 07:34 UTC one address signed in with client secrets to Foxit apps in 100 tenants it monitors: 591 sign-ins in 16 minutes, with 75 successful logins out of more than 100 attempts. Huntress says the attacker first tested each secret with a Microsoft Graph token request, then, where it worked, requested tokens for Azure Resource Manager, Key Vault, Storage, Cognitive Services, Machine Learning and Exchange Online. Huntress does not know what the tokens were used for and says the likely exposure for most tenants is the user and group list. It has disabled affected apps for its partners. How the attacker got the secrets is not known.",
-      "action": "Check whether your Entra ID tenant has a Foxit PDF SSO enterprise application. If it does, review its service-principal sign-in logs for December 31 (around 07:18 to 07:34 UTC) and later, check what permissions it holds, and disable it or remove its credentials until Foxit explains what happened. Watch for a Foxit or Microsoft notice.",
+      "summary": "On December 31, 2026, Foxit confirmed a security incident affecting Foxit systems, including Foxit Admin Console. Attackers exploited a cross-tenant authorization vulnerability to access certain customer integration settings, SAML single sign-on credentials and some Microsoft Entra ID client secrets used for directory synchronization, and Foxit observed unauthorized sign-ins to Microsoft Entra ID applications. Foxit detected unusual activity on December 29 at 14:52 PT, linked it to a separate reconnaissance incident on November 24th, and released an emergency hotfix at 16:00 PT on December 30; the hotfix does not revoke existing credentials. Foxit has found no evidence that attackers signed in directly to an affected customer's Foxit Admin Console. Earlier on December 31, Huntress reported that one address used client secrets to sign in to Foxit apps in many Microsoft Entra ID tenants.",
+      "action": "Delete the client secrets for Foxit directory synchronization, including replacement and older Foxit secrets, and do not create a new secret or resume synchronization until Foxit confirms it is safe. Do this even if you have not seen suspicious activity, and review your SAML single sign-on and other integrations as well.",
       "exploitation": {
-        "status": "unknown",
-        "source_ids": []
+        "status": "confirmed",
+        "source_ids": [
+          "foxit-notice-20261231"
+        ]
       },
       "kev": [],
       "cvss": [],
       "epss": [],
-      "gaps": "Single source (Huntress posts on X); no Foxit or Microsoft statement yet. How the client secrets were obtained, which Foxit app versions or tenants are affected, and what the attacker did with the tokens are unknown.",
+      "gaps": "Foxit's investigation into the full scope is ongoing, and the number of affected customers has not been published. Foxit has not yet provided separate guidance for replacing SAML credentials.",
       "sources": [
         {
           "id": "x-huntress-foxit-sso",
@@ -1241,7 +1250,32 @@
             "affected",
             "priority_reason"
           ]
+        },
+        {
+          "id": "foxit-notice-20261231",
+          "kind": "vendor_advisory",
+          "url": "https://finance.yahoo.com/technology/ai/articles/foxit-provides-notice-coordinated-cyberattack-234500187.html",
+          "label": "Foxit press release on Business Wire (via Yahoo Finance), December 31, 2026: Foxit Provides Notice of Coordinated Cyberattack Affecting Foxit Systems",
+          "checked_at": "2027-01-01T14:35:38Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "steps",
+            "priority_reason",
+            "exploitation"
+          ]
         }
+      ],
+      "steps": [
+        "Delete the client secret for Foxit directory synchronization under App registrations, select the application, then Certificates & secrets in the Microsoft Entra admin center; delete any replacement or older Foxit secrets too.",
+        "Do not create a new secret or resume synchronization until Foxit confirms it is safe.",
+        "Check service principal sign-ins for the Foxit directory synchronization application, including sign-ins from 149.88.98.71 and any other unexpected activity.",
+        "Review the application's permissions; if it holds an Azure role, mail permissions or any write permission, treat this as a priority investigation.",
+        "Review the application's activity in the Entra audit log and Microsoft Graph activity logs, and in the Azure Activity Log if it holds an Azure role, looking for data access, new credentials or permission changes.",
+        "Review SAML SSO configuration with your identity provider administrator and identify affected credentials to replace; Foxit will provide separate guidance, and deleting the directory synchronization secret does not disable SAML sign-in.",
+        "Export and preserve audit and sign-in logs; if a credential for another integration may have been exposed, revoke it in the connected service, pause the integration and contact Foxit Support before reconnecting.",
+        "If you manage multiple customers, review the Admin Console integrations for all of them, even if you have not received an alert."
       ]
     },
     {
