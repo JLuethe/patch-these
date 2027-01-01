@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2027-01-01.md) · [Structured data](data/2027-01-01.json)
 
-Coverage: 1 January 2027. Updated: 1 Jan 2027 · 8:29 AM PST.
+Coverage: 1 January 2027. Updated: 1 Jan 2027 · 10:23 AM PST.
 
 ### Early signals: not yet verified
 
@@ -23,6 +23,7 @@ Coverage: 1 January 2027. Updated: 1 Jan 2027 · 8:29 AM PST.
 
 - **[Zapier](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-zapier-looker-zap-config-credentials-2026-12) — Act soon / Rotate credentials:** If you use Zapier, run its Credential Cleanup Tool, then rotate and revoke every API key, token or password that was ever typed directly into a Zap step, including in paused or deleted Zaps, and move replacements into App Connections. Zapier warns that a clean scan does not prove there are no keys: it can miss keys in URLs or unusual headers and does not check deleted Zaps or older versions. Review the logs of the services whose keys you rotate for unexpected API calls, and turn on two-factor authentication for your Zapier account.
 - **[doobidoo mcp-memory-service](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-mcp-memory-service) — Act soon / Update:** Move any .env file from the directory where you start the server to ~/.mcp-memory/.env, then update mcp-memory-service or mcp-memory-service-lite to 15.0.0 or later. If you cannot update yet, start the server only from a directory you control.
+- **[openHAB](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-openhab) — Act soon / Update:** Update openHAB and the Shelly binding to 5.3.0 or later, and change Shelly device credentials that may have been exposed. If you cannot update yet, block TCP port 5007 for every host except those used to edit configuration, or stop the language server bundle if you do not use the VS Code extension.
 
 ### For app and server owners
 
@@ -30,6 +31,8 @@ Coverage: 1 January 2027. Updated: 1 Jan 2027 · 8:29 AM PST.
 - **[Solidshop for Joomla](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-solidshop-joomla) — Act now / Update:** Copy stored invoice PDFs first if you archive them, then update Solidshop to 1.11.0 or later and update its three add-ons to Reviews &amp; Ratings 1.1.4, Advanced Invoice 1.0.2 and Downloadable Products 1.0.5, or later releases. If you cannot update today, take the shop offline or disable Solidshop; neither step closes the staff permission gaps.
 - **[Zapier](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-zapier-looker-zap-config-credentials-2026-12) — Act soon / Rotate credentials:** If you use Zapier, run its Credential Cleanup Tool, then rotate and revoke every API key, token or password that was ever typed directly into a Zap step, including in paused or deleted Zaps, and move replacements into App Connections. Zapier warns that a clean scan does not prove there are no keys: it can miss keys in URLs or unusual headers and does not check deleted Zaps or older versions. Review the logs of the services whose keys you rotate for unexpected API calls, and turn on two-factor authentication for your Zapier account.
 - **[doobidoo mcp-memory-service](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-mcp-memory-service) — Act soon / Update:** Move any .env file from the directory where you start the server to ~/.mcp-memory/.env, then update mcp-memory-service or mcp-memory-service-lite to 15.0.0 or later. If you cannot update yet, start the server only from a directory you control.
+- **[openHAB](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-openhab) — Act soon / Update:** Update openHAB and the Shelly binding to 5.3.0 or later, and change Shelly device credentials that may have been exposed. If you cannot update yet, block TCP port 5007 for every host except those used to edit configuration, or stop the language server bundle if you do not use the VS Code extension.
+- **[Dolibarr ERP CRM](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-dolibarr-ldap-auth-bypass) — Act soon / Mitigate:** If you run Dolibarr with LDAP authentication, restrict access to its web, WebDAV and SOAP interfaces to trusted users and networks, and watch for a Dolibarr release that includes the fix refusing empty LDAP passwords.
 - **[Rocket.Chat](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-rocket-chat-oauth-session-fixation) — Monitor / Check applicability:** Check whether your Rocket.Chat workspace uses OAuth single sign-on, and ask Rocket.Chat or check its security advisories for the release that fixes HackerOne report 4271502. Users should have Rocket.Chat two-factor authentication enabled.
 
 <!-- END GENERATED EDITION -->

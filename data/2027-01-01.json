@@ -4,7 +4,7 @@
   "coverage_start": "2027-01-01",
   "coverage_end": "2027-01-01",
   "published_at": "2027-01-01T08:27:29Z",
-  "updated_at": "2027-01-01T16:29:20Z",
+  "updated_at": "2027-01-01T18:23:58Z",
   "corrections": [
     {
       "at": "2027-01-01T08:27:29Z",
@@ -34,6 +34,14 @@
       "summary": "8 AM PT social scan: added mcp-memory-service 15.0.0 security fixes; move working-directory configuration before upgrading.",
       "item_ids": [
         "mcp-memory-service"
+      ]
+    },
+    {
+      "at": "2027-01-01T18:23:58Z",
+      "summary": "10 AM PT social scan: added openHAB 5.3.0 security fixes and the Dolibarr LDAP authentication bypass CVE-2026-163740.",
+      "item_ids": [
+        "openhab",
+        "dolibarr-ldap-auth-bypass"
       ]
     }
   ],
@@ -511,6 +519,280 @@
             "fixes",
             "action",
             "steps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openhab",
+      "product": "openHAB",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/openhab/openhab-core/security/advisories/GHSA-4586-p3mp-xmcw",
+        "original_published_at": "2026-12-22T20:35:39Z",
+        "first_seen_at": "2027-01-01T18:21:33.324Z",
+        "detected_via": "x:file_request"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "openHAB 5.3.0 fixes critical flaws that could give an unauthenticated attacker administrator access or expose configuration and device credentials.",
+      "cves": [],
+      "affected": "openHAB core and the openHAB Shelly binding before 5.3.0.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "openHAB core",
+          "version": "5.3.0",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "openhab-admin",
+            "openhab-lsp",
+            "openhab-release"
+          ]
+        },
+        {
+          "component": "openHAB Shelly binding",
+          "version": "5.3.0",
+          "platform": null,
+          "branch": null,
+          "cves": [],
+          "source_ids": [
+            "openhab-shelly-auth",
+            "openhab-shelly-ssrf",
+            "openhab-release"
+          ]
+        }
+      ],
+      "summary": "The openHAB project published a series of security advisories on December 22, 2026, with fixes in openHAB 5.3.0. An unauthenticated client could create an administrator account during a restart or while storage settings were saved (GHSA-4586-p3mp-xmcw). The unauthenticated language server on TCP port 5007 let reachable clients destroy files and read configuration containing passwords and API keys (GHSA-8245-95w9-h9hm). The Shelly binding's management interface required no login and could expose device credentials (GHSA-52cc-mgjx-cqcp), and it also allowed server-side request forgery (GHSA-qmxc-pf92-g5q8).",
+      "action": "Update openHAB and the Shelly binding to 5.3.0 or later, and change Shelly device credentials that may have been exposed. If you cannot update yet, block TCP port 5007 for every host except those used to edit configuration, or stop the language server bundle if you do not use the VS Code extension.",
+      "steps": [
+        "Update openHAB and the Shelly binding to 5.3.0 or later.",
+        "If you cannot update yet and want to keep the language server, block TCP port 5007 on the openHAB host for every host except those used to edit configuration, including with Docker host networking.",
+        "If you cannot update yet and do not use the VS Code extension, stop the language server from the openHAB console with bundle:stop org.openhab.core.model.lsp; it remains stopped until the cache is cleared."
+      ],
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "No CVE identifiers are listed in the cited advisories. Exploitation status is unknown. The credential rotation in the action is a precaution based on the Shelly credential exposure; the advisory itself does not list rotation as a required step.",
+      "sources": [
+        {
+          "id": "openhab-admin",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openhab/openhab-core/security/advisories/GHSA-4586-p3mp-xmcw",
+          "label": "openHAB GHSA-4586-p3mp-xmcw: user store and administrator sign-up",
+          "checked_at": "2027-01-01T18:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "openhab-lsp",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openhab/openhab-core/security/advisories/GHSA-8245-95w9-h9hm",
+          "label": "openHAB GHSA-8245-95w9-h9hm: language server file access",
+          "checked_at": "2027-01-01T18:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "steps"
+          ]
+        },
+        {
+          "id": "openhab-shelly-auth",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openhab/openhab-addons/security/advisories/GHSA-52cc-mgjx-cqcp",
+          "label": "openHAB GHSA-52cc-mgjx-cqcp: Shelly Manager missing authentication",
+          "checked_at": "2027-01-01T18:22:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "openhab-shelly-ssrf",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openhab/openhab-addons/security/advisories/GHSA-qmxc-pf92-g5q8",
+          "label": "openHAB GHSA-qmxc-pf92-g5q8: Shelly Manager server-side request forgery",
+          "checked_at": "2027-01-01T18:22:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "openhab-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/openhab/openhab-distro/releases/tag/5.3.0",
+          "label": "openHAB 5.3.0 release",
+          "checked_at": "2027-01-01T18:22:58Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-homeautoweekly-openhab",
+          "kind": "social_report",
+          "url": "https://x.com/homeautoweekly/status/2139035264697741524",
+          "label": "homeautoweekly on X: openHAB security fixes",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dolibarr-ldap-auth-bypass",
+      "product": "Dolibarr ERP CRM",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "advisory_echo",
+        "original_url": "https://github.com/Dolibarr/dolibarr/pull/44939",
+        "original_published_at": "2026-12-29T02:22:42Z",
+        "first_seen_at": "2027-01-01T16:20:39Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "act_soon",
+      "action_type": "mitigate",
+      "priority_reason": "A critical flaw lets an attacker who knows a user name sign in as that user, including an administrator, on affected LDAP configurations; the project merged a fix but no fixed release is listed.",
+      "cves": [
+        "CVE-2026-163740"
+      ],
+      "affected": "CVE-2026-163740: Dolibarr ERP CRM 8.0.0 through 24.0.4, according to the CVE record, when LDAP authentication uses a directory that accepts empty-password binds.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "CVE-2026-163740 is an authentication bypass in Dolibarr LDAP login. If the directory treats an empty password as a successful unauthenticated bind, which the Dolibarr project says Active Directory does by default, an attacker who knows a login name can open that user's or an administrator's session without a password through WebDAV, SOAP, or certain OpenID Connect login configurations. The Dolibarr project merged a fix on December 29, 2026. The CVE is not in CISA's Known Exploited Vulnerabilities catalog.",
+      "action": "If you run Dolibarr with LDAP authentication, restrict access to its web, WebDAV and SOAP interfaces to trusted users and networks, and watch for a Dolibarr release that includes the fix refusing empty LDAP passwords.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": []
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-163740",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev-dolibarr"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-163740",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-163740"
+          ]
+        },
+        {
+          "cve": "CVE-2026-163740",
+          "score": 9.3,
+          "version": "4.0",
+          "authority": "VulnCheck",
+          "source_ids": [
+            "cve-2026-163740"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-163740",
+          "probability": 0.00818,
+          "score_date": "2027-01-01",
+          "source_ids": [
+            "first-epss-dolibarr"
+          ]
+        }
+      ],
+      "gaps": "The CVE record lists versions 8.0.0 through 24.0.4; the Dolibarr pull request lists 8.0.0 through 24.0.5 and the development branch. The newest GitHub release and release tag is 24.0.4, and no fixed release is named. The access restriction is a general precaution, not a vendor-documented workaround. Exploitation status is unknown.",
+      "sources": [
+        {
+          "id": "dolibarr-pr-44939",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/Dolibarr/dolibarr/pull/44939",
+          "label": "Dolibarr pull request 44939: refuse empty password for LDAP login",
+          "checked_at": "2027-01-01T18:23:20Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "action"
+          ]
+        },
+        {
+          "id": "cve-2026-163740",
+          "kind": "cve_record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-163740",
+          "label": "CVE-2026-163740 (VulnCheck)",
+          "checked_at": "2027-01-01T18:22:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "cvss",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-dolibarr",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA Known Exploited Vulnerabilities catalog (version 2026.12.31)",
+          "checked_at": "2027-01-01T18:22:19Z",
+          "supports": [
+            "kev",
+            "summary"
+          ]
+        },
+        {
+          "id": "first-epss-dolibarr",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-163740",
+          "label": "FIRST EPSS: CVE-2026-163740 (Jan 1, 2027)",
+          "checked_at": "2027-01-01T18:23:17Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "bsky-cvedatabase-dolibarr",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/cvedatabase.bsky.social/post/3n62mnnlf6n22",
+          "label": "cvedatabase on Bluesky: Dolibarr CVE-2026-163740",
+          "checked_at": null,
+          "supports": [
+            "summary"
           ]
         }
       ]
