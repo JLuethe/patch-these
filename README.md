@@ -13,12 +13,13 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2027-01-02.md) · [Structured data](data/2027-01-02.json)
 
-Coverage: 2 January 2027. Updated: 2 Jan 2027 · 6:16 AM PST.
+Coverage: 2 January 2027. Updated: 2 Jan 2027 · 8:18 AM PST.
 
 ### Early signals: not yet verified
 
 - **Not yet verified. Independence unconfirmed. New report. [MantisBT (bug tracker)](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-mantisbt-unpatched-flaw-almalinux-tracker-breach-2027-01):** Check whether you run MantisBT on the open internet and, until a fix is published, consider limiting access to it (VPN, single sign-on proxy or IP allowlist); if you had an AlmaLinux tracker account, set a new password at accounts.almalinux.org and change it anywhere you reused it. Source: [Gladiacteur (Jan 2, 2027): intrusion takes AlmaLinux's bug tracker offline; MantisBT flaw reported privately](https://gladiacteur.com/une-intrusion-met-hors-ligne-le-site-de-signalement-du-systeme-linux-almalinux/) · [infrastack\_ai on X: AlmaLinux tracker breached via unreported MantisBT flaw](https://x.com/infrastack_ai/status/2139244691619258684).
 - **Not yet verified. Independence unconfirmed. Exploitation report. [Zbtlink WG3526 / Z8103AX](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-zbtlink-155818-exploitation-attempts-2027-01):** Check whether you have a Zbtlink WG3526 or Z8103AX (go by model number) and make sure its web interface cannot be reached from the internet; watch Zbtlink for fixed firmware. Source: [Decoyra (Jan 2, 2027): Zbtlink routers under attack, CVE-2026-155818](https://decoyra.net/news/2027-01-02-zbtlink-router-command-injection) · [CISA KEV catalog (version 2026.12.31): CVE-2026-155818 not listed](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
+- **Not yet verified. Independence unconfirmed. New report. [shim (UEFI Secure Boot first-stage loader)](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-shim-secure-boot-bypass-oss-security-2027-01):** No action is needed yet beyond normal protection of administrator access. Watch your Linux distribution and the shim project for an update or revocation. Source: [oss-security: Secureboot bypass using shim &gt;=15.7 (Jan 2, 2027)](https://www.openwall.com/lists/oss-security/2027/01/02/2) · [chuiho.net on Bluesky: report of a shim Secure Boot bypass](https://bsky.app/profile/chuiho.net/post/3n64ytumrby2k).
 
 ### For everyone
 
@@ -26,6 +27,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
+- **[Dagster (PyPI packages)](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-dagster-pypi-credential-stealer-2027-01) — Act now / Rotate credentials:** Check Python environments, lock files, container images, package mirrors and build logs from 14:11 UTC on January 2, 2027 for the 1.13.36 or 0.29.36 versions and for \_dagster\_runtime.pth or \_dagster\_runtime.py in site-packages, without running Python in a suspect environment. If any system installed them, isolate it, revoke and replace every credential it could reach from a clean machine, review cloud, source-control and registry logs, and rebuild from scratch with 1.13.35 or 0.29.35.
 - **[Apache TomEE](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-apache-tomee-87756-eu-kev) — Act soon / Update:** Check whether your TomEE servers enable the system applications and a remote EJB endpoint; if so, update to TomEE 10.3.0 or later (or 11.0.0-M2 or later on the 11.0 milestones) and keep the EJB endpoint off untrusted networks.
 - **[InspIRCd](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-inspircd-sa-2027-01-server-command-bypass) — Act soon / Update:** Update InspIRCd servers to v4.13.0 or later. If you cannot update yet, the project advises temporarily unloading the sasl and whoisnotice modules and any third-party modules that provide server commands.
 

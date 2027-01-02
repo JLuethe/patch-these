@@ -4,7 +4,7 @@
   "coverage_start": "2027-01-02",
   "coverage_end": "2027-01-02",
   "published_at": "2027-01-02T08:29:45Z",
-  "updated_at": "2027-01-02T14:16:42Z",
+  "updated_at": "2027-01-02T16:18:29Z",
   "corrections": [
     {
       "at": "2027-01-02T08:29:45Z",
@@ -26,6 +26,14 @@
       "summary": "6 AM PT run: added InspIRCd Security Advisory 2027-01 (users could run server-only commands, including a SASL login bypass; fixed in v4.13.0).",
       "item_ids": [
         "inspircd-sa-2027-01-server-command-bypass"
+      ]
+    },
+    {
+      "at": "2027-01-02T16:18:29Z",
+      "summary": "8 AM PT social scan: added Dagster's confirmed PyPI supply-chain compromise (16 packages with a credential stealer) and an early signal for a reported shim Secure Boot bypass.",
+      "item_ids": [
+        "dagster-pypi-credential-stealer-2027-01",
+        "shim-secure-boot-bypass-oss-security-2027-01"
       ]
     }
   ],
@@ -423,6 +431,134 @@
           "kind": "social_report",
           "url": "https://bsky.app/profile/inspircd.org/post/3n64r7ksb7i2c",
           "label": "InspIRCd on Bluesky: release with a security fix",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dagster-pypi-credential-stealer-2027-01",
+      "product": "Dagster (PyPI packages)",
+      "audience": "applications_and_servers",
+      "kind": "supply_chain",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://github.com/dagster-io/dagster/issues/34734",
+        "original_published_at": "2027-01-02T14:23:04Z",
+        "first_seen_at": "2027-01-02T16:15:55.700Z",
+        "detected_via": "x:file_request"
+      },
+      "priority": "act_now",
+      "action_type": "rotate",
+      "fix_status": "not_applicable",
+      "priority_reason": "Dagster confirms that 16 of its PyPI packages were published with code that steals credentials whenever Python starts, even if Dagster is never used. Anyone who installed them may already have lost cloud, source-control and registry credentials.",
+      "cves": [],
+      "affected": "dagster, dagster-cloud, dagster-cloud-cli, dagster-pipes, dagster-webserver, dagster-shared, dagster-graphql and dagster-dg-cli 1.13.36, and dagster-airlift, dagster-aws, dagster-databricks, dagster-dbt, dagster-dlt, dagster-duckdb, dagster-k8s and dagster-snowflake 0.29.36, uploaded to PyPI between 14:11 and 14:13 UTC on January 2, 2027. PyPI deleted them by 14:58 UTC, but copies can remain in mirrors, caches, container images and lock files that recorded a direct download URL.",
+      "fixes": [],
+      "summary": "Dagster's security advisory says an attacker published malicious versions of 16 Dagster packages to PyPI on January 2, 2027. The added code collects credentials, including environment variables and .env files, AWS, Google Cloud and Azure credentials, SSH keys, Git, GitHub, Kubernetes and Docker credentials, PyPI and npm configuration and shell history, and sends them to an outside service. The versions were yanked by 14:45 UTC and deleted by 14:58 UTC. A researcher's report on the Dagster issue tracker says a maintainer's GitHub account was used to dump the repository's Actions secrets about four hours before the uploads; Dagster says its investigation is ongoing.",
+      "action": "Check Python environments, lock files, container images, package mirrors and build logs from 14:11 UTC on January 2, 2027 for the 1.13.36 or 0.29.36 versions and for _dagster_runtime.pth or _dagster_runtime.py in site-packages, without running Python in a suspect environment. If any system installed them, isolate it, revoke and replace every credential it could reach from a clean machine, review cloud, source-control and registry logs, and rebuild from scratch with 1.13.35 or 0.29.35.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "dagster-ghsa-vhwq"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "Dagster has not said how many installs happened or confirmed how the attacker got publishing access; the account-compromise timeline comes from a researcher's report, not the vendor.",
+      "sources": [
+        {
+          "id": "dagster-ghsa-vhwq",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/dagster-io/dagster/security/advisories/GHSA-vhwq-q294-44mf",
+          "label": "Dagster advisory GHSA-vhwq-q294-44mf: malicious Dagster packages on PyPI (Jan 2, 2027)",
+          "checked_at": "2027-01-02T16:18:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "dagster-issue-34734",
+          "kind": "researcher_report",
+          "url": "https://github.com/dagster-io/dagster/issues/34734",
+          "label": "Researcher report on the Dagster issue tracker: 16 compromised packages, with a timeline",
+          "checked_at": "2027-01-02T16:18:29Z",
+          "supports": [
+            "summary",
+            "gaps"
+          ]
+        },
+        {
+          "id": "x-infrastack-dagster",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2139391585863508128",
+          "label": "infrastack_ai on X: Dagster PyPI packages hijacked",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shim-secure-boot-bypass-oss-security-2027-01",
+      "product": "shim (UEFI Secure Boot first-stage loader)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://www.openwall.com/lists/oss-security/2027/01/02/2",
+        "original_published_at": "2027-01-02T04:22:02Z",
+        "first_seen_at": "2027-01-02T16:10:08Z",
+        "detected_via": "bluesky:catchup:cve"
+      },
+      "priority": "monitor",
+      "action_type": "investigate",
+      "fix_status": "unknown",
+      "priority_reason": "A researcher reports a Secure Boot bypass in shim 15.7 and later, but it requires an attacker who already has administrator or root access; no fix, CVE or vendor statement has been published yet.",
+      "cves": [],
+      "affected": "shim 15.7 and later, as reported by the researcher; not yet confirmed by the shim maintainers.",
+      "fixes": [],
+      "summary": "On January 2, 2027, a researcher posted to the oss-security list that shim, the signed loader many Linux distributions use to boot under UEFI Secure Boot, can be used to bypass Secure Boot from version 15.7 onward. According to the report, an attacker who already has administrator or root access on the machine can get shim to trust a certificate of their choosing, so untrusted boot code could then load. No fix, CVE or revocation has been announced.",
+      "action": "No action is needed yet beyond normal protection of administrator access. Watch your Linux distribution and the shim project for an update or revocation.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "oss-security-shim-2027-01-02"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "This is one researcher's report; the shim maintainers and distributions have not confirmed it, and it is not known which distribution shim builds are affected.",
+      "sources": [
+        {
+          "id": "oss-security-shim-2027-01-02",
+          "kind": "researcher_report",
+          "url": "https://www.openwall.com/lists/oss-security/2027/01/02/2",
+          "label": "oss-security: Secureboot bypass using shim >=15.7 (Jan 2, 2027)",
+          "checked_at": "2027-01-02T16:18:29Z",
+          "supports": [
+            "summary",
+            "affected",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "bsky-chuiho-shim",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/chuiho.net/post/3n64ytumrby2k",
+          "label": "chuiho.net on Bluesky: report of a shim Secure Boot bypass",
           "checked_at": null,
           "supports": [
             "summary"
