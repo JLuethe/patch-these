@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2027-01-02.md) · [Structured data](data/2027-01-02.json)
 
-Coverage: 2 January 2027. Updated: 2 Jan 2027 · 12:29 AM PST.
+Coverage: 2 January 2027. Updated: 2 Jan 2027 · 2:24 AM PST.
 
 ### Early signals: not yet verified
 
@@ -26,7 +26,7 @@ No items for this audience in this edition.
 
 ### For app and server owners
 
-No items for this audience in this edition.
+- **[Apache TomEE](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-apache-tomee-87756-eu-kev) — Act soon / Update:** Check whether your TomEE servers enable the system applications and a remote EJB endpoint; if so, update to TomEE 10.3.0 or later (or 11.0.0-M2 or later on the 11.0 milestones) and keep the EJB endpoint off untrusted networks.
 
 <!-- END GENERATED EDITION -->
 

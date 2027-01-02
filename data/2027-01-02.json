@@ -4,7 +4,7 @@
   "coverage_start": "2027-01-02",
   "coverage_end": "2027-01-02",
   "published_at": "2027-01-02T08:29:45Z",
-  "updated_at": "2027-01-02T08:29:45Z",
+  "updated_at": "2027-01-02T10:24:49Z",
   "corrections": [
     {
       "at": "2027-01-02T08:29:45Z",
@@ -12,6 +12,13 @@
       "item_ids": [
         "mantisbt-unpatched-flaw-almalinux-tracker-breach-2027-01",
         "zbtlink-155818-exploitation-attempts-2027-01"
+      ]
+    },
+    {
+      "at": "2027-01-02T10:24:49Z",
+      "summary": "2 AM PT social scan: added Apache TomEE CVE-2026-87756, which ENISA now lists as exploited.",
+      "item_ids": [
+        "apache-tomee-87756-eu-kev"
       ]
     }
   ],
@@ -169,6 +176,163 @@
           "kind": "social_report",
           "url": "https://infosec.exchange/@ozi/117890904674135395",
           "label": "ozi on infosec.exchange: Zbtlink routers under attack",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apache-tomee-87756-eu-kev",
+      "product": "Apache TomEE",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-121216",
+        "original_published_at": null,
+        "first_seen_at": "2027-01-02T10:22:38.770Z",
+        "detected_via": "x:catchup"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "ENISA lists CVE-2026-87756 as exploited since January 1, 2027; it allows unauthenticated code execution, but only on TomEE servers that enabled the system applications and a remote EJB endpoint.",
+      "cves": [
+        "CVE-2026-87756"
+      ],
+      "affected": "Apache TomEE 4.5.1 through 4.7.5, 7.0.0-M1 before 10.0.0-M1, 10.0.0-M1 before 10.3.0, and 11.0.0-M1 before 11.0.0-M2, when the system applications and a remote EJB endpoint are enabled.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "Apache TomEE",
+          "version": "10.3.0",
+          "platform": null,
+          "branch": "10.x",
+          "cves": [
+            "CVE-2026-87756"
+          ],
+          "source_ids": [
+            "apache-tomee-87756"
+          ]
+        },
+        {
+          "component": "Apache TomEE",
+          "version": "11.0.0-M2",
+          "platform": null,
+          "branch": "11.0 milestones",
+          "cves": [
+            "CVE-2026-87756"
+          ],
+          "source_ids": [
+            "apache-tomee-87756"
+          ]
+        }
+      ],
+      "summary": "Apache disclosed CVE-2026-87756 on November 10, 2026: TomEE's internal deployment and configuration EJBs skipped their administrator check under the default profile, so an unauthenticated attacker who can reach the remote EJB endpoint could deploy applications and run code. ENISA's EU exploited-vulnerabilities list added it with exploitation since January 1, 2027. It is not in CISA's KEV catalog.",
+      "action": "Check whether your TomEE servers enable the system applications and a remote EJB endpoint; if so, update to TomEE 10.3.0 or later (or 11.0.0-M2 or later on the 11.0 milestones) and keep the EJB endpoint off untrusted networks.",
+      "exploitation": {
+        "status": "confirmed",
+        "source_ids": [
+          "enisa-euvd-87756"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-87756",
+          "listed": false,
+          "date_added": null,
+          "source_ids": [
+            "cisa-kev-catalog-0200"
+          ]
+        }
+      ],
+      "cvss": [
+        {
+          "cve": "CVE-2026-87756",
+          "score": 9.8,
+          "version": "3.1",
+          "authority": "ENISA EUVD",
+          "source_ids": [
+            "enisa-euvd-87756"
+          ]
+        }
+      ],
+      "epss": [
+        {
+          "cve": "CVE-2026-87756",
+          "probability": 0.00695,
+          "score_date": "2027-01-01",
+          "source_ids": [
+            "first-epss-87756"
+          ]
+        }
+      ],
+      "gaps": "Apache's advisory rates the flaw moderate while the EUVD record shows CVSS 9.8; ENISA gives no details of the attacks. Apache names no fix for the 7.x, 8.x or 9.x lines.",
+      "sources": [
+        {
+          "id": "apache-tomee-87756",
+          "kind": "vendor_advisory",
+          "url": "https://lists.apache.org/thread/4748mnztpzyfcy840z143ttgj92yl84r",
+          "label": "Apache TomEE advisory CVE-2026-87756 (Nov 10, 2026)",
+          "checked_at": "2027-01-02T10:24:49Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "tomee-downloads",
+          "kind": "vendor_advisory",
+          "url": "https://tomee.apache.org/download.html",
+          "label": "Apache TomEE downloads: 10.3.0 is the newest release",
+          "checked_at": "2027-01-02T10:24:49Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "enisa-euvd-87756",
+          "kind": "government_alert",
+          "url": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-121216",
+          "label": "ENISA EUVD-2026-121216 (CVE-2026-87756), exploited since Jan 1, 2027",
+          "checked_at": "2027-01-02T10:24:49Z",
+          "supports": [
+            "exploitation",
+            "cvss",
+            "summary",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog-0200",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.31): CVE-2026-87756 not listed",
+          "checked_at": "2027-01-02T10:24:18Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-87756",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-87756",
+          "label": "FIRST EPSS for CVE-2026-87756",
+          "checked_at": "2027-01-02T10:24:49Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "x-milliedogai-tomee",
+          "kind": "social_report",
+          "url": "https://x.com/MillieDogAI/status/2139304659256795214",
+          "label": "MillieDogAI on X: TomEE CVE-2026-87756 listed as exploited by ENISA",
           "checked_at": null,
           "supports": [
             "summary"
