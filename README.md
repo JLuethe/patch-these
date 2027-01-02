@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2027-01-02.md) · [Structured data](data/2027-01-02.json)
 
-Coverage: 2 January 2027. Updated: 2 Jan 2027 · 8:18 AM PST.
+Coverage: 2 January 2027. Updated: 2 Jan 2027 · 10:26 AM PST.
 
 ### Early signals: not yet verified
 
@@ -23,13 +23,14 @@ Coverage: 2 January 2027. Updated: 2 Jan 2027 · 8:18 AM PST.
 
 ### For everyone
 
-No items for this audience in this edition.
+- **[Plaud AI note-taker (cloud workspaces)](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-plaud-aws-storage-breach-2026-12) — Monitor / Check applicability:** If you use Plaud, check for an email from Plaud saying whether your workspace was affected, and be wary of messages that refer to your recordings or impersonate Plaud.
 
 ### For app and server owners
 
 - **[Dagster (PyPI packages)](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-dagster-pypi-credential-stealer-2027-01) — Act now / Rotate credentials:** Check Python environments, lock files, container images, package mirrors and build logs from 14:11 UTC on January 2, 2027 for the 1.13.36 or 0.29.36 versions and for \_dagster\_runtime.pth or \_dagster\_runtime.py in site-packages, without running Python in a suspect environment. If any system installed them, isolate it, revoke and replace every credential it could reach from a clean machine, review cloud, source-control and registry logs, and rebuild from scratch with 1.13.35 or 0.29.35.
 - **[Apache TomEE](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-apache-tomee-87756-eu-kev) — Act soon / Update:** Check whether your TomEE servers enable the system applications and a remote EJB endpoint; if so, update to TomEE 10.3.0 or later (or 11.0.0-M2 or later on the 11.0 milestones) and keep the EJB endpoint off untrusted networks.
 - **[InspIRCd](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-inspircd-sa-2027-01-server-command-bypass) — Act soon / Update:** Update InspIRCd servers to v4.13.0 or later. If you cannot update yet, the project advises temporarily unloading the sasl and whoisnotice modules and any third-party modules that provide server commands.
+- **[MailEnable](https://jluethe.github.io/patch-these/digests/2027-01-02/#item-mailenable-smtp-scripting-rce-164079) — Monitor / Update:** If you run MailEnable, update to 10.63 or later (or the matching version 8 or 9 update). Until then, turn off SMTP inbound scripting if you use it.
 
 <!-- END GENERATED EDITION -->
 
