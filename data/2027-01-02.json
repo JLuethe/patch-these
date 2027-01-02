@@ -4,7 +4,7 @@
   "coverage_start": "2027-01-02",
   "coverage_end": "2027-01-02",
   "published_at": "2027-01-02T08:29:45Z",
-  "updated_at": "2027-01-02T10:24:49Z",
+  "updated_at": "2027-01-02T14:16:42Z",
   "corrections": [
     {
       "at": "2027-01-02T08:29:45Z",
@@ -19,6 +19,13 @@
       "summary": "2 AM PT social scan: added Apache TomEE CVE-2026-87756, which ENISA now lists as exploited.",
       "item_ids": [
         "apache-tomee-87756-eu-kev"
+      ]
+    },
+    {
+      "at": "2027-01-02T14:16:42Z",
+      "summary": "6 AM PT run: added InspIRCd Security Advisory 2027-01 (users could run server-only commands, including a SASL login bypass; fixed in v4.13.0).",
+      "item_ids": [
+        "inspircd-sa-2027-01-server-command-bypass"
       ]
     }
   ],
@@ -333,6 +340,89 @@
           "kind": "social_report",
           "url": "https://x.com/MillieDogAI/status/2139304659256795214",
           "label": "MillieDogAI on X: TomEE CVE-2026-87756 listed as exploited by ENISA",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inspircd-sa-2027-01-server-command-bypass",
+      "product": "InspIRCd",
+      "audience": "applications_and_servers",
+      "kind": "vulnerability",
+      "verification": "verified",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://docs.inspircd.org/security/2027-01/",
+        "original_published_at": null,
+        "first_seen_at": "2027-01-02T14:10:50Z",
+        "detected_via": "bluesky:advisory_allowance:security-advisory"
+      },
+      "priority": "act_soon",
+      "action_type": "update",
+      "priority_reason": "The InspIRCd project released the fix on January 2, 2027; through the SASL module a user who knows an account's certificate fingerprint can log in to that account without its TLS certificate. No exploitation has been reported.",
+      "cves": [],
+      "affected": "InspIRCd v4.0.0 through v4.12.1.",
+      "fix_status": "available",
+      "fixes": [
+        {
+          "component": "InspIRCd",
+          "version": "4.13.0",
+          "platform": null,
+          "branch": "v4",
+          "cves": [],
+          "source_ids": [
+            "inspircd-sa-2027-01",
+            "inspircd-v4130-release"
+          ]
+        }
+      ],
+      "summary": "InspIRCd Security Advisory 2027-01 says a coding error in versions before v4.13.0 lets ordinary users run server-only commands. The project names two known paths: the WHOISNOTICE command can reveal a connecting user's IP address or real hostname before cloaking, and the SASL command can be used to log in to an account whose certificate fingerprint is known, without that user's TLS certificate. Adam Korczynski of Ada Logics reported it on December 29, 2026; v4.13.0 with the fix was released on January 2, 2027. The advisory lists no CVE.",
+      "action": "Update InspIRCd servers to v4.13.0 or later. If you cannot update yet, the project advises temporarily unloading the sasl and whoisnotice modules and any third-party modules that provide server commands.",
+      "exploitation": {
+        "status": "unknown",
+        "source_ids": [
+          "inspircd-sa-2027-01"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "The advisory has no CVE id, CVSS score or EPSS score, and does not say whether the flaw has been used in attacks.",
+      "sources": [
+        {
+          "id": "inspircd-sa-2027-01",
+          "kind": "vendor_advisory",
+          "url": "https://docs.inspircd.org/security/2027-01/",
+          "label": "InspIRCd Security Advisory 2027-01",
+          "checked_at": "2027-01-02T14:16:42Z",
+          "supports": [
+            "summary",
+            "affected",
+            "fixes",
+            "action",
+            "priority_reason",
+            "exploitation"
+          ]
+        },
+        {
+          "id": "inspircd-v4130-release",
+          "kind": "vendor_advisory",
+          "url": "https://github.com/inspircd/inspircd/releases/tag/v4.13.0",
+          "label": "InspIRCd v4.13.0 release (Jan 2, 2027)",
+          "checked_at": "2027-01-02T14:16:42Z",
+          "supports": [
+            "fixes",
+            "action"
+          ]
+        },
+        {
+          "id": "bsky-inspircd-2027-01",
+          "kind": "social_report",
+          "url": "https://bsky.app/profile/inspircd.org/post/3n64r7ksb7i2c",
+          "label": "InspIRCd on Bluesky: release with a security fix",
           "checked_at": null,
           "supports": [
             "summary"
