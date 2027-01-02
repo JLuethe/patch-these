@@ -13,7 +13,7 @@ Verified Act now items are listed first. Read by audience, search for a product 
 
 [Read the briefing](https://jluethe.github.io/patch-these/) · [Full Markdown digest](digests/2027-01-01.md) · [Structured data](data/2027-01-01.json)
 
-Coverage: 1 January 2027. Updated: 1 Jan 2027 · 6:29 PM PST.
+Coverage: 1 January 2027. Updated: 1 Jan 2027 · 10:18 PM PST.
 
 ### Early signals: not yet verified
 
@@ -21,6 +21,7 @@ Coverage: 1 January 2027. Updated: 1 Jan 2027 · 6:29 PM PST.
 - **Not yet verified. Independence unconfirmed. New report. [Qt (QSslSocket TLS certificate name check)](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-qt-tls-ipv6-certificate-name-check-bypass):** If you build or run Qt applications that connect over TLS, check whether any connect to a literal IPv6 address. Where possible, connect by host name instead until Qt ships a fix, and watch Qt's security announcements. Source: [oss-security post by the researcher, December 31, 2026: Qt 5.9 to 6.12.1 TLS certificate check can be bypassed for IPv6 addresses](https://www.openwall.com/lists/oss-security/2026/12/31/17) · [X post flagging the Qt IPv6 certificate flaw](https://x.com/infrastack_ai/status/2139133271367925761).
 - **Not yet verified. Independence unconfirmed. New report. [OpenMage Magento LTS](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-openmage-lts-customer-api-reset-tokens):** Check whether you run OpenMage and which API roles can read customer data; restrict that access and watch for an OpenMage advisory about HackerOne report 4180229. Source: [HackerOne 4180229: OpenMage customer API password-reset token exposure](https://hackerone.com/reports/4180229) · [rynosec on X: OpenMage customer API report](https://x.com/rynosec/status/2138984780683472966).
 - **Not yet verified. Single source. New report. [Linux Malware Detect (maldet)](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-maldet-lpe-maldet2root-claim):** If you run maldet, limit which local users can log in to those servers and watch for a maldet advisory or update. Check that any maldet download came from a source you trust. Source: [Researcher's X post disclosing maldet2root](https://x.com/dennywise0/status/2139094506536660996).
+- **Not yet verified. Single source. New report. [GUN (npm package gun)](https://jluethe.github.io/patch-these/digests/2027-01-01/#item-gun-npm-mandatory-security-update-0-2020-1249):** Check whether your apps or relay servers use the gun package and which version is installed, and watch the GUN repository for an advisory that names the affected versions and the fix. Source: [marknadal (GUN maintainer) on X: critical security updates in gun 0.2020.1249](https://x.com/marknadal/status/2139221763712254075).
 
 ### For everyone
 
