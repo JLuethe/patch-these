@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "digest_date": "2027-01-02",
+  "coverage_start": "2027-01-02",
+  "coverage_end": "2027-01-02",
+  "published_at": "2027-01-02T08:29:45Z",
+  "updated_at": "2027-01-02T08:29:45Z",
+  "corrections": [
+    {
+      "at": "2027-01-02T08:29:45Z",
+      "summary": "12 AM PT social scan: started the January 2 edition with early signals for an unpatched MantisBT flaw behind the AlmaLinux bug-tracker break-in and reported exploitation attempts against Zbtlink routers (CVE-2026-155818).",
+      "item_ids": [
+        "mantisbt-unpatched-flaw-almalinux-tracker-breach-2027-01",
+        "zbtlink-155818-exploitation-attempts-2027-01"
+      ]
+    }
+  ],
+  "featured_item_ids": [],
+  "items": [
+    {
+      "id": "mantisbt-unpatched-flaw-almalinux-tracker-breach-2027-01",
+      "product": "MantisBT (bug tracker)",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "new_flaw",
+        "original_url": "https://gladiacteur.com/une-intrusion-met-hors-ligne-le-site-de-signalement-du-systeme-linux-almalinux/",
+        "original_published_at": null,
+        "first_seen_at": "2027-01-02T08:24:20.495Z",
+        "detected_via": "x:exploitation"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "AlmaLinux reports that attackers broke into its public MantisBT bug tracker and that it found a MantisBT flaw it has reported privately; no fix or details are public yet.",
+      "cves": [],
+      "affected": "Internet-facing MantisBT installations; the affected versions are not stated. People with an account on AlmaLinux's bug tracker (bugs.almalinux.org).",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "AlmaLinux says its bug tracker, bugs.almalinux.org, was broken into. According to a January 2, 2027 news report based on AlmaLinux's statement, the intrusion was limited to the tracker, AlmaLinux found a flaw in the MantisBT software that runs it, reported it privately to the MantisBT team, and will not share technical details until a fix is published. The tracker stays offline while it is rebuilt, and some account passwords were reset.",
+      "action": "Check whether you run MantisBT on the open internet and, until a fix is published, consider limiting access to it (VPN, single sign-on proxy or IP allowlist); if you had an AlmaLinux tracker account, set a new password at accounts.almalinux.org and change it anywhere you reused it.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "gladiacteur-almalinux-tracker-intrusion"
+        ]
+      },
+      "kev": [],
+      "cvss": [],
+      "epss": [],
+      "gaps": "AlmaLinux's own statement was not located; facts come from a news report citing it. The MantisBT flaw, affected versions, fix timing and whether other MantisBT sites are being attacked are unconfirmed; MantisBT has published no advisory.",
+      "sources": [
+        {
+          "id": "gladiacteur-almalinux-tracker-intrusion",
+          "kind": "researcher_report",
+          "url": "https://gladiacteur.com/une-intrusion-met-hors-ligne-le-site-de-signalement-du-systeme-linux-almalinux/",
+          "label": "Gladiacteur (Jan 2, 2027): intrusion takes AlmaLinux's bug tracker offline; MantisBT flaw reported privately",
+          "checked_at": "2027-01-02T08:29:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "x-infrastack-almalinux-mantisbt",
+          "kind": "social_report",
+          "url": "https://x.com/infrastack_ai/status/2139244691619258684",
+          "label": "infrastack_ai on X: AlmaLinux tracker breached via unreported MantisBT flaw",
+          "checked_at": null,
+          "supports": [
+            "summary",
+            "action"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zbtlink-155818-exploitation-attempts-2027-01",
+      "product": "Zbtlink WG3526 / Z8103AX",
+      "audience": "both",
+      "kind": "vulnerability",
+      "verification": "early_signal",
+      "discovery": {
+        "type": "exploitation",
+        "original_url": "https://decoyra.net/news/2027-01-02-zbtlink-router-command-injection",
+        "original_published_at": null,
+        "first_seen_at": "2027-01-02T08:18:50Z",
+        "detected_via": "mastodon.social:search:firsthand:our-honeypots"
+      },
+      "priority": "act_soon",
+      "action_type": "investigate",
+      "priority_reason": "A honeypot operator reports attempts to install malware through CVE-2026-155818, an unauthenticated root command injection with no fixed firmware named.",
+      "cves": [
+        "CVE-2026-155818"
+      ],
+      "affected": "Zbtlink WG3526 (firmware 26.08.08) and Z8103AX (firmware 26.08.06) cellular routers, which may also be sold under other brands.",
+      "fix_status": "unknown",
+      "fixes": [],
+      "summary": "Decoyra, which runs decoy systems, reported on January 2, 2027 that it recorded three attempts from three senders between December 31 and January 2 to load and start malware through CVE-2026-155818, the unauthenticated command injection in Zbtlink WG3526 and Z8103AX routers covered in the December 23 edition. Neither the CVE record nor the advisory names a fixed version.",
+      "action": "Check whether you have a Zbtlink WG3526 or Z8103AX (go by model number) and make sure its web interface cannot be reached from the internet; watch Zbtlink for fixed firmware.",
+      "exploitation": {
+        "status": "reported",
+        "source_ids": [
+          "decoyra-zbtlink-155818"
+        ]
+      },
+      "kev": [
+        {
+          "cve": "CVE-2026-155818",
+          "listed": false,
+          "source_ids": [
+            "cisa-kev-catalog"
+          ],
+          "date_added": null
+        }
+      ],
+      "cvss": [],
+      "epss": [
+        {
+          "cve": "CVE-2026-155818",
+          "probability": 0.03489,
+          "score_date": "2027-01-01",
+          "source_ids": [
+            "first-epss-155818"
+          ]
+        }
+      ],
+      "gaps": "One honeypot operator's report; no government or vendor confirmation of exploitation, and no fixed firmware is named.",
+      "sources": [
+        {
+          "id": "decoyra-zbtlink-155818",
+          "kind": "researcher_report",
+          "url": "https://decoyra.net/news/2027-01-02-zbtlink-router-command-injection",
+          "label": "Decoyra (Jan 2, 2027): Zbtlink routers under attack, CVE-2026-155818",
+          "checked_at": "2027-01-02T08:29:45Z",
+          "supports": [
+            "summary",
+            "affected",
+            "exploitation",
+            "action",
+            "priority_reason"
+          ]
+        },
+        {
+          "id": "cisa-kev-catalog",
+          "kind": "government_alert",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "label": "CISA KEV catalog (version 2026.12.31): CVE-2026-155818 not listed",
+          "checked_at": "2027-01-02T08:29:13Z",
+          "supports": [
+            "kev"
+          ]
+        },
+        {
+          "id": "first-epss-155818",
+          "kind": "score_service",
+          "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-155818",
+          "label": "FIRST EPSS for CVE-2026-155818",
+          "checked_at": "2027-01-02T08:29:13Z",
+          "supports": [
+            "epss"
+          ]
+        },
+        {
+          "id": "mastodon-ozi-zbtlink",
+          "kind": "social_report",
+          "url": "https://infosec.exchange/@ozi/117890904674135395",
+          "label": "ozi on infosec.exchange: Zbtlink routers under attack",
+          "checked_at": null,
+          "supports": [
+            "summary"
+          ]
+        }
+      ]
+    }
+  ]
+}
